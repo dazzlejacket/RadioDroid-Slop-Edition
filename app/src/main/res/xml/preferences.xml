@@ -184,11 +184,89 @@
             android:key="equalizer"
             android:title="@string/settings_equalizer" />
 
+        <Preference
+            android:key="equalizer_system"
+            android:title="@string/settings_equalizer_system" />
+
         <androidx.preference.EditTextPreference
             android:defaultValue=" - "
             android:key="settings_metadata_separators"
             android:summary="@string/settings_metadata_separators_desc"
             android:title="@string/settings_metadata_separators" />
+    </PreferenceScreen>
+
+    <PreferenceScreen android:title="@string/settings_lyrics"
+        search:ignore="true"
+        android:key="pref_category_lyrics">
+
+        <CheckBoxPreference
+            android:defaultValue="false"
+            android:key="settings_lyrics_enabled"
+            android:summary="@string/settings_lyrics_enabled_summary"
+            android:title="@string/settings_lyrics_enabled" />
+
+        <androidx.preference.ListPreference
+            android:defaultValue="lrclib"
+            android:entries="@array/lyrics_provider_entries"
+            android:entryValues="@array/lyrics_provider_values"
+            android:key="settings_lyrics_provider"
+            android:summary="%s"
+            search:summary=""
+            android:title="@string/settings_lyrics_provider" />
+    </PreferenceScreen>
+
+    <PreferenceScreen android:title="@string/settings_webdav"
+        search:ignore="true"
+        android:key="pref_category_backup">
+
+        <CheckBoxPreference
+            android:defaultValue="false"
+            android:key="settings_webdav_enabled"
+            android:title="@string/settings_webdav_enabled" />
+
+        <CheckBoxPreference
+            android:defaultValue="false"
+            android:dependency="settings_webdav_enabled"
+            android:key="settings_webdav_auto_backup"
+            android:summary="@string/settings_webdav_auto_backup_summary"
+            android:title="@string/settings_webdav_auto_backup" />
+
+        <androidx.preference.EditTextPreference
+            android:dependency="settings_webdav_enabled"
+            android:key="settings_webdav_url"
+            android:summary="@string/settings_webdav_url_summary"
+            android:title="@string/settings_webdav_url" />
+
+        <androidx.preference.EditTextPreference
+            android:dependency="settings_webdav_enabled"
+            android:key="settings_webdav_directory"
+            android:summary="@string/settings_webdav_directory_summary"
+            android:title="@string/settings_webdav_directory" />
+
+        <androidx.preference.EditTextPreference
+            android:dependency="settings_webdav_enabled"
+            android:key="settings_webdav_username"
+            android:title="@string/settings_webdav_username" />
+
+        <androidx.preference.EditTextPreference
+            android:dependency="settings_webdav_enabled"
+            android:key="settings_webdav_password"
+            android:title="@string/settings_webdav_password" />
+
+        <Preference
+            android:dependency="settings_webdav_enabled"
+            android:key="settings_webdav_test"
+            android:title="@string/settings_webdav_test" />
+
+        <Preference
+            android:dependency="settings_webdav_enabled"
+            android:key="settings_webdav_backup_now"
+            android:title="@string/settings_webdav_backup_now" />
+
+        <Preference
+            android:dependency="settings_webdav_enabled"
+            android:key="settings_webdav_restore_now"
+            android:title="@string/settings_webdav_restore_now" />
     </PreferenceScreen>
 
     <PreferenceScreen android:title="@string/settings_alarm"
@@ -310,6 +388,15 @@
         <Preference
             android:key="show_statistics"
             android:title="@string/settings_statistics" />
+
+        <Preference
+            android:key="settings_check_update"
+            android:title="@string/settings_check_update" />
+
+        <androidx.preference.EditTextPreference
+            android:key="settings_update_manifest_url"
+            android:summary="@string/settings_update_manifest_url_summary"
+            android:title="@string/settings_update_manifest_url" />
 
         <Preference
             android:key="show_about"

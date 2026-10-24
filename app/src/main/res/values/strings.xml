@@ -375,4 +375,80 @@
     <string name="context_menu_create_shortcut">@string/detail_create_shortcut</string>
     <string name="context_menu_delete">@string/action_delete</string>
 
+    <!-- Stage 1: the in-app equalizer -->
+    <string name="settings_equalizer_enabled">Enable the equalizer</string>
+    <string name="settings_equalizer_band">Band %1$d</string>
+    <string name="settings_equalizer_system">System equalizer panel</string>
+
+    <!-- Stage 1: the WebDAV backup -->
+    <string name="settings_webdav">WebDAV backup</string>
+    <string name="settings_webdav_enabled">Enable the WebDAV backup</string>
+    <string name="settings_webdav_auto_backup">Back up automatically</string>
+    <string name="settings_webdav_auto_backup_summary">Upload the favourites and the settings in the background</string>
+    <string name="settings_webdav_url">Server address</string>
+    <string name="settings_webdav_url_summary">For example https://cloud.example.org/remote.php/dav/files/user</string>
+    <string name="settings_webdav_directory">Folder</string>
+    <string name="settings_webdav_directory_summary">The folder on the server, for example RadioDroid</string>
+    <string name="settings_webdav_username">User name</string>
+    <string name="settings_webdav_password">Password</string>
+    <string name="settings_webdav_test">Test the connection</string>
+    <string name="settings_webdav_backup_now">Back up now</string>
+    <string name="settings_webdav_restore_now">Restore from the server</string>
+    <string name="settings_webdav_backup_ok">The backup was uploaded</string>
+    <string name="settings_webdav_backup_failed">The backup failed: %1$s</string>
+    <string name="settings_webdav_restore_ok">%1$d stations were restored</string>
+    <string name="settings_webdav_restore_failed">The restore failed: %1$s</string>
+    <string name="settings_webdav_test_ok">The server was reached and the credentials are correct</string>
+    <string name="settings_webdav_test_failed">The server could not be reached: %1$s</string>
+    <string name="settings_webdav_incomplete">The WebDAV settings are incomplete</string>
+
+    <!-- Stage 1: the lyrics -->
+    <string name="settings_lyrics">Lyrics</string>
+    <string name="settings_lyrics_enabled">Look up the lyrics of the current track</string>
+    <string name="settings_lyrics_enabled_summary">The lookup is done in the background and only for the track that is playing</string>
+    <string name="settings_lyrics_provider">Lyrics source</string>
+    <string name="settings_lyrics_provider_summary">The source that is asked first</string>
+    <string name="lyrics_none">No lyrics were found for this track</string>
+
+    <!-- Stage 1: the in-app updater -->
+    <string name="settings_check_update">Check for updates</string>
+    <string name="settings_update_manifest_url">Update manifest address</string>
+    <string name="settings_update_manifest_url_summary">The address of the JSON file that describes the available versions</string>
+    <string name="settings_update_available">Version %1$s is available</string>
+    <string name="settings_update_none">RadioDroid is up to date</string>
+    <string name="settings_update_failed">The update check failed</string>
+
+    <!-- Stage 3: the folders of the favourites -->
+    <string name="settings_folders">Folders</string>
+    <string name="folders_create">New folder</string>
+    <string name="folders_rename">Rename the folder</string>
+    <string name="folders_delete">Delete the folder</string>
+    <string name="folders_move_station">Move to a folder</string>
+    <string name="folders_empty">There are no folders yet</string>
+    <string name="folders_deleted">The folder was deleted, its stations were kept</string>
+    <string name="folders_moved">%1$d stations were moved</string>
+    <string name="folders_name_hint">The name of the folder</string>
+
+    <!-- Stage 5: the Last.fm scrobbling -->
+    <string name="settings_scrobbling">Last.fm</string>
+    <string name="settings_scrobbling_enabled">Scrobble the tracks to Last.fm</string>
+    <string name="settings_scrobbling_enabled_summary">Only tracks that were really heard are scrobbled</string>
+    <string name="settings_scrobbling_threshold">Minimum listening time</string>
+    <string name="settings_scrobbling_threshold_summary">A track is only scrobbled after it was heard for this many seconds</string>
+    <string name="settings_scrobbling_not_logged_in">Not logged in to Last.fm</string>
+    <string name="settings_scrobbling_logged_in">Logged in as %1$s</string>
+
+    <!-- Stage 6: the playback and the recording -->
+    <string name="settings_retry_attempts">Number of retries</string>
+    <string name="settings_retry_attempts_summary">How often a broken stream is tried again</string>
+    <string name="recording_name_with_metadata">Use the artist and the title of the track for the file name</string>
+
+    <!-- Stage 7: the widget and the discovery -->
+    <string name="widget_play_now">Playing now</string>
+    <string name="widget_no_station">Nothing is playing</string>
+    <string name="widget_open_radiodroid">Open RadioDroid</string>
+    <string name="discovery_nearby">Stations near me</string>
+    <string name="discovery_nearby_empty">No station with a known position was found near you</string>
+    <string name="discovery_map">Show on the map</string>
+
 </resources>

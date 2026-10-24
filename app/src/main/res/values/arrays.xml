@@ -61,4 +61,12 @@
         <item>@string/settings_record_name_formatting_3_display</item>
     </string-array>
 
+    <string-array name="lyrics_provider_entries">
+        <item>LRCLIB</item>
+    </string-array>
+
+    <string-array name="lyrics_provider_values">
+        <item>lrclib</item>
+    </string-array>
+
 </resources>

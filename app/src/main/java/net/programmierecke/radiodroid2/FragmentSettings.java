@@ -30,6 +30,13 @@ import com.bytehamster.lib.preferencesearch.SearchPreference;
 
 import net.programmierecke.radiodroid2.interfaces.IApplicationSelected;
 import net.programmierecke.radiodroid2.proxy.ProxySettingsDialog;
+import net.programmierecke.radiodroid2.ui.EqualizerActivity;
+import net.programmierecke.radiodroid2.updater.UpdateChecker;
+import net.programmierecke.radiodroid2.updater.UpdateInfo;
+import net.programmierecke.radiodroid2.webdav.WebDavBackupManager;
+import net.programmierecke.radiodroid2.webdav.WebDavException;
+import net.programmierecke.radiodroid2.webdav.WebDavSettings;
+import net.programmierecke.radiodroid2.webdav.WebDavSettingsStore;
 
 import static net.programmierecke.radiodroid2.ActivityMain.FRAGMENT_FROM_BACKSTACK;
 
@@ -111,21 +118,84 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
             config.setActivity((AppCompatActivity) getActivity());
             config.index(R.xml.preferences);
         } else if (s.equals("pref_category_player")) {
+            // The in-app equalizer talks to the equalizer of the platform
+            // directly, so it works even on the devices that ship no system
+            // audio effect panel.
             findPreference("equalizer").setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
                 @Override
                 public boolean onPreferenceClick(Preference preference) {
-                    Intent intent = new Intent(AudioEffect.ACTION_DISPLAY_AUDIO_EFFECT_CONTROL_PANEL);
-
-                    if (getContext().getPackageManager().resolveActivity(intent, 0) == null) {
+                    if (!EqualizerActivity.isDeviceSupported()) {
                         Toast.makeText(getContext(), R.string.error_no_equalizer_found, Toast.LENGTH_SHORT).show();
-                    } else {
+                        return true;
+                    }
+                    startActivity(new Intent(getContext(), EqualizerActivity.class));
+                    return true;
+                }
+            });
+
+            // The system panel stays available for the users who prefer it,
+            // but only when the device really has one.
+            Preference systemEqualizer = findPreference("equalizer_system");
+            Intent systemIntent = new Intent(AudioEffect.ACTION_DISPLAY_AUDIO_EFFECT_CONTROL_PANEL);
+            if (getContext().getPackageManager().resolveActivity(systemIntent, 0) == null) {
+                systemEqualizer.setVisible(false);
+            } else {
+                systemEqualizer.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
+                    @Override
+                    public boolean onPreferenceClick(Preference preference) {
+                        Intent intent = new Intent(AudioEffect.ACTION_DISPLAY_AUDIO_EFFECT_CONTROL_PANEL);
                         intent.putExtra(AudioEffect.EXTRA_CONTENT_TYPE, AudioEffect.CONTENT_TYPE_MUSIC);
                         // The result of the equalizer panel is not used, so the
                         // deprecated startActivityForResult is not needed.
                         startActivity(intent);
+                        return true;
                     }
+                });
+            }
+        } else if (s.equals("pref_category_backup")) {
+            findPreference("settings_webdav_test").setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
+                @Override
+                public boolean onPreferenceClick(Preference preference) {
+                    runWebDavTask(new WebDavTask() {
+                        @Override
+                        public String run(WebDavBackupManager manager) throws WebDavException {
+                            manager.checkConnection();
+                            return getString(R.string.settings_webdav_test_ok);
+                        }
+                    });
+                    return true;
+                }
+            });
 
-                    return false;
+            findPreference("settings_webdav_backup_now").setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
+                @Override
+                public boolean onPreferenceClick(Preference preference) {
+                    runWebDavTask(new WebDavTask() {
+                        @Override
+                        public String run(WebDavBackupManager manager) throws WebDavException {
+                            RadioDroidApp app = (RadioDroidApp) requireActivity().getApplication();
+                            int stations = manager.backupFavorites(app.getFavouriteManager());
+                            manager.backupSettings();
+                            return getString(R.string.settings_webdav_backup_ok)
+                                    + " (" + stations + ")";
+                        }
+                    });
+                    return true;
+                }
+            });
+
+            findPreference("settings_webdav_restore_now").setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
+                @Override
+                public boolean onPreferenceClick(Preference preference) {
+                    runWebDavTask(new WebDavTask() {
+                        @Override
+                        public String run(WebDavBackupManager manager) throws WebDavException {
+                            RadioDroidApp app = (RadioDroidApp) requireActivity().getApplication();
+                            int stations = manager.restoreFavorites(app.getFavouriteManager());
+                            return getString(R.string.settings_webdav_restore_ok, stations);
+                        }
+                    });
+                    return true;
                 }
             });
         } else if (s.equals("pref_category_connectivity")) {
@@ -182,6 +252,23 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
                     return false;
                 }
             });
+
+            // The in-app updater must not be offered by a Play build: the
+            // Play Store is the only update channel that is allowed for it.
+            Preference updatePreference = findPreference("settings_check_update");
+            if (updatePreference != null) {
+                if (BuildConfig.ALLOWS_SELF_UPDATE) {
+                    updatePreference.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
+                        @Override
+                        public boolean onPreferenceClick(Preference preference) {
+                            checkForUpdates();
+                            return true;
+                        }
+                    });
+                } else {
+                    updatePreference.setVisible(false);
+                }
+            }
         } else if (s.equals("pref_category_ui")) {
           if (isRunningOnTV()) {
               // findPreference("theme_name").setVisible(false);
@@ -208,6 +295,89 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
     private boolean isRunningOnTV() {
         UiModeManager uiModeManager = (UiModeManager) getSystemService();
         return uiModeManager.getCurrentModeType() == Configuration.UI_MODE_TYPE_TELEVISION;
+    }
+
+    /** A WebDAV action that runs on a background thread. */
+    private interface WebDavTask {
+        String run(WebDavBackupManager manager) throws WebDavException;
+    }
+
+    /**
+     * Runs a WebDAV action on a background thread and reports the result.
+     *
+     * <p>The network call must not run on the UI thread, and the settings
+     * fragment may be gone by the time it finishes - so the result is posted
+     * back to the main thread only when the fragment is still attached.</p>
+     */
+    private void runWebDavTask(final WebDavTask task) {
+        final Context context = getContext();
+        if (context == null) {
+            return;
+        }
+        final WebDavSettings settings = WebDavSettingsStore.load(context);
+        if (settings == null) {
+            Toast.makeText(context, R.string.settings_webdav_incomplete, Toast.LENGTH_LONG).show();
+            return;
+        }
+
+        new Thread(() -> {
+            String message;
+            try {
+                WebDavBackupManager manager = new WebDavBackupManager(context, settings);
+                message = task.run(manager);
+            } catch (WebDavException e) {
+                message = getString(R.string.settings_webdav_backup_failed, e.getMessage());
+            } catch (Exception e) {
+                message = getString(R.string.settings_webdav_backup_failed, e.getMessage());
+            }
+            final String result = message;
+            new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
+                if (isAdded()) {
+                    Toast.makeText(context, result, Toast.LENGTH_LONG).show();
+                }
+            });
+        }, "RadioDroidWebDav").start();
+    }
+
+    /**
+     * Checks whether a newer version of the app is published.
+     *
+     * <p>The in-app updater is only offered by the builds that are
+     * distributed outside of the Play Store - a Play build must be updated
+     * through the Play Store.</p>
+     */
+    private void checkForUpdates() {
+        final Context context = getContext();
+        if (context == null) {
+            return;
+        }
+        final String manifestUrl = getPreferenceManager().getSharedPreferences()
+                .getString("settings_update_manifest_url", "");
+        if (manifestUrl.isEmpty()) {
+            Toast.makeText(context, R.string.settings_update_failed, Toast.LENGTH_LONG).show();
+            return;
+        }
+        final int versionCode = BuildConfig.VERSION_CODE;
+
+        new Thread(() -> {
+            String message;
+            try {
+                RadioDroidApp app = (RadioDroidApp) context.getApplicationContext();
+                UpdateChecker checker = new UpdateChecker(app.getHttpClient(), manifestUrl);
+                UpdateInfo update = checker.check(versionCode);
+                message = update == null
+                        ? getString(R.string.settings_update_none)
+                        : getString(R.string.settings_update_available, update.versionName);
+            } catch (Exception e) {
+                message = getString(R.string.settings_update_failed);
+            }
+            final String result = message;
+            new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
+                if (isAdded()) {
+                    Toast.makeText(context, result, Toast.LENGTH_LONG).show();
+                }
+            });
+        }, "RadioDroidUpdateCheck").start();
     }
 
     private Object getSystemService() {
