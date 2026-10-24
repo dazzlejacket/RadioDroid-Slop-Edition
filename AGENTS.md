@@ -91,9 +91,9 @@ app/build/outputs/apk/play/debug/RadioDroid-play-debug-DEV-<version>-<gitHash>.a
 
 ## Code conventions
 
-* The codebase is **Java** (156 files) with a small Kotlin minority (5 files).
-  Keep new code in Java unless there is a clear reason to use Kotlin; do not
-  rewrite Java files as Kotlin.
+* The codebase is **Java** (132 files under `app/src/main`) with a small
+  Kotlin minority (3 files). Keep new code in Java unless there is a clear
+  reason to use Kotlin; do not rewrite Java files as Kotlin.
 * 4-space indentation, no tabs. Existing brace style: braces on the same line.
 * Package layout follows the feature area:
   `alarm/`, `cast/`, `data/`, `database/`, `history/`, `interfaces/`,
