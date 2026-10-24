@@ -33,6 +33,10 @@ import net.programmierecke.radiodroid2.R;
 import net.programmierecke.radiodroid2.HttpClient;
 import net.programmierecke.radiodroid2.RadioDroidApp;
 import net.programmierecke.radiodroid2.Utils;
+import net.programmierecke.radiodroid2.database.station.FolderManager;
+import net.programmierecke.radiodroid2.database.station.StationEntity;
+import net.programmierecke.radiodroid2.database.station.StationFolder;
+import net.programmierecke.radiodroid2.database.station.StationRepository;
 import net.programmierecke.radiodroid2.station.DataRadioStation;
 
 import java.lang.ref.WeakReference;
@@ -59,6 +63,12 @@ public class RadioDroidBrowser {
     private static final String MEDIA_ID_MUSICS_TOP = "__TOP__";
     private static final String MEDIA_ID_MUSICS_GENRES = "__GENRES__";
     private static final String MEDIA_ID_MUSICS_GENRE = "__GENRE__";
+    private static final String MEDIA_ID_MUSICS_FOLDERS = "__FOLDERS__";
+    private static final String MEDIA_ID_MUSICS_FOLDER = "__FOLDER__";
+    private static final String MEDIA_ID_MUSICS_RECENT = "__RECENT__";
+
+    /** The id of the group that holds the favourites that have no folder. */
+    private static final String FOLDER_ID_ROOT = "";
 
     private static final char LEAF_SEPARATOR = '|';
 
@@ -73,6 +83,11 @@ public class RadioDroidBrowser {
      * The number of genres that are shown in the genre list.
      */
     private static final int GENRE_LIST_SIZE = 50;
+
+    /**
+     * The number of recently played stations that are shown.
+     */
+    private static final int RECENT_LIST_SIZE = 50;
 
     private final RadioDroidApp radioDroidApp;
 
@@ -126,10 +141,37 @@ public class RadioDroidBrowser {
             return;
         }
 
+        if (MEDIA_ID_MUSICS_FOLDERS.equals(parentId)) {
+            loadFolders(result);
+            return;
+        }
+
+        if (parentId.startsWith(MEDIA_ID_MUSICS_FOLDER + LEAF_SEPARATOR)) {
+            String folderId = parentId.substring((MEDIA_ID_MUSICS_FOLDER + LEAF_SEPARATOR).length());
+            loadFolderStations(folderId, result);
+            return;
+        }
+
+        if (MEDIA_ID_MUSICS_RECENT.equals(parentId)) {
+            loadRecentStations(result);
+            return;
+        }
+
         if (parentId.startsWith(MEDIA_ID_MUSICS_GENRE + LEAF_SEPARATOR)) {
-            String genre = parentId.substring((MEDIA_ID_MUSICS_GENRE + LEAF_SEPARATOR).length());
+            // The genre and the page are separated by the leaf separator, so
+            // that a client can walk through the list page by page.
+            String remainder = parentId.substring((MEDIA_ID_MUSICS_GENRE + LEAF_SEPARATOR).length());
+            String genre = remainder;
+            int page = 0;
+            int lastSeparator = remainder.lastIndexOf(LEAF_SEPARATOR);
+            if (lastSeparator >= 0) {
+                genre = remainder.substring(0, lastSeparator);
+                page = parsePage(remainder.substring(lastSeparator + 1));
+            }
             loadStations("json/stations?tag=" + encode(genre)
-                    + "&limit=" + STATION_LIST_SIZE + "&order=clickcount&reverse=true", result);
+                    + "&limit=" + STATION_LIST_SIZE
+                    + "&offset=" + (page * STATION_LIST_SIZE)
+                    + "&order=clickcount&reverse=true", result);
             return;
         }
 
@@ -156,6 +198,102 @@ public class RadioDroidBrowser {
         } else {
             result.sendResult(new ArrayList<>());
         }
+    }
+
+    /**
+     * Parses the page number of a media id.
+     *
+     * @return the page, or 0 when the value is not a number.
+     */
+    private static int parsePage(@NonNull String value) {
+        try {
+            int page = Integer.parseInt(value);
+            return page > 0 ? page : 0;
+        } catch (NumberFormatException e) {
+            return 0;
+        }
+    }
+
+    /**
+     * Loads the folders of the favourites.
+     *
+     * <p>Only the top level folders are listed here. The child folders are
+     * reached through their parent, so the tree of the car mirrors the tree
+     * of the phone.</p>
+     */
+    private void loadFolders(MediaBrowserServiceCompat.Result<List<MediaBrowserCompat.MediaItem>> result) {
+        result.detach();
+
+        networkExecutor.execute(() -> {
+            List<MediaBrowserCompat.MediaItem> items = new ArrayList<>();
+            try {
+                FolderManager folderManager = new FolderManager(radioDroidApp);
+                for (StationFolder folder : folderManager.getChildren(null)) {
+                    androidx.media3.common.MediaItem item = BrowserItemFactory.browsableItem(
+                            MEDIA_ID_MUSICS_FOLDER + LEAF_SEPARATOR + folder.id,
+                            folder.name,
+                            null);
+                    items.add(BrowserItemFactory.toBrowserItem(item, null));
+                }
+            } catch (Exception e) {
+                Log.e(TAG, "Could not load the folders: " + e.getMessage());
+            }
+            mainHandler.post(() -> result.sendResult(items));
+        });
+    }
+
+    /**
+     * Loads the stations of a folder.
+     *
+     * <p>An empty folder id means the favourites that are not in a folder.
+     * When the local database does not know the folder yet, the favourites
+     * of the app are shown, so that the car never shows an empty list where
+     * the phone shows stations.</p>
+     */
+    private void loadFolderStations(@NonNull String folderId,
+                                    MediaBrowserServiceCompat.Result<List<MediaBrowserCompat.MediaItem>> result) {
+        result.detach();
+
+        networkExecutor.execute(() -> {
+            List<DataRadioStation> stations = new ArrayList<>();
+            try {
+                FolderManager folderManager = new FolderManager(radioDroidApp);
+                for (StationEntity entity : folderManager.getStations(
+                        folderId.isEmpty() ? null : folderId)) {
+                    stations.add(entity.toStation());
+                }
+            } catch (Exception e) {
+                Log.e(TAG, "Could not load the stations of the folder: " + e.getMessage());
+            }
+
+            if (stations.isEmpty() && FOLDER_ID_ROOT.equals(folderId)) {
+                stations.addAll(radioDroidApp.getFavouriteManager().getList());
+            }
+            sendStations(stations, result);
+        });
+    }
+
+    /**
+     * Loads the stations that were played the last time.
+     */
+    private void loadRecentStations(MediaBrowserServiceCompat.Result<List<MediaBrowserCompat.MediaItem>> result) {
+        result.detach();
+
+        networkExecutor.execute(() -> {
+            List<DataRadioStation> stations = new ArrayList<>();
+            try {
+                StationRepository repository = new StationRepository(radioDroidApp);
+                stations.addAll(repository.getRecentlyPlayed(RECENT_LIST_SIZE));
+            } catch (Exception e) {
+                Log.e(TAG, "Could not load the recent stations: " + e.getMessage());
+            }
+            if (stations.isEmpty()) {
+                // The local database may not know the stations yet, the
+                // history of the app is the fallback.
+                stations.addAll(radioDroidApp.getHistoryManager().getList());
+            }
+            sendStations(stations, result);
+        });
     }
 
     /**
@@ -380,6 +518,16 @@ public class RadioDroidBrowser {
                 MEDIA_ID_MUSICS_GENRES,
                 resources.getString(R.string.browser_genres),
                 resourceToUri(resources, R.drawable.ic_star_white_24)), null));
+
+        mediaItems.add(BrowserItemFactory.toBrowserItem(BrowserItemFactory.browsableItem(
+                MEDIA_ID_MUSICS_FOLDERS,
+                resources.getString(R.string.settings_folders),
+                resourceToUri(resources, R.drawable.ic_folder_white_24dp)), null));
+
+        mediaItems.add(BrowserItemFactory.toBrowserItem(BrowserItemFactory.browsableItem(
+                MEDIA_ID_MUSICS_RECENT,
+                resources.getString(R.string.nav_item_history),
+                resourceToUri(resources, R.drawable.ic_restore_black_24dp)), null));
 
         return mediaItems;
     }
