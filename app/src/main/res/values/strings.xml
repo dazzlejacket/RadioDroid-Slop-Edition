@@ -106,6 +106,7 @@
     <string name="settings_theme_selection_title">Theme</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
+    <string name="theme_system">Follow the system</string>
     <string name="settings_circular_icons">Use circular icons</string>
     <string name="settings_compact_style">Compact mode</string>
     <string name="settings_compact_style_desc_off">Large icon adopted with station details</string>
@@ -194,6 +195,8 @@
     <string name="settings_rewind_in_mini_player_on">The rewind / back-to-live button is shown in the collapsed mini player</string>
     <string name="settings_rewind_in_mini_player_off">The rewind / back-to-live button is only shown in the full player</string>
     <string name="settings_metadata_separators">Artist and title separator</string>
+    <!-- The spaces belong to the separator, so that they are not lost. -->
+    <string name="settings_metadata_separators_default">\u0020-\u0020;\u0020\u2013\u0020;\u0020\u2014\u0020;\u0020|\u0020;\u0020::\u0020;\u0020_\u0020</string>
     <string name="settings_metadata_separators_desc">The characters that separate the artist from the track title, for example \" - \". Several separators are separated by a semicolon. When the title does not contain one of them, the whole title is shown as the track and no artist is reported.</string>
 
     <string name="settings_auto_resume_do_not_resume">Do not resume</string>
@@ -323,6 +326,9 @@
     <string name="action_choose_external_player">Choose external player</string>
 
     <string name="settings_lastfm_api_key">Last.fm API key</string>
+    <string name="settings_lastfm_api_key_help">Get a free Last.fm API key</string>
+    <string name="settings_lastfm_api_key_help_summary">The API account of Last.fm is free. The key and the secret belong to the application, so every build needs its own. Everything else of RadioDroid works without them.</string>
+    <string name="lastfm_api_key_signup_failed">The page of Last.fm could not be opened</string>
     <string name="settings_lastfm_api_key_desc">Input an API key to enable album art in full screen player</string>
     <string name="settings_disable_battery_optimization">Battery optimization</string>
     <string name="settings_ignore_battery_optimization_summary_on">Battery optimization is ignored, RadioDroid should always be able to re-gain focus after focus loss.</string>

@@ -3,6 +3,7 @@ package net.programmierecke.radiodroid2;
 import android.app.UiModeManager;
 import android.content.Context;
 import android.content.Intent;
+import android.net.Uri;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.media.audiofx.AudioEffect;
@@ -41,6 +42,16 @@ import net.programmierecke.radiodroid2.webdav.WebDavSettingsStore;
 import static net.programmierecke.radiodroid2.ActivityMain.FRAGMENT_FROM_BACKSTACK;
 
 public class FragmentSettings extends PreferenceFragmentCompat implements SharedPreferences.OnSharedPreferenceChangeListener, IApplicationSelected, PreferenceFragmentCompat.OnPreferenceStartScreenCallback  {
+
+    /**
+     * The page that creates a free API account for Last.fm.
+     *
+     * <p>An API key belongs to an application and not to the user, so
+     * RadioDroid cannot ship one of its own - every build would share it.
+     * The account is free, the key and the secret are shown right after the
+     * registration.</p>
+     */
+    private static final String LASTFM_API_KEY_SIGNUP_URL = "https://www.last.fm/api/account/create";
 
     public static FragmentSettings openNewSettingsSubFragment(ActivityMain activity, String key) {
         FragmentSettings f = new FragmentSettings();
@@ -231,6 +242,22 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
                 }
             });
         } else if (s.equals("pref_category_other")) {
+            // The key of the Last.fm API is free, but it belongs to an
+            // application and not to the user, so RadioDroid cannot ship one.
+            // The page that creates it is one tap away.
+            Preference apiKeyHelp = findPreference("lastfm_api_key_help");
+            if (apiKeyHelp != null) {
+                apiKeyHelp.setOnPreferenceClickListener(preference -> {
+                    Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(LASTFM_API_KEY_SIGNUP_URL));
+                    try {
+                        startActivity(intent);
+                    } catch (Exception e) {
+                        Toast.makeText(getContext(), R.string.lastfm_api_key_signup_failed, Toast.LENGTH_LONG).show();
+                    }
+                    return true;
+                });
+            }
+
             findPreference("show_statistics").setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
                 @Override
                 public boolean onPreferenceClick(Preference preference) {

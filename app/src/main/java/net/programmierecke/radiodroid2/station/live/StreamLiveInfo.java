@@ -4,6 +4,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import java.util.List;
 import java.util.Map;
@@ -87,6 +88,42 @@ public class StreamLiveInfo implements Parcelable {
 
     public Map<String, String> getRawMetadata() {
         return rawMetadata;
+    }
+
+    /**
+     * Creates the info again, with the name of the station removed from the
+     * title.
+     *
+     * <p>Many stations put their own name in front of the title - "BBC Radio
+     * 4 - Song". That name is not the artist of the track, so it is removed
+     * before the title is split into the artist and the track.</p>
+     *
+     * @param stationName the name of the station, may be empty
+     * @param separators  the separators that are used to split the title
+     * @return the info without the name of the station, or this one when
+     * nothing changed.
+     */
+    @NonNull
+    public StreamLiveInfo withoutStationName(@Nullable String stationName, @Nullable List<String> separators) {
+        if (stationName == null || stationName.trim().isEmpty() || rawMetadata == null) {
+            return this;
+        }
+        String streamTitle = rawMetadata.get(KEY_STREAM_TITLE);
+        if (streamTitle == null) {
+            return this;
+        }
+
+        TrackTitleSplitter.Result result = TrackTitleSplitter.split(streamTitle, separators, stationName);
+        if (result.getArtist().equals(artist) && result.getTrack().equals(track)) {
+            return this;
+        }
+
+        StreamLiveInfo info = new StreamLiveInfo((Map<String, String>) null);
+        info.rawMetadata = rawMetadata;
+        info.title = TrackTitleSplitter.normalize(streamTitle);
+        info.artist = result.getArtist();
+        info.track = result.getTrack();
+        return info;
     }
 
     private String title = "";

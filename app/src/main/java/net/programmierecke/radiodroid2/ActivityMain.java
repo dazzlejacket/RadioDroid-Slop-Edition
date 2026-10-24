@@ -284,17 +284,23 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
 
         if (useBottomNavigation()) {
             mBottomNavigationView.setOnNavigationItemSelectedListener(this);
-            mNavigationView.setVisibility(View.GONE);
-            mNavigationView.getLayoutParams().width = 0;
+            // The drawer holds the destinations that the bottom navigation has
+            // no room for - the import of the stations, the folders, the
+            // nearby stations and the search. It stays reachable, so that
+            // they are not lost on a phone.
+            mNavigationView.setNavigationItemSelectedListener(this);
         } else {
             mNavigationView.setNavigationItemSelectedListener(this);
             mBottomNavigationView.setVisibility(View.GONE);
 
-            ActionBarDrawerToggle mDrawerToggle = new ActionBarDrawerToggle(this, mDrawerLayout, R.string.app_name, R.string.app_name);
-            mDrawerLayout.addDrawerListener(mDrawerToggle);
+        }
 
-            // Add custom drawer listener for Android TV auto-selection
-            mDrawerLayout.addDrawerListener(new DrawerLayout.DrawerListener() {
+        // The drawer is opened with the button of the toolbar, in both modes.
+        ActionBarDrawerToggle mDrawerToggle = new ActionBarDrawerToggle(this, mDrawerLayout, R.string.app_name, R.string.app_name);
+        mDrawerLayout.addDrawerListener(mDrawerToggle);
+
+        // Add custom drawer listener for Android TV auto-selection
+        mDrawerLayout.addDrawerListener(new DrawerLayout.DrawerListener() {
                 @Override
                 public void onDrawerSlide(@NonNull View drawerView, float slideOffset) {
                     // Not needed
@@ -329,11 +335,10 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
                 }
             });
 
-            mDrawerToggle.syncState();
+        mDrawerToggle.syncState();
 
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            getSupportActionBar().setHomeButtonEnabled(true);
-        }
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        getSupportActionBar().setHomeButtonEnabled(true);
 
         smallPlayerFragment = (FragmentPlayerSmall) mFragmentManager.findFragmentById(R.id.fragment_player_small);
         fullPlayerFragment = (FragmentPlayerFull) mFragmentManager.findFragmentById(R.id.fragment_player_full);

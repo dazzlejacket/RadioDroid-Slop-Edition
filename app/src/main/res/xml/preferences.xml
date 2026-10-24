@@ -11,7 +11,7 @@
         android:key="pref_category_ui">
 
         <androidx.preference.ListPreference
-            android:defaultValue="@string/theme_dark"
+            android:defaultValue="system"
             android:entries="@array/theme_entries"
             android:entryValues="@array/theme_values"
             android:key="theme_name"
@@ -97,9 +97,15 @@
             android:summaryOn="@string/settings_icon_click_toggles_favorite_on"
             android:title="@string/settings_icon_click_toggles_favorite" />
 
+        <!--
+            A station must never become a favourite of the user without the
+            user asking for it. The key is a new one, so that the value that
+            the old default wrote into the preferences of an installation is
+            not read any more.
+        -->
         <CheckBoxPreference
-            android:defaultValue="true"
-            android:key="auto_favorite"
+            android:defaultValue="false"
+            android:key="auto_favourite_station"
             android:summaryOff="@string/settings_auto_favorite_off"
             android:summaryOn="@string/settings_auto_favorite_on"
             android:title="@string/settings_auto_favorite" />
@@ -189,7 +195,7 @@
             android:title="@string/settings_equalizer_system" />
 
         <androidx.preference.EditTextPreference
-            android:defaultValue=" - "
+            android:defaultValue="@string/settings_metadata_separators_default"
             android:key="settings_metadata_separators"
             android:summary="@string/settings_metadata_separators_desc"
             android:title="@string/settings_metadata_separators" />
@@ -377,6 +383,11 @@
             android:key="last_fm_api_key"
             android:title="@string/settings_lastfm_api_key"
             android:summary="@string/settings_lastfm_api_key_desc"/>
+
+        <Preference
+            android:key="lastfm_api_key_help"
+            android:summary="@string/settings_lastfm_api_key_help_summary"
+            android:title="@string/settings_lastfm_api_key_help" />
 
         <Preference
             android:defaultValue="false"

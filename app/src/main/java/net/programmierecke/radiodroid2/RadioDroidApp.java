@@ -82,6 +82,12 @@ public class RadioDroidApp extends Application {
     public void onCreate() {
         super.onCreate();
 
+        // The theme of the app follows the setting of the system, unless the
+        // user has chosen a theme of his own. It has to be set before the
+        // first activity is created, so that the app starts in the right
+        // look and the activity is recreated when the system switches.
+        AppCompatDelegate.setDefaultNightMode(Utils.getNightMode(this));
+
         GoogleProviderHelper.use(getBaseContext());
 
         connectionPool = new ConnectionPool();

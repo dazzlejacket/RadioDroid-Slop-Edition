@@ -20,6 +20,7 @@ import android.webkit.MimeTypeMap;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.PermissionChecker;
 import androidx.fragment.app.Fragment;
@@ -41,6 +42,7 @@ import net.programmierecke.radiodroid2.station.DataRadioStation;
 import net.programmierecke.radiodroid2.station.live.TrackTitleSplitter;
 
 import net.programmierecke.radiodroid2.proxy.ProxySettings;
+import net.programmierecke.radiodroid2.utils.AppTheme;
 import net.programmierecke.radiodroid2.utils.Tls12SocketFactory;
 
 import org.json.JSONObject;
@@ -89,6 +91,17 @@ import okhttp3.TlsVersion;
 
 public class Utils {
     private static int loadIcons = -1;
+
+    /**
+     * The preference that holds the separators between the artist and the
+     * track name.
+     */
+    public static final String PREF_METADATA_SEPARATORS = "settings_metadata_separators";
+
+    /**
+     * The preference that holds the theme of the app.
+     */
+    public static final String PREF_THEME = "theme_name";
 
     /**
      * Check if the app is running on Android TV
@@ -433,17 +446,28 @@ public class Utils {
         return false;
     }
 
+    /**
+     * The theme that the app uses.
+     *
+     * <p>The values of the older version of the app were the names of the
+     * entries - "Light" and "Dark". They are not a choice of the user that
+     * was made on purpose, so the theme of the system is used for them.</p>
+     */
     public static String getTheme(final Context context) {
         SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(context);
-        return sharedPref.getString("theme_name", context.getResources().getString(R.string.theme_light));
+        return AppTheme.resolve(sharedPref.getString(PREF_THEME, null));
     }
 
     public static int getThemeResId(final Context context) {
         String selectedTheme = getTheme(context);
-        if (selectedTheme.equals(context.getResources().getString(R.string.theme_dark)))
+        if (AppTheme.DARK.equals(selectedTheme)) {
             return R.style.MyMaterialTheme_Dark;
-        else
+        }
+        if (AppTheme.LIGHT.equals(selectedTheme)) {
             return R.style.MyMaterialTheme;
+        }
+        // The theme follows the system, so the theme of the system is used.
+        return isSystemInNightMode(context) ? R.style.MyMaterialTheme_Dark : R.style.MyMaterialTheme;
     }
 
     public static boolean isDarkTheme(final Context context) {
@@ -451,13 +475,47 @@ public class Utils {
     }
 
     /**
-     * The separators that are used to split the title of the current track
-     * into the artist and the track name.
+     * True when the system of the device is in the dark mode.
+     */
+    public static boolean isSystemInNightMode(final Context context) {
+        int uiMode = context.getResources().getConfiguration().uiMode
+                & Configuration.UI_MODE_NIGHT_MASK;
+        return uiMode == Configuration.UI_MODE_NIGHT_YES;
+    }
+
+    /**
+     * The night mode of the app, so that the theme of the system is followed
+     * when the user wants it.
+     *
+     * @return one of the constants of {@link AppCompatDelegate}.
+     */
+    public static int getNightMode(final Context context) {
+        String selectedTheme = getTheme(context);
+        if (AppTheme.LIGHT.equals(selectedTheme)) {
+            return AppCompatDelegate.MODE_NIGHT_NO;
+        }
+        if (AppTheme.DARK.equals(selectedTheme)) {
+            return AppCompatDelegate.MODE_NIGHT_YES;
+        }
+        return AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM;
+    }
+
+    /**
+     * The separators that split the title of the current track into the
+     * artist and the track name.
+     *
+     * <p>The value that the old default wrote into the preferences is not a
+     * choice of the user, so it falls back to the default separators. A
+     * value that the user wrote himself is used as it is.</p>
      */
     public static List<String> getMetadataSeparators(final Context context) {
         SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(context);
-        String configured = sharedPref.getString("settings_metadata_separators",
-                TrackTitleSplitter.DEFAULT_SEPARATOR);
+
+        String configured = sharedPref.getString(PREF_METADATA_SEPARATORS, null);
+        if (configured == null || configured.equals(TrackTitleSplitter.DEFAULT_SEPARATOR)) {
+            return TrackTitleSplitter.DEFAULT_SEPARATORS;
+        }
+
         return TrackTitleSplitter.parseSeparators(configured);
     }
 

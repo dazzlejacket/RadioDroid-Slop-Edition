@@ -1429,8 +1429,16 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
 
     @Override
     public void foundLiveStreamInfo(final StreamLiveInfo liveInfo) {
+        // Many stations put their own name in front of the title. That name
+        // is not the artist of the track, so it is removed before the title
+        // is split - otherwise the notification would show the name of the
+        // station where the artist belongs.
+        StreamLiveInfo info = liveInfo.withoutStationName(
+                currentStation == null ? null : currentStation.Name,
+                Utils.getMetadataSeparators(itsContext));
+
         StreamLiveInfo oldLiveInfo = this.liveInfo;
-        this.liveInfo = liveInfo;
+        this.liveInfo = info;
 
         if (BuildConfig.DEBUG) {
             Map<String, String> rawMetadata = liveInfo.getRawMetadata();

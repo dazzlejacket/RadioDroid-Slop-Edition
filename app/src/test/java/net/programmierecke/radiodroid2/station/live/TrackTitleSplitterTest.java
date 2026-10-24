@@ -8,7 +8,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 
 /**
@@ -71,7 +70,9 @@ class TrackTitleSplitterTest {
     void severalSeparatorsCanBeConfigured() {
         List<String> separators = TrackTitleSplitter.parseSeparators(" - ; | ; –");
 
-        assertEquals(Arrays.asList("-", "|", "–"), separators);
+        // The separators are used as they are written, the spaces belong to
+        // them - a hyphen without spaces would split "Jazz-Soul".
+        assertEquals(Arrays.asList(" - ", " | ", " –"), separators);
 
         TrackTitleSplitter.Result result = TrackTitleSplitter.split("Artist | Song", separators);
         assertEquals("Artist", result.getArtist());
@@ -79,12 +80,10 @@ class TrackTitleSplitterTest {
     }
 
     @Test
-    @DisplayName("An empty configuration falls back to the default separator")
+    @DisplayName("An empty configuration falls back to the default separators")
     void emptyConfigurationFallsBackToTheDefault() {
-        assertEquals(Collections.singletonList(TrackTitleSplitter.DEFAULT_SEPARATOR),
-                TrackTitleSplitter.parseSeparators(null));
-        assertEquals(Collections.singletonList(TrackTitleSplitter.DEFAULT_SEPARATOR),
-                TrackTitleSplitter.parseSeparators("  "));
+        assertEquals(TrackTitleSplitter.DEFAULT_SEPARATORS, TrackTitleSplitter.parseSeparators(null));
+        assertEquals(TrackTitleSplitter.DEFAULT_SEPARATORS, TrackTitleSplitter.parseSeparators("  "));
     }
 
     @Test
@@ -121,5 +120,56 @@ class TrackTitleSplitterTest {
         assertEquals("Time", TrackTitleSplitter.formatTrackAndArtist("Time", ""));
         assertEquals("Pink Floyd", TrackTitleSplitter.formatTrackAndArtist("", "Pink Floyd"));
         assertEquals("", TrackTitleSplitter.formatTrackAndArtist("", ""));
+    }
+
+    @Test
+    @DisplayName("The separators that the stations of the different countries use are tried")
+    void theCommonSeparatorsAreTried() {
+        assertEquals("Pink Floyd", TrackTitleSplitter.split("Pink Floyd – Time").getArtist());
+        assertEquals("Pink Floyd", TrackTitleSplitter.split("Pink Floyd — Time").getArtist());
+        assertEquals("Pink Floyd", TrackTitleSplitter.split("Pink Floyd | Time").getArtist());
+        assertEquals("Pink Floyd", TrackTitleSplitter.split("Pink Floyd :: Time").getArtist());
+        assertEquals("Pink Floyd", TrackTitleSplitter.split("Pink Floyd _ Time").getArtist());
+    }
+
+    @Test
+    @DisplayName("A hyphen without spaces is not a separator")
+    void aHyphenWithoutSpacesIsNotASeparator() {
+        TrackTitleSplitter.Result result = TrackTitleSplitter.split("Jazz-Soul Radio");
+
+        assertFalse(result.hasArtist());
+        assertEquals("Jazz-Soul Radio", result.getTrack());
+    }
+
+    @Test
+    @DisplayName("The name of the station is not reported as the artist")
+    void theNameOfTheStationIsNotTheArtist() {
+        TrackTitleSplitter.Result result = TrackTitleSplitter.split(
+                "BBC Radio 4 - Time", TrackTitleSplitter.DEFAULT_SEPARATORS, "BBC Radio 4");
+
+        assertFalse(result.hasArtist());
+        assertEquals("Time", result.getTrack());
+    }
+
+    @Test
+    @DisplayName("The name of the station and the artist are both removed")
+    void theNameOfTheStationAndTheArtistAreRemoved() {
+        TrackTitleSplitter.Result result = TrackTitleSplitter.split(
+                "BBC Radio 4 - Pink Floyd - Time", TrackTitleSplitter.DEFAULT_SEPARATORS, "BBC Radio 4");
+
+        assertTrue(result.hasArtist());
+        assertEquals("Pink Floyd", result.getArtist());
+        assertEquals("Time", result.getTrack());
+    }
+
+    @Test
+    @DisplayName("A title that only starts like the name of the station is left alone")
+    void aTitleThatOnlyStartsLikeTheStationIsLeftAlone() {
+        TrackTitleSplitter.Result result = TrackTitleSplitter.split(
+                "BBC Radio 4 Extra - Time", TrackTitleSplitter.DEFAULT_SEPARATORS, "BBC Radio 4");
+
+        assertTrue(result.hasArtist());
+        assertEquals("BBC Radio 4 Extra", result.getArtist());
+        assertEquals("Time", result.getTrack());
     }
 }

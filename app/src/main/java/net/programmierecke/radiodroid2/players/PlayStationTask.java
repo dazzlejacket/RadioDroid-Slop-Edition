@@ -27,6 +27,15 @@ import net.programmierecke.radiodroid2.station.DataRadioStation;
 import java.lang.ref.WeakReference;
 
 public class PlayStationTask extends AsyncTask<Void, Void, String> {
+
+    /**
+     * The preference that makes a station a favourite of the user when it is
+     * played.
+     *
+     * <p>It is switched off by default: a station must never become a
+     * favourite without the user asking for it.</p>
+     */
+    public static final String PREF_AUTO_FAVOURITE = "auto_favourite_station";
     public interface PlayFunc {
         void play(String url);
     }
@@ -88,7 +97,7 @@ public class PlayStationTask extends AsyncTask<Void, Void, String> {
         historyManager.add(stationToPlay);
 
         SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(ctx);
-        boolean autoFavorite = sharedPref.getBoolean("auto_favorite", false);
+        boolean autoFavorite = sharedPref.getBoolean(PREF_AUTO_FAVOURITE, false);
 
         if (autoFavorite) {
             FavouriteManager favouriteManager = radioDroidApp.getFavouriteManager();

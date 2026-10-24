@@ -39,12 +39,19 @@
     </string-array>
 
     <string-array name="theme_entries">
+        <item>@string/theme_system</item>
         <item>@string/theme_light</item>
         <item>@string/theme_dark</item>
     </string-array>
+    <!--
+        The values are identifiers and not the names of the entries, so that
+        the value of an older installation - it held the name of the entry -
+        is not mistaken for a choice of the user.
+    -->
     <string-array name="theme_values">
-        <item>@string/theme_light</item>
-        <item>@string/theme_dark</item>
+        <item>system</item>
+        <item>light</item>
+        <item>dark</item>
     </string-array>
 
     <string-array name="settings_record_name_formatting_list">

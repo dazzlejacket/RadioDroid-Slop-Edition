@@ -142,6 +142,30 @@ from, and what is **not** verified on a device — is in
 
 ---
 
+## Phase 3.2 — the fixes from the user feedback (2026-10-24)
+
+**Branch:** `feature/next-phase-wiring` · **Depends on:** Phase 3.1 · **Risk:** Low
+
+Five points of the feedback on the build of Phase 3.1 were fixed. Every point
+was looked at in the code first, and the report with the cause of each of
+them is in
+[`validation/usability-fixes/RESULTS.md`](validation/usability-fixes/RESULTS.md).
+
+| # | Item | State | Evidence |
+|---|------|-------|----------|
+| 3.2.1 | A station does not become a favourite of the user any more: the default of the setting was `true` while the code expected `false`, so every station that was played was starred. The setting has a new key, so the value of the older installations is not read either | **Done** | `res/xml/preferences.xml`, `players/PlayStationTask.java` |
+| 3.2.2 | The notification shows "Song Title - Artist": FTS4 has no `AND` operator, so the words of the title were searched for like any other word, and only one separator was tried. The name of the station is not taken for the artist any more | **Done** | `station/live/TrackTitleSplitter.java`, `station/live/StreamLiveInfo.java`, `service/PlayerService.java` |
+| 3.2.3 | The appearance follows the setting of the system: the theme has a third entry, "Follow the system", and it is the default | **Done** | `utils/AppTheme.java`, `Utils.java`, `RadioDroidApp.java` |
+| 3.2.4 | The Last.fm API key stays optional and is explained: the account is **free**, the key belongs to the application, and the settings have an entry that opens the page of the registration | **Done** | `FragmentSettings.java` |
+| 3.2.5 | The import of the stations (file, address, Xtream) is reachable: the drawer is hidden when the bottom navigation is used, so four destinations were lost. The check for SiriusXM moved from the settings into the import screen | **Done** | `ActivityMain.java`, `importing/FragmentImport.java`, `res/layout/fragment_import.xml` |
+| 3.2.6 | `versionCode` 102 → **103** | **Done** | `app/build.gradle` |
+
+The stations that the old behaviour added to the favourites are still in the
+favourites of the user - they cannot be told apart from the ones the user
+added himself.
+
+---
+
 ## Known gaps / not verified
 
 These are **not** claimed as done anywhere in this repository.

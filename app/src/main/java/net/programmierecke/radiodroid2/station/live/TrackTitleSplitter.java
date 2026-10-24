@@ -1,6 +1,10 @@
 package net.programmierecke.radiodroid2.station.live;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
@@ -11,12 +15,16 @@ import java.util.List;
  * <p>Internet radio stations send the current track in the ICY metadata, the
  * ID3 tags of the stream or in the HLS playlist. The most common format is
  * {@code "Artist - Track"}, but the separator differs between stations, so it
- * is configurable.
+ * is configurable.</p>
  *
  * <p>The class deliberately does not guess: when the title does not contain a
  * known separator, the whole title is the track name and the artist stays
  * empty. Reporting the title as the artist would show "Title - Title" in the
- * notification and would scrobble the title as the artist.
+ * notification and would scrobble the title as the artist.</p>
+ *
+ * <p>Many stations put their own name in front of the title - "BBC Radio 4 -
+ * Song". That name is not the artist of the track, so it is removed before
+ * the title is split.</p>
  *
  * <p>No Android dependency, so the logic can be unit tested.
  */
@@ -34,10 +42,21 @@ public final class TrackTitleSplitter {
     public static final String SEPARATOR_LIST_DELIMITER = ";";
 
     /**
-     * The default list of separators.
+     * The separators that are tried when the user did not configure any.
+     *
+     * <p>They are the formats that the stations of the different countries
+     * use: the hyphen, the en dash, the em dash, the pipe, the double colon
+     * and the underscore. The spaces belong to the separator, so that a word
+     * like "Jazz-Soul" is not mistaken for an artist and a track.</p>
      */
     public static final List<String> DEFAULT_SEPARATORS =
-            Collections.unmodifiableList(Collections.singletonList(DEFAULT_SEPARATOR));
+            Collections.unmodifiableList(Arrays.asList(
+                    " - ",
+                    " – ",
+                    " — ",
+                    " | ",
+                    " :: ",
+                    " _ "));
 
     private TrackTitleSplitter() {
     }
@@ -82,23 +101,25 @@ public final class TrackTitleSplitter {
      * Reads the separators from the value of the preference.
      *
      * <p>The value is a list of separators separated by a semicolon, for
-     * example {@code " - ; – ; |"}. An empty or missing value falls back to
-     * the default separator.
+     * example {@code " - ; |"}. The separators are used as they are written,
+     * so that the spaces around them count - a separator with spaces does not
+     * split "Jazz-Soul". An empty or missing value falls back to the default
+     * separators.</p>
      */
-    public static List<String> parseSeparators(String preferenceValue) {
+    public static List<String> parseSeparators(@Nullable String preferenceValue) {
         List<String> separators = new ArrayList<>();
 
         if (preferenceValue != null) {
             for (String part : preferenceValue.split(SEPARATOR_LIST_DELIMITER)) {
-                String separator = part.trim();
-                if (!separator.isEmpty() && !separators.contains(separator)) {
-                    separators.add(separator);
+                // A part that has nothing but spaces in it is no separator.
+                if (!part.trim().isEmpty() && !separators.contains(part)) {
+                    separators.add(part);
                 }
             }
         }
 
         if (separators.isEmpty()) {
-            separators.add(DEFAULT_SEPARATOR);
+            separators.addAll(DEFAULT_SEPARATORS);
         }
 
         return separators;
@@ -108,7 +129,7 @@ public final class TrackTitleSplitter {
      * Removes the characters that the stations pad the metadata with and
      * collapses repeated whitespace.
      */
-    public static String normalize(String rawText) {
+    public static String normalize(@Nullable String rawText) {
         if (rawText == null) {
             return "";
         }
@@ -140,12 +161,84 @@ public final class TrackTitleSplitter {
      * @param rawTitle   the title as it was sent by the station
      * @param separators the separators to try, in order
      */
-    public static Result split(String rawTitle, List<String> separators) {
+    public static Result split(@Nullable String rawTitle, @Nullable List<String> separators) {
         String title = normalize(rawTitle);
         if (title.isEmpty()) {
             return new Result("", "", false);
         }
+        return splitNormalized(title, separators);
+    }
 
+    /**
+     * Splits the title into artist and track, and knows the name of the
+     * station.
+     *
+     * <p>A station that puts its own name in front of the title does not
+     * report an artist with it. The name is removed first, so that it is
+     * not shown as the artist of the track.</p>
+     *
+     * @param rawTitle    the title as it was sent by the station
+     * @param separators  the separators to try, in order
+     * @param stationName the name of the station, may be empty
+     */
+    public static Result split(@Nullable String rawTitle,
+                               @Nullable List<String> separators,
+                               @Nullable String stationName) {
+        String title = normalize(rawTitle);
+        if (title.isEmpty()) {
+            return new Result("", "", false);
+        }
+        title = removeStationName(title, stationName, separators);
+        if (title.isEmpty()) {
+            return new Result("", "", false);
+        }
+        return splitNormalized(title, separators);
+    }
+
+    /**
+     * Splits the title with the default separators.
+     */
+    public static Result split(@Nullable String rawTitle) {
+        return split(rawTitle, DEFAULT_SEPARATORS);
+    }
+
+    /**
+     * Removes the name of the station from the front of the title.
+     *
+     * <p>The name is only removed when a separator follows it, so that a
+     * title that merely starts the same way is left alone.</p>
+     */
+    @NonNull
+    private static String removeStationName(@NonNull String title,
+                                            @Nullable String stationName,
+                                            @Nullable List<String> separators) {
+        if (stationName == null || separators == null) {
+            return title;
+        }
+        String name = normalize(stationName);
+        if (name.isEmpty() || name.length() >= title.length()) {
+            return title;
+        }
+        if (!title.regionMatches(true, 0, name, 0, name.length())) {
+            return title;
+        }
+
+        String rest = title.substring(name.length());
+        for (String separator : separators) {
+            if (separator == null || separator.isEmpty()) {
+                continue;
+            }
+            if (rest.startsWith(separator)) {
+                return normalize(rest.substring(separator.length()));
+            }
+        }
+        return title;
+    }
+
+    /**
+     * Splits a title that is already normalized.
+     */
+    private static Result splitNormalized(@NonNull String title, @Nullable List<String> separators) {
         if (separators != null) {
             for (String separator : separators) {
                 if (separator == null || separator.isEmpty()) {
@@ -181,20 +274,13 @@ public final class TrackTitleSplitter {
     }
 
     /**
-     * Splits the title with the default separators.
-     */
-    public static Result split(String rawTitle) {
-        return split(rawTitle, DEFAULT_SEPARATORS);
-    }
-
-    /**
      * Builds the text that is shown as the title of the notification and of
      * the media session: "Track - Artist".
      *
      * @param track  the track name
      * @param artist the artist, may be empty
      */
-    public static String formatTrackAndArtist(String track, String artist) {
+    public static String formatTrackAndArtist(@Nullable String track, @Nullable String artist) {
         String normalizedTrack = normalize(track);
         String normalizedArtist = normalize(artist);
 
