@@ -82,6 +82,29 @@ public final class Migrations {
     /** All migrations of the database, in the order in which they run. */
     @NonNull
     public static Migration[] all() {
-        return new Migration[]{MIGRATION_1_2};
+        return new Migration[]{MIGRATION_1_2, MIGRATION_2_3};
     }
+
+    /**
+     * Adds the folders that group the favourites.
+     *
+     * <p>The stations of the version 2 have no folder, so they stay at the
+     * top level - the favourites of the user are all still there and keep
+     * their order.</p>
+     */
+    public static final Migration MIGRATION_2_3 = new Migration(2, 3) {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase database) {
+            database.execSQL("CREATE TABLE IF NOT EXISTS `station_folders` ("
+                    + "`id` TEXT NOT NULL, "
+                    + "`name` TEXT NOT NULL, "
+                    + "`parentId` TEXT, "
+                    + "`sortOrder` INTEGER NOT NULL, "
+                    + "`createdAt` INTEGER NOT NULL, "
+                    + "PRIMARY KEY(`id`))");
+
+            database.execSQL("CREATE INDEX IF NOT EXISTS `index_station_folders_parentId` ON `station_folders` (`parentId`)");
+            database.execSQL("CREATE INDEX IF NOT EXISTS `index_station_folders_sortOrder` ON `station_folders` (`sortOrder`)");
+        }
+    };
 }

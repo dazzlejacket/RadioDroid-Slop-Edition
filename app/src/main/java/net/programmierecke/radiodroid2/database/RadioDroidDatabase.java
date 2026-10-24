@@ -11,6 +11,8 @@ import androidx.sqlite.db.SupportSQLiteDatabase;
 
 import net.programmierecke.radiodroid2.database.station.StationDao;
 import net.programmierecke.radiodroid2.database.station.StationEntity;
+import net.programmierecke.radiodroid2.database.station.StationFolder;
+import net.programmierecke.radiodroid2.database.station.StationFolderDao;
 import net.programmierecke.radiodroid2.history.TrackHistoryDao;
 import net.programmierecke.radiodroid2.history.TrackHistoryEntry;
 
@@ -27,12 +29,14 @@ import static net.programmierecke.radiodroid2.history.TrackHistoryEntry.MAX_UNKN
  * fallback is switched off, so an upgrade keeps the history of the user. A
  * schema change without a migration fails loudly instead of losing data.</p>
  */
-@Database(entities = {TrackHistoryEntry.class, StationEntity.class}, version = 2)
+@Database(entities = {TrackHistoryEntry.class, StationEntity.class, StationFolder.class}, version = 3)
 @TypeConverters({Converters.class})
 public abstract class RadioDroidDatabase extends RoomDatabase {
     public abstract TrackHistoryDao songHistoryDao();
 
     public abstract StationDao stationDao();
+
+    public abstract StationFolderDao stationFolderDao();
 
     private static volatile RadioDroidDatabase INSTANCE;
 

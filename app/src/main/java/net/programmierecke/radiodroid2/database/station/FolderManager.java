@@ -1,0 +1,207 @@
+package net.programmierecke.radiodroid2.database.station;
+
+import android.content.Context;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+import net.programmierecke.radiodroid2.database.RadioDroidDatabase;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+
+/**
+ * The folders that group the favourites of the user.
+ *
+ * <p>The manager owns the rules of the folders:</p>
+ *
+ * <ul>
+ *   <li>A folder can have a parent, and the groups can nest.</li>
+ *   <li>A folder can never be moved into itself or into one of its own
+ *       children, because that would create a cycle that the tree walk could
+ *       never finish.</li>
+ *   <li>Deleting a folder never deletes a station. The stations of the
+ *       folder move to the parent of the folder, or to the top level when
+ *       the folder had no parent.</li>
+ * </ul>
+ */
+public class FolderManager {
+
+    private final RadioDroidDatabase database;
+
+    public FolderManager(@NonNull Context context) {
+        this.database = RadioDroidDatabase.getDatabase(context.getApplicationContext());
+    }
+
+    public FolderManager(@NonNull RadioDroidDatabase database) {
+        this.database = database;
+    }
+
+    /** All the folders, ordered by their position and their name. */
+    @NonNull
+    public List<StationFolder> getFolders() {
+        return database.stationFolderDao().getAll();
+    }
+
+    /** The folders that live in the given folder. */
+    @NonNull
+    public List<StationFolder> getChildren(@Nullable String parentId) {
+        return database.stationFolderDao().getChildren(parentId);
+    }
+
+    @Nullable
+    public StationFolder getFolder(@NonNull String id) {
+        return database.stationFolderDao().findById(id);
+    }
+
+    /**
+     * Creates a new folder.
+     *
+     * @return the new folder.
+     */
+    @NonNull
+    public StationFolder createFolder(@NonNull String name, @Nullable String parentId) {
+        StationFolder folder = new StationFolder(UUID.randomUUID().toString(), name.trim());
+        folder.parentId = parentId;
+        folder.sortOrder = database.stationFolderDao().highestSortOrder(parentId) + 1;
+        folder.createdAt = System.currentTimeMillis();
+        database.stationFolderDao().insert(folder);
+        return folder;
+    }
+
+    /** Renames a folder. An empty name is ignored. */
+    public boolean renameFolder(@NonNull String id, @NonNull String name) {
+        String trimmed = name.trim();
+        if (trimmed.isEmpty() || database.stationFolderDao().findById(id) == null) {
+            return false;
+        }
+        database.stationFolderDao().rename(id, trimmed);
+        return true;
+    }
+
+    /**
+     * Moves a folder into another one.
+     *
+     * @return false when the move would create a cycle.
+     */
+    public boolean moveFolder(@NonNull String id, @Nullable String newParentId) {
+        if (id.equals(newParentId)) {
+            return false;
+        }
+        StationFolder folder = database.stationFolderDao().findById(id);
+        if (folder == null) {
+            return false;
+        }
+        if (newParentId != null) {
+            StationFolder parent = database.stationFolderDao().findById(newParentId);
+            if (parent == null || isDescendant(newParentId, id)) {
+                // Moving a folder into its own child would make a cycle.
+                return false;
+            }
+        }
+        database.stationFolderDao().setParent(id, newParentId);
+        database.stationFolderDao().setSortOrder(id,
+                database.stationFolderDao().highestSortOrder(newParentId) + 1);
+        return true;
+    }
+
+    /**
+     * Deletes a folder.
+     *
+     * <p>The stations of the folder and the child folders move to the parent
+     * of the deleted folder, so that nothing is lost.</p>
+     */
+    public boolean deleteFolder(@NonNull String id) {
+        StationFolder folder = database.stationFolderDao().findById(id);
+        if (folder == null) {
+            return false;
+        }
+
+        for (StationFolder child : database.stationFolderDao().getChildren(id)) {
+            database.stationFolderDao().setParent(child.id, folder.parentId);
+        }
+        moveStationsOutOfFolder(id, folder.parentId);
+        database.stationFolderDao().deleteById(id);
+        return true;
+    }
+
+    /**
+     * Moves a station into a folder.
+     *
+     * @param folderId the folder, or {@code null} for the top level.
+     */
+    public boolean moveStation(@NonNull String stationUuid, @Nullable String folderId, int sortOrder) {
+        return database.stationDao().moveToFolder(stationUuid, folderId, sortOrder) > 0;
+    }
+
+    /** Moves a list of stations into a folder. */
+    public int moveStations(@NonNull List<String> stationUuids, @Nullable String folderId) {
+        int moved = 0;
+        int sortOrder = database.stationDao().getFavouritesInFolder(folderId).size();
+        for (String uuid : stationUuids) {
+            if (moveStation(uuid, folderId, sortOrder)) {
+                sortOrder++;
+                moved++;
+            }
+        }
+        return moved;
+    }
+
+    /** The stations of a folder. */
+    @NonNull
+    public List<StationEntity> getStations(@Nullable String folderId) {
+        return database.stationDao().getFavouritesInFolder(folderId);
+    }
+
+    /**
+     * True when {@code candidateId} is a descendant of {@code ancestorId}.
+     *
+     * <p>The walk stops at a folder that was already visited, so a cycle that
+     * somehow got into the database cannot make the walk hang.</p>
+     */
+    public boolean isDescendant(@NonNull String candidateId, @NonNull String ancestorId) {
+        Set<String> visited = new HashSet<>();
+        String current = candidateId;
+        while (current != null && visited.add(current)) {
+            StationFolder folder = database.stationFolderDao().findById(current);
+            if (folder == null || folder.parentId == null) {
+                return false;
+            }
+            if (folder.parentId.equals(ancestorId)) {
+                return true;
+            }
+            current = folder.parentId;
+        }
+        return false;
+    }
+
+    /**
+     * The path of a folder, from the top level folder down to the folder
+     * itself.
+     */
+    @NonNull
+    public List<StationFolder> getPath(@NonNull String folderId) {
+        List<StationFolder> path = new ArrayList<>();
+        Set<String> visited = new HashSet<>();
+        String current = folderId;
+        while (current != null && visited.add(current)) {
+            StationFolder folder = database.stationFolderDao().findById(current);
+            if (folder == null) {
+                break;
+            }
+            path.add(0, folder);
+            current = folder.parentId;
+        }
+        return path;
+    }
+
+    /** Moves the stations of a folder to another folder. */
+    private void moveStationsOutOfFolder(@NonNull String folderId, @Nullable String targetFolderId) {
+        for (StationEntity station : database.stationDao().getFavouritesInFolder(folderId)) {
+            database.stationDao().moveToFolder(station.stationUuid, targetFolderId, station.sortOrder);
+        }
+    }
+}
