@@ -154,7 +154,7 @@ public class RadioDroidBrowser {
                 MediaDescriptionCompat.Builder mediaItem = new MediaDescriptionCompat.Builder()
                         .setMediaId(MEDIA_ID_MUSICS_HISTORY + LEAF_SEPARATOR + station.StationUuid)
                         .setTitle(station.Name)
-                        .setDescription(station.Country + " " + station.Country + " " + station.TagsAll)
+                        .setDescription(station.Country + " " + station.TagsAll)
                         .setExtras(extras);
 
                 if (station.IconUrl != null && !station.IconUrl.isEmpty()) {

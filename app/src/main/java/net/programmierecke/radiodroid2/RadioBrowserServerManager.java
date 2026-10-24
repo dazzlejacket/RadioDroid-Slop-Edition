@@ -25,6 +25,21 @@ public class RadioBrowserServerManager {
     static String[] serverList = null;
 
     /**
+     * Suffix every official Radio Browser API mirror uses. The public mirrors are
+     * named like de1.api.radio-browser.info / nl1.api.radio-browser.info, and the
+     * round robin entry is all.api.radio-browser.info.
+     *
+     * Reverse DNS is attacker influenceable (see issue #243), so a host name that
+     * comes back from a PTR lookup is only trusted when it matches this suffix.
+     */
+    static final String ALLOWED_MIRROR_SUFFIX = ".api.radio-browser.info";
+
+    /**
+     * The round robin entry which resolves to all mirrors.
+     */
+    static final String ROUND_ROBIN_SERVER = "all.api.radio-browser.info";
+
+    /**
      * Test if a server is reachable
      * @param serverName the server to test
      * @param httpClient the configured OkHttpClient to use for SSL/TLS handling
@@ -35,7 +50,7 @@ public class RadioBrowserServerManager {
         // Check if Radio Browser server checking is disabled in preferences
         if (context != null) {
             SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context);
-            boolean checkRadioBrowserServer = sharedPreferences.getBoolean("settings_check_radio_browser_server", false);
+            boolean checkRadioBrowserServer = sharedPreferences.getBoolean("settings_check_radio_browser_server", true);
 
             if (!checkRadioBrowserServer) {
                 Log.i("DNS", "Radio Browser server checking disabled in preferences, skipping server availability check for " + serverName);
@@ -56,7 +71,7 @@ public class RadioBrowserServerManager {
         try {
             Request request = new Request.Builder()
                     .url("https://" + serverName + "/")
-                    .get() // Use HEAD request to avoid downloading content
+                    .head() // HEAD avoids downloading the (multi MB) station index
                     .build();
             
             try (Response response = httpClient.newCall(request).execute()) {
@@ -76,27 +91,31 @@ public class RadioBrowserServerManager {
     private static String[] doDnsServerListing(OkHttpClient httpClient, Context context) {
         Log.d("DNS", "doDnsServerListing()");
         Vector<String> listResult = new Vector<String>();
+        // Mirrors that passed the allowlist, but are not (yet) known to answer requests.
+        // They are only used when not a single mirror answered.
+        Vector<String> allowlistedButUnreachable = new Vector<String>();
         try {
             // add all round robin servers one by one to select them separately
-            InetAddress[] list = InetAddress.getAllByName("all.api.radio-browser.info");
+            InetAddress[] list = InetAddress.getAllByName(ROUND_ROBIN_SERVER);
             for (InetAddress item : list) {
                 // do not use original variable, it could fall back to "all.api.radio-browser.info"
                 String currentHostAddress = item.getHostAddress();
                 InetAddress new_item = InetAddress.getByName(currentHostAddress);
                 Log.i("DNS", "Found: " + new_item + " -> " + new_item.getCanonicalHostName());
                 String name = item.getCanonicalHostName();
-                // Only accept mirrors that belong to the radio-browser.info domain
+                // Only accept mirrors that belong to the radio-browser.info API domain
                 // (note the minus between "radio" and "browser"); reverse DNS can
                 // return a host outside it. See issue #243.
-                if (!name.equals("all.api.radio-browser.info")
+                if (!name.equals(ROUND_ROBIN_SERVER)
                         && !name.equals(currentHostAddress)
-                        && name.endsWith(".radio-browser.info")) {
+                        && name.endsWith(ALLOWED_MIRROR_SUFFIX)) {
                     // Test if server is available before adding it
                     if (isServerAvailable(name, httpClient, context)) {
                         Log.i("DNS", "Added entry: '" + name + "'");
                         listResult.add(name);
                     } else {
                         Log.i("DNS", "Skipping unavailable server: '" + name + "'");
+                        allowlistedButUnreachable.add(name);
                     }
                 }
             }
@@ -106,11 +125,22 @@ public class RadioBrowserServerManager {
         if (listResult.isEmpty()){
             // should we inform people that their internet provider is not able to do reverse lookups? (= is shit)
             Log.w("DNS", "Fallback to all.api.radio-browser.info because dns call did not work.");
-            // Check if fallback server is available
-            if (isServerAvailable("all.api.radio-browser.info", httpClient, context)) {
-                listResult.add("all.api.radio-browser.info");
+            if (!allowlistedButUnreachable.isEmpty()) {
+                // Every allowlisted mirror failed the availability probe. This is most
+                // likely a temporary network problem rather than a dead mirror set, so
+                // fall back to the allowlisted hosts instead of leaving the app without
+                // any server at all.
+                Log.w("DNS", "No mirror answered the availability probe, falling back to the allowlisted mirrors: " + allowlistedButUnreachable);
+                listResult.addAll(allowlistedButUnreachable);
+            } else if (isServerAvailable(ROUND_ROBIN_SERVER, httpClient, context)) {
+                // Check if fallback server is available
+                listResult.add(ROUND_ROBIN_SERVER);
             } else {
-                Log.e("DNS", "Fallback server is also unavailable!");
+                // The round robin entry is part of the allowlist, so it is safe to use
+                // it even when the probe failed. Otherwise the app would have no
+                // server at all and the station list would stay empty.
+                Log.e("DNS", "Fallback server is also unavailable, using it anyway to keep the app functional.");
+                listResult.add(ROUND_ROBIN_SERVER);
             }
         }
         Log.d("DNS", "doDnsServerListing() Found servers: " + listResult.size());

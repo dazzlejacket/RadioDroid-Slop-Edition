@@ -28,7 +28,7 @@ import okhttp3.Request;
 import okhttp3.Response;
 
 public class LfmMetadataSearcher {
-    private static final String API_GET_TRACK_METADATA = "http://ws.audioscrobbler.com/2.0/?method=track.getInfo&api_key=%s&artist=%s&track=%s&format=json";
+    private static final String API_GET_TRACK_METADATA = "https://ws.audioscrobbler.com/2.0/?method=track.getInfo&api_key=%s&artist=%s&track=%s&format=json";
 
     private final OkHttpClient httpClient;
     private final Gson gson = new Gson();
@@ -85,6 +85,17 @@ public class LfmMetadataSearcher {
         HttpUrl url = HttpUrl.parse(String.format(API_GET_TRACK_METADATA, LastFMApiKey, artist, track));
         Request.Builder requestBuilder = new Request.Builder().url(url).get();
         return requestBuilder.build();
+    }
+
+    /**
+     * Make sure artwork is fetched over TLS. Last.fm serves the images over
+     * https, but an older/cached response could still contain a clear text url.
+     */
+    static String toHttps(String url) {
+        if (url != null && url.startsWith("http://")) {
+            return "https://" + url.substring("http://".length());
+        }
+        return url;
     }
 
     private class MetadataCallback implements Callback {
@@ -153,7 +164,7 @@ public class LfmMetadataSearcher {
                                 break;
                         }
 
-                        albumArts.add(new TrackMetadata.AlbumArt(artSize, img.getText()));
+                        albumArts.add(new TrackMetadata.AlbumArt(artSize, toHttps(img.getText())));
                     }
 
                     Collections.sort(albumArts, new Comparator<TrackMetadata.AlbumArt>() {

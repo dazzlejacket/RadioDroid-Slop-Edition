@@ -92,7 +92,7 @@
 
         <receiver
             android:name="net.programmierecke.radiodroid2.alarm.AlarmReceiver"
-            android:exported="true"
+            android:exported="false"
             android:enabled="true">
             <intent-filter>
                 <action android:name=".AlarmReceiver" />

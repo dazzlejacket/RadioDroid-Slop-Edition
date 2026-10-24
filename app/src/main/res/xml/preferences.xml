@@ -276,7 +276,7 @@
             android:title="@string/settings_resume_timeout" />
         <SwitchPreferenceCompat
             android:key="settings_check_radio_browser_server"
-            android:defaultValue="false"
+            android:defaultValue="true"
             android:title="@string/settings_check_radio_browser_server"
             android:summaryOn="@string/settings_check_radio_browser_server_desc_on"
             android:summaryOff="@string/settings_check_radio_browser_server_desc_off" />
