@@ -1,0 +1,106 @@
+# PROJECT_STATUS.md — RadioDroid modernization
+
+**Workspace:** `radiodroid-modern/` (separate Git repository)
+**Base:** `morckx/RadioDroid` @ `8745ccb` (`origin`)
+**Upstream remote:** `segler-alex/RadioDroid` @ `4325633a` (`upstream`)
+**Lineage:** merge-base `4325633a` — 145 commits ahead of upstream, 0 behind.
+**Licence:** GPL-3.0 (preserved, with upstream attribution).
+**Status date:** 2026-10-24
+
+This file mirrors the phase tracker of `validation/radiodroid-audit/ROADMAP.md`
+§5. Every claim below is backed by an entry in
+[`validation/modernization/RESULTS.md`](validation/modernization/RESULTS.md).
+
+---
+
+## Phase 0 — Base & reproducibility ✅
+
+**Depends on:** — · **Risk**: Low · **Effort**: Small
+
+| # | Item | State | Evidence |
+|---|------|-------|----------|
+| 0.1 | Separate workspace forked from morckx HEAD, `main` tracks `origin/master`, upstream kept as second remote | **Done** | `git remote -v`, merge-base `4325633a` |
+| 0.2 | GPL-3.0 `LICENCE` + upstream attribution preserved | **Done** | `LICENCE`, `README.md` unchanged |
+| 0.3 | `applicationId` preserved (`net.programmierecke.radiodroid2`); `versionCode` 101 > upstream 96 | **Done** | `aapt2 dump badging` on the built APK |
+| 0.4 | Signing / upgrade compatibility documented **accurately** | **Done** | `docs/BUILD.md` § Signing — locally built APKs are signed with the local debug key, so they **cannot** upgrade a Play install |
+| 0.5 | Toolchain pinned & documented (JDK 17, Gradle 9.7.1, AGP 9.4.0, SDK 37) | **Done** | `docs/BUILD.md`, `scripts/setup-local.ps1`, `scripts/build-local.ps1` |
+| 0.6 | `:app:assembleFreeDebug` + `:app:assemblePlayDebug` reproduce | **Done** | `build-logs/phase0-baseline-build.log` — BUILD SUCCESSFUL, 1 m 29 s |
+| 0.7 | Radio Browser mirror allowlist verified + availability checks on by default | **Done** | `RadioBrowserServerManager.java`, `preferences.xml` |
+| 0.8 | Last.fm endpoint HTTP → HTTPS (+ artwork URL normalisation) | **Done** | `LfmMetadataSearcher.java` |
+| 0.9 | `AlarmReceiver` → `android:exported="false"` (alarm delivery verified: explicit intent) | **Done** | `AndroidManifest.xml`, `RadioAlarmManager.java:193` |
+| 0.10 | Duplicate `station.Country` removed from the Android Auto description | **Done** | `RadioDroidBrowser.java:157` |
+| 0.11 | `AGENTS.md` + `PROJECT_STATUS.md` created | **Done** | this file |
+| 0.12 | CI matrix on API 24/30/34/37 | **Not done** | *out of scope for this run — no CI runner is configured in this workspace; see "Known gaps"* |
+
+**Milestone target:** a signed, installable `0.87.0` release with Play-eligible
+`targetSdk 37`. The `targetSdk 37` part is met. A **Play-signed** release is
+**not** produced — the Play upload key is not available in this environment.
+
+---
+
+## Phase 1 — Platform correctness ⏳ NOT STARTED
+
+**Depends on:** Phase 0 · **Risk**: Medium-High · **Effort**: Medium
+
+| # | Item | State | Evidence |
+|---|------|-------|----------|
+| 1.1 | Edge-to-edge / window insets corrected | Pending | — |
+| 1.2 | `POST_NOTIFICATIONS` requested at runtime | Pending | — |
+| 1.3 | Modern audio focus (`AudioFocusRequest`) + foreground media service | Pending | — |
+| 1.4 | Deprecated APIs repaired (`JobIntentService`, `onBackPressed`, `CONNECTIVITY_ACTION`, `requestPermissions`, sync `commit()`) | Pending | — |
+| 1.5 | Playback, recording, alarms, timers, favourites, themes, shortcuts preserved | Pending | — |
+| 1.6 | Existing Media3 playback + ring buffer preserved | Pending | — |
+| 1.7 | Regression tests added | Pending | — |
+
+**Milestone:** `0.88.0` — visually correct on API 35–37, no deprecated-API
+warnings, no ANR on favourites write.
+
+---
+
+## Phase 2 — Metadata & notification quality ⏳ NOT STARTED
+
+**Depends on:** Phase 1 · **Risk**: Medium · **Effort**: Medium
+
+| # | Item | State | Evidence |
+|---|------|-------|----------|
+| 2.1 | ICY, ID3 and HLS metadata parsed correctly | Pending | — |
+| 2.2 | Robust configurable artist/title splitting (no wrong guesses) | Pending | — |
+| 2.3 | Notification main text `Track Title - Artist`, secondary text = station name | Pending | — |
+| 2.4 | MediaSession `TITLE` and `ARTIST` separate (Pano Scrobbler) | Pending | — |
+| 2.5 | Legacy MediaSession migrated to Media3 session/library service where practical | Pending | — |
+| 2.6 | Android Auto: Favourites, History, Genres, Top Stations, search where supported | Pending | — |
+| 2.7 | Bluetooth controls + background playback preserved | Pending | — |
+
+**Milestone:** `0.89.0` — the lock screen, the car head unit and a Bluetooth
+headset all show the same title/artist, correctly split.
+
+---
+
+## Known gaps / not verified
+
+These are **not** claimed as done anywhere in this repository.
+
+* **No device or emulator verification.** No instrumented (Espresso) test was
+  executed; there is no connected device in this environment. All instrumented
+  tests under `app/src/androidTest/` remain unexecuted.
+* **No CI runner.** The API 24/30/34/37 matrix from ROADMAP §5 Phase 0 is not
+  wired up here.
+* **No Play-signed release build.** The Play upload key is not available.
+  Locally built APKs use the machine debug key.
+* **No upstream push / no pull request.** The task explicitly forbids it.
+* **xueshi86 features are not ported.** Deliberately deferred; the branch
+  layout `vendor/xueshi86-port/` is reserved for them.
+* **The playback engine was not rewritten.** `ExoPlayerWrapper` and the ring
+  buffer keep their existing structure.
+
+---
+
+## Next steps
+
+1. Run the instrumented test suite on an emulator (API 24 / 30 / 34 / 37).
+2. Wire up CI with the same matrix and `lint { abortOnError true }`.
+3. Produce a release build signed with the upstream Play upload key so that
+   existing installations can upgrade in place.
+4. Phase 3 — Reliability (reconnect handling, rewind, recording capture).
+5. Phase 4 — Android Auto & TV completeness.
+6. Phase 5 — Favourites organisation (folders), only after Phase 2.

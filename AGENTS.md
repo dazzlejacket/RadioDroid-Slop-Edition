@@ -1,0 +1,132 @@
+# AGENTS.md — RadioDroid (modern workspace)
+
+Guidance for humans and AI agents working in this repository.
+
+## What this repository is
+
+RadioDroid is an internet-radio client for Android, licensed **GPL-3.0**.
+This workspace is a modernized fork:
+
+| Role              | Repository                        | Remote name in this repo |
+|-------------------|-----------------------------------|---------------------------|
+| Base / origin     | `github.com/morckx/RadioDroid`     | `origin`                  |
+| Original upstream | `github.com/segler-alex/RadioDroid`| `upstream`                |
+| Feature donor     | `github.com/xueshi86/RadioDroid`  | *not added yet* (ports go in `vendor/xueshi86-port/`) |
+
+`upstream` is kept as a second remote so upstream fixes stay mergeable.
+`main` tracks `origin/master` (morckx). Do **not** force-push over either
+remote and do not rewrite published history.
+
+## Ground rules
+
+1. **GPL-3.0 and attribution are mandatory.** Keep `LICENCE`. Keep the
+   upstream attribution in `README.md`. Any code ported from another fork must
+   record its origin in the commit message and in the file header.
+2. **Never change `applicationId`.** It is `net.programmierecke.radiodroid2`
+   and must stay that way so existing installs can upgrade in place.
+3. **No `jcenter` / `bintray`.** Those repositories are dead. The only
+   allowed repositories are `google()`, `mavenCentral()`, `gradlePluginPortal()`
+   and `https://jitpack.io`.
+4. **No retired repository in the build.** Never add a dependency hosted on a
+   fork that is no longer maintained.
+5. **Media3 first.** Playback goes through `androidx.media3` (ExoPlayer +
+   MediaSession). Do not add `android.media.MediaPlayer` or a raw
+   `MediaSession` where Media3 already provides the feature. The existing
+   `ExoPlayerWrapper` / ring-buffer implementation is the playback engine —
+   do not rewrite it.
+6. **Preserve the UX.** Do not remove, rename or re-key user-facing settings,
+   strings or preferences. `settings_*` keys in `res/xml/preferences.xml` are
+   persisted on users' devices.
+7. **No secrets.** No API keys, tokens or passwords in the repository. The
+   Last.fm key is read from the build config, not hard-coded.
+8. **Target SDK policy.** `compileSdk` / `targetSdk` are **37**. When a new
+   Android release arrives, bump `compileSdk` and `targetSdk` together in
+   `app/build.gradle`, keep `minSdk` at 23 unless there is a concrete reason,
+   and re-run the whole test suite. `targetSdk` ≥ 35 is mandatory for Google
+   Play updates.
+9. **Behaviour changes need a test.** Add or extend a unit test in
+   `app/src/test/` for every logic change. Espresso tests live in
+   `app/src/androidTest/`.
+10. **Do not claim device verification** unless a build was actually installed
+    and exercised on a device or emulator. Say "not verified on device" when
+    it was not.
+
+## Toolchain
+
+JDK **17** (Temurin 17.0.20.1+1), Gradle **9.7.1**, AGP **9.4.0**,
+compileSdk/targetSdk **37**, minSdk **23**, Media3 **1.11.0**.
+
+Full details: [`docs/BUILD.md`](docs/BUILD.md).
+
+## Build and test commands
+
+```powershell
+# one-time per clone: writes local.properties (git-ignored)
+scripts\setup-local.ps1
+
+# debug APKs
+scripts\build-local.ps1 :app:assembleFreeDebug
+scripts\build-local.ps1 :app:assemblePlayDebug
+
+# unit tests (JUnit 5 via the Jupiter engine, JUnit 4 kept alive by the
+# vintage engine)
+scripts\build-local.ps1 :app:testFreeDebugUnitTest
+
+# lint (the build aborts on lint errors: `lint { abortOnError true }`)
+scripts\build-local.ps1 :app:lintFreeDebug
+
+# instrumented tests - needs a connected device/emulator
+scripts\build-local.ps1 :app:connectedFreeDebugAndroidTest
+```
+
+All commands accept extra Gradle arguments, e.g.
+`scripts\build-local.ps1 :app:assembleFreeDebug --no-daemon`.
+
+APK output locations:
+
+```
+app/build/outputs/apk/free/debug/RadioDroid-free-debug-DEV-<version>-<gitHash>.apk
+app/build/outputs/apk/play/debug/RadioDroid-play-debug-DEV-<version>-<gitHash>.apk
+```
+
+## Code conventions
+
+* The codebase is **Java** (156 files) with a small Kotlin minority (5 files).
+  Keep new code in Java unless there is a clear reason to use Kotlin; do not
+  rewrite Java files as Kotlin.
+* 4-space indentation, no tabs. Existing brace style: braces on the same line.
+* Package layout follows the feature area:
+  `alarm/`, `cast/`, `data/`, `database/`, `history/`, `interfaces/`,
+  `players/`, `playlist/`, `proxy/`, `recording/`, `service/`, `station/`,
+  `utils/`, `views/`.
+* `station/live/metadata/` holds the metadata pipeline (ICY, ID3, Last.fm,
+  TTS lyrics). `players/exoplayer/` holds the Media3 wrapper and the ring
+  buffer.
+* Network code goes through the shared `HttpClient` / OkHttp instances; do not
+  create new `HttpURLConnection` stacks.
+* Images go through Glide (5.0.9) with the OkHttp integration.
+* UI is XML + ViewBinding (`buildFeatures { viewBinding true }`).
+* Logging uses `android.util.Log` with a per-class `TAG` constant.
+* Resources: user-visible strings in `res/values/strings.xml` and the
+  translated `res/values-<lang>/strings.xml` folders. Never hard-code a
+  user-visible string in Java.
+
+## Git workflow
+
+* One logical change per commit; the commit message explains *why*.
+* Phase boundaries are commit boundaries: Phase 0, Phase 1 and Phase 2 each
+  end with a commit.
+* Branches: `main` for the integration line, `feature/<item>` for a single
+  roadmap item, `vendor/xueshi86-port/` with one commit per ported package.
+* Do **not** push and do **not** open pull requests from this workspace
+  without an explicit instruction.
+
+## Current phase tracker
+
+See [`PROJECT_STATUS.md`](PROJECT_STATUS.md) for what is done, what is in
+flight and what is explicitly out of scope.
+
+## Validation evidence
+
+Phase results, build logs and the list of verified/unverified claims live in
+[`validation/modernization/RESULTS.md`](validation/modernization/RESULTS.md).
