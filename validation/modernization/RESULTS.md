@@ -613,10 +613,30 @@ test validates the migrated database against them.
 ### 5.3 The commands that ran
 
 ```
-.\gradlew.bat --no-daemon :app:assembleFreeDebug :app:assemblePlayDebug \
-    :app:testFreeDebugUnitTest :app:testPlayDebugUnitTest \
+.\gradlew.bat --no-daemon :app:cleanTestFreeDebugUnitTest :app:testFreeDebugUnitTest \
+    :app:cleanTestPlayDebugUnitTest :app:testPlayDebugUnitTest \
+    :app:assembleFreeDebug :app:assemblePlayDebug \
     :app:assembleFreeDebugAndroidTest :app:lintFreeDebug
 ```
+
+The log of the run is in `build-logs/stages-verification-build.log`.
+
+| Task | Result |
+|------|--------|
+| `:app:assembleFreeDebug` | `RadioDroid-free-debug-DEV-0.86.905-morckx-988976f.apk` |
+| `:app:assemblePlayDebug` | `RadioDroid-play-debug-DEV-0.86.905-morckx-988976f.apk` |
+| `:app:assembleFreeDebugAndroidTest` | `app-free-debug-androidTest.apk` |
+| `:app:testFreeDebugUnitTest` | 160 tests, 0 failed |
+| `:app:testPlayDebugUnitTest` | 160 tests, 0 failed |
+| `:app:lintFreeDebug` | 0 errors, 873 warnings, 1 hint |
+
+The lint report is the same one that the phases before produced: the warnings
+are the `DefaultLocale` and `MissingPermission` findings of the code that was
+already in the workspace. Two of the findings of this run were fixed instead
+of being left in the report - `List.sort` in `GeoUtils` needed API 24 while
+the app supports API 23, and the settings import used a blocking write on the
+preferences, which is deliberate for an explicit action of the user and is
+now documented at the call.
 
 ### 5.4 What the stages did **not** do
 
