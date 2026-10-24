@@ -495,6 +495,57 @@ API 23 compatible code.
 
 ---
 
+## 4. Final verification
+
+A clean build of the committed state was executed at the end of the run:
+
+```
+$ gradlew --no-daemon clean :app:assembleFreeDebug :app:assemblePlayDebug \
+      :app:testFreeDebugUnitTest :app:lintFreeDebug
+BUILD SUCCESSFUL in 1m 22s
+98 actionable tasks: 98 executed
+```
+
+| Check | Result |
+|-------|--------|
+| Free debug APK | `app/build/outputs/apk/free/debug/RadioDroid-free-debug-DEV-0.86.905-morckx-b0e98d8.apk` (16 650 087 bytes) |
+| Play debug APK | `app/build/outputs/apk/play/debug/RadioDroid-play-debug-DEV-0.86.905-morckx-b0e98d8.apk` (18 040 508 bytes) |
+| `applicationId` | `net.programmierecke.radiodroid2` (both flavours) |
+| `versionCode` / `versionName` | 101 / 0.86.905-morckx |
+| `minSdk` / `targetSdk` / `compileSdk` | 23 / 37 / 37 |
+| Unit tests | **53**, 0 failures, 0 errors |
+| Lint | **0 errors**, 843 warnings, 1 hint |
+| Working tree | clean |
+
+Absolute paths of the artifacts:
+
+```
+C:\Users\grego\Documents\Codex Projects\RadioDroid\radiodroid-modern\app\build\outputs\apk\free\debug\RadioDroid-free-debug-DEV-0.86.905-morckx-b0e98d8.apk
+C:\Users\grego\Documents\Codex Projects\RadioDroid\radiodroid-modern\app\build\outputs\apk\play\debug\RadioDroid-play-debug-DEV-0.86.905-morckx-b0e98d8.apk
+```
+
+### Commits
+
+The modern workspace (`radiodroid-modern`, branch `main`) has four commits on
+top of the morckx base `8745ccb`:
+
+| Commit | Content |
+|--------|---------|
+| `05dd67c` | Phase 0 — the four fixes (mirror allowlist, Last.fm HTTPS, alarm receiver, Android Auto description) |
+| `bc211bf` | Phase 0 — the pinned toolchain, the build scripts, `AGENTS.md`, `PROJECT_STATUS.md`, the results |
+| `7cd7d9e` | Phase 1 — edge-to-edge, notification permission, audio focus, foreground service, deprecated APIs, regression tests |
+| `b0e98d8` | Phase 2 — ICY/ID3/HLS metadata, the artist/title split, the notification text, the MediaSession metadata, the Android Auto tree |
+
+Lineage against the upstream: `git merge-base HEAD upstream/master` →
+`4325633a`, `git rev-list --left-right --count upstream/master...HEAD` →
+`0  149` (0 behind, 149 ahead). No upstream history was rewritten or dropped.
+
+The parent workspace stays the pristine `segler-alex/RadioDroid` clone;
+`master` is still at `4325633a`. The audit bundle and this results file are
+committed there on the branch `docs/audit-and-modernization` (`c840bf8`).
+
+---
+
 ## Not verified / not claimed
 
 * **No device or emulator verification.** No instrumented (Espresso) test was
