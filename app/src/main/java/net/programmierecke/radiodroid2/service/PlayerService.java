@@ -38,6 +38,7 @@ import android.support.v4.media.MediaMetadataCompat;
 import androidx.annotation.NonNull;
 import androidx.media.app.NotificationCompat.MediaStyle;
 import androidx.media.session.MediaButtonReceiver;
+import androidx.media3.common.MediaMetadata;
 
 import android.support.v4.media.session.MediaSessionCompat;
 import android.support.v4.media.session.PlaybackStateCompat;
@@ -1149,31 +1150,44 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
                 setMediaPlaybackState(PlaybackStateCompat.STATE_BUFFERING);
                 break;
             case Playing:
-                final String title = liveInfo.getTitle();
-                if (!TextUtils.isEmpty(title)) {
-                    if (BuildConfig.DEBUG) Log.d(TAG, "update message:" + title);
-                    sendMessage(currentStation.Name, title, title);
+                // The notification shows the track as "Track Title - Artist" and
+                // the station name as the secondary text.
+                final String trackAndArtist = liveInfo.getTrackAndArtist();
+                if (!trackAndArtist.isEmpty()) {
+                    if (BuildConfig.DEBUG) Log.d(TAG, "update message:" + trackAndArtist);
+                    sendMessage(trackAndArtist, currentStation.Name, trackAndArtist);
                 } else {
                     sendMessage(currentStation.Name, itsContext.getResources().getString(R.string.notify_play), currentStation.Name);
                 }
 
                 if (mediaSession != null) {
-                    final MediaMetadataCompat.Builder builder = new MediaMetadataCompat.Builder();
-                    builder.putLong(MediaMetadataCompat.METADATA_KEY_DURATION, -1);
-                    builder.putString(MediaMetadataCompat.METADATA_KEY_ALBUM, currentStation.Name);
-                    builder.putString(MediaMetadataCompat.METADATA_KEY_ARTIST, liveInfo.getArtist());
-                    builder.putString(MediaMetadataCompat.METADATA_KEY_TITLE, liveInfo.getTrack());
-                    builder.putString(MediaMetadataCompat.METADATA_KEY_ALBUM, currentStation.Name);
+                    // The metadata is built with the Media3 model and then
+                    // handed to the session. The title and the artist are
+                    // separate values, so that the scrobblers (for example
+                    // Pano Scrobbler) receive the correct values. The artist
+                    // stays empty when the station does not send one - the
+                    // title must not be reported as the artist.
+                    String sessionTitle;
+                    String sessionArtist;
+
                     if (liveInfo.hasArtistAndTrack()) {
-                        builder.putString(MediaMetadataCompat.METADATA_KEY_ARTIST, liveInfo.getArtist());
-                        builder.putString(MediaMetadataCompat.METADATA_KEY_TITLE, liveInfo.getTrack());
+                        sessionTitle = liveInfo.getTrack();
+                        sessionArtist = liveInfo.getArtist();
+                    } else if (!liveInfo.getTrack().isEmpty()) {
+                        sessionTitle = liveInfo.getTrack();
+                        sessionArtist = "";
                     } else {
-                        builder.putString(MediaMetadataCompat.METADATA_KEY_TITLE, liveInfo.getTitle());
-                        builder.putString(MediaMetadataCompat.METADATA_KEY_ARTIST, currentStation.Name); // needed for android-media-controller to show an icon
+                        // No track information at all, the station name is the
+                        // only thing that can be shown.
+                        sessionTitle = currentStation.Name;
+                        sessionArtist = "";
                     }
-                    builder.putBitmap(MediaMetadataCompat.METADATA_KEY_DISPLAY_ICON, radioIcon.getBitmap());
-                    builder.putBitmap(MediaMetadataCompat.METADATA_KEY_ALBUM_ART, radioIcon.getBitmap());
-                    mediaSession.setMetadata(builder.build());
+
+                    MediaMetadata metadata = MediaMetadataFactory.buildMediaMetadata(
+                            sessionTitle, sessionArtist, currentStation.Name);
+
+                    mediaSession.setMetadata(MediaMetadataFactory.toMediaMetadataCompat(
+                            metadata, radioIcon.getBitmap()));
                 }
 
                 setMediaPlaybackState(PlaybackStateCompat.STATE_PLAYING);

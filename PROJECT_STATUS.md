@@ -57,19 +57,22 @@ warnings, no ANR on favourites write.
 
 ---
 
-## Phase 2 — Metadata & notification quality ⏳ IN PROGRESS
+## Phase 2 — Metadata & notification quality ✅ (partially blocked, see 2.5)
 
 **Depends on:** Phase 1 · **Risk**: Medium · **Effort**: Medium
 
 | # | Item | State | Evidence |
 |---|------|-------|----------|
-| 2.1 | ICY, ID3 and HLS metadata parsed correctly | In progress | — |
-| 2.2 | Robust configurable artist/title splitting (no wrong guesses) | In progress | — |
-| 2.3 | Notification main text `Track Title - Artist`, secondary text = station name | In progress | — |
-| 2.4 | MediaSession `TITLE` and `ARTIST` separate (Pano Scrobbler) | In progress | — |
-| 2.5 | Legacy MediaSession migrated to Media3 session/library service where practical | In progress | — |
-| 2.6 | Android Auto: Favourites, History, Genres, Top Stations, search where supported | In progress | — |
-| 2.7 | Bluetooth controls + background playback preserved | Pending | — |
+| 2.1 | ICY, ID3 and HLS metadata parsed correctly | **Done** | `IcyMetadataParser`, `Id3MetadataParser`, `ExoPlayerWrapper.onMetadata` |
+| 2.2 | Robust configurable artist/title splitting (no wrong guesses) | **Done** | `TrackTitleSplitter`, preference `settings_metadata_separators` |
+| 2.3 | Notification main text `Track Title - Artist`, secondary text = station name | **Done** | `PlayerService.updateNotification(Playing)` |
+| 2.4 | MediaSession `TITLE` and `ARTIST` separate (Pano Scrobbler) | **Done** | `MediaMetadataFactory`, `PlayerService` |
+| 2.5 | Legacy MediaSession migrated to Media3 session/library service where practical | **Partially done** | The **data model** is migrated to Media3 (`MediaMetadata`, `MediaItem`). The **session class** could not be migrated — see the blocker in `RESULTS.md` § Phase 2.5 |
+| 2.6 | Android Auto: Favourites, History, Genres, Top Stations, search where supported | **Done** | `RadioDroidBrowser`, `RadioDroidBrowserService.onSearch` |
+| 2.7 | Bluetooth controls + background playback preserved | **Done** | `MediaButtonReceiver`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK`, `START_STICKY` preserved |
+
+**Milestone:** `0.89.0` — the lock screen, the car head unit and a Bluetooth
+headset all show the same title/artist, correctly split.
 
 **Milestone:** `0.89.0` — the lock screen, the car head unit and a Bluetooth
 headset all show the same title/artist, correctly split.
@@ -83,6 +86,13 @@ These are **not** claimed as done anywhere in this repository.
 * **No device or emulator verification.** No instrumented (Espresso) test was
   executed; there is no connected device in this environment. All instrumented
   tests under `app/src/androidTest/` remain unexecuted.
+* **The MediaSession class was not migrated to Media3's `MediaSession`.** The
+  session *data model* was migrated (Media3 `MediaMetadata` / `MediaItem`), but
+  Media3's session classes require a Media3 `Player`, and RadioDroid's player
+  abstraction has three different back-ends. Converting it would be a rewrite
+  of the playback engine, which the task forbids. The exact reasoning is in
+  [`validation/modernization/RESULTS.md`](validation/modernization/RESULTS.md)
+  § Phase 2.5.
 * **No CI runner.** The API 24/30/34/37 matrix from ROADMAP §5 Phase 0 is not
   wired up here.
 * **No Play-signed release build.** The Play upload key is not available.
@@ -92,6 +102,9 @@ These are **not** claimed as done anywhere in this repository.
   layout `vendor/xueshi86-port/` is reserved for them.
 * **The playback engine was not rewritten.** `ExoPlayerWrapper` and the ring
   buffer keep their existing structure.
+* **AsyncTask was not removed.** ~15 call sites remain; replacing them is a
+  large refactor with no user visible benefit and a real regression risk. The
+  new code in this workspace does not use it.
 
 ---
 

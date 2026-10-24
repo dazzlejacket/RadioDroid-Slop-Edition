@@ -13,8 +13,9 @@ import android.graphics.BitmapFactory;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
-import android.os.AsyncTask;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.support.v4.media.MediaBrowserCompat;
 import android.support.v4.media.MediaDescriptionCompat;
 import android.support.v4.media.MediaMetadataCompat;
@@ -29,16 +30,21 @@ import com.bumptech.glide.request.target.CustomTarget;
 import net.programmierecke.radiodroid2.utils.ImageLoader;
 
 import net.programmierecke.radiodroid2.R;
+import net.programmierecke.radiodroid2.HttpClient;
 import net.programmierecke.radiodroid2.RadioDroidApp;
 import net.programmierecke.radiodroid2.Utils;
 import net.programmierecke.radiodroid2.station.DataRadioStation;
 
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
 
@@ -51,131 +57,38 @@ public class RadioDroidBrowser {
     private static final String MEDIA_ID_MUSICS_FAVORITE = "__FAVORITE__";
     private static final String MEDIA_ID_MUSICS_HISTORY = "__HISTORY__";
     private static final String MEDIA_ID_MUSICS_TOP = "__TOP__";
-    private static final String MEDIA_ID_MUSICS_TOP_TAGS = "__TOP_TAGS__";
+    private static final String MEDIA_ID_MUSICS_GENRES = "__GENRES__";
+    private static final String MEDIA_ID_MUSICS_GENRE = "__GENRE__";
 
     private static final char LEAF_SEPARATOR = '|';
 
     private static final int IMAGE_LOAD_TIMEOUT_MS = 2000;
 
+    /**
+     * The number of stations that are shown for a genre and for the top list.
+     */
+    private static final int STATION_LIST_SIZE = 50;
+
+    /**
+     * The number of genres that are shown in the genre list.
+     */
+    private static final int GENRE_LIST_SIZE = 50;
+
     private final RadioDroidApp radioDroidApp;
 
     private final Map<String, DataRadioStation> stationIdToStation = new HashMap<>();
 
-    private static class RetrieveStationsIconAndSendResult extends AsyncTask<Void, Void, Void> {
-        private final MediaBrowserServiceCompat.Result<List<MediaBrowserCompat.MediaItem>> result;
-        private final List<DataRadioStation> stations;
-        private final WeakReference<Context> contextRef;
+    /**
+     * The network requests of the browser are done here, so that the browse
+     * tree is never built on the main thread.
+     */
+    private final ExecutorService networkExecutor = Executors.newSingleThreadExecutor(runnable -> {
+        Thread thread = new Thread(runnable, "RadioDroidBrowser");
+        thread.setPriority(Thread.NORM_PRIORITY - 1);
+        return thread;
+    });
 
-        private final Map<String, Bitmap> stationIdToIcon = new HashMap<>();
-        private CountDownLatch countDownLatch;
-        private final Resources resources;
-        // Glide custom targets for image loading
-        List<ImageLoader.BitmapTarget> imageLoadTargets = new ArrayList<>();
-
-        RetrieveStationsIconAndSendResult(MediaBrowserServiceCompat.Result<List<MediaBrowserCompat.MediaItem>> result, List<DataRadioStation> stations, Context context) {
-            this.result = result;
-            this.stations = stations;
-            this.contextRef = new WeakReference<>(context);
-            resources = context.getApplicationContext().getResources();
-        }
-
-        @Override
-        protected void onPreExecute() {
-            countDownLatch = new CountDownLatch(stations.size());
-
-            for (final DataRadioStation station : stations) {
-                Context context = contextRef.get();
-                if (context == null) {
-                    break;
-                }
-
-                ImageLoader.BitmapTarget imageLoadTarget = new ImageLoader.BitmapTarget() {
-                    @Override
-                    public void onBitmapLoaded(Bitmap bitmap) {
-                        stationIdToIcon.put(station.StationUuid, bitmap);
-                        countDownLatch.countDown();
-                    }
-
-                    @Override
-                    public void onBitmapFailed(Drawable errorDrawable) {
-                        if (errorDrawable instanceof BitmapDrawable) {
-                            onBitmapLoaded(((BitmapDrawable) errorDrawable).getBitmap());
-                        } else {
-                            countDownLatch.countDown();
-                        }
-                    }
-
-                    @Override
-                    public void onPrepareLoad(Drawable placeHolderDrawable) {
-                        // No action needed
-                    }
-                };
-                imageLoadTargets.add(imageLoadTarget);
-                
-                String iconUrl = station.hasIcon() ? station.IconUrl : resourceToUri(resources, R.drawable.ic_launcher).toString();
-                ImageLoader.loadStationIconForBrowser(context, iconUrl, 128, Utils.useCircularIcons(context), imageLoadTarget);
-            }
-
-            super.onPreExecute();
-        }
-
-        @Override
-        protected Void doInBackground(Void... voids) {
-            try {
-                countDownLatch.await(IMAGE_LOAD_TIMEOUT_MS, TimeUnit.MILLISECONDS);
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
-
-            return null;
-        }
-
-
-        @Override
-        protected void onPostExecute(Void aVoid) {
-            Context context = contextRef.get();
-            if (context != null) {
-                // Note: Glide BitmapTarget doesn't require explicit cancellation like Picasso
-                // The request will be automatically cancelled when the target is no longer referenced
-            }
-
-            List<MediaBrowserCompat.MediaItem> mediaItems = new ArrayList<>();
-            SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(context.getApplicationContext());
-
-            for (DataRadioStation station : stations) {
-
-                Bitmap stationIcon = stationIdToIcon.get(station.StationUuid);
-
-                if (stationIcon == null)
-                    stationIcon = BitmapFactory.decodeResource(Resources.getSystem(), R.drawable.ic_launcher);
-                Bundle extras = new Bundle();
-                extras.putParcelable(MediaMetadataCompat.METADATA_KEY_ALBUM_ART, stationIcon);
-                extras.putParcelable(MediaMetadataCompat.METADATA_KEY_DISPLAY_ICON, stationIcon);
-                MediaDescriptionCompat.Builder mediaItem = new MediaDescriptionCompat.Builder()
-                        .setMediaId(MEDIA_ID_MUSICS_HISTORY + LEAF_SEPARATOR + station.StationUuid)
-                        .setTitle(station.Name)
-                        .setDescription(station.Country + " " + station.TagsAll)
-                        .setExtras(extras);
-
-                if (station.IconUrl != null && !station.IconUrl.isEmpty()) {
-                    String iconUrl = station.IconUrl;
-                    if (iconUrl.startsWith("http:")) {
-                        iconUrl = iconUrl.replace("http:", "https:");
-                    }
-                    mediaItem.setIconUri(Uri.parse(iconUrl));
-                } else {
-                    mediaItem.setIconUri(resourceToUri(resources, R.drawable.ic_photo_24dp));
-                }
-
-                mediaItems.add(new MediaBrowserCompat.MediaItem(mediaItem.build(),
-                        MediaBrowserCompat.MediaItem.FLAG_PLAYABLE));
-            }
-
-            result.sendResult(mediaItems);
-
-            super.onPostExecute(aVoid);
-        }
-    }
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
 
     public RadioDroidBrowser(RadioDroidApp radioDroidApp) {
         this.radioDroidApp = radioDroidApp;
@@ -197,18 +110,33 @@ public class RadioDroidBrowser {
                    DESCRIPTION_EXTRAS_KEY_CONTENT_STYLE_PLAYABLE,
                    DESCRIPTION_EXTRAS_VALUE_CONTENT_STYLE_LIST_ITEM);
        }
-//       extras.putBoolean(CONTENT_STYLE_SUPPORTED, true);
        return new MediaBrowserServiceCompat.BrowserRoot(MEDIA_ID_ROOT, extras);
     }
 
     public void onLoadChildren(@NonNull String parentId, @NonNull MediaBrowserServiceCompat.Result<List<MediaBrowserCompat.MediaItem>> result) {
         Resources resources = radioDroidApp.getResources();
+
         if (MEDIA_ID_ROOT.equals(parentId)) {
             result.sendResult(createBrowsableMediaItemsForRoot(resources));
             return;
         }
 
-        List<MediaBrowserCompat.MediaItem> mediaItems = new ArrayList<>();
+        if (MEDIA_ID_MUSICS_GENRES.equals(parentId)) {
+            loadGenres(result);
+            return;
+        }
+
+        if (parentId.startsWith(MEDIA_ID_MUSICS_GENRE + LEAF_SEPARATOR)) {
+            String genre = parentId.substring((MEDIA_ID_MUSICS_GENRE + LEAF_SEPARATOR).length());
+            loadStations("json/stations?tag=" + encode(genre)
+                    + "&limit=" + STATION_LIST_SIZE + "&order=clickcount&reverse=true", result);
+            return;
+        }
+
+        if (MEDIA_ID_MUSICS_TOP.equals(parentId)) {
+            loadStations("json/stations/topvote/" + STATION_LIST_SIZE, result);
+            return;
+        }
 
         List<DataRadioStation> stations = null;
 
@@ -221,23 +149,32 @@ public class RadioDroidBrowser {
                 stations = radioDroidApp.getHistoryManager().getList();
                 break;
             }
-            case MEDIA_ID_MUSICS_TOP: {
-
-                break;
-            }
         }
 
         if (stations != null && !stations.isEmpty()) {
-            stationIdToStation.clear();
-            for (DataRadioStation station : stations) {
-                stationIdToStation.put(station.StationUuid, station);
-            }
-            result.detach();
-            new RetrieveStationsIconAndSendResult(result, stations, radioDroidApp).execute();
+            sendStations(stations, result);
         } else {
-            result.sendResult(mediaItems);
+            result.sendResult(new ArrayList<>());
+        }
+    }
+
+    /**
+     * Handles the search of the client.
+     *
+     * <p>The search is answered with the stations of the radio browser that
+     * match the query. The voice search of the car is answered by the media
+     * session of the player service.
+     */
+    public void onSearch(@NonNull String query,
+                         @Nullable Bundle extras,
+                         @NonNull MediaBrowserServiceCompat.Result<List<MediaBrowserCompat.MediaItem>> result) {
+        if (query == null || query.trim().isEmpty()) {
+            result.sendResult(new ArrayList<>());
+            return;
         }
 
+        loadStations("json/stations/search?name=" + encode(query.trim()) + "&limit=" + STATION_LIST_SIZE,
+                result);
     }
 
     @Nullable
@@ -245,28 +182,205 @@ public class RadioDroidBrowser {
         return stationIdToStation.get(stationId);
     }
 
+    /**
+     * Loads the genres of the radio browser.
+     */
+    private void loadGenres(MediaBrowserServiceCompat.Result<List<MediaBrowserCompat.MediaItem>> result) {
+        result.detach();
+
+        networkExecutor.execute(() -> {
+            List<MediaBrowserCompat.MediaItem> items = new ArrayList<>();
+
+            String json = download("json/tags");
+            if (json != null) {
+                List<Genre> genres = Genre.decode(json);
+                // The genres with the most stations are the most useful ones.
+                Collections.sort(genres, new Comparator<Genre>() {
+                    @Override
+                    public int compare(Genre first, Genre second) {
+                        return Integer.compare(second.stationCount, first.stationCount);
+                    }
+                });
+                for (Genre genre : genres) {
+                    if (items.size() >= GENRE_LIST_SIZE) {
+                        break;
+                    }
+                    androidx.media3.common.MediaItem item = BrowserItemFactory.browsableItem(
+                            MEDIA_ID_MUSICS_GENRE + LEAF_SEPARATOR + genre.name,
+                            genre.name,
+                            null);
+                    items.add(BrowserItemFactory.toBrowserItem(item, null));
+                }
+            }
+
+            mainHandler.post(() -> result.sendResult(items));
+        });
+    }
+
+    /**
+     * Loads the stations of a radio browser endpoint and sends them to the
+     * client.
+     */
+    private void loadStations(String relativeUri,
+                              MediaBrowserServiceCompat.Result<List<MediaBrowserCompat.MediaItem>> result) {
+        result.detach();
+
+        networkExecutor.execute(() -> {
+            List<DataRadioStation> stations = new ArrayList<>();
+            String json = download(relativeUri);
+            if (json != null) {
+                List<DataRadioStation> decoded = DataRadioStation.DecodeJson(json);
+                if (decoded != null) {
+                    stations.addAll(decoded);
+                }
+            }
+            sendStations(stations, result);
+        });
+    }
+
+    /**
+     * Sends the stations to the client, with their icons.
+     */
+    private void sendStations(List<DataRadioStation> stations,
+                               MediaBrowserServiceCompat.Result<List<MediaBrowserCompat.MediaItem>> result) {
+        if (stations == null || stations.isEmpty()) {
+            mainHandler.post(() -> result.sendResult(new ArrayList<>()));
+            return;
+        }
+
+        stationIdToStation.clear();
+        for (DataRadioStation station : stations) {
+            if (station.StationUuid != null) {
+                stationIdToStation.put(station.StationUuid, station);
+            }
+        }
+
+        // The icons are loaded by Glide on the main thread, the result is
+        // built as soon as they are there.
+        Map<String, Bitmap> stationIdToIcon = new HashMap<>();
+        CountDownLatch countDownLatch = new CountDownLatch(stations.size());
+        List<ImageLoader.BitmapTarget> imageLoadTargets = new ArrayList<>();
+        Resources resources = radioDroidApp.getResources();
+
+        for (final DataRadioStation station : stations) {
+            ImageLoader.BitmapTarget imageLoadTarget = new ImageLoader.BitmapTarget() {
+                @Override
+                public void onBitmapLoaded(Bitmap bitmap) {
+                    if (station.StationUuid != null) {
+                        stationIdToIcon.put(station.StationUuid, bitmap);
+                    }
+                    countDownLatch.countDown();
+                }
+
+                @Override
+                public void onBitmapFailed(Drawable errorDrawable) {
+                    if (errorDrawable instanceof BitmapDrawable) {
+                        onBitmapLoaded(((BitmapDrawable) errorDrawable).getBitmap());
+                    } else {
+                        countDownLatch.countDown();
+                    }
+                }
+
+                @Override
+                public void onPrepareLoad(Drawable placeHolderDrawable) {
+                    // No action needed
+                }
+            };
+            imageLoadTargets.add(imageLoadTarget);
+
+            String iconUrl = station.hasIcon() ? station.IconUrl : resourceToUri(resources, R.drawable.ic_launcher).toString();
+            ImageLoader.loadStationIconForBrowser(radioDroidApp, iconUrl, 128,
+                    Utils.useCircularIcons(radioDroidApp), imageLoadTarget);
+        }
+
+        networkExecutor.execute(() -> {
+            try {
+                countDownLatch.await(IMAGE_LOAD_TIMEOUT_MS, TimeUnit.MILLISECONDS);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+
+            List<MediaBrowserCompat.MediaItem> mediaItems = buildStationItems(stations, stationIdToIcon);
+            mainHandler.post(() -> result.sendResult(mediaItems));
+        });
+    }
+
+    /**
+     * Builds the items of the stations.
+     */
+    private List<MediaBrowserCompat.MediaItem> buildStationItems(List<DataRadioStation> stations,
+                                                                  Map<String, Bitmap> stationIdToIcon) {
+        Resources resources = radioDroidApp.getResources();
+        List<MediaBrowserCompat.MediaItem> mediaItems = new ArrayList<>();
+
+        for (DataRadioStation station : stations) {
+
+            Bitmap stationIcon = stationIdToIcon.get(station.StationUuid);
+
+            if (stationIcon == null) {
+                stationIcon = BitmapFactory.decodeResource(resources, R.drawable.ic_launcher);
+            }
+
+            Uri artworkUri;
+            if (station.IconUrl != null && !station.IconUrl.isEmpty()) {
+                String iconUrl = station.IconUrl;
+                if (iconUrl.startsWith("http:")) {
+                    iconUrl = iconUrl.replace("http:", "https:");
+                }
+                artworkUri = Uri.parse(iconUrl);
+            } else {
+                artworkUri = resourceToUri(resources, R.drawable.ic_photo_24dp);
+            }
+
+            androidx.media3.common.MediaItem item = BrowserItemFactory.stationItem(
+                    MEDIA_ID_MUSICS_HISTORY + LEAF_SEPARATOR + station.StationUuid,
+                    station.Name,
+                    station.Country + " " + station.TagsAll,
+                    artworkUri);
+
+            mediaItems.add(BrowserItemFactory.toBrowserItem(item, stationIcon));
+        }
+
+        return mediaItems;
+    }
+
+    /**
+     * Downloads a feed of the radio browser.
+     */
+    @Nullable
+    private String download(String relativeUri) {
+        try {
+            return Utils.downloadFeedRelative(HttpClient.getInstance(), radioDroidApp,
+                    relativeUri, true, null);
+        } catch (Exception e) {
+            Log.e(TAG, "Could not download " + relativeUri + ": " + e.getMessage());
+            return null;
+        }
+    }
+
     private List<MediaBrowserCompat.MediaItem> createBrowsableMediaItemsForRoot(Resources resources) {
         List<MediaBrowserCompat.MediaItem> mediaItems = new ArrayList<>();
-        mediaItems.add(new MediaBrowserCompat.MediaItem(new MediaDescriptionCompat.Builder()
-                .setMediaId(MEDIA_ID_MUSICS_FAVORITE)
-                .setTitle(resources.getString(R.string.nav_item_starred))
-                .setIconUri(resourceToUri(resources, R.drawable.ic_star_white_24))
-                .build(),
-                MediaBrowserCompat.MediaItem.FLAG_BROWSABLE));
 
-        mediaItems.add(new MediaBrowserCompat.MediaItem(new MediaDescriptionCompat.Builder()
-                .setMediaId(MEDIA_ID_MUSICS_HISTORY)
-                .setTitle(resources.getString(R.string.nav_item_history))
-                .setIconUri(resourceToUri(resources, R.drawable.ic_star_white_24))
-                .build(),
-                MediaBrowserCompat.MediaItem.FLAG_BROWSABLE));
+        mediaItems.add(BrowserItemFactory.toBrowserItem(BrowserItemFactory.browsableItem(
+                MEDIA_ID_MUSICS_FAVORITE,
+                resources.getString(R.string.nav_item_starred),
+                resourceToUri(resources, R.drawable.ic_star_white_24)), null));
 
-/*        mediaItems.add(new MediaBrowserCompat.MediaItem(new MediaDescriptionCompat.Builder()
-                .setMediaId(MEDIA_ID_MUSICS_TOP)
-                .setTitle(resources.getString(R.string.action_top_click))
-                .setIconUri(resourceToUri(resources, R.drawable.ic_restore_black_24dp))
-                .build(),
-                MediaBrowserCompat.MediaItem.FLAG_BROWSABLE));*/
+        mediaItems.add(BrowserItemFactory.toBrowserItem(BrowserItemFactory.browsableItem(
+                MEDIA_ID_MUSICS_HISTORY,
+                resources.getString(R.string.nav_item_history),
+                resourceToUri(resources, R.drawable.ic_star_white_24)), null));
+
+        mediaItems.add(BrowserItemFactory.toBrowserItem(BrowserItemFactory.browsableItem(
+                MEDIA_ID_MUSICS_TOP,
+                resources.getString(R.string.action_top_click),
+                resourceToUri(resources, R.drawable.ic_restore_black_24dp)), null));
+
+        mediaItems.add(BrowserItemFactory.toBrowserItem(BrowserItemFactory.browsableItem(
+                MEDIA_ID_MUSICS_GENRES,
+                resources.getString(R.string.browser_genres),
+                resourceToUri(resources, R.drawable.ic_star_white_24)), null));
+
         return mediaItems;
     }
 
@@ -282,5 +396,50 @@ public class RadioDroidBrowser {
         }
 
         return mediaId.substring(separatorIdx + 1);
+    }
+
+    /**
+     * Encodes a value so that it can be used in a url.
+     */
+    static String encode(String value) {
+        try {
+            return java.net.URLEncoder.encode(value, java.nio.charset.StandardCharsets.UTF_8.name());
+        } catch (java.io.UnsupportedEncodingException e) {
+            return value;
+        }
+    }
+
+    /**
+     * A genre of the radio browser.
+     */
+    static class Genre {
+        final String name;
+        final int stationCount;
+
+        Genre(String name, int stationCount) {
+            this.name = name;
+            this.stationCount = stationCount;
+        }
+
+        /**
+         * Decodes the answer of the "json/tags" endpoint.
+         */
+        static List<Genre> decode(String json) {
+            List<Genre> genres = new ArrayList<>();
+            try {
+                org.json.JSONArray array = new org.json.JSONArray(json);
+                for (int i = 0; i < array.length(); i++) {
+                    org.json.JSONObject object = array.getJSONObject(i);
+                    String name = object.optString("name", "");
+                    if (name.isEmpty()) {
+                        continue;
+                    }
+                    genres.add(new Genre(name, object.optInt("stationcount", 0)));
+                }
+            } catch (Exception e) {
+                Log.e(TAG, "Could not decode the genres: " + e.getMessage());
+            }
+            return genres;
+        }
     }
 }

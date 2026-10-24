@@ -43,6 +43,7 @@ import net.programmierecke.radiodroid2.players.PlayerWrapper;
 import net.programmierecke.radiodroid2.recording.RecordableListener;
 import net.programmierecke.radiodroid2.station.live.ShoutcastInfo;
 import net.programmierecke.radiodroid2.station.live.StreamLiveInfo;
+import net.programmierecke.radiodroid2.station.live.metadata.Id3MetadataParser;
 import net.programmierecke.radiodroid2.utils.NetworkMonitor;
 
 import java.io.IOException;
@@ -378,9 +379,10 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
                     Log.d(TAG, "IcyInfo: " + icyInfo);
                     if (icyInfo.title != null) {
                         Map<String, String> rawMetadata = new HashMap<>() {{
-                            put("StreamTitle", icyInfo.title);
+                            put(StreamLiveInfo.KEY_STREAM_TITLE, icyInfo.title);
                         }};
-                        StreamLiveInfo streamLiveInfo = new StreamLiveInfo(rawMetadata);
+                        StreamLiveInfo streamLiveInfo = new StreamLiveInfo(rawMetadata,
+                                Utils.getMetadataSeparators(context));
                         onDataSourceStreamLiveInfo(streamLiveInfo);
                     }
                 } else if (entry instanceof IcyHeaders icyHeaders) {
@@ -388,9 +390,39 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
                     onDataSourceShoutcastInfo(new ShoutcastInfo(icyHeaders));
                 } else if (entry instanceof Id3Frame id3Frame) {
                     Log.d(TAG, "id3 metadata: " + id3Frame);
+                    onId3Metadata(metadata);
                 }
             }
         }
+    }
+
+    /**
+     * Reads the artist and the title from the ID3 tags of the stream.
+     *
+     * <p>Stations that send ID3 tags instead of the ICY metadata are the only
+     * source of metadata for a HLS stream, so the tags are used when they
+     * carry a title.
+     */
+    private void onId3Metadata(Metadata metadata) {
+        Map<String, String> id3 = Id3MetadataParser.parse(metadata);
+        String title = id3.get(Id3MetadataParser.KEY_TITLE);
+        if (title == null || title.isEmpty()) {
+            return;
+        }
+
+        String artist = id3.get(Id3MetadataParser.KEY_ARTIST);
+        if (artist == null) {
+            artist = "";
+        }
+
+        Map<String, String> rawMetadata = new HashMap<>();
+        rawMetadata.put(StreamLiveInfo.KEY_STREAM_TITLE, title);
+        if (!artist.isEmpty()) {
+            rawMetadata.put(Id3MetadataParser.KEY_ARTIST, artist);
+        }
+
+        StreamLiveInfo streamLiveInfo = StreamLiveInfo.fromArtistAndTitle(rawMetadata, artist, title);
+        onDataSourceStreamLiveInfo(streamLiveInfo);
     }
 
     @Override

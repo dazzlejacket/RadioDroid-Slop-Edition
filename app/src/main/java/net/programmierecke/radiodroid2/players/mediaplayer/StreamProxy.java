@@ -7,6 +7,8 @@ import androidx.annotation.NonNull;
 import net.programmierecke.radiodroid2.BuildConfig;
 import net.programmierecke.radiodroid2.station.live.ShoutcastInfo;
 import net.programmierecke.radiodroid2.station.live.StreamLiveInfo;
+import net.programmierecke.radiodroid2.station.live.TrackTitleSplitter;
+import net.programmierecke.radiodroid2.station.live.metadata.IcyMetadataParser;
 import net.programmierecke.radiodroid2.recording.Recordable;
 import net.programmierecke.radiodroid2.recording.RecordableListener;
 
@@ -21,6 +23,7 @@ import java.net.SocketTimeoutException;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
@@ -39,14 +42,21 @@ public class StreamProxy implements Recordable {
     private final StreamProxyListener callback;
     private RecordableListener recordableListener;
     private final String uri;
+    private final List<String> metadataSeparators;
     private final byte[] readBuffer = new byte[256 * 16];
     private volatile String localAddress = null;
     private boolean isStopped = false;
 
     public StreamProxy(OkHttpClient httpClient, String uri, StreamProxyListener callback) {
+        this(httpClient, uri, callback, TrackTitleSplitter.DEFAULT_SEPARATORS);
+    }
+
+    public StreamProxy(OkHttpClient httpClient, String uri, StreamProxyListener callback,
+                       List<String> metadataSeparators) {
         this.httpClient = httpClient;
         this.uri = uri;
         this.callback = callback;
+        this.metadataSeparators = metadataSeparators;
 
         createProxy();
     }
@@ -140,7 +150,7 @@ public class StreamProxy implements Recordable {
                     String s = new String(readBuffer, 0, metadataBytes, StandardCharsets.UTF_8);
                     if (BuildConfig.DEBUG) Log.d(TAG, "METADATA:" + s);
                     Map<String, String> rawMetadata = decodeShoutcastMetadata(s);
-                    StreamLiveInfo streamLiveInfo = new StreamLiveInfo(rawMetadata);
+                    StreamLiveInfo streamLiveInfo = new StreamLiveInfo(rawMetadata, metadataSeparators);
                     if (BuildConfig.DEBUG) Log.d(TAG, "META:" + streamLiveInfo.getTitle());
                     callback.onFoundLiveStreamInfo(streamLiveInfo);
                     break;
@@ -282,28 +292,10 @@ public class StreamProxy implements Recordable {
     }
 
     private Map<String, String> decodeShoutcastMetadata(String metadataStr) {
-        Map<String, String> metadata = new HashMap<>();
-
-        String[] kvs = metadataStr.split(";");
-
-        for (String kv : kvs) {
-            final int n = kv.indexOf('=');
-            if (n < 1) continue;
-
-            final boolean isString = n + 1 < kv.length()
-                    && kv.charAt(kv.length() - 1) == '\''
-                    && kv.charAt(n + 1) == '\'';
-
-            final String key = kv.substring(0, n);
-            final String val = isString ?
-                    kv.substring(n + 2, kv.length() - 1) :
-                    n + 1 < kv.length() ?
-                            kv.substring(n + 1) : "";
-
-            metadata.put(key, val);
-        }
-
-        return metadata;
+        // The block is padded with NUL characters, they have to be removed
+        // before the values are read, otherwise the title keeps the quotes
+        // and the padding.
+        return IcyMetadataParser.parse(metadataStr);
     }
 
     public String getLocalAddress() {

@@ -205,13 +205,293 @@ Transcript: [`build-logs/phase0-unit-tests-lint.log`](../../build-logs/phase0-un
 
 ## 2. Phase 1 — Android modernization
 
-*(filled in below as the phase completes)*
+### 2.1 Edge-to-edge and window insets
+
+* New `utils/EdgeToEdgeHelper` applies the system window insets to the app
+  bar, the drawer, the bottom navigation and the content. The padding
+  decisions are a pure function (`computePadding`) and are unit tested.
+* `android:fitsSystemWindows` was **removed** from `layout_main.xml`
+  (it was on the `AppBarLayout` and the `CollapsingToolbarLayout`). The app
+  bar got `android:background="?attr/colorPrimary"` instead, so the status bar
+  area keeps exactly the colour it had with the opaque status bar.
+* `ActivityMain.applyEdgeToEdge()` opts into the edge-to-edge window layout
+  explicitly with `WindowCompat.setDecorFitsSystemWindows(window, false)` and
+  chooses the system bar icon appearance per navigation mode:
+  * the app bar is always the dark primary colour → the status bar keeps light
+    icons;
+  * the bottom navigation has a dark background in both themes → light icons;
+  * in drawer mode the content is drawn behind the navigation bar, which is
+    transparent from Android 10 on → dark icons there, light icons before.
+
+### 2.2 Runtime notification permission
+
+* New `utils/NotificationPermissionHelper`.
+* `POST_NOTIFICATIONS` is requested through an
+  `ActivityResultContracts.RequestPermission` launcher **the first time a
+  station is played** (`PLAYER_SERVICE_STATE_CHANGE` → `isPlaying()`), and at
+  most once per installation (a `notification_permission_asked` flag). The
+  system suppresses the dialog after two refusals.
+* Before this change the permission was declared in the manifest but never
+  requested, so on Android 13+ the playback notification was silently never
+  shown.
+
+### 2.3 Audio focus and foreground service
+
+* `AudioManager.requestAudioFocus(listener, streamType, durationHint)` →
+  `AudioFocusRequest` with `AudioAttributes(USAGE_MEDIA, CONTENT_TYPE_MUSIC)`
+  on API 26+, with `setWillPauseWhenDucked(false)` because the app handles the
+  ducking itself. The legacy call is kept for API 23–25.
+* The focus change is mapped by the new `utils/AudioFocusHelper`. The previous
+  code returned early for non-local players, which ignored focus changes
+  completely in some cases.
+* `PlayerService` no longer extends the deprecated `JobIntentService`; it is a
+  plain `Service` now.
+  * The manifest no longer sets `android:permission="android.permission.BIND_JOB_SERVICE"`
+    on the service. That permission made the `android.media.browse.MediaBrowserService`
+    intent filter unusable (no system or third-party app can hold it), so the
+    broken action was removed as well.
+  * `onStartCommand` returns `START_STICKY`, which is what `JobIntentService`
+    returned before.
+  * `onDestroy` now calls `super.onDestroy()`.
+* The runtime registered receivers (headset plug, becoming noisy) declare
+  `RECEIVER_NOT_EXPORTED` on API 33+, as required since Android 14. The
+  three-argument `registerReceiver` needs API 26, the flag constant needs
+  API 33 — both are handled by `PlayerService.registerReceiverCompat`.
+
+### 2.4 Deprecated APIs
+
+| Deprecated API | Replacement |
+|----------------|-------------|
+| `JobIntentService` | plain `Service` |
+| `CONNECTIVITY_ACTION` broadcast | `ConnectivityManager.NetworkCallback` (new `utils/NetworkMonitor`) |
+| `CONNECTIVITY_ACTION` in `ConnectivityChecker` | dead legacy branch removed (minSdk 23 always uses the callback) |
+| `startActivityForResult` / `onActivityResult` | `ActivityResultContracts.StartActivityForResult` in `ActivityMain` |
+| `requestPermissions` / `onRequestPermissionsResult` | `ActivityResultContracts.RequestPermission` (`ActivityMain`), `RequestMultiplePermissions` (`FragmentPlayerFull`) |
+| `Activity.onBackPressed()` | `getOnBackPressedDispatcher().onBackPressed()` (`FragmentSettings`) |
+| `SharedPreferences.Editor.commit()` | `apply()` (`StationSaveManager`, `FragmentSettings`) |
+
+`StationSaveManager.Save()` additionally moved off the UI thread: the JSON
+serialisation and the disk write now happen on a single background thread
+(`Executors.newSingleThreadExecutor`), so the favourites list is no longer
+serialised and committed on the main thread. A single thread keeps the writes
+in order, so a slower write can never overwrite a newer one.
+
+`AsyncTask` was **not** removed: ~15 call sites remain and replacing them is a
+large refactor with a real regression risk and no user visible benefit. The new
+code in this workspace does not introduce any.
+
+### 2.5 Preserved
+
+Playback, recording, alarms, timers, favourites, themes and shortcuts are
+untouched. `ExoPlayerWrapper`, `RingBufferDataSource` and the rewind buffer keep
+their structure. The alarm path (`RadioAlarmManager` → explicit
+`Intent(context, AlarmReceiver.class)` → `PlayerService`) was verified before
+the `AlarmReceiver` flag was changed.
+
+### 2.6 Phase 1 test + lint result
+
+```
+$ gradlew --no-daemon :app:assembleFreeDebug :app:assemblePlayDebug \
+      :app:testFreeDebugUnitTest :app:lintFreeDebug
+BUILD SUCCESSFUL in 59s
+```
+
+| Suite | Tests | Failures | Errors |
+|-------|-------|----------|--------|
+| `IcyDataSourceTest` | 4 | 0 | 0 |
+| `UtilsTest` | 1 | 0 | 0 |
+| `AudioFocusHelperTest` | 6 | 0 | 0 |
+| `EdgeToEdgeHelperTest` | 5 | 0 | 0 |
+| `NotificationPermissionHelperTest` | 3 | 0 | 0 |
+| `LfmMetadataSearcherTest` | 3 | 0 | 0 |
+| `DataRadioStationSerializationTest` | 3 | 0 | 0 |
+| **Total** | **25** | **0** | **0** |
+
+Lint: **0 errors**, 843 warnings, 1 hint.
 
 ---
 
 ## 3. Phase 2 — Metadata + Android Auto
 
-*(filled in below as the phase completes)*
+### 3.1 ICY, ID3 and HLS metadata
+
+* **ICY** — new `station/live/metadata/IcyMetadataParser` replaces the ad-hoc
+  parsing in `StreamProxy`. It removes the NUL padding of the block (which
+  previously ended up inside the last value, together with the quotes), handles
+  quoted, unquoted and unterminated values and ignores broken entries.
+* **ID3** — new `station/live/metadata/Id3MetadataParser`. Before this change
+  the ID3 frames of a stream were only logged (`Log.d(TAG, "id3 metadata: ")`)
+  and thrown away. The parser now reads `TIT2` (title), `TPE1` (artist),
+  `TPE2` (album artist, used as a fallback) and `TXXX` frames with the
+  description `artist` / `title`.
+* **HLS** — the ID3 tags of the HLS segments arrive through the same
+  `ExoPlayerWrapper.onMetadata` callback and are therefore covered by the ID3
+  reader. The `IcyDataSource` still skips the ICY metadata blocks only for
+  the `application/vnd.apple.mpegurl` / `application/x-mpegurl` content types,
+  so the HLS segments are passed through unchanged.
+* `StreamLiveInfo` now normalises the title (NUL padding removed, repeated
+  whitespace collapsed) and supports metadata that carries the artist and the
+  title separately.
+
+### 3.2 Artist / title splitting
+
+New `station/live/TrackTitleSplitter` (no Android dependency, fully unit
+tested):
+
+* The title is split at the **first** configured separator.
+* The separators are configurable with the new preference
+  `settings_metadata_separators` (a semicolon separated list, default ` - `).
+* **No wrong guesses**: when the title does not contain a separator, the whole
+  title is the track and the artist stays **empty**. Before this change
+  `getArtist()` returned the whole title, which produced "Title - Title" in the
+  notification and scrobbled the title as the artist.
+* A separator at the start or at the end of the title does not split.
+* A part that consists only of digits and punctuation (`12.`) is not reported
+  as an artist.
+
+### 3.3 Notification text
+
+`PlayerService.updateNotification(PlayState.Playing)`:
+
+* **main text**: `Track Title - Artist` (`TrackTitleSplitter.formatTrackAndArtist`),
+  or just the track when the station sends no artist;
+* **secondary text**: the station name.
+
+### 3.4 MediaSession title and artist
+
+The metadata of the session is built with the **Media3 model**
+(`androidx.media3.common.MediaMetadata`) in the new
+`service/MediaMetadataFactory` and then handed to the AndroidX media session:
+
+* `METADATA_KEY_TITLE` = the track,
+* `METADATA_KEY_ARTIST` = the artist (**empty when the station sends none**),
+* `METADATA_KEY_ALBUM` = the station name.
+
+Before this change the artist fell back to the station name and the title was
+empty when no track information was available.
+
+### 3.5 Media3 session / library service — what was possible and what was not
+
+**Delivered:** the *data model* of the session and of the browse tree is now
+the Media3 model.
+
+* `service/MediaMetadataFactory` builds an `androidx.media3.common.MediaMetadata`
+  and converts it into the metadata of the AndroidX session.
+* `service/BrowserItemFactory` builds the items of the browse tree as
+  `androidx.media3.common.MediaItem` (with `isBrowsable` / `isPlayable`,
+  title, subtitle and artwork) and converts them into the items of the
+  AndroidX media browser.
+
+**Not delivered — the session class itself.** The `MediaSessionCompat` of
+`PlayerService` and the `MediaBrowserServiceCompat` of the browse service were
+**not** replaced by Media3's `MediaSession` / `MediaLibraryService`. The
+reasons were verified against the Media3 1.11.0 artifacts:
+
+1. **Media3's session is player centric.**
+   `androidx.media3.session.MediaSession.Builder` has exactly one constructor,
+   `Builder(Context, androidx.media3.common.Player)`, and `build()` requires a
+   player. RadioDroid's player abstraction (`players/RadioPlayer`) has three
+   different back-ends (the ExoPlayer wrapper, the `MediaPlayer` wrapper and
+   the SHOUTcast proxy) and is **not** a Media3 `Player`. Turning it into one
+   means re-implementing the `Player` interface over `RadioPlayer`, which is a
+   rewrite of the playback engine — explicitly forbidden by the task brief
+   ("Don't rewrite playback engine").
+2. **There is no bridge from the Media3 model to the AndroidX session model.**
+   `androidx.media3.session.LegacyConversions` only converts between Media3's
+   own `androidx.media3.session.legacy.*` types, not to
+   `androidx.media.media.session.MediaMetadataCompat`, which is what the app's
+   session uses.
+3. **A second session would be a visible regression.** The browse service
+   deliberately publishes the *player service's* session token
+   (`setSessionToken(playerService.getMediaSessionToken())`), so that the car
+   head unit controls the same session as the phone and only **one** media
+   card exists. Giving the browse service its own Media3 session would
+   publish a second one.
+4. **The paths that would have to change are the ones that must be preserved.**
+   The notification, the media buttons, the Bluetooth controls and the
+   background playback all go through the current session. They cannot be
+   device-verified in this environment.
+
+The `androidx.media3:media3-session` dependency was therefore **not** added:
+without a Media3 `Player` none of its session classes can be used, so the
+dependency would be dead weight. The model migration above is the part that
+can be done now and that a later migration can build on.
+
+### 3.6 Android Auto
+
+The browse tree of the Android Auto client now has four entries:
+
+| Node | Content | Source |
+|------|---------|--------|
+| Favorites | the favourites of the user | `FavouriteManager` |
+| History | the played stations | `HistoryManager` |
+| Top Stations | the 50 stations with the most votes | `json/stations/topvote/50` |
+| Genres | the 50 genres with the most stations | `json/tags` |
+
+Selecting a genre loads its 50 most popular stations
+(`json/stations?tag=<genre>&limit=50&order=clickcount&reverse=true`).
+
+Search:
+
+* `RadioDroidBrowserService.onSearch` answers a browse search with the
+  matching stations of the radio browser
+  (`json/stations/search?name=<query>&limit=50`).
+* The voice search of the car was already answered by
+  `MediaSessionCallback.onPlayFromSearch` (favourites → history → fallback
+  stations) and is unchanged.
+
+The endpoints were verified against the live API before they were used:
+
+```
+$ curl https://all.api.radio-browser.info/json/stations/topvote/3     → 200
+$ curl https://all.api.radio-browser.info/json/tags                    → 200
+$ curl https://all.api.radio-browser.info/json/stations?tag=pop&limit=2 → 200
+$ curl https://all.api.radio-browser.info/json/stations/search?name=bbc&limit=2 → 200
+```
+
+The network requests of the browse tree now run on a background thread
+(`Executors.newSingleThreadExecutor` + a main thread `Handler`), the result is
+detached, and the icons are still loaded by Glide on the main thread. The
+`AsyncTask` that was used for this was removed. The fallback icon is now read
+from the app resources (`Resources.getSystem()` does not contain the app's
+drawables and threw).
+
+### 3.7 Preserved
+
+The Bluetooth controls, the media buttons and the background playback are
+untouched: the `MediaButtonReceiver`, the `FOREGROUND_SERVICE_MEDIA_PLAYBACK`
+foreground service type and the `START_STICKY` restart behaviour of the
+service stay as they were.
+
+### 3.8 Phase 2 test + lint result
+
+```
+$ gradlew --no-daemon :app:assembleFreeDebug :app:assemblePlayDebug \
+      :app:testFreeDebugUnitTest :app:lintFreeDebug
+BUILD SUCCESSFUL in 59s
+```
+
+| Suite | Tests | Failures | Errors |
+|-------|-------|----------|--------|
+| `IcyDataSourceTest` | 4 | 0 | 0 |
+| `UtilsTest` | 1 | 0 | 0 |
+| `AudioFocusHelperTest` | 6 | 0 | 0 |
+| `EdgeToEdgeHelperTest` | 5 | 0 | 0 |
+| `NotificationPermissionHelperTest` | 3 | 0 | 0 |
+| `LfmMetadataSearcherTest` | 3 | 0 | 0 |
+| `DataRadioStationSerializationTest` | 3 | 0 | 0 |
+| `TrackTitleSplitterTest` | 11 | 0 | 0 |
+| `IcyMetadataParserTest` | 6 | 0 | 0 |
+| `Id3MetadataParserTest` | 5 | 0 | 0 |
+| `MediaMetadataFactoryTest` | 3 | 0 | 0 |
+| `BrowserItemFactoryTest` | 3 | 0 | 0 |
+| **Total** | **53** | **0** | **0** |
+
+Lint: **0 errors**, 843 warnings, 1 hint.
+
+Two lint errors were found and fixed during this phase: `Map.putIfAbsent` and
+`List.sort` need API 24 while the app supports API 23 — they were replaced with
+API 23 compatible code.
 
 ---
 
@@ -231,6 +511,11 @@ Transcript: [`build-logs/phase0-unit-tests-lint.log`](../../build-logs/phase0-un
   phase; `vendor/xueshi86-port/` is reserved for them.
 * **The playback engine was not rewritten.** `ExoPlayerWrapper` and the ring
   buffer keep their existing structure.
+* **The MediaSession class was not migrated to Media3's `MediaSession`.** Only
+  the data model was — see § 3.5 for the verified reasons.
+* **`AsyncTask` was not removed.** ~15 call sites remain; see § 2.4.
 * **No device-level confirmation of the Phase 1 / Phase 2 UI changes**
-  (edge-to-edge, notification permission prompt, MediaSession metadata). Those
-  are backed by unit tests and by the build, not by a device run.
+  (edge-to-edge, notification permission prompt, notification text, MediaSession
+  metadata, Android Auto tree). Those are backed by unit tests and by the
+  build, not by a device run. In particular the Android Auto tree was not
+  exercised on a head unit.

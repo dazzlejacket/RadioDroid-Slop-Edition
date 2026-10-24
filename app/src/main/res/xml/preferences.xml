@@ -183,6 +183,12 @@
         <Preference
             android:key="equalizer"
             android:title="@string/settings_equalizer" />
+
+        <androidx.preference.EditTextPreference
+            android:defaultValue=" - "
+            android:key="settings_metadata_separators"
+            android:summary="@string/settings_metadata_separators_desc"
+            android:title="@string/settings_metadata_separators" />
     </PreferenceScreen>
 
     <PreferenceScreen android:title="@string/settings_alarm"

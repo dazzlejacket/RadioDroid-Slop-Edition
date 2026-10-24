@@ -68,7 +68,8 @@ public class MediaPlayerWrapper implements PlayerWrapper, StreamProxyListener {
                 stopProxy();
             }
 
-            proxy = new StreamProxy(httpClient, streamUrl, MediaPlayerWrapper.this);
+            proxy = new StreamProxy(httpClient, streamUrl, MediaPlayerWrapper.this,
+                    Utils.getMetadataSeparators(context));
         } else {
             stopProxy();
             onStreamCreated(streamUrl);

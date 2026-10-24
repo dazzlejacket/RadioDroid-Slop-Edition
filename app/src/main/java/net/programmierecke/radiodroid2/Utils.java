@@ -38,6 +38,7 @@ import net.programmierecke.radiodroid2.players.selector.PlayerType;
 import net.programmierecke.radiodroid2.service.ConnectivityChecker;
 import net.programmierecke.radiodroid2.service.PlayerServiceUtil;
 import net.programmierecke.radiodroid2.station.DataRadioStation;
+import net.programmierecke.radiodroid2.station.live.TrackTitleSplitter;
 
 import net.programmierecke.radiodroid2.proxy.ProxySettings;
 import net.programmierecke.radiodroid2.utils.Tls12SocketFactory;
@@ -447,6 +448,17 @@ public class Utils {
 
     public static boolean isDarkTheme(final Context context) {
         return getThemeResId(context) == R.style.MyMaterialTheme_Dark;
+    }
+
+    /**
+     * The separators that are used to split the title of the current track
+     * into the artist and the track name.
+     */
+    public static List<String> getMetadataSeparators(final Context context) {
+        SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(context);
+        String configured = sharedPref.getString("settings_metadata_separators",
+                TrackTitleSplitter.DEFAULT_SEPARATOR);
+        return TrackTitleSplitter.parseSeparators(configured);
     }
 
     public static int getTimePickerThemeResId(final Context context) {

@@ -264,7 +264,8 @@ public class RadioPlayer implements PlayerWrapper.PlayListener, Recordable {
         args.put("station", Utils.sanitizeName(streamName));
 
         if (lastLiveInfo != null) {
-            args.put("artist", Utils.sanitizeName(lastLiveInfo.getArtist()));
+            String artist = lastLiveInfo.getArtist();
+            args.put("artist", artist.isEmpty() ? "-" : Utils.sanitizeName(artist));
             args.put("track", Utils.sanitizeName(lastLiveInfo.getTrack()));
         } else {
             args.put("artist", "-");

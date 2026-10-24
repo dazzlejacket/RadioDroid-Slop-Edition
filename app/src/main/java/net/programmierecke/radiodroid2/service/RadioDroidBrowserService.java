@@ -104,4 +104,10 @@ public class RadioDroidBrowserService extends MediaBrowserServiceCompat {
     public void onLoadChildren(@NonNull String parentId, @NonNull Result<List<MediaBrowserCompat.MediaItem>> result) {
         radioDroidBrowser.onLoadChildren(parentId, result);
     }
+
+    @Override
+    public void onSearch(@NonNull String query, @Nullable Bundle extras,
+                          @NonNull Result<List<MediaBrowserCompat.MediaItem>> result) {
+        radioDroidBrowser.onSearch(query, extras, result);
+    }
 }
