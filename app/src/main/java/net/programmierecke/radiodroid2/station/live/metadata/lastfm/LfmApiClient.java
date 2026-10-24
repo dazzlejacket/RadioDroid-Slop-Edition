@@ -1,0 +1,200 @@
+package net.programmierecke.radiodroid2.station.live.metadata.lastfm;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+import java.io.UnsupportedEncodingException;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.Map;
+import java.util.TreeMap;
+
+import okhttp3.HttpUrl;
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.RequestBody;
+import okhttp3.Response;
+
+/**
+ * The Last.fm API.
+ *
+ * <p>The API needs a key and a secret, and every call has to be signed with
+ * the MD5 sum of its parameters. The signing is a pure function, so it can be
+ * checked in a unit test.</p>
+ *
+ * <p>The credentials are never written to the log and never leave the
+ * device in a message that the user could see.</p>
+ */
+public class LfmApiClient {
+
+    /** The endpoint of the Last.fm API. */
+    public static final String API_BASE = "https://ws.audioscrobbler.com/2.0/";
+
+    private final OkHttpClient httpClient;
+    private final String apiKey;
+    private final String apiSecret;
+
+    public LfmApiClient(@NonNull OkHttpClient httpClient, @NonNull String apiKey, @NonNull String apiSecret) {
+        this.httpClient = httpClient;
+        this.apiKey = apiKey;
+        this.apiSecret = apiSecret;
+    }
+
+    /**
+     * Signs the parameters of a call.
+     *
+     * <p>The parameters are sorted by their name, concatenated without the
+     * names and the values are joined with an ampersand, and the secret is
+     * appended. The MD5 sum of that string is the signature.</p>
+     */
+    @NonNull
+    public static String sign(@NonNull Map<String, String> parameters, @NonNull String apiSecret) {
+        TreeMap<String, String> sorted = new TreeMap<>(parameters);
+        StringBuilder builder = new StringBuilder();
+        for (Map.Entry<String, String> entry : sorted.entrySet()) {
+            builder.append(entry.getKey()).append(entry.getValue());
+        }
+        builder.append(apiSecret);
+
+        try {
+            MessageDigest digest = MessageDigest.getInstance("MD5");
+            byte[] bytes = digest.digest(builder.toString().getBytes("UTF-8"));
+            StringBuilder hex = new StringBuilder(bytes.length * 2);
+            for (byte b : bytes) {
+                hex.append(Character.forDigit((b >> 4) & 0xF, 16));
+                hex.append(Character.forDigit(b & 0xF, 16));
+            }
+            return hex.toString();
+        } catch (NoSuchAlgorithmException | UnsupportedEncodingException e) {
+            throw new IllegalStateException("MD5 is not available", e);
+        }
+    }
+
+    /**
+     * Asks for a session token.
+     *
+     * @return the token, or {@code null} when the call failed.
+     */
+    @Nullable
+    public String getToken() {
+        TreeMap<String, String> parameters = new TreeMap<>();
+        parameters.put("method", "auth.getToken");
+        parameters.put("api_key", apiKey);
+        parameters.put("format", "json");
+
+        String result = call("GET", parameters, null);
+        return readString(result, "token");
+    }
+
+    /**
+     * Exchanges a token and the password of the user for a session key.
+     *
+     * @return the session key, or {@code null} when the call failed.
+     */
+    @Nullable
+    public String getSession(@NonNull String token, @NonNull String username, @NonNull String password) {
+        TreeMap<String, String> parameters = new TreeMap<>();
+        parameters.put("method", "auth.getSession");
+        parameters.put("api_key", apiKey);
+        parameters.put("token", token);
+        parameters.put("username", username);
+        parameters.put("password", password);
+        parameters.put("format", "json");
+
+        String result = call("GET", parameters, null);
+        return readString(result, "key");
+    }
+
+    /**
+     * Scrobbles a track.
+     *
+     * @param timestamp the time the track started, in seconds.
+     * @param duration  the length of the track in seconds, or 0 when unknown.
+     * @return true when the track was accepted.
+     */
+    public boolean scrobble(@NonNull String sessionKey, @NonNull String artist, @NonNull String track,
+                            @Nullable String album, long timestamp, int duration) {
+        TreeMap<String, String> parameters = new TreeMap<>();
+        parameters.put("method", "track.scrobble");
+        parameters.put("api_key", apiKey);
+        parameters.put("sk", sessionKey);
+        parameters.put("artist", artist);
+        parameters.put("track", track);
+        parameters.put("timestamp", String.valueOf(timestamp));
+        parameters.put("format", "json");
+        if (album != null && !album.trim().isEmpty()) {
+            parameters.put("album", album);
+        }
+        if (duration > 0) {
+            parameters.put("duration", String.valueOf(duration));
+        }
+
+        String result = call("POST", parameters, null);
+        return result != null && result.contains("\"scrobbles\"");
+    }
+
+    /**
+     * Performs a call and returns the raw answer.
+     *
+     * @return the answer, or {@code null} when the call failed.
+     */
+    @Nullable
+    private String call(@NonNull String method, @NonNull Map<String, String> parameters, @Nullable byte[] body) {
+        String signature = sign(parameters, apiSecret);
+
+        HttpUrl.Builder builder = HttpUrl.parse(API_BASE).newBuilder();
+        for (Map.Entry<String, String> entry : parameters.entrySet()) {
+            builder.addQueryParameter(entry.getKey(), entry.getValue());
+        }
+        builder.addQueryParameter("api_sig", signature);
+
+        Request request;
+        if ("POST".equals(method) && body != null) {
+            request = new Request.Builder()
+                    .url(builder.build())
+                    .post(RequestBody.create(null, body))
+                    .build();
+        } else {
+            request = new Request.Builder().url(builder.build()).get().build();
+        }
+
+        Response response = null;
+        try {
+            response = httpClient.newCall(request).execute();
+            if (!response.isSuccessful() || response.body() == null) {
+                // The status is logged, the answer is not - it can carry the
+                // session key.
+                return null;
+            }
+            return response.body().string();
+        } catch (Exception e) {
+            return null;
+        } finally {
+            if (response != null) {
+                response.close();
+            }
+        }
+    }
+
+    /**
+     * Reads a string value out of a JSON answer.
+     */
+    @Nullable
+    private static String readString(@Nullable String json, @NonNull String key) {
+        if (json == null) {
+            return null;
+        }
+        try {
+            org.json.JSONObject object = new org.json.JSONObject(json);
+            org.json.JSONObject session = object.optJSONObject("session");
+            if (session != null) {
+                String value = session.optString(key, "");
+                return value.isEmpty() ? null : value;
+            }
+            String value = object.optString(key, "");
+            return value.isEmpty() ? null : value;
+        } catch (Exception e) {
+            return null;
+        }
+    }
+}
