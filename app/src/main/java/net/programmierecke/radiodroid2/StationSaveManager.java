@@ -39,6 +39,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Observable;
 import java.util.Vector;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 import info.debatty.java.stringsimilarity.Cosine;
 import okhttp3.OkHttpClient;
@@ -50,6 +52,17 @@ public class StationSaveManager extends Observable {
 
     Context context;
     List<DataRadioStation> listStations = new ArrayList<DataRadioStation>();
+
+    /**
+     * The station list is written from a single background thread. A single
+     * thread keeps the writes in order, so a slower write can never overwrite
+     * a newer one.
+     */
+    private final ExecutorService saveExecutor = Executors.newSingleThreadExecutor(runnable -> {
+        Thread thread = new Thread(runnable, "RadioDroidStationSave");
+        thread.setPriority(Thread.NORM_PRIORITY - 1);
+        return thread;
+    });
 
     protected StationStatusListener stationStatusListener;
 
@@ -336,19 +349,29 @@ public class StationSaveManager extends Observable {
     }
 
     void Save() {
-        JSONArray arr = new JSONArray();
-        for (DataRadioStation station : listStations) {
-            arr.put(station.toJson());
-        }
+        // The serialisation and the disk write are done on a background thread:
+        // the previous implementation did both on the calling (UI) thread and
+        // blocked the UI while the whole list was written to the disk.
+        final List<DataRadioStation> snapshot = new ArrayList<>(listStations);
 
-        SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(context);
-        SharedPreferences.Editor editor = sharedPref.edit();
-        String str = arr.toString();
-        if (BuildConfig.DEBUG) {
-            Log.d("SAVE", "wrote: " + str);
-        }
-        editor.putString(getSaveId(), str);
-        editor.commit();
+        saveExecutor.execute(() -> {
+            JSONArray arr = new JSONArray();
+            for (DataRadioStation station : snapshot) {
+                arr.put(station.toJson());
+            }
+
+            SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(context);
+            SharedPreferences.Editor editor = sharedPref.edit();
+            String str = arr.toString();
+            if (BuildConfig.DEBUG) {
+                Log.d("SAVE", "wrote: " + str);
+            }
+            editor.putString(getSaveId(), str);
+            // apply() updates the in memory value right away and writes the
+            // file in the background, so a read that follows immediately still
+            // sees the new value.
+            editor.apply();
+        });
     }
 
     public static String getSaveDir() {

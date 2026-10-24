@@ -1,12 +1,8 @@
 package net.programmierecke.radiodroid2.players.exoplayer;
 
 
-import android.content.BroadcastReceiver;
 import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
 import android.content.SharedPreferences;
-import android.net.ConnectivityManager;
 import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
@@ -47,6 +43,7 @@ import net.programmierecke.radiodroid2.players.PlayerWrapper;
 import net.programmierecke.radiodroid2.recording.RecordableListener;
 import net.programmierecke.radiodroid2.station.live.ShoutcastInfo;
 import net.programmierecke.radiodroid2.station.live.StreamLiveInfo;
+import net.programmierecke.radiodroid2.utils.NetworkMonitor;
 
 import java.io.IOException;
 import java.util.HashMap;
@@ -95,9 +92,11 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
 
     private Runnable fullStopTask;
 
-    private final BroadcastReceiver networkChangedReceiver = new BroadcastReceiver() {
+    private final NetworkMonitor networkMonitor = new NetworkMonitor();
+
+    private final NetworkMonitor.Callback networkCallback = new NetworkMonitor.Callback() {
         @Override
-        public void onReceive(Context context, Intent intent) {
+        public void onNetworkAvailable() {
             if (fullStopTask != null && player != null && audioSource != null && Utils.hasAnyConnection(context)) {
                 Log.i(TAG, "Regained connection. Resuming playback.");
 
@@ -109,6 +108,7 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
             }
         }
     };
+
 
     @Override
     public void playRemote(@NonNull OkHttpClient httpClient, @NonNull String streamUrl, @NonNull Context context, boolean isAlarm) {
@@ -185,7 +185,7 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
 
         player.setPlayWhenReady(true);
 
-        context.registerReceiver(networkChangedReceiver, new IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION));
+        networkMonitor.register(context, networkCallback);
 
         // State changed will be called when audio session id is available.
     }
@@ -225,9 +225,9 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
         Log.i(TAG, "Pause. Stopping exoplayer.");
 
         cancelStopTask();
+        networkMonitor.unregister(context);
 
         if (player != null) {
-            context.unregisterReceiver(networkChangedReceiver);
             player.stop();
             player.release();
             player = null;
@@ -240,9 +240,9 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
         Log.i(TAG, "Stopping exoplayer.");
 
         cancelStopTask();
+        networkMonitor.unregister(context);
 
         if (player != null) {
-            context.unregisterReceiver(networkChangedReceiver);
             player.stop();
             player.release();
             player = null;

@@ -245,6 +245,9 @@ dependencies {
     testRuntimeOnly 'org.junit.vintage:junit-vintage-engine:5.13.3'
     // Required on the test runtime classpath by Gradle 9's useJUnitPlatform().
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.13.3'
+    // The android.jar used for unit tests only contains stubs for org.json.
+    // The real implementation makes the station serialiser testable.
+    testImplementation 'org.json:json:20250107'
 
     // Espresso 3.6 calls org.hamcrest.core.AllOf.allOf(Matcher, Matcher), which only
     // exists in Hamcrest 2.x. androidx.test artifacts drag in the legacy

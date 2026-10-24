@@ -44,31 +44,31 @@ This file mirrors the phase tracker of `validation/radiodroid-audit/ROADMAP.md`
 
 | # | Item | State | Evidence |
 |---|------|-------|----------|
-| 1.1 | Edge-to-edge / window insets corrected | Pending | — |
-| 1.2 | `POST_NOTIFICATIONS` requested at runtime | Pending | — |
-| 1.3 | Modern audio focus (`AudioFocusRequest`) + foreground media service | Pending | — |
-| 1.4 | Deprecated APIs repaired (`JobIntentService`, `onBackPressed`, `CONNECTIVITY_ACTION`, `requestPermissions`, sync `commit()`) | Pending | — |
-| 1.5 | Playback, recording, alarms, timers, favourites, themes, shortcuts preserved | Pending | — |
-| 1.6 | Existing Media3 playback + ring buffer preserved | Pending | — |
-| 1.7 | Regression tests added | Pending | — |
+| 1.1 | Edge-to-edge / window insets corrected | **Done** | `EdgeToEdgeHelper`, `ActivityMain.applyEdgeToEdge()`, `layout_main.xml` (no more `fitsSystemWindows`) |
+| 1.2 | `POST_NOTIFICATIONS` requested at runtime | **Done** | `NotificationPermissionHelper`, requested on the first playback |
+| 1.3 | Modern audio focus (`AudioFocusRequest`) + foreground media service | **Done** | `PlayerService.acquireAudioFocus()`, `AudioFocusHelper` |
+| 1.4 | Deprecated APIs repaired (`JobIntentService`, `onBackPressed`, `CONNECTIVITY_ACTION`, `requestPermissions`, `startActivityForResult`, sync `commit()`) | **Done** | `RESULTS.md` § Phase 1 |
+| 1.5 | Playback, recording, alarms, timers, favourites, themes, shortcuts preserved | **Done** | no feature removed; `AsyncTask` left in place on purpose |
+| 1.6 | Existing Media3 playback + ring buffer preserved | **Done** | `ExoPlayerWrapper` / `RingBufferDataSource` untouched |
+| 1.7 | Regression tests added | **Done** | 25 unit tests, all green (was 5) |
 
 **Milestone:** `0.88.0` — visually correct on API 35–37, no deprecated-API
 warnings, no ANR on favourites write.
 
 ---
 
-## Phase 2 — Metadata & notification quality ⏳ NOT STARTED
+## Phase 2 — Metadata & notification quality ⏳ IN PROGRESS
 
 **Depends on:** Phase 1 · **Risk**: Medium · **Effort**: Medium
 
 | # | Item | State | Evidence |
 |---|------|-------|----------|
-| 2.1 | ICY, ID3 and HLS metadata parsed correctly | Pending | — |
-| 2.2 | Robust configurable artist/title splitting (no wrong guesses) | Pending | — |
-| 2.3 | Notification main text `Track Title - Artist`, secondary text = station name | Pending | — |
-| 2.4 | MediaSession `TITLE` and `ARTIST` separate (Pano Scrobbler) | Pending | — |
-| 2.5 | Legacy MediaSession migrated to Media3 session/library service where practical | Pending | — |
-| 2.6 | Android Auto: Favourites, History, Genres, Top Stations, search where supported | Pending | — |
+| 2.1 | ICY, ID3 and HLS metadata parsed correctly | In progress | — |
+| 2.2 | Robust configurable artist/title splitting (no wrong guesses) | In progress | — |
+| 2.3 | Notification main text `Track Title - Artist`, secondary text = station name | In progress | — |
+| 2.4 | MediaSession `TITLE` and `ARTIST` separate (Pano Scrobbler) | In progress | — |
+| 2.5 | Legacy MediaSession migrated to Media3 session/library service where practical | In progress | — |
+| 2.6 | Android Auto: Favourites, History, Genres, Top Stations, search where supported | In progress | — |
 | 2.7 | Bluetooth controls + background playback preserved | Pending | — |
 
 **Milestone:** `0.89.0` — the lock screen, the car head unit and a Bluetooth

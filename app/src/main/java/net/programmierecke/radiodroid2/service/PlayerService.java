@@ -8,6 +8,7 @@ import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
+import android.app.Service;
 import android.bluetooth.BluetoothA2dp;
 import android.bluetooth.BluetoothHeadset;
 import android.content.BroadcastReceiver;
@@ -19,6 +20,8 @@ import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
+import android.media.AudioAttributes;
+import android.media.AudioFocusRequest;
 import android.media.AudioManager;
 import android.media.ToneGenerator;
 import android.media.audiofx.AudioEffect;
@@ -33,7 +36,6 @@ import android.os.RemoteException;
 import android.support.v4.media.MediaMetadataCompat;
 
 import androidx.annotation.NonNull;
-import androidx.core.app.JobIntentService;
 import androidx.media.app.NotificationCompat.MediaStyle;
 import androidx.media.session.MediaButtonReceiver;
 
@@ -74,11 +76,12 @@ import net.programmierecke.radiodroid2.station.live.StreamLiveInfo;
 import net.programmierecke.radiodroid2.players.RadioPlayer;
 import net.programmierecke.radiodroid2.recording.RecordingsManager;
 import net.programmierecke.radiodroid2.recording.RunningRecordingInfo;
+import net.programmierecke.radiodroid2.utils.AudioFocusHelper;
 
 import static android.content.Intent.ACTION_MEDIA_BUTTON;
 
 @UnstableApi
-public class PlayerService extends JobIntentService implements RadioPlayer.PlayerListener {
+public class PlayerService extends Service implements RadioPlayer.PlayerListener {
     protected static final int NOTIFY_ID = 1;
     private static final String NOTIFICATION_CHANNEL_ID = "default";
 
@@ -132,6 +135,7 @@ public class PlayerService extends JobIntentService implements RadioPlayer.Playe
     private RadioPlayer radioPlayer;
 
     private AudioManager audioManager;
+    private AudioFocusRequest audioFocusRequest;
     private MediaSessionCompat mediaSession;
     private PowerManager powerManager;
     private PowerManager.WakeLock wakeLock;
@@ -378,42 +382,47 @@ public class PlayerService extends JobIntentService implements RadioPlayer.Playe
     private final AudioManager.OnAudioFocusChangeListener afChangeListener =
             new AudioManager.OnAudioFocusChangeListener() {
                 public void onAudioFocusChange(int focusChange) {
-                    if (!radioPlayer.isLocal()) {
-                        return;
-                    }
+                    // The focus is handled for every local player. The previous
+                    // implementation skipped the handling completely for
+                    // non-local players, which left the playback running when
+                    // another app took the focus.
+                    AudioFocusHelper.FocusAction action = AudioFocusHelper.actionFor(focusChange,
+                            pauseReason == PauseReason.FOCUS_LOSS_TRANSIENT);
 
-                    switch (focusChange) {
-                        case AudioManager.AUDIOFOCUS_GAIN:
+                    switch (action) {
+                        case RESUME:
+                            if (BuildConfig.DEBUG) Log.d(TAG, "audio focus gain, resuming");
+
+                            enableMediaSession();
+                            resume();
+                            break;
+                        case RESTORE_VOLUME:
                             if (BuildConfig.DEBUG) Log.d(TAG, "audio focus gain");
-
-                            if (pauseReason == PauseReason.FOCUS_LOSS_TRANSIENT) {
-                                enableMediaSession();
-                                resume();
-                            }
 
                             radioPlayer.setVolume(FULL_VOLUME);
                             break;
-                        case AudioManager.AUDIOFOCUS_LOSS:
+                        case PAUSE:
                             if (BuildConfig.DEBUG) Log.d(TAG, "audio focus loss");
 
                             if (radioPlayer.isPlaying()) {
                                 pause(PauseReason.FOCUS_LOSS);
                             }
-
                             break;
-                        case AudioManager.AUDIOFOCUS_LOSS_TRANSIENT:
+                        case PAUSE_TRANSIENT:
                             if (BuildConfig.DEBUG) Log.d(TAG, "audio focus loss transient");
 
                             if (radioPlayer.isPlaying()) {
                                 pause(PauseReason.FOCUS_LOSS_TRANSIENT);
                             }
-
                             break;
-                        case AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK:
+                        case DUCK:
                             if (BuildConfig.DEBUG)
                                 Log.d(TAG, "audio focus loss transient can duck");
 
                             radioPlayer.setVolume(DUCK_VOLUME);
+                            break;
+                        case NONE:
+                        default:
                             break;
                     }
                 }
@@ -505,7 +514,7 @@ public class PlayerService extends JobIntentService implements RadioPlayer.Playe
         headsetConnectionFilter.addAction(BluetoothHeadset.ACTION_CONNECTION_STATE_CHANGED);
         headsetConnectionFilter.addAction(BluetoothA2dp.ACTION_CONNECTION_STATE_CHANGED);
 
-        registerReceiver(headsetConnectionReceiver, headsetConnectionFilter);
+        registerReceiverCompat(headsetConnectionReceiver, headsetConnectionFilter);
 
         NotificationManager notificationManager = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -530,6 +539,8 @@ public class PlayerService extends JobIntentService implements RadioPlayer.Playe
         radioPlayer.destroy();
 
         unregisterReceiver(headsetConnectionReceiver);
+
+        super.onDestroy();
     }
 
     @Override
@@ -626,7 +637,10 @@ public class PlayerService extends JobIntentService implements RadioPlayer.Playe
             }
         }
 
-        return super.onStartCommand(intent, flags, startId);
+        // The service is restarted when the system kills it, which keeps the
+        // media session and the notification alive. This is the behaviour the
+        // service had while it was still based on JobIntentService.
+        return START_STICKY;
     }
 
     private void playWithoutWarnings(DataRadioStation station) {
@@ -861,7 +875,7 @@ public class PlayerService extends JobIntentService implements RadioPlayer.Playe
             if (BuildConfig.DEBUG) Log.d(TAG, "enabling media session.");
 
             IntentFilter becomingNoisyFilter = new IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY);
-            registerReceiver(becomingNoisyReceiver, becomingNoisyFilter);
+            registerReceiverCompat(becomingNoisyReceiver, becomingNoisyFilter);
 
             mediaSession.setActive(true);
 
@@ -880,14 +894,53 @@ public class PlayerService extends JobIntentService implements RadioPlayer.Playe
         }
     }
 
+    /**
+     * Registers a runtime broadcast receiver.
+     *
+     * <p>Since Android 14 (API 34) a context registered receiver has to declare
+     * whether it is exported. The receivers of this service only listen to
+     * protected system broadcasts, so they must not be exported. The
+     * {@code RECEIVER_NOT_EXPORTED} flag only exists from Android 13 on, the
+     * overload that takes the flags needs Android 8.
+     */
+    private void registerReceiverCompat(BroadcastReceiver receiver, IntentFilter filter) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED);
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            registerReceiver(receiver, filter, 0);
+        } else {
+            registerReceiver(receiver, filter);
+        }
+    }
+
     private int acquireAudioFocus() {
         if (BuildConfig.DEBUG) Log.d(TAG, "acquiring audio focus.");
 
-        int result = audioManager.requestAudioFocus(afChangeListener,
-                // Use the music stream.
-                AudioManager.STREAM_MUSIC,
-                // Request permanent focus.
-                AudioManager.AUDIOFOCUS_GAIN);
+        int result;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            // The AudioFocusRequest API is the modern way to request the focus.
+            // The attributes describe the content as media, so the system can
+            // apply the right routing and ducking behaviour.
+            if (audioFocusRequest == null) {
+                audioFocusRequest = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
+                        .setAudioAttributes(new AudioAttributes.Builder()
+                                .setUsage(AudioAttributes.USAGE_MEDIA)
+                                .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                                .build())
+                        // The app handles the ducking itself, see afChangeListener.
+                        .setWillPauseWhenDucked(false)
+                        .setOnAudioFocusChangeListener(afChangeListener)
+                        .build();
+            }
+            result = audioManager.requestAudioFocus(audioFocusRequest);
+        } else {
+            result = audioManager.requestAudioFocus(afChangeListener,
+                    // Use the music stream.
+                    AudioManager.STREAM_MUSIC,
+                    // Request permanent focus.
+                    AudioManager.AUDIOFOCUS_GAIN);
+        }
+
         if (result != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
             Log.e(TAG, "acquiring audio focus failed!");
             toastOnUi(R.string.error_grant_audiofocus);
@@ -899,7 +952,13 @@ public class PlayerService extends JobIntentService implements RadioPlayer.Playe
     private void releaseAudioFocus() {
         if (BuildConfig.DEBUG) Log.d(TAG, "releasing audio focus.");
 
-        audioManager.abandonAudioFocus(afChangeListener);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            if (audioFocusRequest != null) {
+                audioManager.abandonAudioFocusRequest(audioFocusRequest);
+            }
+        } else {
+            audioManager.abandonAudioFocus(afChangeListener);
+        }
     }
 
     void acquireWakeLockAndWifiLock() {
@@ -1394,10 +1453,5 @@ public class PlayerService extends JobIntentService implements RadioPlayer.Playe
                 }
             });
         }
-    }
-
-    @Override
-    protected void onHandleWork(@NonNull Intent intent) {
-        Log.d(TAG, "onHandleWork called with intent: " + intent);
     }
 }

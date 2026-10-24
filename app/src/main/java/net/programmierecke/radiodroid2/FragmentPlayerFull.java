@@ -26,6 +26,8 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.constraintlayout.widget.Group;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
@@ -99,6 +101,13 @@ public class FragmentPlayerFull extends Fragment {
 
     private RecordingsManager recordingsManager;
     private java.util.Observer recordingsObserver;
+
+    /**
+     * Launcher for the runtime permissions that are needed to record a stream.
+     */
+    private final ActivityResultLauncher<String[]> recordingPermissionLauncher =
+            registerForActivityResult(new ActivityResultContracts.RequestMultiplePermissions(),
+                    result -> onRecordingPermissionResult());
 
     private FavouriteManager favouriteManager;
     private final FavouritesObserver favouritesObserver = new FavouritesObserver();
@@ -385,7 +394,7 @@ public class FragmentPlayerFull extends Fragment {
                     if (recordingsManager.hasRecordingPermission()) {
                         PlayerServiceUtil.startRecording();
                     } else {
-                        requestPermissions(recordingsManager.getRequiredPermissions(), PERM_REQ_STORAGE_RECORD);
+                        recordingPermissionLauncher.launch(recordingsManager.getRequiredPermissions());
                     }
                 }
 
@@ -971,22 +980,20 @@ public class FragmentPlayerFull extends Fragment {
         }
     }
 
-    @Override
-    public void onRequestPermissionsResult(int requestCode,
-                                           @NonNull String[] permissions, @NonNull int[] grantResults) {
-        // If request is cancelled, the result arrays are empty.
-        if (requestCode == PERM_REQ_STORAGE_RECORD) {
-            if (recordingsManager.hasRecordingPermission()) {
-                storagePermissionsDenied = false;
-                PlayerServiceUtil.startRecording();
-            } else {
-                storagePermissionsDenied = true;
-                Toast toast = Toast.makeText(getActivity(), getResources().getString(R.string.error_record_needs_write), Toast.LENGTH_SHORT);
-                toast.show();
-            }
-
-            updatePlaybackButtons(PlayerServiceUtil.isPlaying(), PlayerServiceUtil.isRecording());
-            updateRecordings();
+    /**
+     * Handles the result of the runtime permission request for the recording.
+     */
+    private void onRecordingPermissionResult() {
+        if (recordingsManager.hasRecordingPermission()) {
+            storagePermissionsDenied = false;
+            PlayerServiceUtil.startRecording();
+        } else {
+            storagePermissionsDenied = true;
+            Toast toast = Toast.makeText(getActivity(), getResources().getString(R.string.error_record_needs_write), Toast.LENGTH_SHORT);
+            toast.show();
         }
+
+        updatePlaybackButtons(PlayerServiceUtil.isPlaying(), PlayerServiceUtil.isRecording());
+        updateRecordings();
     }
 }

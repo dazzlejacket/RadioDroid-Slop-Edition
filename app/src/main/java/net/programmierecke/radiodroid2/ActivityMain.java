@@ -2,6 +2,7 @@ package net.programmierecke.radiodroid2;
 
 import static net.programmierecke.radiodroid2.service.MediaSessionCallback.EXTRA_STATION_UUID;
 
+import android.Manifest;
 import android.app.TimePickerDialog;
 import android.app.UiModeManager;
 import android.content.BroadcastReceiver;
@@ -25,6 +26,7 @@ import android.view.KeyEvent;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.Window;
 import android.view.WindowInsets;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.SeekBar;
@@ -34,6 +36,8 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.activity.OnBackPressedCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
@@ -41,6 +45,8 @@ import androidx.appcompat.widget.SearchView;
 import androidx.appcompat.widget.Toolbar;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.core.view.GravityCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.Fragment;
@@ -75,6 +81,8 @@ import net.programmierecke.radiodroid2.service.PlayerService;
 import net.programmierecke.radiodroid2.service.PlayerServiceUtil;
 import net.programmierecke.radiodroid2.station.DataRadioStation;
 import net.programmierecke.radiodroid2.station.StationsFilter;
+import net.programmierecke.radiodroid2.utils.EdgeToEdgeHelper;
+import net.programmierecke.radiodroid2.utils.NotificationPermissionHelper;
 
 import java.io.File;
 import java.io.InputStream;
@@ -97,6 +105,12 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
 
     public static final int LAUNCH_EQUALIZER_REQUEST = 1;
 
+    /**
+     * Remembers that the notification permission was already requested, so the
+     * user is only asked once.
+     */
+    private static final String NOTIFICATION_PERMISSION_ASKED = "notification_permission_asked";
+
     public final static int MAX_DYNAMIC_LAUNCHER_SHORTCUTS = 4;
 
     public static final int FRAGMENT_FROM_BACKSTACK = 777;
@@ -106,9 +120,6 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
     public static final int PERM_REQ_STORAGE_FAV_SAVE = 1;
     public static final int PERM_REQ_STORAGE_FAV_LOAD = 2;
     private static final String TAG = "RadioDroid";
-    // Request code for creating a PDF document.
-    private static final int ACTION_SAVE_FILE = 1;
-    private static final int ACTION_LOAD_FILE = 2;
     private final String TAG_SEARCH_URL = "json/stations/bytagexact";
     private final String SAVE_LAST_MENU_ITEM = "LAST_MENU_ITEM";
     DrawerLayout mDrawerLayout;
@@ -141,6 +152,33 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
 
     private AlertDialog meteredConnectionAlertDialog;
 
+    /**
+     * Launcher for the runtime notification permission (Android 13+).
+     */
+    private ActivityResultLauncher<String> notificationPermissionLauncher;
+
+    /**
+     * Launcher for the station list import / export file dialogs.
+     */
+    private ActivityResultLauncher<Intent> fileDialogLauncher;
+
+    /**
+     * Remembers whether the pending file dialog was opened to save or to load.
+     */
+    private boolean pendingFileDialogIsSave = false;
+
+    /**
+     * Launcher for the storage permission that is needed to write a playlist
+     * to the file system. When the permission is refused the Storage Access
+     * Framework is used instead.
+     */
+    private ActivityResultLauncher<String> storagePermissionLauncher;
+
+    /**
+     * The request id of the pending storage permission request.
+     */
+    private int pendingStoragePermissionRequest = -1;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         Iconics.init(this);
@@ -152,7 +190,62 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
             sharedPref = PreferenceManager.getDefaultSharedPreferences(this);
         }
         setTheme(Utils.getThemeResId(this));
+
+        notificationPermissionLauncher = registerForActivityResult(
+                new ActivityResultContracts.RequestPermission(),
+                granted -> {
+                    if (!granted) {
+                        Log.i(TAG, "The notification permission was not granted, "
+                                + "the playback notification will not be shown.");
+                    }
+                });
+
+        storagePermissionLauncher = registerForActivityResult(
+                new ActivityResultContracts.RequestPermission(),
+                granted -> {
+                    int requestId = pendingStoragePermissionRequest;
+                    pendingStoragePermissionRequest = -1;
+
+                    switch (requestId) {
+                        case PERM_REQ_STORAGE_FAV_LOAD:
+                            if (granted) {
+                                LoadFavourites();
+                            } else {
+                                Log.w(TAG, "permission not granted -> simple load");
+                                LoadFavouritesSimple();
+                            }
+                            break;
+                        case PERM_REQ_STORAGE_FAV_SAVE:
+                            if (granted) {
+                                SaveFavourites();
+                            } else {
+                                Log.w(TAG, "permission not granted -> simple save");
+                                SaveFavouritesSimple();
+                            }
+                            break;
+                        default:
+                            break;
+                    }
+                });
+
+        fileDialogLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    Intent data = result.getData();
+                    if (result.getResultCode() != RESULT_OK || data == null || data.getData() == null) {
+                        return;
+                    }
+                    Uri uri = data.getData();
+                    if (pendingFileDialogIsSave) {
+                        saveFavouritesToUri(uri);
+                    } else {
+                        loadFavouritesFromUri(uri);
+                    }
+                });
+
         setContentView(R.layout.layout_main);
+
+        applyEdgeToEdge();
 
         Log.d(TAG, "FilesDir: " + getFilesDir().getAbsolutePath());
         Log.d(TAG, "CacheDir: " + getCacheDir().getAbsolutePath());
@@ -489,34 +582,67 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         setIntent(intent);
     }
 
-    @Override
-    public void onRequestPermissionsResult(int requestCode,
-                                           String[] permissions, int[] grantResults) {
-        if (BuildConfig.DEBUG) {
-            Log.d(TAG, "on request permissions result:" + requestCode);
+    /**
+     * Asks for the notification permission on Android 13 and newer. Without the
+     * permission the system does not show the playback notification at all.
+     *
+     * <p>The permission is requested the first time a station is played and only
+     * once per installation, so the user is not nagged.
+     */
+    private void requestNotificationPermissionIfNeeded() {
+        if (!NotificationPermissionHelper.shouldRequest(Build.VERSION.SDK_INT,
+                NotificationPermissionHelper.isGranted(this))) {
+            return;
+        }
+        if (notificationPermissionLauncher == null) {
+            return;
+        }
+        if (sharedPref.getBoolean(NOTIFICATION_PERMISSION_ASKED, false)) {
+            return;
+        }
+        sharedPref.edit().putBoolean(NOTIFICATION_PERMISSION_ASKED, true).apply();
+
+        Log.i(TAG, "Requesting the notification permission.");
+        notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
+    }
+
+    /**
+     * Makes the window edge to edge and applies the window insets to the views
+     * that need them.
+     *
+     * <p>The app targets SDK 37, so the window is laid out behind the system
+     * bars on every supported Android version. The status bar area keeps the
+     * primary colour because the app bar draws into it.
+     */
+    private void applyEdgeToEdge() {
+        Window window = getWindow();
+        WindowCompat.setDecorFitsSystemWindows(window, false);
+
+        WindowInsetsControllerCompat controller =
+                WindowCompat.getInsetsController(window, window.getDecorView());
+
+        // The app bar is always the (dark) primary colour, so the status bar
+        // always needs light icons.
+        controller.setAppearanceLightStatusBars(false);
+
+        if (useBottomNavigation()) {
+            // The bottom navigation bar has a dark background in both themes.
+            controller.setAppearanceLightNavigationBars(false);
+        } else {
+            // Without the bottom navigation the content is drawn behind the
+            // navigation bar. From Android 10 on it is transparent and shows the
+            // window background, so it needs dark icons. Before that the
+            // navigation bar is an opaque black bar.
+            controller.setAppearanceLightNavigationBars(Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q);
         }
 
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        View root = findViewById(R.id.main_content);
+        AppBarLayout appBar = findViewById(R.id.app_bar_layout);
+        DrawerLayout drawer = findViewById(R.id.drawerLayout);
+        BottomNavigationView bottomNavigation = findViewById(R.id.bottom_navigation);
+        View content = findViewById(R.id.coordinatorLayout);
 
-        switch (requestCode) {
-            case PERM_REQ_STORAGE_FAV_LOAD: {
-                if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                    LoadFavourites();
-                } else {
-                    Log.w(TAG, "permission not granted -> simple load");
-                    LoadFavouritesSimple();
-                }
-                return;
-            }
-            case PERM_REQ_STORAGE_FAV_SAVE: {
-                if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                    SaveFavourites();
-                } else {
-                    Log.w(TAG, "permission not granted -> simple save");
-                    SaveFavouritesSimple();
-                }
-            }
-        }
+        EdgeToEdgeHelper.install(root, appBar, drawer, bottomNavigation, content);
     }
 
     @Override
@@ -748,60 +874,54 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
     }
 
 
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, Intent resultData) {
-        super.onActivityResult(requestCode, resultCode, resultData);
-
-        if (requestCode == ACTION_SAVE_FILE && resultCode == RESULT_OK) {
-            Uri uri = null;
-            if (resultData != null) {
-                uri = resultData.getData();
-                Log.d(TAG, "Choosen save path: " + uri);
-                RadioDroidApp radioDroidApp = (RadioDroidApp) getApplication();
-                FavouriteManager favouriteManager = radioDroidApp.getFavouriteManager();
-                HistoryManager historyManager = radioDroidApp.getHistoryManager();
-                try {
-                    OutputStream os = getContentResolver().openOutputStream(uri);
-                    OutputStreamWriter writer = new OutputStreamWriter(os);
-                    if (selectedMenuItem == R.id.nav_item_starred) {
-                        favouriteManager.SaveM3UWriter(writer);
-                    } else if (selectedMenuItem == R.id.nav_item_history) {
-                        historyManager.SaveM3UWriter(writer);
-                    }
-                } catch (Exception e) {
-                    Log.e(TAG, "Unable to write to file " + e);
-                }
+    /**
+     * Writes the current favourites or history to the given document.
+     */
+    private void saveFavouritesToUri(Uri uri) {
+        Log.d(TAG, "Choosen save path: " + uri);
+        RadioDroidApp radioDroidApp = (RadioDroidApp) getApplication();
+        FavouriteManager favouriteManager = radioDroidApp.getFavouriteManager();
+        HistoryManager historyManager = radioDroidApp.getHistoryManager();
+        try {
+            OutputStream os = getContentResolver().openOutputStream(uri);
+            OutputStreamWriter writer = new OutputStreamWriter(os);
+            if (selectedMenuItem == R.id.nav_item_starred) {
+                favouriteManager.SaveM3UWriter(writer);
+            } else if (selectedMenuItem == R.id.nav_item_history) {
+                historyManager.SaveM3UWriter(writer);
             }
+        } catch (Exception e) {
+            Log.e(TAG, "Unable to write to file " + e);
         }
-        if (requestCode == ACTION_LOAD_FILE && resultCode == RESULT_OK) {
-            Uri uri = null;
-            if (resultData != null) {
-                uri = resultData.getData();
-                Log.d(TAG, "Choosen load path: " + uri);
-                RadioDroidApp radioDroidApp = (RadioDroidApp) getApplication();
-                FavouriteManager favouriteManager = radioDroidApp.getFavouriteManager();
-                try {
-                    InputStream is = getContentResolver().openInputStream(uri);
-                    InputStreamReader reader = new InputStreamReader(is);
-                    // Extract display name from SAF Uri
-                    String displayName = "";
-                    if (uri != null) {
-                        try (Cursor cursor = getContentResolver().query(uri, null, null, null, null)) {
-                            if (cursor != null && cursor.moveToFirst()) {
-                                int nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME);
-                                if (nameIndex >= 0) {
-                                    displayName = cursor.getString(nameIndex);
-                                }
-                            }
-                        } catch (Exception e) {
-                            Log.e(TAG, "Unable to get display name from SAF Uri", e);
+    }
+
+    /**
+     * Reads the favourites from the given document.
+     */
+    private void loadFavouritesFromUri(Uri uri) {
+        Log.d(TAG, "Choosen load path: " + uri);
+        RadioDroidApp radioDroidApp = (RadioDroidApp) getApplication();
+        FavouriteManager favouriteManager = radioDroidApp.getFavouriteManager();
+        try {
+            InputStream is = getContentResolver().openInputStream(uri);
+            InputStreamReader reader = new InputStreamReader(is);
+            // Extract display name from SAF Uri
+            String displayName = "";
+            if (uri != null) {
+                try (Cursor cursor = getContentResolver().query(uri, null, null, null, null)) {
+                    if (cursor != null && cursor.moveToFirst()) {
+                        int nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME);
+                        if (nameIndex >= 0) {
+                            displayName = cursor.getString(nameIndex);
                         }
                     }
-                    favouriteManager.LoadM3USimple(reader, displayName);
                 } catch (Exception e) {
-                    Log.e(TAG, "Unable to load to file " + e);
+                    Log.e(TAG, "Unable to get display name from SAF Uri", e);
                 }
             }
+            favouriteManager.LoadM3USimple(reader, displayName);
+        } catch (Exception e) {
+            Log.e(TAG, "Unable to load to file " + e);
         }
     }
 
@@ -842,7 +962,8 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         intent.addCategory(Intent.CATEGORY_OPENABLE);
         intent.setType("audio/x-mpegurl");
         intent.putExtra(Intent.EXTRA_TITLE, "playlist.m3u");
-        startActivityForResult(intent, ACTION_SAVE_FILE);
+        pendingFileDialogIsSave = true;
+        fileDialogLauncher.launch(intent);
     }
 
     void LoadFavourites() {
@@ -856,7 +977,8 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         intent.addCategory(Intent.CATEGORY_OPENABLE);
         intent.setType("audio/x-mpegurl");
         intent.putExtra(Intent.EXTRA_TITLE, "playlist.m3u");
-        startActivityForResult(intent, ACTION_LOAD_FILE);
+        pendingFileDialogIsSave = false;
+        fileDialogLauncher.launch(intent);
     }
 
     @Override
@@ -867,8 +989,11 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
             return true;
         } else if (itemId == R.id.action_save) {
             try {
-                if (Utils.verifyStoragePermissions(this, PERM_REQ_STORAGE_FAV_SAVE)) {
+                if (Utils.hasStoragePermission(this)) {
                     SaveFavourites();
+                } else {
+                    pendingStoragePermissionRequest = PERM_REQ_STORAGE_FAV_SAVE;
+                    storagePermissionLauncher.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE);
                 }
             } catch (Exception e) {
                 Log.e("MAIN", e.toString());
@@ -877,8 +1002,11 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
             return true;
         } else if (itemId == R.id.action_load) {
             try {
-                if (Utils.verifyStoragePermissions(this, PERM_REQ_STORAGE_FAV_LOAD)) {
+                if (Utils.hasStoragePermission(this)) {
                     LoadFavourites();
+                } else {
+                    pendingStoragePermissionRequest = PERM_REQ_STORAGE_FAV_LOAD;
+                    storagePermissionLauncher.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE);
                 }
             } catch (Exception e) {
                 Log.e("MAIN", e.toString());
@@ -1146,6 +1274,10 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
                             meteredConnectionAlertDialog.cancel();
                             meteredConnectionAlertDialog = null;
                         }
+
+                        // The playback notification needs the runtime
+                        // permission on Android 13 and newer.
+                        requestNotificationPermissionIfNeeded();
                     }
                 }
             }

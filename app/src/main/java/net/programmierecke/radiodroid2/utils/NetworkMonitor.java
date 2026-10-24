@@ -1,0 +1,96 @@
+package net.programmierecke.radiodroid2.utils;
+
+import android.content.Context;
+import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkCapabilities;
+import android.net.NetworkRequest;
+import android.os.Build;
+import android.util.Log;
+
+/**
+ * Replaces the deprecated {@link ConnectivityManager#CONNECTIVITY_ACTION}
+ * broadcast with the {@link ConnectivityManager.NetworkCallback} API.
+ *
+ * <p>The broadcast was deprecated in API 24 and is not delivered to apps that
+ * target API 24 or newer when it is registered at runtime, so the playback
+ * recovery after a network drop silently stopped working.
+ */
+public class NetworkMonitor {
+
+    private static final String TAG = "NetworkMonitor";
+
+    /**
+     * Called when a network with internet access becomes available again.
+     */
+    public interface Callback {
+        void onNetworkAvailable();
+    }
+
+    private ConnectivityManager connectivityManager;
+    private ConnectivityManager.NetworkCallback networkCallback;
+    private boolean registered;
+
+    /**
+     * Starts listening for network availability.
+     */
+    public void register(Context context, Callback callback) {
+        if (registered) {
+            return;
+        }
+
+        connectivityManager = (ConnectivityManager) context.getApplicationContext()
+                .getSystemService(Context.CONNECTIVITY_SERVICE);
+        if (connectivityManager == null) {
+            Log.w(TAG, "No connectivity manager, cannot watch the network.");
+            return;
+        }
+
+        networkCallback = new ConnectivityManager.NetworkCallback() {
+            @Override
+            public void onAvailable(Network network) {
+                Log.i(TAG, "Network available, resuming.");
+                callback.onNetworkAvailable();
+            }
+        };
+
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                connectivityManager.registerDefaultNetworkCallback(networkCallback);
+            } else {
+                NetworkRequest request = new NetworkRequest.Builder()
+                        .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                        .build();
+                connectivityManager.registerNetworkCallback(request, networkCallback);
+            }
+            registered = true;
+        } catch (RuntimeException e) {
+            // registerDefaultNetworkCallback throws when too many callbacks are
+            // registered for the process. Do not crash the playback for it.
+            Log.w(TAG, "Could not register the network callback: " + e.getMessage());
+            networkCallback = null;
+        }
+    }
+
+    /**
+     * Stops listening for network availability.
+     */
+    public void unregister(Context context) {
+        if (!registered || networkCallback == null) {
+            registered = false;
+            networkCallback = null;
+            return;
+        }
+
+        try {
+            if (connectivityManager != null) {
+                connectivityManager.unregisterNetworkCallback(networkCallback);
+            }
+        } catch (RuntimeException e) {
+            Log.w(TAG, "Could not unregister the network callback: " + e.getMessage());
+        } finally {
+            registered = false;
+            networkCallback = null;
+        }
+    }
+}

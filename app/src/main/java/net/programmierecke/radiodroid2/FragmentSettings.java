@@ -85,15 +85,15 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
             if (isToplevel() && !isTV) {
                 activity.getSupportActionBar().setDisplayHomeAsUpEnabled(false);
                 activity.getSupportActionBar().setDisplayShowHomeEnabled(false);
-                myToolbar.setNavigationOnClickListener(v -> activity.onBackPressed());
+                myToolbar.setNavigationOnClickListener(v -> activity.getOnBackPressedDispatcher().onBackPressed());
             } else {
                 activity.getSupportActionBar().setDisplayHomeAsUpEnabled(true);
                 activity.getSupportActionBar().setDisplayShowHomeEnabled(true);
-                
+
                 // On Android TV, don't override the navigation click listener
                 // Let the default drawer toggle behavior handle it
                 if (!isTV) {
-                    myToolbar.setNavigationOnClickListener(v -> activity.onBackPressed());
+                    myToolbar.setNavigationOnClickListener(v -> activity.getOnBackPressedDispatcher().onBackPressed());
                 }
                 // For TV, the ActivityMain's ActionBarDrawerToggle will handle navigation clicks
             }
@@ -120,7 +120,9 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
                         Toast.makeText(getContext(), R.string.error_no_equalizer_found, Toast.LENGTH_SHORT).show();
                     } else {
                         intent.putExtra(AudioEffect.EXTRA_CONTENT_TYPE, AudioEffect.CONTENT_TYPE_MUSIC);
-                        startActivityForResult(intent, ActivityMain.LAUNCH_EQUALIZER_REQUEST);
+                        // The result of the equalizer panel is not used, so the
+                        // deprecated startActivityForResult is not needed.
+                        startActivity(intent);
                     }
 
                     return false;
@@ -300,7 +302,7 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
         SharedPreferences.Editor ed = getPreferenceManager().getSharedPreferences().edit();
         ed.putString("shareapp_package", packageName);
         ed.putString("shareapp_activity", activityName);
-        ed.commit();
+        ed.apply();
 
         findPreference("shareapp_package").setSummary(packageName);
     }

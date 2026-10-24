@@ -270,7 +270,9 @@ public class DataRadioStation implements Parcelable {
 	public JSONObject toJson(){
 		JSONObject obj = new JSONObject();
 		try {
-			if (TextUtils.isEmpty(StationUuid)) {
+			// Plain null / empty check instead of TextUtils, so the serialiser
+			// can be unit tested without the Android framework.
+			if (StationUuid == null || StationUuid.isEmpty()) {
 				obj.put("id", StationId);
 			} else {
 				obj.put("stationuuid", StationUuid);

@@ -1,7 +1,6 @@
 package net.programmierecke.radiodroid2;
 
 import android.Manifest;
-import android.app.Activity;
 import android.app.UiModeManager;
 import android.content.ContentResolver;
 import android.content.Context;
@@ -21,7 +20,6 @@ import android.webkit.MimeTypeMap;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.PermissionChecker;
 import androidx.fragment.app.Fragment;
@@ -470,34 +468,23 @@ public class Utils {
             Manifest.permission.WRITE_EXTERNAL_STORAGE
     };
 
-    public static boolean verifyStoragePermissions(Activity activity, int request_id) {
-        // Check if we have write permission
-        int permission = ContextCompat.checkSelfPermission(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE);
-
-        if (permission != PackageManager.PERMISSION_GRANTED) {
-            // We don't have permission so prompt the user
-            ActivityCompat.requestPermissions(
-                    activity,
-                    PERMISSIONS_STORAGE,
-                    request_id
-            );
-            return false;
-        }
-
-        return true;
+    /**
+     * Checks whether the app is allowed to write to the file system.
+     *
+     * <p>The permission has to be requested with an
+     * {@link androidx.activity.result.contract.ActivityResultContracts.RequestPermission}
+     * launcher, the request itself is not done here.
+     */
+    public static boolean hasStoragePermission(Context context) {
+        return ContextCompat.checkSelfPermission(context, Manifest.permission.WRITE_EXTERNAL_STORAGE)
+                == PackageManager.PERMISSION_GRANTED;
     }
 
-    public static boolean verifyStoragePermissions(Fragment fragment, int request_id) {
-        // Check if we have write permission
-        int permission = ContextCompat.checkSelfPermission(fragment.requireContext(), Manifest.permission.WRITE_EXTERNAL_STORAGE);
-
-        if (permission != PackageManager.PERMISSION_GRANTED) {
-            // We don't have permission so prompt the user
-            fragment.requestPermissions(PERMISSIONS_STORAGE, request_id);
-            return false;
-        }
-
-        return true;
+    /**
+     * The storage permissions that are requested when a playlist is written.
+     */
+    public static String[] getStoragePermissions() {
+        return PERMISSIONS_STORAGE.clone();
     }
 
     public static String getReadableBytes(double bytes) {
