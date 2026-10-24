@@ -1,6 +1,9 @@
 package net.programmierecke.radiodroid2.database;
 
 import android.content.Context;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import android.util.Log;
 
 import androidx.annotation.NonNull;
 import androidx.room.Database;
@@ -13,9 +16,13 @@ import net.programmierecke.radiodroid2.database.station.StationDao;
 import net.programmierecke.radiodroid2.database.station.StationEntity;
 import net.programmierecke.radiodroid2.database.station.StationFolder;
 import net.programmierecke.radiodroid2.database.station.StationFolderDao;
+import net.programmierecke.radiodroid2.database.station.StationFts;
 import net.programmierecke.radiodroid2.history.TrackHistoryDao;
 import net.programmierecke.radiodroid2.history.TrackHistoryEntry;
 
+import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 
@@ -32,6 +39,12 @@ import static net.programmierecke.radiodroid2.history.TrackHistoryEntry.MAX_UNKN
 @Database(entities = {TrackHistoryEntry.class, StationEntity.class, StationFolder.class}, version = 3)
 @TypeConverters({Converters.class})
 public abstract class RadioDroidDatabase extends RoomDatabase {
+
+    private static final String TAG = "RadioDroidDatabase";
+
+    /** The name of the database file of the app. */
+    private static final String DATABASE_NAME = "radio_droid_database";
+
     public abstract TrackHistoryDao songHistoryDao();
 
     public abstract StationDao stationDao();
@@ -46,19 +59,117 @@ public abstract class RadioDroidDatabase extends RoomDatabase {
         if (INSTANCE == null) {
             synchronized (RadioDroidDatabase.class) {
                 if (INSTANCE == null) {
-                    INSTANCE = Room.databaseBuilder(context.getApplicationContext(),
-                            RadioDroidDatabase.class, "radio_droid_database")
-                            .addCallback(CALLBACK)
-                            .addMigrations(Migrations.all())
-                            .build();
+                    Context applicationContext = context.getApplicationContext();
+                    removeEmptyLeftoverDatabase(applicationContext);
+                    INSTANCE = builder(applicationContext, DATABASE_NAME).build();
                 }
             }
         }
         return INSTANCE;
     }
 
+    /**
+     * Builds the database of the app.
+     *
+     * <p>The callback and the migrations are added here, so that every
+     * database of the app - the one of the running app and the ones of the
+     * tests - is built the same way.</p>
+     */
+    @NonNull
+    public static RoomDatabase.Builder<RadioDroidDatabase> builder(@NonNull Context context, @NonNull String name) {
+        return Room.databaseBuilder(context.getApplicationContext(), RadioDroidDatabase.class, name)
+                .addCallback(CALLBACK)
+                .addMigrations(Migrations.all());
+    }
+
     public Executor getQueryExecutor() {
         return queryExecutor;
+    }
+
+    /**
+     * Removes a database file that a start left behind.
+     *
+     * <p>A start that was interrupted while the database was created can leave
+     * a file behind that holds nothing but the leftovers of the tables that
+     * were being created. Room can neither use such a file nor create the
+     * tables in it, so the app would not start at all. The file is removed
+     * and created again - but only when it holds no data of the user, so
+     * that nothing is lost. A database that holds the track history or the
+     * stations is never touched.</p>
+     */
+    private static void removeEmptyLeftoverDatabase(@NonNull Context context) {
+        File file = context.getDatabasePath(DATABASE_NAME);
+        if (!file.exists()) {
+            return;
+        }
+        List<String> tables;
+        SQLiteDatabase database = null;
+        try {
+            // Read and write, so that a rollback journal of an interrupted
+            // start is applied before the tables are counted.
+            database = SQLiteDatabase.openDatabase(file.getAbsolutePath(), null, SQLiteDatabase.OPEN_READWRITE);
+            tables = readTableNames(database);
+        } catch (Exception e) {
+            Log.w(TAG, "Could not inspect the database file, it is left alone: " + e);
+            return;
+        } finally {
+            if (database != null) {
+                database.close();
+            }
+        }
+        if (!DatabaseHealth.holdsNoUserData(tables)) {
+            return;
+        }
+        Log.w(TAG, "Removing the database file of an interrupted start, it holds no data of the user.");
+        context.deleteDatabase(DATABASE_NAME);
+    }
+
+    /** The names of the tables of a database file. */
+    @NonNull
+    private static List<String> readTableNames(@NonNull SQLiteDatabase database) {
+        List<String> names = new ArrayList<>();
+        Cursor cursor = database.rawQuery("SELECT name FROM sqlite_master WHERE type = 'table'", null);
+        try {
+            while (cursor.moveToNext()) {
+                names.add(cursor.getString(0));
+            }
+        } finally {
+            cursor.close();
+        }
+        return names;
+    }
+
+    /**
+     * Makes sure that the full text index over the stations exists.
+     *
+     * <p>The index is not a Room entity, so Room neither creates it nor
+     * checks it. A database that was left half way through its creation by
+     * an interrupted start can be missing it, and then the search of the
+     * stations finds nothing. The index is created again and filled from the
+     * station table, which is the table that holds the stations.</p>
+     */
+    private static void ensureSearchIndex(@NonNull SupportSQLiteDatabase db) {
+        try {
+            if (tableExists(db, StationFts.TABLE)) {
+                return;
+            }
+            Log.w(TAG, "The full text index of the stations was missing, it is created again.");
+            db.execSQL(StationFts.CREATE);
+            if (tableExists(db, "stations")) {
+                db.execSQL(StationFts.INSERT_ALL);
+            }
+        } catch (Exception e) {
+            Log.w(TAG, "Could not create the full text index of the stations: " + e);
+        }
+    }
+
+    /** True when the database holds a table of that name. */
+    private static boolean tableExists(@NonNull SupportSQLiteDatabase db, @NonNull String name) {
+        try (Cursor cursor = db.query(
+                "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?",
+                new Object[]{name})) {
+            return cursor.moveToFirst();
+        }
     }
 
     private static final RoomDatabase.Callback CALLBACK = new RoomDatabase.Callback() {
@@ -66,20 +177,28 @@ public abstract class RadioDroidDatabase extends RoomDatabase {
         public void onCreate(@NonNull SupportSQLiteDatabase db) {
             super.onCreate(db);
             // The full text index is not a Room entity, so a fresh database
-            // has to create it by hand.
-            for (String statement : Migrations.CREATE_STATION_FTS) {
-                db.execSQL(statement);
-            }
+            // has to create it by hand. It is a virtual table - it must not
+            // get a CREATE INDEX of its own, SQLite refuses that.
+            db.execSQL(StationFts.CREATE);
         }
 
         @Override
         public void onOpen(@NonNull SupportSQLiteDatabase db) {
             super.onOpen(db);
 
-            INSTANCE.queryExecutor.execute(() -> {
+            ensureSearchIndex(db);
+
+            // The database of the running app is the only one that has to
+            // repair the track history. A database that a test builds has no
+            // singleton behind it.
+            RadioDroidDatabase instance = INSTANCE;
+            if (instance == null) {
+                return;
+            }
+            instance.queryExecutor.execute(() -> {
                 // App may have been terminated without notice so we should set last track history entry's
                 // end time to something reasonable.
-                INSTANCE.songHistoryDao().setLastHistoryItemEndTimeRelative(MAX_UNKNOWN_TRACK_DURATION);
+                instance.songHistoryDao().setLastHistoryItemEndTimeRelative(MAX_UNKNOWN_TRACK_DURATION);
             });
         }
     };

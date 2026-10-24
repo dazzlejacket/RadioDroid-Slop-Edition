@@ -4,6 +4,8 @@ import androidx.annotation.NonNull;
 import androidx.room.migration.Migration;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 
+import net.programmierecke.radiodroid2.database.station.StationFts;
+
 /**
  * The schema migrations of the RadioDroid database.
  *
@@ -18,28 +20,13 @@ public final class Migrations {
     }
 
     /**
-     * The DDL of the full text index over the stations.
+     * The DDL of the station table of the version 2.
      *
-     * <p>The index is created by hand instead of by a Room entity, because
-     * SQLite's FTS4 tables have a syntax that Room does not generate. It is
-     * created by the migration and by the callback of a fresh database, so
-     * both paths end up with the same table.</p>
+     * <p>It is a constant of its own, so that the test of the full text
+     * index can build the same table that the migration builds.</p>
      */
-    public static final String[] CREATE_STATION_FTS = {
-            "CREATE VIRTUAL TABLE IF NOT EXISTS `station_fts` USING FTS4(`name`, `tags`, `country`, `language`, `rowid` UNINDEXED)",
-            "CREATE INDEX IF NOT EXISTS `index_station_fts_rowid` ON `station_fts` (`rowid`)"
-    };
-
-    /**
-     * Adds the local station database to the schema of version 1.
-     *
-     * <p>The track history of version 1 is not touched at all - only new
-     * tables and indices are added.</p>
-     */
-    public static final Migration MIGRATION_1_2 = new Migration(1, 2) {
-        @Override
-        public void migrate(@NonNull SupportSQLiteDatabase database) {
-            database.execSQL("CREATE TABLE IF NOT EXISTS `stations` ("
+    public static final String CREATE_STATIONS_TABLE =
+            "CREATE TABLE IF NOT EXISTS `stations` ("
                     + "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, "
                     + "`stationUuid` TEXT NOT NULL, "
                     + "`name` TEXT NOT NULL, "
@@ -64,7 +51,18 @@ public final class Migrations {
                     + "`addedAt` INTEGER NOT NULL, "
                     + "`favourite` INTEGER NOT NULL, "
                     + "`folderId` TEXT, "
-                    + "`sortOrder` INTEGER NOT NULL)");
+                    + "`sortOrder` INTEGER NOT NULL)";
+
+    /**
+     * Adds the local station database to the schema of version 1.
+     *
+     * <p>The track history of version 1 is not touched at all - only new
+     * tables and indices are added.</p>
+     */
+    public static final Migration MIGRATION_1_2 = new Migration(1, 2) {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase database) {
+            database.execSQL(CREATE_STATIONS_TABLE);
 
             database.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_stations_stationUuid` ON `stations` (`stationUuid`)");
             database.execSQL("CREATE INDEX IF NOT EXISTS `index_stations_name` ON `stations` (`name`)");
@@ -73,9 +71,10 @@ public final class Migrations {
             database.execSQL("CREATE INDEX IF NOT EXISTS `index_stations_favourite` ON `stations` (`favourite`)");
             database.execSQL("CREATE INDEX IF NOT EXISTS `index_stations_folderId` ON `stations` (`folderId`)");
 
-            for (String statement : CREATE_STATION_FTS) {
-                database.execSQL(statement);
-            }
+            // The full text index is a virtual table. It must not get a
+            // CREATE INDEX of its own - SQLite rejects that with "virtual
+            // tables may not be indexed" and the start of the app fails.
+            database.execSQL(StationFts.CREATE);
         }
     };
 

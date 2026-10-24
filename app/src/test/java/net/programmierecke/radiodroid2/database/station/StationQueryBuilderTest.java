@@ -109,7 +109,17 @@ class StationQueryBuilderTest {
     @Test
     void aSearchTermIsQuoted() {
         assertEquals("\"radio\"", StationQueryBuilder.buildMatchExpression("radio"));
-        assertEquals("\"radio\" AND \"station\"", StationQueryBuilder.buildMatchExpression("radio station"));
+    }
+
+    /**
+     * The words of a search term are joined by a space and not by the word
+     * "AND": FTS4 has no AND operator, the word "AND" would be searched for
+     * like any other word and a search for two words would never find
+     * anything.
+     */
+    @Test
+    void theWordsOfASearchTermAreJoinedByASpace() {
+        assertEquals("\"radio\" \"station\"", StationQueryBuilder.buildMatchExpression("radio station"));
     }
 
     @Test
@@ -118,9 +128,24 @@ class StationQueryBuilderTest {
         assertEquals("\"a*b\"", StationQueryBuilder.buildMatchExpression("a*b"));
     }
 
+    /**
+     * FTS4 only knows a prefix for a bareword, so the star belongs to the
+     * word and not to the quotes around it.
+     */
     @Test
     void aTrailingStarKeepsThePrefixSearch() {
-        assertEquals("\"radio\"*", StationQueryBuilder.buildMatchExpression("radio*"));
+        assertEquals("radio*", StationQueryBuilder.buildMatchExpression("radio*"));
+        assertEquals("\"radio\" station*", StationQueryBuilder.buildMatchExpression("radio station*"));
+    }
+
+    /**
+     * A word that has no characters a bareword may hold is searched for
+     * exactly, so that it cannot break the match expression.
+     */
+    @Test
+    void aWordThatCannotBeABarewordIsQuoted() {
+        assertEquals("\"++\"", StationQueryBuilder.buildMatchExpression("++*"));
+        assertEquals("\"a:b\"", StationQueryBuilder.buildMatchExpression("a:b*"));
     }
 
     @Test

@@ -49,7 +49,7 @@ def buildDate = { ->
     new Date().format('yyyy-MM-dd HH:mm:ss')
 }
 
-def appVersionName = "0.86.905-morckx"
+def appVersionName = "0.86.906-morckx"
 
 android {
     flavorDimensions "one"
@@ -72,7 +72,7 @@ android {
         minSdk 23
         targetSdk 37
 
-        versionCode 101
+        versionCode 102
         versionName appVersionName
 
         multiDexEnabled true
@@ -259,6 +259,12 @@ dependencies {
     // The android.jar used for unit tests only contains stubs for org.json.
     // The real implementation makes the station serialiser testable.
     testImplementation 'org.json:json:20250107'
+    // A real SQLite for the unit tests of the database. The statements of the
+    // full text index are only valid against a real SQLite - the FTS4 tables
+    // and the virtual tables cannot be tested against the stubs of the
+    // android.jar. The driver is only used by the tests, it is not part of
+    // the app.
+    testImplementation 'org.xerial:sqlite-jdbc:3.41.2.2'
 
     // Espresso 3.6 calls org.hamcrest.core.AllOf.allOf(Matcher, Matcher), which only
     // exists in Hamcrest 2.x. androidx.test artifacts drag in the legacy

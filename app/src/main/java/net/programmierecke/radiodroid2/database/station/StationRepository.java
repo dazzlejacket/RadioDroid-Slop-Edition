@@ -27,9 +27,6 @@ public class StationRepository {
 
     private static final String TAG = "StationRepository";
 
-    /** The name of the full text index over the stations. */
-    private static final String FTS_TABLE = "station_fts";
-
     private final RadioDroidDatabase database;
     private final Executor executor;
 
@@ -224,9 +221,8 @@ public class StationRepository {
     public void rebuildSearchIndex() {
         try {
             SupportSQLiteDatabase db = database.getOpenHelper().getWritableDatabase();
-            db.execSQL("DELETE FROM " + FTS_TABLE);
-            db.execSQL("INSERT INTO " + FTS_TABLE + "(rowid, name, tags, country, language) "
-                    + "SELECT id, name, tags, country, language FROM stations");
+            db.execSQL(StationFts.DELETE_ALL);
+            db.execSQL(StationFts.INSERT_ALL);
         } catch (Exception e) {
             Log.w(TAG, "Could not rebuild the search index: " + e);
         }
@@ -236,10 +232,8 @@ public class StationRepository {
     private void updateSearchIndex(@NonNull StationEntity station) {
         try {
             SupportSQLiteDatabase db = database.getOpenHelper().getWritableDatabase();
-            db.execSQL("DELETE FROM " + FTS_TABLE + " WHERE rowid = ?", new Object[]{station.id});
-            db.execSQL("INSERT INTO " + FTS_TABLE + "(rowid, name, tags, country, language) "
-                            + "SELECT id, name, tags, country, language FROM stations WHERE id = ?",
-                    new Object[]{station.id});
+            db.execSQL(StationFts.DELETE_ONE, new Object[]{station.id});
+            db.execSQL(StationFts.INSERT_ONE, new Object[]{station.id});
         } catch (Exception e) {
             Log.w(TAG, "Could not update the search index: " + e);
         }

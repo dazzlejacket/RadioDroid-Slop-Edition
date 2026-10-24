@@ -113,6 +113,35 @@ favourite.
 
 ---
 
+## Phase 3.1 — the SQLite full text crash (2026-10-24)
+
+**Branch:** `feature/next-phase-wiring` · **Depends on:** Phase 3 · **Risk:** Low
+
+The app could not start at all: `SQLiteException: virtual tables may not be
+indexed` at `RadioDroidDatabase.java:71`. The full text index over the
+stations is an FTS4 **virtual table**, and its creation ran
+`CREATE INDEX ... ON station_fts (rowid)` — SQLite never allows an index over
+a virtual table. The statement stood in the path of a fresh database *and* in
+the path of the upgrade from version 1, so both were broken.
+
+| # | Item | State | Evidence |
+|---|------|-------|----------|
+| 3.1.1 | The invalid `CREATE INDEX` over the virtual table is gone; every statement of the full text index lives in one place | **Done** | `database/station/StationFts.java`, `database/Migrations.java` |
+| 3.1.2 | Every `CREATE INDEX` and every `@Index` of the project was looked at — this one was the only invalid one, and no `@Index` sits on a full text entity | **Done** | [`validation/sqlite-fts-crash/RESULTS.md`](validation/sqlite-fts-crash/RESULTS.md) § 4 |
+| 3.1.3 | The Room schema does not change: the full text index is not a Room entity, so the **version stays 3** and no migration was added | **Done** | `app/schemas/…/3.json` — the identity hash is unchanged |
+| 3.1.4 | The destructive fallback stays off — no upgrade drops the track history of the user | **Done** | `database/RadioDroidDatabase.java` |
+| 3.1.5 | A database that an interrupted start left behind is recovered without losing data: the index is created again when it is missing, and a file that holds no data of the user is removed | **Done** | `RadioDroidDatabase.onOpen()`, `database/DatabaseHealth.java` |
+| 3.1.6 | The search itself was repaired: FTS4 has no `AND` operator, so a search with more than one word never found anything | **Done** | `database/station/StationQueryBuilder.java` |
+| 3.1.7 | Regression tests against a real SQLite (unit tests, executed) and against the Room database of the app (device tests, **not executed** — no device in this environment) | **Done** | `app/src/test/…/StationFtsSqlTest.java`, `app/src/androidTest/…/StationFtsDatabaseTest.java` |
+| 3.1.8 | `versionCode` 101 → **102**, so that the build installs over the old one | **Done** | `app/build.gradle` |
+
+The full report — the reproduction against a real SQLite, the proof that the
+rollback of the crash leaves the database in a state that the app recovers
+from, and what is **not** verified on a device — is in
+[`validation/sqlite-fts-crash/RESULTS.md`](validation/sqlite-fts-crash/RESULTS.md).
+
+---
+
 ## Known gaps / not verified
 
 These are **not** claimed as done anywhere in this repository.

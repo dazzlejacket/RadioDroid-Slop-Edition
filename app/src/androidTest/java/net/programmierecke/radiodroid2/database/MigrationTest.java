@@ -88,6 +88,52 @@ public class MigrationTest {
     }
 
     /**
+     * The upgrade from version 1 to version 3 keeps the track history and the
+     * full text index works after the upgrade.
+     *
+     * <p>The full text index is a virtual table. It may not get an index of
+     * its own - SQLite refuses that with "virtual tables may not be indexed"
+     * and the upgrade of the database fails.</p>
+     */
+    @Test
+    public void migrateFrom1To3KeepsTheHistoryAndTheSearchWorks() throws IOException {
+        Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        context.deleteDatabase(TEST_DATABASE);
+
+        SQLiteDatabase legacy = SQLiteDatabase.openOrCreateDatabase(
+                context.getDatabasePath(TEST_DATABASE), null);
+        legacy.execSQL(CREATE_TRACK_HISTORY_V1);
+        legacy.execSQL("INSERT INTO track_history "
+                + "(station_uuid, station_icon_url, track, artist, title, art_url, start_time, end_time) "
+                + "VALUES ('uuid-1', '', 'Radio', 'Pink Floyd', 'Money', '', 0, 413000)");
+        legacy.setVersion(1);
+        legacy.close();
+
+        SupportSQLiteDatabase database = helper.runMigrationsAndValidate(TEST_DATABASE, 3, true,
+                Migrations.MIGRATION_1_2, Migrations.MIGRATION_2_3);
+
+        // The history of the version 1 is still there.
+        assertEquals(1, countRows(database, "track_history"));
+        // The full text index exists and is a virtual table.
+        assertNotNull(database.query("SELECT rowid FROM station_fts LIMIT 1"));
+
+        // A station that is added after the upgrade is found by the search.
+        database.execSQL("INSERT INTO stations "
+                + "(stationUuid, name, streamUrl, homePageUrl, iconUrl, country, countryCode, state, "
+                + "tags, language, codec, bitrate, clickCount, votes, working, hls, latitude, longitude, "
+                + "hasGeoInfo, lastPlayedAt, addedAt, favourite, sortOrder) "
+                + "VALUES ('uuid-2', 'BBC Radio 4', 'http://example.org/s', '', '', 'United Kingdom', 'gb', '', "
+                + "'classical', 'english', 'MP3', 128, 10, 1, 1, 0, 0.0, 0.0, 0, 0, 0, 0, 0)");
+        database.execSQL("INSERT INTO station_fts(rowid, name, tags, country, language) "
+                + "SELECT id, name, tags, country, language FROM stations");
+
+        assertEquals(1, countMatches(database, "\"Radio\" \"4\""));
+        assertEquals(0, countMatches(database, "\"Nothing\""));
+
+        database.close();
+    }
+
+    /**
      * The upgrade from version 2 to version 3 adds the folders and keeps the
      * stations.
      */
@@ -113,6 +159,20 @@ public class MigrationTest {
 
     private int countRows(SupportSQLiteDatabase database, String table) {
         android.database.Cursor cursor = database.query("SELECT COUNT(*) FROM " + table);
+        try {
+            assertTrue(cursor.moveToFirst());
+            return cursor.getInt(0);
+        } finally {
+            cursor.close();
+        }
+    }
+
+    /** The number of stations that the full text index finds for a match. */
+    private int countMatches(SupportSQLiteDatabase database, String match) {
+        android.database.Cursor cursor = database.query(
+                "SELECT COUNT(*) FROM stations "
+                        + "JOIN station_fts ON stations.id = station_fts.rowid "
+                        + "WHERE station_fts MATCH ?", new Object[]{match});
         try {
             assertTrue(cursor.moveToFirst());
             return cursor.getInt(0);
