@@ -1,0 +1,270 @@
+package net.programmierecke.radiodroid2.database.station;
+
+import android.content.Context;
+import android.util.Log;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.sqlite.db.SupportSQLiteDatabase;
+
+import net.programmierecke.radiodroid2.database.RadioDroidDatabase;
+import net.programmierecke.radiodroid2.station.DataRadioStation;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.Executor;
+
+/**
+ * The local station database.
+ *
+ * <p>The repository is the only place that knows how the stations are stored
+ * and how the full text index is kept in sync. The favourites of the user
+ * stay in the preferences of the app - the database holds a searchable copy
+ * of them, so that a change of the database can never lose a favourite that
+ * the preferences still hold.</p>
+ */
+public class StationRepository {
+
+    private static final String TAG = "StationRepository";
+
+    /** The name of the full text index over the stations. */
+    private static final String FTS_TABLE = "station_fts";
+
+    private final RadioDroidDatabase database;
+    private final Executor executor;
+
+    public StationRepository(@NonNull Context context) {
+        this.database = RadioDroidDatabase.getDatabase(context.getApplicationContext());
+        this.executor = database.getQueryExecutor();
+    }
+
+    /** The number of stations in the local database. */
+    public int count() {
+        return database.stationDao().count();
+    }
+
+    /**
+     * The stations that match a filter, in the given order.
+     */
+    @NonNull
+    public List<DataRadioStation> list(@NonNull StationFilter filter, @NonNull StationSort sort, int limit) {
+        String sql = StationQueryBuilder.buildQuery(filter, sort, limit);
+        List<Object> args = StationQueryBuilder.buildArguments(filter);
+        return toStations(database.stationDao().search(new BindArgumentQuery(sql, args.toArray())));
+    }
+
+    /**
+     * The full text search over the local database.
+     *
+     * @return the matching stations, or an empty list when the term is empty.
+     */
+    @NonNull
+    public List<DataRadioStation> search(@Nullable String searchTerm, @NonNull StationSort sort, int limit) {
+        String match = StationQueryBuilder.buildMatchExpression(searchTerm);
+        if (match == null) {
+            return new ArrayList<>();
+        }
+        String sql = StationQueryBuilder.buildSearchQuery(sort, limit);
+        return toStations(database.stationDao().search(new BindArgumentQuery(sql, new Object[]{match})));
+    }
+
+    /** The stations that were played the last time. */
+    @NonNull
+    public List<DataRadioStation> getRecentlyPlayed(int limit) {
+        return toStations(database.stationDao().getRecentlyPlayed(limit));
+    }
+
+    /** The stations with the most clicks. */
+    @NonNull
+    public List<DataRadioStation> getMostPopular(int limit) {
+        return toStations(database.stationDao().getMostPopular(limit));
+    }
+
+    /** The favourites of the user, in the order of their folders. */
+    @NonNull
+    public List<DataRadioStation> getFavourites() {
+        return toStations(database.stationDao().getFavourites());
+    }
+
+    /** The stations of one folder. */
+    @NonNull
+    public List<DataRadioStation> getFavouritesInFolder(@Nullable String folderId) {
+        return toStations(database.stationDao().getFavouritesInFolder(folderId));
+    }
+
+    /** The genres that the local database knows. */
+    @NonNull
+    public List<String> getGenres() {
+        return database.stationDao().getDistinctTags();
+    }
+
+    /** The countries that the local database knows. */
+    @NonNull
+    public List<String> getCountries() {
+        return database.stationDao().getDistinctCountries();
+    }
+
+    /** The languages that the local database knows. */
+    @NonNull
+    public List<String> getLanguages() {
+        return database.stationDao().getDistinctLanguages();
+    }
+
+    /** The codecs that the local database knows. */
+    @NonNull
+    public List<String> getCodecs() {
+        return database.stationDao().getDistinctCodecs();
+    }
+
+    /**
+     * Puts a station into the local database.
+     *
+     * @return the id of the row.
+     */
+    public long upsert(@NonNull StationEntity station) {
+        long id = database.stationDao().insert(station);
+        station.id = id;
+        updateSearchIndex(station);
+        return id;
+    }
+
+    /**
+     * Puts a list of stations into the local database.
+     *
+     * @return the number of stations that were written.
+     */
+    public int upsertAll(@NonNull List<StationEntity> stations) {
+        if (stations.isEmpty()) {
+            return 0;
+        }
+        database.stationDao().insertAll(stations);
+        rebuildSearchIndex();
+        return stations.size();
+    }
+
+    /**
+     * Marks a station as a favourite of the user.
+     *
+     * @return true when the station was known.
+     */
+    public boolean markFavourite(@NonNull String stationUuid, long addedAt) {
+        int changed = database.stationDao().markFavourite(stationUuid, addedAt);
+        if (changed == 0) {
+            return false;
+        }
+        updateSearchIndexByUuid(stationUuid);
+        return true;
+    }
+
+    /** Removes the favourite flag of a station. */
+    public boolean clearFavourite(@NonNull String stationUuid) {
+        int changed = database.stationDao().clearFavourite(stationUuid);
+        if (changed == 0) {
+            return false;
+        }
+        updateSearchIndexByUuid(stationUuid);
+        return true;
+    }
+
+    /** Moves a station into a folder. */
+    public boolean moveToFolder(@NonNull String stationUuid, @Nullable String folderId, int sortOrder) {
+        int changed = database.stationDao().moveToFolder(stationUuid, folderId, sortOrder);
+        if (changed == 0) {
+            return false;
+        }
+        updateSearchIndexByUuid(stationUuid);
+        return true;
+    }
+
+    /** Records that a station was played. */
+    public void markPlayed(@NonNull String stationUuid, long timestamp) {
+        database.stationDao().setLastPlayedAt(stationUuid, timestamp);
+    }
+
+    /**
+     * Copies the favourites of the user into the local database.
+     *
+     * <p>The favourites stay in the preferences - this method only adds a
+     * searchable copy of them. A station that is already in the database
+     * keeps its folder, so running this again never loses an arrangement
+     * that the user has already made.</p>
+     *
+     * @return the number of favourites that are in the database now.
+     */
+    public int migrateFavourites(@NonNull List<DataRadioStation> favourites) {
+        int migrated = 0;
+        for (DataRadioStation station : favourites) {
+            if (station.StationUuid == null || station.StationUuid.isEmpty()) {
+                continue;
+            }
+            StationEntity existing = database.stationDao().findByUuid(station.StationUuid);
+            StationEntity entity = StationEntity.from(station);
+            entity.favourite = true;
+            if (existing != null) {
+                entity.id = existing.id;
+                entity.folderId = existing.folderId;
+                entity.sortOrder = existing.sortOrder;
+                entity.addedAt = existing.addedAt != 0 ? existing.addedAt : entity.addedAt;
+                entity.lastPlayedAt = existing.lastPlayedAt;
+            }
+            database.stationDao().insert(entity);
+            migrated++;
+        }
+        rebuildSearchIndex();
+        return migrated;
+    }
+
+    /**
+     * Rebuilds the full text index from the station table.
+     *
+     * <p>The index is a plain FTS4 table that Room does not know about, so
+     * it is filled by hand. Rebuilding it is cheap enough to be done after
+     * every import.</p>
+     */
+    public void rebuildSearchIndex() {
+        try {
+            SupportSQLiteDatabase db = database.getOpenHelper().getWritableDatabase();
+            db.execSQL("DELETE FROM " + FTS_TABLE);
+            db.execSQL("INSERT INTO " + FTS_TABLE + "(rowid, name, tags, country, language) "
+                    + "SELECT id, name, tags, country, language FROM stations");
+        } catch (Exception e) {
+            Log.w(TAG, "Could not rebuild the search index: " + e);
+        }
+    }
+
+    /** Updates the full text index of a single station. */
+    private void updateSearchIndex(@NonNull StationEntity station) {
+        try {
+            SupportSQLiteDatabase db = database.getOpenHelper().getWritableDatabase();
+            db.execSQL("DELETE FROM " + FTS_TABLE + " WHERE rowid = ?", new Object[]{station.id});
+            db.execSQL("INSERT INTO " + FTS_TABLE + "(rowid, name, tags, country, language) "
+                            + "SELECT id, name, tags, country, language FROM stations WHERE id = ?",
+                    new Object[]{station.id});
+        } catch (Exception e) {
+            Log.w(TAG, "Could not update the search index: " + e);
+        }
+    }
+
+    /** Updates the full text index of a station that is known by its uuid. */
+    private void updateSearchIndexByUuid(@NonNull String stationUuid) {
+        StationEntity station = database.stationDao().findByUuid(stationUuid);
+        if (station != null) {
+            updateSearchIndex(station);
+        }
+    }
+
+    @NonNull
+    private static List<DataRadioStation> toStations(@NonNull List<StationEntity> entities) {
+        List<DataRadioStation> stations = new ArrayList<>(entities.size());
+        for (StationEntity entity : entities) {
+            stations.add(entity.toStation());
+        }
+        return stations;
+    }
+
+    /** The executor that the database queries run on. */
+    @NonNull
+    public Executor getExecutor() {
+        return executor;
+    }
+}

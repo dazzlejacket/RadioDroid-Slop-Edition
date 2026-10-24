@@ -9,6 +9,8 @@ import androidx.room.RoomDatabase;
 import androidx.room.TypeConverters;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 
+import net.programmierecke.radiodroid2.database.station.StationDao;
+import net.programmierecke.radiodroid2.database.station.StationEntity;
 import net.programmierecke.radiodroid2.history.TrackHistoryDao;
 import net.programmierecke.radiodroid2.history.TrackHistoryEntry;
 
@@ -17,10 +19,20 @@ import java.util.concurrent.Executors;
 
 import static net.programmierecke.radiodroid2.history.TrackHistoryEntry.MAX_UNKNOWN_TRACK_DURATION;
 
-@Database(entities = {TrackHistoryEntry.class}, version = 1)
+/**
+ * The RadioDroid database.
+ *
+ * <p>Version 1 held the track history, version 2 added the local station
+ * database. The migration between them is written by hand and the destructive
+ * fallback is switched off, so an upgrade keeps the history of the user. A
+ * schema change without a migration fails loudly instead of losing data.</p>
+ */
+@Database(entities = {TrackHistoryEntry.class, StationEntity.class}, version = 2)
 @TypeConverters({Converters.class})
 public abstract class RadioDroidDatabase extends RoomDatabase {
     public abstract TrackHistoryDao songHistoryDao();
+
+    public abstract StationDao stationDao();
 
     private static volatile RadioDroidDatabase INSTANCE;
 
@@ -33,7 +45,7 @@ public abstract class RadioDroidDatabase extends RoomDatabase {
                     INSTANCE = Room.databaseBuilder(context.getApplicationContext(),
                             RadioDroidDatabase.class, "radio_droid_database")
                             .addCallback(CALLBACK)
-                            .fallbackToDestructiveMigration()
+                            .addMigrations(Migrations.all())
                             .build();
                 }
             }
@@ -49,6 +61,11 @@ public abstract class RadioDroidDatabase extends RoomDatabase {
         @Override
         public void onCreate(@NonNull SupportSQLiteDatabase db) {
             super.onCreate(db);
+            // The full text index is not a Room entity, so a fresh database
+            // has to create it by hand.
+            for (String statement : Migrations.CREATE_STATION_FTS) {
+                db.execSQL(statement);
+            }
         }
 
         @Override

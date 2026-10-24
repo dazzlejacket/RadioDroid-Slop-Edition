@@ -1,0 +1,123 @@
+package net.programmierecke.radiodroid2.database;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
+
+import android.content.Context;
+import android.database.sqlite.SQLiteDatabase;
+
+import androidx.room.testing.MigrationTestHelper;
+import androidx.sqlite.db.SupportSQLiteDatabase;
+import androidx.test.ext.junit.runners.AndroidJUnit4;
+import androidx.test.platform.app.InstrumentationRegistry;
+
+import org.junit.Rule;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+
+import java.io.IOException;
+import java.util.Collections;
+
+/**
+ * The migration of the database.
+ *
+ * <p>This is a device test, because a migration needs a real SQLite. It is
+ * compiled with every build; it runs when a device or an emulator is
+ * available.</p>
+ */
+@RunWith(AndroidJUnit4.class)
+public class MigrationTest {
+
+    private static final String TEST_DATABASE = "migration_test.db";
+
+    /**
+     * The table of the version 1 of the database. It is the only table of
+     * that version, and it did not change in the version 2.
+     */
+    private static final String CREATE_TRACK_HISTORY_V1 =
+            "CREATE TABLE IF NOT EXISTS `track_history` ("
+                    + "`uid` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, "
+                    + "`station_uuid` TEXT NOT NULL, "
+                    + "`station_icon_url` TEXT NOT NULL, "
+                    + "`track` TEXT NOT NULL, "
+                    + "`artist` TEXT NOT NULL, "
+                    + "`title` TEXT NOT NULL, "
+                    + "`art_url` TEXT, "
+                    + "`start_time` INTEGER NOT NULL, "
+                    + "`end_time` INTEGER NOT NULL)";
+
+    @Rule
+    public MigrationTestHelper helper = new MigrationTestHelper(
+            InstrumentationRegistry.getInstrumentation(),
+            RadioDroidDatabase.class,
+            Collections.emptyList());
+
+    /**
+     * The upgrade from version 1 to version 2 keeps the track history and
+     * adds the station table.
+     */
+    @Test
+    public void migrateFrom1To2KeepsTheHistory() throws IOException {
+        Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        context.deleteDatabase(TEST_DATABASE);
+
+        // The exported schema of the version 1 is not in the repository, so
+        // the old database is built by hand. The table is the one of the
+        // version 1, and the version 2 does not touch it.
+        SQLiteDatabase legacy = SQLiteDatabase.openOrCreateDatabase(
+                context.getDatabasePath(TEST_DATABASE), null);
+        legacy.execSQL(CREATE_TRACK_HISTORY_V1);
+        legacy.execSQL("INSERT INTO track_history "
+                + "(station_uuid, station_icon_url, track, artist, title, art_url, start_time, end_time) "
+                + "VALUES ('uuid-1', '', 'Radio', 'Pink Floyd', 'Money', '', 0, 413000)");
+        legacy.setVersion(1);
+        legacy.close();
+
+        SupportSQLiteDatabase database = helper.runMigrationsAndValidate(TEST_DATABASE, 2, true,
+                Migrations.MIGRATION_1_2);
+
+        // The history of the version 1 is still there.
+        assertEquals(1, countRows(database, "track_history"));
+        // The new table exists and is empty.
+        assertEquals(0, countRows(database, "stations"));
+        // The full text index exists.
+        assertNotNull(database.query("SELECT rowid FROM station_fts LIMIT 1"));
+
+        database.close();
+    }
+
+    /**
+     * The upgrade from version 2 to version 3 adds the folders and keeps the
+     * stations.
+     */
+    @Test
+    public void migrateFrom2To3KeepsTheStations() throws IOException {
+        SupportSQLiteDatabase database = helper.createDatabase(TEST_DATABASE, 2);
+        database.execSQL("INSERT INTO stations "
+                + "(stationUuid, name, streamUrl, homePageUrl, iconUrl, country, countryCode, state, "
+                + "tags, language, codec, bitrate, clickCount, votes, working, hls, latitude, longitude, "
+                + "hasGeoInfo, lastPlayedAt, addedAt, favourite, sortOrder) "
+                + "VALUES ('uuid-1', 'Radio', 'http://example.org/s', '', '', 'Germany', 'de', '', "
+                + "'pop', 'german', 'MP3', 128, 10, 1, 1, 0, 0.0, 0.0, 0, 0, 0, 1, 0)");
+        database.close();
+
+        database = helper.runMigrationsAndValidate(TEST_DATABASE, 3, true,
+                Migrations.MIGRATION_2_3);
+
+        assertEquals(1, countRows(database, "stations"));
+        assertEquals(0, countRows(database, "station_folders"));
+
+        database.close();
+    }
+
+    private int countRows(SupportSQLiteDatabase database, String table) {
+        android.database.Cursor cursor = database.query("SELECT COUNT(*) FROM " + table);
+        try {
+            assertTrue(cursor.moveToFirst());
+            return cursor.getInt(0);
+        } finally {
+            cursor.close();
+        }
+    }
+}

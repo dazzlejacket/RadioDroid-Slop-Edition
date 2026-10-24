@@ -122,6 +122,9 @@ android {
     sourceSets {
         androidTest {
             resources.srcDirs += ['src/androidTest/resources']
+            // The exported Room schemas are the assets that the migration
+            // test validates the migrated database against.
+            assets.srcDirs += ['schemas']
         }
     }
 
@@ -269,6 +272,8 @@ dependencies {
     androidTestImplementation 'androidx.test:runner:1.6.2'
     androidTestImplementation 'androidx.test:rules:1.6.1'
     androidTestImplementation 'androidx.test:uiautomator:uiautomator:2.3.0'
+    // Needed by the migration test, which runs the real migrations against a real SQLite.
+    androidTestImplementation 'androidx.room:room-testing:2.7.2'
 
     androidTestImplementation("com.squareup.okhttp3:mockwebserver:5.5.0")
     androidTestImplementation("com.github.YarikSOffice:lingver:1.3.0")

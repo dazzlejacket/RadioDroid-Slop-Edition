@@ -71,7 +71,13 @@ public class StationSaveManager extends Observable {
         Load();
     }
 
-    protected String getSaveId() {
+    /**
+     * The key the list is stored under in the default preferences.
+     *
+     * <p>Public so that the station database can find the favourites of the
+     * user when it migrates them into the local database.</p>
+     */
+    public String getSaveId() {
         return "default";
     }
 

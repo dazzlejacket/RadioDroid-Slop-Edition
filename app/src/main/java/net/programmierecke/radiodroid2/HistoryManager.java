@@ -8,7 +8,7 @@ public class HistoryManager extends StationSaveManager{
     private static final int MAXSIZE = 25;
 
     @Override
-    protected String getSaveId(){
+    public String getSaveId(){
         return "history";
     }
 

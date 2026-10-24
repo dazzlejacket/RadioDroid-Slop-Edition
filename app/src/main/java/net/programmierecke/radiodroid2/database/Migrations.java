@@ -1,0 +1,87 @@
+package net.programmierecke.radiodroid2.database;
+
+import androidx.annotation.NonNull;
+import androidx.room.migration.Migration;
+import androidx.sqlite.db.SupportSQLiteDatabase;
+
+/**
+ * The schema migrations of the RadioDroid database.
+ *
+ * <p>Every migration is written by hand and the destructive fallback is
+ * switched off, so an upgrade never drops the track history of the user. A
+ * future schema change without a migration fails loudly instead of losing
+ * data silently.</p>
+ */
+public final class Migrations {
+
+    private Migrations() {
+    }
+
+    /**
+     * The DDL of the full text index over the stations.
+     *
+     * <p>The index is created by hand instead of by a Room entity, because
+     * SQLite's FTS4 tables have a syntax that Room does not generate. It is
+     * created by the migration and by the callback of a fresh database, so
+     * both paths end up with the same table.</p>
+     */
+    public static final String[] CREATE_STATION_FTS = {
+            "CREATE VIRTUAL TABLE IF NOT EXISTS `station_fts` USING FTS4(`name`, `tags`, `country`, `language`, `rowid` UNINDEXED)",
+            "CREATE INDEX IF NOT EXISTS `index_station_fts_rowid` ON `station_fts` (`rowid`)"
+    };
+
+    /**
+     * Adds the local station database to the schema of version 1.
+     *
+     * <p>The track history of version 1 is not touched at all - only new
+     * tables and indices are added.</p>
+     */
+    public static final Migration MIGRATION_1_2 = new Migration(1, 2) {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase database) {
+            database.execSQL("CREATE TABLE IF NOT EXISTS `stations` ("
+                    + "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, "
+                    + "`stationUuid` TEXT NOT NULL, "
+                    + "`name` TEXT NOT NULL, "
+                    + "`streamUrl` TEXT NOT NULL, "
+                    + "`homePageUrl` TEXT NOT NULL, "
+                    + "`iconUrl` TEXT NOT NULL, "
+                    + "`country` TEXT NOT NULL, "
+                    + "`countryCode` TEXT NOT NULL, "
+                    + "`state` TEXT NOT NULL, "
+                    + "`tags` TEXT NOT NULL, "
+                    + "`language` TEXT NOT NULL, "
+                    + "`codec` TEXT NOT NULL, "
+                    + "`bitrate` INTEGER NOT NULL, "
+                    + "`clickCount` INTEGER NOT NULL, "
+                    + "`votes` INTEGER NOT NULL, "
+                    + "`working` INTEGER NOT NULL, "
+                    + "`hls` INTEGER NOT NULL, "
+                    + "`latitude` REAL NOT NULL, "
+                    + "`longitude` REAL NOT NULL, "
+                    + "`hasGeoInfo` INTEGER NOT NULL, "
+                    + "`lastPlayedAt` INTEGER NOT NULL, "
+                    + "`addedAt` INTEGER NOT NULL, "
+                    + "`favourite` INTEGER NOT NULL, "
+                    + "`folderId` TEXT, "
+                    + "`sortOrder` INTEGER NOT NULL)");
+
+            database.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_stations_stationUuid` ON `stations` (`stationUuid`)");
+            database.execSQL("CREATE INDEX IF NOT EXISTS `index_stations_name` ON `stations` (`name`)");
+            database.execSQL("CREATE INDEX IF NOT EXISTS `index_stations_country` ON `stations` (`country`)");
+            database.execSQL("CREATE INDEX IF NOT EXISTS `index_stations_tags` ON `stations` (`tags`)");
+            database.execSQL("CREATE INDEX IF NOT EXISTS `index_stations_favourite` ON `stations` (`favourite`)");
+            database.execSQL("CREATE INDEX IF NOT EXISTS `index_stations_folderId` ON `stations` (`folderId`)");
+
+            for (String statement : CREATE_STATION_FTS) {
+                database.execSQL(statement);
+            }
+        }
+    };
+
+    /** All migrations of the database, in the order in which they run. */
+    @NonNull
+    public static Migration[] all() {
+        return new Migration[]{MIGRATION_1_2};
+    }
+}
