@@ -140,6 +140,9 @@ public class StationEntity {
         entity.votes = station.Votes;
         entity.working = station.Working;
         entity.hls = station.Hls;
+        entity.latitude = station.latitude;
+        entity.longitude = station.longitude;
+        entity.hasGeoInfo = station.hasGeoInfo;
         return entity;
     }
 

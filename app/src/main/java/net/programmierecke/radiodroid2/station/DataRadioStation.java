@@ -63,6 +63,13 @@ public class DataRadioStation implements Parcelable {
 	public boolean Hls = false;
 	public boolean DeletedOnServer = false;
 
+	/** The latitude of the place the station broadcasts from, in degrees. */
+	public double latitude = 0;
+	/** The longitude of the place the station broadcasts from, in degrees. */
+	public double longitude = 0;
+	/** True when the radio browser knows where the station broadcasts from. */
+	public boolean hasGeoInfo = false;
+
 	public String playableUrl;
 
 	public StationSaveManager queue;
@@ -121,9 +128,36 @@ public class DataRadioStation implements Parcelable {
 		return !TextUtils.isEmpty(IconUrl);
 	}
 
-	private void fixStationFields() {
+	private void fixStationFields(JSONObject anObject) {
 		if (IconUrl == null || TextUtils.isEmpty(IconUrl.trim())) {
 			IconUrl = "";
+		}
+		readGeoInfo(anObject);
+	}
+
+	/**
+	 * Reads the position of the station from a radio browser answer.
+	 *
+	 * <p>The radio browser reports the coordinates as text and adds a flag
+	 * that tells whether the position is known at all. A position of 0/0 is
+	 * the "unknown" marker and is not accepted as a position.</p>
+	 */
+	private void readGeoInfo(JSONObject anObject) {
+		try {
+			if (anObject.has("latitude") && anObject.has("longitude")) {
+				latitude = anObject.getDouble("latitude");
+				longitude = anObject.getDouble("longitude");
+				if (anObject.has("has_geo_info")) {
+					hasGeoInfo = anObject.getInt("has_geo_info") != 0;
+				} else {
+					hasGeoInfo = true;
+				}
+				if (latitude == 0 && longitude == 0) {
+					hasGeoInfo = false;
+				}
+			}
+		} catch (JSONException e) {
+			hasGeoInfo = false;
 		}
 	}
 
@@ -187,7 +221,7 @@ public class DataRadioStation implements Parcelable {
 								aStation.DeletedOnServer = anObject.getInt("DeletedOnServer") != 0;
 							}
 
-							aStation.fixStationFields();
+							aStation.fixStationFields(anObject);
 
 							aList.add(aStation);
 						}catch(Exception e){
@@ -256,7 +290,7 @@ public class DataRadioStation implements Parcelable {
 						aStation.DeletedOnServer = anObject.getInt("DeletedOnServer") != 0;
 					}
 
-					aStation.fixStationFields();
+					aStation.fixStationFields(anObject);
 
 					return aStation;
 				} catch (JSONException e) {

@@ -74,6 +74,17 @@
             android:exported="false"
             android:label="@string/settings_equalizer" />
 
+        <receiver
+            android:name=".widget.StationWidgetProvider"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_station_info" />
+        </receiver>
+
         <service
             android:name="net.programmierecke.radiodroid2.service.PlayerService"
             android:exported="true"
