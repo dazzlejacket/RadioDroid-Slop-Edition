@@ -158,8 +158,14 @@ public final class SettingsBackupHelper {
      * Reads settings from a JSON stream and writes them back into the
      * default {@link SharedPreferences}.
      *
+     * <p>The write is done with {@code commit()} and not with
+     * {@code apply()}: the import is an explicit action of the user, and
+     * the settings have to be on the disk before the app reports the
+     * import as finished.</p>
+     *
      * @return the number of imported keys.
      */
+    @android.annotation.SuppressLint("ApplySharedPref")
     public static int importFrom(@NonNull Context context, @NonNull InputStream in) throws IOException {
         JSONObject root;
         try {

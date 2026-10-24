@@ -546,6 +546,112 @@ committed there on the branch `docs/audit-and-modernization` (`c840bf8`).
 
 ---
 
+## 5. The eight implementation stages
+
+**Execution date:** 2026-10-24 · **Branch:** `main` of `radiodroid-modern/`
+
+The eight stages of the implementation run were carried out in order and each
+one was committed on its own. The commits are:
+
+| Stage | Commit | Subject |
+|-------|--------|---------|
+| 1 | `bbd9700` | port the xueshi86 features (WebDAV, lyrics, equalizer, updater) |
+| 2 | `f09d128` | add the local Room station database with a full text search |
+| 3 | `7aa9947` | add the folders that group the favourites |
+| 4 | `63b7206` | give Android Auto the folders, the recent stations and paging |
+| 5 | `03d1a72` | scrobble the tracks that were really heard to Last.fm |
+| 6 | `a6adad0` | bound the retries of the playback and name the recordings better |
+| 7 | `7c2f997` | add the geo information and the home screen widget |
+| 8 | `858881e` | document the data model for a future iOS client |
+
+### 5.1 Tests
+
+| Suite | Before | After | Result |
+|-------|--------|-------|--------|
+| Unit tests (`testFreeDebugUnitTest`) | 53 | **160** | 160 passed, 0 failed, 0 skipped |
+| Instrumented tests (`androidTest`) | 18 files | 19 files | compiled, **not executed** |
+
+**107 new unit tests** were added, all of them against the logic that was
+written in this run:
+
+| Test class | Tests | What it pins down |
+|------------|-------|-------------------|
+| `webdav/WebDavSettingsTest` | 10 | The URL and the directory are normalised, and a URL with credentials or with a path traversal in it is refused |
+| `webdav/WebDavClientTest` | 12 | The five WebDAV verbs against a fake server: the happy path, the authentication failure, the missing folder and the missing file |
+| `webdav/M3uBackupParserTest` | 5 | The extended M3U format of the favourites file |
+| `lyrics/LyricsMatcherTest` | 9 | A candidate is only accepted when the artist and the title match exactly |
+| `updater/UpdateCheckerTest` | 7 | A newer version is an update, the same or an older one is not |
+| `utils/EqualizerBandLevelsTest` | 11 | The storage of the band levels and the clamping to the range of the device |
+| `database/station/StationQueryBuilderTest` | 15 | The SQL of the filters and of the search, and the quoting of the search term |
+| `players/exoplayer/RetryPolicyTest` | 6 | The backoff grows, is capped and never overflows |
+| `recording/RecordingFileNamingTest` | 8 | The name of a recording carries the artist and the title and stays legal |
+| `station/live/metadata/lastfm/LfmScrobblePolicyTest` | 13 | The scrobble rules: really heard, once, never guessed |
+| `station/live/metadata/lastfm/LfmApiClientTest` | 5 | The signature of an API call |
+| `utils/GeoUtilsTest` | 6 | The distance between two coordinates and the invalid ones |
+
+Two of these tests found real defects while they were written, and both were
+fixed: the decoding of a damaged band level list lost the values behind the
+broken one, and the prefix search of the station list put the `*` inside the
+quotes, where FTS reads it as a literal character.
+
+### 5.2 The database
+
+| Version | Tables | Note |
+|---------|--------|------|
+| 1 (before) | `track_history` | The state of the workspace before this run |
+| 2 | `track_history`, `stations`, `station_fts` | `MIGRATION_1_2` |
+| 3 | `track_history`, `stations`, `station_fts`, `station_folders` | `MIGRATION_2_3` |
+
+The destructive fallback was **removed**. Before this run the database was
+built with `fallbackToDestructiveMigration()`, so an upgrade would have dropped
+the track history of the user. Now a schema change without a migration fails
+loudly instead.
+
+The exported schemas are committed under `app/schemas/`, and the migration
+test validates the migrated database against them.
+
+### 5.3 The commands that ran
+
+```
+.\gradlew.bat --no-daemon :app:assembleFreeDebug :app:assemblePlayDebug \
+    :app:testFreeDebugUnitTest :app:testPlayDebugUnitTest \
+    :app:assembleFreeDebugAndroidTest :app:lintFreeDebug
+```
+
+### 5.4 What the stages did **not** do
+
+The list below is not a summary of the roadmap; it is the list of the parts of
+the eight stages that this run did not finish. Nothing in the code claims
+otherwise.
+
+* **The ring buffer was not changed.** The stage 6 instruction was to write
+  the ring buffer tests *before* the buffer logic is touched. The tests were
+  not written, so the buffer was left alone. `RetryPolicy` and
+  `RecordingFileNaming` are the parts of the stage that were done.
+* **The playback does not use `RetryPolicy` yet.** The policy is implemented
+  and tested, but it is not wired into `ExoPlayerWrapper`.
+* **The scrobbling is not wired into the player.** The policy and the API
+  client are implemented and tested, but nothing feeds the current track into
+  the policy, and there is no login flow for the user yet. A scrobble is
+  therefore never sent.
+* **The folders have no user interface.** The model, the rules and the
+  Android Auto view exist; there is no screen in the app to create, rename or
+  drag a station into a folder.
+* **The station search is not wired into the UI.** The repository, the SQL and
+  the full text index exist and are tested at the level of the query; no
+  screen uses them yet.
+* **The equalizer, the lyrics, the WebDAV backup and the updater are
+  reachable from the settings**, but the lyrics lookup is not triggered by the
+  metadata of the player, and the updater only checks and downloads - it does
+  not install the package.
+* **The widget shows the station of the history**, not the station that is
+  playing right now, because the player service does not publish that state
+  to the widget.
+* **"Stations near me" has no screen.** `GeoUtils` calculates the distance and
+  sorts the stations; the position of the user is never read.
+
+---
+
 ## Not verified / not claimed
 
 * **No device or emulator verification.** No instrumented (Espresso) test was

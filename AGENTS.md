@@ -50,6 +50,13 @@ remote and do not rewrite published history.
 10. **Do not claim device verification** unless a build was actually installed
     and exercised on a device or emulator. Say "not verified on device" when
     it was not.
+11. **Never switch the destructive fallback back on.** The database is at
+    version 3 and every step has a hand written migration in
+    `database/Migrations.java`. `fallbackToDestructiveMigration()` would drop
+    the track history of the user on the next upgrade - a schema change
+    without a migration has to fail loudly instead. The exported schemas live
+    in `app/schemas/` and are committed, because the migration test validates
+    against them.
 
 ## Toolchain
 
@@ -91,7 +98,7 @@ app/build/outputs/apk/play/debug/RadioDroid-play-debug-DEV-<version>-<gitHash>.a
 
 ## Code conventions
 
-* The codebase is **Java** (132 files under `app/src/main`) with a small
+* The codebase is **Java** (170 files under `app/src/main`) with a small
   Kotlin minority (3 files). Keep new code in Java unless there is a clear
   reason to use Kotlin; do not rewrite Java files as Kotlin.
 * 4-space indentation, no tabs. Existing brace style: braces on the same line.
@@ -124,7 +131,13 @@ app/build/outputs/apk/play/debug/RadioDroid-play-debug-DEV-<version>-<gitHash>.a
 ## Current phase tracker
 
 See [`PROJECT_STATUS.md`](PROJECT_STATUS.md) for what is done, what is in
-flight and what is explicitly out of scope.
+flight and what is explicitly out of scope. It carries the tracker of the
+phases 0–2 and the tracker of the eight implementation stages.
+
+The ported code of the feature donor lives in `vendor/xueshi86-port/` - see
+[`vendor/xueshi86-port/README.md`](vendor/xueshi86-port/README.md) for what was
+ported and what was deliberately left out. Every ported file carries a header
+that names the original author.
 
 ## Validation evidence
 

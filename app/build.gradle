@@ -271,7 +271,7 @@ dependencies {
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
     androidTestImplementation 'androidx.test:runner:1.6.2'
     androidTestImplementation 'androidx.test:rules:1.6.1'
-    androidTestImplementation 'androidx.test:uiautomator:uiautomator:2.3.0'
+    androidTestImplementation 'androidx.test.uiautomator:uiautomator:2.3.0'
     // Needed by the migration test, which runs the real migrations against a real SQLite.
     androidTestImplementation 'androidx.room:room-testing:2.7.2'
 

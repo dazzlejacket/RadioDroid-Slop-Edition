@@ -75,7 +75,9 @@ public final class GeoUtils {
             double latitude, double longitude) {
         java.util.List<net.programmierecke.radiodroid2.station.DataRadioStation> sorted =
                 new java.util.ArrayList<>(stations);
-        sorted.sort((first, second) -> {
+        // Collections.sort is used instead of List.sort, because List.sort
+        // needs API 24 and the app supports API 23.
+        java.util.Collections.sort(sorted, (first, second) -> {
             double firstDistance = distanceKm(latitude, longitude, first.latitude, first.longitude);
             double secondDistance = distanceKm(latitude, longitude, second.latitude, second.longitude);
             if (Double.isNaN(firstDistance) && Double.isNaN(secondDistance)) {

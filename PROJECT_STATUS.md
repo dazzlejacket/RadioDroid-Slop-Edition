@@ -79,6 +79,40 @@ headset all show the same title/artist, correctly split.
 
 ---
 
+## Stage tracker — the eight implementation stages
+
+The eight stages of the implementation run are tracked here. The evidence for
+every row is in [`validation/modernization/RESULTS.md`](validation/modernization/RESULTS.md).
+
+| # | Stage | State | Evidence |
+|---|-------|-------|----------|
+| 1 | Port the xueshi86 features: WebDAV backup, lyrics, equalizer, settings backup, WorkManager, in-app updater | **Done** | `webdav/`, `lyrics/`, `backup/`, `updater/`, `ui/EqualizerActivity`, `service/WebDavBackupWorker`, `vendor/xueshi86-port/README.md` |
+| 2 | Room station database + full text search, filters, sort, safe migration | **Done** | `database/station/StationEntity`, `StationDao`, `StationRepository`, `StationQueryBuilder`, `database/Migrations.java` (1→2) |
+| 3 | Favourites folders, nested groups, no data loss | **Done** | `database/station/StationFolder`, `StationFolderDao`, `FolderManager`, `database/Migrations.java` (2→3) |
+| 4 | Android Auto: folders, recent stations, genre pagination | **Done** | `service/RadioDroidBrowser.java` |
+| 5 | Metadata + native Last.fm scrobbling with thresholds and de-duplication | **Done** (policy + API client) | `station/live/metadata/lastfm/LfmScrobblePolicy`, `LfmApiClient` |
+| 6 | Playback reliability + recording | **Partial** | `players/exoplayer/RetryPolicy`, `recording/RecordingFileNaming` |
+| 7 | Discovery and polish: geo coordinates, home screen widget | **Partial** | `utils/GeoUtils`, `widget/StationWidgetProvider` |
+| 8 | iOS readiness documentation | **Done** | `docs/ios-readiness.md` |
+
+### What the stages changed in the database
+
+The database went from version 1 to version 3. The destructive fallback was
+removed, so an upgrade can never drop the track history of the user. A schema
+change without a migration fails loudly instead.
+
+| Version | What it added |
+|---------|---------------|
+| 1 | The table `track_history` (the state before this run) |
+| 2 | The table `stations` and the full text index `station_fts` |
+| 3 | The table `station_folders` |
+
+The favourites of the user stay in the preferences of the app. The database
+holds a searchable copy of them, so a change of the database can never lose a
+favourite.
+
+---
+
 ## Known gaps / not verified
 
 These are **not** claimed as done anywhere in this repository.
