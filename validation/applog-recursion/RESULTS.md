@@ -247,15 +247,15 @@ The whole class fails with the bug and is green without it. The proof is in
 | Unit tests (`free`) | 358 tests, 0 failures | **390 tests, 0 failures** |
 | Unit tests (`play`) | not run | **390 tests, 0 failures** |
 | Lint (`:app:lintFreeDebug`) | — | **0 errors** (`abortOnError true`) |
-| Debug APK (`free`) | — | `app/build/outputs/apk/free/debug/RadioDroid-free-debug-DEV-0.86.908-morckx-9a8e2aa.apk` |
-| Debug APK (`play`) | — | `app/build/outputs/apk/play/debug/RadioDroid-play-debug-DEV-0.86.908-morckx-9a8e2aa.apk` |
+| Debug APK (`free`) | — | `app/build/outputs/apk/free/debug/RadioDroid-free-debug-DEV-0.86.908-morckx-27d223b.apk` |
+| Debug APK (`play`) | — | `app/build/outputs/apk/play/debug/RadioDroid-play-debug-DEV-0.86.908-morckx-27d223b.apk` |
 
 The 32 new tests are the ones of the table above.
 
 Both APKs carry `versionCode 104`, `versionName 0.86.908-morckx`,
-`targetSdk 37` and the hash of the commit they were built from (`9a8e2aa`).
-They are signed with the debug key of the machine — see
-[`docs/BUILD.md`](../../docs/BUILD.md) § Signing.
+`targetSdk 37` and the hash of the commit they were built from (`27d223b`,
+which contains the fix `09e9b3d`). They are signed with the debug key of the
+machine — see [`docs/BUILD.md`](../../docs/BUILD.md) § Signing.
 
 ## 6. What is **not** verified
 
@@ -275,7 +275,7 @@ They are signed with the debug key of the machine — see
 ## 7. How to check it on a phone
 
 ```powershell
-adb install -r app\build\outputs\apk\free\debug\RadioDroid-free-debug-DEV-0.86.908-morckx-9a8e2aa.apk
+adb install -r app\build\outputs\apk\free\debug\RadioDroid-free-debug-DEV-0.86.908-morckx-27d223b.apk
 adb shell am start -n net.programmierecke.radiodroid2/.ActivityMain
 adb logcat -s HLP RadioDroid
 ```
@@ -295,6 +295,7 @@ package of the in-app log with it:
 | `09e9b3d` | the logger with the fixed dispatch, the three new classes around it, the screen of the log, the 32 new tests, `versionCode` 103 → 104 |
 | `9a8e2aa` | `PROJECT_STATUS.md` (phase 3.3) and this report |
 | `4fe8d04` | the names of the built APKs in this report |
+| `27d223b` | the rewrite that made the logger call itself, shown in this report — **the build of the APKs** |
 
 The wiring of the log into the app (the `AppLog.init()` in
 `RadioDroidApp`, the entry in `FragmentSettings`) belongs to the work in
