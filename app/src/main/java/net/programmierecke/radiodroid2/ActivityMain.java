@@ -38,6 +38,7 @@ import androidx.annotation.NonNull;
 import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
@@ -129,6 +130,11 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
     DrawerLayout mDrawerLayout;
     NavigationView mNavigationView;
     BottomNavigationView mBottomNavigationView;
+    /**
+     * The toggle of the drawer - it keeps the state of the button of the
+     * toolbar in sync with the state of the drawer.
+     */
+    private ActionBarDrawerToggle mDrawerToggle;
     FragmentManager mFragmentManager;
     BroadcastReceiver broadcastReceiver;
     MenuItem menuItemSearch;
@@ -299,7 +305,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         }
 
         // The drawer is opened with the button of the toolbar, in both modes.
-        ActionBarDrawerToggle mDrawerToggle = new ActionBarDrawerToggle(this, mDrawerLayout, R.string.app_name, R.string.app_name);
+        mDrawerToggle = new ActionBarDrawerToggle(this, mDrawerLayout, R.string.app_name, R.string.app_name);
         mDrawerLayout.addDrawerListener(mDrawerToggle);
 
         // Add custom drawer listener for Android TV auto-selection
@@ -340,8 +346,10 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
 
         mDrawerToggle.syncState();
 
-        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         getSupportActionBar().setHomeButtonEnabled(true);
+
+        // The button of the drawer is on every screen.
+        showDrawerButton();
 
         smallPlayerFragment = (FragmentPlayerSmall) mFragmentManager.findFragmentById(R.id.fragment_player_small);
         fullPlayerFragment = (FragmentPlayerFull) mFragmentManager.findFragmentById(R.id.fragment_player_full);
@@ -505,7 +513,57 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
 
         appBarLayout.setExpanded(true);
 
+        // The button of the drawer belongs to every screen.
+        showDrawerButton();
+
         return false;
+    }
+
+    /**
+     * Puts the button of the drawer on the toolbar.
+     *
+     * <p>The destinations of the drawer - the import of the stations, the
+     * nearby stations, the folders and the search - are only reachable with
+     * that button, so it must be on every screen and it must never be
+     * removed by a fragment. The button always opens the drawer, it never
+     * goes back; the screens that need a "back" use the back button of the
+     * system.</p>
+     */
+    public void showDrawerButton() {
+        final Toolbar toolbar = getToolbar();
+        if (toolbar == null)
+            return;
+
+        // The state of the drawer is kept in sync with the button.
+        if (mDrawerToggle != null)
+            mDrawerToggle.syncState();
+
+        final ActionBar actionBar = getSupportActionBar();
+        if (actionBar != null) {
+            actionBar.setDisplayShowHomeEnabled(true);
+            // Without that flag the toolbar gets an empty navigation slot.
+            actionBar.setDisplayHomeAsUpEnabled(true);
+        }
+
+        // The button opens the drawer - it never goes back.
+        toolbar.setNavigationOnClickListener(v -> toggleDrawer());
+
+        if (BuildConfig.DEBUG && toolbar.getNavigationIcon() == null) {
+            AppLog.d(TAG, "The button of the drawer is not on the toolbar");
+        }
+    }
+
+    /**
+     * Opens the navigation drawer, or closes it when it is already open.
+     */
+    private void toggleDrawer() {
+        if (mDrawerLayout == null)
+            return;
+
+        if (mDrawerLayout.isDrawerOpen(GravityCompat.START))
+            mDrawerLayout.closeDrawer(GravityCompat.START);
+        else
+            mDrawerLayout.openDrawer(GravityCompat.START);
     }
 
     private void setupBackPressedCallback() {
@@ -761,6 +819,10 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         if (playerBottomSheet.getState() == BottomSheetBehavior.STATE_EXPANDED) {
             appBarLayout.setExpanded(false);
         }
+
+        // The button of the drawer is on every screen - it is restored here,
+        // because a fragment may have removed it in the meantime.
+        showDrawerButton();
 
         Intent intent = getIntent();
         if (intent != null) {
@@ -1653,6 +1715,14 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
                 return R.id.nav_item_history;
             } else if (currentFragment instanceof FragmentAlarm) {
                 return R.id.nav_item_alarm;
+            } else if (currentFragment instanceof FragmentImport) {
+                return R.id.nav_item_import;
+            } else if (currentFragment instanceof FragmentNearMe) {
+                return R.id.nav_item_near_me;
+            } else if (currentFragment instanceof FragmentFolders) {
+                return R.id.nav_item_folders;
+            } else if (currentFragment instanceof FragmentSearch) {
+                return R.id.nav_item_search;
             } else if (currentFragment instanceof FragmentSettings) {
                 return R.id.nav_item_settings;
             } else if (currentFragment instanceof FragmentTabs) {
