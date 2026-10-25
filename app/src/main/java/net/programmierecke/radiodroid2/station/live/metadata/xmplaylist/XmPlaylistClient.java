@@ -13,6 +13,7 @@ import java.io.IOException;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
@@ -37,6 +38,9 @@ import okhttp3.ResponseBody;
  * GET https://xmplaylist.com/api/station              the list of the channels
  * GET https://xmplaylist.com/api/station/{deeplink}   the tracks of a channel
  * </pre>
+ *
+ * <p>Every call is written into the log of the app, so it can be seen that
+ * the lookup ran at all and what the service answered.</p>
  */
 public class XmPlaylistClient {
 
@@ -55,6 +59,149 @@ public class XmPlaylistClient {
     }
 
     /**
+     * The answer of the service about the list of the channels.
+     */
+    public static final class ChannelListResult {
+
+        /** Whether the service answered with a list that could be read. */
+        public final boolean successful;
+
+        /** Whether the service does not know the address (answer 404). */
+        public final boolean notFound;
+
+        /** The number of the answer, 0 when the service could not be reached. */
+        public final int statusCode;
+
+        /** The channels of the service. */
+        @NonNull
+        public final List<XmPlaylistChannel> channels;
+
+        public ChannelListResult(boolean successful, boolean notFound, int statusCode,
+                                 @Nullable List<XmPlaylistChannel> channels) {
+            this.successful = successful;
+            this.notFound = notFound;
+            this.statusCode = statusCode;
+            this.channels = (channels == null) ? Collections.<XmPlaylistChannel>emptyList() : channels;
+        }
+    }
+
+    /**
+     * The answer of the service about the tracks of a channel.
+     */
+    public static final class TrackListResult {
+
+        /** Whether the service answered with a list that could be read. */
+        public final boolean successful;
+
+        /** Whether the service does not know the channel (answer 404). */
+        public final boolean notFound;
+
+        /** The number of the answer, 0 when the service could not be reached. */
+        public final int statusCode;
+
+        /** The tracks of the channel, newest first. */
+        @NonNull
+        public final List<XmPlaylistTrack> tracks;
+
+        public TrackListResult(boolean successful, boolean notFound, int statusCode,
+                               @Nullable List<XmPlaylistTrack> tracks) {
+            this.successful = successful;
+            this.notFound = notFound;
+            this.statusCode = statusCode;
+            this.tracks = (tracks == null) ? Collections.<XmPlaylistTrack>emptyList() : tracks;
+        }
+    }
+
+    /**
+     * The answer of one call of the service.
+     */
+    private static final class Answer {
+
+        /** The address that was asked for. */
+        @NonNull
+        final String url;
+
+        /** The number of the answer, 0 when the service could not be reached. */
+        final int statusCode;
+
+        /** The text of the answer, null when there is none. */
+        @Nullable
+        final String body;
+
+        /** The reason of the failure, null when there is none. */
+        @Nullable
+        final String error;
+
+        Answer(@NonNull String url, int statusCode, @Nullable String body, @Nullable String error) {
+            this.url = url;
+            this.statusCode = statusCode;
+            this.body = body;
+            this.error = error;
+        }
+
+        boolean isSuccessful() {
+            return statusCode >= 200 && statusCode < 300 && body != null;
+        }
+    }
+
+    /**
+     * Asks the service for the list of the channels.
+     *
+     * @return the answer of the service, with the list of the channels.
+     */
+    @NonNull
+    public ChannelListResult fetchChannels() {
+        Answer answer = get("station");
+        if (!answer.isSuccessful()) {
+            logFailure(answer);
+            return new ChannelListResult(false, answer.statusCode == 404, answer.statusCode, null);
+        }
+
+        List<XmPlaylistChannel> channels;
+        try {
+            channels = parseChannels(answer.body);
+        } catch (JSONException e) {
+            AppLog.w(TAG, "GET " + answer.url + " -> " + answer.statusCode
+                    + ", the answer could not be read: " + e.getMessage());
+            return new ChannelListResult(false, false, answer.statusCode, null);
+        }
+
+        AppLog.i(TAG, "GET " + answer.url + " -> " + answer.statusCode + ", " + channels.size() + " channels");
+        return new ChannelListResult(true, false, answer.statusCode, channels);
+    }
+
+    /**
+     * Asks the service for the tracks of a channel.
+     *
+     * @param deeplink the short name of the channel.
+     * @return the answer of the service, with the tracks of the channel.
+     */
+    @NonNull
+    public TrackListResult fetchTracks(@NonNull String deeplink) {
+        if (deeplink.trim().isEmpty()) {
+            return new TrackListResult(false, false, 0, null);
+        }
+
+        Answer answer = get("station/" + deeplink.trim());
+        if (!answer.isSuccessful()) {
+            logFailure(answer);
+            return new TrackListResult(false, answer.statusCode == 404, answer.statusCode, null);
+        }
+
+        List<XmPlaylistTrack> tracks;
+        try {
+            tracks = parseTracks(answer.body);
+        } catch (JSONException e) {
+            AppLog.w(TAG, "GET " + answer.url + " -> " + answer.statusCode
+                    + ", the answer could not be read: " + e.getMessage());
+            return new TrackListResult(false, false, answer.statusCode, null);
+        }
+
+        AppLog.i(TAG, "GET " + answer.url + " -> " + answer.statusCode + ", " + tracks.size() + " tracks");
+        return new TrackListResult(true, false, answer.statusCode, tracks);
+    }
+
+    /**
      * The channels of the service.
      *
      * @return the channels, or an empty list when the service cannot be
@@ -62,31 +209,7 @@ public class XmPlaylistClient {
      */
     @NonNull
     public List<XmPlaylistChannel> getChannels() {
-        List<XmPlaylistChannel> channels = new ArrayList<>();
-
-        String response = get("station");
-        if (response == null) {
-            return channels;
-        }
-
-        try {
-            JSONObject root = new JSONObject(response);
-            JSONArray results = root.optJSONArray("results");
-            if (results == null) {
-                return channels;
-            }
-            for (int i = 0; i < results.length(); i++) {
-                JSONObject item = results.optJSONObject(i);
-                if (item == null) {
-                    continue;
-                }
-                channels.add(toChannel(item));
-            }
-        } catch (JSONException e) {
-            AppLog.w(TAG, "The channels could not be read: " + e.getMessage());
-        }
-
-        return channels;
+        return fetchChannels().channels;
     }
 
     /**
@@ -98,35 +221,61 @@ public class XmPlaylistClient {
      */
     @NonNull
     public List<XmPlaylistTrack> getTracks(@NonNull String deeplink) {
+        return fetchTracks(deeplink).tracks;
+    }
+
+    /**
+     * Reads the list of the channels out of an answer of the service.
+     *
+     * @param json the text of the answer.
+     * @return the channels of the service.
+     * @throws JSONException when the answer is not a list of channels.
+     */
+    @NonNull
+    static List<XmPlaylistChannel> parseChannels(@NonNull String json) throws JSONException {
+        List<XmPlaylistChannel> channels = new ArrayList<>();
+
+        JSONObject root = new JSONObject(json);
+        JSONArray results = root.optJSONArray("results");
+        if (results == null) {
+            return channels;
+        }
+        for (int i = 0; i < results.length(); i++) {
+            JSONObject item = results.optJSONObject(i);
+            if (item == null) {
+                continue;
+            }
+            channels.add(toChannel(item));
+        }
+
+        return channels;
+    }
+
+    /**
+     * Reads the list of the tracks out of an answer of the service.
+     *
+     * @param json the text of the answer.
+     * @return the tracks of the channel, newest first.
+     * @throws JSONException when the answer is not a list of tracks.
+     */
+    @NonNull
+    static List<XmPlaylistTrack> parseTracks(@NonNull String json) throws JSONException {
         List<XmPlaylistTrack> tracks = new ArrayList<>();
 
-        if (deeplink.trim().isEmpty()) {
+        JSONObject root = new JSONObject(json);
+        JSONArray results = root.optJSONArray("results");
+        if (results == null) {
             return tracks;
         }
-
-        String response = get("station/" + deeplink.trim());
-        if (response == null) {
-            return tracks;
-        }
-
-        try {
-            JSONObject root = new JSONObject(response);
-            JSONArray results = root.optJSONArray("results");
-            if (results == null) {
-                return tracks;
+        for (int i = 0; i < results.length(); i++) {
+            JSONObject item = results.optJSONObject(i);
+            if (item == null) {
+                continue;
             }
-            for (int i = 0; i < results.length(); i++) {
-                JSONObject item = results.optJSONObject(i);
-                if (item == null) {
-                    continue;
-                }
-                XmPlaylistTrack track = toTrack(item);
-                if (track != null) {
-                    tracks.add(track);
-                }
+            XmPlaylistTrack track = toTrack(item);
+            if (track != null) {
+                tracks.add(track);
             }
-        } catch (JSONException e) {
-            AppLog.w(TAG, "The tracks could not be read: " + e.getMessage());
         }
 
         return tracks;
@@ -136,7 +285,7 @@ public class XmPlaylistClient {
      * Turns one entry of the channel list into a channel.
      */
     @NonNull
-    private XmPlaylistChannel toChannel(@NonNull JSONObject item) {
+    static XmPlaylistChannel toChannel(@NonNull JSONObject item) {
         List<String> genres = new ArrayList<>();
         JSONArray genreArray = item.optJSONArray("genres");
         if (genreArray != null) {
@@ -149,6 +298,7 @@ public class XmPlaylistClient {
         }
 
         return new XmPlaylistChannel(
+                item.optString("id", ""),
                 item.optString("name", ""),
                 item.optString("number", ""),
                 item.optString("deeplink", ""),
@@ -161,7 +311,7 @@ public class XmPlaylistClient {
      * Turns one entry of the track list into a track.
      */
     @Nullable
-    private XmPlaylistTrack toTrack(@NonNull JSONObject item) {
+    static XmPlaylistTrack toTrack(@NonNull JSONObject item) {
         JSONObject trackObject = item.optJSONObject("track");
         if (trackObject == null) {
             return null;
@@ -219,26 +369,35 @@ public class XmPlaylistClient {
      * Performs a call of the service.
      *
      * @param path the path behind the address of the service.
-     * @return the answer of the service, or {@code null} when the call
-     *         failed.
+     * @return the answer of the service.
      */
-    @Nullable
-    private String get(@NonNull String path) {
+    @NonNull
+    private Answer get(@NonNull String path) {
+        String url = BASE_URL + path;
         Request request = new Request.Builder()
-                .url(BASE_URL + path)
+                .url(url)
                 .header("Accept", "application/json")
                 .build();
 
         try (Response response = httpClient.newCall(request).execute()) {
             ResponseBody body = response.body();
             if (!response.isSuccessful() || body == null) {
-                AppLog.w(TAG, "The service answered with " + response.code());
-                return null;
+                return new Answer(url, response.code(), null, null);
             }
-            return body.string();
+            return new Answer(url, response.code(), body.string(), null);
         } catch (IOException e) {
-            AppLog.w(TAG, "The service could not be reached: " + e.getMessage());
-            return null;
+            return new Answer(url, 0, null, (e.getMessage() == null) ? e.toString() : e.getMessage());
+        }
+    }
+
+    /**
+     * Writes the failure of a call into the log.
+     */
+    private void logFailure(@NonNull Answer answer) {
+        if (answer.error != null) {
+            AppLog.w(TAG, "GET " + answer.url + " -> failed: " + answer.error);
+        } else {
+            AppLog.w(TAG, "GET " + answer.url + " -> " + answer.statusCode);
         }
     }
 

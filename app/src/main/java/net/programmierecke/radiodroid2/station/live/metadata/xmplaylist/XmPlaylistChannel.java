@@ -15,6 +15,15 @@ import java.util.Locale;
  */
 public class XmPlaylistChannel {
 
+    /**
+     * The stable number of the channel, for example
+     * "194adbca-34d6-cb94-b153-3488ee563308".
+     *
+     * <p>The number does not change when the service renames the channel, so
+     * it is the one thing that a station can be matched by.</p>
+     */
+    public final String id;
+
     /** The name of the channel, for example "SiriusXM Hits 1". */
     public final String name;
 
@@ -33,15 +42,32 @@ public class XmPlaylistChannel {
     /** The short description of the channel. */
     public final String description;
 
-    public XmPlaylistChannel(@NonNull String name, @Nullable String number, @Nullable String deeplink,
-                             @NonNull List<String> genres, @Nullable String imageUrl,
-                             @Nullable String description) {
+    public XmPlaylistChannel(@Nullable String id, @NonNull String name, @Nullable String number,
+                             @Nullable String deeplink, @NonNull List<String> genres,
+                             @Nullable String imageUrl, @Nullable String description) {
+        this.id = id == null ? "" : id.trim();
         this.name = name == null ? "" : name.trim();
         this.number = number == null ? "" : number.trim();
         this.deeplink = deeplink == null ? "" : deeplink.trim();
         this.genres = (genres == null) ? new ArrayList<>() : new ArrayList<>(genres);
         this.imageUrl = imageUrl == null ? "" : imageUrl.trim();
         this.description = description == null ? "" : description.trim();
+    }
+
+    /**
+     * A channel whose stable number is not known.
+     *
+     * <p>It is used by the callers that only have the name of the channel.</p>
+     */
+    public XmPlaylistChannel(@NonNull String name, @Nullable String number, @Nullable String deeplink,
+                             @NonNull List<String> genres, @Nullable String imageUrl,
+                             @Nullable String description) {
+        this("", name, number, deeplink, genres, imageUrl, description);
+    }
+
+    /** Whether the channel has a stable number. */
+    public boolean hasId() {
+        return !id.isEmpty();
     }
 
     /**
