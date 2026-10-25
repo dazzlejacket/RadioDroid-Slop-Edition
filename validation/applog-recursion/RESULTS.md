@@ -78,6 +78,23 @@ were rewritten to calls of `AppLog` itself. The leftover
 `import net.programmierecke.radiodroid2.logging.AppLog;` on line 5 of the
 file — a class importing itself — is the fingerprint of that rewrite.
 
+The rewrite is visible in the whole app, because `android.util.Log` was
+replaced by `AppLog` everywhere in the phase that added the in-app log:
+
+```diff
+--- a/app/src/free/java/net/programmierecke/radiodroid2/GoogleProviderHelper.java
++++ b/app/src/free/java/net/programmierecke/radiodroid2/GoogleProviderHelper.java
+-import android.util.Log;
++import net.programmierecke.radiodroid2.logging.AppLog;
+...
+-        Log.i("HLP","Google helper not installed because compiled as FREE version.");
++        AppLog.i("HLP","Google helper not installed because compiled as FREE version.");
+```
+
+The same replacement was applied **inside** `AppLog.java` as well — and there
+it destroyed the logger, because the calls it made were the ones to
+`android.util.Log` that the logger itself has to make.
+
 **What the crash did besides killing the app:** `capture()` on line 289 was
 behind the cycle and was never reached, so the in-app log (the ring buffer
 and the log file) stayed empty. The feature was dead in the same way the app
@@ -265,3 +282,25 @@ adb logcat -s HLP RadioDroid
 
 The app has to open, and the line of the google helper has to show up in the
 logcat. The log can also be read inside the app: **Settings → Diagnostics**.
+
+## 8. How the fix gets into the line of the work
+
+The branch of the fix is `fix/applog-startup-recursion`, based on
+`feature/next-phase-wiring` at `c3cc233`. The logger is **new to the
+repository** — it was never committed before, so this branch brings the whole
+package of the in-app log with it:
+
+| Commit | What it holds |
+|--------|---------------|
+| `09e9b3d` | the logger with the fixed dispatch, the three new classes around it, the screen of the log, the 32 new tests, `versionCode` 103 → 104 |
+| `9a8e2aa` | `PROJECT_STATUS.md` (phase 3.3) and this report |
+| `4fe8d04` | the names of the built APKs in this report |
+
+The wiring of the log into the app (the `AppLog.init()` in
+`RadioDroidApp`, the entry in `FragmentSettings`) belongs to the work in
+flight and is **not** part of these commits.
+
+**The fix has to be merged into `feature/next-phase-wiring` before the phase
+work goes on.** Checking that branch out without the merge removes the
+package of the log from the working tree, because it is not part of that
+branch.
