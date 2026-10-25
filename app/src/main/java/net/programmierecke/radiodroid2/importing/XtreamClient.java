@@ -178,6 +178,10 @@ public class XtreamClient {
         station.group = item.optString("category_name", "");
         station.logoUrl = item.optString("stream_icon", "");
         station.channelId = streamId;
+        // The identifier of the stream only means something at this server.
+        // It is not the identifier of a channel at the xmplaylist service and
+        // must never be written into that field.
+        station.xtreamStreamId = item.optString("stream_id", "");
         station.bitrate = item.optInt("bitrate", 0);
 
         String extension = item.optString("container_extension", "");

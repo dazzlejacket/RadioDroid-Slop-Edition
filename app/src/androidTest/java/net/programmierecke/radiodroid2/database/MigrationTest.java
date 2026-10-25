@@ -157,6 +157,48 @@ public class MigrationTest {
         database.close();
     }
 
+    /**
+     * The upgrade from version 3 to version 4 adds the fields of the imported
+     * stations and keeps the stations that are already there.
+     *
+     * <p>The new fields are empty for the stations of the version 3, and the
+     * favorite flag, the folder and the history of a station stay as they
+     * are.</p>
+     */
+    @Test
+    public void migrateFrom3To4KeepsTheStations() throws IOException {
+        SupportSQLiteDatabase database = helper.createDatabase(TEST_DATABASE, 3);
+        database.execSQL("INSERT INTO stations "
+                + "(stationUuid, name, streamUrl, homePageUrl, iconUrl, country, countryCode, state, "
+                + "tags, language, codec, bitrate, clickCount, votes, working, hls, latitude, longitude, "
+                + "hasGeoInfo, lastPlayedAt, addedAt, favourite, sortOrder) "
+                + "VALUES ('uuid-1', 'Radio', 'http://example.org/s', '', '', 'Germany', 'de', '', "
+                + "'pop', 'german', 'MP3', 128, 10, 1, 1, 0, 0.0, 0.0, 0, 0, 0, 1, 0)");
+        database.close();
+
+        database = helper.runMigrationsAndValidate(TEST_DATABASE, 4, true,
+                Migrations.MIGRATION_3_4);
+
+        assertEquals(1, countRows(database, "stations"));
+
+        // The new fields are empty for the stations that were already there.
+        android.database.Cursor cursor = database.query(
+                "SELECT `group`, xmPlaylistChannelId, xmPlaylistChannelNumber, xtreamStreamId, imported "
+                        + "FROM stations WHERE stationUuid = 'uuid-1'");
+        try {
+            assertTrue(cursor.moveToFirst());
+            assertEquals("", cursor.getString(0));
+            assertEquals("", cursor.getString(1));
+            assertEquals("", cursor.getString(2));
+            assertEquals("", cursor.getString(3));
+            assertEquals(0, cursor.getInt(4));
+        } finally {
+            cursor.close();
+        }
+
+        database.close();
+    }
+
     private int countRows(SupportSQLiteDatabase database, String table) {
         android.database.Cursor cursor = database.query("SELECT COUNT(*) FROM " + table);
         try {

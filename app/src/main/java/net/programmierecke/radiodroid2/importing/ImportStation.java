@@ -51,6 +51,36 @@ public class ImportStation {
     /** The identifier of the channel at the provider, or an empty string. */
     public String channelId = "";
 
+    /**
+     * The identifier of the channel at the xmplaylist service.
+     *
+     * <p>The identifier comes from the playlist alone - from its
+     * {@code tvg-id} attribute or from an {@code x-siriusxm-id} or
+     * {@code xmplaylist-id} attribute. The identifier of a stream at an
+     * Xtream Codes server is a different thing and never belongs here, it
+     * has its own field.</p>
+     */
+    public String xmPlaylistChannelId = "";
+
+    /**
+     * The number of the SiriusXM channel of the station, for example "22" for
+     * Pearl Jam Radio.
+     *
+     * <p>The number belongs to the channel of SiriusXM and not to the stream
+     * at the provider of the station.</p>
+     */
+    public String xmPlaylistChannelNumber = "";
+
+    /**
+     * The identifier of the stream at the provider of an Xtream Codes
+     * server.
+     *
+     * <p>The identifier is the {@code stream_id} of the server. It only means
+     * something at that server, so it must never be used as the identifier of
+     * a channel at the xmplaylist service.</p>
+     */
+    public String xtreamStreamId = "";
+
     /** The uuid of the station in the radio browser, or an empty string. */
     public String radioBrowserUuid = "";
 
@@ -151,7 +181,32 @@ public class ImportStation {
         if (group != null && !group.isEmpty()) {
             attributes.put("group-title", group);
         }
+        if (xmPlaylistChannelId != null && !xmPlaylistChannelId.isEmpty()) {
+            attributes.put("tvg-id", xmPlaylistChannelId);
+        }
+        if (xmPlaylistChannelNumber != null && !xmPlaylistChannelNumber.isEmpty()) {
+            attributes.put("tvg-channel-number", xmPlaylistChannelNumber);
+        }
         return attributes;
+    }
+
+    /**
+     * Whether the station can be played by the app.
+     *
+     * <p>A station without an address can not be played, and an address that
+     * the app does not know how to open can not be played either. Such a
+     * station is left out of the import.</p>
+     */
+    public boolean isUsable() {
+        String address = streamUrl == null ? "" : streamUrl.trim();
+        if (address.isEmpty()) {
+            return false;
+        }
+        String lower = address.toLowerCase(Locale.US);
+        return lower.startsWith("http://") || lower.startsWith("https://")
+                || lower.startsWith("rtsp://") || lower.startsWith("rtmp://")
+                || lower.startsWith("rtmps://") || lower.startsWith("udp://")
+                || lower.startsWith("mms://");
     }
 
     @Override

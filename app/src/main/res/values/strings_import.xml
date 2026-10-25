@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The texts of the import.
+
+    The placeholders of the result are filled in by ImportSummary, so that the
+    numbers of the import can be shown separately.
+-->
+<resources>
+    <string name="import_result_counts">{parsed} read, {selected} picked, {added} added, {updated} updated, {existing} unchanged, {skipped} skipped, {failed} failed</string>
+</resources>

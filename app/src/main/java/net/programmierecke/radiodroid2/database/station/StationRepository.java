@@ -140,6 +140,87 @@ public class StationRepository {
     }
 
     /**
+     * Puts an imported station into the local database.
+     *
+     * <p>A station that is already in the database is never replaced, so that
+     * it keeps its folder, its order, the time it was added and its
+     * history.</p>
+     *
+     * @return the id of the new row, or -1 when the station was already
+     *         there.
+     */
+    public long insertImported(@NonNull StationEntity station) {
+        long id = database.stationDao().insertIfAbsent(station);
+        if (id > 0) {
+            station.id = id;
+            updateSearchIndex(station);
+        }
+        return id;
+    }
+
+    /**
+     * Changes the data of a station that is already in the local database.
+     *
+     * <p>Only the data that a playlist can bring is written. The favourite
+     * flag, the folder, the order and the history of the station stay as they
+     * are.</p>
+     *
+     * @return true when the station was changed.
+     */
+    public boolean updateImported(@NonNull StationEntity station) {
+        int changed = database.stationDao().updateImportedContent(
+                station.stationUuid,
+                station.name,
+                station.streamUrl,
+                station.homePageUrl,
+                station.iconUrl,
+                station.country,
+                station.countryCode,
+                station.state,
+                station.tags,
+                station.language,
+                station.codec,
+                station.bitrate,
+                station.working,
+                station.hls,
+                station.latitude,
+                station.longitude,
+                station.hasGeoInfo,
+                station.group,
+                station.xmPlaylistChannelId,
+                station.xtreamStreamId,
+                station.xmPlaylistChannelNumber);
+        if (changed == 0) {
+            return false;
+        }
+        updateSearchIndexByUuid(station.stationUuid);
+        return true;
+    }
+
+    /** The station with that uuid, or {@code null} when there is none. */
+    @Nullable
+    public StationEntity findByUuid(@NonNull String uuid) {
+        return database.stationDao().findByUuid(uuid);
+    }
+
+    /**
+     * The station with that address, or {@code null} when there is none.
+     *
+     * <p>The spaces and the case of the address do not matter.</p>
+     */
+    @Nullable
+    public StationEntity findByNormalizedUrl(@NonNull String streamUrl) {
+        return database.stationDao().findByNormalizedUrl(streamUrl);
+    }
+
+    /**
+     * The number of stations of a folder.
+     */
+    public int countInFolder(@NonNull String folderId) {
+        return database.stationDao().countStationsInFolder(folderId);
+    }
+
+    /**
      * Marks a station as a favourite of the user.
      *
      * @return true when the station was known.

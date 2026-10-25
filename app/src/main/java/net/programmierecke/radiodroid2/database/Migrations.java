@@ -81,7 +81,7 @@ public final class Migrations {
     /** All migrations of the database, in the order in which they run. */
     @NonNull
     public static Migration[] all() {
-        return new Migration[]{MIGRATION_1_2, MIGRATION_2_3};
+        return new Migration[]{MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4};
     }
 
     /**
@@ -104,6 +104,27 @@ public final class Migrations {
 
             database.execSQL("CREATE INDEX IF NOT EXISTS `index_station_folders_parentId` ON `station_folders` (`parentId`)");
             database.execSQL("CREATE INDEX IF NOT EXISTS `index_station_folders_sortOrder` ON `station_folders` (`sortOrder`)");
+        }
+    };
+
+    /**
+     * Adds the fields of the imported stations.
+     *
+     * <p>The stations that were imported from a playlist keep the group of
+     * their playlist, the identifier of their channel at the xmplaylist
+     * service and the identifier of their stream at their provider. The
+     * new fields are empty for every station that was already in the
+     * database, and the flag that marks an imported station is off for
+     * them.</p>
+     */
+    public static final Migration MIGRATION_3_4 = new Migration(3, 4) {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase database) {
+            database.execSQL("ALTER TABLE `stations` ADD COLUMN `group` TEXT NOT NULL DEFAULT ''");
+            database.execSQL("ALTER TABLE `stations` ADD COLUMN `xmPlaylistChannelId` TEXT NOT NULL DEFAULT ''");
+            database.execSQL("ALTER TABLE `stations` ADD COLUMN `xmPlaylistChannelNumber` TEXT NOT NULL DEFAULT ''");
+            database.execSQL("ALTER TABLE `stations` ADD COLUMN `xtreamStreamId` TEXT NOT NULL DEFAULT ''");
+            database.execSQL("ALTER TABLE `stations` ADD COLUMN `imported` INTEGER NOT NULL DEFAULT 0");
         }
     };
 }

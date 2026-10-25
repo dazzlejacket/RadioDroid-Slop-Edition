@@ -32,11 +32,13 @@ import static net.programmierecke.radiodroid2.history.TrackHistoryEntry.MAX_UNKN
  * The RadioDroid database.
  *
  * <p>Version 1 held the track history, version 2 added the local station
- * database. The migration between them is written by hand and the destructive
- * fallback is switched off, so an upgrade keeps the history of the user. A
- * schema change without a migration fails loudly instead of losing data.</p>
+ * database, version 3 added the folders that group the favourites and
+ * version 4 added the fields of the imported stations. The migrations
+ * between them are written by hand and the destructive fallback is switched
+ * off, so an upgrade keeps the history of the user. A schema change without
+ * a migration fails loudly instead of losing data.</p>
  */
-@Database(entities = {TrackHistoryEntry.class, StationEntity.class, StationFolder.class}, version = 3)
+@Database(entities = {TrackHistoryEntry.class, StationEntity.class, StationFolder.class}, version = 4)
 @TypeConverters({Converters.class})
 public abstract class RadioDroidDatabase extends RoomDatabase {
 

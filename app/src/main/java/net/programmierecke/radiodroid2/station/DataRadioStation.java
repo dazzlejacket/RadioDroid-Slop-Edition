@@ -82,6 +82,39 @@ public class DataRadioStation implements Parcelable {
 	 */
 	private boolean imported = false;
 
+	/**
+	 * The group the station was in, in the playlist it came from.
+	 *
+	 * <p>The radio browser knows the genres of a station in its tags, but a
+	 * playlist often has a group of its own.</p>
+	 */
+	public String Group = "";
+
+	/**
+	 * The identifier of the channel at the xmplaylist service.
+	 *
+	 * <p>It is empty when the station does not come from a playlist that
+	 * names its channels.</p>
+	 */
+	public String XmPlaylistChannelId = "";
+
+	/**
+	 * The number of the SiriusXM channel of the station, for example "22" for
+	 * Pearl Jam Radio.
+	 *
+	 * <p>The number belongs to the channel of SiriusXM and not to the stream
+	 * at the provider of the station.</p>
+	 */
+	public String XmPlaylistChannelNumber = "";
+
+	/**
+	 * The identifier of the stream at the provider of the station.
+	 *
+	 * <p>It only means something at that provider, so it is never the
+	 * identifier of a channel at the xmplaylist service.</p>
+	 */
+	public String XtreamStreamId = "";
+
 	public StationSaveManager queue;
 
 	@Deprecated
@@ -234,6 +267,11 @@ public class DataRadioStation implements Parcelable {
 								aStation.imported = "1".equals(anObject.getString("imported"));
 							}
 
+							aStation.Group = anObject.optString("group", "");
+							aStation.XmPlaylistChannelId = anObject.optString("xmplaylistchannelid", "");
+			aStation.XmPlaylistChannelNumber = anObject.optString("xmplaylistchannelnumber", "");
+							aStation.XtreamStreamId = anObject.optString("xtreamstreamid", "");
+
 							aStation.fixStationFields(anObject);
 
 							aList.add(aStation);
@@ -306,6 +344,11 @@ public class DataRadioStation implements Parcelable {
 						aStation.imported = "1".equals(anObject.getString("imported"));
 					}
 
+							aStation.Group = anObject.optString("group", "");
+							aStation.XmPlaylistChannelId = anObject.optString("xmplaylistchannelid", "");
+			aStation.XmPlaylistChannelNumber = anObject.optString("xmplaylistchannelnumber", "");
+							aStation.XtreamStreamId = anObject.optString("xtreamstreamid", "");
+
 					aStation.fixStationFields(anObject);
 
 					return aStation;
@@ -350,6 +393,10 @@ public class DataRadioStation implements Parcelable {
 			if (imported) {
 				obj.put("imported", "1");
 			}
+			obj.put("group", Group == null ? "" : Group);
+			obj.put("xmplaylistchannelid", XmPlaylistChannelId == null ? "" : XmPlaylistChannelId);
+			obj.put("xmplaylistchannelnumber", XmPlaylistChannelNumber == null ? "" : XmPlaylistChannelNumber);
+			obj.put("xtreamstreamid", XtreamStreamId == null ? "" : XtreamStreamId);
 			return obj;
 		} catch (JSONException e) {
 			AppLog.e(TAG, "toJson() "+e);
@@ -480,6 +527,10 @@ public class DataRadioStation implements Parcelable {
 		dest.writeByte(this.Hls ? (byte) 1 : (byte) 0);
 		dest.writeString(this.playableUrl);
 		dest.writeString(this.StationId);
+		dest.writeString(this.Group);
+		dest.writeString(this.XmPlaylistChannelId);
+		dest.writeString(this.XmPlaylistChannelNumber);
+		dest.writeString(this.XtreamStreamId);
 		dest.writeByte(this.imported ? (byte) 1 : (byte) 0);
 	}
 
@@ -504,6 +555,10 @@ public class DataRadioStation implements Parcelable {
 		this.Hls = in.readByte() != 0;
 		this.playableUrl = in.readString();
 		this.StationId = in.readString();
+		this.Group = in.readString();
+		this.XmPlaylistChannelId = in.readString();
+		this.XmPlaylistChannelNumber = in.readString();
+		this.XtreamStreamId = in.readString();
 		this.imported = in.readByte() != 0;
 	}
 

@@ -191,6 +191,8 @@ public final class M3uImportParser {
             station.radioBrowserUuid = radioBrowserUuid;
             station.country = attribute(attributes, "tvg-country");
             station.language = attribute(attributes, "tvg-language");
+            station.xmPlaylistChannelId = channelIdOf(attributes);
+            station.xmPlaylistChannelNumber = channelNumberOf(attributes);
             station.hls = isHlsUrl(streamUrl);
             if (duration > 0) {
                 station.bitrate = 0;
@@ -287,6 +289,51 @@ public final class M3uImportParser {
     private static String attribute(@NonNull Map<String, String> attributes, @NonNull String name) {
         String value = attributes.get(name);
         return value == null ? "" : value;
+    }
+
+    /**
+     * Reads the identifier of the channel at the xmplaylist service out of
+     * the attributes of an entry.
+     *
+     * <p>The identifier is written in the {@code tvg-id} attribute. Some
+     * playlists write it in an {@code x-siriusxm-id} or an
+     * {@code xmplaylist-id} attribute instead. The identifier of a stream at
+     * an Xtream Codes server is a different thing and is never read here.</p>
+     *
+     * @param attributes the attributes of the entry.
+     * @return the identifier of the channel, or an empty string.
+     */
+    /**
+     * Reads the number of the SiriusXM channel out of the attributes of an
+     * entry.
+     *
+     * <p>The number belongs to the channel of SiriusXM, for example "22" for
+     * Pearl Jam Radio. It is not the identifier of a stream at the provider of
+     * the station.</p>
+     *
+     * @param attributes the attributes of the entry.
+     * @return the number of the channel, or an empty string.
+     */
+    @NonNull
+    private static String channelNumberOf(@NonNull Map<String, String> attributes) {
+        String number = attribute(attributes, "tvg-channel-number");
+        if (number.isEmpty()) {
+            number = attribute(attributes, "x-siriusxm-channel");
+        }
+        if (number.isEmpty()) {
+            number = attribute(attributes, "xmplaylist-channel-number");
+        }
+        return number;
+    }
+    private static String channelIdOf(@NonNull Map<String, String> attributes) {
+        String id = attribute(attributes, "tvg-id");
+        if (id.isEmpty()) {
+            id = attribute(attributes, "x-siriusxm-id");
+        }
+        if (id.isEmpty()) {
+            id = attribute(attributes, "xmplaylist-id");
+        }
+        return id;
     }
 
     /**

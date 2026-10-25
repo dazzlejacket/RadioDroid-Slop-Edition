@@ -216,4 +216,79 @@ class M3uImportParserTest {
         assertTrue(stations.get(0).hls);
         assertFalse(stations.get(1).hls);
     }
+
+    @Test
+    void theChannelIdIsReadFromTheTvgId() {
+        String playlist = "#EXTM3U\n"
+                + "#EXTINF:-1 tvg-id=\"sxm.siriusone\",Sirius One\n"
+                + "http://example.com/stream\n";
+
+        List<ImportStation> stations = M3uImportParser.parse(playlist, null);
+
+        assertEquals(1, stations.size());
+        assertEquals("sxm.siriusone", stations.get(0).xmPlaylistChannelId);
+    }
+
+    @Test
+    void theChannelIdIsReadFromTheSiriusxmId() {
+        String playlist = "#EXTM3U\n"
+                + "#EXTINF:-1 x-siriusxm-id=\"sxm.siriusone\",Sirius One\n"
+                + "http://example.com/stream\n";
+
+        List<ImportStation> stations = M3uImportParser.parse(playlist, null);
+
+        assertEquals("sxm.siriusone", stations.get(0).xmPlaylistChannelId);
+    }
+
+    @Test
+    void theChannelIdIsReadFromTheXmPlaylistId() {
+        String playlist = "#EXTM3U\n"
+                + "#EXTINF:-1 xmplaylist-id=\"sxm.siriusone\",Sirius One\n"
+                + "http://example.com/stream\n";
+
+        List<ImportStation> stations = M3uImportParser.parse(playlist, null);
+
+        assertEquals("sxm.siriusone", stations.get(0).xmPlaylistChannelId);
+    }
+
+    @Test
+    void aPlaylistWithoutAChannelIdHasNoChannelId() {
+        String playlist = "#EXTM3U\n"
+                + "#EXTINF:-1,Sirius One\n"
+                + "http://example.com/stream\n";
+
+        List<ImportStation> stations = M3uImportParser.parse(playlist, null);
+
+        assertEquals("", stations.get(0).xmPlaylistChannelId);
+        assertEquals("", stations.get(0).xtreamStreamId);
+    }
+
+    @Test
+    void theIdentifierOfTheProviderIsNotTheChannelId() {
+        // The identifier of a stream at an Xtream Codes server only means
+        // something at that server. It must never be used as the identifier of
+        // a channel at the xmplaylist service.
+        String playlist = "#EXTM3U\n"
+                + "#EXTINF:-1 tvg-id=\"sxm.siriusone\" x-stream-id=\"4711\",Sirius One\n"
+                + "http://example.com/stream\n";
+
+        List<ImportStation> stations = M3uImportParser.parse(playlist, null);
+
+        assertEquals("sxm.siriusone", stations.get(0).xmPlaylistChannelId);
+        assertEquals("", stations.get(0).xtreamStreamId);
+    }
+
+    @Test
+    void everyEntryHasItsOwnChannelId() {
+        String playlist = "#EXTM3U\n"
+                + "#EXTINF:-1 tvg-id=\"sxm.one\",One\n"
+                + "http://example.com/one\n"
+                + "#EXTINF:-1 tvg-id=\"sxm.two\",Two\n"
+                + "http://example.com/two\n";
+
+        List<ImportStation> stations = M3uImportParser.parse(playlist, null);
+
+        assertEquals("sxm.one", stations.get(0).xmPlaylistChannelId);
+        assertEquals("sxm.two", stations.get(1).xmPlaylistChannelId);
+    }
 }

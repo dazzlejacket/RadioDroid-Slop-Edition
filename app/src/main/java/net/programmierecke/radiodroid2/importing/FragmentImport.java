@@ -1,6 +1,7 @@
 package net.programmierecke.radiodroid2.importing;
 
 import android.content.Context;
+import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
@@ -23,16 +24,14 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.SwitchCompat;
 import androidx.fragment.app.Fragment;
+import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import androidx.preference.PreferenceManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import net.programmierecke.radiodroid2.FavouriteManager;
+import net.programmierecke.radiodroid2.BuildConfig;
 import net.programmierecke.radiodroid2.R;
 import net.programmierecke.radiodroid2.RadioDroidApp;
-import net.programmierecke.radiodroid2.database.station.StationEntity;
-import net.programmierecke.radiodroid2.database.station.StationRepository;
-import net.programmierecke.radiodroid2.station.DataRadioStation;
 import net.programmierecke.radiodroid2.station.live.metadata.xmplaylist.XmPlaylistSettings;
 
 import java.io.BufferedReader;
@@ -87,6 +86,10 @@ public class FragmentImport extends Fragment implements ImportStationAdapter.Sel
 
     /** All the stations that were read, without the filter. */
     private final List<ImportStation> allStations = new ArrayList<>();
+
+    /** The source the stations came from, or {@code null} when there is none. */
+    @Nullable
+    private ImportSource source;
 
     private ActivityResultLauncher<String[]> filePicker;
 
@@ -200,12 +203,13 @@ public class FragmentImport extends Fragment implements ImportStationAdapter.Sel
 
             final List<ImportStation> result = stations;
             final String message = error;
+            final ImportSource fileSource = ImportSource.ofFile(uri.toString());
             mainHandler.post(() -> {
                 showProgress(false);
                 if (message != null) {
                     Toast.makeText(context, message, Toast.LENGTH_LONG).show();
                 }
-                showStations(result);
+                showStations(result, fileSource);
             });
         });
     }
@@ -274,12 +278,13 @@ public class FragmentImport extends Fragment implements ImportStationAdapter.Sel
 
             final List<ImportStation> result = stations;
             final String message = error;
+            final ImportSource urlSource = ImportSource.ofUrl(url);
             mainHandler.post(() -> {
                 showProgress(false);
                 if (message != null) {
                     Toast.makeText(context, message, Toast.LENGTH_LONG).show();
                 }
-                showStations(result);
+                showStations(result, urlSource);
             });
         });
     }
@@ -347,12 +352,13 @@ public class FragmentImport extends Fragment implements ImportStationAdapter.Sel
 
             final List<ImportStation> result = stations;
             final String message = error;
+            final ImportSource xtreamSource = ImportSource.ofXtream(url, user);
             mainHandler.post(() -> {
                 showProgress(false);
                 if (message != null) {
                     Toast.makeText(context, message, Toast.LENGTH_LONG).show();
                 }
-                showStations(result);
+                showStations(result, xtreamSource);
             });
         });
     }
@@ -363,8 +369,12 @@ public class FragmentImport extends Fragment implements ImportStationAdapter.Sel
 
     /**
      * Shows the stations that were read.
+     *
+     * @param stations the stations that the source gave.
+     * @param source   the source the stations came from.
      */
-    private void showStations(@NonNull List<ImportStation> stations) {
+    private void showStations(@NonNull List<ImportStation> stations, @NonNull ImportSource source) {
+        this.source = source;
         allStations.clear();
         allStations.addAll(stations);
         applyFilter(filter.getText().toString());
@@ -428,8 +438,11 @@ public class FragmentImport extends Fragment implements ImportStationAdapter.Sel
     // ------------------------------------------------------------------
 
     /**
-     * Brings the picked stations into the favourites and into the local
-     * database.
+     * Brings the picked stations into the local database.
+     *
+     * <p>The stations go into the folder of their source, under the folder of
+     * the imported playlists. They are not favourites of the user, so the
+     * favourites of the user are not touched by the import.</p>
      */
     private void importSelected() {
         final Context context = getContext();
@@ -442,80 +455,42 @@ public class FragmentImport extends Fragment implements ImportStationAdapter.Sel
             return;
         }
 
+        final ImportSource importSource = source;
+        if (importSource == null) {
+            return;
+        }
+
+        // The number of stations that the source gave, without the filter.
+        final int parsed = allStations.size();
+
         showProgress(true);
         executor.execute(() -> {
-            RadioDroidApp app = (RadioDroidApp) context.getApplicationContext();
-            FavouriteManager favouriteManager = app.getFavouriteManager();
-            StationRepository repository = new StationRepository(context);
+            StationImporter importer = new StationImporter(context);
+            ImportSummary summary = importer.importStations(selected, importSource, parsed);
 
-            int added = 0;
-            List<StationEntity> entities = new ArrayList<>();
-
-            for (ImportStation station : selected) {
-                DataRadioStation dataStation = toDataStation(station);
-
-                boolean known = false;
-                for (DataRadioStation existing : favouriteManager.getList()) {
-                    if (existing.StationUuid != null && existing.StationUuid.equals(dataStation.StationUuid)) {
-                        known = true;
-                        break;
-                    }
-                }
-
-                if (!known) {
-                    favouriteManager.add(dataStation);
-                    added++;
-                }
-
-                StationEntity entity = StationEntity.from(dataStation);
-                entity.favourite = true;
-                entity.addedAt = System.currentTimeMillis();
-                entities.add(entity);
+            if (BuildConfig.DEBUG) {
+                AppLog.d(TAG, "The import did: " + summary);
             }
 
-            if (!entities.isEmpty()) {
-                repository.upsertAll(entities);
-            }
-
-            final int addedCount = added;
             mainHandler.post(() -> {
                 showProgress(false);
-                Toast.makeText(context,
-                        String.format(Locale.getDefault(), context.getString(R.string.import_done), addedCount),
-                        Toast.LENGTH_LONG).show();
-                importButton.setEnabled(false);
+                showResult(context, summary);
+                if (importButton != null) {
+                    importButton.setEnabled(false);
+                }
             });
         });
     }
 
     /**
-     * Turns an imported station into a station of the app.
+     * Shows what the import did and tells the other screens about it.
      */
-    @NonNull
-    private DataRadioStation toDataStation(@NonNull ImportStation station) {
-        DataRadioStation dataStation = new DataRadioStation();
-        dataStation.Name = station.getDisplayName();
-        dataStation.StationUuid = station.stationUuid;
-        dataStation.StreamUrl = station.streamUrl;
-        dataStation.HomePageUrl = "";
-        dataStation.IconUrl = station.logoUrl == null ? "" : station.logoUrl;
-        dataStation.Country = station.country == null ? "" : station.country;
-        dataStation.CountryCode = "";
-        dataStation.State = "";
-        dataStation.TagsAll = station.tags == null ? "" : station.tags;
-        dataStation.Language = station.language == null ? "" : station.language;
-        dataStation.ClickCount = 0;
-        dataStation.ClickTrend = 0;
-        dataStation.Votes = 0;
-        dataStation.RefreshRetryCount = 0;
-        dataStation.Bitrate = station.bitrate;
-        dataStation.Codec = station.codec == null ? "" : station.codec;
-        dataStation.Working = true;
-        dataStation.Hls = station.hls;
-        dataStation.StationId = station.channelId == null ? "" : station.channelId;
-        // The station was not taken from the radio browser, so the radio
-        // browser must not be asked for its address.
-        dataStation.setImported(true);
-        return dataStation;
+    private void showResult(@NonNull Context context, @NonNull ImportSummary summary) {
+        String template = context.getString(R.string.import_result_counts);
+        Toast.makeText(context, summary.format(template), Toast.LENGTH_LONG).show();
+
+        // The other screens show the new state without a restart of the app.
+        LocalBroadcastManager.getInstance(context)
+                .sendBroadcast(new Intent(ImportEvents.ACTION_IMPORT_FINISHED));
     }
 }

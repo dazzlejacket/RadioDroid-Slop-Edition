@@ -120,6 +120,52 @@ public class StationEntity {
     @ColumnInfo(name = "sortOrder")
     public int sortOrder;
 
+    /**
+     * The group the station was in, in the playlist it came from.
+     *
+     * <p>The radio browser knows the genres of a station in its tags, but a
+     * playlist often has a group of its own, which is kept here.</p>
+     */
+    @ColumnInfo(name = "group", defaultValue = "''")
+    @NonNull
+    public String group = "";
+
+    /**
+     * The identifier of the channel at the xmplaylist service.
+     *
+     * <p>It is empty when the station does not come from a playlist that
+     * names its channels.</p>
+     */
+    @ColumnInfo(name = "xmPlaylistChannelId", defaultValue = "''")
+    @NonNull
+    public String xmPlaylistChannelId = "";
+
+    /**
+     * The number of the SiriusXM channel of the station, for example "22" for
+     * Pearl Jam Radio.
+     *
+     * <p>The number belongs to the channel of SiriusXM and not to the stream
+     * at the provider of the station. It is empty when the playlist does not
+     * name the number of the channel.</p>
+     */
+    @ColumnInfo(name = "xmPlaylistChannelNumber", defaultValue = "''")
+    @NonNull
+    public String xmPlaylistChannelNumber = "";
+
+    /**
+     * The identifier of the stream at the provider of the station.
+     *
+     * <p>It only means something at that provider. It is empty for every
+     * station that does not come from an Xtream Codes server.</p>
+     */
+    @ColumnInfo(name = "xtreamStreamId", defaultValue = "''")
+    @NonNull
+    public String xtreamStreamId = "";
+
+    /** True when the station was imported from a playlist. */
+    @ColumnInfo(name = "imported", defaultValue = "0")
+    public boolean imported;
+
     /** Builds an entity from a station of the app. */
     @NonNull
     public static StationEntity from(@NonNull DataRadioStation station) {
@@ -143,6 +189,11 @@ public class StationEntity {
         entity.latitude = station.latitude;
         entity.longitude = station.longitude;
         entity.hasGeoInfo = station.hasGeoInfo;
+        entity.group = station.Group == null ? "" : station.Group;
+        entity.xmPlaylistChannelId = station.XmPlaylistChannelId == null ? "" : station.XmPlaylistChannelId;
+        entity.xmPlaylistChannelNumber = station.XmPlaylistChannelNumber == null ? "" : station.XmPlaylistChannelNumber;
+        entity.xtreamStreamId = station.XtreamStreamId == null ? "" : station.XtreamStreamId;
+        entity.imported = station.isImported();
         return entity;
     }
 
@@ -166,6 +217,11 @@ public class StationEntity {
         station.Votes = votes;
         station.Working = working;
         station.Hls = hls;
+        station.Group = group;
+        station.XmPlaylistChannelId = xmPlaylistChannelId;
+        station.XmPlaylistChannelNumber = xmPlaylistChannelNumber;
+        station.XtreamStreamId = xtreamStreamId;
+        station.setImported(imported);
         return station;
     }
 }

@@ -1,6 +1,9 @@
 package net.programmierecke.radiodroid2.station;
 
+import android.content.BroadcastReceiver;
 import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -26,6 +29,7 @@ import androidx.appcompat.widget.PopupMenu;
 import androidx.appcompat.widget.Toolbar;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
+import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -42,6 +46,7 @@ import net.programmierecke.radiodroid2.database.station.FolderManager;
 import net.programmierecke.radiodroid2.database.station.StationEntity;
 import net.programmierecke.radiodroid2.database.station.StationFolder;
 import net.programmierecke.radiodroid2.database.station.StationRepository;
+import net.programmierecke.radiodroid2.importing.ImportEvents;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -100,6 +105,14 @@ public class FragmentFolders extends Fragment {
 
     /** The uuids of the stations that the user has selected. */
     private final List<String> selectedStations = new ArrayList<>();
+
+    /** Tells the screen that an import has brought new folders and stations. */
+    private final BroadcastReceiver importReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            reloadFolders();
+        }
+    };
 
     /** The folder that is open, or null for the favourites without a folder. */
     @Nullable
@@ -186,6 +199,36 @@ public class FragmentFolders extends Fragment {
             if (toolbar != null) {
                 toolbar.setTitle(R.string.folders_title);
             }
+        }
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+
+        // An import can bring new folders and new stations, so the tree is
+        // read again when it tells the screen that it is done.
+        LocalBroadcastManager.getInstance(requireContext()).registerReceiver(
+                importReceiver, new IntentFilter(ImportEvents.ACTION_IMPORT_FINISHED));
+    }
+
+    @Override
+    public void onStop() {
+        super.onStop();
+
+        LocalBroadcastManager.getInstance(requireContext()).unregisterReceiver(importReceiver);
+    }
+
+    /**
+     * Reads the folders and the stations of the open folder again.
+     */
+    public void reloadFolders() {
+        if (!isAdded() || getView() == null) {
+            return;
+        }
+        loadTree();
+        if (folderOpen) {
+            loadStations(openFolderId);
         }
     }
 

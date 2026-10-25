@@ -28,6 +28,19 @@ public interface StationDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     List<Long> insertAll(@NonNull List<StationEntity> stations);
 
+    /**
+     * Puts a station into the database, unless it is already there.
+     *
+     * <p>The station is never replaced, so a station that is already in the
+     * database keeps its folder, its order, its history and its favourite
+     * flag.</p>
+     *
+     * @return the id of the new row, or -1 when the station was already
+     *         there.
+     */
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    long insertIfAbsent(@NonNull StationEntity station);
+
     @Update
     void update(@NonNull StationEntity station);
 
@@ -48,6 +61,17 @@ public interface StationDao {
     @Nullable
     StationEntity findById(long id);
 
+    /**
+     * The station with that address, whatever the spaces and the case of the
+     * address are.
+     *
+     * <p>It finds the stations that were imported before their uuid was
+     * built from their address.</p>
+     */
+    @Query("SELECT * FROM stations WHERE LOWER(TRIM(streamUrl)) = :streamUrl LIMIT 1")
+    @Nullable
+    StationEntity findByNormalizedUrl(@NonNull String streamUrl);
+
     @Query("SELECT * FROM stations WHERE favourite = 1 ORDER BY sortOrder ASC, name ASC")
     @NonNull
     List<StationEntity> getFavourites();
@@ -59,6 +83,47 @@ public interface StationDao {
     @Query("SELECT * FROM stations WHERE favourite = 1 AND folderId IS NULL ORDER BY sortOrder ASC, name ASC")
     @NonNull
     List<StationEntity> getFavouritesWithoutFolder();
+
+    /**
+     * The stations of a folder.
+     *
+     * <p>Beside the favourites of the user it holds the stations that were
+     * imported from a playlist. Those are not favourites, but they belong to
+     * the folder of their playlist and have to be shown there.</p>
+     */
+    @Query("SELECT * FROM stations WHERE folderId = :folderId AND (favourite = 1 OR imported = 1) "
+            + "ORDER BY sortOrder ASC, name ASC")
+    @NonNull
+    List<StationEntity> getStationsInFolder(@NonNull String folderId);
+
+    /** The number of stations of a folder. */
+    @Query("SELECT COUNT(*) FROM stations WHERE folderId = :folderId AND (favourite = 1 OR imported = 1)")
+    int countStationsInFolder(@NonNull String folderId);
+
+    /**
+     * Changes the data of a station that is already in the database.
+     *
+     * <p>Only the data that a playlist can bring is written. The favourite
+     * flag, the folder, the order, the time the station was added and the
+     * history of the station stay as they are, so that an import never moves
+     * a station and never throws its history away.</p>
+     *
+     * @return the number of stations that were changed.
+     */
+    @Query("UPDATE stations SET name = :name, streamUrl = :streamUrl, homePageUrl = :homePageUrl, "
+            + "iconUrl = :iconUrl, country = :country, countryCode = :countryCode, state = :state, "
+            + "tags = :tags, language = :language, codec = :codec, bitrate = :bitrate, "
+            + "working = :working, hls = :hls, latitude = :latitude, longitude = :longitude, "
+            + "hasGeoInfo = :hasGeoInfo, `group` = :group, "
+            + "xmPlaylistChannelId = :xmPlaylistChannelId, xtreamStreamId = :xtreamStreamId, " + "xmPlaylistChannelNumber = :xmPlaylistChannelNumber "
+            + "WHERE stationUuid = :uuid")
+    int updateImportedContent(@NonNull String uuid, @NonNull String name, @NonNull String streamUrl,
+                              @NonNull String homePageUrl, @NonNull String iconUrl, @NonNull String country,
+                              @NonNull String countryCode, @NonNull String state, @NonNull String tags,
+                              @NonNull String language, @NonNull String codec, int bitrate, boolean working,
+                              boolean hls, double latitude, double longitude, boolean hasGeoInfo,
+                              @NonNull String group, @NonNull String xmPlaylistChannelId,
+                              @NonNull String xtreamStreamId, @NonNull String xmPlaylistChannelNumber);
 
     @Query("SELECT * FROM stations WHERE lastPlayedAt > 0 ORDER BY lastPlayedAt DESC, name ASC LIMIT :limit")
     @NonNull

@@ -72,6 +72,32 @@ public class FolderManager {
         return folder;
     }
 
+    /**
+     * Returns the folder with that id, and makes it when it is not there yet.
+     *
+     * <p>A folder that is already there is left alone, so that a name that
+     * the user has given to it stays. The id of the folder is given by the
+     * caller, so that the same folder is found again the next time.</p>
+     *
+     * @param id       the id of the folder.
+     * @param name     the name of a folder that has to be made.
+     * @param parentId the folder that the new folder lives in.
+     * @return the folder.
+     */
+    @NonNull
+    public StationFolder ensureFolder(@NonNull String id, @NonNull String name, @Nullable String parentId) {
+        StationFolder folder = database.stationFolderDao().findById(id);
+        if (folder != null) {
+            return folder;
+        }
+        StationFolder created = new StationFolder(id, name.trim());
+        created.parentId = parentId;
+        created.sortOrder = database.stationFolderDao().highestSortOrder(parentId) + 1;
+        created.createdAt = System.currentTimeMillis();
+        database.stationFolderDao().insert(created);
+        return created;
+    }
+
     /** Renames a folder. An empty name is ignored. */
     public boolean renameFolder(@NonNull String id, @NonNull String name) {
         String trimmed = name.trim();
@@ -150,10 +176,21 @@ public class FolderManager {
         return moved;
     }
 
-    /** The stations of a folder. */
+    /**
+     * The stations of a folder.
+     *
+     * <p>Beside the favourites of the user it holds the stations that were
+     * imported from a playlist. Those are not favourites, but they belong to
+     * the folder of their playlist.</p>
+     */
     @NonNull
     public List<StationEntity> getStations(@Nullable String folderId) {
-        return database.stationDao().getFavouritesInFolder(folderId);
+        if (folderId == null) {
+            // The top level has no stations of its own, the favourites that
+            // are in no folder are shown by the screen itself.
+            return database.stationDao().getFavouritesInFolder(folderId);
+        }
+        return database.stationDao().getStationsInFolder(folderId);
     }
 
     /**
