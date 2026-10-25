@@ -6,6 +6,7 @@
 **Lineage:** merge-base `4325633a` — 145 commits ahead of upstream, 0 behind.
 **Licence:** GPL-3.0 (preserved, with upstream attribution).
 **Status date:** 2026-10-24
+**Branch of this phase:** `feature/next-phase-wiring`
 
 This file mirrors the phase tracker of `validation/radiodroid-audit/ROADMAP.md`
 §5. Every claim below is backed by an entry in
@@ -90,10 +91,45 @@ every row is in [`validation/modernization/RESULTS.md`](validation/modernization
 | 2 | Room station database + full text search, filters, sort, safe migration | **Done** | `database/station/StationEntity`, `StationDao`, `StationRepository`, `StationQueryBuilder`, `database/Migrations.java` (1→2) |
 | 3 | Favourites folders, nested groups, no data loss | **Done** | `database/station/StationFolder`, `StationFolderDao`, `FolderManager`, `database/Migrations.java` (2→3) |
 | 4 | Android Auto: folders, recent stations, genre pagination | **Done** | `service/RadioDroidBrowser.java` |
-| 5 | Metadata + native Last.fm scrobbling with thresholds and de-duplication | **Done** (policy + API client) | `station/live/metadata/lastfm/LfmScrobblePolicy`, `LfmApiClient` |
-| 6 | Playback reliability + recording | **Partial** | `players/exoplayer/RetryPolicy`, `recording/RecordingFileNaming` |
-| 7 | Discovery and polish: geo coordinates, home screen widget | **Partial** | `utils/GeoUtils`, `widget/StationWidgetProvider` |
+| 5 | Metadata + native Last.fm scrobbling with thresholds and de-duplication | **Done** (policy + API client + wiring) | `station/live/metadata/lastfm/LfmScrobblePolicy`, `LfmApiClient`, `LfmScrobbler` |
+| 6 | Playback reliability + recording | **Done** | `players/exoplayer/ReconnectController`, `PlaybackStallDetector`, `recording/RecordingFileNaming`, `recording/RecordingProgress` |
+| 7 | Discovery and polish: geo coordinates, home screen widget | **Done** | `utils/GeoUtils`, `station/FragmentNearMe`, `widget/StationWidgetProvider` |
 | 8 | iOS readiness documentation | **Done** | `docs/ios-readiness.md` |
+
+---
+
+## Phase 3 — Wiring the features into the app ✅
+
+**Branch:** `feature/next-phase-wiring` · **Depends on:** the eight stages · **Risk**: Medium
+
+The stages above built the data layer and the helper classes. This phase
+connected them to the app and added the features that were missing. The
+evidence of every row is in
+[`validation/modernization/RESULTS.md`](validation/modernization/RESULTS.md) § 6.
+
+| # | Item | State | Evidence |
+|---|------|-------|----------|
+| 3.1 | One authority for every retry (bounded backoff, no duplicate watchdog, user intent respected) | **Done** | `players/exoplayer/ReconnectController`, `PlaybackStallDetector`, `ExoPlayerWrapper` |
+| 3.2 | A stream that goes silent is detected and recovered | **Done** | `PlaybackStallDetector`, `ExoPlayerWrapper.checkForStall()` |
+| 3.3 | A manual reconnect (notification, AIDL, player) | **Done** | `IPlayerService.aidl`, `PlayerService.reconnect()`, `PlayerWrapper.reconnect()` |
+| 3.4 | The scrobbling policy is used by the playback; Last.fm login, now playing, thresholds | **Done** | `lastfm/LfmScrobbler`, `LfmApiClient.getMobileSession/updateNowPlaying`, `LfmSettings` |
+| 3.5 | Universal station import: M3U file, M3U address, Xtream Codes, with a preview the user picks from | **Done** | `importing/M3uImportParser`, `XtreamClient`, `FragmentImport` |
+| 3.6 | **Imported stations play at all** (they are not known by the radio browser) | **Done** | `DataRadioStation.isImported()`, `PlayStationTask`, `GetRealLinkAndPlayTask`, `AlarmReceiver` |
+| 3.7 | xmplaylist shows the track of the SiriusXM channels | **Done** | `station/live/metadata/xmplaylist/` |
+| 3.8 | The playback fixes of the OpenStream reference (single PMT table, TS flags, HLS by the format in the address, read timeout) | **Done** | `ExoPlayerWrapper.createProgressiveExtractorsFactory()`, `Utils.urlIndicatesHlsStream()` |
+| 3.9 | Favourites folders screen | **Done** | `station/FragmentFolders`, `FolderTreeBuilder` |
+| 3.10 | Station search screen | **Done** | `station/FragmentSearch`, `SearchFilterController` |
+| 3.11 | Stations near me screen | **Done** | `station/FragmentNearMe` |
+| 3.12 | The widget shows the running station and can control the player | **Done** | `widget/StationWidgetProvider`, `widget/StationWidgetState` |
+| 3.13 | The lyrics of the running track | **Done** | `lyrics/LyricsSheet` |
+| 3.14 | The equalizer stays applied and is restored at the start of the app | **Done** | `utils/AppEqualizer` |
+| 3.15 | The updater downloads and installs the package | **Done** | `updater/UpdateDownloader`, `updater/UpdateChecksum`, `app/src/free/AndroidManifest.xml` |
+| 3.16 | The recording carries the artist and the track, shows the progress and refreshes the list | **Done** | `recording/RecordingsManager`, `recording/RecordingProgress` |
+| 3.17 | The pre recording writes the bytes of the ring buffer into the file first | **Done** | `RingBufferDataSource.copyRecentBytes()`, `ExoPlayerWrapper.startRecording()` |
+
+**Validation:** 293 unit tests (37 classes) green, lint **0 errors**, both
+debug APKs (`RadioDroid-free-debug-*.apk`, `RadioDroid-play-debug-*.apk`)
+assembled.
 
 ### What the stages changed in the database
 
@@ -156,7 +192,7 @@ them is in
 | 3.2.1 | A station does not become a favourite of the user any more: the default of the setting was `true` while the code expected `false`, so every station that was played was starred. The setting has a new key, so the value of the older installations is not read either | **Done** | `res/xml/preferences.xml`, `players/PlayStationTask.java` |
 | 3.2.2 | The notification shows "Song Title - Artist": FTS4 has no `AND` operator, so the words of the title were searched for like any other word, and only one separator was tried. The name of the station is not taken for the artist any more | **Done** | `station/live/TrackTitleSplitter.java`, `station/live/StreamLiveInfo.java`, `service/PlayerService.java` |
 | 3.2.3 | The appearance follows the setting of the system: the theme has a third entry, "Follow the system", and it is the default | **Done** | `utils/AppTheme.java`, `Utils.java`, `RadioDroidApp.java` |
-| 3.2.4 | The Last.fm API key stays optional and is explained: the account is **free**, the key belongs to the application, and the settings have an entry that opens the page of the registration | **Done** | `FragmentSettings.java` |
+| 3.2.4 | The Last.fm API key stays optional and is explained: the account is **free**, the key belongs to the application, and the settings have an entry that opens the page of the registration | **Done** | `FragmentSettings.java`, `station/live/metadata/lastfm/LfmSettings.java` |
 | 3.2.5 | The import of the stations (file, address, Xtream) is reachable: the drawer is hidden when the bottom navigation is used, so four destinations were lost. The check for SiriusXM moved from the settings into the import screen | **Done** | `ActivityMain.java`, `importing/FragmentImport.java`, `res/layout/fragment_import.xml` |
 | 3.2.6 | `versionCode` 102 → **103** | **Done** | `app/build.gradle` |
 
@@ -166,13 +202,61 @@ added himself.
 
 ---
 
+## Phase 3.3 — the infinite recursion of the logger (2026-10-24)
+
+**Branch:** `fix/applog-startup-recursion` · **Depends on:** Phase 3.2 · **Risk:** Low
+**Priority:** P0 — the app could not start at all
+
+The app died in `Application.onCreate()` with a `StackOverflowError` before
+the first activity was created. Every start of the app was fatal, on every
+device and every Android version.
+
+The logger `logging/AppLog.java` is a drop-in for `android.util.Log`. Its
+private method `log()` did **not** write the line into logcat — it called the
+public methods of its own class again (`AppLog.java:283` → `AppLog.java:219`
+→ `AppLog.java:251` → …). The first line of the app was enough to run the
+stack out. `isLoggable()` (`AppLog.java:243`) and `getStackTraceString()`
+(`AppLog.java:247`) called themselves in the same way.
+
+The cause was a rewrite of the logger that turned the calls to
+`android.util.Log` *inside* the logger into calls of the logger itself — the
+leftover `import net.programmierecke.radiodroid2.logging.AppLog;` in the
+file was the fingerprint of it.
+
+`GoogleProviderHelper.use()` (`GoogleProviderHelper.java:8`) and
+`RadioDroidApp.onCreate()` (`RadioDroidApp.java:97`) are **not** defective:
+they write the first line of the app, and that was enough to kill it.
+
+| # | Item | State | Evidence |
+|---|------|-------|----------|
+| 3.3.1 | The logger has one way in and one way out: a line goes into `log()` and leaves it through the sink | **Done** | `logging/AppLog.java`, `logging/LogSink.java`, `logging/AndroidLogSink.java` |
+| 3.3.2 | `isLoggable()` and `getStackTraceString()` do not call themselves any more | **Done** | `logging/AppLog.java`, `logging/LogStackTrace.java` |
+| 3.3.3 | The in-app log (ring buffer + log file) is filled again — `capture()` was behind the cycle and was never reached | **Done** | `logging/AppLog.java` |
+| 3.3.4 | A sink that logs while it logs cannot run the stack out any more; the line goes straight to logcat and the event is counted — the log is **not** silenced | **Done** | `logging/AppLog.java` (`dispatch()`, `AppLog.getReentrancyCount()`) |
+| 3.3.5 | Regression tests for every level, every overload, the errors, a broken sink, a sink that logs while it logs and the start of the app | **Done** | `app/src/test/…/logging/AppLogRecursionTest.java`, `AppLogDispatchTest.java`, `AppLogInitTest.java`, `LogFileStoreTest.java` |
+| 3.3.6 | The recursion is found **without** a device crash: the logger runs on a thread with a 256 KB stack, so a cycle fails the test in a moment | **Done** | `AppLogRecursionTest` — with the cycle put back, all 6 tests fail with `StackOverflowError` |
+| 3.3.7 | `versionCode` 103 → **104**, so that the build installs over the broken one | **Done** | `app/build.gradle` |
+| 3.3.8 | The start of the app on an **Android 17 device** | **Not done** | *no device and no emulator in this environment — the crash was reproduced and the fix was verified in a unit test, not on a phone* |
+
+**Validation:** 390 unit tests (48 classes) green in the `free` flavour and
+in the `play` flavour, lint **0 errors**, both debug APKs assembled. The full
+report — the cause with the exact lines, the fix, the proof that the tests
+catch the cycle and what is **not** verified on a device — is in
+[`validation/applog-recursion/RESULTS.md`](validation/applog-recursion/RESULTS.md).
+
+---
+
 ## Known gaps / not verified
 
 These are **not** claimed as done anywhere in this repository.
 
 * **No device or emulator verification.** No instrumented (Espresso) test was
   executed; there is no connected device in this environment. All instrumented
-  tests under `app/src/androidTest/` remain unexecuted.
+  tests under `app/src/androidTest/` remain unexecuted. Everything in Phase 3
+  is backed by the build, the unit tests and lint — **not** by a device run.
+  This includes the crash of the logger of Phase 3.3: it was reproduced and
+  fixed in a unit test, the start of the app on an Android 17 phone is
+  **still to be checked**.
 * **The MediaSession class was not migrated to Media3's `MediaSession`.** The
   session *data model* was migrated (Media3 `MediaMetadata` / `MediaItem`), but
   Media3's session classes require a Media3 `Player`, and RadioDroid's player
@@ -188,19 +272,27 @@ These are **not** claimed as done anywhere in this repository.
 * **xueshi86 features are not ported.** Deliberately deferred; the branch
   layout `vendor/xueshi86-port/` is reserved for them.
 * **The playback engine was not rewritten.** `ExoPlayerWrapper` and the ring
-  buffer keep their existing structure.
+  buffer keep their existing structure. The continuous TS recovery of the
+  OpenStream reference was not ported.
 * **AsyncTask was not removed.** ~15 call sites remain; replacing them is a
   large refactor with no user visible benefit and a real regression risk. The
   new code in this workspace does not use it.
+* **The Last.fm scrobbling needs an API key of the user** — RadioDroid ships
+  no key of its own. The **xmplaylist** lookup is off by default. The
+  **pre recording** needs the rewind to be switched on.
 
 ---
 
 ## Next steps
 
-1. Run the instrumented test suite on an emulator (API 24 / 30 / 34 / 37).
-2. Wire up CI with the same matrix and `lint { abortOnError true }`.
-3. Produce a release build signed with the upstream Play upload key so that
+1. Install the build of Phase 3.3 on the Android 17 device and check that the
+   app opens and that the log is written (see
+   [`validation/applog-recursion/RESULTS.md`](validation/applog-recursion/RESULTS.md)
+   § 7).
+2. Run the instrumented test suite on an emulator (API 24 / 30 / 34 / 37).
+3. Wire up CI with the same matrix and `lint { abortOnError true }`.
+4. Produce a release build signed with the upstream Play upload key so that
    existing installations can upgrade in place.
-4. Phase 3 — Reliability (reconnect handling, rewind, recording capture).
-5. Phase 4 — Android Auto & TV completeness.
-6. Phase 5 — Favourites organisation (folders), only after Phase 2.
+5. Phase 4 — the continuous recovery of a broken MPEG-TS stream (the part of
+   the OpenStream reference that needs a rewrite of the playback).
+6. Phase 5 — the Android Auto tree for the imported stations and the folders.
