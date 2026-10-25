@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The strings of the log screen. -->
+
+    <string name="log_screen_title">Log</string>
+
+    <string name="log_level_all">All</string>
+    <string name="log_level_verbose">Verbose</string>
+    <string name="log_level_debug">Debug</string>
+    <string name="log_level_info">Info</string>
+    <string name="log_level_warn">Warn</string>
+    <string name="log_level_error">Error</string>
+
+    <string name="log_setting_level_off">Off</string>
+    <string name="log_setting_level_normal">Normal</string>
+    <string name="log_setting_level_verbose">Verbose</string>
+    <string name="log_setting_level_all">All</string>
+
+    <string name="log_filter_hint">Filter by tag or text</string>
+    <string name="log_button_refresh">Refresh</string>
+    <string name="log_button_clear">Clear</string>
+    <string name="log_button_copy">Copy</string>
+    <string name="log_button_share">Share</string>
+
+    <string name="log_empty">The log is empty.\nPlay something and come back.</string>
+    <string name="log_empty_filtered">Nothing in the log matches the filter.</string>
+
+    <string name="log_copied">The log was copied to the clipboard.</string>
+    <string name="log_cleared">The log was cleared.</string>
+    <string name="log_nothing_to_share">There is nothing in the log to share.</string>
+    <string name="log_share_title">Share the log</string>
+    <string name="log_share_file_name">radiodroid-log.txt</string>
+</resources>

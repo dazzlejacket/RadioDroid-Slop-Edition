@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The choices of the setting that says how much of the log is kept. -->
+
+    <string-array name="log_level_entries">
+        <item>@string/log_setting_level_off</item>
+        <item>@string/log_setting_level_normal</item>
+        <item>@string/log_setting_level_verbose</item>
+        <item>@string/log_setting_level_all</item>
+    </string-array>
+
+    <string-array name="log_level_values">
+        <item>off</item>
+        <item>normal</item>
+        <item>verbose</item>
+        <item>all</item>
+    </string-array>
+
+    <!-- The choices of the level filter of the log screen. -->
+
+    <string-array name="log_filter_level_entries">
+        <item>@string/log_level_all</item>
+        <item>@string/log_level_verbose</item>
+        <item>@string/log_level_debug</item>
+        <item>@string/log_level_info</item>
+        <item>@string/log_level_warn</item>
+        <item>@string/log_level_error</item>
+    </string-array>
+</resources>
