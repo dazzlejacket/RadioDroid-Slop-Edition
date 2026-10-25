@@ -36,6 +36,16 @@ public final class ImportSummary {
     public final int failed;
 
     /**
+     * The name of the import operation.
+     *
+     * <p>It is written into the log with the numbers of the import, so that
+     * the lines of one import can be found and told apart from the lines of
+     * another one. It says nothing about the result, so it is not part of
+     * {@link #equals(Object)}.</p>
+     */
+    public final String operationId;
+
+    /**
      * Builds the result of an import.
      *
      * @param parsed   the number of stations that the source gave.
@@ -48,6 +58,23 @@ public final class ImportSummary {
      */
     public ImportSummary(int parsed, int selected, int added, int updated,
                          int existing, int skipped, int failed) {
+        this(parsed, selected, added, updated, existing, skipped, failed, "");
+    }
+
+    /**
+     * Builds the result of an import.
+     *
+     * @param parsed      the number of stations that the source gave.
+     * @param selected    the number of stations that the user picked.
+     * @param added       the number of stations that were created.
+     * @param updated     the number of stations that were changed.
+     * @param existing    the number of stations that were already there.
+     * @param skipped     the number of stations that could not be used.
+     * @param failed      the number of stations that raised an error.
+     * @param operationId the name of the import operation.
+     */
+    public ImportSummary(int parsed, int selected, int added, int updated,
+                         int existing, int skipped, int failed, @NonNull String operationId) {
         this.parsed = parsed;
         this.selected = selected;
         this.added = added;
@@ -55,6 +82,7 @@ public final class ImportSummary {
         this.existing = existing;
         this.skipped = skipped;
         this.failed = failed;
+        this.operationId = operationId == null ? "" : operationId;
     }
 
     /** The number of stations that the import wrote into the database. */
@@ -168,6 +196,7 @@ public final class ImportSummary {
         private int existing;
         private int skipped;
         private int failed;
+        private String operationId = "";
 
         /** The source gave this many stations. */
         @NonNull
@@ -218,10 +247,40 @@ public final class ImportSummary {
             return this;
         }
 
+        /**
+         * The name of the import operation.
+         *
+         * @param id the name of the operation, it is written into the log
+         */
+        @NonNull
+        public Builder operationId(@NonNull String id) {
+            operationId = id == null ? "" : id;
+            return this;
+        }
+
         /** The result of the import so far. */
         @NonNull
         public ImportSummary build() {
-            return new ImportSummary(parsed, selected, added, updated, existing, skipped, failed);
+            return new ImportSummary(parsed, selected, added, updated, existing, skipped, failed,
+                    operationId);
         }
     }
+
+    /**
+     * A name for an import operation.
+     *
+     * <p>The name has the time of the import in it and a number, so that two
+     * imports that run in the same millisecond can still be told apart.</p>
+     *
+     * @return the name of the operation
+     */
+    @NonNull
+    public static String newOperationId() {
+        return "i" + Long.toHexString(System.currentTimeMillis())
+                + "-" + Long.toHexString(OPERATION_COUNTER.incrementAndGet());
+    }
+
+    /** The number of the imports of this process. */
+    private static final java.util.concurrent.atomic.AtomicLong OPERATION_COUNTER =
+            new java.util.concurrent.atomic.AtomicLong();
 }

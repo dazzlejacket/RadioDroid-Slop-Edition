@@ -9,6 +9,7 @@ import android.os.Looper;
 import android.text.Editable;
 import android.text.TextWatcher;
 import net.programmierecke.radiodroid2.logging.AppLog;
+import net.programmierecke.radiodroid2.logging.Diagnostics;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -40,8 +41,10 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -468,9 +471,20 @@ public class FragmentImport extends Fragment implements ImportStationAdapter.Sel
             StationImporter importer = new StationImporter(context);
             ImportSummary summary = importer.importStations(selected, importSource, parsed);
 
-            if (BuildConfig.DEBUG) {
-                AppLog.d(TAG, "The import did: " + summary);
-            }
+            // One line about the import, so that the log shows what happened.
+            // The name of the operation tells the lines of this import apart
+            // from the lines of another one.
+            Map<String, Object> values = new LinkedHashMap<>();
+            values.put("id", summary.operationId);
+            values.put("parsed", summary.parsed);
+            values.put("selected", summary.selected);
+            values.put("added", summary.added);
+            values.put("updated", summary.updated);
+            values.put("existing", summary.existing);
+            values.put("skipped", summary.skipped);
+            values.put("failed", summary.failed);
+            values.put("destination", importSource == null ? "" : importSource.getName());
+            Diagnostics.summary(TAG, "import", values);
 
             mainHandler.post(() -> {
                 showProgress(false);

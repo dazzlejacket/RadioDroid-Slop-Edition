@@ -1502,6 +1502,14 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
 
                     mediaSession.setMetadata(MediaMetadataFactory.toMediaMetadataCompat(
                             metadataModel, radioIcon.getBitmap()));
+
+                    if (BuildConfig.DEBUG) {
+                        AppLog.i(TAG, "MEDIASESSION title=" + metadataModel.title
+                                + " artist=" + metadataModel.artist
+                                + " album=" + metadataModel.albumTitle
+                                + " displayTitle=" + metadataModel.displayTitle
+                                + " subtitle=" + metadataModel.subtitle);
+                    }
                 }
 
                 setMediaPlaybackState(PlaybackStateCompat.STATE_PLAYING);

@@ -115,4 +115,31 @@ class ImportSummaryTest {
         assertEquals(one.hashCode(), other.hashCode());
         assertNotEquals(one, different);
     }
+
+    @Test
+    void theNameOfTheOperationIsKept() {
+        ImportSummary summary = new ImportSummary.Builder()
+                .parsed(10)
+                .selected(8)
+                .operationId("i1234")
+                .build();
+
+        assertEquals("i1234", summary.operationId);
+    }
+
+    @Test
+    void theNameOfTheOperationIsEmptyWhenThereIsNone() {
+        ImportSummary summary = new ImportSummary(1, 1, 1, 0, 0, 0, 0);
+
+        assertEquals("", summary.operationId);
+    }
+
+    @Test
+    void twoImportsHaveDifferentNames() {
+        String one = ImportSummary.newOperationId();
+        String other = ImportSummary.newOperationId();
+
+        assertNotEquals("", one);
+        assertNotEquals(one, other);
+    }
 }

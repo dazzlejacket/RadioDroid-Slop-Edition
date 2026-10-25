@@ -51,7 +51,8 @@ public class StationImporter {
     public ImportSummary importStations(@NonNull List<ImportStation> stations,
                                         @NonNull ImportSource source, int parsed) {
         ImportSummary.Builder summary = new ImportSummary.Builder();
-        summary.parsed(parsed).selected(stations.size());
+        summary.parsed(parsed).selected(stations.size())
+                .operationId(ImportSummary.newOperationId());
 
         String folderId = null;
         int sortOrder = 0;
