@@ -51,7 +51,7 @@ remote and do not rewrite published history.
     and exercised on a device or emulator. Say "not verified on device" when
     it was not.
 11. **Never switch the destructive fallback back on.** The database is at
-    version 3 and every step has a hand written migration in
+    version 4 and every step has a hand written migration in
     `database/Migrations.java`. `fallbackToDestructiveMigration()` would drop
     the track history of the user on the next upgrade - a schema change
     without a migration has to fail loudly instead. The exported schemas live
@@ -61,9 +61,12 @@ remote and do not rewrite published history.
     place, it is taken in exactly one class and the other places ask it. The
     retry decision lives in `players/exoplayer/ReconnectController`, the
     naming of a recorded file in `recording/RecordingFileNaming`, the rules
-    of the import in `importing/M3uImportParser` and
-    `station/live/metadata/xmplaylist/XmPlaylistMatcher`. A second watchdog
-    that competes with the first one is a bug, not a feature.
+    of the import in `importing/M3uImportParser` and `importing/StationImporter`,
+    the rules that turn the text of a station into a song and an artist in
+    `station/live/metadata/TrackMetadataNormalizer`, and the finding of the
+    channel of a SiriusXM station in
+    `station/live/metadata/xmplaylist/XmPlaylistChannelResolver`. A second
+    watchdog that competes with the first one is a bug, not a feature.
 13. **Keep the logic out of the Android classes.** Anything that can be
     decided without Android belongs in a plain class without an Android
     dependency, so it can be checked in a unit test. The rule of the app
@@ -127,6 +130,13 @@ app/build/outputs/apk/play/debug/RadioDroid-play-debug-DEV-<version>-<gitHash>.a
 * `station/live/metadata/` holds the metadata pipeline (ICY, ID3, Last.fm,
   TTS lyrics). `players/exoplayer/` holds the Media3 wrapper and the ring
   buffer.
+* **The song and the artist are made once.** `station/live/metadata/TrackMetadataNormalizer`
+  turns the text of a station into the name of the song, the name of the artist
+  and the information about a concert. It is plain Java without any Android
+  dependency, so it can be checked in a unit test. `PlayerService` calls it once
+  and gives the result to the notification, to the media session, to the
+  screens, to the scrobbler and to the history. Do not split a title a second
+  time somewhere else, and do not put the name of the station into the artist.
 * Network code goes through the shared `HttpClient` / OkHttp instances; do not
   create new `HttpURLConnection` stacks.
 * Images go through Glide (5.0.9) with the OkHttp integration.
@@ -139,6 +149,12 @@ app/build/outputs/apk/play/debug/RadioDroid-play-debug-DEV-<version>-<gitHash>.a
   The parts of the logging that carry logic (the ring buffer, the filter and
   the setting) are plain Java in the same package, so they can be checked in
   a unit test.
+* **Nothing secret reaches the log.** Every line that is written goes through
+  `logging/LogRedactor`, which takes the user name and the password out of a
+  URL, reduces a stream address to the host and hides the keys and the tokens.
+  A structured summary of an operation is written with
+  `logging/Diagnostics.summary(tag, what, values)`; it writes one line, the
+  keys are sorted, and the values are redacted.
 * Resources: user-visible strings in `res/values/strings.xml` and the
   translated `res/values-<lang>/strings.xml` folders. Never hard-code a
   user-visible string in Java.

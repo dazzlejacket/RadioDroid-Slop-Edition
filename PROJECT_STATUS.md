@@ -246,10 +246,70 @@ catch the cycle and what is **not** verified on a device — is in
 
 ---
 
+## Phase 3.4 — the import, the navigation and the metadata of the SiriusXM channels (2026-10-25)
+
+Branch `feature/import-navigation-metadata`, based on `fix/applog-startup-recursion`.
+The root causes, the evidence and the decisions are written down in
+[`validation/import-navigation-metadata/ROOT_CAUSE.md`](validation/import-navigation-metadata/ROOT_CAUSE.md).
+
+### The five defects and what was done
+
+| # | Defect | Root cause | Where it is fixed |
+|---|---|---|---|
+| 1 | The drawer button disappears | `FragmentSettings` cleared `DISPLAY_HOME_AS_UP`, which empties the navigation slot of the toolbar, and nothing ever put it back | `ActivityMain.showDrawerButton()`, `FragmentSettings.refreshToolbar()` |
+| 2 | "0 stations were imported" | the counter counted the new entries of the favorites list, not the stations that were written to the database | `importing/ImportSummary`, `importing/StationImporter`, `importing/ImportDecision` |
+| 3 | No track of the SiriusXM channels | the stable identifier of the channel was thrown away, the mapping was by name only, the requests were not logged, and a late answer could overwrite the track of another station | `station/live/metadata/xmplaylist/XmPlaylistChannelResolver`, `XmPlaylistClient`, `XmPlaylistNowPlaying` |
+| 4 | Malformed title and artist | the text of the station was split in two places, and the scrobbler and the history got the split artist and the raw title | `station/live/metadata/TrackMetadataNormalizer`, `NormalizedTrackMetadata` |
+| 5 | The concert of the artist in the field of the artist | nothing knew that a station of an artist announces its concert in the field of the artist | `station/live/metadata/ConcertInfo`, `StationArtistIdentity` |
+
+### What is new
+
+* **The navigation** keeps its drawer button on every screen. Import, Near me, Folders and
+  Search are in the drawer only, so the button may not go away. The bottom navigation
+  colours that were left in `menu_bottom_navigation.xml` as a debug leftover are gone.
+* **The import** reports `parsed`, `selected`, `added`, `updated`, `existing`, `skipped` and
+  `failed` separately, writes the stations into the database with an update instead of a
+  replace (the folder, the order and the play history survive a repeated import), does not
+  mark imported stations as favorites, and puts them into an **Imported Playlists** area with
+  one folder per source. The database is at **version 4** (`Migrations.MIGRATION_3_4`).
+* **The SiriusXM lookup** finds the channel by the stable identifier, then by the number of
+  the channel, and only as a last resort by the name. The identifier that was found is kept
+  on the station. A channel that the service does not know is not asked for again, a service
+  error leads to a backoff, and an answer that belongs to a station the user has left is
+  thrown away.
+* **The metadata** is made once by `TrackMetadataNormalizer` and is then given to the
+  notification, to the media session, to the screens, to the scrobbler and to the history.
+  The raw text and the rule that was used are kept next to the values. The media session gets
+  the title, the artist and the album in their own fields, and the display title and the
+  display subtitle for the lock screen and the car.
+* **The log** is redacted on the way to the file: the user name and the password of a URL,
+  the path of a stream address and every key and token are hidden. `Diagnostics.summary()`
+  writes one line per operation with sorted keys.
+
+### The state of the stations of the artist
+
+The identity of every station of an artist was read from the xmplaylist service on the
+25th of October 2026, so that the mapping does not rest on the name alone. The identifiers
+are in the table in `ROOT_CAUSE.md` § 5.
+
+### What was not done
+
+* The identifier of the channel that was found at runtime is kept on the station in memory
+  and is written into the database the next time the station is saved. There is no separate
+  write for it yet.
+* The instrumented tests were not executed — there is no device in this environment. The
+  new case in `MigrationTest` (version 3 to 4) compiles but has not run.
+
+---
 ## Known gaps / not verified
 
 These are **not** claimed as done anywhere in this repository.
 
+* **No device or emulator verification for Phase 3.4 either.** The five defects of
+  Phase 3.4 were reproduced from the log and the screenshots of the user of the 24th of
+  October 2026 and were fixed with the unit tests and by reading the code. Nothing was run
+  on a device: the drawer button, the counts of the import, the track of the SiriusXM
+  channels and the new metadata have to be checked on the phone of the user.
 * **No device or emulator verification.** No instrumented (Espresso) test was
   executed; there is no connected device in this environment. All instrumented
   tests under `app/src/androidTest/` remain unexecuted. Everything in Phase 3
@@ -285,8 +345,10 @@ These are **not** claimed as done anywhere in this repository.
 
 ## Next steps
 
-1. Install the build of Phase 3.3 on the Android 17 device and check that the
-   app opens and that the log is written (see
+1. Install the build of Phase 3.4 on the Android 17 device and check that the
+   drawer button is on every screen, that the import reports the counts of the stations,
+   that a SiriusXM channel shows its track and that the title and the artist of a song
+   are right. Then check that the app opens and that the log is written (see
    [`validation/applog-recursion/RESULTS.md`](validation/applog-recursion/RESULTS.md)
    § 7).
 2. Run the instrumented test suite on an emulator (API 24 / 30 / 34 / 37).
