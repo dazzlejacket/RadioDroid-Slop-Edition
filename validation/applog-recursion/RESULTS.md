@@ -230,10 +230,15 @@ The whole class fails with the bug and is green without it. The proof is in
 | Unit tests (`free`) | 358 tests, 0 failures | **390 tests, 0 failures** |
 | Unit tests (`play`) | not run | **390 tests, 0 failures** |
 | Lint (`:app:lintFreeDebug`) | — | **0 errors** (`abortOnError true`) |
-| Debug APK (`free`) | — | `RadioDroid-free-debug-DEV-0.86.908-morckx-<hash>.apk` |
-| Debug APK (`play`) | — | `RadioDroid-play-debug-DEV-0.86.908-morckx-<hash>.apk` |
+| Debug APK (`free`) | — | `app/build/outputs/apk/free/debug/RadioDroid-free-debug-DEV-0.86.908-morckx-9a8e2aa.apk` |
+| Debug APK (`play`) | — | `app/build/outputs/apk/play/debug/RadioDroid-play-debug-DEV-0.86.908-morckx-9a8e2aa.apk` |
 
 The 32 new tests are the ones of the table above.
+
+Both APKs carry `versionCode 104`, `versionName 0.86.908-morckx`,
+`targetSdk 37` and the hash of the commit they were built from (`9a8e2aa`).
+They are signed with the debug key of the machine — see
+[`docs/BUILD.md`](../../docs/BUILD.md) § Signing.
 
 ## 6. What is **not** verified
 
@@ -253,7 +258,7 @@ The 32 new tests are the ones of the table above.
 ## 7. How to check it on a phone
 
 ```powershell
-adb install -r app\build\outputs\apk\free\debug\RadioDroid-free-debug-DEV-0.86.908-morckx-<hash>.apk
+adb install -r app\build\outputs\apk\free\debug\RadioDroid-free-debug-DEV-0.86.908-morckx-9a8e2aa.apk
 adb shell am start -n net.programmierecke.radiodroid2/.ActivityMain
 adb logcat -s HLP RadioDroid
 ```
