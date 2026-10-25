@@ -18,7 +18,7 @@ import android.os.Build;
 import android.os.IBinder;
 import android.os.PowerManager;
 import android.os.RemoteException;
-import android.util.Log;
+import net.programmierecke.radiodroid2.logging.AppLog;
 import android.widget.Toast;
 
 import androidx.core.app.NotificationCompat;
@@ -48,14 +48,14 @@ public class AlarmReceiver extends BroadcastReceiver {
 
     @Override
     public void onReceive(Context context, Intent intent) {
-        if(BuildConfig.DEBUG) { Log.d(TAG,"received broadcast"); }
+        if(BuildConfig.DEBUG) { AppLog.d(TAG,"received broadcast"); }
         aquireLocks(context);
         
         Toast toast = Toast.makeText(context, context.getResources().getText(R.string.alert_alarm_working), Toast.LENGTH_SHORT);
         toast.show();
 
         alarmId = intent.getIntExtra("id",-1);
-        if(BuildConfig.DEBUG) { Log.d(TAG,"alarm id:"+alarmId); }
+        if(BuildConfig.DEBUG) { AppLog.d(TAG,"alarm id:"+alarmId); }
 
         RadioDroidApp radioDroidApp = (RadioDroidApp)context.getApplicationContext();
         RadioAlarmManager ram = radioDroidApp.getAlarmManager();
@@ -63,14 +63,14 @@ public class AlarmReceiver extends BroadcastReceiver {
         ram.resetAllAlarms();
 
         if (station != null && alarmId >= 0) {
-            if(BuildConfig.DEBUG) { Log.d(TAG,"radio id:"+alarmId); }
+            if(BuildConfig.DEBUG) { AppLog.d(TAG,"radio id:"+alarmId); }
 
             SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(radioDroidApp);
             final boolean warnOnMetered = sharedPref.getBoolean("warn_no_wifi", false);
             if (warnOnMetered && ConnectivityChecker.getCurrentConnectionType(radioDroidApp) == ConnectivityChecker.ConnectionType.METERED) {
                 PlaySystemAlarm(context);
             } else {
-                Play(context, station.StationUuid);
+                Play(context, station);
             }
         }else{
             toast = Toast.makeText(context, context.getResources().getText(R.string.alert_alarm_not_working), Toast.LENGTH_SHORT);
@@ -84,7 +84,7 @@ public class AlarmReceiver extends BroadcastReceiver {
             wakeLock = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "AlarmReceiver:");
         }
         if (!wakeLock.isHeld()) {
-            if(BuildConfig.DEBUG) { Log.d(TAG,"acquire wakelock"); }
+            if(BuildConfig.DEBUG) { AppLog.d(TAG,"acquire wakelock"); }
             wakeLock.acquire();
         }
         WifiManager wm = (WifiManager) context.getSystemService(Context.WIFI_SERVICE);
@@ -97,11 +97,11 @@ public class AlarmReceiver extends BroadcastReceiver {
                 }
             }
             if (!wifiLock.isHeld()) {
-                if(BuildConfig.DEBUG) { Log.d(TAG,"acquire wifilock"); }
+                if(BuildConfig.DEBUG) { AppLog.d(TAG,"acquire wifilock"); }
                 wifiLock.acquire();
             }
         }else{
-            Log.e(TAG,"could not acquire wifi lock");
+            AppLog.e(TAG,"could not acquire wifi lock");
         }
     }
 
@@ -109,19 +109,19 @@ public class AlarmReceiver extends BroadcastReceiver {
         if (wakeLock != null) {
             wakeLock.release();
             wakeLock = null;
-            if(BuildConfig.DEBUG) { Log.d(TAG,"release wakelock"); }
+            if(BuildConfig.DEBUG) { AppLog.d(TAG,"release wakelock"); }
         }
         if (wifiLock != null) {
             wifiLock.release();
             wifiLock = null;
-            if(BuildConfig.DEBUG) { Log.d(TAG,"release wifilock"); }
+            if(BuildConfig.DEBUG) { AppLog.d(TAG,"release wifilock"); }
         }
     }
 
     IPlayerService itsPlayerService;
     private final ServiceConnection svcConn = new ServiceConnection() {
         public void onServiceConnected(ComponentName className, IBinder binder) {
-            if(BuildConfig.DEBUG) { Log.d(TAG, "Service came online"); }
+            if(BuildConfig.DEBUG) { AppLog.d(TAG, "Service came online"); }
             itsPlayerService = IPlayerService.Stub.asInterface(binder);
             try {
                 station.playableUrl = url;
@@ -130,23 +130,32 @@ public class AlarmReceiver extends BroadcastReceiver {
                 // default timeout 1 hour
                 itsPlayerService.addTimer(timeout*60);
             } catch (RemoteException e) {
-                Log.e(TAG,"play error:"+e);
+                AppLog.e(TAG,"play error:"+e);
             }
 
             releaseLocks();
         }
 
         public void onServiceDisconnected(ComponentName className) {
-            if(BuildConfig.DEBUG) { Log.d(TAG, "Service offline"); }
+            if(BuildConfig.DEBUG) { AppLog.d(TAG, "Service offline"); }
             itsPlayerService = null;
         }
     };
 
     int timeout = 10;
 
-    private void Play(final Context context, final String stationId) {
+    private void Play(final Context context, final DataRadioStation stationToPlay) {
         RadioDroidApp radioDroidApp = (RadioDroidApp) context.getApplicationContext();
         final OkHttpClient httpClient = radioDroidApp.getHttpClient();
+        final String stationId = stationToPlay.StationUuid;
+
+        if (stationToPlay.isImported()) {
+            // The station was imported into the app, so the radio browser does
+            // not know it and the address of the playlist is used.
+            url = stationToPlay.StreamUrl;
+            startPlayback(context);
+            return;
+        }
 
         new AsyncTask<Void, Void, String>() {
             @Override
@@ -160,7 +169,7 @@ public class AlarmReceiver extends BroadcastReceiver {
                     try {
                         Thread.sleep(500);
                     } catch (InterruptedException e) {
-                        Log.e(TAG,"Play() "+e);
+                        AppLog.e(TAG,"Play() "+e);
                     }
                 }
                 return result;
@@ -170,42 +179,9 @@ public class AlarmReceiver extends BroadcastReceiver {
             protected void onPostExecute(String result) {
                 if (result != null) {
                     url = result;
-
-                    SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(context);
-                    boolean play_external = sharedPref.getBoolean("alarm_external", false);
-                    String packageName = sharedPref.getString("shareapp_package",null);
-                    String activityName = sharedPref.getString("shareapp_activity",null);
-                    try {
-                        timeout = Integer.parseInt(sharedPref.getString("alarm_timeout", "10"));
-                    }catch(Exception e){
-                        timeout = 10;
-                    }
-                    try {
-                        if (play_external && packageName != null && activityName != null){
-                            Intent share = new Intent(Intent.ACTION_VIEW);
-                            share.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                            share.setClassName(packageName,activityName);
-                            share.setDataAndType(Uri.parse(url), "audio/*");
-                            context.startActivity(share);
-                            if (wakeLock != null) {
-                                wakeLock.release();
-                                wakeLock = null;
-                            }
-                            if (wifiLock != null) {
-                                wifiLock.release();
-                                wifiLock = null;
-                            }
-                        } else {
-                            Intent anIntent = new Intent(context, PlayerService.class);
-                            context.getApplicationContext().bindService(anIntent, svcConn, Context.BIND_AUTO_CREATE);
-                            context.getApplicationContext().startService(anIntent);
-                        }
-                    } catch (Exception e) {
-                        Log.e(TAG, "Error starting alarm intent "+e);
-                        PlaySystemAlarm(context);
-                    }
+                    startPlayback(context);
                 } else {
-                    Log.e(TAG, "Could not connect to radio station");
+                    AppLog.e(TAG, "Could not connect to radio station");
                     Toast toast = Toast.makeText(context, context.getResources().getText(R.string.error_station_load), Toast.LENGTH_SHORT);
                     toast.show();
                     PlaySystemAlarm(context);
@@ -223,8 +199,47 @@ public class AlarmReceiver extends BroadcastReceiver {
         }.execute();
     }
 
+    /**
+     * Starts the playback with the address that was found.
+     */
+    private void startPlayback(Context context) {
+        SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(context);
+        boolean play_external = sharedPref.getBoolean("alarm_external", false);
+        String packageName = sharedPref.getString("shareapp_package",null);
+        String activityName = sharedPref.getString("shareapp_activity",null);
+        try {
+            timeout = Integer.parseInt(sharedPref.getString("alarm_timeout", "10"));
+        }catch(Exception e){
+            timeout = 10;
+        }
+        try {
+            if (play_external && packageName != null && activityName != null){
+                Intent share = new Intent(Intent.ACTION_VIEW);
+                share.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                share.setClassName(packageName,activityName);
+                share.setDataAndType(Uri.parse(url), "audio/*");
+                context.startActivity(share);
+                if (wakeLock != null) {
+                    wakeLock.release();
+                    wakeLock = null;
+                }
+                if (wifiLock != null) {
+                    wifiLock.release();
+                    wifiLock = null;
+                }
+            } else {
+                Intent anIntent = new Intent(context, PlayerService.class);
+                context.getApplicationContext().bindService(anIntent, svcConn, Context.BIND_AUTO_CREATE);
+                context.getApplicationContext().startService(anIntent);
+            }
+        } catch (Exception e) {
+            AppLog.e(TAG, "Error starting alarm intent "+e);
+            PlaySystemAlarm(context);
+        }
+    }
+
     private void PlaySystemAlarm(Context context) {
-        if(BuildConfig.DEBUG) { Log.d(TAG, "Starting system alarm"); }
+        if(BuildConfig.DEBUG) { AppLog.d(TAG, "Starting system alarm"); }
 
         Uri soundUri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM);
 

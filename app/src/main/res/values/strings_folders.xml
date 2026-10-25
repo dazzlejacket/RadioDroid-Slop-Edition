@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The strings of the "favourites folders" screen. They live in their own file
+    so that the screen can be removed again without touching the big
+    translation files of the app.
+-->
+<resources>
+    <string name="folders_title">Favourites folders</string>
+    <string name="nav_item_folders">Folders</string>
+
+    <string name="folders_loading">Loading the folders...</string>
+    <string name="folders_empty">This folder has no station yet.</string>
+
+    <string name="folders_new">New folder</string>
+    <string name="folders_create_title">New folder</string>
+    <string name="folders_rename_title">Rename the folder</string>
+    <string name="folders_name_hint">The name of the folder</string>
+    <string name="folders_name_empty">The name of the folder must not be empty.</string>
+    <string name="folders_create">Create</string>
+    <string name="folders_rename">Rename</string>
+    <string name="folders_cancel">Cancel</string>
+
+    <string name="folders_created">The folder \"%1$s\" was created.</string>
+    <string name="folders_renamed">The folder was renamed.</string>
+    <string name="folders_failed">The folder could not be changed.</string>
+
+    <string name="folders_delete">Delete</string>
+    <string name="folders_delete_title">Delete the folder?</string>
+    <string name="folders_delete_message">The folder \"%1$s\" is deleted. Its stations move to the parent folder.</string>
+    <string name="folders_delete_message_with_children">The folder \"%1$s\" holds %2$d sub folders. They are not deleted: they move to the parent folder, and so do the stations.</string>
+    <string name="folders_deleted">The folder was deleted.</string>
+
+    <string name="folders_move">Move to...</string>
+    <string name="folders_move_folder_title">Move the folder \"%1$s\" to</string>
+    <string name="folders_move_stations_title">Move %1$d stations to</string>
+    <string name="folders_top_level">Favourites without a folder</string>
+    <string name="folders_folder_moved">The folder was moved.</string>
+    <string name="folders_moved">%1$d stations were moved.</string>
+    <string name="folders_moved_none">No station could be moved.</string>
+
+    <string name="folders_selection_count">%1$d selected</string>
+    <string name="folders_move_to_folder">Move to folder</string>
+    <string name="folders_clear_selection">Clear</string>
+
+    <string name="folders_back">Back to the folders</string>
+    <string name="folders_expand">Expand the folder</string>
+    <string name="folders_collapse">Collapse the folder</string>
+    <string name="folders_more">More actions for the folder</string>
+    <string name="folders_unfiled">Favourites without a folder</string>
+</resources>

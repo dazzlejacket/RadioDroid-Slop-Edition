@@ -57,6 +57,24 @@ remote and do not rewrite published history.
     without a migration has to fail loudly instead. The exported schemas live
     in `app/schemas/` and are committed, because the migration test validates
     against them.
+12. **One decision, one place.** When a decision can be taken in more than one
+    place, it is taken in exactly one class and the other places ask it. The
+    retry decision lives in `players/exoplayer/ReconnectController`, the
+    naming of a recorded file in `recording/RecordingFileNaming`, the rules
+    of the import in `importing/M3uImportParser` and
+    `station/live/metadata/xmplaylist/XmPlaylistMatcher`. A second watchdog
+    that competes with the first one is a bug, not a feature.
+13. **Keep the logic out of the Android classes.** Anything that can be
+    decided without Android belongs in a plain class without an Android
+    dependency, so it can be checked in a unit test. The rule of the app
+    (minSdk 23) also applies: `Map.getOrDefault`, `List.sort` and other
+    methods of API 24 need a guard or a different way of writing it.
+14. **One strings file per new screen.** A new screen puts its strings into
+    its own file under `app/src/main/res/values/` (`strings_folders.xml`,
+    `strings_search.xml`, `strings_near_me.xml`, `strings_lyrics.xml`,
+    `strings_widget.xml`, `strings_recording.xml`). That keeps the big
+    translation files of the app untouched and makes the screen easy to
+    remove again.
 
 ## Toolchain
 
@@ -113,7 +131,14 @@ app/build/outputs/apk/play/debug/RadioDroid-play-debug-DEV-<version>-<gitHash>.a
   create new `HttpURLConnection` stacks.
 * Images go through Glide (5.0.9) with the OkHttp integration.
 * UI is XML + ViewBinding (`buildFeatures { viewBinding true }`).
-* Logging uses `android.util.Log` with a per-class `TAG` constant.
+* Logging uses `AppLog` (`net.programmierecke.radiodroid2.logging.AppLog`) with a
+  per-class `TAG` constant. It is a drop-in for `android.util.Log`: every line
+  still goes to logcat, and it is kept in a ring buffer as well, so the log
+  can be read inside the app under Settings → Diagnostics. Do not use
+  `android.util.Log` directly, or the line stays out of the in-app log.
+  The parts of the logging that carry logic (the ring buffer, the filter and
+  the setting) are plain Java in the same package, so they can be checked in
+  a unit test.
 * Resources: user-visible strings in `res/values/strings.xml` and the
   translated `res/values-<lang>/strings.xml` folders. Never hard-code a
   user-visible string in Java.
@@ -132,7 +157,7 @@ app/build/outputs/apk/play/debug/RadioDroid-play-debug-DEV-<version>-<gitHash>.a
 
 See [`PROJECT_STATUS.md`](PROJECT_STATUS.md) for what is done, what is in
 flight and what is explicitly out of scope. It carries the tracker of the
-phases 0–2 and the tracker of the eight implementation stages.
+phases 0–3 and the tracker of the eight implementation stages.
 
 The ported code of the feature donor lives in `vendor/xueshi86-port/` - see
 [`vendor/xueshi86-port/README.md`](vendor/xueshi86-port/README.md) for what was
@@ -143,3 +168,5 @@ that names the original author.
 
 Phase results, build logs and the list of verified/unverified claims live in
 [`validation/modernization/RESULTS.md`](validation/modernization/RESULTS.md).
+The last entry (§ 6) covers the phase that wired the features of the stages
+into the app.

@@ -9,7 +9,7 @@
 package net.programmierecke.radiodroid2.service;
 
 import android.content.Context;
-import android.util.Log;
+import net.programmierecke.radiodroid2.logging.AppLog;
 
 import androidx.annotation.NonNull;
 import androidx.work.Constraints;
@@ -54,13 +54,13 @@ public class WebDavBackupWorker extends Worker {
         Context context = getApplicationContext();
 
         if (!WebDavSettingsStore.isEnabled(context) || !WebDavSettingsStore.isAutoBackupEnabled(context)) {
-            Log.d(TAG, "The WebDAV backup is switched off.");
+            AppLog.d(TAG, "The WebDAV backup is switched off.");
             return Result.success();
         }
 
         WebDavSettings settings = WebDavSettingsStore.load(context);
         if (settings == null) {
-            Log.w(TAG, "The WebDAV settings are incomplete.");
+            AppLog.w(TAG, "The WebDAV settings are incomplete.");
             return Result.failure();
         }
 
@@ -69,10 +69,10 @@ public class WebDavBackupWorker extends Worker {
             RadioDroidApp app = (RadioDroidApp) context.getApplicationContext();
             int stations = manager.backupFavorites(app.getFavouriteManager());
             manager.backupSettings();
-            Log.d(TAG, "Backed up " + stations + " stations.");
+            AppLog.d(TAG, "Backed up " + stations + " stations.");
             return Result.success();
         } catch (Exception e) {
-            Log.w(TAG, "The WebDAV backup failed: " + e);
+            AppLog.w(TAG, "The WebDAV backup failed: " + e);
             // The work is retried later; a failed backup must not spin.
             return Result.retry();
         }

@@ -13,7 +13,7 @@ import android.os.Build;
 import android.os.Environment;
 import android.preference.PreferenceManager;
 import android.provider.MediaStore;
-import android.util.Log;
+import net.programmierecke.radiodroid2.logging.AppLog;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
@@ -350,7 +350,7 @@ public class StationSaveManager extends Observable {
                 refreshStationsFromServer();
             }
         } else {
-            Log.w("SAVE", "Load() no stations to load");
+            AppLog.w("SAVE", "Load() no stations to load");
         }
     }
 
@@ -370,7 +370,7 @@ public class StationSaveManager extends Observable {
             SharedPreferences.Editor editor = sharedPref.edit();
             String str = arr.toString();
             if (BuildConfig.DEBUG) {
-                Log.d("SAVE", "wrote: " + str);
+                AppLog.d("SAVE", "wrote: " + str);
             }
             editor.putString(getSaveId(), str);
             // apply() updates the in memory value right away and writes the
@@ -391,7 +391,7 @@ public class StationSaveManager extends Observable {
             File folder = new File(path);
             if (!folder.exists()) {
                 if (!folder.mkdirs()) {
-                    Log.e("SAVE", "could not create dir:" + path);
+                    AppLog.e("SAVE", "could not create dir:" + path);
                 }
             }
             return path;
@@ -411,11 +411,11 @@ public class StationSaveManager extends Observable {
             @Override
             protected void onPostExecute(Boolean result) {
                 if (result.booleanValue()) {
-                    Log.i("SAVE", "OK");
+                    AppLog.i("SAVE", "OK");
                     Toast toast = Toast.makeText(context, context.getResources().getString(R.string.notify_save_playlist_ok, filePath, fileName), Toast.LENGTH_LONG);
                     toast.show();
                 } else {
-                    Log.i("SAVE", "NOK");
+                    AppLog.i("SAVE", "NOK");
                     Toast toast = Toast.makeText(context, context.getResources().getString(R.string.notify_save_playlist_nok, filePath, fileName), Toast.LENGTH_LONG);
                     toast.show();
                 }
@@ -437,11 +437,11 @@ public class StationSaveManager extends Observable {
             @Override
             protected void onPostExecute(Boolean result) {
                 if (result.booleanValue()) {
-                    Log.i("SAVE", "OK");
+                    AppLog.i("SAVE", "OK");
                     Toast toast = Toast.makeText(context, context.getResources().getString(R.string.notify_save_playlist_ok, filePath, fileName), Toast.LENGTH_LONG);
                     toast.show();
                 } else {
-                    Log.i("SAVE", "NOK");
+                    AppLog.i("SAVE", "NOK");
                     Toast toast = Toast.makeText(context, context.getResources().getString(R.string.notify_save_playlist_nok, filePath, fileName), Toast.LENGTH_LONG);
                     toast.show();
                 }
@@ -463,12 +463,12 @@ public class StationSaveManager extends Observable {
             @Override
             protected void onPostExecute(List<DataRadioStation> result) {
                 if (result != null) {
-                    Log.i("LOAD", "Loaded " + result.size() + "stations");
+                    AppLog.i("LOAD", "Loaded " + result.size() + "stations");
                     addMultiple(result);
                     Toast toast = Toast.makeText(context, context.getResources().getString(R.string.notify_load_playlist_ok, result.size(), filePath, fileName), Toast.LENGTH_LONG);
                     toast.show();
                 } else {
-                    Log.e("LOAD", "Load failed");
+                    AppLog.e("LOAD", "Load failed");
                     Toast toast = Toast.makeText(context, context.getResources().getString(R.string.notify_load_playlist_nok, filePath, fileName), Toast.LENGTH_LONG);
                     toast.show();
                 }
@@ -494,12 +494,12 @@ public class StationSaveManager extends Observable {
             @Override
             protected void onPostExecute(List<DataRadioStation> result) {
                 if (result != null) {
-                    Log.i("LOAD", "Loaded " + result.size() + "stations");
+                    AppLog.i("LOAD", "Loaded " + result.size() + "stations");
                     Toast toast = Toast.makeText(context, context.getResources().getString(R.string.notify_load_playlist_ok_nf, result.size()), Toast.LENGTH_LONG);
                     addMultiple(result);
                     toast.show();
                 } else {
-                    Log.e("LOAD", "Load failed");
+                    AppLog.e("LOAD", "Load failed");
                     Toast toast = Toast.makeText(context, context.getResources().getString(R.string.notify_load_playlist_nok, displayName, ""), Toast.LENGTH_LONG);
                     toast.show();
                 }
@@ -520,7 +520,7 @@ public class StationSaveManager extends Observable {
                 File privateFile = new File(context.getExternalFilesDir(null), fileName);
                 BufferedWriter bw = new BufferedWriter(new FileWriter(privateFile, false));
                 boolean result = SaveM3UWriter(bw);
-                Log.d("SAVE", "Saved to app-specific directory: " + privateFile.getAbsolutePath());
+                AppLog.d("SAVE", "Saved to app-specific directory: " + privateFile.getAbsolutePath());
                 return result;
             }
 
@@ -536,7 +536,7 @@ public class StationSaveManager extends Observable {
             MediaScannerConnection.scanFile(context, new String[]{f.getAbsolutePath()}, null, null);
             return result;
         } catch (Exception e) {
-            Log.e("SAVE", "File write failed: " + e);
+            AppLog.e("SAVE", "File write failed: " + e);
             return false;
         }
     }
@@ -574,7 +574,7 @@ public class StationSaveManager extends Observable {
             }
             return false;
         } catch (Exception e) {
-            Log.e("SAVE", "MediaStore save failed: " + e);
+            AppLog.e("SAVE", "MediaStore save failed: " + e);
             return false;
         }
     }
@@ -595,7 +595,7 @@ public class StationSaveManager extends Observable {
 
             return true;
         } catch (Exception e) {
-            Log.e("Exception", "File write failed: " + e);
+            AppLog.e("Exception", "File write failed: " + e);
             return false;
         }
     }
@@ -606,7 +606,7 @@ public class StationSaveManager extends Observable {
             if (BuildConfig.DEBUG) {
                 File privateFile = new File(context.getExternalFilesDir(null), fileName);
                 if (privateFile.exists() && privateFile.canRead()) {
-                    Log.d("LOAD", "Loading from app-specific directory: " + privateFile.getAbsolutePath());
+                    AppLog.d("LOAD", "Loading from app-specific directory: " + privateFile.getAbsolutePath());
                     FileReader fr = new FileReader(privateFile);
                     return LoadM3UReader(fr);
                 } else {
@@ -624,13 +624,13 @@ public class StationSaveManager extends Observable {
                             }
                             inStream.close();
                             outStream.close();
-                            Log.d("LOAD", "Copied test file to app-specific directory: " + privateFile.getAbsolutePath());
+                            AppLog.d("LOAD", "Copied test file to app-specific directory: " + privateFile.getAbsolutePath());
 
                             // Now read from the copied file
                             FileReader fr = new FileReader(privateFile);
                             return LoadM3UReader(fr);
                         } catch (Exception e) {
-                            Log.w("LOAD", "Failed to copy file: " + e.getMessage());
+                            AppLog.w("LOAD", "Failed to copy file: " + e.getMessage());
                         }
                     }
                 }
@@ -640,7 +640,7 @@ public class StationSaveManager extends Observable {
 
             // Check if file exists
             if (!f.exists()) {
-                Log.e("LOAD", "File does not exist: " + f.getAbsolutePath());
+                AppLog.e("LOAD", "File does not exist: " + f.getAbsolutePath());
                 return null;
             }
 
@@ -667,7 +667,7 @@ public class StationSaveManager extends Observable {
                         cursor.close();
                     }
                 } catch (Exception e) {
-                    Log.w("LOAD", "MediaStore approach failed: " + e + ", falling back to direct file access");
+                    AppLog.w("LOAD", "MediaStore approach failed: " + e + ", falling back to direct file access");
                 }
             }
 
@@ -676,11 +676,11 @@ public class StationSaveManager extends Observable {
                 FileReader fr = new FileReader(f);
                 return LoadM3UReader(fr);
             } catch (Exception e) {
-                Log.e("LOAD", "Direct file access failed: " + e);
+                AppLog.e("LOAD", "Direct file access failed: " + e);
                 return null;
             }
         } catch (Exception e) {
-            Log.e("LOAD", "File read failed: " + e);
+            AppLog.e("LOAD", "File read failed: " + e);
             return null;
         }
     }
@@ -696,7 +696,7 @@ public class StationSaveManager extends Observable {
 
             BufferedReader br = new BufferedReader(reader);
             while ((line = br.readLine()) != null) {
-                Log.v("LOAD", "line: "+line);
+                AppLog.v("LOAD", "line: "+line);
                 if (line.startsWith(M3U_PREFIX)) {
                     try {
                         String uuid = line.substring(M3U_PREFIX.length()).trim();
@@ -706,7 +706,7 @@ public class StationSaveManager extends Observable {
                             station.queue = this;
                         }
                     } catch (Exception e) {
-                        Log.e("LOAD", e.toString());
+                        AppLog.e("LOAD", e.toString());
                     }
                 }
             }
@@ -719,7 +719,7 @@ public class StationSaveManager extends Observable {
             for (String uuid: listUuids)
             {
                 if (listStationsNew == null) {
-                    Log.w("LOAD", "Failed to load stations from server");
+                    AppLog.w("LOAD", "Failed to load stations from server");
                     return new ArrayList<>();
                 }
                 for (DataRadioStation s: listStationsNew){
@@ -730,12 +730,12 @@ public class StationSaveManager extends Observable {
                 }
             }
             if (listStationsSorted.isEmpty()) {
-                Log.w("LOAD", "No stations loaded from M3U file");
+                AppLog.w("LOAD", "No stations loaded from M3U file");
                 return listStationsNew;
             }
             return listStationsSorted;
         } catch (Exception e) {
-            Log.e("LOAD", "File read failed: " + e);
+            AppLog.e("LOAD", "File read failed: " + e);
             return null;
         }
     }

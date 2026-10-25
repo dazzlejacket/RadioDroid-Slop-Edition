@@ -11,6 +11,8 @@ package net.programmierecke.radiodroid2.lyrics;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import net.programmierecke.radiodroid2.HttpClient;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -41,6 +43,20 @@ public class LyricsRepository {
     public LyricsRepository(@NonNull List<LyricsProvider> providers, int maxCacheEntries) {
         this.providers.addAll(providers);
         this.maxCacheEntries = Math.max(1, maxCacheEntries);
+    }
+
+    /**
+     * The repository with the default chain of providers.
+     *
+     * <p>The network traffic goes through the shared HTTP client of the app.
+     * The caller owns the instance, because only the owner can keep it alive
+     * long enough for the cache to be of use.</p>
+     */
+    @NonNull
+    public static LyricsRepository createDefault() {
+        List<LyricsProvider> defaultProviders = new ArrayList<>();
+        defaultProviders.add(new LrclibProvider(HttpClient.getInstance(), LrclibProvider.DEFAULT_BASE_URL));
+        return new LyricsRepository(defaultProviders);
     }
 
     /** The ids of the providers, in the order in which they are tried. */

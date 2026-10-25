@@ -1,7 +1,7 @@
 package net.programmierecke.radiodroid2.service;
 
 import android.content.Context;
-import android.util.Log;
+import net.programmierecke.radiodroid2.logging.AppLog;
 
 import androidx.annotation.NonNull;
 import androidx.work.Constraints;
@@ -67,22 +67,22 @@ public class DatabaseSyncWorker extends Worker {
         try {
             migrateFavourites(context);
         } catch (Exception e) {
-            Log.w(TAG, "The favourites could not be migrated: " + e);
+            AppLog.w(TAG, "The favourites could not be migrated: " + e);
         }
 
         if (!isSyncEnabled(context)) {
-            Log.d(TAG, "The database synchronisation is switched off.");
+            AppLog.d(TAG, "The database synchronisation is switched off.");
             return Result.success();
         }
 
         try {
             int count = synchronise(context);
-            Log.d(TAG, "The local database holds " + count + " stations now.");
+            AppLog.d(TAG, "The local database holds " + count + " stations now.");
             context.getSharedPreferences("radiodroid_sync", Context.MODE_PRIVATE)
                     .edit().putLong(PREF_LAST_SYNC, System.currentTimeMillis()).apply();
             return Result.success();
         } catch (Exception e) {
-            Log.w(TAG, "The database synchronisation failed: " + e);
+            AppLog.w(TAG, "The database synchronisation failed: " + e);
             return Result.retry();
         }
     }
@@ -102,7 +102,7 @@ public class DatabaseSyncWorker extends Worker {
         }
         StationRepository repository = new StationRepository(context);
         int migrated = repository.migrateFavourites(favourites);
-        Log.d(TAG, "Migrated " + migrated + " favourites into the local database.");
+        AppLog.d(TAG, "Migrated " + migrated + " favourites into the local database.");
     }
 
     /**

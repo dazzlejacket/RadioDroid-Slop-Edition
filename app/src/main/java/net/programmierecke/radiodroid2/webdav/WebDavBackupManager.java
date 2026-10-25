@@ -9,7 +9,7 @@
 package net.programmierecke.radiodroid2.webdav;
 
 import android.content.Context;
-import android.util.Log;
+import net.programmierecke.radiodroid2.logging.AppLog;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -173,7 +173,7 @@ public class WebDavBackupManager {
                     }
                 }
             } catch (Exception e) {
-                Log.w(TAG, "Could not refresh the stations from the server: " + e);
+                AppLog.w(TAG, "Could not refresh the stations from the server: " + e);
             }
         }
 

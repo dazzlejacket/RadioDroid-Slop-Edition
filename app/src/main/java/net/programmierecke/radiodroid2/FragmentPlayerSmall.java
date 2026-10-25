@@ -6,7 +6,7 @@ import android.content.*;
 import android.os.Bundle;
 import android.os.Handler;
 import android.text.TextUtils;
-import android.util.Log;
+import net.programmierecke.radiodroid2.logging.AppLog;
 import android.view.*;
 import android.widget.*;
 

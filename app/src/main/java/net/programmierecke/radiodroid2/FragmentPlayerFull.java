@@ -12,7 +12,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.text.TextUtils;
 import android.text.format.DateUtils;
-import android.util.Log;
+import net.programmierecke.radiodroid2.logging.AppLog;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
@@ -47,6 +47,7 @@ import net.programmierecke.radiodroid2.history.TrackHistoryAdapter;
 import net.programmierecke.radiodroid2.history.TrackHistoryEntry;
 import net.programmierecke.radiodroid2.history.TrackHistoryRepository;
 import net.programmierecke.radiodroid2.history.TrackHistoryViewModel;
+import net.programmierecke.radiodroid2.lyrics.LyricsSheet;
 import net.programmierecke.radiodroid2.recording.Recordable;
 import net.programmierecke.radiodroid2.recording.RecordingsAdapter;
 import net.programmierecke.radiodroid2.recording.RecordingsManager;
@@ -149,6 +150,7 @@ public class FragmentPlayerFull extends Fragment {
     private static final long REWIND_STEP_MS = 15000;
     private ImageButton btnRecord;
     private ImageButton btnFavourite;
+    private ImageButton btnLyrics;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
@@ -256,6 +258,7 @@ public class FragmentPlayerFull extends Fragment {
         btnRewind = view.findViewById(R.id.buttonRewind);
         btnRecord = view.findViewById(R.id.buttonRecord);
         btnFavourite = view.findViewById(R.id.buttonFavorite);
+        btnLyrics = view.findViewById(R.id.buttonLyrics);
 
         historyAndRecordsPagerAdapter.recyclerViewSongHistory.setAdapter(trackHistoryAdapter);
 
@@ -425,6 +428,27 @@ public class FragmentPlayerFull extends Fragment {
                 StationActions.markAsFavourite(requireContext(), station);
             }
         });
+
+        btnLyrics.setOnClickListener(v -> showLyricsSheet());
+    }
+
+    /**
+     * Shows the lyrics of the track that is playing.
+     */
+    private void showLyricsSheet() {
+        final StreamLiveInfo liveInfo = PlayerServiceUtil.getMetadataLive();
+
+        if (liveInfo == null) {
+            return;
+        }
+
+        final String track = liveInfo.getTrack();
+        if (TextUtils.isEmpty(track)) {
+            return;
+        }
+
+        LyricsSheet lyricsSheet = LyricsSheet.newInstance(liveInfo.getArtist(), track, null);
+        lyricsSheet.show(getParentFragmentManager(), LyricsSheet.FRAGMENT_TAG);
     }
 
     @Override
@@ -589,6 +613,7 @@ public class FragmentPlayerFull extends Fragment {
         updateRecordings();
         updatePlaybackButtons(PlayerServiceUtil.isPlaying(), PlayerServiceUtil.isRecording());
         updateFavouriteButton();
+        updateLyricsButton();
 
         timedUpdateTask.run();
 
@@ -712,7 +737,7 @@ public class FragmentPlayerFull extends Fragment {
         final WeakReference<FragmentPlayerFull> fragmentWeakReference = new WeakReference<>(this);
         trackHistoryRepository.getLastInsertedHistoryItem((trackHistoryEntry, dao) -> {
             if (trackHistoryEntry == null) {
-                Log.e(TAG, "trackHistoryEntry is null in updateAlbumArt which should not happen.");
+                AppLog.e(TAG, "trackHistoryEntry is null in updateAlbumArt which should not happen.");
                 return;
             }
 
@@ -742,6 +767,22 @@ public class FragmentPlayerFull extends Fragment {
             btnFavourite.setImageResource(R.drawable.ic_star_border_24dp);
             btnFavourite.setContentDescription(requireContext().getApplicationContext().getString(R.string.detail_star));
         }
+    }
+
+    /**
+     * The lyrics can only be looked up when the station reported a track
+     * title, so the button is only shown then.
+     */
+    private void updateLyricsButton() {
+        if (btnLyrics == null) {
+            return;
+        }
+
+        final StreamLiveInfo liveInfo = PlayerServiceUtil.getMetadataLive();
+        final boolean hasTrack = liveInfo != null && !TextUtils.isEmpty(liveInfo.getTrack());
+
+        btnLyrics.setVisibility(hasTrack ? View.VISIBLE : View.GONE);
+        btnLyrics.setEnabled(hasTrack);
     }
 
     private class FavouritesObserver implements java.util.Observer {

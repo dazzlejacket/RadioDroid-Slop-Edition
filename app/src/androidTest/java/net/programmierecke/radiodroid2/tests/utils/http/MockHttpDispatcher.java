@@ -1,6 +1,6 @@
 package net.programmierecke.radiodroid2.tests.utils.http;
 
-import android.util.Log;
+import net.programmierecke.radiodroid2.logging.AppLog;
 
 import java.io.InputStream;
 import java.util.Scanner;
@@ -78,7 +78,7 @@ public class MockHttpDispatcher extends Dispatcher {
             return IcyStreamGenerator.generateIcyStream(getClass(), "/test.mp3");
         }
 
-        Log.w("MockHttpDispatcher", String.format("No handling of \"%s\"", request));
+        AppLog.w("MockHttpDispatcher", String.format("No handling of \"%s\"", request));
 
         return new MockResponse().setResponseCode(404);
     }

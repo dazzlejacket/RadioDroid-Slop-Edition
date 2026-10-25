@@ -3,6 +3,8 @@ package net.programmierecke.radiodroid2.service;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Map;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -43,7 +45,7 @@ import androidx.media3.common.MediaMetadata;
 import android.support.v4.media.session.MediaSessionCompat;
 import android.support.v4.media.session.PlaybackStateCompat;
 import android.text.TextUtils;
-import android.util.Log;
+import net.programmierecke.radiodroid2.logging.AppLog;
 import android.util.TypedValue;
 import android.view.KeyEvent;
 import android.widget.Toast;
@@ -74,6 +76,13 @@ import net.programmierecke.radiodroid2.players.selector.PlayerType;
 import net.programmierecke.radiodroid2.station.DataRadioStation;
 import net.programmierecke.radiodroid2.station.live.ShoutcastInfo;
 import net.programmierecke.radiodroid2.station.live.StreamLiveInfo;
+import net.programmierecke.radiodroid2.station.live.metadata.lastfm.LfmApiClient;
+import net.programmierecke.radiodroid2.station.live.metadata.lastfm.LfmScrobbler;
+import net.programmierecke.radiodroid2.station.live.metadata.lastfm.LfmSettings;
+import net.programmierecke.radiodroid2.station.live.metadata.xmplaylist.XmPlaylistChannel;
+import net.programmierecke.radiodroid2.station.live.metadata.xmplaylist.XmPlaylistNowPlaying;
+import net.programmierecke.radiodroid2.station.live.metadata.xmplaylist.XmPlaylistSettings;
+import net.programmierecke.radiodroid2.station.live.metadata.xmplaylist.XmPlaylistTrack;
 import net.programmierecke.radiodroid2.players.RadioPlayer;
 import net.programmierecke.radiodroid2.recording.RecordingsManager;
 import net.programmierecke.radiodroid2.recording.RunningRecordingInfo;
@@ -108,6 +117,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
     private final String ACTION_SKIP_TO_NEXT = "next";
     private final String ACTION_SKIP_TO_PREVIOUS = "previous";
     private final String ACTION_REWIND = "rewind";
+    private final String ACTION_RECONNECT = "reconnect";
     // Rewind feature: notification rewind step. Matches the in-app button default.
     private static final long NOTIFICATION_REWIND_STEP_MS = 15000;
     // MediaSession custom action ids for the -15s rewind / go-live buttons (Android 13+ media UI).
@@ -168,6 +178,52 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
 
     private boolean notificationIsActive = false;
 
+    // The Last.fm scrobbling. The policy decides when a track may be sent and
+    // the network calls run on their own thread, so a slow network never
+    // blocks the playback.
+    private LfmScrobbler lfmScrobbler;
+    private ExecutorService lfmExecutor;
+    private final Runnable lfmTickRunnable = new Runnable() {
+        @Override
+        public void run() {
+            if (lfmScrobbler != null) {
+                lfmScrobbler.tick(System.currentTimeMillis());
+            }
+            handler.postDelayed(this, LFM_TICK_INTERVAL_MS);
+        }
+    };
+
+    // The name of the track of the SiriusXM channels. The streams do not
+    // report it, so it is looked up at the xmplaylist service.
+    private XmPlaylistNowPlaying xmPlaylistNowPlaying;
+    private final Runnable xmPlaylistPollRunnable = new Runnable() {
+        @Override
+        public void run() {
+            if (xmPlaylistNowPlaying != null) {
+                xmPlaylistNowPlaying.poll();
+            }
+            handler.postDelayed(this, XM_PLAYLIST_POLL_INTERVAL_MS);
+        }
+    };
+
+    // How often the scrobbling is checked. The track has to be heard for the
+    // minimum time, so checking every few seconds is enough.
+    private static final long LFM_TICK_INTERVAL_MS = 10_000L;
+
+    // How often the name of the track of a SiriusXM channel is looked up.
+    private static final long XM_PLAYLIST_POLL_INTERVAL_MS = 30_000L;
+
+    /** The key of the setting that switches the SiriusXM lookup on. */
+    private static final String PREF_XMPLAYLIST_ENABLED = XmPlaylistSettings.PREF_ENABLED;
+
+    // The keys under which the state of the player is published for the home
+    // screen widget. The widget cannot hold a connection of its own, so it
+    // reads the state from here.
+    public static final String WIDGET_PREF_STATION_NAME = "widget_current_station_name";
+    public static final String WIDGET_PREF_STATION_UUID = "widget_current_station_uuid";
+    public static final String WIDGET_PREF_IS_PLAYING = "widget_is_playing";
+    public static final String WIDGET_PREF_HAS_STATION = "widget_has_station";
+
     final int pendingIntentFlag =  Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ? PendingIntent.FLAG_IMMUTABLE : 0;
 
     void sendBroadCast(String action) {
@@ -223,6 +279,14 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
 
         public void Resume() throws RemoteException {
             PlayerService.this.resume();
+        }
+
+        public void Reconnect() throws RemoteException {
+            PlayerService.this.reconnect();
+        }
+
+        public boolean isReconnectPossible() throws RemoteException {
+            return PlayerService.this.isReconnectPossible();
         }
 
         public void Stop() throws RemoteException {
@@ -390,35 +454,41 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
                     AudioFocusHelper.FocusAction action = AudioFocusHelper.actionFor(focusChange,
                             pauseReason == PauseReason.FOCUS_LOSS_TRANSIENT);
 
+                    // A phone that loses the focus often pauses the playback
+                    // without the user doing it, so the focus is always
+                    // written into the log.
+                    AppLog.i(TAG, "The audio focus changed. Change: " + focusChange
+                            + ", action: " + action.name()
+                            + ", isPlaying: " + radioPlayer.isPlaying());
+
                     switch (action) {
                         case RESUME:
-                            if (BuildConfig.DEBUG) Log.d(TAG, "audio focus gain, resuming");
+                            AppLog.i(TAG, "The audio focus is gained, the playback continues.");
 
                             enableMediaSession();
                             resume();
                             break;
                         case RESTORE_VOLUME:
-                            if (BuildConfig.DEBUG) Log.d(TAG, "audio focus gain");
+                            AppLog.i(TAG, "The audio focus is gained, the volume is restored.");
 
                             radioPlayer.setVolume(FULL_VOLUME);
                             break;
                         case PAUSE:
-                            if (BuildConfig.DEBUG) Log.d(TAG, "audio focus loss");
+                            AppLog.i(TAG, "The audio focus is lost, the playback is paused.");
 
                             if (radioPlayer.isPlaying()) {
                                 pause(PauseReason.FOCUS_LOSS);
                             }
                             break;
                         case PAUSE_TRANSIENT:
-                            if (BuildConfig.DEBUG) Log.d(TAG, "audio focus loss transient");
+                            AppLog.i(TAG, "The audio focus is lost for a moment, the playback is paused.");
 
                             if (radioPlayer.isPlaying()) {
                                 pause(PauseReason.FOCUS_LOSS_TRANSIENT);
                             }
                             break;
                         case DUCK:
-                            if (BuildConfig.DEBUG)
-                                Log.d(TAG, "audio focus loss transient can duck");
+                            AppLog.i(TAG, "The audio focus is lost for a moment, the volume is turned down.");
 
                             radioPlayer.setVolume(DUCK_VOLUME);
                             break;
@@ -464,7 +534,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
         timer = new CountDownTimer(seconds * 1000, 1000) {
             public void onTick(long millisUntilFinished) {
                 seconds = millisUntilFinished / 1000;
-                if (BuildConfig.DEBUG) Log.d(TAG, "" + seconds);
+                if (BuildConfig.DEBUG) AppLog.d(TAG, "" + seconds);
 
                 sendBroadCast(PLAYER_SERVICE_TIMER_UPDATE);
             }
@@ -527,13 +597,91 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
             notificationChannel.enableVibration(false);
             notificationManager.createNotificationChannel(notificationChannel);
         }
+
+        setupLastFmScrobbler(radioDroidApp);
+        setupXmPlaylist(radioDroidApp);
+    }
+
+    /**
+     * Sets up the lookup of the track of the SiriusXM channels.
+     *
+     * <p>The lookup only happens when the user switched it on, because it
+     * sends the name of the station to another service.</p>
+     */
+    private void setupXmPlaylist(RadioDroidApp radioDroidApp) {
+        xmPlaylistNowPlaying = new XmPlaylistNowPlaying(radioDroidApp.getHttpClient(), lfmExecutor,
+                (track, channel) -> handler.post(() -> applyXmPlaylistTrack(track, channel)));
+
+        boolean enabled = sharedPref.getBoolean(PREF_XMPLAYLIST_ENABLED, false);
+        xmPlaylistNowPlaying.setEnabled(enabled);
+
+        handler.postDelayed(xmPlaylistPollRunnable, XM_PLAYLIST_POLL_INTERVAL_MS);
+    }
+
+    /**
+     * Shows the track that the xmplaylist service found.
+     *
+     * <p>The information of the stream is replaced, because the stream of a
+     * SiriusXM channel does not report anything.</p>
+     */
+    private void applyXmPlaylistTrack(XmPlaylistTrack track, XmPlaylistChannel channel) {
+        if (!track.isUsable()) {
+            return;
+        }
+
+        String artist = track.getArtistText();
+        String title = track.title;
+
+        StreamLiveInfo oldLiveInfo = this.liveInfo;
+        if (oldLiveInfo != null && title.equals(oldLiveInfo.getTitle())
+                && artist.equals(oldLiveInfo.getArtist())) {
+            // The same track, so nothing has to be shown again.
+            return;
+        }
+
+        this.liveInfo = StreamLiveInfo.fromArtistAndTitle(null, artist, title);
+
+        sendBroadCast(PLAYER_SERVICE_META_UPDATE);
+        updateNotification();
+
+        if (lfmScrobbler != null) {
+            lfmScrobbler.onTrackChanged(artist, title, System.currentTimeMillis());
+        }
+    }
+
+    /**
+     * Sets up the Last.fm scrobbling.
+     *
+     * <p>Without an API key or without a session there is nothing to send,
+     * so the scrobbler stays switched off. The user is told about it in the
+     * settings.</p>
+     */
+    private void setupLastFmScrobbler(RadioDroidApp radioDroidApp) {
+        lfmExecutor = Executors.newSingleThreadExecutor();
+        lfmScrobbler = new LfmScrobbler(lfmExecutor, LfmSettings.getMinimumListeningSeconds(itsContext));
+
+        if (LfmSettings.hasApiKey(itsContext)) {
+            lfmScrobbler.setClient(new LfmApiClient(radioDroidApp.getHttpClient(),
+                    LfmSettings.getApiKey(itsContext), LfmSettings.getApiSecret(itsContext)));
+        }
+
+        lfmScrobbler.setSessionKey(LfmSettings.getSessionKey(itsContext));
+        lfmScrobbler.setEnabled(LfmSettings.isEnabled(itsContext));
+
+        handler.postDelayed(lfmTickRunnable, LFM_TICK_INTERVAL_MS);
     }
 
     @Override
     public void onDestroy() {
-        if (BuildConfig.DEBUG) Log.d(TAG, "PlayService should be destroyed.");
+        if (BuildConfig.DEBUG) AppLog.d(TAG, "PlayService should be destroyed.");
 
         stop();
+
+        handler.removeCallbacks(lfmTickRunnable);
+        handler.removeCallbacks(xmPlaylistPollRunnable);
+        if (lfmExecutor != null) {
+            lfmExecutor.shutdownNow();
+        }
 
         mediaSession.release();
 
@@ -587,6 +735,9 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
                         if (radioPlayer != null) {
                             radioPlayer.seekBackward(NOTIFICATION_REWIND_STEP_MS);
                         }
+                        break;
+                    case ACTION_RECONNECT:
+                        reconnect();
                         break;
                     case ACTION_MEDIA_BUTTON:
                         KeyEvent key = intent.getParcelableExtra(Intent.EXTRA_KEY_EVENT);
@@ -661,6 +812,42 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
 
     public void setStation(DataRadioStation station) {
         this.currentStation = station;
+        publishWidgetState();
+
+        if (xmPlaylistNowPlaying != null) {
+            // The setting is read again, so that a change in the settings
+            // takes effect without restarting the playback.
+            xmPlaylistNowPlaying.setEnabled(sharedPref.getBoolean(PREF_XMPLAYLIST_ENABLED, false));
+            xmPlaylistNowPlaying.onStationChanged(station);
+        }
+    }
+
+    /**
+     * Publishes the state of the player for the home screen widget.
+     *
+     * <p>The widget cannot hold a connection of its own, so it reads the
+     * state from here.</p>
+     */
+    private void publishWidgetState() {
+        if (sharedPref == null) {
+            return;
+        }
+
+        String name = "";
+        String uuid = "";
+        if (currentStation != null) {
+            name = currentStation.Name == null ? "" : currentStation.Name;
+            uuid = currentStation.StationUuid == null ? "" : currentStation.StationUuid;
+        }
+
+        boolean playing = (radioPlayer != null) && radioPlayer.isPlaying();
+
+        sharedPref.edit()
+                .putString(WIDGET_PREF_STATION_NAME, name)
+                .putString(WIDGET_PREF_STATION_UUID, uuid)
+                .putBoolean(WIDGET_PREF_IS_PLAYING, playing)
+                .putBoolean(WIDGET_PREF_HAS_STATION, currentStation != null)
+                .apply();
     }
 
     public void playCurrentStation(final boolean isAlarm) {
@@ -681,10 +868,39 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
         }
     }
 
-    public void pause(PauseReason pauseReason) {
-        if (BuildConfig.DEBUG) {
-            Log.d(TAG, String.format("pausing playback, reason %s", pauseReason.toString()));
+    /**
+     * Opens the current station again.
+     *
+     * <p>While the player is still alive, the stream is simply opened again,
+     * which is the cheap recovery for a connection that dropped. When the
+     * player is gone (after an error, for example), the station is started
+     * from scratch, so the station link is resolved again.</p>
+     */
+    public void reconnect() {
+        if (currentStation == null) {
+            return;
         }
+
+        forceStopAudioWarning();
+
+        if (radioPlayer != null && radioPlayer.isReconnectPossible()) {
+            radioPlayer.reconnect();
+            return;
+        }
+
+        // The player is gone, so the station has to be started from scratch.
+        playCurrentStation(false);
+    }
+
+    /** Whether the current station can be opened again. */
+    public boolean isReconnectPossible() {
+        return currentStation != null;
+    }
+
+    public void pause(PauseReason pauseReason) {
+        // The reason of the pause is the most important part of the log when
+        // the playback does not behave, so it is always written.
+        AppLog.i(TAG, "The playback is paused. Reason: " + pauseReason.toString());
 
         this.pauseReason = pauseReason;
 
@@ -740,7 +956,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
     }
 
     public void resume() {
-        if (BuildConfig.DEBUG) Log.d(TAG, "resuming playback.");
+        AppLog.i(TAG, "The playback continues. The reason of the pause was '" + pauseReason.toString() + "'.");
 
         forceStopAudioWarning();
 
@@ -766,6 +982,13 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
             }
 
             if (station != null) {
+                // The player was stopped when the playback was paused, so the
+                // station has to be started from the beginning. The link of
+                // the station is looked up again and the stream is buffered
+                // again.
+                AppLog.i(TAG, "The player is not running, so the station '" + station.Name
+                        + "' is started from the beginning. The stream has to be buffered again.");
+
                 if (bypassMeteredConnectionWarning) {
                     startMeteredConnectionListener();
                     acquireAudioFocus();
@@ -780,7 +1003,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
     }
 
     public void stop() {
-        if (BuildConfig.DEBUG) Log.d(TAG, "stopping playback.");
+        if (BuildConfig.DEBUG) AppLog.d(TAG, "stopping playback.");
 
         this.pauseReason = PauseReason.NONE;
         this.lastMeteredConnectionWarningTime = 0;
@@ -788,6 +1011,11 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
 
         liveInfo = new StreamLiveInfo(null);
         streamInfo = null;
+
+        // The track that was playing is over, so it is not scrobbled later.
+        if (lfmScrobbler != null) {
+            lfmScrobbler.reset();
+        }
 
         forceStopAudioWarning();
 
@@ -860,7 +1088,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
                 try {
                     error = itsContext.getResources().getString(lastErrorFromPlayer);
                 } catch (Resources.NotFoundException ex) {
-                    Log.e(TAG, String.format("Unknown play error: %d", lastErrorFromPlayer), ex);
+                    AppLog.e(TAG, String.format("Unknown play error: %d", lastErrorFromPlayer), ex);
                 }
             }
 
@@ -873,7 +1101,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
 
     private void enableMediaSession() {
         if (!mediaSession.isActive()) {
-            if (BuildConfig.DEBUG) Log.d(TAG, "enabling media session.");
+            if (BuildConfig.DEBUG) AppLog.d(TAG, "enabling media session.");
 
             IntentFilter becomingNoisyFilter = new IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY);
             registerReceiverCompat(becomingNoisyReceiver, becomingNoisyFilter);
@@ -887,7 +1115,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
     private void disableMediaSession() {
 
         if (mediaSession.isActive()) {
-            if (BuildConfig.DEBUG) Log.d(TAG, "disabling media session.");
+            if (BuildConfig.DEBUG) AppLog.d(TAG, "disabling media session.");
 
             mediaSession.setActive(false);
 
@@ -915,7 +1143,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
     }
 
     private int acquireAudioFocus() {
-        if (BuildConfig.DEBUG) Log.d(TAG, "acquiring audio focus.");
+        if (BuildConfig.DEBUG) AppLog.d(TAG, "acquiring audio focus.");
 
         int result;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -943,7 +1171,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
         }
 
         if (result != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
-            Log.e(TAG, "acquiring audio focus failed!");
+            AppLog.e(TAG, "acquiring audio focus failed!");
             toastOnUi(R.string.error_grant_audiofocus);
         }
 
@@ -951,7 +1179,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
     }
 
     private void releaseAudioFocus() {
-        if (BuildConfig.DEBUG) Log.d(TAG, "releasing audio focus.");
+        if (BuildConfig.DEBUG) AppLog.d(TAG, "releasing audio focus.");
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             if (audioFocusRequest != null) {
@@ -963,7 +1191,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
     }
 
     void acquireWakeLockAndWifiLock() {
-        if (BuildConfig.DEBUG) Log.d(TAG, "acquiring wake lock and wifi lock.");
+        if (BuildConfig.DEBUG) AppLog.d(TAG, "acquiring wake lock and wifi lock.");
 
         if (wakeLock == null) {
             wakeLock = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "PlayerService:");
@@ -971,7 +1199,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
         if (!wakeLock.isHeld()) {
             wakeLock.acquire();
         } else {
-            if (BuildConfig.DEBUG) Log.d(TAG, "wake lock is already acquired.");
+            if (BuildConfig.DEBUG) AppLog.d(TAG, "wake lock is already acquired.");
         }
 
         WifiManager wm = (WifiManager) itsContext.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
@@ -986,15 +1214,15 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
             if (!wifiLock.isHeld()) {
                 wifiLock.acquire();
             } else {
-                if (BuildConfig.DEBUG) Log.d(TAG, "wifi lock is already acquired.");
+                if (BuildConfig.DEBUG) AppLog.d(TAG, "wifi lock is already acquired.");
             }
         } else {
-            Log.e(TAG, "could not acquire wifi lock, WifiManager does not exist!");
+            AppLog.e(TAG, "could not acquire wifi lock, WifiManager does not exist!");
         }
     }
 
     private void releaseWakeLockAndWifiLock() {
-        if (BuildConfig.DEBUG) Log.d(TAG, "releasing wake lock and wifi lock.");
+        if (BuildConfig.DEBUG) AppLog.d(TAG, "releasing wake lock and wifi lock.");
 
         if (wakeLock != null) {
             if (wakeLock.isHeld()) {
@@ -1038,7 +1266,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
             try {
                 theMessage = itsContext.getResources().getString(lastErrorFromPlayer);
             } catch (Resources.NotFoundException ex) {
-                Log.e(TAG, String.format("Unknown play error: %d", lastErrorFromPlayer), ex);
+                AppLog.e(TAG, String.format("Unknown play error: %d", lastErrorFromPlayer), ex);
             }
         }
 
@@ -1093,8 +1321,18 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
         }
         int nextIndex = playPauseIndex + 1;
 
-        notificationBuilder.addAction(R.drawable.ic_skip_next_24dp, getString(R.string.action_skip_to_next), pendingIntentNext)
-                .setStyle(new MediaStyle()
+        notificationBuilder.addAction(R.drawable.ic_skip_next_24dp, getString(R.string.action_skip_to_next), pendingIntentNext);
+
+        // The reconnect action is added last, so it does not shift the
+        // indices of the actions that are shown in the compact view.
+        if (currentStation != null) {
+            Intent reconnectIntent = new Intent(itsContext, PlayerService.class);
+            reconnectIntent.setAction(ACTION_RECONNECT);
+            PendingIntent pendingIntentReconnect = PendingIntent.getService(itsContext, 0, reconnectIntent, pendingIntentFlag);
+            notificationBuilder.addAction(R.drawable.ic_refresh_white_24dp, getString(R.string.action_reconnect), pendingIntentReconnect);
+        }
+
+        notificationBuilder.setStyle(new MediaStyle()
                         .setMediaSession(mediaSession.getSessionToken())
                         .setShowActionsInCompactView(playPauseIndex - 1, playPauseIndex, nextIndex)
                         .setCancelButtonIntent(pendingIntentStop)
@@ -1154,7 +1392,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
                 // the station name as the secondary text.
                 final String trackAndArtist = liveInfo.getTrackAndArtist();
                 if (!trackAndArtist.isEmpty()) {
-                    if (BuildConfig.DEBUG) Log.d(TAG, "update message:" + trackAndArtist);
+                    if (BuildConfig.DEBUG) AppLog.d(TAG, "update message:" + trackAndArtist);
                     sendMessage(trackAndArtist, currentStation.Name, trackAndArtist);
                 } else {
                     sendMessage(currentStation.Name, itsContext.getResources().getString(R.string.notify_play), currentStation.Name);
@@ -1315,6 +1553,14 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
             public void run() {
                 lastErrorFromPlayer = -1;
 
+                // The scrobbling counts only the time that the player really
+                // played, so it has to know about every state.
+                if (lfmScrobbler != null) {
+                    lfmScrobbler.onPlaybackChanged(state == PlayState.Playing, System.currentTimeMillis());
+                }
+
+                publishWidgetState();
+
                 switch (state) {
                     case Paused:
                         break;
@@ -1322,7 +1568,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
                         enableMediaSession();
 
                         if (BuildConfig.DEBUG) {
-                            Log.d(TAG, "Open audio effect control session, session id=" + audioSessionId);
+                            AppLog.d(TAG, "Open audio effect control session, session id=" + audioSessionId);
                         }
 
                         lastPlayStartTime = System.currentTimeMillis();
@@ -1340,7 +1586,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
 
                         if (audioSessionId > 0) {
                             if (BuildConfig.DEBUG) {
-                                Log.d(TAG, "Close audio effect control session, session id=" + audioSessionId);
+                                AppLog.d(TAG, "Close audio effect control session, session id=" + audioSessionId);
                             }
 
                             Intent i = new Intent(AudioEffect.ACTION_CLOSE_AUDIO_EFFECT_CONTROL_SESSION);
@@ -1405,12 +1651,12 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
 //            }
 
             if (BuildConfig.DEBUG) {
-                Log.d(TAG, "Metadata offset:" + info.metadataOffset);
-                Log.d(TAG, "Bitrate:" + info.bitrate);
-                Log.d(TAG, "Name:" + info.audioName);
-                Log.d(TAG, "Hls:" + isHls);
-                Log.d(TAG, "Server:" + info.serverName);
-                Log.d(TAG, "AudioInfo:" + info.audioInfo);
+                AppLog.d(TAG, "Metadata offset:" + info.metadataOffset);
+                AppLog.d(TAG, "Bitrate:" + info.bitrate);
+                AppLog.d(TAG, "Name:" + info.audioName);
+                AppLog.d(TAG, "Hls:" + isHls);
+                AppLog.d(TAG, "Server:" + info.serverName);
+                AppLog.d(TAG, "AudioInfo:" + info.audioInfo);
             }
         }
         sendBroadCast(PLAYER_SERVICE_META_UPDATE);
@@ -1443,13 +1689,20 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
         if (BuildConfig.DEBUG) {
             Map<String, String> rawMetadata = liveInfo.getRawMetadata();
             for (String key : rawMetadata.keySet()) {
-                Log.i(TAG, "INFO:" + key + "=" + rawMetadata.get(key));
+                AppLog.i(TAG, "INFO:" + key + "=" + rawMetadata.get(key));
             }
         }
 
         if (oldLiveInfo == null || !oldLiveInfo.getTitle().equals(liveInfo.getTitle())) {
             sendBroadCast(PLAYER_SERVICE_META_UPDATE);
             updateNotification();
+
+            // The scrobbler needs to know about every new track, even when
+            // the title is the same but the artist changed.
+            if (lfmScrobbler != null) {
+                lfmScrobbler.onTrackChanged(liveInfo.getArtist(), liveInfo.getTitle(),
+                        System.currentTimeMillis());
+            }
 
             Calendar calendar = Calendar.getInstance();
             Date currentTime = calendar.getTime();

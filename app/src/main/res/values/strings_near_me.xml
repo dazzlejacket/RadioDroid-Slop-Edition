@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The strings of the "stations near me" screen. They live in their own file
+    so that the screen can be removed again without touching the big
+    translation files of the app.
+-->
+<resources>
+    <string name="near_me_title">Stations near me</string>
+    <string name="nav_item_near_me">Near me</string>
+
+    <string name="near_me_radius_label">Radius</string>
+    <string name="near_me_radius_km">%1$d km</string>
+
+    <string name="near_me_loading">Looking for the stations around you...</string>
+    <string name="near_me_empty">No station was found around this position.</string>
+    <string name="near_me_error_no_connection">There is no internet connection.</string>
+    <string name="near_me_error_list_update">The list of the stations could not be loaded.</string>
+    <string name="near_me_retry">Retry</string>
+
+    <string name="near_me_distance_km">%1$s km</string>
+    <string name="near_me_distance_unknown">Distance unknown</string>
+    <string name="near_me_unknown_country">Unknown country</string>
+
+    <string name="near_me_permission_denied">The location permission was not granted, so the position has to be entered by hand.</string>
+    <string name="near_me_no_position">No position could be determined, so the position has to be entered by hand.</string>
+    <string name="near_me_no_position_given">No position was given, so no station can be shown.</string>
+
+    <string name="near_me_manual_title">Position by hand</string>
+    <string name="near_me_manual_message">Enter the latitude and the longitude of the place the stations should be searched around.</string>
+    <string name="near_me_manual_latitude">Latitude</string>
+    <string name="near_me_manual_longitude">Longitude</string>
+    <string name="near_me_manual_invalid">The latitude has to be between -90 and 90 and the longitude between -180 and 180.</string>
+    <string name="near_me_manual_positive">Search</string>
+    <string name="near_me_manual_negative">Cancel</string>
+</resources>

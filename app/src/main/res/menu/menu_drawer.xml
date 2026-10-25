@@ -20,6 +20,26 @@
             android:id="@+id/nav_item_alarm"
             android:icon="@drawable/ic_access_alarms_black_24dp"
             android:title="@string/nav_item_alarm" />
+
+        <item
+            android:id="@+id/nav_item_import"
+            android:icon="@drawable/ic_load_playlist_24dp"
+            android:title="@string/nav_item_import" />
+
+        <item
+            android:id="@+id/nav_item_near_me"
+            android:icon="@drawable/ic_place_black_24dp"
+            android:title="@string/nav_item_near_me" />
+
+        <item
+            android:id="@+id/nav_item_folders"
+            android:icon="@drawable/ic_folder_black_24dp"
+            android:title="@string/nav_item_folders" />
+
+        <item
+            android:id="@+id/nav_item_search"
+            android:icon="@drawable/ic_query_builder_black_24dp"
+            android:title="@string/nav_item_search" />
     </group>
 
     <group

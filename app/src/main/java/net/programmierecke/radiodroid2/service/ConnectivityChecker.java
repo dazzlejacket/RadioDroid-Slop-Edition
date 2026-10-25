@@ -5,7 +5,7 @@ import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
 import android.net.NetworkRequest;
-import android.util.Log;
+import net.programmierecke.radiodroid2.logging.AppLog;
 
 import androidx.core.net.ConnectivityManagerCompat;
 
@@ -46,7 +46,7 @@ public class ConnectivityChecker {
 
         connectivityManager = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
         if (connectivityManager == null) {
-            Log.w(TAG, "No connectivity manager available.");
+            AppLog.w(TAG, "No connectivity manager available.");
             return;
         }
 
@@ -75,7 +75,7 @@ public class ConnectivityChecker {
                 try {
                     connectivityManager.unregisterNetworkCallback(networkCallback);
                 } catch (RuntimeException e) {
-                    Log.w(TAG, "Could not unregister the network callback: " + e.getMessage());
+                    AppLog.w(TAG, "Could not unregister the network callback: " + e.getMessage());
                 }
             }
             networkCallback = null;

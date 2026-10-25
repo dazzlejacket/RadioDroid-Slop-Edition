@@ -58,6 +58,10 @@ function Resolve-Jdk17 {
         $java = Join-Path $candidate 'bin\java.exe'
         if (-not (Test-Path $java)) { $java = Join-Path $candidate 'bin\java' }
         if (-not (Test-Path $java)) { continue }
+        # The version of the JDK is written into the error stream, so the
+        # error stream has to be allowed while it is read.
+        $previousPreference = $ErrorActionPreference
+        $ErrorActionPreference = 'Continue'
         try {
             $version = & $java -version 2>&1 | Out-String
             if ($version -match '"(\d+)\.(\d+)\.(\d+)') {
@@ -66,6 +70,8 @@ function Resolve-Jdk17 {
             }
         } catch {
             continue
+        } finally {
+            $ErrorActionPreference = $previousPreference
         }
     }
     throw "No JDK 17 found. Pass -JdkDir explicitly."

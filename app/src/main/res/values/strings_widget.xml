@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Strings of the home screen widget, see layout/widget_station.xml. -->
+
+    <string name="widget_state_paused">Paused</string>
+    <string name="widget_state_no_station">No station selected</string>
+    <string name="widget_action_play">Play</string>
+    <string name="widget_action_pause">Pause</string>
+</resources>

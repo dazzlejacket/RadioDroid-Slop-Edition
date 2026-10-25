@@ -6,7 +6,7 @@ import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
-import android.util.Log;
+import net.programmierecke.radiodroid2.logging.AppLog;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -30,6 +30,9 @@ import androidx.media3.exoplayer.source.MediaSource;
 import androidx.media3.exoplayer.source.ProgressiveMediaSource;
 import androidx.media3.exoplayer.hls.HlsMediaSource;
 import androidx.media3.datasource.DataSource;
+import androidx.media3.extractor.DefaultExtractorsFactory;
+import androidx.media3.extractor.ts.DefaultTsPayloadReaderFactory;
+import androidx.media3.extractor.ts.TsExtractor;
 import androidx.media3.exoplayer.upstream.DefaultBandwidthMeter;
 import androidx.media3.exoplayer.upstream.DefaultLoadErrorHandlingPolicy;
 import androidx.media3.datasource.HttpDataSource;
@@ -49,6 +52,7 @@ import net.programmierecke.radiodroid2.utils.NetworkMonitor;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 
 import okhttp3.OkHttpClient;
 
@@ -69,6 +73,14 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
     // generous ~192 kbps (24 KB/s) so typical talk/news streams fit comfortably (~470 KB).
     private static final int REWIND_RING_BUFFER_BYTES = (REWIND_BACK_BUFFER_MS / 1000) * 24 * 1024;
 
+    // How often the playback is checked for a stream that stopped delivering
+    // audio.
+    private static final long STALL_CHECK_INTERVAL_MS = 2_000L;
+
+    // How long the stream may be silent before the read is given up. The
+    // stream is opened again then.
+    private static final int STREAM_READ_TIMEOUT_SECONDS = 15;
+
     private ExoPlayer player;
     private PlayListener stateListener;
 
@@ -78,11 +90,21 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
 
     private RecordableListener recordableListener;
 
+    // The live information of the stream, so that the name of a recording file
+    // can carry the artist and the title of the track.
+    private volatile StreamLiveInfo lastLiveInfo;
+
     private long totalTransferredBytes;
     private long currentPlaybackTransferredBytes;
 
     private boolean isHls;
     private boolean isPlayingFlag;
+
+    // The state of the player and the time of the last change, so the log
+    // can say how long the stream was buffering.
+    private int lastPlaybackState = -1;
+    private boolean lastPlayWhenReady;
+    private long bufferingStartedAt;
 
     private Handler playerThreadHandler;
 
@@ -93,19 +115,41 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
 
     private Runnable fullStopTask;
 
+    // The single authority for every "should the stream be tried again"
+    // decision. The load error policy, the stall detector and the network
+    // monitor all ask it, so there is only one attempt budget and only one
+    // backoff.
+    private final ReconnectController reconnectController = new ReconnectController(new RetryPolicy());
+
+    // Detects a stream that stopped delivering audio while the player still
+    // believes it is playing.
+    private final PlaybackStallDetector stallDetector = new PlaybackStallDetector();
+
+    private Runnable stallWatchdogTask;
+
+    // The pending automatic reconnect, if any.
+    private Runnable pendingReconnect;
+
+    // Keeps the bytes of the pre recording and the bytes of the live stream
+    // in the right order in the recorded file.
+    private final Object recordingLock = new Object();
+
     private final NetworkMonitor networkMonitor = new NetworkMonitor();
 
     private final NetworkMonitor.Callback networkCallback = new NetworkMonitor.Callback() {
         @Override
         public void onNetworkAvailable() {
             if (fullStopTask != null && player != null && audioSource != null && Utils.hasAnyConnection(context)) {
-                Log.i(TAG, "Regained connection. Resuming playback.");
+                AppLog.i(TAG, "Regained connection. Resuming playback.");
 
                 cancelStopTask();
+                cancelReconnect();
 
-                player.setMediaSource(audioSource);
-                player.prepare();
-                player.setPlayWhenReady(true);
+                // The stream was only broken because the network was gone, so
+                // it gets a fresh attempt budget.
+                reconnectController.onNetworkRestored();
+
+                reopenStream();
             }
         }
     };
@@ -122,7 +166,14 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
         this.context = context;
         this.streamUrl = streamUrl;
 
+        boolean newPlayer = false;
+
         cancelStopTask();
+        cancelReconnect();
+
+        // A new stream starts with a full attempt budget.
+        reconnectController.onPlaybackStarted();
+        stallDetector.onStreamStarted(System.currentTimeMillis());
 
         stateListener.onStateChanged(PlayState.PrePlaying);
 
@@ -152,6 +203,7 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
 
             player.addListener(this);
             player.addAnalyticsListener(new AnalyticEventListener());
+            newPlayer = true;
         }
 
         if (playerThreadHandler == null) {
@@ -167,28 +219,108 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
         // Enable the time-shift ring buffer only when rewind is enabled and for progressive
         // (ICY) streams; HLS has its own live window and a different seek path.
         final int rewindBufferBytes = (rewindEnabled && !isHls) ? REWIND_RING_BUFFER_BYTES : 0;
-        radioDataSourceFactory = new RadioDataSourceFactory(httpClient, new DefaultBandwidthMeter.Builder(context).build(), this, retryTimeout, retryDelay, rewindBufferBytes);
+        radioDataSourceFactory = new RadioDataSourceFactory(streamHttpClient(httpClient), new DefaultBandwidthMeter.Builder(context).build(), this, retryTimeout, retryDelay, rewindBufferBytes);
         DataSource.Factory dataSourceFactory = radioDataSourceFactory;
-        // Produces Extractor instances for parsing the media data.
-        if (!isHls) {
-            audioSource = new ProgressiveMediaSource.Factory(dataSourceFactory)
-                    .setLoadErrorHandlingPolicy(new CustomLoadErrorHandlingPolicy())
-                    .createMediaSource(MediaItem.fromUri(Uri.parse(streamUrl)));
-            player.setMediaSource(audioSource);
-            player.prepare();
-        } else {
-            audioSource = new HlsMediaSource.Factory(dataSourceFactory)
-                    .setLoadErrorHandlingPolicy(new CustomLoadErrorHandlingPolicy())
-                    .createMediaSource(MediaItem.fromUri(Uri.parse(streamUrl)));
-            player.setMediaSource(audioSource);
-            player.prepare();
-        }
+
+        audioSource = createAudioSource(dataSourceFactory, streamUrl, isHls);
+        player.setMediaSource(audioSource);
+        player.prepare();
 
         player.setPlayWhenReady(true);
 
+        // The log says what the playback costs, so a slow start can be told
+        // apart from a slow network.
+        AppLog.i(TAG, "The stream is opened. url=" + streamUrl
+                + " hls=" + isHls
+                + " newPlayer=" + newPlayer
+                + " rewindBuffer=" + (rewindBufferBytes > 0)
+                + " retryTimeout=" + retryTimeout + "s"
+                + " retryDelay=" + retryDelay + "ms");
+
         networkMonitor.register(context, networkCallback);
 
+        startStallWatchdog();
+
         // State changed will be called when audio session id is available.
+    }
+
+    /**
+     * Builds the media source for the stream.
+     *
+     * <p>The source is built again for every reconnect, so a broken stream is
+     * opened with a fresh extractor and a fresh loader instead of reusing the
+     * exhausted one.</p>
+     */
+    private MediaSource createAudioSource(DataSource.Factory dataSourceFactory, String url, boolean hls) {
+        MediaItem mediaItem = MediaItem.fromUri(Uri.parse(url));
+        if (!hls) {
+            return new ProgressiveMediaSource.Factory(dataSourceFactory, createProgressiveExtractorsFactory())
+                    .setLoadErrorHandlingPolicy(new CustomLoadErrorHandlingPolicy())
+                    .createMediaSource(mediaItem);
+        }
+        return new HlsMediaSource.Factory(dataSourceFactory)
+                .setLoadErrorHandlingPolicy(new CustomLoadErrorHandlingPolicy())
+                .createMediaSource(mediaItem);
+    }
+
+    /**
+     * The extractor for the streams that are not HLS.
+     *
+     * <p>The extractor is told to use a single program map table, because a
+     * live stream has no end and therefore no place where the table could
+     * be looked up again. Without it the extractor keeps looking for a new
+     * table and the playback never starts.</p>
+     *
+     * <p>The two flags make the extractor leave the streams alone that a
+     * radio stream carries but that are not played: the splice information,
+     * which is only used for the markers of the advertisements, and the
+     * video track, which some channels send along with the audio.</p>
+     */
+    private static DefaultExtractorsFactory createProgressiveExtractorsFactory() {
+        return new DefaultExtractorsFactory()
+                .setTsExtractorMode(TsExtractor.MODE_SINGLE_PMT)
+                .setTsExtractorFlags(DefaultTsPayloadReaderFactory.FLAG_IGNORE_SPLICE_INFO_STREAM
+                        | DefaultTsPayloadReaderFactory.FLAG_IGNORE_H264_STREAM);
+    }
+
+    /**
+     * The client that reads the stream.
+     *
+     * <p>The shared client of the app has a short read timeout, because it
+     * is used for the requests of the lists. A stream is read for hours, and
+     * a server that stops sending data without closing the connection has to
+     * be noticed. So the stream gets its own client with a longer read
+     * timeout: after it passed, the read fails and the stream is opened
+     * again.</p>
+     */
+    private static OkHttpClient streamHttpClient(OkHttpClient httpClient) {
+        return httpClient.newBuilder()
+                .readTimeout(STREAM_READ_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+                .build();
+    }
+
+    /**
+     * Opens the stream again with the current settings.
+     *
+     * <p>Used by the automatic recovery, by the network monitor and by the
+     * manual reconnect.</p>
+     */
+    private void reopenStream() {
+        if (player == null || radioDataSourceFactory == null) {
+            return;
+        }
+
+        AppLog.i(TAG, "The stream is opened again. url=" + streamUrl);
+
+        // The factory builds a fresh data source for every stream, so the
+        // broken connection is not used again.
+        DataSource.Factory dataSourceFactory = radioDataSourceFactory;
+
+        audioSource = createAudioSource(dataSourceFactory, streamUrl, isHls);
+
+        player.setMediaSource(audioSource);
+        player.prepare();
+        player.setPlayWhenReady(true);
     }
 
     // Rewind feature: how many ms of audio are currently retained and rewindable, or 0 if
@@ -221,12 +353,65 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
         }
     }
 
+    /**
+     * Writes the state of the player into the log.
+     *
+     * <p>The changes of the state are the interesting part when the playback
+     * does not behave. They tell whether the stream is buffering and how
+     * long it was buffering.</p>
+     *
+     * @param playWhenReady whether the player should play when it can
+     * @param playbackState the state of the player
+     */
+    private void logPlaybackState(boolean playWhenReady, int playbackState) {
+        long now = System.currentTimeMillis();
+        boolean changed = lastPlaybackState != playbackState || lastPlayWhenReady != playWhenReady;
+        lastPlaybackState = playbackState;
+        lastPlayWhenReady = playWhenReady;
+        if (!changed) {
+            return;
+        }
+
+        switch (playbackState) {
+            case Player.STATE_BUFFERING:
+                bufferingStartedAt = now;
+                AppLog.i(TAG, "Buffering started. playWhenReady=" + playWhenReady);
+                break;
+            case Player.STATE_READY:
+                if (bufferingStartedAt > 0) {
+                    AppLog.i(TAG, "Buffering ended after " + (now - bufferingStartedAt)
+                            + " ms. playWhenReady=" + playWhenReady);
+                    bufferingStartedAt = 0;
+                } else {
+                    AppLog.i(TAG, "Player is ready. playWhenReady=" + playWhenReady);
+                }
+                break;
+            case Player.STATE_IDLE:
+                bufferingStartedAt = 0;
+                AppLog.i(TAG, "Player is idle. playWhenReady=" + playWhenReady);
+                break;
+            case Player.STATE_ENDED:
+                bufferingStartedAt = 0;
+                AppLog.i(TAG, "Playback ended. playWhenReady=" + playWhenReady);
+                break;
+            default:
+                break;
+        }
+    }
+
     @Override
     public void pause() {
-        Log.i(TAG, "Pause. Stopping exoplayer.");
+        AppLog.i(TAG, "Pause: the player is stopped and released. The stream has to be opened again when the playback continues.");
 
         cancelStopTask();
+        cancelReconnect();
+        stopStallWatchdog();
         networkMonitor.unregister(context);
+
+        // The user paused on purpose, so a stream failure must not restart
+        // the playback behind their back.
+        reconnectController.onUserPaused();
+        stallDetector.onPlaybackPaused();
 
         if (player != null) {
             player.stop();
@@ -238,10 +423,16 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
 
     @Override
     public void stop() {
-        Log.i(TAG, "Stopping exoplayer.");
+        AppLog.i(TAG, "Stop: the player is stopped and released.");
 
         cancelStopTask();
+        cancelReconnect();
+        stopStallWatchdog();
         networkMonitor.unregister(context);
+
+        // The user stopped on purpose, so nothing may restart the stream.
+        reconnectController.onUserStopped();
+        stallDetector.reset();
 
         if (player != null) {
             player.stop();
@@ -251,6 +442,38 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
         }
 
         stopRecording();
+    }
+
+    /**
+     * Opens the stream again on the user's request.
+     *
+     * <p>A manual reconnect always gets a fresh attempt budget, even when the
+     * automatic attempts were already used up.</p>
+     */
+    @Override
+    public void reconnect() {
+        if (playerThreadHandler == null) {
+            return;
+        }
+        playerThreadHandler.post(() -> {
+            if (player == null || streamUrl == null) {
+                return;
+            }
+
+            AppLog.i(TAG, "Manual reconnect requested.");
+
+            cancelStopTask();
+            cancelReconnect();
+            reconnectController.onManualReconnectRequested();
+            stallDetector.onStreamStarted(System.currentTimeMillis());
+
+            reopenStream();
+        });
+    }
+
+    @Override
+    public boolean isReconnectPossible() {
+        return player != null && streamUrl != null;
     }
 
     @Override
@@ -277,7 +500,7 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
         RingBufferDataSource ringBuffer =
                 (radioDataSourceFactory != null) ? radioDataSourceFactory.getRingBuffer() : null;
         if (ringBuffer == null) {
-            Log.w(TAG, "seekBackward: no ring buffer (HLS or disabled), cannot rewind");
+            AppLog.w(TAG, "seekBackward: no ring buffer (HLS or disabled), cannot rewind");
             return 0;
         }
 
@@ -290,7 +513,7 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
             player.seekTo(0);
             player.setPlayWhenReady(true);
         }
-        Log.d(TAG, "seekBackward: requested=" + ms + " movedMs=" + movedMs);
+        AppLog.d(TAG, "seekBackward: requested=" + ms + " movedMs=" + movedMs);
         return movedMs;
     }
 
@@ -309,7 +532,7 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
             player.seekTo(0);
             player.setPlayWhenReady(true);
         }
-        Log.d(TAG, "seekToLive: movedMs=" + movedMs);
+        AppLog.d(TAG, "seekToLive: movedMs=" + movedMs);
         return movedMs;
     }
 
@@ -367,7 +590,7 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
 
     @Override
     public void onMetadata(@NonNull Metadata metadata) {
-        if (BuildConfig.DEBUG) Log.d(TAG, "META: " + metadata);
+        if (BuildConfig.DEBUG) AppLog.d(TAG, "META: " + metadata);
         final int length = metadata.length();
         if (length > 0) {
             for (int i = 0; i < length; i++) {
@@ -376,7 +599,7 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
                     continue;
                 }
                 if (entry instanceof IcyInfo icyInfo) {
-                    Log.d(TAG, "IcyInfo: " + icyInfo);
+                    AppLog.d(TAG, "IcyInfo: " + icyInfo);
                     if (icyInfo.title != null) {
                         Map<String, String> rawMetadata = new HashMap<>() {{
                             put(StreamLiveInfo.KEY_STREAM_TITLE, icyInfo.title);
@@ -386,10 +609,10 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
                         onDataSourceStreamLiveInfo(streamLiveInfo);
                     }
                 } else if (entry instanceof IcyHeaders icyHeaders) {
-                    Log.d(TAG, "IcyHeaders: " + icyHeaders);
+                    AppLog.d(TAG, "IcyHeaders: " + icyHeaders);
                     onDataSourceShoutcastInfo(new ShoutcastInfo(icyHeaders));
                 } else if (entry instanceof Id3Frame id3Frame) {
-                    Log.d(TAG, "id3 metadata: " + id3Frame);
+                    AppLog.d(TAG, "id3 metadata: " + id3Frame);
                     onId3Metadata(metadata);
                 }
             }
@@ -427,7 +650,7 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
 
     @Override
     public void onDataSourceConnectionLostIrrecoverably() {
-        Log.i(TAG, "Connection lost irrecoverably.");
+        AppLog.i(TAG, "Connection lost irrecoverably.");
     }
 
     void resumeWhenNetworkConnected() {
@@ -435,22 +658,21 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
             SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(context);
             int resumeWithin = sharedPref.getInt("settings_resume_within", 60);
             if (resumeWithin > 0) {
-                Log.d(TAG, "Trying to resume playback within " + resumeWithin + "s.");
+                AppLog.d(TAG, "Trying to resume playback within " + resumeWithin + "s.");
 
-                // We want user to be able to paused during connection loss.
-                // TODO: Find a way to notify user that even if current state is Playing
-                //       we are actually trying to reconnect.
-                //stateListener.onStateChanged(PlayState.Paused);
+                // The deadline is armed only once. Otherwise every retry
+                // while the network is down would postpone the moment when
+                // the playback gives up, and the stream would be retried for
+                // ever.
+                if (fullStopTask == null) {
+                    fullStopTask = () -> {
+                        stop();
+                        stateListener.onPlayerError(R.string.giving_up_resume);
 
-                cancelStopTask();
-
-                fullStopTask = () -> {
-                    stop();
-                    stateListener.onPlayerError(R.string.giving_up_resume);
-
-                    ExoPlayerWrapper.this.fullStopTask = null;
-                };
-                playerThreadHandler.postDelayed(fullStopTask, resumeWithin * 1000L);
+                        ExoPlayerWrapper.this.fullStopTask = null;
+                    };
+                    playerThreadHandler.postDelayed(fullStopTask, resumeWithin * 1000L);
+                }
 
                 stateListener.onPlayerWarning(R.string.warning_no_network_trying_resume);
             } else {
@@ -477,6 +699,7 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
 
     @Override
     public void onDataSourceStreamLiveInfo(StreamLiveInfo streamLiveInfo) {
+        lastLiveInfo = streamLiveInfo;
         stateListener.onDataSourceStreamLiveInfo(streamLiveInfo);
     }
 
@@ -485,11 +708,19 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
         totalTransferredBytes += length;
         currentPlaybackTransferredBytes += length;
 
-        if (recordableListener != null) {
-            // Create a copy of the buffer to avoid race conditions with buffer reuse
-            byte[] recordingBuffer = new byte[length];
-            System.arraycopy(buffer, offset, recordingBuffer, 0, length);
-            recordableListener.onBytesAvailable(recordingBuffer, 0, length);
+        // Data is arriving, so the stream is not stalled.
+        stallDetector.onBytesRead(System.currentTimeMillis());
+
+        // Create a copy of the buffer to avoid race conditions with buffer reuse
+        byte[] recordingBuffer = new byte[length];
+        System.arraycopy(buffer, offset, recordingBuffer, 0, length);
+
+        // The lock keeps the bytes of the pre recording and the bytes of the
+        // live stream in the right order in the file.
+        synchronized (recordingLock) {
+            if (recordableListener != null) {
+                recordableListener.onBytesAvailable(recordingBuffer, 0, length);
+            }
         }
     }
 
@@ -500,7 +731,37 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
 
     @Override
     public void startRecording(@NonNull RecordableListener recordableListener) {
-        this.recordableListener = recordableListener;
+        // How many seconds before the start of the recording are written into
+        // the file. Zero means that the recording starts with the stream.
+        int preRecordSeconds = 0;
+        if (context != null) {
+            SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context.getApplicationContext());
+            preRecordSeconds = prefs.getInt("settings_prerecord_seconds", 0);
+        }
+
+        synchronized (recordingLock) {
+            this.recordableListener = recordableListener;
+
+            if (preRecordSeconds <= 0 || radioDataSourceFactory == null) {
+                return;
+            }
+
+            // The ring buffer keeps the bytes that came in before the
+            // recording was started, so the song does not miss its beginning.
+            RingBufferDataSource ringBuffer = radioDataSourceFactory.getRingBuffer();
+            if (ringBuffer == null) {
+                // The ring buffer is only there when the rewind is switched
+                // on, so there is nothing to write before the recording.
+                return;
+            }
+
+            try {
+                ringBuffer.copyRecentBytes(preRecordSeconds * 1000L,
+                        (data, dataLength) -> recordableListener.onBytesAvailable(data, 0, dataLength));
+            } catch (Exception e) {
+                AppLog.w(TAG, "The bytes before the recording could not be written: " + e.getMessage());
+            }
+        }
     }
 
     @Override
@@ -526,11 +787,157 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
         return isHls ? "ts" : "mp3";
     }
 
+    /**
+     * The live information of the stream, so that the name of a recording file
+     * can carry the artist and the title of the track.
+     */
+    @Override
+    @Nullable
+    public StreamLiveInfo getRecordLiveInfo() {
+        return lastLiveInfo;
+    }
+
     private void cancelStopTask() {
         if (fullStopTask != null) {
             playerThreadHandler.removeCallbacks(fullStopTask);
             fullStopTask = null;
         }
+    }
+
+    /**
+     * Starts the periodic check for a stream that stopped delivering audio.
+     *
+     * <p>The check runs on the player thread and only looks at a player that
+     * believes it is playing. A player that is buffering or that the user
+     * paused is never reported as stalled.</p>
+     */
+    private void startStallWatchdog() {
+        stopStallWatchdog();
+
+        if (playerThreadHandler == null) {
+            return;
+        }
+
+        stallWatchdogTask = new Runnable() {
+            @Override
+            public void run() {
+                checkForStall();
+
+                if (stallWatchdogTask != null) {
+                    playerThreadHandler.postDelayed(this, STALL_CHECK_INTERVAL_MS);
+                }
+            }
+        };
+        playerThreadHandler.postDelayed(stallWatchdogTask, STALL_CHECK_INTERVAL_MS);
+    }
+
+    private void stopStallWatchdog() {
+        if (stallWatchdogTask != null && playerThreadHandler != null) {
+            playerThreadHandler.removeCallbacks(stallWatchdogTask);
+        }
+        stallWatchdogTask = null;
+    }
+
+    /**
+     * Checks whether the stream is silent and recovers it when it is.
+     */
+    private void checkForStall() {
+        if (player == null) {
+            return;
+        }
+
+        // Only a player that believes it is playing can stall. A buffering
+        // player is waiting for data, which is not a stall.
+        if (player.getPlaybackState() != Player.STATE_READY || !player.getPlayWhenReady()) {
+            stallDetector.onPlaybackResumed(System.currentTimeMillis());
+            return;
+        }
+
+        long now = System.currentTimeMillis();
+        stallDetector.onPositionChanged(now, player.getCurrentPosition());
+
+        if (!stallDetector.isStalled(now)) {
+            return;
+        }
+
+        long stalledFor = stallDetector.getStalledForMillis(now);
+        AppLog.w(TAG, "The stream is silent for " + stalledFor + " ms, recovering.");
+
+        // The detector forgets the silence, so the recovery is not reported
+        // again and again while the recovery itself is running.
+        stallDetector.onStreamStarted(now);
+
+        recoverFromFailure();
+    }
+
+    /**
+     * Handles a stream failure: either the stream is opened again, or the
+     * playback waits for the network, or the playback gives up.
+     *
+     * <p>Every path goes through the reconnect controller, so there is only
+     * one attempt budget for all of them.</p>
+     */
+    private void recoverFromFailure() {
+        boolean networkAvailable = (context != null) && Utils.hasAnyConnection(context);
+
+        ReconnectController.Decision decision = reconnectController.onStreamFailure(networkAvailable);
+
+        switch (decision) {
+            case IGNORE:
+                // The user paused or stopped, so the failure is expected.
+                AppLog.i(TAG, "The stream failed, but the user stopped the playback. Not recovering.");
+                break;
+            case GIVE_UP:
+                AppLog.w(TAG, "The stream failed and the attempts are used up. Giving up.");
+                stop();
+                stateListener.onPlayerError(R.string.error_play_stream);
+                break;
+            case WAIT_FOR_NETWORK:
+                AppLog.i(TAG, "The stream failed and there is no network. Waiting for the network.");
+                stateListener.onPlayerWarning(R.string.warning_no_network_trying_resume);
+                resumeWhenNetworkConnected();
+                break;
+            case RECONNECT:
+            default:
+                scheduleReconnect(reconnectController.getDelayMillis());
+                break;
+        }
+    }
+
+    /**
+     * Schedules the next attempt to open the stream.
+     */
+    private void scheduleReconnect(long delayMillis) {
+        if (playerThreadHandler == null || player == null) {
+            return;
+        }
+
+        cancelReconnect();
+
+        final long delay = Math.max(0, delayMillis);
+        AppLog.i(TAG, "Reconnecting in " + delay + " ms (attempt "
+                + reconnectController.getAttempt() + " of " + reconnectController.getMaxAttempts() + ").");
+
+        pendingReconnect = new Runnable() {
+            @Override
+            public void run() {
+                pendingReconnect = null;
+
+                if (player == null) {
+                    return;
+                }
+
+                reopenStream();
+            }
+        };
+        playerThreadHandler.postDelayed(pendingReconnect, delay);
+    }
+
+    private void cancelReconnect() {
+        if (pendingReconnect != null && playerThreadHandler != null) {
+            playerThreadHandler.removeCallbacks(pendingReconnect);
+        }
+        pendingReconnect = null;
     }
 
     @Override
@@ -540,12 +947,14 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
 
     @Override
     public void onPlayerErrorChanged(PlaybackException error) {
-        Log.d(TAG, "Player error: ", error);
-        // Stop playing since it is either irrecoverable error in the player or our data source failed to reconnect.
-        if (fullStopTask != null) {
-            stop();
-            stateListener.onPlayerError(R.string.error_play_stream);
-        }
+        AppLog.d(TAG, "Player error: ", error);
+
+        // The player surfaces the error when the load error policy gave up.
+        // This is the only place that reports it, so the user gets exactly
+        // one message per failed stream.
+        cancelReconnect();
+        stop();
+        stateListener.onPlayerError(R.string.error_play_stream);
     }
 
     @Override
@@ -571,20 +980,35 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
             IOException exception = loadErrorInfo.exception;
 
             if (exception instanceof HttpDataSource.InvalidContentTypeException) {
-                stateListener.onPlayerError(R.string.error_play_stream);
+                // The content type is wrong, so the stream cannot play at all.
+                // The error is reported by onPlayerErrorChanged().
                 return C.TIME_UNSET; // Immediately surface error if we cannot play content type
             }
 
-            if (!Utils.hasAnyConnection(context)) {
-                int resumeWithinS = sharedPrefs.getInt("settings_resume_within", 60);
-                if (resumeWithinS > 0) {
+            boolean networkAvailable = Utils.hasAnyConnection(context);
+
+            // The reconnect controller owns the attempt budget and the backoff,
+            // so the player, the stall detector and the network monitor can
+            // never fight over who retries the stream.
+            ReconnectController.Decision decision = reconnectController.onStreamFailure(networkAvailable);
+
+            switch (decision) {
+                case IGNORE:
+                    // The user paused or stopped, so the failure is expected.
+                    return C.TIME_UNSET;
+                case GIVE_UP:
+                    // The error is reported by onPlayerErrorChanged().
+                    return C.TIME_UNSET;
+                case WAIT_FOR_NETWORK:
                     resumeWhenNetworkConnected();
-                    retryDelay = 1000 * resumeWithinS + retryDelay;
-                }
+                    return retryDelay;
+                case RECONNECT:
+                default:
+                    break;
             }
 
             if (BuildConfig.DEBUG) {
-                Log.d(TAG, "Providing retry delay of " + retryDelay + "ms " +
+                AppLog.d(TAG, "Providing retry delay of " + retryDelay + "ms " +
                         "error count: " + loadErrorInfo.errorCount + ", " +
                         "exception " + exception.getClass() + ", " +
                         "message: " + exception.getMessage());
@@ -594,7 +1018,9 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
 
         @Override
         public int getMinimumLoadableRetryCount(int dataType) {
-            return sharedPrefs.getInt("settings_retry_timeout", 10) * 1000 / getSanitizedRetryDelaySettingsMs() + 1;
+            // The reconnect controller decides when the attempts are used up,
+            // so the player must not give up before it.
+            return reconnectController.getMaxAttempts() + 1;
         }
     }
 
@@ -603,9 +1029,15 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
         public void onPlayerStateChanged(EventTime eventTime, boolean playWhenReady, int playbackState) {
             isPlayingFlag = playbackState == Player.STATE_READY || playbackState == Player.STATE_BUFFERING;
 
+            logPlaybackState(playWhenReady, playbackState);
+
             switch (playbackState) {
                 case Player.STATE_READY:
                     cancelStopTask();
+                    // The player is playing again, so the silence clock starts
+                    // over. Otherwise a stream that was buffering for a while
+                    // would be reported as stalled right away.
+                    stallDetector.onPlaybackResumed(System.currentTimeMillis());
                     stateListener.onStateChanged(PlayState.Playing);
                     break;
                 case Player.STATE_BUFFERING:

@@ -1,0 +1,10 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+        The builds that are distributed outside of the Play Store can update
+        themselves. That needs the permission to ask the user to allow the
+        installation of an application.
+    -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+</manifest>

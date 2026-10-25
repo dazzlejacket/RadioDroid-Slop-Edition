@@ -3,7 +3,7 @@ package net.programmierecke.radiodroid2.database;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
-import android.util.Log;
+import net.programmierecke.radiodroid2.logging.AppLog;
 
 import androidx.annotation.NonNull;
 import androidx.room.Database;
@@ -110,7 +110,7 @@ public abstract class RadioDroidDatabase extends RoomDatabase {
             database = SQLiteDatabase.openDatabase(file.getAbsolutePath(), null, SQLiteDatabase.OPEN_READWRITE);
             tables = readTableNames(database);
         } catch (Exception e) {
-            Log.w(TAG, "Could not inspect the database file, it is left alone: " + e);
+            AppLog.w(TAG, "Could not inspect the database file, it is left alone: " + e);
             return;
         } finally {
             if (database != null) {
@@ -120,7 +120,7 @@ public abstract class RadioDroidDatabase extends RoomDatabase {
         if (!DatabaseHealth.holdsNoUserData(tables)) {
             return;
         }
-        Log.w(TAG, "Removing the database file of an interrupted start, it holds no data of the user.");
+        AppLog.w(TAG, "Removing the database file of an interrupted start, it holds no data of the user.");
         context.deleteDatabase(DATABASE_NAME);
     }
 
@@ -153,13 +153,13 @@ public abstract class RadioDroidDatabase extends RoomDatabase {
             if (tableExists(db, StationFts.TABLE)) {
                 return;
             }
-            Log.w(TAG, "The full text index of the stations was missing, it is created again.");
+            AppLog.w(TAG, "The full text index of the stations was missing, it is created again.");
             db.execSQL(StationFts.CREATE);
             if (tableExists(db, "stations")) {
                 db.execSQL(StationFts.INSERT_ALL);
             }
         } catch (Exception e) {
-            Log.w(TAG, "Could not create the full text index of the stations: " + e);
+            AppLog.w(TAG, "Could not create the full text index of the stations: " + e);
         }
     }
 

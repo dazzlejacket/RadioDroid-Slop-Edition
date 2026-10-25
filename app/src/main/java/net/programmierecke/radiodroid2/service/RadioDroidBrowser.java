@@ -19,7 +19,7 @@ import android.os.Looper;
 import android.support.v4.media.MediaBrowserCompat;
 import android.support.v4.media.MediaDescriptionCompat;
 import android.support.v4.media.MediaMetadataCompat;
-import android.util.Log;
+import net.programmierecke.radiodroid2.logging.AppLog;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -115,12 +115,12 @@ public class RadioDroidBrowser {
        Bundle extras = new Bundle();
        extras.putInt(DESCRIPTION_EXTRAS_KEY_CONTENT_STYLE_BROWSABLE, DESCRIPTION_EXTRAS_VALUE_CONTENT_STYLE_LIST_ITEM);
        if (sharedPref.getBoolean("load_icons", false) && sharedPref.getBoolean("icons_only_favorites_style", false)) {
-           Log.d(TAG, "Setting grid style for playables");
+           AppLog.d(TAG, "Setting grid style for playables");
            extras.putInt(
                    DESCRIPTION_EXTRAS_KEY_CONTENT_STYLE_PLAYABLE,
                    DESCRIPTION_EXTRAS_VALUE_CONTENT_STYLE_GRID_ITEM);
        } else {
-           Log.d(TAG, "Setting list style for playables");
+           AppLog.d(TAG, "Setting list style for playables");
            extras.putInt(
                    DESCRIPTION_EXTRAS_KEY_CONTENT_STYLE_PLAYABLE,
                    DESCRIPTION_EXTRAS_VALUE_CONTENT_STYLE_LIST_ITEM);
@@ -236,7 +236,7 @@ public class RadioDroidBrowser {
                     items.add(BrowserItemFactory.toBrowserItem(item, null));
                 }
             } catch (Exception e) {
-                Log.e(TAG, "Could not load the folders: " + e.getMessage());
+                AppLog.e(TAG, "Could not load the folders: " + e.getMessage());
             }
             mainHandler.post(() -> result.sendResult(items));
         });
@@ -263,7 +263,7 @@ public class RadioDroidBrowser {
                     stations.add(entity.toStation());
                 }
             } catch (Exception e) {
-                Log.e(TAG, "Could not load the stations of the folder: " + e.getMessage());
+                AppLog.e(TAG, "Could not load the stations of the folder: " + e.getMessage());
             }
 
             if (stations.isEmpty() && FOLDER_ID_ROOT.equals(folderId)) {
@@ -285,7 +285,7 @@ public class RadioDroidBrowser {
                 StationRepository repository = new StationRepository(radioDroidApp);
                 stations.addAll(repository.getRecentlyPlayed(RECENT_LIST_SIZE));
             } catch (Exception e) {
-                Log.e(TAG, "Could not load the recent stations: " + e.getMessage());
+                AppLog.e(TAG, "Could not load the recent stations: " + e.getMessage());
             }
             if (stations.isEmpty()) {
                 // The local database may not know the stations yet, the
@@ -491,7 +491,7 @@ public class RadioDroidBrowser {
             return Utils.downloadFeedRelative(HttpClient.getInstance(), radioDroidApp,
                     relativeUri, true, null);
         } catch (Exception e) {
-            Log.e(TAG, "Could not download " + relativeUri + ": " + e.getMessage());
+            AppLog.e(TAG, "Could not download " + relativeUri + ": " + e.getMessage());
             return null;
         }
     }
@@ -585,7 +585,7 @@ public class RadioDroidBrowser {
                     genres.add(new Genre(name, object.optInt("stationcount", 0)));
                 }
             } catch (Exception e) {
-                Log.e(TAG, "Could not decode the genres: " + e.getMessage());
+                AppLog.e(TAG, "Could not decode the genres: " + e.getMessage());
             }
             return genres;
         }

@@ -2,7 +2,7 @@ package net.programmierecke.radiodroid2;
 
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.util.Log;
+import net.programmierecke.radiodroid2.logging.AppLog;
 
 import androidx.preference.PreferenceManager;
 
@@ -53,18 +53,18 @@ public class RadioBrowserServerManager {
             boolean checkRadioBrowserServer = sharedPreferences.getBoolean("settings_check_radio_browser_server", true);
 
             if (!checkRadioBrowserServer) {
-                Log.i("DNS", "Radio Browser server checking disabled in preferences, skipping server availability check for " + serverName);
+                AppLog.i("DNS", "Radio Browser server checking disabled in preferences, skipping server availability check for " + serverName);
                 return true;
             }
         } else {
-            Log.w("DNS", "Context is null, skipping server availability check for " + serverName);
+            AppLog.w("DNS", "Context is null, skipping server availability check for " + serverName);
             // If context is null, we cannot access preferences, so we skip the check
             return true;
         }
         
         // On API level 24 and below, always return true to avoid potential compatibility issues
         if (android.os.Build.VERSION.SDK_INT <= 24) {
-            Log.i("DNS", "API level <= 24: Skipping server availability check for " + serverName);
+            AppLog.i("DNS", "API level <= 24: Skipping server availability check for " + serverName);
             return true;
         }
 
@@ -78,7 +78,7 @@ public class RadioBrowserServerManager {
                 return response.isSuccessful();
             }
         } catch (IOException e) {
-            Log.w("DNS", "Server " + serverName + " is not available: " + e.getMessage());
+            AppLog.w("DNS", "Server " + serverName + " is not available: " + e.getMessage());
             return false;
         }
     }
@@ -89,7 +89,7 @@ public class RadioBrowserServerManager {
      * @param context the application context to access preferences
      */
     private static String[] doDnsServerListing(OkHttpClient httpClient, Context context) {
-        Log.d("DNS", "doDnsServerListing()");
+        AppLog.d("DNS", "doDnsServerListing()");
         Vector<String> listResult = new Vector<String>();
         // Mirrors that passed the allowlist, but are not (yet) known to answer requests.
         // They are only used when not a single mirror answered.
@@ -101,7 +101,7 @@ public class RadioBrowserServerManager {
                 // do not use original variable, it could fall back to "all.api.radio-browser.info"
                 String currentHostAddress = item.getHostAddress();
                 InetAddress new_item = InetAddress.getByName(currentHostAddress);
-                Log.i("DNS", "Found: " + new_item + " -> " + new_item.getCanonicalHostName());
+                AppLog.i("DNS", "Found: " + new_item + " -> " + new_item.getCanonicalHostName());
                 String name = item.getCanonicalHostName();
                 // Only accept mirrors that belong to the radio-browser.info API domain
                 // (note the minus between "radio" and "browser"); reverse DNS can
@@ -111,10 +111,10 @@ public class RadioBrowserServerManager {
                         && name.endsWith(ALLOWED_MIRROR_SUFFIX)) {
                     // Test if server is available before adding it
                     if (isServerAvailable(name, httpClient, context)) {
-                        Log.i("DNS", "Added entry: '" + name + "'");
+                        AppLog.i("DNS", "Added entry: '" + name + "'");
                         listResult.add(name);
                     } else {
-                        Log.i("DNS", "Skipping unavailable server: '" + name + "'");
+                        AppLog.i("DNS", "Skipping unavailable server: '" + name + "'");
                         allowlistedButUnreachable.add(name);
                     }
                 }
@@ -124,13 +124,13 @@ public class RadioBrowserServerManager {
         }
         if (listResult.isEmpty()){
             // should we inform people that their internet provider is not able to do reverse lookups? (= is shit)
-            Log.w("DNS", "Fallback to all.api.radio-browser.info because dns call did not work.");
+            AppLog.w("DNS", "Fallback to all.api.radio-browser.info because dns call did not work.");
             if (!allowlistedButUnreachable.isEmpty()) {
                 // Every allowlisted mirror failed the availability probe. This is most
                 // likely a temporary network problem rather than a dead mirror set, so
                 // fall back to the allowlisted hosts instead of leaving the app without
                 // any server at all.
-                Log.w("DNS", "No mirror answered the availability probe, falling back to the allowlisted mirrors: " + allowlistedButUnreachable);
+                AppLog.w("DNS", "No mirror answered the availability probe, falling back to the allowlisted mirrors: " + allowlistedButUnreachable);
                 listResult.addAll(allowlistedButUnreachable);
             } else if (isServerAvailable(ROUND_ROBIN_SERVER, httpClient, context)) {
                 // Check if fallback server is available
@@ -139,11 +139,11 @@ public class RadioBrowserServerManager {
                 // The round robin entry is part of the allowlist, so it is safe to use
                 // it even when the probe failed. Otherwise the app would have no
                 // server at all and the station list would stay empty.
-                Log.e("DNS", "Fallback server is also unavailable, using it anyway to keep the app functional.");
+                AppLog.e("DNS", "Fallback server is also unavailable, using it anyway to keep the app functional.");
                 listResult.add(ROUND_ROBIN_SERVER);
             }
         }
-        Log.d("DNS", "doDnsServerListing() Found servers: " + listResult.size());
+        AppLog.d("DNS", "doDnsServerListing() Found servers: " + listResult.size());
         return listResult.toArray(new String[0]);
     }
 
@@ -191,9 +191,9 @@ public class RadioBrowserServerManager {
             if (serverList.length > 0){
                 Random rand = new Random();
                 currentServer = serverList[rand.nextInt(serverList.length)];
-                Log.d("SRV", "Selected new default server: " + currentServer);
+                AppLog.d("SRV", "Selected new default server: " + currentServer);
             }else{
-                Log.e("SRV", "no servers found");
+                AppLog.e("SRV", "no servers found");
             }
         }
         return currentServer;

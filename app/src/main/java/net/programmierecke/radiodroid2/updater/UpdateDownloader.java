@@ -1,12 +1,7 @@
-/*
- * Ported from xueshi86/RadioDroid (GPL-3.0) and adapted to the
- * morckx/RadioDroid modern foundation.
- *
- * Original work: xueshi86 <https://github.com/xueshi86/RadioDroid>
- * RadioDroid is free software, licensed under the GNU General Public License
- * version 3 or later. See the LICENCE file in the repository root.
- */
 package net.programmierecke.radiodroid2.updater;
+
+import android.content.Context;
+import net.programmierecke.radiodroid2.logging.AppLog;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -16,28 +11,25 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.util.Locale;
 
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.Response;
+import okhttp3.ResponseBody;
 
 /**
- * Downloads an update package and verifies it.
+ * Downloads the file of an update.
  *
- * <p>The package is written into the app specific download folder, so no
- * storage permission is needed. When the manifest carries a SHA-256, the
- * download is only accepted when the digest matches - a truncated or
- * tampered file never reaches the installer.</p>
+ * <p>The file is put into the cache of the app, so that it can be handed to
+ * the system for the installation without exposing any other file of the
+ * device.</p>
  */
 public class UpdateDownloader {
 
     private static final String TAG = "UpdateDownloader";
 
-    /** The largest update package that is accepted. */
-    public static final long MAX_DOWNLOAD_BYTES = 256L * 1024L * 1024L;
+    /** The name of the folder in the cache that holds the downloaded files. */
+    public static final String FOLDER_NAME = "updates";
 
     private final OkHttpClient httpClient;
 
@@ -46,90 +38,79 @@ public class UpdateDownloader {
     }
 
     /**
-     * Downloads an update package into {@code targetDirectory}.
+     * Downloads the file of an update.
      *
-     * @return the downloaded file.
-     * @throws IOException when the download fails, the file is too large or
-     *                     the checksum does not match.
+     * @param context the context of the app.
+     * @param update  the description of the update.
+     * @return the downloaded file, or {@code null} when the download failed
+     *         or the checksum did not fit.
      */
-    @NonNull
-    public File download(@NonNull UpdateInfo update, @NonNull File targetDirectory) throws IOException {
-        if (!targetDirectory.exists() && !targetDirectory.mkdirs()) {
-            throw new IOException("The download directory could not be created");
+    @Nullable
+    public File download(@NonNull Context context, @NonNull UpdateInfo update) {
+        File folder = new File(context.getCacheDir(), FOLDER_NAME);
+        if (!folder.exists() && !folder.mkdirs()) {
+            AppLog.w(TAG, "The folder for the update could not be created.");
+            return null;
         }
-        File target = new File(targetDirectory, "RadioDroid-update-" + update.versionCode + ".apk");
 
-        Request request = new Request.Builder().url(update.downloadUrl).get().build();
-        Response response = null;
-        try {
-            response = httpClient.newCall(request).execute();
-            if (!response.isSuccessful() || response.body() == null) {
-                throw new IOException("Update download failed: HTTP " + response.code());
-            }
-            long length = response.body().contentLength();
-            if (length > MAX_DOWNLOAD_BYTES) {
-                throw new IOException("The update package is too large");
+        File target = new File(folder, "radioDroid-update-" + update.versionCode + ".apk");
+
+        Request request = new Request.Builder().url(update.downloadUrl).build();
+
+        try (Response response = httpClient.newCall(request).execute()) {
+            ResponseBody body = response.body();
+            if (!response.isSuccessful() || body == null) {
+                AppLog.w(TAG, "The update could not be downloaded: " + response.code());
+                return null;
             }
 
-            try (InputStream input = response.body().byteStream();
-                 OutputStream output = new FileOutputStream(target, false)) {
-                byte[] buffer = new byte[8192];
-                long total = 0;
-                int read;
-                while ((read = input.read(buffer)) != -1) {
-                    total += read;
-                    if (total > MAX_DOWNLOAD_BYTES) {
-                        throw new IOException("The update package is too large");
-                    }
-                    output.write(buffer, 0, read);
-                }
-                output.flush();
+            byte[] content = body.bytes();
+
+            if (!UpdateChecksum.matches(content, update.sha256)) {
+                AppLog.w(TAG, "The checksum of the update does not fit, so it is not used.");
+                return null;
             }
+
+            try (OutputStream output = new FileOutputStream(target)) {
+                output.write(content);
+            }
+
+            return target;
         } catch (IOException e) {
-            //noinspection ResultOfMethodCallIgnored
-            target.delete();
-            throw e;
-        } finally {
-            if (response != null) {
-                response.close();
-            }
+            AppLog.w(TAG, "The update could not be downloaded: " + e.getMessage());
+            return null;
         }
-
-        if (update.hasChecksum()) {
-            String actual = sha256(target);
-            if (actual == null || !actual.equalsIgnoreCase(update.sha256.trim())) {
-                //noinspection ResultOfMethodCallIgnored
-                target.delete();
-                throw new IOException("The update package does not match its checksum");
-            }
-        }
-        return target;
     }
 
     /**
-     * The SHA-256 of a file, in lower case hexadecimal.
+     * The file of a download that is already there.
      *
-     * @return the digest, or {@code null} when it could not be computed.
+     * @param context the context of the app.
+     * @param update  the description of the update.
+     * @return the file, or {@code null} when there is none.
      */
     @Nullable
-    public static String sha256(@NonNull File file) {
-        try {
-            MessageDigest digest = MessageDigest.getInstance("SHA-256");
-            try (InputStream input = new java.io.FileInputStream(file)) {
-                byte[] buffer = new byte[8192];
-                int read;
-                while ((read = input.read(buffer)) != -1) {
-                    digest.update(buffer, 0, read);
-                }
-            }
-            byte[] bytes = digest.digest();
-            StringBuilder builder = new StringBuilder(bytes.length * 2);
-            for (byte b : bytes) {
-                builder.append(String.format(Locale.US, "%02x", b));
-            }
-            return builder.toString();
-        } catch (NoSuchAlgorithmException | IOException e) {
-            return null;
+    public File getDownloadedFile(@NonNull Context context, @NonNull UpdateInfo update) {
+        File file = new File(new File(context.getCacheDir(), FOLDER_NAME),
+                "radioDroid-update-" + update.versionCode + ".apk");
+        return file.exists() ? file : null;
+    }
+
+    /**
+     * Reads a stream completely.
+     *
+     * @param input the stream to read.
+     * @return the bytes of the stream.
+     * @throws IOException when the stream cannot be read.
+     */
+    @NonNull
+    static byte[] readFully(@NonNull InputStream input) throws IOException {
+        java.io.ByteArrayOutputStream output = new java.io.ByteArrayOutputStream();
+        byte[] buffer = new byte[8192];
+        int read;
+        while ((read = input.read(buffer)) != -1) {
+            output.write(buffer, 0, read);
         }
+        return output.toByteArray();
     }
 }

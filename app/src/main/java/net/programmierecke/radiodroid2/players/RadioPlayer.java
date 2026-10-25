@@ -6,9 +6,10 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.HandlerThread;
 import android.os.Looper;
-import android.util.Log;
+import net.programmierecke.radiodroid2.logging.AppLog;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.preference.PreferenceManager;
 import androidx.media3.common.util.UnstableApi;
 
@@ -61,7 +62,7 @@ public class RadioPlayer implements PlayerWrapper.PlayListener, Recordable {
     private PlayerListener playerListener;
     private PlayState playState = PlayState.Idle;
 
-    private StreamLiveInfo lastLiveInfo;
+    private volatile StreamLiveInfo lastLiveInfo;
 
     private PlayStationTask playStationTask;
 
@@ -72,7 +73,7 @@ public class RadioPlayer implements PlayerWrapper.PlayListener, Recordable {
 
             playerListener.onBufferedTimeUpdate(bufferTimeMs);
 
-            if (BuildConfig.DEBUG) Log.d(TAG, String.format("buffered %d ms.", bufferTimeMs));
+            if (BuildConfig.DEBUG) AppLog.d(TAG, String.format("buffered %d ms.", bufferTimeMs));
 
             playerThreadHandler.postDelayed(this, 2000);
         }
@@ -117,11 +118,19 @@ public class RadioPlayer implements PlayerWrapper.PlayListener, Recordable {
                 .readTimeout(readTimeout, TimeUnit.SECONDS)
                 .build();
 
+        AppLog.i(TAG, "The stream '" + streamName + "' is started. url=" + stationURL
+                + " connectTimeout=" + connectTimeout + "s"
+                + " readTimeout=" + readTimeout + "s");
+
         playerThreadHandler.post(() -> currentPlayer.playRemote(customizedHttpClient, stationURL, mainContext, isAlarm));
     }
 
     public final void play(final DataRadioStation station, final boolean isAlarm) {
         setState(PlayState.PrePlaying, -1);
+
+        // The link of the station is looked up before the stream is opened,
+        // so a resume costs a request of its own.
+        AppLog.i(TAG, "The station '" + station.Name + "' is started. The link of the station is looked up first.");
 
         playStationTask = new PlayStationTask(station, mainContext,
                 (url) -> RadioPlayer.this.play(station.playableUrl, station.Name, isAlarm),
@@ -179,10 +188,12 @@ public class RadioPlayer implements PlayerWrapper.PlayListener, Recordable {
 
         playerThreadHandler.post(() -> {
             if (playState == PlayState.Idle || playState == PlayState.Paused) {
+                AppLog.i(TAG, "The pause is ignored, the state is already '" + playState.name() + "'.");
                 return;
             }
 
             final int audioSessionId = getAudioSessionId();
+            AppLog.i(TAG, "The playback is paused. The state was '" + playState.name() + "'.");
             currentPlayer.pause();
 
             if (BuildConfig.DEBUG) {
@@ -211,6 +222,22 @@ public class RadioPlayer implements PlayerWrapper.PlayListener, Recordable {
 
             setState(PlayState.Idle, audioSessionId);
         });
+    }
+
+    /**
+     * Opens the current stream again, without resolving the station link.
+     *
+     * <p>This is the cheap recovery for a stream that died while the player
+     * is still alive. When the player is gone, the service starts the station
+     * from scratch instead.</p>
+     */
+    public final void reconnect() {
+        playerThreadHandler.post(() -> currentPlayer.reconnect());
+    }
+
+    /** Whether the player can open the current stream again on its own. */
+    public final boolean isReconnectPossible() {
+        return currentPlayer.isReconnectPossible();
     }
 
     public final void destroy() {
@@ -280,6 +307,16 @@ public class RadioPlayer implements PlayerWrapper.PlayListener, Recordable {
         return currentPlayer.getExtension();
     }
 
+    /**
+     * The live information of the stream, so that the name of a recording file
+     * can carry the artist and the title of the track.
+     */
+    @Override
+    @Nullable
+    public StreamLiveInfo getRecordLiveInfo() {
+        return lastLiveInfo;
+    }
+
     public final void runInPlayerThread(Runnable runnable) {
         playerThreadHandler.post(runnable);
     }
@@ -293,7 +330,9 @@ public class RadioPlayer implements PlayerWrapper.PlayListener, Recordable {
     }
 
     private void setState(PlayState state, int audioSessionId) {
-        if (BuildConfig.DEBUG) Log.d(TAG, String.format("set state '%s'", state.name()));
+        // The trail of the states is the most important part of the log when
+        // the playback does not behave, so it is always written.
+        AppLog.i(TAG, "The state of the player is '" + state.name() + "'.");
 
         if (playState == state) {
             return;

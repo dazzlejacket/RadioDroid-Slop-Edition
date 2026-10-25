@@ -7,8 +7,10 @@ import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Environment;
+import android.os.Handler;
+import android.os.Looper;
 import android.provider.MediaStore;
-import android.util.Log;
+import net.programmierecke.radiodroid2.logging.AppLog;
 
 import androidx.annotation.NonNull;
 import androidx.preference.PreferenceManager;
@@ -16,6 +18,7 @@ import androidx.preference.PreferenceManager;
 import net.programmierecke.radiodroid2.BuildConfig;
 import net.programmierecke.radiodroid2.R;
 import net.programmierecke.radiodroid2.Utils;
+import net.programmierecke.radiodroid2.station.live.StreamLiveInfo;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -42,6 +45,12 @@ public class RecordingsManager {
     private final DateFormat dateFormatter = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
     private final DateFormat timeFormatter = new SimpleDateFormat("HH-mm", Locale.US);
     private final Context context;
+
+    /**
+     * The observers of the list of the recordings are called on the thread of
+     * the user interface, because they touch the views of the player.
+     */
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
 
     private class RecordingsObservable extends Observable {
         @Override
@@ -101,7 +110,7 @@ public class RecordingsManager {
             return;
         }
 
-        if (!runningRecordings.containsKey(recordable)) {
+        if (getRecordingInfo(recordable) == null) {
             RunningRecordingInfo info = new RunningRecordingInfo();
 
             info.setRecordable(recordable);
@@ -110,7 +119,8 @@ public class RecordingsManager {
 
             final String fileNameFormat = prefs.getString("record_name_formatting", context.getString(R.string.settings_record_name_formatting_default));
 
-            final Map<String, String> formattingArgs = new HashMap<>(recordable.getRecordNameFormattingArgs());
+            final Map<String, String> args = recordable.getRecordNameFormattingArgs();
+            final Map<String, String> formattingArgs = (args != null) ? new HashMap<>(args) : new HashMap<>();
 
             Calendar calendar = Calendar.getInstance();
             calendar.setTimeInMillis(System.currentTimeMillis());
@@ -126,10 +136,11 @@ public class RecordingsManager {
             final int recordNum = prefs.getInt("record_num", 1);
             formattingArgs.put("index", Integer.toString(recordNum));
 
-            final String recordTitle = Utils.formatStringWithNamedArgs(fileNameFormat, formattingArgs);
+            final String recordTitle = buildRecordingTitle(recordable, fileNameFormat, formattingArgs, currentTime.getTime());
 
             info.setTitle(recordTitle);
             info.setFileName(String.format("%s.%s", recordTitle, recordable.getExtension()));
+            info.setStartTimeMillis(currentTime.getTime());
 
             //TODO: check available disk space here
 
@@ -138,23 +149,53 @@ public class RecordingsManager {
                 outputStream = createOutputStream(info, recordable.getExtension());
                 info.setOutputStream(outputStream);
             } catch (IOException e) {
-                Log.e(TAG, "Failed to create output stream for recording: " + info.getFileName(), e);
+                AppLog.e(TAG, "Failed to create output stream for recording: " + info.getFileName(), e);
                 return;
             }
 
             recordable.startRecording(new RunningRecordableListener(info));
 
-            runningRecordings.put(recordable, info);
+            synchronized (runningRecordings) {
+                runningRecordings.put(recordable, info);
+            }
 
             prefs.edit().putInt("record_num", recordNum + 1).apply();
         }
     }
 
+    /**
+     * The name of the recording file, without the file extension.
+     *
+     * <p>When the station reports the artist and the title of the track, the
+     * name carries them, so that the recording of a song can be found again by
+     * its name. The characters that a file name must not carry are removed and
+     * the name stays inside the limit of the file system. When the station
+     * does not report the track, the name format of the settings is used.</p>
+     */
+    private String buildRecordingTitle(@NonNull Recordable recordable,
+                                       @NonNull String fileNameFormat,
+                                       @NonNull Map<String, String> formattingArgs,
+                                       long timestamp) {
+        final StreamLiveInfo liveInfo = recordable.getRecordLiveInfo();
+
+        if (liveInfo != null && liveInfo.hasArtistAndTrack()) {
+            final String stationName = formattingArgs.get("station");
+
+            return RecordingFileNaming.buildName(stationName, liveInfo.getArtist(),
+                    liveInfo.getTrack(), timestamp);
+        }
+
+        return Utils.formatStringWithNamedArgs(fileNameFormat, formattingArgs);
+    }
+
     public void stopRecording(@NonNull Recordable recordable) {
         recordable.stopRecording();
 
-        RunningRecordingInfo info = runningRecordings.remove(recordable);
-        
+        RunningRecordingInfo info;
+        synchronized (runningRecordings) {
+            info = runningRecordings.remove(recordable);
+        }
+
         // Finalize MediaStore entry if using modern storage API
         if (info != null && info.getMediaStoreUri() != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             finalizeMediaStoreEntry(info);
@@ -164,15 +205,27 @@ public class RecordingsManager {
     }
 
     public RunningRecordingInfo getRecordingInfo(Recordable recordable) {
-        return runningRecordings.get(recordable);
+        synchronized (runningRecordings) {
+            return runningRecordings.get(recordable);
+        }
     }
 
+    /**
+     * The recordings that run at the moment.
+     *
+     * <p>The returned map is a copy, so that it can be read while another
+     * recording is started or stopped.</p>
+     */
     public Map<Recordable, RunningRecordingInfo> getRunningRecordings() {
-        return Collections.unmodifiableMap(runningRecordings);
+        synchronized (runningRecordings) {
+            return Collections.unmodifiableMap(new HashMap<>(runningRecordings));
+        }
     }
 
     public List<DataRecording> getSavedRecordings() {
-        return new ArrayList<>(savedRecordings);
+        synchronized (savedRecordings) {
+            return new ArrayList<>(savedRecordings);
+        }
     }
 
     public Observable getSavedRecordingsObservable() {
@@ -223,15 +276,19 @@ public class RecordingsManager {
             
             int updated = resolver.update(info.getMediaStoreUri(), contentValues, null, null);
             if (updated > 0) {
-                Log.d(TAG, "Successfully finalized MediaStore entry for: " + info.getFileName());
-                
-                // Schedule a delayed update to ensure the MediaStore change is visible
-                new android.os.Handler().postDelayed(this::updateRecordingsList, 1200);
+                if (BuildConfig.DEBUG) {
+                    AppLog.d(TAG, "Successfully finalized MediaStore entry for: " + info.getFileName());
+                }
+
+                // Schedule a delayed update to ensure the MediaStore change is visible.
+                // The handler of the user interface is used, because a recording
+                // is stopped on the thread of the service, which has no looper.
+                mainHandler.postDelayed(this::updateRecordingsList, 1200);
             } else {
-                Log.w(TAG, "Failed to finalize MediaStore entry for: " + info.getFileName());
+                AppLog.w(TAG, "Failed to finalize MediaStore entry for: " + info.getFileName());
             }
         } catch (Exception e) {
-            Log.e(TAG, "Error finalizing MediaStore entry for: " + info.getFileName(), e);
+            AppLog.e(TAG, "Error finalizing MediaStore entry for: " + info.getFileName(), e);
         }
     }
     
@@ -265,7 +322,7 @@ public class RecordingsManager {
         File folder = new File(pathRecordings);
         if (!folder.exists()) {
             if (!folder.mkdirs()) {
-                Log.e(TAG, "could not create dir:" + pathRecordings);
+                AppLog.e(TAG, "could not create dir:" + pathRecordings);
             }
         }
         return pathRecordings;
@@ -273,25 +330,48 @@ public class RecordingsManager {
 
     public void updateRecordingsList() {
         if (BuildConfig.DEBUG) {
-            Log.d(TAG, "Updating recordings list");
+            AppLog.d(TAG, "Updating recordings list");
         }
 
-        savedRecordings.clear();
+        final List<DataRecording> recordings = new ArrayList<>();
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             // Use MediaStore API for Android 10+
-            updateRecordingsListFromMediaStore();
+            updateRecordingsListFromMediaStore(recordings);
         } else {
             // Use legacy file system for older Android versions
-            updateRecordingsListFromFiles();
+            updateRecordingsListFromFiles(recordings);
         }
 
-        Collections.sort(savedRecordings, (o1, o2) -> Long.compare(o2.Time.getTime(), o1.Time.getTime()));
-        savedRecordingsObservable.notifyObservers();
+        Collections.sort(recordings, (o1, o2) -> Long.compare(
+                o2.Time != null ? o2.Time.getTime() : 0L,
+                o1.Time != null ? o1.Time.getTime() : 0L));
+
+        synchronized (savedRecordings) {
+            savedRecordings.clear();
+            savedRecordings.addAll(recordings);
+        }
+
+        notifySavedRecordingsChanged();
     }
-    
+
+    /**
+     * Tells the observers of the list that it has changed.
+     *
+     * <p>The observers update the views of the player, so they are called on
+     * the thread of the user interface. The list is also read from the thread
+     * that stops a recording.</p>
+     */
+    private void notifySavedRecordingsChanged() {
+        if (Looper.myLooper() == Looper.getMainLooper()) {
+            savedRecordingsObservable.notifyObservers();
+        } else {
+            mainHandler.post(savedRecordingsObservable::notifyObservers);
+        }
+    }
+
     @androidx.annotation.RequiresApi(api = Build.VERSION_CODES.Q)
-    private void updateRecordingsListFromMediaStore() {
+    private void updateRecordingsListFromMediaStore(List<DataRecording> recordings) {
         try {
             ContentResolver resolver = context.getContentResolver();
             
@@ -324,25 +404,25 @@ public class RecordingsManager {
                         DataRecording dr = new DataRecording();
                         dr.Name = fileName;
                         dr.Time = new Date(dateModified);
-                        savedRecordings.add(dr);
+                        recordings.add(dr);
                         
                         if (BuildConfig.DEBUG) {
-                            Log.d(TAG, "Found MediaStore recording: " + fileName);
+                            AppLog.d(TAG, "Found MediaStore recording: " + fileName);
                         }
                     }
                 }
             }
         } catch (Exception e) {
-            Log.e(TAG, "Error querying MediaStore for recordings", e);
+            AppLog.e(TAG, "Error querying MediaStore for recordings", e);
             // Fallback to file system method
-            updateRecordingsListFromFiles();
+            updateRecordingsListFromFiles(recordings);
         }
     }
     
-    private void updateRecordingsListFromFiles() {
+    private void updateRecordingsListFromFiles(List<DataRecording> recordings) {
         String path = getRecordDir();
         if (BuildConfig.DEBUG) {
-            Log.d(TAG, "Updating recordings from " + path);
+            AppLog.d(TAG, "Updating recordings from " + path);
         }
 
         File folder = new File(path);
@@ -352,10 +432,10 @@ public class RecordingsManager {
                 DataRecording dr = new DataRecording();
                 dr.Name = f.getName();
                 dr.Time = new Date(f.lastModified());
-                savedRecordings.add(dr);
+                recordings.add(dr);
             }
         } else {
-            Log.e(TAG, "Could not enumerate files in recordings directory");
+            AppLog.e(TAG, "Could not enumerate files in recordings directory");
         }
     }
     

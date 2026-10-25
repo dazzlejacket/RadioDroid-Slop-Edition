@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- The recording that runs at the moment -->
+    <string name="recording_running_title">Recording in progress</string>
+    <string name="recording_running_time">Recorded for %1$s</string>
+    <string name="recording_running_size">%1$s written</string>
+
+    <!-- A recording that was saved -->
+    <string name="recording_saved_at">Recorded at %1$s</string>
+
+</resources>

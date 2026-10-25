@@ -32,11 +32,26 @@ public class GetRealLinkAndPlayTask extends AsyncTask<Void, Void, String> {
     @Override
     protected String doInBackground(Void... params) {
         Context context = contextRef.get();
-        if (context != null) {
-            return Utils.getRealStationLink(httpClient, context.getApplicationContext(), station.StationUuid);
+        if (context == null) {
+            return null;
         }
 
-        return null;
+        if (station.isImported()) {
+            // The station was imported into the app, so the radio browser
+            // does not know it and the address of the playlist is used.
+            return station.StreamUrl;
+        }
+
+        String link = Utils.getRealStationLink(httpClient, context.getApplicationContext(), station.StationUuid);
+
+        if ((link == null || link.isEmpty()) && station.StreamUrl != null
+                && !station.StreamUrl.isEmpty()) {
+            // The radio browser does not know the station, but it carries its
+            // own address, so that one is used.
+            link = station.StreamUrl;
+        }
+
+        return link;
     }
 
     @Override

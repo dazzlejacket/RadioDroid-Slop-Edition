@@ -21,7 +21,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.provider.OpenableColumns;
 import android.text.TextUtils;
-import android.util.Log;
+import net.programmierecke.radiodroid2.logging.AppLog;
 import android.view.KeyEvent;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -69,6 +69,10 @@ import com.rustamg.filedialogs.SaveFileDialog;
 
 import net.programmierecke.radiodroid2.alarm.FragmentAlarm;
 import net.programmierecke.radiodroid2.alarm.TimePickerFragment;
+import net.programmierecke.radiodroid2.importing.FragmentImport;
+import net.programmierecke.radiodroid2.station.FragmentFolders;
+import net.programmierecke.radiodroid2.station.FragmentNearMe;
+import net.programmierecke.radiodroid2.station.FragmentSearch;
 import net.programmierecke.radiodroid2.cast.CastAwareActivity;
 import net.programmierecke.radiodroid2.interfaces.IFragmentSearchable;
 import net.programmierecke.radiodroid2.players.PlayState;
@@ -195,7 +199,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
                 new ActivityResultContracts.RequestPermission(),
                 granted -> {
                     if (!granted) {
-                        Log.i(TAG, "The notification permission was not granted, "
+                        AppLog.i(TAG, "The notification permission was not granted, "
                                 + "the playback notification will not be shown.");
                     }
                 });
@@ -211,7 +215,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
                             if (granted) {
                                 LoadFavourites();
                             } else {
-                                Log.w(TAG, "permission not granted -> simple load");
+                                AppLog.w(TAG, "permission not granted -> simple load");
                                 LoadFavouritesSimple();
                             }
                             break;
@@ -219,7 +223,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
                             if (granted) {
                                 SaveFavourites();
                             } else {
-                                Log.w(TAG, "permission not granted -> simple save");
+                                AppLog.w(TAG, "permission not granted -> simple save");
                                 SaveFavouritesSimple();
                             }
                             break;
@@ -247,8 +251,8 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
 
         applyEdgeToEdge();
 
-        Log.d(TAG, "FilesDir: " + getFilesDir().getAbsolutePath());
-        Log.d(TAG, "CacheDir: " + getCacheDir().getAbsolutePath());
+        AppLog.d(TAG, "FilesDir: " + getFilesDir().getAbsolutePath());
+        AppLog.d(TAG, "CacheDir: " + getCacheDir().getAbsolutePath());
         try {
             File dir = new File(getFilesDir().getAbsolutePath());
             if (dir.isDirectory()) {
@@ -256,7 +260,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
                 String[] children = dir.list();
                 for (String aChildren : children) {
                     if (BuildConfig.DEBUG) {
-                        Log.d(TAG, "delete file:" + aChildren);
+                        AppLog.d(TAG, "delete file:" + aChildren);
                     }
                     try {
                         new File(dir, aChildren).delete();
@@ -292,7 +296,6 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         } else {
             mNavigationView.setNavigationItemSelectedListener(this);
             mBottomNavigationView.setVisibility(View.GONE);
-
         }
 
         // The drawer is opened with the button of the toolbar, in both modes.
@@ -301,39 +304,39 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
 
         // Add custom drawer listener for Android TV auto-selection
         mDrawerLayout.addDrawerListener(new DrawerLayout.DrawerListener() {
-                @Override
-                public void onDrawerSlide(@NonNull View drawerView, float slideOffset) {
-                    // Not needed
-                }
+            @Override
+            public void onDrawerSlide(@NonNull View drawerView, float slideOffset) {
+                // Not needed
+            }
 
-                @Override
-                public void onDrawerOpened(@NonNull View drawerView) {
-                    // Auto-select current item when drawer opens
-                    try {
-                        Fragment currentFragment = mFragmentManager.getFragments().get(mFragmentManager.getFragments().size() - 1);
-                        if (currentFragment instanceof FragmentSettings) {
-                            // For settings fragment, use a simpler approach to avoid crashes
-                            selectCurrentDrawerItemForSettings();
-                        } else {
-                            // For other fragments, use the full auto-selection logic
-                            selectCurrentDrawerItem();
-                        }
-                    } catch (Exception e) {
-                        // Safety catch to prevent crashes
-                        Log.e(TAG, "Error in drawer auto-selection", e);
+            @Override
+            public void onDrawerOpened(@NonNull View drawerView) {
+                // Auto-select current item when drawer opens
+                try {
+                    Fragment currentFragment = mFragmentManager.getFragments().get(mFragmentManager.getFragments().size() - 1);
+                    if (currentFragment instanceof FragmentSettings) {
+                        // For settings fragment, use a simpler approach to avoid crashes
+                        selectCurrentDrawerItemForSettings();
+                    } else {
+                        // For other fragments, use the full auto-selection logic
+                        selectCurrentDrawerItem();
                     }
+                } catch (Exception e) {
+                    // Safety catch to prevent crashes
+                    AppLog.e(TAG, "Error in drawer auto-selection", e);
                 }
+            }
 
-                @Override
-                public void onDrawerClosed(@NonNull View drawerView) {
-                    // Not needed
-                }
+            @Override
+            public void onDrawerClosed(@NonNull View drawerView) {
+                // Not needed
+            }
 
-                @Override
-                public void onDrawerStateChanged(int newState) {
-                    // Not needed
-                }
-            });
+            @Override
+            public void onDrawerStateChanged(int newState) {
+                // Not needed
+            }
+        });
 
         mDrawerToggle.syncState();
 
@@ -474,6 +477,14 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
             f = new FragmentHistory();
         } else if (selectedMenuItem == R.id.nav_item_alarm) {
             f = new FragmentAlarm();
+        } else if (selectedMenuItem == R.id.nav_item_import) {
+            f = new FragmentImport();
+        } else if (selectedMenuItem == R.id.nav_item_near_me) {
+            f = new FragmentNearMe();
+        } else if (selectedMenuItem == R.id.nav_item_folders) {
+            f = new FragmentFolders();
+        } else if (selectedMenuItem == R.id.nav_item_search) {
+            f = new FragmentSearch();
         } else if (selectedMenuItem == R.id.nav_item_settings) {
             f = new FragmentSettings();
         }
@@ -607,7 +618,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         }
         sharedPref.edit().putBoolean(NOTIFICATION_PERMISSION_ASKED, true).apply();
 
-        Log.i(TAG, "Requesting the notification permission.");
+        AppLog.i(TAG, "Requesting the notification permission.");
         notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
     }
 
@@ -670,7 +681,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         ed.apply();
 
         if (BuildConfig.DEBUG) {
-            Log.d(TAG, "PAUSED");
+            AppLog.d(TAG, "PAUSED");
         }
 
         LocalBroadcastManager.getInstance(this).unregisterReceiver(broadcastReceiver);
@@ -724,9 +735,9 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
             }.execute();
         } else {
             final String searchTag = extras.getString(EXTRA_SEARCH_TAG);
-            Log.d("MAIN", "received search request for tag 1: " + searchTag);
+            AppLog.d("MAIN", "received search request for tag 1: " + searchTag);
             if (searchTag != null) {
-                Log.d("MAIN", "received search request for tag 2: " + searchTag);
+                AppLog.d("MAIN", "received search request for tag 2: " + searchTag);
                 Search(StationsFilter.SearchStyle.ByTagExact, searchTag);
             }
         }
@@ -737,7 +748,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         super.onResume();
 
         if (BuildConfig.DEBUG) {
-            Log.d(TAG, "RESUMED");
+            AppLog.d(TAG, "RESUMED");
         }
 
         setupBroadcastReceiver();
@@ -784,7 +795,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
             @Override
             public void onFocusChange(View v, boolean hasFocus) {
                 if (hasFocus) {
-                    Log.d(TAG, "SearchView has focus");
+                    AppLog.d(TAG, "SearchView has focus");
                     prevTabsVisibility = tabsView.getVisibility();
                     tabsView.setVisibility(View.GONE);
                     if (isRunningOnTV()) {
@@ -856,6 +867,14 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         } else if (selectedMenuItem == R.id.nav_item_alarm) {
             menuItemAddAlarm.setVisible(true);
             myToolbar.setTitle(R.string.nav_item_alarm);
+        } else if (selectedMenuItem == R.id.nav_item_import) {
+            myToolbar.setTitle(R.string.nav_item_import);
+        } else if (selectedMenuItem == R.id.nav_item_near_me) {
+            myToolbar.setTitle(R.string.nav_item_near_me);
+        } else if (selectedMenuItem == R.id.nav_item_folders) {
+            myToolbar.setTitle(R.string.nav_item_folders);
+        } else if (selectedMenuItem == R.id.nav_item_search) {
+            myToolbar.setTitle(R.string.nav_item_search);
         }
  /* settings fragment sets the toolbar title depending on the current preference screen
         else if (selectedMenuItem == R.id.nav_item_settings) {
@@ -883,7 +902,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
      * Writes the current favourites or history to the given document.
      */
     private void saveFavouritesToUri(Uri uri) {
-        Log.d(TAG, "Choosen save path: " + uri);
+        AppLog.d(TAG, "Choosen save path: " + uri);
         RadioDroidApp radioDroidApp = (RadioDroidApp) getApplication();
         FavouriteManager favouriteManager = radioDroidApp.getFavouriteManager();
         HistoryManager historyManager = radioDroidApp.getHistoryManager();
@@ -896,7 +915,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
                 historyManager.SaveM3UWriter(writer);
             }
         } catch (Exception e) {
-            Log.e(TAG, "Unable to write to file " + e);
+            AppLog.e(TAG, "Unable to write to file " + e);
         }
     }
 
@@ -904,7 +923,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
      * Reads the favourites from the given document.
      */
     private void loadFavouritesFromUri(Uri uri) {
-        Log.d(TAG, "Choosen load path: " + uri);
+        AppLog.d(TAG, "Choosen load path: " + uri);
         RadioDroidApp radioDroidApp = (RadioDroidApp) getApplication();
         FavouriteManager favouriteManager = radioDroidApp.getFavouriteManager();
         try {
@@ -921,19 +940,19 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
                         }
                     }
                 } catch (Exception e) {
-                    Log.e(TAG, "Unable to get display name from SAF Uri", e);
+                    AppLog.e(TAG, "Unable to get display name from SAF Uri", e);
                 }
             }
             favouriteManager.LoadM3USimple(reader, displayName);
         } catch (Exception e) {
-            Log.e(TAG, "Unable to load to file " + e);
+            AppLog.e(TAG, "Unable to load to file " + e);
         }
     }
 
     @Override
     public void onFileSelected(FileDialog dialog, File file) {
         try {
-            Log.i("MAIN", "save to " + file.getParent() + "/" + file.getName());
+            AppLog.i("MAIN", "save to " + file.getParent() + "/" + file.getName());
             RadioDroidApp radioDroidApp = (RadioDroidApp) getApplication();
             FavouriteManager favouriteManager = radioDroidApp.getFavouriteManager();
             HistoryManager historyManager = radioDroidApp.getHistoryManager();
@@ -948,7 +967,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
                 favouriteManager.LoadM3U(file.getParent(), file.getName());
             }
         } catch (Exception e) {
-            Log.e("MAIN", e.toString());
+            AppLog.e("MAIN", e.toString());
         }
     }
 
@@ -1001,7 +1020,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
                     storagePermissionLauncher.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE);
                 }
             } catch (Exception e) {
-                Log.e("MAIN", e.toString());
+                AppLog.e("MAIN", e.toString());
             }
 
             return true;
@@ -1014,7 +1033,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
                     storagePermissionLauncher.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE);
                 }
             } catch (Exception e) {
-                Log.e("MAIN", e.toString());
+                AppLog.e("MAIN", e.toString());
             }
             return true;
         } else if (itemId == R.id.action_set_sleep_timer) {
@@ -1158,7 +1177,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
     }
 
     public void Search(StationsFilter.SearchStyle searchStyle, String query) {
-        Log.d("MAIN", "Search() searchstyle=" + searchStyle + " query=" + query);
+        AppLog.d("MAIN", "Search() searchstyle=" + searchStyle + " query=" + query);
         Fragment currentFragment = mFragmentManager.getFragments().get(mFragmentManager.getFragments().size() - 1);
         if (currentFragment instanceof FragmentTabs) {
             ((FragmentTabs) currentFragment).Search(searchStyle, query);
@@ -1182,7 +1201,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
     }
 
     public void SearchStations(@NonNull String query) {
-        Log.d("MAIN", "SearchStations() " + query);
+        AppLog.d("MAIN", "SearchStations() " + query);
         Fragment currentFragment = mFragmentManager.getFragments().get(mFragmentManager.getFragments().size() - 1);
         if (currentFragment instanceof IFragmentSearchable) {
             ((IFragmentSearchable) currentFragment).Search(StationsFilter.SearchStyle.ByName, query);
@@ -1271,7 +1290,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
                             }
                             break;
                         default:
-                            Log.e(TAG, String.format("broadcastReceiver unexpected PlayerType '%s'", playerType));
+                            AppLog.e(TAG, String.format("broadcastReceiver unexpected PlayerType '%s'", playerType));
                     }
                 } else if (intent.getAction().equals(PlayerService.PLAYER_SERVICE_STATE_CHANGE)) {
                     if (PlayerServiceUtil.isPlaying()) {
@@ -1311,19 +1330,19 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
     }
     
     public void focusSearchView(boolean tvOnly) {
-        Log.d(TAG, "focusSearchView called, mSearchView=" + (mSearchView != null) + ", isTV=" + isRunningOnTV() + ", menuItemSearch=" + (menuItemSearch != null) + ", tvOnly=" + tvOnly);
+        AppLog.d(TAG, "focusSearchView called, mSearchView=" + (mSearchView != null) + ", isTV=" + isRunningOnTV() + ", menuItemSearch=" + (menuItemSearch != null) + ", tvOnly=" + tvOnly);
         
         if (mSearchView != null && (!tvOnly || isRunningOnTV())) {
-            Log.d(TAG, "Attempting to focus search view" + (tvOnly ? " on TV" : ""));
+            AppLog.d(TAG, "Attempting to focus search view" + (tvOnly ? " on TV" : ""));
             
             // Ensure search menu item is visible and expand its action view
             if (menuItemSearch != null) {
-                Log.d(TAG, "Making search menu item visible and expanding action view");
+                AppLog.d(TAG, "Making search menu item visible and expanding action view");
                 menuItemSearch.setVisible(true);
                 
                 // Expand the action view to show the search field
                 boolean expanded = menuItemSearch.expandActionView();
-                Log.d(TAG, "Search menu item expansion result: " + expanded);
+                AppLog.d(TAG, "Search menu item expansion result: " + expanded);
                 
                 if (expanded) {
                     // Configure the search view after expansion
@@ -1332,23 +1351,23 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
                     
                     // Focus the search view
                     boolean focused = mSearchView.requestFocus();
-                    Log.d(TAG, "Search view focus result: " + focused);
+                    AppLog.d(TAG, "Search view focus result: " + focused);
                     
                     // Show keyboard - try a delayed approach for better compatibility
                     mSearchView.post(() -> {
                         showSoftKeyboard(mSearchView);
-                        Log.d(TAG, "Delayed keyboard show attempt completed");
+                        AppLog.d(TAG, "Delayed keyboard show attempt completed");
                     });
                     
-                    Log.d(TAG, "Search view setup completed");
+                    AppLog.d(TAG, "Search view setup completed");
                 } else {
-                    Log.d(TAG, "Failed to expand search action view");
+                    AppLog.d(TAG, "Failed to expand search action view");
                 }
             } else {
-                Log.d(TAG, "menuItemSearch is null");
+                AppLog.d(TAG, "menuItemSearch is null");
             }
         } else {
-            Log.d(TAG, "Cannot focus search view - mSearchView=" + (mSearchView != null) + ", isTV=" + isRunningOnTV() + ", tvOnly=" + tvOnly);
+            AppLog.d(TAG, "Cannot focus search view - mSearchView=" + (mSearchView != null) + ", isTV=" + isRunningOnTV() + ", tvOnly=" + tvOnly);
         }
     }
 
@@ -1543,7 +1562,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
                 // Use a simpler approach to focus the last item (settings)
                 focusLastNavigationItem();
             } catch (Exception e) {
-                Log.e(TAG, "Error focusing settings in drawer", e);
+                AppLog.e(TAG, "Error focusing settings in drawer", e);
             }
         }
     }

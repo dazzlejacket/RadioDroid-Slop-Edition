@@ -2,6 +2,10 @@ package net.programmierecke.radiodroid2.station;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+import java.util.UUID;
+
+import androidx.annotation.Nullable;
 
 import android.content.Context;
 import android.os.Parcel;
@@ -14,7 +18,7 @@ import android.graphics.drawable.Drawable;
 import android.graphics.drawable.Icon;
 import android.os.Build;
 import android.text.TextUtils;
-import android.util.Log;
+import net.programmierecke.radiodroid2.logging.AppLog;
 
 import net.programmierecke.radiodroid2.utils.ImageLoader;
 
@@ -71,6 +75,12 @@ public class DataRadioStation implements Parcelable {
 	public boolean hasGeoInfo = false;
 
 	public String playableUrl;
+
+	/**
+	 * True when the station was imported into the app instead of coming from
+	 * the radio browser.
+	 */
+	private boolean imported = false;
 
 	public StationSaveManager queue;
 
@@ -220,17 +230,20 @@ public class DataRadioStation implements Parcelable {
 							if (anObject.has("DeletedOnServer")){
 								aStation.DeletedOnServer = anObject.getInt("DeletedOnServer") != 0;
 							}
+							if (anObject.has("imported")) {
+								aStation.imported = "1".equals(anObject.getString("imported"));
+							}
 
 							aStation.fixStationFields(anObject);
 
 							aList.add(aStation);
 						}catch(Exception e){
-							Log.e(TAG, "DecodeJson() #2 "+e);
+							AppLog.e(TAG, "DecodeJson() #2 "+e);
 						}
 					}
 
 				} catch (JSONException e) {
-					Log.e(TAG, "DecodeJson() #1 "+e);
+					AppLog.e(TAG, "DecodeJson() #1 "+e);
 				}
 			}
 		}
@@ -289,12 +302,15 @@ public class DataRadioStation implements Parcelable {
 					if (anObject.has("DeletedOnServer")){
 						aStation.DeletedOnServer = anObject.getInt("DeletedOnServer") != 0;
 					}
+					if (anObject.has("imported")) {
+						aStation.imported = "1".equals(anObject.getString("imported"));
+					}
 
 					aStation.fixStationFields(anObject);
 
 					return aStation;
 				} catch (JSONException e) {
-					Log.e(TAG, "DecodeJsonSingle() "+e);
+					AppLog.e(TAG, "DecodeJsonSingle() "+e);
 				}
 			}
 		}
@@ -331,9 +347,12 @@ public class DataRadioStation implements Parcelable {
 			obj.put("codec",Codec);
 			obj.put("lastcheckok",Working ? "1" : "0");
 			obj.put("DeletedOnServer",DeletedOnServer ? "1" : "0");
+			if (imported) {
+				obj.put("imported", "1");
+			}
 			return obj;
 		} catch (JSONException e) {
-			Log.e(TAG, "toJson() "+e);
+			AppLog.e(TAG, "toJson() "+e);
 		}
 
 		return null;
@@ -341,6 +360,13 @@ public class DataRadioStation implements Parcelable {
 
 	public boolean refresh(final OkHttpClient httpClient, final Context context) {
 		boolean success = false;
+
+		if (imported) {
+			// An imported station is not known by the radio browser, so there
+			// is nothing to refresh. Its address is the one of the playlist.
+			return true;
+		}
+
 		DataRadioStation refreshedStation = (!TextUtils.isEmpty(StationUuid) ? Utils.getStationByUuid(httpClient, context, StationUuid) : Utils.getStationById(httpClient, context, StationId));
 
 		if (refreshedStation != null && refreshedStation.hasValidUuid()) {
@@ -355,6 +381,53 @@ public class DataRadioStation implements Parcelable {
 
 	public boolean hasValidUuid() {
 		return !TextUtils.isEmpty(StationUuid);
+	}
+
+	/**
+	 * True when the station was imported into the app.
+	 *
+	 * <p>An imported station is not known by the radio browser, so its
+	 * address can not be looked up there and it can not be refreshed. It
+	 * always plays with the address that came with the playlist.</p>
+	 */
+	public boolean isImported() {
+		if (imported) {
+			return true;
+		}
+
+		// The uuid of an imported station is built from its address, so a
+		// station that comes back from the local database is recognised as
+		// well, even though the flag was not stored with it.
+		String derived = deriveImportedUuid(StreamUrl);
+		return !derived.isEmpty() && derived.equals(StationUuid);
+	}
+
+	/**
+	 * Marks the station as one that was imported into the app.
+	 */
+	public void setImported(boolean imported) {
+		this.imported = imported;
+	}
+
+	/**
+	 * The uuid that a station gets when it is imported into the app.
+	 *
+	 * <p>The uuid is built from the address of the stream, so the same
+	 * station that is imported twice is not added twice.</p>
+	 *
+	 * @param streamUrl the address of the stream.
+	 * @return the uuid of the imported station, or an empty string when there
+	 *         is no address.
+	 */
+	public static String deriveImportedUuid(@Nullable String streamUrl) {
+		if (streamUrl == null) {
+			return "";
+		}
+		String key = streamUrl.trim().toLowerCase(Locale.US);
+		if (key.isEmpty()) {
+			return "";
+		}
+		return UUID.nameUUIDFromBytes(("radiodroid-import:" + key).getBytes()).toString();
 	}
 
 	public void copyPropertiesFrom(DataRadioStation station) {
@@ -407,6 +480,7 @@ public class DataRadioStation implements Parcelable {
 		dest.writeByte(this.Hls ? (byte) 1 : (byte) 0);
 		dest.writeString(this.playableUrl);
 		dest.writeString(this.StationId);
+		dest.writeByte(this.imported ? (byte) 1 : (byte) 0);
 	}
 
 	protected DataRadioStation(Parcel in) {
@@ -430,6 +504,7 @@ public class DataRadioStation implements Parcelable {
 		this.Hls = in.readByte() != 0;
 		this.playableUrl = in.readString();
 		this.StationId = in.readString();
+		this.imported = in.readByte() != 0;
 	}
 
 	public static final Parcelable.Creator<DataRadioStation> CREATOR = new Parcelable.Creator<DataRadioStation>() {

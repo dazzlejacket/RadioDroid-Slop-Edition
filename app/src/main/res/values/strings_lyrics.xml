@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- The lyrics of the track that is playing -->
+
+    <string name="lyrics_title">Lyrics</string>
+    <string name="lyrics_loading">Looking up the lyrics...</string>
+    <string name="lyrics_not_found">No lyrics were found for this track</string>
+    <string name="lyrics_instrumental">This track is instrumental.</string>
+    <string name="lyrics_action">Show the lyrics of the current track</string>
+
+</resources>

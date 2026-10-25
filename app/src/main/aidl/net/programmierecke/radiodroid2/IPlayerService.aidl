@@ -14,6 +14,8 @@ void SetStation(in DataRadioStation station);
 void Play(boolean isAlarm);
 void Pause(in PauseReason pauseReason);
 void Resume();
+void Reconnect();
+boolean isReconnectPossible();
 void Stop();
 void SkipToNext();
 void SkipToPrevious();

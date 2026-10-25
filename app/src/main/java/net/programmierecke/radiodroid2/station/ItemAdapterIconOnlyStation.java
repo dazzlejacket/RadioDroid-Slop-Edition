@@ -1,7 +1,7 @@
 package net.programmierecke.radiodroid2.station;
 
 import android.content.SharedPreferences;
-import android.util.Log;
+import net.programmierecke.radiodroid2.logging.AppLog;
 import android.util.TypedValue;
 import android.view.ContextMenu;
 import android.view.LayoutInflater;

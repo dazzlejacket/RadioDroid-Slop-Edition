@@ -17,10 +17,12 @@ import com.bumptech.glide.load.model.GlideUrl;
 
 import net.programmierecke.radiodroid2.alarm.RadioAlarmManager;
 import net.programmierecke.radiodroid2.history.TrackHistoryRepository;
+import net.programmierecke.radiodroid2.logging.AppLog;
 import net.programmierecke.radiodroid2.players.mpd.MPDClient;
 import net.programmierecke.radiodroid2.station.live.metadata.TrackMetadataSearcher;
 import net.programmierecke.radiodroid2.proxy.ProxySettings;
 import net.programmierecke.radiodroid2.recording.RecordingsManager;
+import net.programmierecke.radiodroid2.utils.AppEqualizer;
 import net.programmierecke.radiodroid2.utils.TvChannelManager;
 
 import java.io.File;
@@ -82,6 +84,10 @@ public class RadioDroidApp extends Application {
     public void onCreate() {
         super.onCreate();
 
+        // The log is prepared first, so the lines of the start of the app
+        // are in it as well.
+        AppLog.init(this);
+
         // The theme of the app follows the setting of the system, unless the
         // user has chosen a theme of his own. It has to be set before the
         // first activity is created, so that the app starts in the right
@@ -93,6 +99,10 @@ public class RadioDroidApp extends Application {
         connectionPool = new ConnectionPool();
 
         rebuildHttpClient();
+
+        // The equalizer belongs to the app, so it is put back into the state
+        // the user chose as soon as the app starts.
+        AppEqualizer.getInstance().applyStoredState(this);
 
         // Configure Glide with custom OkHttp client
         Glide.get(this).getRegistry().replace(GlideUrl.class, java.io.InputStream.class, new OkHttpUrlLoader.Factory(newHttpClientForGlide()));

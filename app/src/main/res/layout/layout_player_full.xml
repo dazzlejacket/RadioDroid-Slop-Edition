@@ -69,10 +69,27 @@
                 android:autoSizeMaxTextSize="30sp"
                 android:autoSizeMinTextSize="14sp"
                 android:autoSizeTextType="uniform"
-                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/buttonLyrics"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 tools:text="Info" />
+
+            <!-- Shows the lyrics of the track that is playing. It is only
+                 visible when the station reported a track title. -->
+            <ImageButton
+                android:id="@+id/buttonLyrics"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/lyrics_action"
+                android:padding="8dp"
+                android:scaleType="fitCenter"
+                android:visibility="gone"
+                app:layout_constraintBottom_toBottomOf="@+id/textViewGeneralInfo"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/textViewGeneralInfo"
+                app:srcCompat="@drawable/ic_list_24dp"
+                app:tint="?attr/colorAccent" />
 
             <androidx.viewpager.widget.ViewPager
                 android:id="@+id/pagerArtAndInfo"

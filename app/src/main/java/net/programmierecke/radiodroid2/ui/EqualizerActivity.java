@@ -23,6 +23,7 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
 import net.programmierecke.radiodroid2.R;
+import net.programmierecke.radiodroid2.utils.AppEqualizer;
 import net.programmierecke.radiodroid2.utils.EqualizerBandLevels;
 
 import java.util.ArrayList;
@@ -43,13 +44,16 @@ import java.util.List;
  */
 public class EqualizerActivity extends AppCompatActivity {
 
-    /** The session id 0 attaches the effect to the global output mix. */
-    private static final int GLOBAL_SESSION = 0;
+    private static final String TAG = "EqualizerActivity";
 
-    private static final String PREF_ENABLED = "settings_equalizer_enabled";
-    private static final String PREF_LEVELS = "settings_equalizer_levels";
+    /**
+     * The equalizer of the app.
+     *
+     * <p>The effect belongs to the app and not to the screen, so that it stays
+     * in place when the screen is closed.</p>
+     */
+    private AppEqualizer appEqualizer;
 
-    private Equalizer equalizer;
     private final List<SeekBar> bandSliders = new ArrayList<>();
 
     private int minLevel = -1500;
@@ -59,15 +63,15 @@ public class EqualizerActivity extends AppCompatActivity {
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        Equalizer probe = createEqualizer();
-        if (probe == null) {
+        appEqualizer = AppEqualizer.getInstance();
+
+        if (!appEqualizer.isSupported() || appEqualizer.attach() == null) {
             Toast.makeText(this, R.string.error_no_equalizer_found, Toast.LENGTH_LONG).show();
             finish();
             return;
         }
-        this.equalizer = probe;
 
-        int[] range = readBandLevelRange();
+        int[] range = appEqualizer.readBandLevelRange();
         this.minLevel = range[0];
         this.maxLevel = range[1];
 
@@ -78,34 +82,9 @@ public class EqualizerActivity extends AppCompatActivity {
 
     @Override
     protected void onDestroy() {
-        if (equalizer != null) {
-            try {
-                equalizer.release();
-            } catch (Exception e) {
-                // Releasing an effect that is already gone must not crash.
-            }
-            equalizer = null;
-        }
+        // The effect is not released here: it belongs to the app, so the
+        // equalizer keeps working when the screen is closed.
         super.onDestroy();
-    }
-
-    /**
-     * Creates the equalizer effect.
-     *
-     * @return the effect, or {@code null} when the device has none.
-     */
-    @Nullable
-    private Equalizer createEqualizer() {
-        try {
-            Equalizer effect = new Equalizer(0, GLOBAL_SESSION);
-            if (effect.getNumberOfBands() <= 0) {
-                effect.release();
-                return null;
-            }
-            return effect;
-        } catch (Exception e) {
-            return null;
-        }
     }
 
     /**
@@ -116,61 +95,33 @@ public class EqualizerActivity extends AppCompatActivity {
      * every device and the effect itself is the thing that matters.</p>
      */
     public static boolean isDeviceSupported() {
-        Equalizer effect = null;
-        try {
-            effect = new Equalizer(0, GLOBAL_SESSION);
-            return effect.getNumberOfBands() > 0;
-        } catch (Exception e) {
-            return false;
-        } finally {
-            if (effect != null) {
-                try {
-                    effect.release();
-                } catch (Exception e) {
-                    // Releasing an effect that is already gone is harmless.
-                }
-            }
-        }
+        return AppEqualizer.getInstance().isSupported();
     }
 
     /** The level range of the device as {min, max}. */
     @NonNull
     private int[] readBandLevelRange() {
-        if (equalizer == null) {
+        if (appEqualizer == null) {
             return new int[]{-1500, 1500};
         }
-        try {
-            short[] range = equalizer.getBandLevelRange();
-            if (range != null && range.length == 2 && range[0] <= range[1]) {
-                return new int[]{range[0], range[1]};
-            }
-        } catch (Exception e) {
-            // Fall through to the default range.
-        }
-        return new int[]{-1500, 1500};
+        return appEqualizer.readBandLevelRange();
     }
 
     /** The number of bands the device offers. */
     private int getBandCount() {
-        if (equalizer == null) {
+        if (appEqualizer == null) {
             return 0;
         }
-        try {
-            return equalizer.getNumberOfBands();
-        } catch (Exception e) {
-            return 0;
-        }
+        return appEqualizer.getBandCount();
     }
 
     /** The centre frequency of a band, or an empty string. */
     @NonNull
     private String getBandLabel(int band) {
-        try {
-            int millibel = equalizer.getCenterFreq((short) band) / 100;
-            return millibel > 0 ? millibel + " Hz" : "";
-        } catch (Exception e) {
+        if (appEqualizer == null) {
             return "";
         }
+        return appEqualizer.getBandLabel(band);
     }
 
     @NonNull
@@ -252,21 +203,16 @@ public class EqualizerActivity extends AppCompatActivity {
 
     /** Writes the band levels of the device into the sliders. */
     private void applyStoredLevels() {
-        if (equalizer == null) {
+        if (appEqualizer == null) {
             return;
         }
         int bandCount = getBandCount();
-        int[] stored = EqualizerBandLevels.decode(
-                getSharedPreferences(PREFS_NAME, MODE_PRIVATE).getString(PREF_LEVELS, null));
+        int[] stored = appEqualizer.getStoredLevels(this);
         int[] levels = EqualizerBandLevels.fitToBands(stored, bandCount, minLevel, maxLevel);
 
         for (int band = 0; band < bandCount; band++) {
             int level = levels[band];
-            try {
-                equalizer.setBandLevel((short) band, (short) level);
-            } catch (Exception e) {
-                // A band the device refuses is simply left alone.
-            }
+            appEqualizer.setBandLevel(band, level);
             if (band < bandSliders.size()) {
                 bandSliders.get(band).setProgress(
                         EqualizerBandLevels.toPercent(level, minLevel, maxLevel));
@@ -276,56 +222,41 @@ public class EqualizerActivity extends AppCompatActivity {
 
     /** Applies the enabled state to the device. */
     private void applyEnabledState() {
-        if (equalizer == null) {
+        if (appEqualizer == null) {
             return;
         }
-        try {
-            equalizer.setEnabled(isEqualizerEnabled());
-        } catch (Exception e) {
-            // Some devices refuse to toggle the effect while it is attached.
-        }
+        appEqualizer.setEnabled(this, isEqualizerEnabled());
     }
 
     private void applyBandLevel(int band, int level) {
-        if (equalizer == null) {
+        if (appEqualizer == null) {
             return;
         }
-        try {
-            equalizer.setBandLevel((short) band, (short) level);
-        } catch (Exception e) {
-            // Ignore a band the device refuses.
-        }
+        appEqualizer.setBandLevel(band, level);
     }
 
     /** Stores the current band levels in the preferences. */
     private void saveCurrentLevels() {
-        if (equalizer == null) {
+        if (appEqualizer == null) {
             return;
         }
         int bandCount = getBandCount();
         int[] levels = new int[bandCount];
         for (int band = 0; band < bandCount; band++) {
-            try {
-                levels[band] = equalizer.getBandLevel((short) band);
-            } catch (Exception e) {
-                levels[band] = 0;
-            }
+            levels[band] = appEqualizer.getBandLevel(band);
         }
-        getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit()
-                .putString(PREF_LEVELS, EqualizerBandLevels.encode(levels))
-                .apply();
+        // The levels are stored by the equalizer of the app, so that they
+        // are put back on the device the next time the app starts.
+        appEqualizer.setLevels(this, levels);
     }
 
     private boolean isEqualizerEnabled() {
-        return getSharedPreferences(PREFS_NAME, MODE_PRIVATE).getBoolean(PREF_ENABLED, false);
+        return appEqualizer != null && appEqualizer.isEnabled(this);
     }
 
     private void setEqualizerEnabled(boolean enabled) {
-        getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit()
-                .putBoolean(PREF_ENABLED, enabled)
-                .apply();
+        if (appEqualizer != null) {
+            appEqualizer.setEnabled(this, enabled);
+        }
     }
-
-    /** The name of the preferences file the equalizer stores its state in. */
-    private static final String PREFS_NAME = "radiodroid_equalizer";
 }

@@ -6,7 +6,7 @@ import android.net.Network;
 import android.net.NetworkCapabilities;
 import android.net.NetworkRequest;
 import android.os.Build;
-import android.util.Log;
+import net.programmierecke.radiodroid2.logging.AppLog;
 
 /**
  * Replaces the deprecated {@link ConnectivityManager#CONNECTIVITY_ACTION}
@@ -42,14 +42,14 @@ public class NetworkMonitor {
         connectivityManager = (ConnectivityManager) context.getApplicationContext()
                 .getSystemService(Context.CONNECTIVITY_SERVICE);
         if (connectivityManager == null) {
-            Log.w(TAG, "No connectivity manager, cannot watch the network.");
+            AppLog.w(TAG, "No connectivity manager, cannot watch the network.");
             return;
         }
 
         networkCallback = new ConnectivityManager.NetworkCallback() {
             @Override
             public void onAvailable(Network network) {
-                Log.i(TAG, "Network available, resuming.");
+                AppLog.i(TAG, "Network available, resuming.");
                 callback.onNetworkAvailable();
             }
         };
@@ -67,7 +67,7 @@ public class NetworkMonitor {
         } catch (RuntimeException e) {
             // registerDefaultNetworkCallback throws when too many callbacks are
             // registered for the process. Do not crash the playback for it.
-            Log.w(TAG, "Could not register the network callback: " + e.getMessage());
+            AppLog.w(TAG, "Could not register the network callback: " + e.getMessage());
             networkCallback = null;
         }
     }
@@ -87,7 +87,7 @@ public class NetworkMonitor {
                 connectivityManager.unregisterNetworkCallback(networkCallback);
             }
         } catch (RuntimeException e) {
-            Log.w(TAG, "Could not unregister the network callback: " + e.getMessage());
+            AppLog.w(TAG, "Could not unregister the network callback: " + e.getMessage());
         } finally {
             registered = false;
             networkCallback = null;

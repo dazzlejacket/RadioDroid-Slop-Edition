@@ -1,27 +1,38 @@
 package net.programmierecke.radiodroid2;
 
+import android.app.AlertDialog;
 import android.app.UiModeManager;
 import android.content.Context;
 import android.content.Intent;
-import android.net.Uri;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.media.audiofx.AudioEffect;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import net.programmierecke.radiodroid2.logging.AppLog;
+import android.widget.EditText;
+import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.widget.Toolbar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.FragmentTransaction;
+import androidx.core.content.FileProvider;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.Preference.OnPreferenceClickListener;
 import androidx.preference.PreferenceScreen;
+import androidx.preference.ListPreference;
+
+import java.io.File;
+import java.util.List;
 
 import android.os.PowerManager;
 import android.provider.Settings;
-import android.util.Log;
 import android.widget.Toast;
 
 import com.mikepenz.iconics.typeface.library.community.material.CommunityMaterial;
@@ -30,14 +41,22 @@ import com.bytehamster.lib.preferencesearch.SearchConfiguration;
 import com.bytehamster.lib.preferencesearch.SearchPreference;
 
 import net.programmierecke.radiodroid2.interfaces.IApplicationSelected;
+import net.programmierecke.radiodroid2.logging.LogEntry;
+import net.programmierecke.radiodroid2.logging.LogSharer;
+import net.programmierecke.radiodroid2.logging.LogViewerFragment;
 import net.programmierecke.radiodroid2.proxy.ProxySettingsDialog;
 import net.programmierecke.radiodroid2.ui.EqualizerActivity;
+import net.programmierecke.radiodroid2.station.live.metadata.lastfm.LfmApiClient;
+import net.programmierecke.radiodroid2.station.live.metadata.lastfm.LfmSettings;
 import net.programmierecke.radiodroid2.updater.UpdateChecker;
+import net.programmierecke.radiodroid2.updater.UpdateDownloader;
 import net.programmierecke.radiodroid2.updater.UpdateInfo;
 import net.programmierecke.radiodroid2.webdav.WebDavBackupManager;
 import net.programmierecke.radiodroid2.webdav.WebDavException;
 import net.programmierecke.radiodroid2.webdav.WebDavSettings;
 import net.programmierecke.radiodroid2.webdav.WebDavSettingsStore;
+
+import okhttp3.OkHttpClient;
 
 import static net.programmierecke.radiodroid2.ActivityMain.FRAGMENT_FROM_BACKSTACK;
 
@@ -85,6 +104,7 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
         findPreference("pref_category_recordings").setIcon(Utils.IconicsIcon(getContext(), CommunityMaterial.Icon2.cmd_record_rec));
         findPreference("pref_category_mpd").setIcon(Utils.IconicsIcon(getContext(), CommunityMaterial.Icon2.cmd_speaker_wireless));
         findPreference("pref_category_other").setIcon(Utils.IconicsIcon(getContext(), CommunityMaterial.Icon2.cmd_information_outline));
+        findPreference("pref_category_diagnostics").setIcon(Utils.IconicsIcon(getContext(), CommunityMaterial.Icon2.cmd_ladybug));
     }
 
     private void refreshToolbar() {
@@ -209,6 +229,8 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
                     return true;
                 }
             });
+        } else if (s.equals("pref_category_lastfm")) {
+            setupLastFmPreferences();
         } else if (s.equals("pref_category_connectivity")) {
             //final ListPreference servers = (ListPreference) findPreference("radiobrowser_server");
             //updateDnsList(servers);
@@ -301,6 +323,8 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
               // findPreference("theme_name").setVisible(false);
               findPreference("bottom_navigation").setVisible(false);
           }
+        } else if (s.equals("pref_category_diagnostics")) {
+            setupDiagnosticsPreferences();
         }
 
         Preference batPref = getPreferenceScreen().findPreference(getString(R.string.key_ignore_battery_optimization));
@@ -319,9 +343,177 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
         }
     }
 
+    /**
+     * Wires the entries of the diagnostics category.
+     *
+     * <p>The log is kept on the phone, so a problem with the playback can be
+     * looked at without a computer with a cable attached.</p>
+     */
+    private void setupDiagnosticsPreferences() {
+        findPreference("show_log").setOnPreferenceClickListener(preference -> {
+            ActivityMain activity = (ActivityMain) getActivity();
+            if (activity == null) {
+                return false;
+            }
+            activity.getToolbar().setTitle(R.string.log_screen_title);
+            LogViewerFragment f = new LogViewerFragment();
+            FragmentTransaction fragmentTransaction = getFragmentManager().beginTransaction();
+            fragmentTransaction.replace(R.id.containerView, f)
+                    .addToBackStack(String.valueOf(FRAGMENT_FROM_BACKSTACK)).commit();
+            return false;
+        });
+
+        ListPreference logLevel = findPreference(AppLog.PREF_KEY_LOG_LEVEL);
+        if (logLevel != null) {
+            logLevel.setOnPreferenceChangeListener((preference, newValue) -> {
+                AppLog.applySetting(newValue instanceof String ? (String) newValue : null);
+                return true;
+            });
+        }
+
+        findPreference("clear_log").setOnPreferenceClickListener(preference -> {
+            AppLog.clear();
+            Toast.makeText(getContext(), R.string.log_cleared, Toast.LENGTH_SHORT).show();
+            return false;
+        });
+
+        findPreference("share_log").setOnPreferenceClickListener(preference -> {
+            Context context = getContext();
+            if (context == null) {
+                return false;
+            }
+            List<LogEntry> entries = AppLog.getEntries();
+            if (entries.isEmpty() || !LogSharer.share(context, entries)) {
+                Toast.makeText(context, R.string.log_nothing_to_share, Toast.LENGTH_SHORT).show();
+            }
+            return false;
+        });
+    }
+
     private boolean isRunningOnTV() {
         UiModeManager uiModeManager = (UiModeManager) getSystemService();
         return uiModeManager.getCurrentModeType() == Configuration.UI_MODE_TYPE_TELEVISION;
+    }
+
+    /**
+     * Wires the login and the logout of the Last.fm account.
+     *
+     * <p>The password is asked for in a dialog and is only used for the login
+     * call. It is never written into the preferences.</p>
+     */
+    private void setupLastFmPreferences() {
+        final Context context = getContext();
+        if (context == null) {
+            return;
+        }
+
+        findPreference("lastfm_login").setOnPreferenceClickListener(preference -> {
+            if (!LfmSettings.hasApiKey(context)) {
+                Toast.makeText(context, R.string.lastfm_login_no_api_key, Toast.LENGTH_LONG).show();
+                return true;
+            }
+
+            String username = LfmSettings.getUsername(context);
+            if (username.isEmpty()) {
+                Toast.makeText(context, R.string.settings_lastfm_username_summary, Toast.LENGTH_LONG).show();
+                return true;
+            }
+
+            askForLastFmPassword(username);
+            return true;
+        });
+
+        findPreference("lastfm_logout").setOnPreferenceClickListener(preference -> {
+            LfmSettings.setSessionKey(context, null);
+            Toast.makeText(context, R.string.lastfm_logged_out, Toast.LENGTH_SHORT).show();
+            updateLastFmSummaries();
+            return true;
+        });
+
+        updateLastFmSummaries();
+    }
+
+    /** Shows whether a session is stored, so the user can see the state. */
+    private void updateLastFmSummaries() {
+        Context context = getContext();
+        if (context == null) {
+            return;
+        }
+
+        Preference login = findPreference("lastfm_login");
+        Preference logout = findPreference("lastfm_logout");
+        if (login == null || logout == null) {
+            return;
+        }
+
+        boolean hasSession = !LfmSettings.getSessionKey(context).isEmpty();
+        logout.setVisible(hasSession);
+        login.setSummary(hasSession
+                ? getString(R.string.lastfm_logged_in_as, LfmSettings.getUsername(context))
+                : getString(R.string.lastfm_not_logged_in));
+    }
+
+    /** Asks for the password and performs the login in the background. */
+    private void askForLastFmPassword(final String username) {
+        final Context context = getContext();
+        if (context == null) {
+            return;
+        }
+
+        final EditText input = new EditText(context);
+        input.setHint(R.string.lastfm_login_password);
+        input.setSingleLine(true);
+        input.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
+
+        new AlertDialog.Builder(context)
+                .setTitle(R.string.lastfm_login_title)
+                .setMessage(getString(R.string.lastfm_login_message, username))
+                .setView(input)
+                .setCancelable(true)
+                .setPositiveButton(R.string.yes, (dialog, which) ->
+                        performLastFmLogin(username, input.getText().toString()))
+                .setNegativeButton(R.string.no, null)
+                .show();
+    }
+
+    /**
+     * Performs the login on a background thread.
+     *
+     * <p>The session key that comes back is stored, the password is dropped
+     * right away.</p>
+     */
+    private void performLastFmLogin(final String username, final String password) {
+        final Context context = getContext();
+        if (context == null) {
+            return;
+        }
+
+        new Thread(() -> {
+            String sessionKey = null;
+            try {
+                OkHttpClient httpClient = ((RadioDroidApp) context.getApplicationContext()).getHttpClient();
+                LfmApiClient client = new LfmApiClient(httpClient,
+                        LfmSettings.getApiKey(context), LfmSettings.getApiSecret(context));
+                sessionKey = client.getMobileSession(username, password);
+            } catch (Exception e) {
+                AppLog.w("FragmentSettings", "The Last.fm login failed: " + e.getMessage());
+            }
+
+            final String key = sessionKey;
+            new Handler(Looper.getMainLooper()).post(() -> {
+                Context current = getContext();
+                if (current == null) {
+                    return;
+                }
+                if (key == null || key.isEmpty()) {
+                    Toast.makeText(current, R.string.lastfm_login_failed, Toast.LENGTH_LONG).show();
+                    return;
+                }
+                LfmSettings.setSessionKey(current, key);
+                Toast.makeText(current, R.string.lastfm_login_success, Toast.LENGTH_SHORT).show();
+                updateLastFmSummaries();
+            });
+        }).start();
     }
 
     /** A WebDAV action that runs on a background thread. */
@@ -387,24 +579,106 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
         final int versionCode = BuildConfig.VERSION_CODE;
 
         new Thread(() -> {
+            UpdateInfo update = null;
             String message;
             try {
                 RadioDroidApp app = (RadioDroidApp) context.getApplicationContext();
                 UpdateChecker checker = new UpdateChecker(app.getHttpClient(), manifestUrl);
-                UpdateInfo update = checker.check(versionCode);
+                update = checker.check(versionCode);
                 message = update == null
                         ? getString(R.string.settings_update_none)
                         : getString(R.string.settings_update_available, update.versionName);
             } catch (Exception e) {
                 message = getString(R.string.settings_update_failed);
             }
+            final UpdateInfo found = update;
             final String result = message;
             new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
-                if (isAdded()) {
-                    Toast.makeText(context, result, Toast.LENGTH_LONG).show();
+                if (!isAdded()) {
+                    return;
                 }
+                if (found == null) {
+                    Toast.makeText(context, result, Toast.LENGTH_LONG).show();
+                    return;
+                }
+                // An update was found, so the user can download it and let
+                // the system install it.
+                askToInstallUpdate(found);
             });
         }, "RadioDroidUpdateCheck").start();
+    }
+
+    /**
+     * Asks the user whether the update should be downloaded and installed.
+     */
+    private void askToInstallUpdate(final UpdateInfo update) {
+        final Context context = getContext();
+        if (context == null) {
+            return;
+        }
+
+        String message = update.releaseNotes == null || update.releaseNotes.trim().isEmpty()
+                ? getString(R.string.settings_update_available, update.versionName)
+                : getString(R.string.settings_update_available, update.versionName)
+                + "\n\n" + update.releaseNotes.trim();
+
+        new AlertDialog.Builder(context)
+                .setTitle(R.string.settings_update_available_title)
+                .setMessage(message)
+                .setCancelable(true)
+                .setPositiveButton(R.string.settings_update_install, (dialog, which) -> downloadAndInstallUpdate(update))
+                .setNegativeButton(R.string.no, null)
+                .show();
+    }
+
+    /**
+     * Downloads the update and hands it to the system for the installation.
+     */
+    private void downloadAndInstallUpdate(final UpdateInfo update) {
+        final Context context = getContext();
+        if (context == null) {
+            return;
+        }
+
+        Toast.makeText(context, R.string.settings_update_downloading, Toast.LENGTH_SHORT).show();
+
+        new Thread(() -> {
+            RadioDroidApp app = (RadioDroidApp) context.getApplicationContext();
+            UpdateDownloader downloader = new UpdateDownloader(app.getHttpClient());
+            final File file = downloader.download(context, update);
+
+            new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
+                if (!isAdded()) {
+                    return;
+                }
+                if (file == null) {
+                    Toast.makeText(context, R.string.settings_update_failed, Toast.LENGTH_LONG).show();
+                    return;
+                }
+                installUpdate(context, file);
+            });
+        }, "RadioDroidUpdateDownload").start();
+    }
+
+    /**
+     * Lets the system install the downloaded file.
+     */
+    private void installUpdate(@NonNull Context context, @NonNull File file) {
+        try {
+            Uri apkUri = FileProvider.getUriForFile(context,
+                    context.getPackageName() + ".fileprovider", file);
+
+            Intent intent = new Intent(Intent.ACTION_VIEW);
+            intent.setDataAndType(apkUri, "application/vnd.android.package-archive");
+            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            }
+            context.startActivity(intent);
+        } catch (Exception e) {
+            AppLog.w("FragmentSettings", "The update could not be installed: " + e.getMessage());
+            Toast.makeText(context, R.string.settings_update_failed, Toast.LENGTH_LONG).show();
+        }
     }
 
     private Object getSystemService() {
@@ -474,7 +748,7 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
     public void onSharedPreferenceChanged(SharedPreferences sharedPreferences,
                                           String key) {
         if (BuildConfig.DEBUG) {
-            Log.d("AAA", "changed key:" + key);
+            AppLog.d("AAA", "changed key:" + key);
         }
         if (key.equals("alarm_external")) {
             boolean active = sharedPreferences.getBoolean(key, false);
@@ -494,7 +768,7 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
     @Override
     public void onAppSelected(String packageName, String activityName) {
         if (BuildConfig.DEBUG) {
-            Log.d("SEL", "selected:" + packageName + "/" + activityName);
+            AppLog.d("SEL", "selected:" + packageName + "/" + activityName);
         }
         SharedPreferences.Editor ed = getPreferenceManager().getSharedPreferences().edit();
         ed.putString("shareapp_package", packageName);

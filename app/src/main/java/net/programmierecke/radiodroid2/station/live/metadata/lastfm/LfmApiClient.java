@@ -106,6 +106,28 @@ public class LfmApiClient {
     }
 
     /**
+     * Exchanges the user name and the password of the user for a session key.
+     *
+     * <p>This is the {@code auth.getMobileSession} method, which is meant for
+     * mobile applications that ask the user for their password. The password
+     * is only used for this call and is never stored.</p>
+     *
+     * @return the session key, or {@code null} when the call failed.
+     */
+    @Nullable
+    public String getMobileSession(@NonNull String username, @NonNull String password) {
+        TreeMap<String, String> parameters = new TreeMap<>();
+        parameters.put("method", "auth.getMobileSession");
+        parameters.put("api_key", apiKey);
+        parameters.put("username", username);
+        parameters.put("password", password);
+        parameters.put("format", "json");
+
+        String result = call("GET", parameters, null);
+        return readString(result, "key");
+    }
+
+    /**
      * Scrobbles a track.
      *
      * @param timestamp the time the track started, in seconds.
@@ -131,6 +153,35 @@ public class LfmApiClient {
 
         String result = call("POST", parameters, null);
         return result != null && result.contains("\"scrobbles\"");
+    }
+
+    /**
+     * Tells Last.fm which track is playing right now.
+     *
+     * <p>This does not count towards the scrobbles of the user, it only
+     * makes the track show up in the "now playing" list.</p>
+     *
+     * @return true when the track was accepted.
+     */
+    public boolean updateNowPlaying(@NonNull String sessionKey, @NonNull String artist, @NonNull String track,
+                                    @Nullable String album, long timestamp, int duration) {
+        TreeMap<String, String> parameters = new TreeMap<>();
+        parameters.put("method", "track.updateNowPlaying");
+        parameters.put("api_key", apiKey);
+        parameters.put("sk", sessionKey);
+        parameters.put("artist", artist);
+        parameters.put("track", track);
+        parameters.put("timestamp", String.valueOf(timestamp));
+        parameters.put("format", "json");
+        if (album != null && !album.trim().isEmpty()) {
+            parameters.put("album", album);
+        }
+        if (duration > 0) {
+            parameters.put("duration", String.valueOf(duration));
+        }
+
+        String result = call("POST", parameters, null);
+        return result != null && result.contains("\"nowplaying\"");
     }
 
     /**

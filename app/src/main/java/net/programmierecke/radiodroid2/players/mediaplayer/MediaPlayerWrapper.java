@@ -4,9 +4,10 @@ import android.content.Context;
 import android.media.AudioManager;
 import android.media.MediaPlayer;
 import android.os.Handler;
-import android.util.Log;
+import net.programmierecke.radiodroid2.logging.AppLog;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import net.programmierecke.radiodroid2.BuildConfig;
 import net.programmierecke.radiodroid2.R;
@@ -33,6 +34,10 @@ public class MediaPlayerWrapper implements PlayerWrapper, StreamProxyListener {
     private StreamProxy proxy;
     private PlayListener stateListener;
 
+    // The live information of the stream, so that the name of a recording file
+    // can carry the artist and the title of the track.
+    private volatile StreamLiveInfo lastLiveInfo;
+
     private String streamUrl;
     private Context context;
     private boolean isAlarm;
@@ -58,13 +63,13 @@ public class MediaPlayerWrapper implements PlayerWrapper, StreamProxyListener {
         this.context = context;
         this.isAlarm = isAlarm;
 
-        Log.v(TAG, "Stream url:" + streamUrl);
+        AppLog.v(TAG, "Stream url:" + streamUrl);
 
         isHls = Utils.urlIndicatesHlsStream(streamUrl);
 
         if (!isHls) {
             if (proxy != null) {
-                if (BuildConfig.DEBUG) Log.d(TAG, "stopping old proxy.");
+                if (BuildConfig.DEBUG) AppLog.d(TAG, "stopping old proxy.");
                 stopProxy();
             }
 
@@ -110,13 +115,13 @@ public class MediaPlayerWrapper implements PlayerWrapper, StreamProxyListener {
                 return true;
             });
         } catch (IllegalArgumentException e) {
-            Log.e(TAG, "" + e);
+            AppLog.e(TAG, "" + e);
             stateListener.onPlayerError(R.string.error_stream_url);
         } catch (IOException e) {
-            Log.e(TAG, "" + e);
+            AppLog.e(TAG, "" + e);
             stateListener.onPlayerError(R.string.error_caching_stream);
         } catch (Exception e) {
-            Log.e(TAG, "" + e);
+            AppLog.e(TAG, "" + e);
             stateListener.onPlayerError(R.string.error_play_stream);
         }
     }
@@ -155,6 +160,17 @@ public class MediaPlayerWrapper implements PlayerWrapper, StreamProxyListener {
         stateListener.onStateChanged(PlayState.Idle);
 
         stopProxy();
+    }
+
+    @Override
+    public void reconnect() {
+        // The old MediaPlayer cannot open the stream again on its own, so the
+        // caller has to start the station from scratch.
+    }
+
+    @Override
+    public boolean isReconnectPossible() {
+        return false;
     }
 
     @Override
@@ -246,6 +262,16 @@ public class MediaPlayerWrapper implements PlayerWrapper, StreamProxyListener {
         return proxy.getExtension();
     }
 
+    /**
+     * The live information of the stream, so that the name of a recording file
+     * can carry the artist and the title of the track.
+     */
+    @Override
+    @Nullable
+    public StreamLiveInfo getRecordLiveInfo() {
+        return lastLiveInfo;
+    }
+
     @Override
     public void onFoundShoutcastStream(ShoutcastInfo shoutcastInfo, boolean isHls) {
         stateListener.onDataSourceShoutcastInfo(shoutcastInfo, isHls);
@@ -253,6 +279,7 @@ public class MediaPlayerWrapper implements PlayerWrapper, StreamProxyListener {
 
     @Override
     public void onFoundLiveStreamInfo(StreamLiveInfo liveInfo) {
+        lastLiveInfo = liveInfo;
         stateListener.onDataSourceStreamLiveInfo(liveInfo);
     }
 
@@ -282,7 +309,7 @@ public class MediaPlayerWrapper implements PlayerWrapper, StreamProxyListener {
             try {
                 proxy.stop();
             } catch (Exception e) {
-                Log.e(TAG, "proxy stop exception: ", e);
+                AppLog.e(TAG, "proxy stop exception: ", e);
             }
             proxy = null;
         }

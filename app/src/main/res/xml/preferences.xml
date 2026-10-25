@@ -221,6 +221,47 @@
             android:title="@string/settings_lyrics_provider" />
     </PreferenceScreen>
 
+    <PreferenceScreen android:title="@string/settings_lastfm"
+        search:ignore="true"
+        android:key="pref_category_lastfm">
+
+        <CheckBoxPreference
+            android:defaultValue="false"
+            android:key="lastfm_enabled"
+            android:summary="@string/settings_lastfm_enabled_summary"
+            android:title="@string/settings_lastfm_enabled" />
+
+        <androidx.preference.EditTextPreference
+            android:key="lastfm_username"
+            android:summary="@string/settings_lastfm_username_summary"
+            android:title="@string/settings_lastfm_username" />
+
+        <Preference
+            android:key="lastfm_login"
+            android:summary="@string/settings_lastfm_login_summary"
+            android:title="@string/settings_lastfm_login" />
+
+        <Preference
+            android:key="lastfm_logout"
+            android:summary="@string/settings_lastfm_logout_summary"
+            android:title="@string/settings_lastfm_logout" />
+
+        <androidx.preference.EditTextPreference
+            android:key="lastfm_minimum_listening_seconds"
+            android:summary="@string/settings_lastfm_minimum_listening_seconds_summary"
+            android:title="@string/settings_lastfm_minimum_listening_seconds" />
+
+        <androidx.preference.EditTextPreference
+            android:key="last_fm_api_key"
+            android:summary="@string/settings_lastfm_scrobble_api_key_summary"
+            android:title="@string/settings_lastfm_scrobble_api_key" />
+
+        <androidx.preference.EditTextPreference
+            android:key="lastfm_api_secret"
+            android:summary="@string/settings_lastfm_api_secret_summary"
+            android:title="@string/settings_lastfm_api_secret" />
+    </PreferenceScreen>
+
     <PreferenceScreen android:title="@string/settings_webdav"
         search:ignore="true"
         android:key="pref_category_backup">
@@ -314,6 +355,12 @@
             android:summary="%s"
             search:summary=""
             android:title="@string/settings_record_name_formatting" />
+
+        <androidx.preference.EditTextPreference
+            android:defaultValue="0"
+            android:key="settings_prerecord_seconds"
+            android:summary="@string/settings_prerecord_seconds_summary"
+            android:title="@string/settings_prerecord_seconds" />
     </PreferenceScreen>
 
     <PreferenceScreen android:title="@string/settings_mpd"
@@ -412,6 +459,42 @@
         <Preference
             android:key="show_about"
             android:title="@string/settings_about" />
+
+    </PreferenceScreen>
+
+    <PreferenceScreen android:title="@string/settings_diagnostics"
+        search:ignore="true"
+        android:key="pref_category_diagnostics">
+
+        <Preference
+            android:key="show_log"
+            android:summary="@string/settings_show_log_desc"
+            android:title="@string/settings_show_log" />
+
+        <androidx.preference.ListPreference
+            android:defaultValue="normal"
+            android:entries="@array/log_level_entries"
+            android:entryValues="@array/log_level_values"
+            android:key="settings_log_level"
+            android:summary="%s"
+            search:summary=""
+            android:title="@string/settings_log_level" />
+
+        <Preference
+            android:key="clear_log"
+            android:summary="@string/settings_clear_log_desc"
+            android:title="@string/settings_clear_log" />
+
+        <Preference
+            android:key="share_log"
+            android:summary="@string/settings_share_log_desc"
+            android:title="@string/settings_share_log" />
+
+        <Preference
+            android:key="log_privacy_note"
+            android:selectable="false"
+            android:summary="@string/settings_log_privacy_note"
+            android:title="@string/settings_log_privacy_title" />
 
     </PreferenceScreen>
 </PreferenceScreen>

@@ -27,6 +27,7 @@
     <string name="action_pause">Pause</string>
     <string name="action_skip_to_previous">Previous</string>
     <string name="action_resume">Resume</string>
+    <string name="action_reconnect">Reconnect</string>
     <string name="action_stop">Stop</string>
     <string name="action_search">Search</string>
     <string name="action_delete">Delete</string>
@@ -195,9 +196,9 @@
     <string name="settings_rewind_in_mini_player_on">The rewind / back-to-live button is shown in the collapsed mini player</string>
     <string name="settings_rewind_in_mini_player_off">The rewind / back-to-live button is only shown in the full player</string>
     <string name="settings_metadata_separators">Artist and title separator</string>
-    <!-- The spaces belong to the separator, so that they are not lost. -->
-    <string name="settings_metadata_separators_default">\u0020-\u0020;\u0020\u2013\u0020;\u0020\u2014\u0020;\u0020|\u0020;\u0020::\u0020;\u0020_\u0020</string>
     <string name="settings_metadata_separators_desc">The characters that separate the artist from the track title, for example \" - \". Several separators are separated by a semicolon. When the title does not contain one of them, the whole title is shown as the track and no artist is reported.</string>
+    <!-- The spaces belong to the separator, so that they are not lost. -->
+    <string name="settings_metadata_separators_default">\u0020-\u0020;\u0020–\u0020;\u0020—\u0020;\u0020|\u0020;\u0020::\u0020;\u0020_\u0020</string>
 
     <string name="settings_auto_resume_do_not_resume">Do not resume</string>
 
@@ -326,9 +327,6 @@
     <string name="action_choose_external_player">Choose external player</string>
 
     <string name="settings_lastfm_api_key">Last.fm API key</string>
-    <string name="settings_lastfm_api_key_help">Get a free Last.fm API key</string>
-    <string name="settings_lastfm_api_key_help_summary">The API account of Last.fm is free. The key and the secret belong to the application, so every build needs its own. Everything else of RadioDroid works without them.</string>
-    <string name="lastfm_api_key_signup_failed">The page of Last.fm could not be opened</string>
     <string name="settings_lastfm_api_key_desc">Input an API key to enable album art in full screen player</string>
     <string name="settings_disable_battery_optimization">Battery optimization</string>
     <string name="settings_ignore_battery_optimization_summary_on">Battery optimization is ignored, RadioDroid should always be able to re-gain focus after focus loss.</string>
@@ -337,6 +335,18 @@
     <string name="settings_other">Other</string>
     <string name="settings_statistics">Statistics</string>
     <string name="settings_about">About RadioDroid</string>
+
+    <string name="settings_diagnostics">Diagnostics</string>
+    <string name="settings_show_log">Show log</string>
+    <string name="settings_show_log_desc">Read the log of the app on the phone</string>
+    <string name="settings_log_level">Log level</string>
+    <string name="settings_log_level_desc">How much of the log is kept</string>
+    <string name="settings_clear_log">Clear log</string>
+    <string name="settings_clear_log_desc">Remove all lines from the log</string>
+    <string name="settings_share_log">Share log</string>
+    <string name="settings_share_log_desc">Send the log as a text file</string>
+    <string name="settings_log_privacy_note">The log can contain the name of the station and the title of the song. It stays on the phone unless you share it yourself.</string>
+    <string name="settings_log_privacy_title">Privacy</string>
 
     <string name="description_btn_skip_to_next">Skip to next</string>
     <string name="description_btn_skip_to_previous">Skip to previous</string>
@@ -416,6 +426,64 @@
     <string name="settings_lyrics_provider_summary">The source that is asked first</string>
     <string name="lyrics_none">No lyrics were found for this track</string>
 
+    <string name="settings_lastfm">Last.fm</string>
+    <string name="settings_lastfm_enabled">Scrobble the tracks to Last.fm</string>
+    <string name="settings_lastfm_enabled_summary">A track is only sent after it was heard for the minimum time</string>
+    <string name="settings_lastfm_username">Last.fm user name</string>
+    <string name="settings_lastfm_username_summary">The name of the Last.fm account</string>
+    <string name="settings_lastfm_login">Log in to Last.fm</string>
+    <string name="settings_lastfm_login_summary">Ask for the password of the account and get a session</string>
+    <string name="settings_lastfm_logout">Log out of Last.fm</string>
+    <string name="settings_lastfm_logout_summary">Remove the stored session from this device</string>
+    <string name="settings_lastfm_minimum_listening_seconds">Minimum listening time</string>
+    <string name="settings_lastfm_minimum_listening_seconds_summary">The number of seconds a track has to be heard before it is scrobbled</string>
+    <string name="settings_lastfm_scrobble_api_key">Last.fm API key</string>
+    <string name="settings_lastfm_scrobble_api_key_summary">The key of the Last.fm application. RadioDroid does not ship a key of its own</string>
+    <string name="settings_lastfm_api_secret">Last.fm API secret</string>
+    <string name="settings_lastfm_api_secret_summary">The secret of the Last.fm application</string>
+    <string name="settings_lastfm_api_key_help">Get a free Last.fm API key</string>
+    <string name="settings_lastfm_api_key_help_summary">The API account of Last.fm is free. The key and the secret belong to the application, so every build needs its own. Everything else of RadioDroid works without them.</string>
+    <string name="lastfm_api_key_signup_failed">The page of Last.fm could not be opened</string>
+    <string name="lastfm_login_title">Log in to Last.fm</string>
+    <string name="lastfm_login_message">Enter the password of the Last.fm account \"%s\". The password is only used for the login and is not stored.</string>
+    <string name="lastfm_login_password">Password</string>
+    <string name="lastfm_login_failed">The login failed. Please check the user name, the password and the API key.</string>
+    <string name="lastfm_login_success">The Last.fm session was created</string>
+    <string name="lastfm_login_no_api_key">No Last.fm API key is configured. Add a key and a secret in the settings first.</string>
+    <string name="lastfm_logged_out">The Last.fm session was removed</string>
+    <string name="lastfm_not_logged_in">Not logged in to Last.fm</string>
+    <string name="lastfm_logged_in_as">Logged in as %s</string>
+
+    <string name="nav_item_import">Import</string>
+    <string name="import_source_file">File</string>
+    <string name="import_source_url">Address</string>
+    <string name="import_source_xtream">Xtream</string>
+    <string name="import_filter_hint">Filter the stations</string>
+    <string name="import_select_all">All</string>
+    <string name="import_select_none">None</string>
+    <string name="import_start">Import the selected stations</string>
+    <string name="import_empty">No stations were found. Pick a source above to load a list.</string>
+    <string name="import_selection">%1$d of %2$d stations are picked</string>
+    <string name="import_found">%1$d stations were found</string>
+    <string name="import_done">%1$d stations were imported</string>
+    <string name="import_url_hint">https://example.com/playlist.m3u</string>
+    <string name="import_url_message">Enter the address of the playlist.</string>
+    <string name="import_xtream_url_hint">Server address</string>
+    <string name="import_xtream_user_hint">User name</string>
+    <string name="import_xtream_password_hint">Password</string>
+    <string name="import_error_file">The playlist file could not be read</string>
+    <string name="import_error_url">The playlist could not be read from the address</string>
+    <string name="import_error_xtream">The server did not accept the address or the account</string>
+
+    <string name="settings_xmplaylist_enabled">Show the track of the SiriusXM channels</string>
+    <string name="settings_xmplaylist_enabled_summary">The name of the track is looked up at the xmplaylist service, because the streams do not report it</string>
+
+    <string name="settings_update_available_title">An update is available</string>
+    <string name="settings_update_install">Download and install</string>
+    <string name="settings_update_downloading">The update is being downloaded</string>
+    <string name="settings_prerecord_seconds">Pre recording</string>
+    <string name="settings_prerecord_seconds_summary">The number of seconds before the start of the recording that are written into the file. It needs the rewind to be switched on</string>
+
     <!-- Stage 1: the in-app updater -->
     <string name="settings_check_update">Check for updates</string>
     <string name="settings_update_manifest_url">Update manifest address</string>
@@ -426,14 +494,6 @@
 
     <!-- Stage 3: the folders of the favourites -->
     <string name="settings_folders">Folders</string>
-    <string name="folders_create">New folder</string>
-    <string name="folders_rename">Rename the folder</string>
-    <string name="folders_delete">Delete the folder</string>
-    <string name="folders_move_station">Move to a folder</string>
-    <string name="folders_empty">There are no folders yet</string>
-    <string name="folders_deleted">The folder was deleted, its stations were kept</string>
-    <string name="folders_moved">%1$d stations were moved</string>
-    <string name="folders_name_hint">The name of the folder</string>
 
     <!-- Stage 5: the Last.fm scrobbling -->
     <string name="settings_scrobbling">Last.fm</string>

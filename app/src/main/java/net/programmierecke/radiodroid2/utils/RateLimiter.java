@@ -1,6 +1,6 @@
 package net.programmierecke.radiodroid2.utils;
 
-import android.util.Log;
+import net.programmierecke.radiodroid2.logging.AppLog;
 
 import net.programmierecke.radiodroid2.BuildConfig;
 

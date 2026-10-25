@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The strings of the "station search" screen. They live in their own file so
+    that the screen can be removed again without touching the big translation
+    files of the app.
+-->
+<resources>
+    <string name="search_screen_title">Search stations</string>
+    <string name="nav_item_search">Search</string>
+    <string name="search_hint">Search stations</string>
+
+    <string name="search_sort_label">Sort</string>
+    <string name="search_sort_name">Name</string>
+    <string name="search_sort_recent">Recently played</string>
+    <string name="search_sort_popularity">Popularity</string>
+    <string name="search_sort_bitrate">Bitrate</string>
+    <string name="search_sort_favorites">Favourites</string>
+
+    <string name="search_filters_button">Filters</string>
+    <string name="search_filters_button_active">Filters (%1$d)</string>
+    <string name="search_filters_title">Filters</string>
+    <string name="search_filters_apply">Apply</string>
+    <string name="search_filters_cancel">Cancel</string>
+    <string name="search_filters_clear">Clear filters</string>
+
+    <string name="search_filter_any">Any</string>
+    <string name="search_filter_genre">Genre</string>
+    <string name="search_filter_country">Country</string>
+    <string name="search_filter_language">Language</string>
+    <string name="search_filter_codec">Codec</string>
+    <string name="search_filter_min_bitrate">Minimum bitrate (kbps)</string>
+    <string name="search_filter_max_bitrate">Maximum bitrate (kbps)</string>
+    <string name="search_filter_bitrate_hint">0 means no limit</string>
+    <string name="search_filter_favourites_only">Only favourites</string>
+
+    <string name="search_loading">Searching the stations...</string>
+    <string name="search_empty">No station was found.</string>
+</resources>

@@ -1,7 +1,7 @@
 package net.programmierecke.radiodroid2.database.station;
 
 import android.content.Context;
-import android.util.Log;
+import net.programmierecke.radiodroid2.logging.AppLog;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -224,7 +224,7 @@ public class StationRepository {
             db.execSQL(StationFts.DELETE_ALL);
             db.execSQL(StationFts.INSERT_ALL);
         } catch (Exception e) {
-            Log.w(TAG, "Could not rebuild the search index: " + e);
+            AppLog.w(TAG, "Could not rebuild the search index: " + e);
         }
     }
 
@@ -235,7 +235,7 @@ public class StationRepository {
             db.execSQL(StationFts.DELETE_ONE, new Object[]{station.id});
             db.execSQL(StationFts.INSERT_ONE, new Object[]{station.id});
         } catch (Exception e) {
-            Log.w(TAG, "Could not update the search index: " + e);
+            AppLog.w(TAG, "Could not update the search index: " + e);
         }
     }
 

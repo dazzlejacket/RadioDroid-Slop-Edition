@@ -36,6 +36,7 @@ public class PlayStationTask extends AsyncTask<Void, Void, String> {
      * favourite without the user asking for it.</p>
      */
     public static final String PREF_AUTO_FAVOURITE = "auto_favourite_station";
+
     public interface PlayFunc {
         void play(String url);
     }
@@ -115,6 +116,15 @@ public class PlayStationTask extends AsyncTask<Void, Void, String> {
         if (ctx != null) {
             RadioDroidApp radioDroidApp = (RadioDroidApp) ctx.getApplicationContext();
 
+            if (stationToPlay.isImported()) {
+                // The station was imported into the app, so the radio browser
+                // does not know it and the address of the playlist is used.
+                if (isCancelled()) {
+                    return null;
+                }
+                return stationToPlay.StreamUrl;
+            }
+
             if (!stationToPlay.hasValidUuid()) {
                 if (!stationToPlay.refresh(radioDroidApp.getHttpClient(), ctx)) {
                     return null;
@@ -125,7 +135,16 @@ public class PlayStationTask extends AsyncTask<Void, Void, String> {
                 return null;
             }
 
-            return Utils.getRealStationLink(radioDroidApp.getHttpClient(), ctx.getApplicationContext(), stationToPlay.StationUuid);
+            String link = Utils.getRealStationLink(radioDroidApp.getHttpClient(), ctx.getApplicationContext(), stationToPlay.StationUuid);
+
+            if ((link == null || link.isEmpty()) && stationToPlay.StreamUrl != null
+                    && !stationToPlay.StreamUrl.isEmpty()) {
+                // The radio browser does not know the station, but it carries
+                // its own address, so that one is used.
+                link = stationToPlay.StreamUrl;
+            }
+
+            return link;
         } else {
             return null;
         }

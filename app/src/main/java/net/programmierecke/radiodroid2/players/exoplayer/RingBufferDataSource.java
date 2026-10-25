@@ -1,8 +1,9 @@
 package net.programmierecke.radiodroid2.players.exoplayer;
 
 import android.net.Uri;
-import android.util.Log;
+import net.programmierecke.radiodroid2.logging.AppLog;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.media3.common.C;
 import androidx.media3.common.util.UnstableApi;
@@ -134,7 +135,7 @@ public class RingBufferDataSource implements DataSource {
             pendingReadPos = -1;
             long clamped = Math.max(oldestRetainedBytePos, Math.min(desired, liveBytePos));
             if (clamped != desired) {
-                Log.w(TAG, "open(): desired " + desired + " clamped to " + clamped
+                AppLog.w(TAG, "open(): desired " + desired + " clamped to " + clamped
                         + " (window " + oldestRetainedBytePos + ".." + liveBytePos + ")");
             }
             readBytePos = clamped;
@@ -173,7 +174,7 @@ public class RingBufferDataSource implements DataSource {
                 try {
                     delegate.close();
                 } catch (IOException e) {
-                    Log.w(TAG, "Error closing delegate in reader thread", e);
+                    AppLog.w(TAG, "Error closing delegate in reader thread", e);
                 }
                 synchronized (lock) {
                     lock.notifyAll();
@@ -235,7 +236,7 @@ public class RingBufferDataSource implements DataSource {
         synchronized (lock) {
             long bytesPerSecond = measuredBytesPerSecond();
             if (bytesPerSecond <= 0) {
-                Log.w(TAG, "rewindBy: no byte-rate yet, cannot rewind");
+                AppLog.w(TAG, "rewindBy: no byte-rate yet, cannot rewind");
                 return 0;
             }
             long rewindBytes = bytesPerSecond * ms / 1000;
@@ -249,7 +250,7 @@ public class RingBufferDataSource implements DataSource {
                 if (snapped >= 0) {
                     target = snapped;
                 } else {
-                    Log.w(TAG, "rewindBy: no segment boundary <= target, using oldest retained");
+                    AppLog.w(TAG, "rewindBy: no segment boundary <= target, using oldest retained");
                     target = segmentBoundaries.isEmpty() ? oldestRetainedBytePos
                             : segmentBoundaries.peekFirst();
                 }
@@ -259,7 +260,7 @@ public class RingBufferDataSource implements DataSource {
             pendingReadPos = target;
             rewound = true;
             long movedMs = movedBytes * 1000 / bytesPerSecond;
-            Log.d(TAG, "rewindBy: requested " + ms + "ms, moved " + movedMs + "ms");
+            AppLog.d(TAG, "rewindBy: requested " + ms + "ms, moved " + movedMs + "ms");
             return movedMs;
         }
     }
@@ -290,7 +291,7 @@ public class RingBufferDataSource implements DataSource {
             // (in ExoPlayerWrapper) flushes the buffer and re-reads from here.
             rewound = false;
             pendingReadPos = target;
-            Log.d(TAG, "seekToLive: repositioning to live edge " + target);
+            AppLog.d(TAG, "seekToLive: repositioning to live edge " + target);
             // Report the buffered-ahead amount we're discarding, for the caller's log.
             long discardMs = (bytesPerSecond > 0)
                     ? (liveBytePos - target) * 1000 / bytesPerSecond : 1;
@@ -419,6 +420,85 @@ public class RingBufferDataSource implements DataSource {
         synchronized (lock) {
             return liveBytePos - oldestRetainedBytePos;
         }
+    }
+
+    /**
+     * Receives the bytes that the ring buffer kept.
+     */
+    public interface RetainedBytesConsumer {
+        /**
+         * The bytes were copied out of the ring.
+         *
+         * @param data   the bytes, in the order they were received.
+         * @param length the number of bytes in {@code data}.
+         */
+        void onRetainedBytes(byte[] data, int length);
+    }
+
+    /**
+     * Copies the bytes of the last seconds out of the ring.
+     *
+     * <p>This is used to write the seconds before the start of a recording
+     * into the file, so that a recording does not miss the beginning of the
+     * song.</p>
+     *
+     * @param millis  how many seconds back the bytes are taken from.
+     * @param consumer the consumer of the bytes.
+     * @return the number of bytes that were copied.
+     */
+    public int copyRecentBytes(long millis, @NonNull RetainedBytesConsumer consumer) {
+        int maxBytes;
+
+        synchronized (lock) {
+            long bytesPerSecond = measuredBytesPerSecond();
+            if (bytesPerSecond <= 0) {
+                // The rate of the stream is not known yet, so there is no way
+                // to tell how many bytes the time means.
+                return 0;
+            }
+            maxBytes = (int) Math.min((bytesPerSecond * millis) / 1000L,
+                    liveBytePos - oldestRetainedBytePos);
+        }
+
+        return copyRetainedBytes(maxBytes, consumer);
+    }
+
+    /**
+     * Copies the bytes that were received recently out of the ring.
+     *
+     * <p>This is used to write the seconds before the recording was started
+     * into the file, so that a recording does not miss the beginning of the
+     * song.</p>
+     *
+     * <p>The consumer is called outside of the lock, because it writes to a
+     * file and that can take a while.</p>
+     *
+     * @param maxBytes the maximum number of bytes to copy. 0 means
+     *                 everything that is retained.
+     * @param consumer the consumer of the bytes.
+     * @return the number of bytes that were copied.
+     */
+    public int copyRetainedBytes(int maxBytes, @NonNull RetainedBytesConsumer consumer) {
+        byte[] copy;
+        int length;
+
+        synchronized (lock) {
+            long retained = liveBytePos - oldestRetainedBytePos;
+            if (retained <= 0) {
+                return 0;
+            }
+
+            long toCopy = (maxBytes > 0) ? Math.min(retained, maxBytes) : retained;
+            long start = liveBytePos - toCopy;
+
+            length = (int) toCopy;
+            copy = new byte[length];
+
+            RingBufferWindow.copy(ring, start, length, copy, 0);
+        }
+
+        consumer.onRetainedBytes(copy, length);
+        return length;
     }
 
     /**

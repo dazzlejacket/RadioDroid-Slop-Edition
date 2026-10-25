@@ -672,13 +672,263 @@ otherwise.
 
 ---
 
+## 6. Phase 3 — Wiring the features into the app
+
+**Branch:** `feature/next-phase-wiring` (from the `docs/audit-and-modernization` line)
+**Date:** 2026-10-24
+
+The stages of the previous run built the data layer and the helper classes, but
+they were never connected to the app: `LfmScrobblePolicy`, `LyricsRepository`,
+`EqualizerBandLevels`, `UpdateChecker`, `FolderManager`, `RecordingFileNaming`
+and `GeoUtils` had **zero** callers, and the widget showed the history instead
+of the running station. This phase connects them and adds the features that
+were missing.
+
+### 6.1 Reconnection — one authority for every retry
+
+Before this phase three places could try to rescue a dead stream, each with its
+own budget: the Media3 load error policy, the "stop when the network does not
+come back" watchdog and the network monitor callback. A stream could be
+stopped by one of them while another one was still retrying it.
+
+| Piece | Where | What it does |
+|-------|-------|--------------|
+| `ReconnectController` | `players/exoplayer/ReconnectController.java` | The **only** place that decides whether a failed stream is retried. Answers `RECONNECT`, `WAIT_FOR_NETWORK`, `IGNORE` or `GIVE_UP`. |
+| `PlaybackStallDetector` | `players/exoplayer/PlaybackStallDetector.java` | Finds a stream that stopped delivering audio while the player still believes it is playing. |
+| `ExoPlayerWrapper` | `players/exoplayer/ExoPlayerWrapper.java` | Asks the controller, schedules the retry with the backoff of `RetryPolicy`, and watches the stall detector. |
+
+* The user intent is respected: a failure after a pause or a stop is `IGNORE`,
+  so the playback is never restarted behind the user's back.
+* A failure **without** a network does not burn an attempt — the stream is
+  retried with a full budget once the network is back.
+* The give-up deadline is armed **once**, so a stream that is offline cannot
+  postpone the moment when the playback gives up for ever.
+* A failure is now reported to the user **once**. Before, the error was
+  swallowed completely unless the watchdog was armed.
+* A manual reconnect was added: `PlayerService.Reconnect()` over the AIDL, a
+  notification action and `PlayerWrapper.reconnect()`.
+
+**Tests:** `ReconnectControllerTest` (11), `PlaybackStallDetectorTest` (9).
+
+### 6.2 Scrobbling — the policy is now used
+
+`LfmScrobblePolicy` had no caller. The new `LfmScrobbler` ties the policy to
+the `LfmApiClient` and to the player service:
+
+* the track of the station is reported on every metadata change,
+* the player state is reported on every state change, so only the time that
+  was really played counts,
+* a timer of 10 s checks whether the track may be scrobbled, and the track is
+  marked as scrobbled **before** the call, so a slow network cannot produce a
+  second scrobble,
+* `track.updateNowPlaying` was added to the API client, so the track shows up
+  in the "now playing" list of the profile.
+
+The login uses `auth.getMobileSession`; the password is asked for in a dialog,
+used for the login and never stored. Because RadioDroid ships no API key of its
+own, the key and the secret are read from the settings and the feature stays
+switched off without them.
+
+### 6.3 Universal station import
+
+New package `importing/`:
+
+| Class | Purpose |
+|-------|---------|
+| `M3uImportParser` | Reads the stations out of a playlist: `#EXTINF` with the attributes, `#EXTGRP`, `#EXTVLCOPT`, `#RADIOBROWSERUUID`, relative addresses, HLS variants are skipped. |
+| `XtreamCredentials` | Brings the address of an Xtream Codes server into one shape and builds the address of a live stream. |
+| `XtreamClient` | Talks to `player_api.php` (account, categories, live channels). |
+| `FragmentImport` | The screen: source, preview with check boxes, filter, import. |
+
+The import writes into the favourites **and** into the local database, so the
+station is found by the search and the folders.
+
+**Tests:** `M3uImportParserTest` (17), `XtreamCredentialsTest` (10).
+
+### 6.4 The imported stations could not play at all — the fix
+
+This was the most important bug of the phase and it was not visible from the
+code alone: `PlayStationTask` and `GetRealLinkAndPlayTask` **always** asked the
+radio browser for the address of the station (`json/url/{uuid}`). A station
+that was imported is not known by the radio browser, so the lookup failed and
+the station never played — not in the app, not on the head unit and not in the
+alarm.
+
+The fix is a marker on the station:
+
+* `DataRadioStation.isImported()` — true when the station carries the marker
+  or when its uuid is the one that was derived from its address,
+* `PlayStationTask`, `GetRealLinkAndPlayTask` and `AlarmReceiver` use the
+  address of the imported station instead of asking the radio browser,
+* `DataRadioStation.refresh()` does nothing for an imported station, so it is
+  not asked for an address it does not have.
+
+The alarm path was fixed as well — it asked the radio browser up to 20 times
+with a pause of half a second between the attempts.
+
+**Tests:** `ImportedStationTest` (8).
+
+### 6.5 xmplaylist — the track of the SiriusXM channels
+
+The streams of the SiriusXM service do not report the track they play, so the
+app has to ask somebody else. The new package
+`station/live/metadata/xmplaylist/` does that:
+
+| Class | Purpose |
+|-------|---------|
+| `XmPlaylistClient` | `GET https://xmplaylist.com/api/station` and `…/api/station/{deeplink}` |
+| `XmPlaylistMatcher` | Finds the channel of a station: the brand is written in many ways (`SiriusXM Hits 1`, `SXM Hits 1`, `Sirius XM Hits 1`, `Hits 1`) and all of them find the same channel. |
+| `XmPlaylistNowPlaying` | Polls the service and reports the track that plays right now. |
+
+The lookup is switched off by default (setting `xmplaylist_enabled`), because
+it sends the name of the station to another service.
+
+**Tests:** `XmPlaylistMatcherTest` (15).
+
+### 6.6 Playback — the fixes of the OpenStream reference
+
+The reference implementation `OpenStreamRadio` (branch
+`feature/0.3.12-playback-repair`) was read before anything was ported. What
+was carried over:
+
+| Fix | Where | Note |
+|-----|-------|------|
+| `TsExtractor.MODE_SINGLE_PMT` for the progressive streams | `ExoPlayerWrapper.createProgressiveExtractorsFactory()` | Media3 1.11.1 already uses this mode by default — it was verified in the bytecode of `DefaultExtractorsFactory` — but it is now set explicitly, so a later Media3 cannot change it silently. |
+| `FLAG_IGNORE_SPLICE_INFO_STREAM` and `FLAG_IGNORE_H264_STREAM` | the same place | The streams carry information that is not played: the markers of the advertisements and the video track. |
+| HLS is recognised by the format in the address | `Utils.urlIndicatesHlsStream` | The panels of the IPTV services write `…/player_api.php?…&output=m3u8` instead of ending the address with `.m3u8`. Without this the wrong player was used and the stream did not play. |
+| A read timeout for the stream | `ExoPlayerWrapper.streamHttpClient()` | The shared client of the app has a read timeout of 10 s, which is meant for the requests of the lists. The stream gets its own client with 15 s, so a server that stops sending data without closing the connection is noticed. |
+| The silence of a stream is detected | `PlaybackStallDetector` | See § 6.1. |
+
+**Not ported:** the whole playback engine of the reference (`Media3AudioEngine`,
+`ContinuousTsDataSource`, the rewritten `PlaybackController`). It would have
+been a rewrite of the playback, which the task forbids. Only the fixes that
+could be carried over into the existing structure were taken.
+
+**Tests:** `HlsDetectionTest` (8), `RingBufferWindowTest` (6).
+
+### 6.7 The features of the stages that were not reachable
+
+| Feature | What it does now |
+|---------|------------------|
+| **Favourites folders** (`FragmentFolders`) | The tree of the folders with create, rename, delete and move, and the stations of a folder. The tree logic is in `FolderTreeBuilder` and is unit tested (12 tests). |
+| **Station search** (`FragmentSearch`) | The search over the local database with a filter for genre, country, language, codec and bitrate, and the sort of the repository. The filter logic is in `SearchFilterController` and is unit tested (10 tests). |
+| **Stations near me** (`FragmentNearMe`) | Reads the position (with a manual entry as the fallback), asks the radio browser for the stations around it and sorts them by distance with `GeoUtils`. |
+| **The widget** (`StationWidgetProvider`) | Shows the station that plays right now instead of the station of the history, and has a play/pause button that drives the player service. The service publishes the state into the preferences. |
+| **The lyrics** (`LyricsSheet`) | A bottom sheet with the lyrics of the track that plays right now. The lookup runs off the main thread and the sheet survives the fragment being closed. The state logic is unit tested (13 tests). |
+| **The equalizer** (`AppEqualizer`) | The effect belongs to the app now and not to the screen, so it stays applied when the screen is closed, and it is put back into the state of the user when the app starts. |
+| **The updater** (`UpdateDownloader`) | The update can be downloaded and installed now: the file is checked against the SHA-256 of the manifest and handed to the system through the `FileProvider`. The permission lives in the manifest of the free flavour only. |
+| **The recording** | The name of the file carries the artist and the track, the running recording is visible with its elapsed time, and the list of the recordings refreshes when the recording stops. |
+| **The pre recording** | The ring buffer keeps the bytes that came in before the recording was started, so they can be written into the file first. It needs the rewind to be switched on. |
+
+**Tests:** `UpdateChecksumTest` (7), `RecordingProgressTest` (7),
+`FolderTreeBuilderTest` (12), `SearchFilterControllerTest` (10),
+`LyricsSheetStateTest` (13).
+
+### 6.8 The result of the validation
+
+| Check | Result |
+|-------|--------|
+| `:app:compileFreeDebugJavaWithJavac` | **BUILD SUCCESSFUL** |
+| `:app:compilePlayDebugJavaWithJavac` | **BUILD SUCCESSFUL** |
+| `:app:assembleFreeDebug` + `:app:assemblePlayDebug` | **BUILD SUCCESSFUL** — both APKs produced |
+| `:app:testFreeDebugUnitTest` | **293 tests, 0 failures, 0 errors, 0 skipped** (37 classes; the previous run had 53) |
+| `:app:lintFreeDebug` | **0 errors**, 886 warnings, 1 hint (`lint { abortOnError true }` is active) |
+
+Four lint errors were found and fixed during this phase: `Map.getOrDefault`
+needs API 24 and the app supports API 23.
+
+---
+
+## 7. Phase 4 — The log in the app and the trail of the playback
+
+### 7.1 What was added
+
+The log of the app was only visible through logcat, so a problem with the
+playback could only be looked at with a computer and a cable attached. The
+log is now kept inside the app and can be read under **Settings → Diagnostics
+→ Show log**.
+
+| Part | Where | What it does |
+|------|-------|--------------|
+| `AppLog` | `logging/AppLog.java` | The place every line of the log goes. It is a drop-in for `android.util.Log`, so the line still reaches logcat, and it is kept in a ring buffer as well. |
+| `LogRingBuffer` | `logging/LogRingBuffer.java` | Keeps the last 2000 lines. The oldest line makes room for the newest one. |
+| `LogQuery` | `logging/LogQuery.java` | The filter of the log screen: level, tag and text. |
+| `LogEntry` / `LogLevel` | `logging/` | One line of the log and its severity. |
+| `LogSetting` | `logging/LogSetting.java` | The mapping of the setting onto the level that is kept. |
+| `LogFileStore` | `logging/LogFileStore.java` | Writes the log into a file, on a thread of its own, so the playback is never slowed down by the log. |
+| `LogViewerFragment` | `logging/LogViewerFragment.java` | The screen with the log. Newest line at the top, filter by level and by text, and buttons for refresh, clear, copy and share. |
+| `LogSharer` | `logging/LogSharer.java` | Writes the log into a file of the cache and offers it to the other apps of the phone. |
+
+The parts that carry logic (the buffer, the filter, the setting) are plain
+Java without any Android dependency, so they are covered by unit tests.
+
+The `android.util.Log` of the whole code base (64 files, 465 call sites) was
+moved to `AppLog`, so every line of the app ends up in the log of the app and
+not only the lines that were written for it.
+
+### 7.2 The trail of the playback
+
+The pause of the phone could not be told apart from a slow network, because
+nothing was written about it. The following lines are now always written, also
+in a build that is not a debug build:
+
+* `PlayerService` — the reason of the pause (`USER`, `FOCUS_LOSS`,
+  `FOCUS_LOSS_TRANSIENT`, `METERED_CONNECTION`) and every change of the audio
+  focus.
+* `RadioPlayer` — every change of the state of the player.
+* `ExoPlayerWrapper` — the start of the buffering and how long it lasted, the
+  URL that was opened, and the fact that a pause stops **and releases** the
+  player.
+
+The last point is the answer to the question of the pause. `ExoPlayerWrapper.pause()`
+calls `player.stop()` **and** `player.release()`, so the player is gone when the
+playback continues. `PlayerService.resume()` then sees that nothing is playing
+and starts the station from the beginning: the link of the station is looked up
+again and the stream is buffered again. Every pause therefore costs a request
+and a new buffering. The log shows this trail, so the symptom can be told
+apart from a real network problem.
+
+**The playback engine was not changed.** The behaviour of the pause is the
+same as before - only the trail of it was made visible.
+
+### 7.3 The commands that ran
+
+```
+.\gradlew.bat --no-daemon :app:assembleFreeDebug :app:testFreeDebugUnitTest :app:lintFreeDebug
+```
+
+| Task | Result |
+|------|--------|
+| `:app:assembleFreeDebug` | `RadioDroid-free-debug-DEV-0.86.907-morckx-c3cc233.apk` |
+| `:app:testFreeDebugUnitTest` | 358 tests, 0 failed |
+| `:app:lintFreeDebug` | 0 errors, 892 warnings, 1 hint |
+
+The 37 new tests are in `logging/LogRingBufferTest.java`,
+`logging/LogQueryTest.java`, `logging/LogEntryTest.java` and
+`logging/LogSettingTest.java`.
+
+The warnings of the lint report are the `DefaultLocale` and `MissingPermission`
+findings of the code that was already in the workspace. The three findings of
+the new code were fixed instead of being left in the report.
+
+### 7.4 The toolchain of the workspace
+
+`scripts/setup-local.ps1` could not find the JDK 17, because the version of a
+JDK is written into the error stream and the script stopped at the first
+error. The detection now reads the version with the error stream allowed, so
+the documented command `scripts\build-local.ps1 :app:assembleFreeDebug` works
+again.
+
+---
+
 ## Not verified / not claimed
 
 * **No device or emulator verification.** No instrumented (Espresso) test was
   executed — there is no connected device or emulator in this environment. The
   whole `app/src/androidTest/` suite (18 test/support files, including
   `UIPlaybackTest`, `UINotificationTests` and `UIHistoryFragmentTest`) remains
-  **unexecuted**.
+  **unexecuted**. Everything in § 6 is backed by the build, by the unit tests
+  and by the lint run — **not** by a device run.
 * **No CI runner.** The API 24 / 30 / 34 / 37 instrumented matrix required by
   ROADMAP §5 Phase 0 is not wired up in this workspace.
 * **No Play-signed release build.** The Play upload key is unavailable, so no
@@ -687,12 +937,31 @@ otherwise.
 * **xueshi86 features were not ported.** Deliberately deferred to a later
   phase; `vendor/xueshi86-port/` is reserved for them.
 * **The playback engine was not rewritten.** `ExoPlayerWrapper` and the ring
-  buffer keep their existing structure.
+  buffer keep their existing structure. The continuous TS recovery of the
+  reference implementation was **not** ported — see § 6.6.
 * **The MediaSession class was not migrated to Media3's `MediaSession`.** Only
   the data model was — see § 3.5 for the verified reasons.
-* **`AsyncTask` was not removed.** ~15 call sites remain; see § 2.4.
-* **No device-level confirmation of the Phase 1 / Phase 2 UI changes**
-  (edge-to-edge, notification permission prompt, notification text, MediaSession
-  metadata, Android Auto tree). Those are backed by unit tests and by the
-  build, not by a device run. In particular the Android Auto tree was not
-  exercised on a head unit.
+* **`AsyncTask` was not removed.** ~15 call sites remain; see § 2.4. Two of the
+  new screens follow the same pattern, so the code base stays consistent.
+* **The Last.fm scrobbling needs an API key of the user.** RadioDroid ships
+  no key of its own, so the scrobbling stays switched off until a key and a
+  secret are put into the settings. The key that is used for the album art
+  (`last_fm_api_key`) is the same one.
+* **The xmplaylist lookup is switched off by default**, because it sends the
+  name of the station to another service.
+* **The pre recording needs the rewind to be switched on**, because the bytes
+  before the recording come out of the ring buffer of the rewind.
+* **The in-app update only installs the package in the builds that are
+  distributed outside of the Play Store.** The permission
+  `REQUEST_INSTALL_PACKAGES` lives in the manifest of the free flavour only.
+* **The log screen was not verified on a device.** The build, the 358 unit
+  tests and the lint run back § 7, but there is no connected device or
+  emulator in this environment, so the screen was not opened and the pause was
+  not exercised on a phone. What the pause costs (a new request and a new
+  buffering) was read out of the code of `ExoPlayerWrapper.pause()` and
+  `PlayerService.resume()` — the log that is now written shows it, but it was
+  not seen on a device yet.
+* **The log of the last run of the app is read back at the start.** The lines
+  of the log file are put into the buffer, so a run that was killed is still
+  to be seen. The lines of the restored log carry the tag `last run` and the
+  time of the start of the app, not the time of the line itself.

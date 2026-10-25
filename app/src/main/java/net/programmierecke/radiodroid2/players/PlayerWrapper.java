@@ -29,6 +29,17 @@ public interface PlayerWrapper extends Recordable {
 
     void stop();
 
+    /**
+     * Opens the stream again without resolving the station link again.
+     *
+     * <p>Used when the stream died but the player is still alive. A player
+     * that cannot do that reports {@link #isReconnectPossible()} as false.</p>
+     */
+    void reconnect();
+
+    /** Whether {@link #reconnect()} can do anything. */
+    boolean isReconnectPossible();
+
     boolean isPlaying();
 
     long getBufferedMs();
