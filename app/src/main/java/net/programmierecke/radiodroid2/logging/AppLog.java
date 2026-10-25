@@ -162,7 +162,7 @@ public final class AppLog {
             if (line == null || line.isEmpty()) {
                 continue;
             }
-            BUFFER.append(new LogEntry(now, LogLevel.INFO, TAG_OF_PREVIOUS_RUN, line));
+            BUFFER.append(new LogEntry(now, LogLevel.INFO, TAG_OF_PREVIOUS_RUN, LogRedactor.redact(line)));
         }
     }
 
@@ -246,6 +246,10 @@ public final class AppLog {
      * Writes the given lines into a text that can be handed over to somebody
      * else.
      *
+     * <p>The lines are taken through the redactor again, so a line that was
+     * written before the redactor existed cannot carry a secret into the
+     * text that leaves the app.</p>
+     *
      * @param entries the lines to write
      * @return the text of the log
      */
@@ -254,7 +258,7 @@ public final class AppLog {
         builder.append("RadioDroid log\n");
         if (entries != null) {
             for (LogEntry entry : entries) {
-                builder.append(entry.formatForFile());
+                builder.append(safeEntry(entry).formatForFile());
                 builder.append('\n');
             }
         }
@@ -421,17 +425,49 @@ public final class AppLog {
         }
     }
 
+    /**
+     * Keeps the line in the log of the app and writes it into the log file.
+     *
+     * <p>This is the one place where a line of the log is made, so this is
+     * the one place where the secrets are taken out. Every line that reaches
+     * the file, the screen of the app and the text that is shared goes
+     * through {@link LogRedactor} first, so no caller can leak a secret by
+     * forgetting to take it out. The text of the error is taken out as
+     * well, because it can carry the address of the server of the user.</p>
+     *
+     * @param level the severity of the line
+     * @param tag the tag of the line
+     * @param msg the text of the line
+     * @param tr the error of the line, may be null
+     */
     private static void capture(LogLevel level, String tag, String msg, Throwable tr) {
         if (!captureEnabled || !level.isAtLeast(minimumLevel)) {
             return;
         }
-        String text = msg == null ? "null" : msg;
-        String stackTrace = tr == null ? null : LogStackTrace.of(tr);
-        LogEntry entry = new LogEntry(System.currentTimeMillis(), level, tag, text, stackTrace);
+        String safeTag = LogRedactor.redactTag(tag);
+        String text = msg == null ? "null" : LogRedactor.redact(msg, tag);
+        String stackTrace = tr == null ? null : LogRedactor.redact(LogStackTrace.of(tr), tag);
+        LogEntry entry = new LogEntry(System.currentTimeMillis(), level, safeTag, text, stackTrace);
         BUFFER.append(entry);
         LogFileStore store = fileStore;
         if (store != null) {
             store.write(entry.formatForFile());
         }
+    }
+
+    /**
+     * A line of the log without the secrets in it.
+     *
+     * @param entry the line of the log
+     * @return the line without the secrets
+     */
+    private static LogEntry safeEntry(LogEntry entry) {
+        if (entry == null) {
+            return new LogEntry(0, LogLevel.INFO, "", "");
+        }
+        return new LogEntry(entry.getTimestampMs(), entry.getLevel(),
+                LogRedactor.redactTag(entry.getTag()),
+                LogRedactor.redact(entry.getMessage(), entry.getTag()),
+                LogRedactor.redact(entry.getStackTrace(), entry.getTag()));
     }
 }
