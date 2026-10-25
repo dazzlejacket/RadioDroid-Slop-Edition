@@ -6,9 +6,21 @@ import android.os.Parcelable;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import net.programmierecke.radiodroid2.station.live.metadata.MetadataSource;
+import net.programmierecke.radiodroid2.station.live.metadata.NormalizedTrackMetadata;
+
 import java.util.List;
 import java.util.Map;
 
+/**
+ * The information about the track that is playing.
+ *
+ * <p>The title and the artist are the values that the normalisation found.
+ * They are the same values that the notification, the media session, the
+ * screens and the scrobbler show. The text that the station sent is kept in
+ * {@link #getRawTitle()} and {@link #getRawArtist()}, so that nothing is
+ * lost.</p>
+ */
 public class StreamLiveInfo implements Parcelable {
 
     /**
@@ -32,7 +44,8 @@ public class StreamLiveInfo implements Parcelable {
             return;
         }
 
-        title = TrackTitleSplitter.normalize(streamTitle);
+        rawTitle = TrackTitleSplitter.normalize(streamTitle);
+        title = rawTitle;
         if (title.isEmpty()) {
             return;
         }
@@ -51,12 +64,38 @@ public class StreamLiveInfo implements Parcelable {
                                                     String title) {
         StreamLiveInfo info = new StreamLiveInfo((Map<String, String>) null);
         info.rawMetadata = rawMetadata;
-        info.title = TrackTitleSplitter.normalize(title);
-        info.artist = TrackTitleSplitter.normalize(artist);
-        info.track = info.title;
+        info.rawTitle = TrackTitleSplitter.normalize(title);
+        info.rawArtist = TrackTitleSplitter.normalize(artist);
+        info.title = info.rawTitle;
+        info.artist = info.rawArtist;
+        info.track = info.rawTitle;
         return info;
     }
 
+    /**
+     * Creates the info from the values that the normalisation found.
+     *
+     * <p>This is the way the player service builds the info that the rest of
+     * the app sees, so that every screen shows the same song.</p>
+     */
+    public static StreamLiveInfo fromNormalized(@Nullable Map<String, String> rawMetadata,
+                                                 @NonNull NormalizedTrackMetadata metadata) {
+        StreamLiveInfo info = new StreamLiveInfo((Map<String, String>) null);
+        info.rawMetadata = rawMetadata;
+        info.rawTitle = metadata.getRawTitle();
+        info.rawArtist = metadata.getRawArtist();
+        info.title = metadata.getDisplayTitle();
+        info.artist = metadata.getSongArtist();
+        info.track = metadata.getSongTitle();
+        info.source = metadata.getSource();
+        return info;
+    }
+
+    /**
+     * The title that is shown: the name of the song, the name of the artist
+     * when only the artist is known, or the name of the station when nothing
+     * is known.
+     */
     public @NonNull
     String getTitle() {
         return title;
@@ -67,14 +106,45 @@ public class StreamLiveInfo implements Parcelable {
         return ! (artist.isEmpty() || track.isEmpty());
     }
 
+    /**
+     * The artist of the song. Empty when the station did not name one.
+     */
     public @NonNull
     String getArtist() {
         return artist;
     }
 
+    /**
+     * The name of the song. Empty when the station did not name one.
+     */
     public @NonNull
     String getTrack() {
         return track;
+    }
+
+    /**
+     * The title exactly as the station sent it.
+     */
+    public @NonNull
+    String getRawTitle() {
+        return rawTitle;
+    }
+
+    /**
+     * The artist exactly as the station sent it. Empty when the station did
+     * not send an artist of its own.
+     */
+    public @NonNull
+    String getRawArtist() {
+        return rawArtist;
+    }
+
+    /**
+     * Where the information came from.
+     */
+    @NonNull
+    public MetadataSource getSource() {
+        return source;
     }
 
     /**
@@ -90,45 +160,12 @@ public class StreamLiveInfo implements Parcelable {
         return rawMetadata;
     }
 
-    /**
-     * Creates the info again, with the name of the station removed from the
-     * title.
-     *
-     * <p>Many stations put their own name in front of the title - "BBC Radio
-     * 4 - Song". That name is not the artist of the track, so it is removed
-     * before the title is split into the artist and the track.</p>
-     *
-     * @param stationName the name of the station, may be empty
-     * @param separators  the separators that are used to split the title
-     * @return the info without the name of the station, or this one when
-     * nothing changed.
-     */
-    @NonNull
-    public StreamLiveInfo withoutStationName(@Nullable String stationName, @Nullable List<String> separators) {
-        if (stationName == null || stationName.trim().isEmpty() || rawMetadata == null) {
-            return this;
-        }
-        String streamTitle = rawMetadata.get(KEY_STREAM_TITLE);
-        if (streamTitle == null) {
-            return this;
-        }
-
-        TrackTitleSplitter.Result result = TrackTitleSplitter.split(streamTitle, separators, stationName);
-        if (result.getArtist().equals(artist) && result.getTrack().equals(track)) {
-            return this;
-        }
-
-        StreamLiveInfo info = new StreamLiveInfo((Map<String, String>) null);
-        info.rawMetadata = rawMetadata;
-        info.title = TrackTitleSplitter.normalize(streamTitle);
-        info.artist = result.getArtist();
-        info.track = result.getTrack();
-        return info;
-    }
-
     private String title = "";
     private String artist = "";
     private String track = "";
+    private String rawTitle = "";
+    private String rawArtist = "";
+    private MetadataSource source = MetadataSource.NONE;
     private Map<String, String> rawMetadata;
 
     protected StreamLiveInfo(Parcel in) {
@@ -136,6 +173,9 @@ public class StreamLiveInfo implements Parcelable {
         artist = in.readString();
         track = in.readString();
         in.readMap(rawMetadata, String.class.getClassLoader());
+        rawTitle = in.readString();
+        rawArtist = in.readString();
+        source = MetadataSource.values()[in.readInt()];
     }
 
     public static final Creator<StreamLiveInfo> CREATOR = new Creator<StreamLiveInfo>() {
@@ -161,5 +201,8 @@ public class StreamLiveInfo implements Parcelable {
         parcel.writeString(artist);
         parcel.writeString(track);
         parcel.writeMap(rawMetadata);
+        parcel.writeString(rawTitle);
+        parcel.writeString(rawArtist);
+        parcel.writeInt(source.ordinal());
     }
 }

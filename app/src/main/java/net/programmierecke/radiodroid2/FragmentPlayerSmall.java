@@ -282,10 +282,12 @@ public class FragmentPlayerSmall extends Fragment {
         textViewStationName.setText(stationName);
 
         StreamLiveInfo liveInfo = PlayerServiceUtil.getMetadataLive();
-        String streamTitle = liveInfo.getTitle();
-        if (!TextUtils.isEmpty(streamTitle)) {
+        // The normalised title and the normalised artist of the song, not the
+        // text that the station sent.
+        String songText = liveInfo.getTrackAndArtist();
+        if (!TextUtils.isEmpty(songText)) {
             textViewLiveInfo.setVisibility(View.VISIBLE);
-            textViewLiveInfo.setText(streamTitle);
+            textViewLiveInfo.setText(songText);
             textViewStationName.setGravity(Gravity.BOTTOM);
         } else {
             textViewLiveInfo.setVisibility(View.GONE);

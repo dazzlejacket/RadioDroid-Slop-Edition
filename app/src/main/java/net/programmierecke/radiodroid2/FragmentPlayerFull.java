@@ -579,10 +579,18 @@ public class FragmentPlayerFull extends Fragment {
             // TODO: add some of shoutcast info
 
             final StreamLiveInfo liveInfo = PlayerServiceUtil.getMetadataLive();
-            String streamTitle = liveInfo.getTitle();
+            // The title that the station sent is not shown. It can hold the
+            // name of the station and the artist of the song in one text. The
+            // normalised title and the normalised artist are shown instead.
+            String songTitle = liveInfo.getTrack();
+            String songArtist = liveInfo.getArtist();
 
-            if (!TextUtils.isEmpty(streamTitle)) {
-                textViewGeneralInfo.setText(streamTitle);
+            if (!TextUtils.isEmpty(songTitle)) {
+                textViewGeneralInfo.setText(songArtist.isEmpty()
+                        ? songTitle
+                        : songTitle + " - " + songArtist);
+            } else if (!TextUtils.isEmpty(songArtist)) {
+                textViewGeneralInfo.setText(songArtist);
             } else {
                 textViewGeneralInfo.setText(station.Name);
             }

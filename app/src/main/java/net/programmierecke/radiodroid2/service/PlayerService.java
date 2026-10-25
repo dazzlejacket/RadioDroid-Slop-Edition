@@ -76,6 +76,9 @@ import net.programmierecke.radiodroid2.players.selector.PlayerType;
 import net.programmierecke.radiodroid2.station.DataRadioStation;
 import net.programmierecke.radiodroid2.station.live.ShoutcastInfo;
 import net.programmierecke.radiodroid2.station.live.StreamLiveInfo;
+import net.programmierecke.radiodroid2.station.live.metadata.MetadataSource;
+import net.programmierecke.radiodroid2.station.live.metadata.NormalizedTrackMetadata;
+import net.programmierecke.radiodroid2.station.live.metadata.TrackMetadataNormalizer;
 import net.programmierecke.radiodroid2.station.live.metadata.lastfm.LfmApiClient;
 import net.programmierecke.radiodroid2.station.live.metadata.lastfm.LfmScrobbler;
 import net.programmierecke.radiodroid2.station.live.metadata.lastfm.LfmSettings;
@@ -170,6 +173,15 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
     private long seconds = 0;
 
     private StreamLiveInfo liveInfo = new StreamLiveInfo(null);
+
+    /**
+     * The metadata of the track that is playing, in the shape that the whole
+     * app uses it. It is made once, when the metadata of the stream arrives,
+     * and it is then given to the notification, to the media session, to the
+     * screens and to the scrobbler.
+     */
+    private NormalizedTrackMetadata currentMetadata = null;
+
     private ShoutcastInfo streamInfo;
 
     private boolean isHls = false;
@@ -212,6 +224,10 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
 
     // How often the name of the track of a SiriusXM channel is looked up.
     private static final long XM_PLAYLIST_POLL_INTERVAL_MS = 30_000L;
+
+    // How long the track of a SiriusXM channel is still the better value than
+    // the title of the stream.
+    private static final long XM_PLAYLIST_FRESH_MS = 2 * XM_PLAYLIST_POLL_INTERVAL_MS;
 
     /** The key of the setting that switches the SiriusXM lookup on. */
     private static final String PREF_XMPLAYLIST_ENABLED = XmPlaylistSettings.PREF_ENABLED;
@@ -610,7 +626,32 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
      */
     private void setupXmPlaylist(RadioDroidApp radioDroidApp) {
         xmPlaylistNowPlaying = new XmPlaylistNowPlaying(radioDroidApp.getHttpClient(), lfmExecutor,
-                (track, channel) -> handler.post(() -> applyXmPlaylistTrack(track, channel)));
+                new XmPlaylistNowPlaying.Listener() {
+                    @Override
+                    public void onNowPlaying(@NonNull XmPlaylistTrack track,
+                                             @NonNull XmPlaylistChannel channel) {
+                        handler.post(() -> applyXmPlaylistTrack(track, channel));
+                    }
+
+                    @Override
+                    public void onChannelResolved(@NonNull String channelId, @NonNull String deeplink) {
+                        // The stable number of the channel is kept on the
+                        // station, so that the channel is found by it the next
+                        // time and not by its name.
+                        DataRadioStation station = currentStation;
+                        if (station == null || channelId.isEmpty()) {
+                            return;
+                        }
+                        if (channelId.equals(station.XmPlaylistChannelId)) {
+                            return;
+                        }
+                        station.XmPlaylistChannelId = channelId;
+                        if (BuildConfig.DEBUG) {
+                            AppLog.i(TAG, "XMPLAYLIST channel=" + channelId
+                                    + " deeplink=" + deeplink);
+                        }
+                    }
+                });
 
         boolean enabled = sharedPref.getBoolean(PREF_XMPLAYLIST_ENABLED, false);
         xmPlaylistNowPlaying.setEnabled(enabled);
@@ -632,20 +673,43 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
         String artist = track.getArtistText();
         String title = track.title;
 
+        DataRadioStation station = currentStation;
+        NormalizedTrackMetadata metadata = TrackMetadataNormalizer.normalize(
+                new NormalizedTrackMetadata.Builder()
+                        .stationId(station == null ? "" : station.StationUuid)
+                        .stationName(station == null ? "" : station.Name)
+                        .rawTitle(title)
+                        .rawArtist(artist)
+                        .album(station == null ? "" : station.Name)
+                        .source(MetadataSource.XMPLAYLIST)
+                        .timestamp(System.currentTimeMillis())
+                        .separators(Utils.getMetadataSeparators(itsContext))
+                        .xmPlaylistChannelId(channel == null ? "" : channel.id)
+                        .channelNumber(channel == null ? "" : channel.number));
+
         StreamLiveInfo oldLiveInfo = this.liveInfo;
-        if (oldLiveInfo != null && title.equals(oldLiveInfo.getTitle())
-                && artist.equals(oldLiveInfo.getArtist())) {
+        if (oldLiveInfo != null
+                && oldLiveInfo.getTrack().equals(metadata.getSongTitle())
+                && oldLiveInfo.getArtist().equals(metadata.getSongArtist())) {
             // The same track, so nothing has to be shown again.
             return;
         }
 
-        this.liveInfo = StreamLiveInfo.fromArtistAndTitle(null, artist, title);
+        this.liveInfo = StreamLiveInfo.fromNormalized(null, metadata);
+        this.currentMetadata = metadata;
+
+        if (BuildConfig.DEBUG) {
+            AppLog.i(TAG, "XMPLAYLIST title=" + metadata.getSongTitle()
+                    + " artist=" + metadata.getSongArtist()
+                    + " rule=" + metadata.getRuleDescription());
+        }
 
         sendBroadCast(PLAYER_SERVICE_META_UPDATE);
         updateNotification();
 
         if (lfmScrobbler != null) {
-            lfmScrobbler.onTrackChanged(artist, title, System.currentTimeMillis());
+            lfmScrobbler.onTrackChanged(metadata.getSongArtist(), metadata.getSongTitle(),
+                    System.currentTimeMillis());
         }
     }
 
@@ -811,8 +875,19 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
     }
 
     public void setStation(DataRadioStation station) {
+        boolean stationChanged = this.currentStation == null
+                || station == null
+                || this.currentStation.StationUuid == null
+                || !this.currentStation.StationUuid.equals(station.StationUuid);
+
         this.currentStation = station;
         publishWidgetState();
+
+        if (stationChanged) {
+            // The song of the station before must not be shown any more. The
+            // song of the new station is only shown when it is known.
+            clearTrackMetadata();
+        }
 
         if (xmPlaylistNowPlaying != null) {
             // The setting is read again, so that a change in the settings
@@ -820,6 +895,16 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
             xmPlaylistNowPlaying.setEnabled(sharedPref.getBoolean(PREF_XMPLAYLIST_ENABLED, false));
             xmPlaylistNowPlaying.onStationChanged(station);
         }
+    }
+
+    /**
+     * Forgets the song that was shown for the station before.
+     */
+    private void clearTrackMetadata() {
+        liveInfo = new StreamLiveInfo(null);
+        currentMetadata = null;
+        sendBroadCast(PLAYER_SERVICE_META_UPDATE);
+        updateNotification();
     }
 
     /**
@@ -1388,12 +1473,19 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
                 setMediaPlaybackState(PlaybackStateCompat.STATE_BUFFERING);
                 break;
             case Playing:
-                // The notification shows the track as "Track Title - Artist" and
-                // the station name as the secondary text.
-                final String trackAndArtist = liveInfo.getTrackAndArtist();
-                if (!trackAndArtist.isEmpty()) {
-                    if (BuildConfig.DEBUG) AppLog.d(TAG, "update message:" + trackAndArtist);
-                    sendMessage(trackAndArtist, currentStation.Name, trackAndArtist);
+                // The notification shows the name of the song as the title and
+                // the artist of the song as the text. The name of the station
+                // is not mixed into the song, and the artist is not shown
+                // twice.
+                NormalizedTrackMetadata metadata = currentMetadata;
+                final String title = metadata != null ? metadata.getDisplayTitle() : "";
+                final String subtitle = metadata != null ? metadata.getDisplaySubtitle() : "";
+
+                if (!title.isEmpty()) {
+                    if (BuildConfig.DEBUG) AppLog.d(TAG, "update message:" + title);
+                    sendMessage(title,
+                            subtitle.isEmpty() ? currentStation.Name : subtitle,
+                            title);
                 } else {
                     sendMessage(currentStation.Name, itsContext.getResources().getString(R.string.notify_play), currentStation.Name);
                 }
@@ -1405,27 +1497,11 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
                     // Pano Scrobbler) receive the correct values. The artist
                     // stays empty when the station does not send one - the
                     // title must not be reported as the artist.
-                    String sessionTitle;
-                    String sessionArtist;
-
-                    if (liveInfo.hasArtistAndTrack()) {
-                        sessionTitle = liveInfo.getTrack();
-                        sessionArtist = liveInfo.getArtist();
-                    } else if (!liveInfo.getTrack().isEmpty()) {
-                        sessionTitle = liveInfo.getTrack();
-                        sessionArtist = "";
-                    } else {
-                        // No track information at all, the station name is the
-                        // only thing that can be shown.
-                        sessionTitle = currentStation.Name;
-                        sessionArtist = "";
-                    }
-
-                    MediaMetadata metadata = MediaMetadataFactory.buildMediaMetadata(
-                            sessionTitle, sessionArtist, currentStation.Name);
+                    MediaMetadata metadataModel = MediaMetadataFactory.buildMediaMetadata(
+                            metadata != null ? metadata : emptyMetadata());
 
                     mediaSession.setMetadata(MediaMetadataFactory.toMediaMetadataCompat(
-                            metadata, radioIcon.getBitmap()));
+                            metadataModel, radioIcon.getBitmap()));
                 }
 
                 setMediaPlaybackState(PlaybackStateCompat.STATE_PLAYING);
@@ -1675,32 +1751,49 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
 
     @Override
     public void foundLiveStreamInfo(final StreamLiveInfo liveInfo) {
-        // Many stations put their own name in front of the title. That name
-        // is not the artist of the track, so it is removed before the title
-        // is split - otherwise the notification would show the name of the
-        // station where the artist belongs.
-        StreamLiveInfo info = liveInfo.withoutStationName(
-                currentStation == null ? null : currentStation.Name,
-                Utils.getMetadataSeparators(itsContext));
+        // The title of the station is turned into the name of the song and
+        // the name of the artist once. Everything that shows the track gets
+        // the same values from here.
+        NormalizedTrackMetadata metadata = normalizeMetadata(liveInfo, MetadataSource.STREAM);
+
+        if (hasFreshExternalMetadata()) {
+            // The track of a SiriusXM channel comes from the xmplaylist
+            // service. The stream of such a channel does not report a song, so
+            // the value from the service is the better one and it stays.
+            if (BuildConfig.DEBUG) AppLog.d(TAG, "the track of the channel is known already");
+            return;
+        }
 
         StreamLiveInfo oldLiveInfo = this.liveInfo;
-        this.liveInfo = info;
+        this.liveInfo = StreamLiveInfo.fromNormalized(liveInfo.getRawMetadata(), metadata);
+        this.currentMetadata = metadata;
 
         if (BuildConfig.DEBUG) {
             Map<String, String> rawMetadata = liveInfo.getRawMetadata();
-            for (String key : rawMetadata.keySet()) {
-                AppLog.i(TAG, "INFO:" + key + "=" + rawMetadata.get(key));
+            if (rawMetadata != null) {
+                for (String key : rawMetadata.keySet()) {
+                    AppLog.i(TAG, "INFO:" + key + "=" + rawMetadata.get(key));
+                }
             }
+            AppLog.i(TAG, "META source=" + metadata.getSource()
+                    + " rule=" + metadata.getRuleDescription()
+                    + " confidence=" + metadata.getConfidence()
+                    + " title=" + metadata.getSongTitle()
+                    + " artist=" + metadata.getSongArtist());
         }
 
-        if (oldLiveInfo == null || !oldLiveInfo.getTitle().equals(liveInfo.getTitle())) {
+        boolean trackChanged = oldLiveInfo == null
+                || !oldLiveInfo.getTrack().equals(metadata.getSongTitle())
+                || !oldLiveInfo.getArtist().equals(metadata.getSongArtist());
+
+        if (trackChanged) {
             sendBroadCast(PLAYER_SERVICE_META_UPDATE);
             updateNotification();
 
             // The scrobbler needs to know about every new track, even when
             // the title is the same but the artist changed.
             if (lfmScrobbler != null) {
-                lfmScrobbler.onTrackChanged(liveInfo.getArtist(), liveInfo.getTitle(),
+                lfmScrobbler.onTrackChanged(metadata.getSongArtist(), metadata.getSongTitle(),
                         System.currentTimeMillis());
             }
 
@@ -1708,7 +1801,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
             Date currentTime = calendar.getTime();
 
             trackHistoryRepository.getLastInsertedHistoryItem((trackHistoryEntry, dao) -> {
-                if (trackHistoryEntry != null && trackHistoryEntry.title.equals(liveInfo.getTitle())) {
+                if (trackHistoryEntry != null && trackHistoryEntry.title.equals(metadata.getSongTitle())) {
                     // Prevent from generating several same entries when rapidly doing pause and resume.
                     trackHistoryEntry.endTime = new Date(0);
                     dao.update(trackHistoryEntry);
@@ -1717,9 +1810,9 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
 
                     TrackHistoryEntry newTrackHistoryEntry = new TrackHistoryEntry();
                     newTrackHistoryEntry.stationUuid = currentStation.StationUuid;
-                    newTrackHistoryEntry.artist = liveInfo.getArtist();
-                    newTrackHistoryEntry.title = liveInfo.getTitle();
-                    newTrackHistoryEntry.track = liveInfo.getTrack();
+                    newTrackHistoryEntry.artist = metadata.getSongArtist();
+                    newTrackHistoryEntry.title = metadata.getSongTitle();
+                    newTrackHistoryEntry.track = metadata.getSongTitle();
                     newTrackHistoryEntry.stationIconUrl = currentStation.IconUrl;
                     newTrackHistoryEntry.startTime = currentTime;
                     newTrackHistoryEntry.endTime = new Date(0);
@@ -1728,5 +1821,64 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
                 }
             });
         }
+    }
+
+    /**
+     * Turns the text of the station into the name of the song, the name of the
+     * artist and the information about the concert.
+     *
+     * @param info   the information that the stream sent
+     * @param source where the information came from
+     */
+    @NonNull
+    private NormalizedTrackMetadata normalizeMetadata(@NonNull StreamLiveInfo info,
+                                                      @NonNull MetadataSource source) {
+        DataRadioStation station = currentStation;
+        String stationName = station == null ? "" : station.Name;
+        String stationId = station == null ? "" : station.StationUuid;
+
+        return TrackMetadataNormalizer.normalize(new NormalizedTrackMetadata.Builder()
+                .stationId(stationId)
+                .stationName(stationName)
+                .rawTitle(info.getRawTitle())
+                .rawArtist(info.getRawArtist())
+                .album(stationName)
+                .source(source)
+                .timestamp(System.currentTimeMillis())
+                .separators(Utils.getMetadataSeparators(itsContext))
+                .xmPlaylistChannelId(station == null ? "" : station.XmPlaylistChannelId)
+                .channelNumber(station == null ? "" : station.XmPlaylistChannelNumber));
+    }
+
+    /**
+     * The metadata that is used when nothing is known about the song. The
+     * name of the station is then the only thing that can be shown.
+     */
+    @NonNull
+    private NormalizedTrackMetadata emptyMetadata() {
+        DataRadioStation station = currentStation;
+        return TrackMetadataNormalizer.normalize(new NormalizedTrackMetadata.Builder()
+                .stationId(station == null ? "" : station.StationUuid)
+                .stationName(station == null ? "" : station.Name)
+                .album(station == null ? "" : station.Name)
+                .source(MetadataSource.STATION_FALLBACK)
+                .timestamp(System.currentTimeMillis())
+                .separators(Utils.getMetadataSeparators(itsContext)));
+    }
+
+    /**
+     * Whether the track that is known comes from the xmplaylist service and
+     * is still fresh. Such a track is better than the title of the stream,
+     * because the stream of a SiriusXM channel does not report a song.
+     */
+    private boolean hasFreshExternalMetadata() {
+        if (currentMetadata == null) {
+            return false;
+        }
+        if (currentMetadata.getSource() != MetadataSource.XMPLAYLIST) {
+            return false;
+        }
+        long age = System.currentTimeMillis() - currentMetadata.getTimestamp();
+        return age < XM_PLAYLIST_FRESH_MS;
     }
 }

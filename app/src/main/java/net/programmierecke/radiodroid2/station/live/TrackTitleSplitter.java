@@ -298,7 +298,7 @@ public final class TrackTitleSplitter {
      * artist name. It only rejects values that cannot be an artist at all, so
      * that no wrong guess is made.
      */
-    private static boolean looksLikeArtist(String artist) {
+    public static boolean looksLikeArtist(String artist) {
         boolean hasLetter = false;
         for (int i = 0; i < artist.length(); i++) {
             if (Character.isLetterOrDigit(artist.charAt(i))) {

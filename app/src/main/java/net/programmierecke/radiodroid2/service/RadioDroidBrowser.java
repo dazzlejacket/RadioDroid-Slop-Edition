@@ -38,6 +38,7 @@ import net.programmierecke.radiodroid2.database.station.StationEntity;
 import net.programmierecke.radiodroid2.database.station.StationFolder;
 import net.programmierecke.radiodroid2.database.station.StationRepository;
 import net.programmierecke.radiodroid2.station.DataRadioStation;
+import net.programmierecke.radiodroid2.station.live.StreamLiveInfo;
 
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
@@ -451,6 +452,19 @@ public class RadioDroidBrowser {
         Resources resources = radioDroidApp.getResources();
         List<MediaBrowserCompat.MediaItem> mediaItems = new ArrayList<>();
 
+        // The station that is playing shows the song that it plays, so that
+        // the car shows the same song as the phone.
+        String playingStationUuid = "";
+        String playingSong = "";
+        DataRadioStation currentStation = PlayerServiceUtil.getCurrentStation();
+        if (currentStation != null && currentStation.StationUuid != null) {
+            playingStationUuid = currentStation.StationUuid;
+        }
+        StreamLiveInfo liveInfo = PlayerServiceUtil.getMetadataLive();
+        if (liveInfo != null) {
+            playingSong = liveInfo.getTrackAndArtist();
+        }
+
         for (DataRadioStation station : stations) {
 
             Bitmap stationIcon = stationIdToIcon.get(station.StationUuid);
@@ -470,10 +484,15 @@ public class RadioDroidBrowser {
                 artworkUri = resourceToUri(resources, R.drawable.ic_photo_24dp);
             }
 
+            String subtitle = station.Country + " " + station.TagsAll;
+            if (!playingSong.isEmpty() && playingStationUuid.equals(station.StationUuid)) {
+                subtitle = playingSong;
+            }
+
             androidx.media3.common.MediaItem item = BrowserItemFactory.stationItem(
                     MEDIA_ID_MUSICS_HISTORY + LEAF_SEPARATOR + station.StationUuid,
                     station.Name,
-                    station.Country + " " + station.TagsAll,
+                    subtitle,
                     artworkUri);
 
             mediaItems.add(BrowserItemFactory.toBrowserItem(item, stationIcon));

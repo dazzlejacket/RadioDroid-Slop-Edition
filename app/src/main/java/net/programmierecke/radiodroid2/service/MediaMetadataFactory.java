@@ -3,8 +3,11 @@ package net.programmierecke.radiodroid2.service;
 import android.graphics.Bitmap;
 import android.support.v4.media.MediaMetadataCompat;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.media3.common.MediaMetadata;
+
+import net.programmierecke.radiodroid2.station.live.metadata.NormalizedTrackMetadata;
 
 /**
  * Builds the metadata of the media session.
@@ -17,11 +20,40 @@ import androidx.media3.common.MediaMetadata;
  *
  * <p>The title and the artist are separate values: a scrobbler like Pano
  * Scrobbler needs the real title and the real artist, and not the whole
- * "Artist - Title" string.
+ * "Artist - Title" string. The name of the station is the album, so that the
+ * identity of the station stays apart from the artist of the song.
  */
 public final class MediaMetadataFactory {
 
     private MediaMetadataFactory() {
+    }
+
+    /**
+     * Builds the metadata model of the session from the values that the
+     * normalisation found.
+     *
+     * @param metadata the metadata of the track that is playing
+     */
+    public static MediaMetadata buildMediaMetadata(@NonNull NormalizedTrackMetadata metadata) {
+        MediaMetadata.Builder builder = new MediaMetadata.Builder();
+
+        String title = metadata.getSongTitle();
+        String artist = metadata.getSongArtist();
+        String album = metadata.getAlbum();
+
+        if (!title.isEmpty()) {
+            builder.setTitle(title);
+            builder.setDisplayTitle(title);
+        }
+        if (!artist.isEmpty()) {
+            builder.setArtist(artist);
+            builder.setSubtitle(artist);
+        }
+        if (!album.isEmpty()) {
+            builder.setAlbumTitle(album);
+        }
+
+        return builder.build();
     }
 
     /**
@@ -38,9 +70,11 @@ public final class MediaMetadataFactory {
 
         if (title != null && !title.isEmpty()) {
             builder.setTitle(title);
+            builder.setDisplayTitle(title);
         }
         if (artist != null && !artist.isEmpty()) {
             builder.setArtist(artist);
+            builder.setSubtitle(artist);
         }
         if (station != null && !station.isEmpty()) {
             builder.setAlbumTitle(station);
@@ -69,6 +103,18 @@ public final class MediaMetadataFactory {
         }
         if (metadata.albumTitle != null) {
             builder.putString(MediaMetadataCompat.METADATA_KEY_ALBUM, metadata.albumTitle.toString());
+        }
+
+        // The title and the subtitle that the lock screen and the car show.
+        // They carry the same values as the title and the artist, so that no
+        // screen can show them the other way round.
+        if (metadata.displayTitle != null) {
+            builder.putString(MediaMetadataCompat.METADATA_KEY_DISPLAY_TITLE,
+                    metadata.displayTitle.toString());
+        }
+        if (metadata.subtitle != null) {
+            builder.putString(MediaMetadataCompat.METADATA_KEY_DISPLAY_SUBTITLE,
+                    metadata.subtitle.toString());
         }
 
         if (artwork != null) {
