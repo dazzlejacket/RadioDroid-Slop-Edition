@@ -32,6 +32,10 @@ public final class NormalizedTrackMetadata {
     private final String stationRuleId;
     private final NormalizationConfidence confidence;
     private final ConcertInfo concertInfo;
+    private final long eventStamp;
+    private final TrackFreshness freshness;
+    private final String channelId;
+    private final String channelNumber;
 
     private NormalizedTrackMetadata(@NonNull Builder builder) {
         this.stationId = orEmpty(builder.stationId);
@@ -40,7 +44,12 @@ public final class NormalizedTrackMetadata {
         this.rawArtist = orEmpty(builder.rawArtist);
         this.songTitle = orEmpty(builder.songTitle);
         this.songArtist = orEmpty(builder.songArtist);
-        this.album = orEmpty(builder.album);
+        // The album that the normalisation found is better than the album
+        // that the caller brought in, because the caller only knows the name
+        // of the station.
+        this.album = orEmpty(builder.resolvedAlbum.isEmpty()
+                ? builder.album
+                : builder.resolvedAlbum);
         this.source = builder.source == null ? MetadataSource.NONE : builder.source;
         this.timestamp = builder.timestamp;
         this.ruleId = orEmpty(builder.ruleId);
@@ -49,6 +58,10 @@ public final class NormalizedTrackMetadata {
                 ? NormalizationConfidence.NONE
                 : builder.confidence;
         this.concertInfo = builder.concertInfo;
+        this.eventStamp = builder.eventStamp;
+        this.freshness = builder.freshness == null ? TrackFreshness.UNKNOWN : builder.freshness;
+        this.channelId = orEmpty(builder.xmPlaylistChannelId);
+        this.channelNumber = orEmpty(builder.channelNumber);
     }
 
     /**
@@ -159,6 +172,70 @@ public final class NormalizedTrackMetadata {
     }
 
     /**
+     * The time the song was started, in milliseconds since the epoch.
+     *
+     * <p>The value is 0 when the source does not say when the song was
+     * started. It is the part of the identity of a track that tells a song
+     * that is played a second time from the first time.</p>
+     */
+    public long getEventStamp() {
+        return eventStamp;
+    }
+
+    /**
+     * How sure the app is that the track is the track that plays now.
+     */
+    @NonNull
+    public TrackFreshness getFreshness() {
+        return freshness;
+    }
+
+    /**
+     * The identifier of the channel of the SiriusXM service that the station
+     * was found to be, empty when the station was not found.
+     */
+    @NonNull
+    public String getChannelId() {
+        return channelId;
+    }
+
+    /**
+     * The number of the channel of the SiriusXM service that the station was
+     * found to be, empty when the station was not found.
+     */
+    @NonNull
+    public String getChannelNumber() {
+        return channelNumber;
+    }
+
+    /**
+     * Whether the station was found at the SiriusXM service.
+     *
+     * <p>The name of the station is not part of it, so that the name of the
+     * station does not leave the device in the diagnostics.</p>
+     */
+    public boolean isMappedToChannel() {
+        return !channelId.isEmpty() || !channelNumber.isEmpty();
+    }
+
+    /**
+     * A short text that says how the station was found, for the diagnostics.
+     */
+    @NonNull
+    public String getMappingStatus() {
+        if (channelId.isEmpty() && channelNumber.isEmpty()) {
+            return "unmapped";
+        }
+        if (channelId.isEmpty()) {
+            return "number:" + channelNumber;
+        }
+        if (channelNumber.isEmpty()) {
+            return "id:" + channelId;
+        }
+        return "id:" + channelId + ",number:" + channelNumber;
+    }
+
+    /**
      * Whether a song is known. When it is not, the name of the station is
      * shown instead.
      */
@@ -241,6 +318,40 @@ public final class NormalizedTrackMetadata {
         private String knownArtist = "";
         private String channelNumber = "";
         private String xmPlaylistChannelId = "";
+        private String resolvedAlbum = "";
+        private long eventStamp;
+        private TrackFreshness freshness = TrackFreshness.UNKNOWN;
+
+        /**
+         * The album that the normalisation found in the text of the source.
+         *
+         * <p>It is better than the album that the caller brought in, because
+         * the caller only knows the name of the station.</p>
+         */
+        Builder resolvedAlbum(@Nullable String value) {
+            this.resolvedAlbum = orEmpty(value);
+            return this;
+        }
+
+        /**
+         * The time the song was started, in milliseconds since the epoch.
+         *
+         * <p>A value of 0 means that the source does not say when the song
+         * was started. The value tells a song that is played a second time
+         * from the first time.</p>
+         */
+        public Builder eventStamp(long value) {
+            this.eventStamp = value;
+            return this;
+        }
+
+        /**
+         * How sure the app is that the track is the track that plays now.
+         */
+        public Builder freshness(@Nullable TrackFreshness value) {
+            this.freshness = value == null ? TrackFreshness.UNKNOWN : value;
+            return this;
+        }
 
         /**
          * The separators that the user has chosen to split a title into an
@@ -390,6 +501,14 @@ public final class NormalizedTrackMetadata {
 
         long getTimestamp() {
             return timestamp;
+        }
+
+        long getEventStamp() {
+            return eventStamp;
+        }
+
+        TrackFreshness getFreshness() {
+            return freshness;
         }
     }
 }

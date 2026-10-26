@@ -2,6 +2,8 @@ package net.programmierecke.radiodroid2.service;
 
 import java.util.Calendar;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -46,6 +48,7 @@ import android.support.v4.media.session.MediaSessionCompat;
 import android.support.v4.media.session.PlaybackStateCompat;
 import android.text.TextUtils;
 import net.programmierecke.radiodroid2.logging.AppLog;
+import net.programmierecke.radiodroid2.logging.Diagnostics;
 import android.util.TypedValue;
 import android.view.KeyEvent;
 import android.widget.Toast;
@@ -78,6 +81,8 @@ import net.programmierecke.radiodroid2.station.live.ShoutcastInfo;
 import net.programmierecke.radiodroid2.station.live.StreamLiveInfo;
 import net.programmierecke.radiodroid2.station.live.metadata.MetadataSource;
 import net.programmierecke.radiodroid2.station.live.metadata.NormalizedTrackMetadata;
+import net.programmierecke.radiodroid2.station.live.metadata.TrackEventTracker;
+import net.programmierecke.radiodroid2.station.live.metadata.TrackFreshness;
 import net.programmierecke.radiodroid2.station.live.metadata.TrackMetadataNormalizer;
 import net.programmierecke.radiodroid2.station.live.metadata.lastfm.LfmApiClient;
 import net.programmierecke.radiodroid2.station.live.metadata.lastfm.LfmScrobbler;
@@ -182,6 +187,12 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
      */
     private NormalizedTrackMetadata currentMetadata = null;
 
+    /**
+     * Tells the app whether the metadata that just arrived is a new song or
+     * the song that it already knows.
+     */
+    private final TrackEventTracker trackEventTracker = new TrackEventTracker();
+
     private ShoutcastInfo streamInfo;
 
     private boolean isHls = false;
@@ -228,6 +239,17 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
     // How long the track of a SiriusXM channel is still the better value than
     // the title of the stream.
     private static final long XM_PLAYLIST_FRESH_MS = 2 * XM_PLAYLIST_POLL_INTERVAL_MS;
+
+    /**
+     * How long a track of the SiriusXM service is taken to be the song that
+     * plays right now.
+     *
+     * <p>The service writes the time into every entry, so the age of the
+     * entry says how long ago the song was started. A song of a few minutes
+     * is the song that plays now. An older song is the last known song, and
+     * the app says so instead of claiming that it plays now.</p>
+     */
+    private static final long XM_PLAYLIST_NOW_PLAYING_MAX_AGE_MS = 6 * 60 * 1000L;
 
     /** The key of the setting that switches the SiriusXM lookup on. */
     private static final String PREF_XMPLAYLIST_ENABLED = XmPlaylistSettings.PREF_ENABLED;
@@ -458,7 +480,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
         }
     };
 
-    private MediaSessionCompat.Callback mediaSessionCallback = null;
+    private MediaSessionCallback mediaSessionCallback = null;
 
     private final AudioManager.OnAudioFocusChangeListener afChangeListener =
             new AudioManager.OnAudioFocusChangeListener() {
@@ -653,7 +675,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
                     }
                 });
 
-        boolean enabled = sharedPref.getBoolean(PREF_XMPLAYLIST_ENABLED, false);
+        boolean enabled = XmPlaylistSettings.isEnabled(this);
         xmPlaylistNowPlaying.setEnabled(enabled);
 
         handler.postDelayed(xmPlaylistPollRunnable, XM_PLAYLIST_POLL_INTERVAL_MS);
@@ -664,6 +686,11 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
      *
      * <p>The information of the stream is replaced, because the stream of a
      * SiriusXM channel does not report anything.</p>
+     *
+     * <p>The service names the track that it was told about. The audio of a
+     * third party stream is not always in step with it, so the app does not
+     * claim that the track plays right now: it shows how fresh the
+     * information is.</p>
      */
     private void applyXmPlaylistTrack(XmPlaylistTrack track, XmPlaylistChannel channel) {
         if (!track.isUsable()) {
@@ -685,32 +712,97 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
                         .timestamp(System.currentTimeMillis())
                         .separators(Utils.getMetadataSeparators(itsContext))
                         .xmPlaylistChannelId(channel == null ? "" : channel.id)
-                        .channelNumber(channel == null ? "" : channel.number));
+                        .channelNumber(channel == null ? "" : channel.number)
+                        .eventStamp(track.timestampMillis)
+                        .freshness(freshnessOfXmPlaylistTrack(track)));
 
-        StreamLiveInfo oldLiveInfo = this.liveInfo;
-        if (oldLiveInfo != null
-                && oldLiveInfo.getTrack().equals(metadata.getSongTitle())
-                && oldLiveInfo.getArtist().equals(metadata.getSongArtist())) {
-            // The same track, so nothing has to be shown again.
-            return;
+        NormalizedTrackMetadata previous = this.currentMetadata;
+        boolean isNewEvent = trackEventTracker.isNewEvent(metadata);
+
+        boolean displayChanged = previous == null
+                || !previous.getSongTitle().equals(metadata.getSongTitle())
+                || !previous.getSongArtist().equals(metadata.getSongArtist());
+
+        if (isNewEvent) {
+            // Only a new song is written into the log, so that the log does
+            // not fill up with the same track again and again.
+            logMetadataDecision("xmplaylist", metadata, track.timestampMillis);
         }
 
         this.liveInfo = StreamLiveInfo.fromNormalized(null, metadata);
         this.currentMetadata = metadata;
 
-        if (BuildConfig.DEBUG) {
-            AppLog.i(TAG, "XMPLAYLIST title=" + metadata.getSongTitle()
-                    + " artist=" + metadata.getSongArtist()
-                    + " rule=" + metadata.getRuleDescription());
+        if (displayChanged) {
+            sendBroadCast(PLAYER_SERVICE_META_UPDATE);
+            updateNotification();
         }
 
-        sendBroadCast(PLAYER_SERVICE_META_UPDATE);
-        updateNotification();
-
-        if (lfmScrobbler != null) {
+        if (isNewEvent && lfmScrobbler != null) {
+            // The scrobbler only hears about a song when it really is a new
+            // song. The service tells the same track again and again.
             lfmScrobbler.onTrackChanged(metadata.getSongArtist(), metadata.getSongTitle(),
                     System.currentTimeMillis());
         }
+    }
+
+    /**
+     * How fresh the track of the xmplaylist service is.
+     *
+     * <p>The service writes the time into every entry, so the age of the
+     * entry says how long ago the song was started. A song that was started a
+     * moment ago is very likely the song that plays now. A song that was
+     * started a long time ago is the last known song and not the song that
+     * plays now.</p>
+     *
+     * @param track the track that the service named
+     * @return how sure the app is that the track plays right now
+     */
+    @NonNull
+    private TrackFreshness freshnessOfXmPlaylistTrack(@NonNull XmPlaylistTrack track) {
+        long stamp = track.timestampMillis;
+        if (stamp <= 0) {
+            return TrackFreshness.UNKNOWN;
+        }
+        long age = System.currentTimeMillis() - stamp;
+        if (age < 0) {
+            // The time of the service is ahead of the time of the phone, so
+            // the track cannot be too old.
+            return TrackFreshness.RECENT;
+        }
+        if (age <= XM_PLAYLIST_NOW_PLAYING_MAX_AGE_MS) {
+            return TrackFreshness.RECENT;
+        }
+        return TrackFreshness.STALE;
+    }
+
+    /**
+     * Writes the decision of the normalisation into the log.
+     *
+     * <p>The line carries the text that the source sent, the values that the
+     * normalisation found, the rule that was used and the state of the
+     * mapping of the station to the SiriusXM service. That is everything that
+     * is needed to see why a track looks the way it looks.</p>
+     *
+     * @param source    where the information came from
+     * @param metadata  the metadata that the normalisation made
+     * @param eventStamp the time the song was started, 0 when unknown
+     */
+    private void logMetadataDecision(@NonNull String source,
+                                     @NonNull NormalizedTrackMetadata metadata,
+                                     long eventStamp) {
+        Map<String, Object> values = new HashMap<>();
+        values.put("source", source);
+        values.put("rule", metadata.getRuleDescription());
+        values.put("confidence", metadata.getConfidence().name().toLowerCase(Locale.ROOT));
+        values.put("freshness", metadata.getFreshness().getShortName());
+        values.put("raw_title", metadata.getRawTitle());
+        values.put("raw_artist", metadata.getRawArtist());
+        values.put("title", metadata.getSongTitle());
+        values.put("artist", metadata.getSongArtist());
+        values.put("album", metadata.getAlbum());
+        values.put("mapping", metadata.getMappingStatus());
+        values.put("event", eventStamp > 0 ? Long.toString(eventStamp) : "-");
+        Diagnostics.summary(TAG, "metadata", values);
     }
 
     /**
@@ -748,6 +840,10 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
         }
 
         mediaSession.release();
+
+        if (mediaSessionCallback != null) {
+            mediaSessionCallback.release();
+        }
 
         radioPlayer.destroy();
 
@@ -887,12 +983,15 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
             // The song of the station before must not be shown any more. The
             // song of the new station is only shown when it is known.
             clearTrackMetadata();
+            // The song of the new station is a new song, even when it has the
+            // same name as the song of the station before it.
+            trackEventTracker.reset();
         }
 
         if (xmPlaylistNowPlaying != null) {
             // The setting is read again, so that a change in the settings
             // takes effect without restarting the playback.
-            xmPlaylistNowPlaying.setEnabled(sharedPref.getBoolean(PREF_XMPLAYLIST_ENABLED, false));
+            xmPlaylistNowPlaying.setEnabled(XmPlaylistSettings.isEnabled(this));
             xmPlaylistNowPlaying.onStationChanged(station);
         }
     }
@@ -1762,7 +1861,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
         // The title of the station is turned into the name of the song and
         // the name of the artist once. Everything that shows the track gets
         // the same values from here.
-        NormalizedTrackMetadata metadata = normalizeMetadata(liveInfo, MetadataSource.STREAM);
+        NormalizedTrackMetadata metadata = normalizeMetadata(liveInfo, sourceOfStreamInfo(liveInfo));
 
         if (hasFreshExternalMetadata()) {
             // The track of a SiriusXM channel comes from the xmplaylist
@@ -1771,6 +1870,8 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
             if (BuildConfig.DEBUG) AppLog.d(TAG, "the track of the channel is known already");
             return;
         }
+
+        logMetadataDecision("stream", metadata, 0);
 
         StreamLiveInfo oldLiveInfo = this.liveInfo;
         this.liveInfo = StreamLiveInfo.fromNormalized(liveInfo.getRawMetadata(), metadata);
@@ -1783,12 +1884,11 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
                     AppLog.i(TAG, "INFO:" + key + "=" + rawMetadata.get(key));
                 }
             }
-            AppLog.i(TAG, "META source=" + metadata.getSource()
-                    + " rule=" + metadata.getRuleDescription()
-                    + " confidence=" + metadata.getConfidence()
-                    + " title=" + metadata.getSongTitle()
-                    + " artist=" + metadata.getSongArtist());
         }
+
+        // The tags of a stream repeat themselves every few seconds, so the
+        // scrobbler only hears about a song when it really is a new song.
+        boolean isNewEvent = trackEventTracker.isNewEvent(metadata);
 
         boolean trackChanged = oldLiveInfo == null
                 || !oldLiveInfo.getTrack().equals(metadata.getSongTitle())
@@ -1797,7 +1897,9 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
         if (trackChanged) {
             sendBroadCast(PLAYER_SERVICE_META_UPDATE);
             updateNotification();
+        }
 
+        if (isNewEvent) {
             // The scrobbler needs to know about every new track, even when
             // the title is the same but the artist changed.
             if (lfmScrobbler != null) {
@@ -1855,7 +1957,45 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
                 .timestamp(System.currentTimeMillis())
                 .separators(Utils.getMetadataSeparators(itsContext))
                 .xmPlaylistChannelId(station == null ? "" : station.XmPlaylistChannelId)
-                .channelNumber(station == null ? "" : station.XmPlaylistChannelNumber));
+                .channelNumber(station == null ? "" : station.XmPlaylistChannelNumber)
+                .freshness(freshnessOfSource(source)));
+    }
+
+    /**
+     * Where the information of the stream came from.
+     *
+     * <p>The tags of an HLS stream carry the artist in a field of its own, so
+     * the app knows that it is the artist of the song. The title of an ICY
+     * stream is one text, and the app has to split it.</p>
+     *
+     * @param info the information that the stream sent
+     * @return where the information came from
+     */
+    @NonNull
+    private static MetadataSource sourceOfStreamInfo(@NonNull StreamLiveInfo info) {
+        if (info.getSource() == MetadataSource.STREAM_ID3) {
+            return MetadataSource.STREAM_ID3;
+        }
+        return MetadataSource.STREAM;
+    }
+
+    /**
+     * How sure the app is that the track is the track that plays now, when
+     * the track comes from the stream itself.
+     *
+     * <p>The tags of a stream come out of the audio that plays, so they
+     * describe the audio that plays right now. Everything else is a name that
+     * the app looked up, and that is not the same thing.</p>
+     *
+     * @param source where the information came from
+     * @return how sure the app is
+     */
+    @NonNull
+    private static TrackFreshness freshnessOfSource(@NonNull MetadataSource source) {
+        if (source == MetadataSource.STREAM || source == MetadataSource.STREAM_ID3) {
+            return TrackFreshness.VERIFIED;
+        }
+        return TrackFreshness.UNKNOWN;
     }
 
     /**

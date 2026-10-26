@@ -34,6 +34,51 @@ public final class ConcertInfo {
     private static final Pattern DATE_MONTH_FIRST =
             Pattern.compile("^(\\d{1,2})[./-](\\d{1,2})[./-](\\d{2,4})(?![\\d./-])");
 
+    /**
+     * The length of the date at the beginning of the text.
+     *
+     * <p>Some streams of the SiriusXM channels write the concert of the
+     * artist in front of the name of the song, for example
+     * {@code 1992-12-16 Not Fade Away}. The text behind the date is then the
+     * name of the song and not the venue of the concert, so the date has to
+     * be found on its own.</p>
+     *
+     * @param text the text of the station
+     * @return the number of characters of the date, 0 when the text does not
+     *         begin with a date that really exists
+     */
+    public static int datePrefixLength(@Nullable String text) {
+        if (text == null) {
+            return 0;
+        }
+        String trimmed = text.trim();
+        if (trimmed.isEmpty()) {
+            return 0;
+        }
+
+        Matcher monthFirst = DATE_MONTH_FIRST.matcher(trimmed);
+        if (monthFirst.find()) {
+            int month = Integer.parseInt(monthFirst.group(1));
+            int day = Integer.parseInt(monthFirst.group(2));
+            int year = parseYear(monthFirst.group(3));
+            if (isValidDate(year, month, day)) {
+                return monthFirst.end();
+            }
+            return 0;
+        }
+
+        Matcher yearFirst = DATE_YEAR_FIRST.matcher(trimmed);
+        if (yearFirst.find()) {
+            int year = Integer.parseInt(yearFirst.group(1));
+            int month = Integer.parseInt(yearFirst.group(2));
+            int day = Integer.parseInt(yearFirst.group(3));
+            if (isValidDate(year, month, day)) {
+                return yearFirst.end();
+            }
+        }
+        return 0;
+    }
+
     private final String dateText;
     private final String venueText;
 

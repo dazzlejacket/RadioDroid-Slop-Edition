@@ -3,6 +3,49 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## Development snapshot [0.86.912-morckx] - 2026-10-25
+
+### Fixed
+
+- The name of the artist of a SiriusXM channel is no longer empty. The stream of
+  a channel of an artist often sends the text of the concert in front of the
+  name of the song ("1992-12-16 Not Fade Away") and sends no name of the artist
+  at all, so the song was shown with an empty artist
+- The field of the artist of the xmplaylist service is read into its shapes.
+  The service copies the field of the artist of the channel into its own field,
+  and that field holds a concert ("5.21.10 New York, NY"), the name of the
+  album ("From \"Born To Run\"") or a handle of a network ("@GratefulDead") as
+  well. These texts were shown as the name of the artist
+- The concert of the artist is now also found in the title of the track, where
+  some channels put it ("10.25.89 Miami, FL")
+- The album that the xmplaylist service names is used instead of the name of
+  the station
+- A station of a genre is left alone: a text in the field of the artist is only
+  read as a concert, an album or a handle when the station is known to be the
+  station of an artist
+
+### Added
+
+- The app now says how fresh the name of the song is. A name that came out of
+  the audio of the stream is the song that plays now, a name that came from the
+  xmplaylist service is shown as recent, and a name that is too old is shown as
+  the last known song. The screen of the player says "Song info · xmplaylist
+  (recent)" or "Last known song · xmplaylist" accordingly
+- A track has a stable identity. The tags of a stream repeat themselves every
+  few seconds, and the app asks the xmplaylist service every 30 seconds; the
+  same song is no longer sent to the scrobbler and to the history again and
+  again. A song that a channel really plays a second time is told apart from
+  the first time, because the service writes the time into every entry
+- The log of the app now says, for every new song, the text that the source
+  sent, the name of the song and of the artist that the app made of it, the
+  rule that was used, how fresh the name is and the state of the mapping of
+  the station to the SiriusXM service
+
+### Changed
+
+- The tags of an HLS stream are now told apart from the title of an ICY
+  stream, because the tags carry the artist in a field of its own
+
 ## Development snapshot [0.86.905-morckx] - 2026-09-06
 
 ### Added

@@ -5,8 +5,8 @@
 **Upstream remote:** `segler-alex/RadioDroid` @ `4325633a` (`upstream`)
 **Lineage:** merge-base `4325633a` — 145 commits ahead of upstream, 0 behind.
 **Licence:** GPL-3.0 (preserved, with upstream attribution).
-**Status date:** 2026-10-24
-**Branch of this phase:** `feature/next-phase-wiring`
+**Status date:** 2026-10-25
+**Branch of this phase:** `feature/metadata-pipeline-audit`
 
 This file mirrors the phase tracker of `validation/radiodroid-audit/ROADMAP.md`
 §5. Every claim below is backed by an entry in
@@ -301,6 +301,141 @@ are in the table in `ROOT_CAUSE.md` § 5.
   new case in `MigrationTest` (version 3 to 4) compiles but has not run.
 
 ---
+
+## Phase 3.5 — the Android Auto experience (2026-10-25)
+
+Branch `feature/android-auto-optimization`. The defects, the evidence and the
+decisions are written down in
+[`validation/android-auto-optimization/RESULTS.md`](validation/android-auto-optimization/RESULTS.md).
+
+### The defects that were found in the tree of the car
+
+| # | Defect | Root cause | Where it is fixed |
+|---|---|---|---|
+| 1 | A tap on a station of an older list does nothing | the map of the stations was cleared for every list, so only the list that was built last was known | `service/AutoStationRegistry.java`, `service/AutoStationResolver.java` |
+| 2 | Every station had the same identifier | one prefix was used for every list, so a favourite and a station of a genre could not be told apart | `service/AutoBrowseIds.java` |
+| 3 | The car waits up to two seconds for the icons | the result was only sent after all the icons were loaded | `service/RadioDroidBrowser.java` |
+| 4 | The car fails on the long lists | the bitmap of every station was sent through the binder, which cannot hold fifty icons | `service/BrowserItemFactory.java` |
+| 5 | The favorites are read on the thread of the car | `onLoadChildren()` read the whole list of the user itself | `service/RadioDroidBrowser.java` |
+| 6 | More than fifty stations of a genre cannot be seen | the page number was in the identifier, but no node led to the next page | `service/RadioDroidBrowser.java` |
+| 7 | The genre list is empty for seconds | `json/tags` is a download of megabytes that was waited for | `service/RadioDroidBrowser.java` |
+| 8 | The search does not know the stations of the user | only the radio browser was asked | `service/RadioDroidBrowser.java` |
+| 9 | The voice search cannot play a station that was never saved, and can crash | only the stations of the user were known, the closest name was always taken, and the station could be `null` | `service/MediaSessionCallback.java`, `station/StationNameMatcher.java` |
+| 10 | Three roots of the tree have the star icon, two have the same name | the icons and the names were copied | `service/RadioDroidBrowser.java` |
+| 11 | The tree of the car is never built when the app is in the background | `startService()` was called without a guard | `service/RadioDroidBrowserService.java` |
+
+### What is new
+
+* **The tree is fast.** Every list is built on a background thread and the
+  result is sent as soon as the list is there. The items carry the address of
+  the icon and not the icon itself, so the car shows the list at once and the
+  transaction stays small.
+* **A tap in the car always works.** The stations of every list stay known,
+  and a station that the registry does not know is looked for in the local
+  database and in the radio browser.
+* **A long list can be walked through.** A full list ends with a node that
+  leads to the next page.
+* **The search knows the stations of the user as well**, and the voice
+  search plays the station that was meant: the exact name of the user first,
+  then the radio browser, then a close name of the user.
+* **The genres come in two steps** — the genres of the stations of the user
+  right away, the genres of the radio browser afterwards.
+
+### What was not done
+
+* The media session was not migrated to Media3 — the blocker of phase 2.5 is
+  unchanged.
+* The identifiers of the older versions of the app are still understood, so
+  that a list that the car built before the update still plays.
+* **Nothing was verified on a device.** There is no device and no emulator in
+  this environment — neither the tree of the car, nor the voice search, nor
+  the icons were checked on a car head unit.
+
+---
+
+## Phase 3.6 — the categories of an import, the SiriusXM lookup and the crash of the folders (2026-10-25)
+
+Branch `feature/import-navigation-metadata`. The root causes, the evidence and
+the decisions are written down in
+[`validation/import-categories-xmplaylist/RESULTS.md`](validation/import-categories-xmplaylist/RESULTS.md).
+
+### The defects that were found
+
+| # | Defect | Root cause | Where it is fixed |
+|---|---|---|---|
+| 1 | The categories of a playlist are thrown away | the importer wrote the group into the database and put every station into the folder of the source | `importing/ImportCategories.java`, `importing/StationImporter.java` |
+| 2 | The top categories of the radio browser cannot be imported | there was no source of the import for them | `importing/RadioBrowserCategories.java`, `importing/FragmentImport.java` |
+| 3 | The track of a SiriusXM channel never shows | the setting was off by default and lived only in the screen of the import | `station/live/metadata/xmplaylist/XmPlaylistSettings.java` |
+| 4 | A channel whose name does not carry the name of the service is not found | the gate of the lookup only let the brands through | `station/live/metadata/xmplaylist/XmPlaylistNowPlaying.java` |
+| 5 | The app does not say where the name of the song came from | there was no sign of the source of the metadata | `FragmentPlayerFull.java` |
+| 6 | Opening a folder takes the app down | `DataRadioStation.TagsAll` had no initial value and the row of a station is drawn with it | `station/DataRadioStation.java`, `station/ItemAdapterStation.java` |
+| 7 | The favourites are lost after a restart | a favourite without the field of the genres was read with `getString`, which throws | `station/DataRadioStation.java` |
+| 8 | The favourites that are in no folder never show at the top level | the query compared the folder with a value that can be nothing | `database/station/FolderManager.java` |
+
+### What is new
+
+* **An import has categories.** The `group-title` of an M3U entry and the
+  `category_name` of an Xtream stream become folders of the import, under
+  the folder of the source. The order of the stations is counted for every
+  folder on its own.
+* **The top categories of the radio browser can be imported.** The screen of
+  the import has a new button *Top categories*, which reads the stations with
+  the most votes, the stations that changed lately, the stations that are
+  heard the most and the stations that are heard right now, and puts them
+  into a folder of their own.
+* **The lookup of the SiriusXM track is on by default** and its gate lets a
+  station that came in with a playlist through, so that a channel like
+  *The Pulse* is found. The now playing screen names the source of the name
+  of the song: *Song info · xmplaylist*.
+
+### What was not done
+
+* **Nothing was verified on a device.** There is no device and no emulator in
+  this environment — the crash of the folders was found in the code and
+  fixed there, but it was not reproduced on a device.
+* The categories of a playlist are one level deep; a group that is a path
+  (`Radio | Sirius XM`) becomes one folder with that name.
+* The buffer of the player is still not measured (the idea of the report of
+  the other app).
+
+---
+
+## Phase 8 — The metadata of the radio streams (device-verified) ✅
+
+**Date:** 2026-10-25 · **Device:** `moto g power 5G (2024)`, Android 15 (SDK 35) ·
+**`versionCode`:** 106 → **108** · **`versionName`:** `0.86.910-morckx` → `0.86.912-morckx`
+**Full report:** [`validation/metadata-pipeline-audit/RESULTS.md`](validation/metadata-pipeline-audit/RESULTS.md)
+
+| # | Item | State | Evidence |
+|---|------|-------|----------|
+| 8.1 | All four sources of a name of a song traced end to end (ICY, ID3, xmplaylist, station name) | **Done** | `validation/metadata-pipeline-audit/RESULTS.md` § 1 |
+| 8.2 | The field of the artist of the xmplaylist service is read into its shapes (artist / concert / album / handle) — it is **not** always an artist | **Done** | `ExplicitArtist.java`, `ExplicitArtistTest` (12 tests) |
+| 8.3 | The concert of the artist is found in the field of the artist **and** in the title | **Done** | rules `concert_info`, `concert_title`, `concert_date_prefix` |
+| 8.4 | The album that the service names is used instead of the name of the station | **Done** | rule `explicit_album`, `resolvedAlbum` in `NormalizedTrackMetadata` |
+| 8.5 | A channel of an artist no longer shows an **empty** name of the artist | **Done** | rule `station_artist`; on the device: `title=Morning Dew artist=Grateful Dead` (was `artist=null`) |
+| 8.6 | The app says how fresh a name is: `VERIFIED` / `RECENT` / `STALE` / `UNKNOWN` | **Done** | `TrackFreshness.java`, three strings, `FragmentPlayerFull.metadataSourceText()` |
+| 8.7 | A stable identity of a track: the same song told again is not a new song, but a song played a second time is | **Done** | `TrackEventTracker.java`, `TrackEventTrackerTest` (10 tests) |
+| 8.8 | The tags of an HLS stream are told apart from the title of an ICY stream | **Done** | `MetadataSource.STREAM_ID3` is used now |
+| 8.9 | The log says the raw text, the normalised values, the rule, the freshness and the state of the mapping | **Done** | `PlayerService.logMetadataDecision()`; line `DIAG what=metadata …` on the device |
+| 8.10 | The endpoints of the xmplaylist service read **live**, not taken on faith; the five channel identifiers of the app compared with the live list | **Done** | `RESULTS.md` § 4 — all five identifiers are right; the free tier covers the endpoints that the app uses |
+| 8.11 | The whole path proven on the device: channel resolved, 165 channels and 24 tracks fetched, the name shown, the log written | **Done** | `RESULTS.md` § 5, `validation/device-ux-audit/RESULTS.md` |
+| 8.12 | The unit tests of the app are green | **Done** | **626 tests, 0 failures, 0 errors** — `validation/metadata-pipeline-audit/TEST-RESULTS.md` |
+| 8.13 | The screens of the app looked at on the device; the defects that were found are written down | **Done** | `validation/device-ux-audit/RESULTS.md` + 12 screenshots |
+| 8.14 | What the other apps do, and what RadioDroid should do about it | **Done** | [`docs/ux-research-and-proposal.md`](docs/ux-research-and-proposal.md) — 12 proposals, every link checked |
+
+**Still open in this phase** (they are in the reports, they are not fixed):
+
+* The name of the station is drawn **under the status bar** of the full player
+  (`validation/device-ux-audit/RESULTS.md` § 2.1).
+* The tabs of the player are cut off on the right edge (§ 2.2).
+* The label that says where the name of the song came from stands on the tab
+  "Info" and not next to the name of the song (§ 2.3).
+* A text of the stream that is not a song (a public service announcement, a
+  donation, a show) is written into the history of the songs like a song
+  (§ 2.7).
+
+---
+
 ## Known gaps / not verified
 
 These are **not** claimed as done anywhere in this repository.
@@ -310,6 +445,21 @@ These are **not** claimed as done anywhere in this repository.
   October 2026 and were fixed with the unit tests and by reading the code. Nothing was run
   on a device: the drawer button, the counts of the import, the track of the SiriusXM
   channels and the new metadata have to be checked on the phone of the user.
+* **The screen of the full player is still broken in one place.** The name of the
+  station is drawn under the status bar, and the tabs of the player are cut off on the
+  right edge. Both were found on the device on 2026-10-25 and are written down in
+  [`validation/device-ux-audit/RESULTS.md`](validation/device-ux-audit/RESULTS.md)
+  § 2.1 and § 2.2. They are **not** fixed.
+* **The device run of Phase 8 covered one channel of the SiriusXM service.** The
+  channel of the Grateful Dead was played, the channel was found by the identifier
+  of the playlist, the list of the channels and the list of the tracks were read
+  from the device, and the name of the song was shown. The newest entry of that
+  channel was six hours old, so the guard against old names was the thing that
+  decided the result, and the path that shows a *fresh* name of the service was
+  **not** seen on a device. It is covered by the unit tests, not by a device run.
+* **The rules for a text of the stream that is not a song were not written.** A
+  public service announcement or a donation of a channel of an artist still goes
+  into the history of the songs like a song.
 * **No device or emulator verification.** No instrumented (Espresso) test was
   executed; there is no connected device in this environment. All instrumented
   tests under `app/src/androidTest/` remain unexecuted. Everything in Phase 3
@@ -345,16 +495,27 @@ These are **not** claimed as done anywhere in this repository.
 
 ## Next steps
 
-1. Install the build of Phase 3.4 on the Android 17 device and check that the
+1. **Repair the screen of the full player** — the insets of the system and the
+   tabs that are cut off. The two defects and the way to repair them are in
+   [`validation/device-ux-audit/RESULTS.md`](validation/device-ux-audit/RESULTS.md)
+   § 2.1 and § 2.2. This is the one thing that is broken in a way that every
+   user sees.
+2. **Put the source of the name next to the name of the song** and give it a
+   composed label for the screen reader — proposals 1, 2, 3 and 4 of
+   [`docs/ux-research-and-proposal.md`](docs/ux-research-and-proposal.md).
+3. **Write the rules for a text of the stream that is not a song** (a public
+   service announcement, a donation, the name of a show), so that they do not
+   go into the history of the songs and into the scrobbler.
+4. Install the build of Phase 3.4 on the Android 17 device and check that the
    drawer button is on every screen, that the import reports the counts of the stations,
    that a SiriusXM channel shows its track and that the title and the artist of a song
    are right. Then check that the app opens and that the log is written (see
    [`validation/applog-recursion/RESULTS.md`](validation/applog-recursion/RESULTS.md)
    § 7).
-2. Run the instrumented test suite on an emulator (API 24 / 30 / 34 / 37).
-3. Wire up CI with the same matrix and `lint { abortOnError true }`.
-4. Produce a release build signed with the upstream Play upload key so that
+5. Run the instrumented test suite on an emulator (API 24 / 30 / 34 / 37).
+6. Wire up CI with the same matrix and `lint { abortOnError true }`.
+7. Produce a release build signed with the upstream Play upload key so that
    existing installations can upgrade in place.
-5. Phase 4 — the continuous recovery of a broken MPEG-TS stream (the part of
+8. Phase 4 — the continuous recovery of a broken MPEG-TS stream (the part of
    the OpenStream reference that needs a rewrite of the playback).
-6. Phase 5 — the Android Auto tree for the imported stations and the folders.
+9. Phase 5 — the Android Auto tree for the imported stations and the folders.

@@ -59,6 +59,7 @@ import net.programmierecke.radiodroid2.station.DataRadioStation;
 import net.programmierecke.radiodroid2.station.StationActions;
 import net.programmierecke.radiodroid2.station.live.ShoutcastInfo;
 import net.programmierecke.radiodroid2.station.live.StreamLiveInfo;
+import net.programmierecke.radiodroid2.station.live.metadata.MetadataSource;
 import net.programmierecke.radiodroid2.station.live.metadata.TrackMetadata;
 import net.programmierecke.radiodroid2.station.live.metadata.TrackMetadataCallback;
 import net.programmierecke.radiodroid2.station.live.metadata.TrackMetadataSearcher;
@@ -568,6 +569,33 @@ public class FragmentPlayerFull extends Fragment {
         }
     }
 
+    /**
+     * The place the name of the song came from.
+     *
+     * <p>Only the xmplaylist service is named, because the streams of the
+     * SiriusXM channels do not report the track that they play. Every other
+     * source is the station itself, and that needs no explanation.</p>
+     *
+     * <p>The service says what it was told, and the audio of the stream is
+     * not always in step with it. The app says how fresh the name is, so
+     * that a name of a song that is over is not shown as the song that plays
+     * now.</p>
+     */
+    @NonNull
+    private String metadataSourceText(@Nullable StreamLiveInfo liveInfo) {
+        if (liveInfo == null || liveInfo.getSource() != MetadataSource.XMPLAYLIST) {
+            return "";
+        }
+        switch (liveInfo.getFreshness()) {
+            case RECENT:
+                return getString(R.string.player_info_xmplaylist_recent);
+            case STALE:
+                return getString(R.string.player_info_xmplaylist_stale);
+            default:
+                return getString(R.string.player_info_xmplaylist_source);
+        }
+    }
+
     private void fullUpdate() {
         if (!isAdded() || getContext() == null) {
             return;
@@ -612,7 +640,14 @@ public class FragmentPlayerFull extends Fragment {
 
             artAndInfoPagerAdapter.textViewStationDescription.setText(station.getLongDetails(requireContext()));
 
-            String[] tags = station.TagsAll.split(",");
+            // The place the name of the song came from is shown, so that the
+            // user knows that it was looked up and not sent by the station.
+            String metadataSource = metadataSourceText(liveInfo);
+            artAndInfoPagerAdapter.textViewMetadataSource.setText(metadataSource);
+            artAndInfoPagerAdapter.textViewMetadataSource.setVisibility(
+                    metadataSource.isEmpty() ? View.GONE : View.VISIBLE);
+
+            String[] tags = station.TagsAll == null ? new String[0] : station.TagsAll.split(",");
             artAndInfoPagerAdapter.viewTags.setTags(Arrays.asList(tags));
             //artAndInfoPagerAdapter.viewTags.setTagSelectionCallback(tagSelectionCallback);
         }
@@ -891,6 +926,7 @@ public class FragmentPlayerFull extends Fragment {
 
         ImageView imageViewArt;
         TextView textViewStationDescription;
+        TextView textViewMetadataSource;
         TagsView viewTags;
 
         ArtAndInfoPagerAdapter(@NonNull Context context, @NonNull ViewGroup parent) {
@@ -904,6 +940,7 @@ public class FragmentPlayerFull extends Fragment {
             imageViewArt = layoutAlbumArt.findViewById(R.id.imageViewArt);
 
             textViewStationDescription = layoutStationInfo.findViewById(R.id.textViewStationDescription);
+            textViewMetadataSource = layoutStationInfo.findViewById(R.id.textViewMetadataSource);
             viewTags = layoutStationInfo.findViewById(R.id.viewTags);
         }
 

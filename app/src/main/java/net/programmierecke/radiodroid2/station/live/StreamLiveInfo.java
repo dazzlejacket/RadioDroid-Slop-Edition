@@ -8,6 +8,7 @@ import androidx.annotation.Nullable;
 
 import net.programmierecke.radiodroid2.station.live.metadata.MetadataSource;
 import net.programmierecke.radiodroid2.station.live.metadata.NormalizedTrackMetadata;
+import net.programmierecke.radiodroid2.station.live.metadata.TrackFreshness;
 
 import java.util.List;
 import java.util.Map;
@@ -69,6 +70,10 @@ public class StreamLiveInfo implements Parcelable {
         info.title = info.rawTitle;
         info.artist = info.rawArtist;
         info.track = info.rawTitle;
+        // The tags of a stream carry the artist in a field of its own, so
+        // the app knows that it is the artist of the song and not a part of
+        // the title.
+        info.source = MetadataSource.STREAM_ID3;
         return info;
     }
 
@@ -88,6 +93,8 @@ public class StreamLiveInfo implements Parcelable {
         info.artist = metadata.getSongArtist();
         info.track = metadata.getSongTitle();
         info.source = metadata.getSource();
+        info.freshness = metadata.getFreshness();
+        info.eventStamp = metadata.getEventStamp();
         return info;
     }
 
@@ -148,6 +155,25 @@ public class StreamLiveInfo implements Parcelable {
     }
 
     /**
+     * How sure the app is that the track is the track that plays now.
+     *
+     * <p>A track that the stream itself reported is the song that plays now.
+     * A track that an outside service named is very likely the song that
+     * plays, but the app did not hear it in the audio.</p>
+     */
+    @NonNull
+    public TrackFreshness getFreshness() {
+        return freshness;
+    }
+
+    /**
+     * The time the song was started, 0 when the source does not say.
+     */
+    public long getEventStamp() {
+        return eventStamp;
+    }
+
+    /**
      * @return the text that is shown as the title of the notification and of
      * the media session: "Track - Artist"
      */
@@ -166,6 +192,8 @@ public class StreamLiveInfo implements Parcelable {
     private String rawTitle = "";
     private String rawArtist = "";
     private MetadataSource source = MetadataSource.NONE;
+    private TrackFreshness freshness = TrackFreshness.UNKNOWN;
+    private long eventStamp;
     private Map<String, String> rawMetadata;
 
     protected StreamLiveInfo(Parcel in) {
@@ -176,6 +204,8 @@ public class StreamLiveInfo implements Parcelable {
         rawTitle = in.readString();
         rawArtist = in.readString();
         source = MetadataSource.values()[in.readInt()];
+        freshness = TrackFreshness.values()[in.readInt()];
+        eventStamp = in.readLong();
     }
 
     public static final Creator<StreamLiveInfo> CREATOR = new Creator<StreamLiveInfo>() {
@@ -204,5 +234,7 @@ public class StreamLiveInfo implements Parcelable {
         parcel.writeString(rawTitle);
         parcel.writeString(rawArtist);
         parcel.writeInt(source.ordinal());
+        parcel.writeInt(freshness.ordinal());
+        parcel.writeLong(eventStamp);
     }
 }

@@ -45,6 +45,37 @@ public final class TrackMetadataNormalizer {
     public static final String RULE_CONCERT_INFO = "concert_info";
 
     /**
+     * The text in the field of the artist named the album of the song, for
+     * example {@code From "Born To Run"}. The artist of the station is the
+     * artist of the song.
+     */
+    public static final String RULE_EXPLICIT_ALBUM = "explicit_album";
+
+    /**
+     * The text in the field of the artist was a handle of a network, for
+     * example {@code @GratefulDead}. The artist of the station is the artist
+     * of the song.
+     */
+    public static final String RULE_EXPLICIT_HANDLE = "explicit_handle";
+
+    /**
+     * The text of the title was the concert of the artist of the station.
+     */
+    public static final String RULE_CONCERT_TITLE = "concert_title";
+
+    /**
+     * The station belongs to an artist and the text did not name one, so the
+     * artist of the station is the artist of the song.
+     */
+    public static final String RULE_STATION_ARTIST = "station_artist";
+
+    /**
+     * The text of the title began with the concert of the artist of the
+     * station, for example {@code 1992-12-16 Not Fade Away}.
+     */
+    public static final String RULE_CONCERT_DATE_PREFIX = "concert_date_prefix";
+
+    /**
      * The text is "Song by Artist".
      */
     public static final String RULE_BY_ARTIST = "by_artist";
@@ -183,6 +214,16 @@ public final class TrackMetadataNormalizer {
 
             Split split = findSeparator(work);
 
+            // A channel of an artist writes the concert of the artist in front
+            // of the name of the song, for example "1992-12-16 Not Fade Away".
+            if (identity != null) {
+                DatedTitle dated = concertBeforeTitle(work);
+                if (dated != null) {
+                    return build(dated.rest, identity.getArtist(), RULE_CONCERT_DATE_PREFIX,
+                            stationRuleId, NormalizationConfidence.MEDIUM, dated.concert);
+                }
+            }
+
             // A station of an artist can announce the concert in the title.
             if (split != null) {
                 ConcertInfo concert = ConcertInfo.parse(split.right);
@@ -202,7 +243,13 @@ public final class TrackMetadataNormalizer {
 
             if (split == null) {
                 // Nothing separates the artist from the song. The text is the
-                // title and no artist is made up.
+                // title and no artist is made up. A station that belongs to
+                // an artist knows the artist of the song, so that name is
+                // used instead of an empty one.
+                if (identity != null) {
+                    return build(work, identity.getArtist(), RULE_STATION_ARTIST, stationRuleId,
+                            NormalizationConfidence.MEDIUM, null);
+                }
                 return build(work, "", RULE_UNSPLIT, stationRuleId,
                         NormalizationConfidence.LOW, null);
             }
@@ -238,36 +285,130 @@ public final class TrackMetadataNormalizer {
             }
 
             // The text is ambiguous, so it is kept as it is.
+            if (identity != null) {
+                return build(work, identity.getArtist(), RULE_STATION_ARTIST, stationRuleId,
+                        NormalizationConfidence.MEDIUM, null);
+            }
             return build(work, "", RULE_UNSPLIT, stationRuleId,
                     NormalizationConfidence.NONE, null);
         }
 
         /**
+         * The concert at the beginning of the text and the text behind it.
+         */
+        private static final class DatedTitle {
+            private final ConcertInfo concert;
+            private final String rest;
+
+            DatedTitle(@NonNull ConcertInfo concert, @NonNull String rest) {
+                this.concert = concert;
+                this.rest = rest;
+            }
+        }
+
+        /**
+         * Reads a concert that stands in front of the name of the song.
+         *
+         * <p>The text behind the date is only read as the name of the song
+         * when it cannot be the venue of the concert. A text with a comma in
+         * it is a place, like "Miami, FL", and it stays in the title.</p>
+         *
+         * @param work the text of the station
+         * @return the concert and the name of the song, or {@code null} when
+         *         the text does not begin with a concert
+         */
+        @Nullable
+        private DatedTitle concertBeforeTitle(@NonNull String work) {
+            int length = ConcertInfo.datePrefixLength(work);
+            if (length <= 0 || length >= work.length()) {
+                return null;
+            }
+            String date = work.substring(0, length).trim();
+            String rest = work.substring(length).trim();
+            if (rest.isEmpty() || rest.contains(",")) {
+                return null;
+            }
+            ConcertInfo concert = ConcertInfo.parse(date);
+            if (concert == null || !concert.getVenueText().isEmpty()) {
+                return null;
+            }
+            return new DatedTitle(concert, rest);
+        }
+
+        /**
          * The source sent the artist in its own field.
+         *
+         * <p>The field does not always hold the name of an artist. The
+         * channels of SiriusXM put a concert, the name of an album or a
+         * handle of a network into it, and the xmplaylist service copies
+         * those texts over. Every one of them would become the name of the
+         * artist of the song, so the shapes are told apart first.</p>
          */
         @NonNull
         private NormalizedTrackMetadata withExplicitArtist() {
             String artist = TrackTitleSplitter.normalize(rawArtist);
             String title = TrackTitleSplitter.normalize(rawTitle);
 
-            ConcertInfo concert = ConcertInfo.parse(artist);
-            if (concert != null && identity != null && isConcertOfStationArtist(artist)) {
-                // The concert is put into the title, so that the details of the
-                // concert are not lost, and the artist of the station takes the
-                // place of the concert in the field of the artist.
-                String withConcert = appendConcert(title, concert.getFullText());
-                return build(withConcert, identity.getArtist(), RULE_CONCERT_INFO, "",
-                        NormalizationConfidence.HIGH, concert);
+            ExplicitArtist explicit = ExplicitArtist.parse(artist, identity != null);
+            String stationArtist = (identity == null) ? "" : identity.getArtist();
+
+            // The title of a track can be the concert of the artist too, for
+            // example "10.25.89 Miami, FL" on the channel of the Grateful
+            // Dead.
+            ConcertInfo titleConcert = null;
+            if (identity != null && !title.isEmpty() && !sameText(title, stationArtist)) {
+                titleConcert = ConcertInfo.parse(title);
             }
 
-            if (identity != null && sameText(artist, identity.getArtist())) {
+            if (explicit.getKind() == ExplicitArtist.Kind.CONCERT) {
+                ConcertInfo concert = explicit.getConcertInfo();
+                if (concert != null && identity != null && !sameText(artist, stationArtist)) {
+                    // The concert is put into the title, so that the details of
+                    // the concert are not lost, and the artist of the station
+                    // takes the place of the concert in the field of the
+                    // artist.
+                    String withConcert = appendConcert(title, concert.getFullText());
+                    return build(withConcert, stationArtist, RULE_CONCERT_INFO, "",
+                            NormalizationConfidence.HIGH, concert);
+                }
+                // A station that does not belong to an artist is left alone.
+                // The text of the field of the artist is then what the station
+                // sent, and the app does not guess what it means.
+            }
+
+            if (explicit.getKind() == ExplicitArtist.Kind.ALBUM) {
+                // The field names the album of the song and not the artist.
+                // The artist of the station is the artist of the song.
+                if (!stationArtist.isEmpty()) {
+                    return build(title, stationArtist, RULE_EXPLICIT_ALBUM, "",
+                            NormalizationConfidence.HIGH, titleConcert, explicit.getValue());
+                }
+                // The album is still better than a wrong artist, so the album
+                // is kept and no artist is made up.
+                return build(title, "", RULE_EXPLICIT_ALBUM, "",
+                        NormalizationConfidence.MEDIUM, titleConcert, explicit.getValue());
+            }
+
+            if (explicit.getKind() == ExplicitArtist.Kind.HANDLE) {
+                // The handle names the artist of the station.
+                if (!stationArtist.isEmpty()) {
+                    return build(title, stationArtist, RULE_EXPLICIT_HANDLE, "",
+                            NormalizationConfidence.HIGH, titleConcert);
+                }
+                // The station is not known to be the station of an artist, but
+                // the handle still names one, only without the sign.
+                return build(title, explicit.getHandleName(), RULE_EXPLICIT_HANDLE, "",
+                        NormalizationConfidence.MEDIUM, titleConcert);
+            }
+
+            if (identity != null && sameText(artist, stationArtist)) {
                 // The station already sent the artist of the station.
                 return build(title, artist, RULE_EXPLICIT_ARTIST_STATION, "",
-                        NormalizationConfidence.HIGH, null);
+                        NormalizationConfidence.HIGH, titleConcert);
             }
 
             return build(title, artist, RULE_EXPLICIT_ARTIST, "",
-                    NormalizationConfidence.HIGH, null);
+                    NormalizationConfidence.HIGH, titleConcert);
         }
 
         /**
@@ -504,17 +645,43 @@ public final class TrackMetadataNormalizer {
                                               @NonNull String stationRuleId,
                                               @NonNull NormalizationConfidence confidence,
                                               @Nullable ConcertInfo concertInfo) {
+            return build(title, artist, ruleId, stationRuleId, confidence, concertInfo, "");
+        }
+
+        /**
+         * Makes the metadata of the track.
+         *
+         * @param title    the name of the song
+         * @param artist   the name of the artist of the song
+         * @param ruleId   the rule that found the title and the artist
+         * @param stationRuleId the rule that removed the name of the station
+         * @param confidence how sure the normalisation is
+         * @param concertInfo the concert, when the station announced one
+         * @param resolvedAlbum the album that was found in the text of the
+         *                      source, empty when there is none
+         */
+        @NonNull
+        private NormalizedTrackMetadata build(@NonNull String title,
+                                              @NonNull String artist,
+                                              @NonNull String ruleId,
+                                              @NonNull String stationRuleId,
+                                              @NonNull NormalizationConfidence confidence,
+                                              @Nullable ConcertInfo concertInfo,
+                                              @NonNull String resolvedAlbum) {
             return input.stationId(stationId)
                     .stationName(stationName)
                     .rawTitle(rawTitle)
                     .rawArtist(rawArtist)
                     .album(album)
+                    .resolvedAlbum(resolvedAlbum)
                     .source(source)
                     .timestamp(timestamp)
                     .ruleId(ruleId)
                     .stationRuleId(stationRuleId)
                     .confidence(confidence)
                     .concertInfo(concertInfo)
+                    .eventStamp(input.getEventStamp())
+                    .freshness(input.getFreshness())
                     .songTitle(title)
                     .songArtist(artist)
                     .build();
