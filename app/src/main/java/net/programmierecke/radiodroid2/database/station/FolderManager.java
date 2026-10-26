@@ -166,7 +166,7 @@ public class FolderManager {
     /** Moves a list of stations into a folder. */
     public int moveStations(@NonNull List<String> stationUuids, @Nullable String folderId) {
         int moved = 0;
-        int sortOrder = database.stationDao().getFavouritesInFolder(folderId).size();
+        int sortOrder = favouritesInFolder(folderId).size();
         for (String uuid : stationUuids) {
             if (moveStation(uuid, folderId, sortOrder)) {
                 sortOrder++;
@@ -187,10 +187,27 @@ public class FolderManager {
     public List<StationEntity> getStations(@Nullable String folderId) {
         if (folderId == null) {
             // The top level has no stations of its own, the favourites that
-            // are in no folder are shown by the screen itself.
-            return database.stationDao().getFavouritesInFolder(folderId);
+            // are in no folder are shown by the screen itself. The query has
+            // to ask for the stations whose folder is nothing - a comparison
+            // with a null would never find a row.
+            return database.stationDao().getFavouritesWithoutFolder();
         }
         return database.stationDao().getStationsInFolder(folderId);
+    }
+
+    /**
+     * The favourites of the user that are in a folder.
+     *
+     * <p>The folder without a name - the one that is not there at all - holds
+     * the favourites that are in no folder. A comparison with a null would
+     * never find a row, so the query for them is a different one.</p>
+     */
+    @NonNull
+    private List<StationEntity> favouritesInFolder(@Nullable String folderId) {
+        if (folderId == null) {
+            return database.stationDao().getFavouritesWithoutFolder();
+        }
+        return database.stationDao().getFavouritesInFolder(folderId);
     }
 
     /**
@@ -237,7 +254,7 @@ public class FolderManager {
 
     /** Moves the stations of a folder to another folder. */
     private void moveStationsOutOfFolder(@NonNull String folderId, @Nullable String targetFolderId) {
-        for (StationEntity station : database.stationDao().getFavouritesInFolder(folderId)) {
+        for (StationEntity station : favouritesInFolder(folderId)) {
             database.stationDao().moveToFolder(station.stationUuid, targetFolderId, station.sortOrder);
         }
     }

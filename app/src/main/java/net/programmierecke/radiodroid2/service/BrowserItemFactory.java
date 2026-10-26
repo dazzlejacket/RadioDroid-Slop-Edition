@@ -1,11 +1,8 @@
 package net.programmierecke.radiodroid2.service;
 
-import android.graphics.Bitmap;
 import android.net.Uri;
-import android.os.Bundle;
 import android.support.v4.media.MediaBrowserCompat;
 import android.support.v4.media.MediaDescriptionCompat;
-import android.support.v4.media.MediaMetadataCompat;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -82,10 +79,13 @@ public final class BrowserItemFactory {
      * Converts an item of the Media3 model into the item of the AndroidX
      * media browser.
      *
-     * @param artwork the icon of the station, may be null
+     * <p>The item carries the address of the icon and not the icon itself.
+     * The client loads the address by itself, so the list of the car is shown
+     * right away. Fifty bitmaps of a list would also be more than a binder
+     * transaction can carry, which made the client fail on the long
+     * lists.</p>
      */
-    public static MediaBrowserCompat.MediaItem toBrowserItem(@NonNull MediaItem item,
-                                                             @Nullable Bitmap artwork) {
+    public static MediaBrowserCompat.MediaItem toBrowserItem(@NonNull MediaItem item) {
         MediaMetadata metadata = item.mediaMetadata;
 
         MediaDescriptionCompat.Builder description = new MediaDescriptionCompat.Builder()
@@ -99,13 +99,6 @@ public final class BrowserItemFactory {
         }
         if (metadata.artworkUri != null) {
             description.setIconUri(metadata.artworkUri);
-        }
-
-        if (artwork != null) {
-            Bundle extras = new Bundle();
-            extras.putParcelable(MediaMetadataCompat.METADATA_KEY_ALBUM_ART, artwork);
-            extras.putParcelable(MediaMetadataCompat.METADATA_KEY_DISPLAY_ICON, artwork);
-            description.setExtras(extras);
         }
 
         int flags = 0;

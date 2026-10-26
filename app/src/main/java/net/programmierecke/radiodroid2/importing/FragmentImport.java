@@ -33,6 +33,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import net.programmierecke.radiodroid2.BuildConfig;
 import net.programmierecke.radiodroid2.R;
 import net.programmierecke.radiodroid2.RadioDroidApp;
+import net.programmierecke.radiodroid2.Utils;
+import net.programmierecke.radiodroid2.station.DataRadioStation;
 import net.programmierecke.radiodroid2.station.live.metadata.xmplaylist.XmPlaylistSettings;
 
 import java.io.BufferedReader;
@@ -123,6 +125,7 @@ public class FragmentImport extends Fragment implements ImportStationAdapter.Sel
         view.findViewById(R.id.importButtonFile).setOnClickListener(v -> filePicker.launch(PLAYLIST_MIME_TYPES));
         view.findViewById(R.id.importButtonUrl).setOnClickListener(v -> askForUrl());
         view.findViewById(R.id.importButtonXtream).setOnClickListener(v -> askForXtream());
+        view.findViewById(R.id.importButtonTopCategories).setOnClickListener(v -> loadTopCategories());
 
         view.findViewById(R.id.importButtonSelectAll).setOnClickListener(v -> adapter.selectAll());
         view.findViewById(R.id.importButtonSelectNone).setOnClickListener(v -> adapter.selectNone());
@@ -133,14 +136,9 @@ public class FragmentImport extends Fragment implements ImportStationAdapter.Sel
         // belongs here, where the channels come from, and not somewhere in
         // the settings.
         SwitchCompat xmPlaylist = view.findViewById(R.id.importXmPlaylist);
-        xmPlaylist.setChecked(
-                PreferenceManager.getDefaultSharedPreferences(requireContext())
-                        .getBoolean(XmPlaylistSettings.PREF_ENABLED, false));
+        xmPlaylist.setChecked(XmPlaylistSettings.isEnabled(requireContext()));
         xmPlaylist.setOnCheckedChangeListener((button, checked) ->
-                PreferenceManager.getDefaultSharedPreferences(requireContext())
-                        .edit()
-                        .putBoolean(XmPlaylistSettings.PREF_ENABLED, checked)
-                        .apply());
+                XmPlaylistSettings.setEnabled(requireContext(), checked));
 
         filter.addTextChangedListener(new TextWatcher() {
             @Override
@@ -288,6 +286,59 @@ public class FragmentImport extends Fragment implements ImportStationAdapter.Sel
                     Toast.makeText(context, message, Toast.LENGTH_LONG).show();
                 }
                 showStations(result, urlSource);
+            });
+        });
+    }
+
+    /**
+     * Reads the top categories of the radio browser.
+     *
+     * <p>The categories are the stations with the most votes, the stations
+     * that changed lately, the stations that are heard the most and the
+     * stations that are heard right now. Every category becomes a folder of
+     * its own, so that the stations are not put into the favourites of the
+     * user, but into the category they belong to.</p>
+     */
+    private void loadTopCategories() {
+        final Context context = getContext();
+        if (context == null) {
+            return;
+        }
+
+        showProgress(true);
+        executor.execute(() -> {
+            List<ImportStation> stations = new ArrayList<>();
+            String error = null;
+
+            try {
+                RadioDroidApp app = (RadioDroidApp) context.getApplicationContext();
+                OkHttpClient httpClient = app.getHttpClient();
+
+                for (RadioBrowserCategories.Category category : RadioBrowserCategories.CATEGORIES) {
+                    String json = Utils.downloadFeedRelative(httpClient, context, category.path, false, null);
+                    if (json == null) {
+                        continue;
+                    }
+                    List<DataRadioStation> found = DataRadioStation.DecodeJson(json);
+                    stations.addAll(RadioBrowserCategories.toImportStations(found, category.name));
+                }
+                if (stations.isEmpty()) {
+                    error = context.getString(R.string.import_error_top_categories);
+                }
+            } catch (Exception e) {
+                AppLog.w(TAG, "The top categories could not be read: " + e.getMessage());
+                error = context.getString(R.string.import_error_top_categories);
+            }
+
+            final List<ImportStation> result = stations;
+            final String message = error;
+            final ImportSource categorySource = ImportSource.ofRadioBrowserCategories();
+            mainHandler.post(() -> {
+                showProgress(false);
+                if (message != null) {
+                    Toast.makeText(context, message, Toast.LENGTH_LONG).show();
+                }
+                showStations(result, categorySource);
             });
         });
     }

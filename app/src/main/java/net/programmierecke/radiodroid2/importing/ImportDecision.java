@@ -95,7 +95,8 @@ public final class ImportDecision {
         return !same(station.getDisplayName(), existing.name)
                 || !same(normalize(station.streamUrl), normalize(existing.streamUrl))
                 || !same(station.logoUrl, existing.logoUrl)
-                || !same(station.group, existing.group)
+                || !same(ImportCategories.categoryName(station.group),
+                        ImportCategories.categoryName(existing.group))
                 || !same(station.tags, existing.tags)
                 || !same(station.language, existing.language)
                 || !same(station.codec, existing.codec)

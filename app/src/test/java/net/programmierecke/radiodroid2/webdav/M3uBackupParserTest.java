@@ -1,6 +1,7 @@
 package net.programmierecke.radiodroid2.webdav;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import net.programmierecke.radiodroid2.station.DataRadioStation;
@@ -69,5 +70,20 @@ class M3uBackupParserTest {
 
         assertEquals(1, stations.size());
         assertEquals("http://example.org/stream", stations.get(0).Name);
+    }
+
+    /**
+     * A station of a backup has no genres.
+     *
+     * <p>The list of the genres is never nothing, because the row of a
+     * station is drawn with it. A station without genres used to take the
+     * screen of the folders down with it.</p>
+     */
+    @Test
+    void aStationOfABackupHasAListOfGenres() throws IOException {
+        List<DataRadioStation> stations = M3uBackupParser.parse(EXAMPLE.getBytes(StandardCharsets.UTF_8));
+
+        assertNotNull(stations.get(0).TagsAll);
+        assertEquals("", stations.get(0).TagsAll);
     }
 }

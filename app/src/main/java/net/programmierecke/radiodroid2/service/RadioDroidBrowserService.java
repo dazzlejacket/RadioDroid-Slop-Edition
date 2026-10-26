@@ -1,10 +1,8 @@
 package net.programmierecke.radiodroid2.service;
 
-import android.content.BroadcastReceiver;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
-import android.content.IntentFilter;
 import android.content.ServiceConnection;
 import android.os.Bundle;
 import android.os.IBinder;
@@ -13,53 +11,45 @@ import android.support.v4.media.MediaBrowserCompat;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import androidx.media.MediaBrowserServiceCompat;
 
 import net.programmierecke.radiodroid2.IPlayerService;
 import net.programmierecke.radiodroid2.RadioDroidApp;
-import net.programmierecke.radiodroid2.station.DataRadioStation;
-import net.programmierecke.radiodroid2.utils.GetRealLinkAndPlayTask;
+import net.programmierecke.radiodroid2.logging.AppLog;
 
 import java.util.List;
 
+/**
+ * The browse tree that the car shows.
+ *
+ * <p>The service hands the tree of the browser to the car and the session of
+ * the player to the controls of the car. The session token is the link
+ * between the two: without it the car can browse but cannot play.</p>
+ */
 public class RadioDroidBrowserService extends MediaBrowserServiceCompat {
+    private static final String TAG = "RadioDroidBrowserService";
+
     private RadioDroidBrowser radioDroidBrowser;
     private ServiceConnection playerServiceConnection;
     private IPlayerService playerService;
-    private GetRealLinkAndPlayTask playTask;
-
-
-    private final BroadcastReceiver playStationFromIdReceiver = new BroadcastReceiver() {
-        @Override
-        public void onReceive(Context context, Intent intent) {
-            String action = intent.getAction();
-            if (MediaSessionCallback.BROADCAST_PLAY_STATION_BY_ID.equals(action)) {
-                String stationId = intent.getStringExtra(MediaSessionCallback.EXTRA_STATION_ID);
-
-                DataRadioStation station = radioDroidBrowser.getStationById(stationId);
-
-                if (station != null) {
-                    if (playTask != null) {
-                        playTask.cancel(false);
-                    }
-
-                    playTask = new GetRealLinkAndPlayTask(context, station, playerService);
-                    playTask.execute();
-                }
-            }
-        }
-    };
 
     @Override
     public void onCreate() {
         super.onCreate();
 
         radioDroidBrowser = new RadioDroidBrowser((RadioDroidApp) getApplication());
+        radioDroidBrowser.setListener(this::notifyChildrenChanged);
 
         Intent anIntent = new Intent(this, PlayerService.class);
         anIntent.putExtra(PlayerService.PLAYER_SERVICE_NO_NOTIFICATION_EXTRA, true);
-        startService(anIntent);
+        try {
+            startService(anIntent);
+        } catch (IllegalStateException e) {
+            // The app is in the background and Android does not allow a new
+            // service to be started. The binding below creates the player
+            // anyway, so the car can browse and play.
+            AppLog.w(TAG, "The player service was not started: " + e.getMessage());
+        }
 
         playerServiceConnection = new ServiceConnection() {
             @Override
@@ -68,7 +58,7 @@ public class RadioDroidBrowserService extends MediaBrowserServiceCompat {
                 try {
                     RadioDroidBrowserService.this.setSessionToken(playerService.getMediaSessionToken());
                 } catch (RemoteException e) {
-                    e.printStackTrace();
+                    AppLog.e(TAG, "Could not take the session of the player: " + e.getMessage());
                 }
             }
 
@@ -79,19 +69,20 @@ public class RadioDroidBrowserService extends MediaBrowserServiceCompat {
         };
 
         bindService(anIntent, playerServiceConnection, Context.BIND_AUTO_CREATE);
-
-        IntentFilter filter = new IntentFilter();
-        filter.addAction(MediaSessionCallback.BROADCAST_PLAY_STATION_BY_ID);
-
-        LocalBroadcastManager bm = LocalBroadcastManager.getInstance(this);
-        bm.registerReceiver(playStationFromIdReceiver, filter);
     }
 
     @Override
     public void onDestroy() {
         super.onDestroy();
 
-        unbindService(playerServiceConnection);
+        if (playerServiceConnection != null) {
+            try {
+                unbindService(playerServiceConnection);
+            } catch (IllegalArgumentException e) {
+                AppLog.w(TAG, "The player service was not bound: " + e.getMessage());
+            }
+            playerServiceConnection = null;
+        }
     }
 
     @Nullable

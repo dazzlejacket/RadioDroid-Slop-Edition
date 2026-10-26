@@ -85,6 +85,32 @@ public final class Migrations {
     }
 
     /**
+     * The table that holds the folders that group the stations.
+     */
+    public static final String CREATE_FOLDERS_TABLE =
+            "CREATE TABLE IF NOT EXISTS `station_folders` ("
+                    + "`id` TEXT NOT NULL, "
+                    + "`name` TEXT NOT NULL, "
+                    + "`parentId` TEXT, "
+                    + "`sortOrder` INTEGER NOT NULL, "
+                    + "`createdAt` INTEGER NOT NULL, "
+                    + "PRIMARY KEY(`id`))";
+
+    /**
+     * The statements that add the fields of the imported stations.
+     *
+     * <p>They live here, so that the migration and the test that runs
+     * against a real SQLite use the same statements.</p>
+     */
+    public static final String[] ADD_IMPORTED_FIELDS = {
+            "ALTER TABLE `stations` ADD COLUMN `group` TEXT NOT NULL DEFAULT ''",
+            "ALTER TABLE `stations` ADD COLUMN `xmPlaylistChannelId` TEXT NOT NULL DEFAULT ''",
+            "ALTER TABLE `stations` ADD COLUMN `xmPlaylistChannelNumber` TEXT NOT NULL DEFAULT ''",
+            "ALTER TABLE `stations` ADD COLUMN `xtreamStreamId` TEXT NOT NULL DEFAULT ''",
+            "ALTER TABLE `stations` ADD COLUMN `imported` INTEGER NOT NULL DEFAULT 0"
+    };
+
+    /**
      * Adds the folders that group the favourites.
      *
      * <p>The stations of the version 2 have no folder, so they stay at the
@@ -94,13 +120,7 @@ public final class Migrations {
     public static final Migration MIGRATION_2_3 = new Migration(2, 3) {
         @Override
         public void migrate(@NonNull SupportSQLiteDatabase database) {
-            database.execSQL("CREATE TABLE IF NOT EXISTS `station_folders` ("
-                    + "`id` TEXT NOT NULL, "
-                    + "`name` TEXT NOT NULL, "
-                    + "`parentId` TEXT, "
-                    + "`sortOrder` INTEGER NOT NULL, "
-                    + "`createdAt` INTEGER NOT NULL, "
-                    + "PRIMARY KEY(`id`))");
+            database.execSQL(CREATE_FOLDERS_TABLE);
 
             database.execSQL("CREATE INDEX IF NOT EXISTS `index_station_folders_parentId` ON `station_folders` (`parentId`)");
             database.execSQL("CREATE INDEX IF NOT EXISTS `index_station_folders_sortOrder` ON `station_folders` (`sortOrder`)");
@@ -120,11 +140,9 @@ public final class Migrations {
     public static final Migration MIGRATION_3_4 = new Migration(3, 4) {
         @Override
         public void migrate(@NonNull SupportSQLiteDatabase database) {
-            database.execSQL("ALTER TABLE `stations` ADD COLUMN `group` TEXT NOT NULL DEFAULT ''");
-            database.execSQL("ALTER TABLE `stations` ADD COLUMN `xmPlaylistChannelId` TEXT NOT NULL DEFAULT ''");
-            database.execSQL("ALTER TABLE `stations` ADD COLUMN `xmPlaylistChannelNumber` TEXT NOT NULL DEFAULT ''");
-            database.execSQL("ALTER TABLE `stations` ADD COLUMN `xtreamStreamId` TEXT NOT NULL DEFAULT ''");
-            database.execSQL("ALTER TABLE `stations` ADD COLUMN `imported` INTEGER NOT NULL DEFAULT 0");
+            for (String statement : ADD_IMPORTED_FIELDS) {
+                database.execSQL(statement);
+            }
         }
     };
 }

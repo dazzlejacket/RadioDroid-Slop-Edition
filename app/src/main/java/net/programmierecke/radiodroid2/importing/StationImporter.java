@@ -12,15 +12,17 @@ import net.programmierecke.radiodroid2.database.station.StationRepository;
 import net.programmierecke.radiodroid2.logging.AppLog;
 import net.programmierecke.radiodroid2.station.DataRadioStation;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Brings the stations of a playlist into the local database.
  *
  * <p>The stations of a playlist go into the folder of their source, which
- * lives under the folder of the imported playlists. The stations are not
- * favourites of the user - the favourites of the user are never touched by an
- * import.</p>
+ * lives under the folder of the imported playlists. A station that has a category
+ * goes into the folder of that category, so that the tree of the folders shows an
+ * the categories of the playlist. The stations are not favourites of the user - the favourites of the user are never touched by an import.</p>
  *
  * <p>A station that the database already knows is changed in place, so that
  * it keeps its folder, its order, the time it was added and its history. A
@@ -55,19 +57,20 @@ public class StationImporter {
                 .operationId(ImportSummary.newOperationId());
 
         String folderId = null;
-        int sortOrder = 0;
+        // The order of the stations is counted for every folder on its own,
+        // because every category has its own folder.
+        Map<String, Integer> sortOrders = new HashMap<>();
         try {
             folderId = makeFolders(source);
         } catch (Exception e) {
             AppLog.e(TAG, "The folders of the import could not be made: " + e);
         }
-        if (folderId != null) {
-            sortOrder = repository.countInFolder(folderId);
-        }
 
         for (ImportStation station : stations) {
             try {
                 station.ensureUuid();
+
+                String stationFolderId = folderOfStation(folderId, station);
 
                 StationEntity existing = findExisting(station);
                 ImportDecision decision = ImportDecision.decide(station, toExisting(existing));
@@ -81,11 +84,10 @@ public class StationImporter {
                         // An imported station is not a favourite of the user.
                         entity.favourite = false;
                         entity.imported = true;
-                        entity.folderId = folderId;
-                        entity.sortOrder = sortOrder;
+                        entity.folderId = stationFolderId;
+                        entity.sortOrder = nextSortOrder(sortOrders, stationFolderId);
                         entity.addedAt = System.currentTimeMillis();
                         if (repository.insertImported(entity) > 0) {
-                            sortOrder++;
                             summary.added();
                         } else {
                             summary.existing();
@@ -97,6 +99,14 @@ public class StationImporter {
                         // The station keeps the uuid that it already had.
                         entity.stationUuid = existing.stationUuid;
                         if (repository.updateImported(entity)) {
+                            // The station follows its category, when the
+                            // playlist moved it into another one. A station
+                            // that the user moved into a folder of their own
+                            // stays where it is.
+                            if (needsMove(existing.folderId, stationFolderId, folderId)) {
+                                repository.moveToFolder(entity.stationUuid, stationFolderId,
+                                        nextSortOrder(sortOrders, stationFolderId));
+                            }
                             summary.updated();
                         } else {
                             summary.existing();
@@ -131,6 +141,73 @@ public class StationImporter {
         StationFolder folder = folderManager.ensureFolder(
                 source.getFolderId(), source.getName(), ImportSource.ROOT_FOLDER_ID);
         return folder.id;
+    }
+
+    /**
+     * The folder a station belongs in.
+     *
+     * <p>A station that has a category goes into the folder of that
+     * category, which lives under the folder of the source. A station
+     * without a category goes into the folder of the source itself.</p>
+     *
+     * @param sourceFolderId the id of the folder of the source.
+     * @param station        the station of the playlist.
+     * @return the id of the folder of the station.
+     */
+    @Nullable
+    private String folderOfStation(@Nullable String sourceFolderId, @NonNull ImportStation station) {
+        if (sourceFolderId == null) {
+            return null;
+        }
+        String category = ImportCategories.categoryName(station.group);
+        if (category.isEmpty()) {
+            return sourceFolderId;
+        }
+        try {
+            StationFolder folder = folderManager.ensureFolder(
+                    ImportCategories.categoryFolderId(sourceFolderId, category), category, sourceFolderId);
+            return folder.id;
+        } catch (Exception e) {
+            AppLog.e(TAG, "The folder of the category '" + category
+                    + "' could not be made: " + e);
+            return sourceFolderId;
+        }
+    }
+
+    /**
+     * The order that the next station of a folder gets.
+     *
+     * <p>The order is counted for every folder on its own, so that the
+     * stations of a category are numbered on their own.</p>
+     */
+    private int nextSortOrder(@NonNull Map<String, Integer> sortOrders, @Nullable String folderId) {
+        if (folderId == null) {
+            return 0;
+        }
+        Integer order = sortOrders.get(folderId);
+        if (order == null) {
+            order = repository.countInFolder(folderId);
+        }
+        sortOrders.put(folderId, order + 1);
+        return order;
+    }
+
+    /**
+     * Whether a station has to be moved into the folder of its category.
+     *
+     * <p>Only a station that the import put into one of its own folders is
+     * moved. A station that the user moved into a folder of their own stays
+     * where the user put it.</p>
+     */
+    private static boolean needsMove(@Nullable String existingFolderId, @Nullable String newFolderId,
+                                     @Nullable String sourceFolderId) {
+        if (sourceFolderId == null || newFolderId == null || existingFolderId == null) {
+            return false;
+        }
+        if (existingFolderId.equals(newFolderId)) {
+            return false;
+        }
+        return ImportCategories.isFolderOfSource(existingFolderId, sourceFolderId);
     }
 
     /**
@@ -179,7 +256,7 @@ public class StationImporter {
         dataStation.State = "";
         dataStation.TagsAll = station.tags == null ? "" : station.tags;
         dataStation.Language = station.language == null ? "" : station.language;
-        dataStation.Group = station.group == null ? "" : station.group;
+        dataStation.Group = ImportCategories.categoryName(station.group);
         dataStation.XmPlaylistChannelId = station.xmPlaylistChannelId == null ? "" : station.xmPlaylistChannelId;
         dataStation.XmPlaylistChannelNumber = station.xmPlaylistChannelNumber == null ? "" : station.xmPlaylistChannelNumber;
         dataStation.XtreamStreamId = station.xtreamStreamId == null ? "" : station.xtreamStreamId;

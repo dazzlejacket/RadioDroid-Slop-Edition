@@ -16,6 +16,7 @@ import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.fragment.app.FragmentActivity;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
@@ -197,6 +198,17 @@ public class ItemAdapterStation
         LocalBroadcastManager.getInstance(getContext()).registerReceiver(this.updateUIReceiver, filter);
     }
 
+    /**
+     * The genres of the station.
+     *
+     * <p>A station that was made without genres has none of them. The list
+     * is never empty, so that the row of the station can always be drawn.</p>
+     */
+    @NonNull
+    private static String tagsOf(@NonNull DataRadioStation station) {
+        return station.TagsAll == null ? "" : station.TagsAll;
+    }
+
     public void setStationActionsListener(StationActionsListener stationActionsListener) {
         this.stationActionsListener = stationActionsListener;
     }
@@ -348,7 +360,7 @@ public class ItemAdapterStation
 
         holder.textViewTitle.setText(station.Name);
         holder.textViewShortDescription.setText(station.getShortDetails(getContext()));
-        holder.textViewTags.setText(station.TagsAll.replace(",", ", "));
+        holder.textViewTags.setText(tagsOf(station).replace(",", ", "));
 
         boolean inFavourites = favouriteManager.has(station.StationUuid);
         holder.starredStatusIcon.setVisibility(inFavourites ? View.VISIBLE : View.GONE);
@@ -449,7 +461,7 @@ public class ItemAdapterStation
                 holder.buttonPlayInternalOrExternal.setOnClickListener(v -> Utils.playAndWarnIfMetered((RadioDroidApp) context.getApplicationContext(), station,
                         PlayerType.EXTERNAL, () -> PlayStationTask.playExternal(station, context).execute()));
             }
-            String[] tags = station.TagsAll.split(",");
+            String[] tags = tagsOf(station).split(",");
             holder.viewTags.setTags(Arrays.asList(tags));
             holder.viewTags.setTagSelectionCallback(tagSelectionCallback);
         }

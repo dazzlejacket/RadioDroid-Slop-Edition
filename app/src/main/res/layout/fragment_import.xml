@@ -44,6 +44,14 @@
                 android:text="@string/import_source_xtream" />
         </LinearLayout>
 
+        <Button
+            android:id="@+id/importButtonTopCategories"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/import_source_top_categories" />
+
         <androidx.appcompat.widget.SwitchCompat
             android:id="@+id/importXmPlaylist"
             android:layout_width="match_parent"

@@ -85,6 +85,19 @@ public final class ImportSource {
     }
 
     /**
+     * The top categories of the radio browser.
+     *
+     * <p>The stations of the categories go into one folder, and every
+     * category gets a folder of its own under it.</p>
+     *
+     * @return the source of the categories.
+     */
+    @NonNull
+    public static ImportSource ofRadioBrowserCategories() {
+        return new ImportSource("radiobrowser:categories", "Top Categories");
+    }
+
+    /**
      * The key that tells the sources apart.
      *
      * <p>The same source always has the same key.</p>

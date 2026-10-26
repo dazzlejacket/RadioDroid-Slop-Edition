@@ -94,4 +94,41 @@ class DataRadioStationSerializationTest {
         assertEquals("Test Radio", parsed.getJSONObject(0).getString("name"));
         assertEquals("station-uuid-1", parsed.getJSONObject(1).getString("stationuuid"));
     }
+
+    /**
+     * A station that was made without genres has no genres.
+     *
+     * <p>The list of the genres is never nothing. A station that was put
+     * into the favourites without them - a station of a backup of the
+     * user, for example - used to take the row of the station down with
+     * it, and with it the screen of the folders.</p>
+     */
+    @Test
+    @DisplayName("A station without genres has an empty list of genres")
+    void aStationWithoutGenresHasNoGenres() {
+        DataRadioStation station = new DataRadioStation();
+
+        assertNotNull(station.TagsAll);
+        assertEquals("", station.TagsAll);
+    }
+
+    /**
+     * A station without genres keeps them empty when it is saved.
+     *
+     * <p>A station whose list of the genres was nothing was saved without
+     * the field, and the decoder could not read it again - the favourite of
+     * the user was lost.</p>
+     */
+    @Test
+    @DisplayName("A station without genres keeps the field when it is saved")
+    void aStationWithoutGenresKeepsTheField() throws Exception {
+        DataRadioStation station = createStation();
+        station.TagsAll = null;
+
+        JSONObject json = station.toJson();
+
+        assertNotNull(json);
+        assertTrue(json.has("tags"));
+        assertEquals("", json.getString("tags"));
+    }
 }

@@ -21,6 +21,7 @@ import androidx.collection.ArraySet;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
 import net.programmierecke.radiodroid2.station.DataRadioStation;
+import net.programmierecke.radiodroid2.station.StationNameMatcher;
 
 import org.json.JSONArray;
 
@@ -42,7 +43,6 @@ import java.util.Vector;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-import info.debatty.java.stringsimilarity.Cosine;
 import okhttp3.OkHttpClient;
 
 public class StationSaveManager extends Observable {
@@ -203,20 +203,22 @@ public class StationSaveManager extends Observable {
 
     public @Nullable
     DataRadioStation getBestNameMatch(String query) {
-        DataRadioStation bestStation = null;
-        query = query.toUpperCase();
-        double smallesDistance = Double.MAX_VALUE;
+        return getBestNameMatch(query, Double.MAX_VALUE);
+    }
 
-        Cosine distMeasure = new Cosine(); // must be in the loop for some measures (e.g. Sift4)
-        for (DataRadioStation station : listStations) {
-            double distance = distMeasure.distance(station.Name.toUpperCase(), query);
-            if (distance < smallesDistance) {
-                bestStation = station;
-                smallesDistance = distance;
-            }
-        }
-
-        return bestStation;
+    /**
+     * The station whose name is the closest to the query.
+     *
+     * <p>The rule that decides how close two names have to be lives in
+     * {@link net.programmierecke.radiodroid2.station.StationNameMatcher}, so
+     * that the phone and the car name a station the same way.</p>
+     *
+     * @param maxDistance the largest distance that is still a match
+     * @return the station, or null when no name is close enough.
+     */
+    public @Nullable
+    DataRadioStation getBestNameMatch(String query, double maxDistance) {
+        return StationNameMatcher.bestMatch(listStations, query, maxDistance);
     }
 
     public int remove(String id) {

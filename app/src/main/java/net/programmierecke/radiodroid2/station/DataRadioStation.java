@@ -55,7 +55,7 @@ public class DataRadioStation implements Parcelable {
 	public String Country;
 	public String CountryCode;
 	public String State;
-	public String TagsAll;
+	public String TagsAll = "";
 	public String Language;
 	public int ClickCount;
 	public int ClickTrend;
@@ -236,7 +236,7 @@ public class DataRadioStation implements Parcelable {
 								aStation.RefreshRetryCount = 0;
 							}
 							aStation.HomePageUrl = anObject.getString("homepage");
-							aStation.TagsAll = anObject.getString("tags");
+							aStation.TagsAll = anObject.optString("tags", "");
 							aStation.Country = anObject.getString("country");
 							if (anObject.has("countrycode")) {
 								aStation.CountryCode = anObject.getString("countrycode");
@@ -316,7 +316,7 @@ public class DataRadioStation implements Parcelable {
 						aStation.RefreshRetryCount = 0;
 					}
 					aStation.HomePageUrl = anObject.getString("homepage");
-					aStation.TagsAll = anObject.getString("tags");
+					aStation.TagsAll = anObject.optString("tags", "");
 					aStation.Country = anObject.getString("country");
 					if (anObject.has("countrycode")) {
 						aStation.CountryCode = anObject.getString("countrycode");
@@ -378,7 +378,7 @@ public class DataRadioStation implements Parcelable {
 			obj.put("country",Country);
 			obj.put("countrycode",CountryCode);
 			obj.put("state",State);
-			obj.put("tags",TagsAll);
+			obj.put("tags", TagsAll == null ? "" : TagsAll);
 			obj.put("language",Language);
 			obj.put("clickcount",ClickCount);
 			obj.put("clicktrend",ClickTrend);

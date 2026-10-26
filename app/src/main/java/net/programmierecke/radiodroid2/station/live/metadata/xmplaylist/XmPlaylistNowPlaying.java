@@ -237,9 +237,15 @@ public class XmPlaylistNowPlaying {
         final String channelNumber = XmPlaylistStationFields.channelNumberOf(station);
 
         if (channelId.isEmpty() && channelNumber.isEmpty()
-                && !XmPlaylistMatcher.looksLikeXmChannel(stationName)) {
+                && !XmPlaylistMatcher.looksLikeXmChannel(stationName)
+                && !station.isImported()) {
             // The station does not look like a channel of the SiriusXM
-            // service, so the name is not sent to the service.
+            // service, so the name is not sent to the service. A station that
+            // came in with a playlist is looked up anyway, because the name
+            // of a SiriusXM channel does not always carry the name of the
+            // service - "The Pulse" is one of them. The name is only
+            // compared with the list of the channels, which is fetched
+            // anyway, and it never leaves the device.
             AppLog.i(TAG, "no lookup for '" + stationName
                     + "': it does not look like a channel of the SiriusXM service");
             return;
