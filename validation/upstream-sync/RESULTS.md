@@ -304,11 +304,11 @@ BUILD SUCCESSFUL in 14s
 
 ```
 suites=91  tests=799  failures=0  errors=0  skipped=0
-APK: RadioDroid-free-debug-DEV-0.86.912-morckx-4230e8db.apk   16.5 MB
-APK: RadioDroid-play-debug-DEV-0.86.912-morckx-4230e8db.apk   17.9 MB
+APK: RadioDroid-free-debug-DEV-0.86.912-morckx-3df29828.apk
+APK: RadioDroid-play-debug-DEV-0.86.912-morckx-3df29828.apk
 ```
 
-The name of the APK carries the commit of the build, so it shows `4230e8db`.
+The name of the APK carries the commit of the build, so it shows `3df29828`.
 The log is in `final-build.log`.
 
 ---

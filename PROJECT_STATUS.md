@@ -571,7 +571,7 @@ The build of the phase, run again on the committed state:
 ```
 suites=91  tests=799  failures=0  errors=0    (768 before the phase)
 lint: 0 errors
-APK free 16.5 MB · APK play 17.9 MB   (0.86.912-morckx-4230e8db)
+APK free and APK play 0.86.912-morckx-3df29828
 ```
 
 ---
