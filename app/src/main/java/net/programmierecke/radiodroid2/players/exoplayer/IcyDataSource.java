@@ -216,7 +216,7 @@ public class IcyDataSource implements HttpDataSource {
                     offset += remainingUntilMetadata;
                     bytesAvailable -= remainingUntilMetadata;
                 }
-                metadataBytesToSkip = buffer[offset] * 16 + 1;
+                metadataBytesToSkip = IcyMetadataBlock.lengthWithHeader(buffer[offset]);
                 remainingUntilMetadata = shoutcastInfo.metadataOffset + metadataBytesToSkip;
             }
 
