@@ -40,7 +40,14 @@ public enum MetadataSource {
      * No track is known. The name of the station is shown instead, so that the
      * user sees something that belongs to the station that is playing.
      */
-    STATION_FALLBACK(false);
+    STATION_FALLBACK(false),
+
+    /**
+     * The track was looked up at the StellarTunerLog service, because the
+     * stream of the channel does not report it. The service needs a key that
+     * belongs to the user.
+     */
+    STELLARTUNER(true);
 
     private final boolean externalService;
 
