@@ -179,7 +179,8 @@ existing settings are untouched.
 
 **No string of the app names the brand of the channels.** The test
 `StellarTunerSettingsResourcesTest.NoStringOfTheSecondServiceNamesTheBrandOfTheChannels`
-holds that rule, and it reads every string file of the app.
+holds that rule for the strings of the app. The translated files were read at
+the same time, and they carry the word neither.
 
 ---
 
