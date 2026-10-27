@@ -5,8 +5,9 @@
 **Upstream remote:** `segler-alex/RadioDroid` @ `4325633a` (`upstream`)
 **Lineage:** merge-base `4325633a` — 145 commits ahead of upstream, 0 behind.
 **Licence:** GPL-3.0 (preserved, with upstream attribution).
-**Status date:** 2026-10-25
+**Status date:** 2026-10-27
 **Branch of this phase:** `feature/metadata-pipeline-audit`
+**Commits of the last phases:** `9474485` (phase 9) · `faface0` (phase 10) · `a8be189` (phase 11) — nothing was pushed
 
 This file mirrors the phase tracker of `validation/radiodroid-audit/ROADMAP.md`
 §5. Every claim below is backed by an entry in
@@ -434,6 +435,69 @@ the decisions are written down in
   donation, a show) is written into the history of the songs like a song
   (§ 2.7).
 
+The first two points and the third point of that list were repaired in
+**Phase 11** (the full player). The last one is still open.
+
+---
+
+## Phase 9 — The six improvements (device-verified) ✅
+
+**Date:** 2026-10-26 · **Branch:** `feature/metadata-pipeline-audit` · **Commit:** `9474485`
+**Full report:** [`validation/phase9-six-improvements/RESULTS.md`](validation/phase9-six-improvements/RESULTS.md)
+
+| # | Item | State | Evidence |
+|---|------|-------|----------|
+| 9.1 | The favourites can be removed one by one and all at once, and both can be taken back | **Done** | `FavouritesUndo.java`, `FavouritesUndoTest.java` |
+| 9.2 | The copy of the favourites in the database is written again after every change, so the search and the list of the car see the same stations | **Done** | `StationRepository.syncFavouriteFlags`, `StationDao.clearAllFavourites`, `StationDao.setFavourite` |
+| 9.3 | The imported stations get a screen of their own, next to "Import" in the drawer | **Done** | `FragmentImported.java`, `fragment_imported.xml` |
+| 9.4 | The imported stations are found by the global search | **Done** | `StationFtsSqlTest.anImportedStationIsFoundByTheGlobalSearch` |
+| 9.5 | A broken stream is opened again by itself, with a backoff that grows | **Done** | `ReconnectController`, `InPlaceRetryPolicy`, `LiveStreamState` |
+| 9.6 | A failure without a network waits for the network instead of burning an attempt | **Done** | `ReconnectController.Decision.WAIT_FOR_NETWORK` |
+| 9.7 | The import screen is readable in the dark mode | **Done** | `validation/phase9-six-improvements/RESULTS.md` § 5 |
+| 9.8 | The date and the place of a concert are kept, the artist of a channel is resolved | **Done** | `ConcertInfo.java`, `StationArtistIdentity.java` |
+| 9.9 | The unit tests of the tree of this phase alone are green | **Done** | **699 tests, 0 failures** |
+
+---
+
+## Phase 10 — The repairs of the device report ✅
+
+**Date:** 2026-10-27 · **Commit:** `faface0`
+**Full report:** [`validation/phase10-device-report-repairs/RESULTS.md`](validation/phase10-device-report-repairs/RESULTS.md)
+
+| # | Item | State | Evidence |
+|---|------|-------|----------|
+| 10.1 | Tapping a folder crashed the app — the theme did not know an attribute of the app | **Done** | `folderSelectionBackgroundColor`, `RESULTS.md` § 2 |
+| 10.2 | The imported stations do not appear in the global search — the search asked the radio browser only | **Done** | `StationRepository.searchImported`, `ImportedStationMerge.java` |
+| 10.3 | The screen of the imported stations was empty — it never read the database | **Done** | `StationDao.markImported`, `StationRepository.markImported` |
+| 10.4 | The settings of the SiriusXM channels were hard to find | **Done** | `pref_category_siriusxm` in `preferences.xml` |
+| 10.5 | The import screen and the settings were hard to read in the dark mode | **Done** | `colorPrimaryOnDark`, `PreferenceThemeOverlay.Dark` |
+| 10.6 | The unit tests of the tree of this phase alone are green | **Done** | **721 tests, 0 failures** |
+
+---
+
+## Phase 11 — The final reliability verification and the cleanup ✅
+
+**Date:** 2026-10-27 · **Device:** `moto g power 5G (2024)`, Android 15 (SDK 35) ·
+**Commit:** `a8be189`
+**Full report:** [`validation/phase11-final-verification/RESULTS.md`](validation/phase11-final-verification/RESULTS.md)
+
+| # | Item | State | Evidence |
+|---|------|-------|----------|
+| 11.1 | The end of the data of a live stream is a failure — before, the radio was silent for ever with no error and no recovery | **Done** | `LiveStreamEnd.java`, `RingBufferDataSource.recordReaderError`, `RESULTS.md` § 1 |
+| 11.2 | The stream is not given up when the attempts are used up: it is tried again later, with a delay that grows | **Done** | `Decision.RETRY_PERIODIC`, `RetryPolicy.delayForPeriodicAttempt` |
+| 11.3 | The server of the station is not hammered — the delay starts at a minute and grows to a quarter of an hour | **Done** | 8 requests in 285 s on the device, `RESULTS.md` § 2.2 |
+| 11.4 | A player that waits for data for more than a minute is rescued | **Done** | `ExoPlayerWrapper.checkForStuckBuffering` |
+| 11.5 | The network was interrupted — the app waits for the network and continues by itself | **Done** | `RESULTS.md` § 2.3 |
+| 11.6 | A manual pause stops the recovery — the server was not asked again | **Done** | `RESULTS.md` § 2.4 |
+| 11.7 | The full player: the station is not under the status bar, both tab sets are completely visible | **Done** | `RESULTS.md` § 3, `screens-dark/player_full.png` |
+| 11.8 | The dark mode of the lists, of the search, of the folders, of the near-me list, of the import and of the settings is readable | **Done** | `RESULTS.md` § 4, the nine pictures in `screens-dark/` |
+| 11.9 | The favourites: clearing with a confirmation and an undo, the imported stations survive, the favourites are still there after a restart | **Done** | `RESULTS.md` § 5 |
+| 11.10 | The metadata of the SiriusXM channels: the track is found, the concert date and the venue are kept, nothing is made up | **Done** | `RESULTS.md` § 6 |
+| 11.11 | The playback goes on while the screen is off | **Done** | 64 s of audio while the device was dozing, `screen-off-playback.log` |
+| 11.12 | The unit tests, the lint and both packages are green on the tree of this phase | **Done** | **721 tests, 0 failures**, `build-logs/phase11-final-build.log` |
+| 11.13 | **Android Auto** | **UNVERIFIED** | There is no car head unit and no Android Auto emulator on the machine; the tree of the car was not walked on a device (`RESULTS.md` § 9) |
+| 11.14 | The app bar ends up under the status bar when the list is scrolled | **reported, not repaired** | The defect is older than this phase and is not the layout of the full player (`RESULTS.md` § 4.5) |
+
 ---
 
 ## Known gaps / not verified
@@ -445,11 +509,26 @@ These are **not** claimed as done anywhere in this repository.
   October 2026 and were fixed with the unit tests and by reading the code. Nothing was run
   on a device: the drawer button, the counts of the import, the track of the SiriusXM
   channels and the new metadata have to be checked on the phone of the user.
-* **The screen of the full player is still broken in one place.** The name of the
-  station is drawn under the status bar, and the tabs of the player are cut off on the
-  right edge. Both were found on the device on 2026-10-25 and are written down in
-  [`validation/device-ux-audit/RESULTS.md`](validation/device-ux-audit/RESULTS.md)
-  § 2.1 and § 2.2. They are **not** fixed.
+* **The screen of the full player is no longer broken.** The name of the
+  station was drawn under the status bar and the tabs of the player were cut
+  off on the right edge. Both were repaired in **Phase 11** and checked on the
+  device (`validation/phase11-final-verification/RESULTS.md` § 3).
+* **Android Auto was not checked on a device.** There is no car head unit and
+  no Android Auto emulator on the machine, so the tree of the car was not
+  walked on a device in Phase 11
+  (`validation/phase11-final-verification/RESULTS.md` § 9). The tree of the
+  car is built by the same code as the screen of the imported stations
+  (`BrowserItemFactory`, `RadioDroidBrowser`), and the Android Auto track of
+  the workspace (`validation/android-auto-optimization/`) is a separate
+  research track.
+* **The app bar of the list ends up under the status bar when the list is
+  scrolled.** The title is then drawn over the clock and the button of the
+  drawer cannot be tapped. The defect is older than Phase 11 — the code that
+  applies the insets (`utils/EdgeToEdgeHelper.java`) was not touched by the
+  phases 9, 10 or 11. It was reported and deliberately not repaired, because
+  it is not the layout of the full player
+  (`validation/phase11-final-verification/RESULTS.md` § 4.5). It is worth a
+  phase of its own.
 * **The device run of Phase 8 covered one channel of the SiriusXM service.** The
   channel of the Grateful Dead was played, the channel was found by the identifier
   of the playlist, the list of the channels and the list of the tracks were read
@@ -495,27 +574,32 @@ These are **not** claimed as done anywhere in this repository.
 
 ## Next steps
 
-1. **Repair the screen of the full player** — the insets of the system and the
-   tabs that are cut off. The two defects and the way to repair them are in
-   [`validation/device-ux-audit/RESULTS.md`](validation/device-ux-audit/RESULTS.md)
-   § 2.1 and § 2.2. This is the one thing that is broken in a way that every
-   user sees.
-2. **Put the source of the name next to the name of the song** and give it a
+1. **Repair the app bar of the list** — it ends up under the status bar when
+   the list is scrolled, so the title is drawn over the clock and the button
+   of the drawer cannot be tapped. The defect is older than Phase 11 and was
+   reported, not repaired
+   ([`validation/phase11-final-verification/RESULTS.md`](validation/phase11-final-verification/RESULTS.md)
+   § 4.5).
+2. **Check Android Auto on a device.** There is no car head unit on the
+   machine, so the tree of the car was not walked on a device in Phase 11
+   ([`validation/phase11-final-verification/RESULTS.md`](validation/phase11-final-verification/RESULTS.md)
+   § 9).
+3. **Put the source of the name next to the name of the song** and give it a
    composed label for the screen reader — proposals 1, 2, 3 and 4 of
    [`docs/ux-research-and-proposal.md`](docs/ux-research-and-proposal.md).
-3. **Write the rules for a text of the stream that is not a song** (a public
+4. **Write the rules for a text of the stream that is not a song** (a public
    service announcement, a donation, the name of a show), so that they do not
    go into the history of the songs and into the scrobbler.
-4. Install the build of Phase 3.4 on the Android 17 device and check that the
+5. Install the build of Phase 3.4 on the Android 17 device and check that the
    drawer button is on every screen, that the import reports the counts of the stations,
    that a SiriusXM channel shows its track and that the title and the artist of a song
    are right. Then check that the app opens and that the log is written (see
    [`validation/applog-recursion/RESULTS.md`](validation/applog-recursion/RESULTS.md)
    § 7).
-5. Run the instrumented test suite on an emulator (API 24 / 30 / 34 / 37).
-6. Wire up CI with the same matrix and `lint { abortOnError true }`.
-7. Produce a release build signed with the upstream Play upload key so that
+6. Run the instrumented test suite on an emulator (API 24 / 30 / 34 / 37).
+7. Wire up CI with the same matrix and `lint { abortOnError true }`.
+8. Produce a release build signed with the upstream Play upload key so that
    existing installations can upgrade in place.
-8. Phase 4 — the continuous recovery of a broken MPEG-TS stream (the part of
+9. Phase 4 — the continuous recovery of a broken MPEG-TS stream (the part of
    the OpenStream reference that needs a rewrite of the playback).
-9. Phase 5 — the Android Auto tree for the imported stations and the folders.
+10. Phase 5 — the Android Auto tree for the imported stations and the folders.
