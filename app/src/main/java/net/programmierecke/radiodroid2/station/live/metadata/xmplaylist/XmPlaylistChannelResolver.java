@@ -60,14 +60,39 @@ public final class XmPlaylistChannelResolver {
         @NonNull
         public final String rule;
 
+        /**
+         * Whether the channel was found without a guess.
+         *
+         * <p>The stable number and the number of the channel belong to the
+         * channel, so a match by them cannot be wrong. A match by the name of
+         * the station can be wrong, because the playlists write the names in
+         * many ways. The app may keep the identity of the channel only when
+         * the match was certain.</p>
+         */
+        public final boolean certain;
+
         public Result(@Nullable XmPlaylistChannel channel, @NonNull String rule) {
+            this(channel, rule, false);
+        }
+
+        public Result(@Nullable XmPlaylistChannel channel, @NonNull String rule, boolean certain) {
             this.channel = channel;
             this.rule = (rule == null || rule.isEmpty()) ? RULE_NONE : rule;
+            this.certain = certain && channel != null;
         }
 
         /** Whether a channel was found. */
         public boolean isResolved() {
             return channel != null;
+        }
+
+        /**
+         * Whether the channel was found without a guess.
+         *
+         * @return true when the answer can be kept.
+         */
+        public boolean isCertain() {
+            return certain;
         }
     }
 
@@ -97,7 +122,7 @@ public final class XmPlaylistChannelResolver {
         if (!wantedId.isEmpty()) {
             XmPlaylistChannel byId = findById(channels, wantedId);
             if (byId != null) {
-                return new Result(byId, RULE_STABLE_ID);
+                return new Result(byId, RULE_STABLE_ID, true);
             }
         }
 
@@ -105,13 +130,17 @@ public final class XmPlaylistChannelResolver {
         if (!wantedNumber.isEmpty()) {
             XmPlaylistChannel byNumber = findByNumber(channels, wantedNumber);
             if (byNumber != null) {
-                return new Result(byNumber, RULE_CHANNEL_NUMBER);
+                return new Result(byNumber, RULE_CHANNEL_NUMBER, true);
             }
         }
 
-        int index = XmPlaylistMatcher.findChannelIndex(channels, stationName);
-        if (index != XmPlaylistMatcher.NO_MATCH) {
-            return new Result(channels.get(index), RULE_NORMALIZED_NAME);
+        XmPlaylistMatcher.Match match = XmPlaylistMatcher.findBestMatch(channels, stationName);
+        if (match != null) {
+            // A match by the name is only certain when the names are the same.
+            // A match that is only near is a guess, and a guess must not be
+            // kept, because it cannot be taken back.
+            return new Result(channels.get(match.getIndex()), RULE_NORMALIZED_NAME,
+                    match.isExact());
         }
 
         return new Result(null, RULE_NONE);

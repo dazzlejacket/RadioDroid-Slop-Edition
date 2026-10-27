@@ -198,6 +198,21 @@ public interface StationDao {
     @Query("UPDATE stations SET lastPlayedAt = :timestamp WHERE stationUuid = :uuid")
     void setLastPlayedAt(@NonNull String uuid, long timestamp);
 
+    /**
+     * Writes the identity of the channel of a station into the database.
+     *
+     * <p>Only the two fields of the channel are written. Nothing else about the
+     * station is touched, so the favourite flag, the folder and the history of
+     * the station stay as they are.</p>
+     *
+     * @param uuid the station that plays the channel.
+     * @param channelId the stable number of the channel.
+     * @param channelNumber the number of the channel.
+     * @return the number of the rows that were written.
+     */
+    @Query("UPDATE stations SET xmPlaylistChannelId = :channelId, xmPlaylistChannelNumber = :channelNumber WHERE stationUuid = :uuid")
+    int updateChannelIdentity(@NonNull String uuid, @NonNull String channelId, @NonNull String channelNumber);
+
     @Query("UPDATE stations SET sortOrder = :sortOrder WHERE stationUuid = :uuid")
     void setSortOrder(@NonNull String uuid, int sortOrder);
 

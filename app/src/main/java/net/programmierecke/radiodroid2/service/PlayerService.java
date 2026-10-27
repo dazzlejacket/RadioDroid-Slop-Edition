@@ -72,6 +72,7 @@ import net.programmierecke.radiodroid2.IPlayerService;
 import net.programmierecke.radiodroid2.R;
 import net.programmierecke.radiodroid2.RadioDroidApp;
 import net.programmierecke.radiodroid2.Utils;
+import net.programmierecke.radiodroid2.database.station.StationRepository;
 import net.programmierecke.radiodroid2.history.TrackHistoryEntry;
 import net.programmierecke.radiodroid2.history.TrackHistoryRepository;
 import net.programmierecke.radiodroid2.players.PlayState;
@@ -87,6 +88,7 @@ import net.programmierecke.radiodroid2.station.live.metadata.TrackMetadataNormal
 import net.programmierecke.radiodroid2.station.live.metadata.lastfm.LfmApiClient;
 import net.programmierecke.radiodroid2.station.live.metadata.lastfm.LfmScrobbler;
 import net.programmierecke.radiodroid2.station.live.metadata.lastfm.LfmSettings;
+import net.programmierecke.radiodroid2.station.live.metadata.xmplaylist.ChannelIdentity;
 import net.programmierecke.radiodroid2.station.live.metadata.xmplaylist.XmPlaylistChannel;
 import net.programmierecke.radiodroid2.station.live.metadata.xmplaylist.XmPlaylistNowPlaying;
 import net.programmierecke.radiodroid2.station.live.metadata.xmplaylist.XmPlaylistSettings;
@@ -656,21 +658,37 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
                     }
 
                     @Override
-                    public void onChannelResolved(@NonNull String channelId, @NonNull String deeplink) {
+                    public void onChannelResolved(@NonNull XmPlaylistChannel channel, boolean certain) {
                         // The stable number of the channel is kept on the
                         // station, so that the channel is found by it the next
                         // time and not by its name.
                         DataRadioStation station = currentStation;
-                        if (station == null || channelId.isEmpty()) {
+                        if (station == null || channel.id.isEmpty()) {
                             return;
                         }
-                        if (channelId.equals(station.XmPlaylistChannelId)) {
+
+                        ChannelIdentity known = new ChannelIdentity(station.XmPlaylistChannelId,
+                                station.XmPlaylistChannelNumber);
+                        ChannelIdentity found = new ChannelIdentity(channel.id, channel.number);
+                        ChannelIdentity merged = ChannelIdentity.decide(known, found);
+
+                        if (!merged.differsFrom(known)) {
                             return;
                         }
-                        station.XmPlaylistChannelId = channelId;
+
+                        station.XmPlaylistChannelId = merged.getChannelId();
+                        station.XmPlaylistChannelNumber = merged.getChannelNumber();
+
                         if (BuildConfig.DEBUG) {
-                            AppLog.i(TAG, "XMPLAYLIST channel=" + channelId
-                                    + " deeplink=" + deeplink);
+                            AppLog.i(TAG, "XMPLAYLIST channel=" + merged.getChannelId()
+                                    + " deeplink=" + channel.deeplink);
+                        }
+
+                        if (certain) {
+                            // The answer was not a guess, so it may be kept in
+                            // the database. A guess must not be kept, because
+                            // it cannot be taken back.
+                            storeChannelIdentity(station, merged);
                         }
                     }
                 });
@@ -679,6 +697,35 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
         xmPlaylistNowPlaying.setEnabled(enabled);
 
         handler.postDelayed(xmPlaylistPollRunnable, XM_PLAYLIST_POLL_INTERVAL_MS);
+    }
+
+    /**
+     * Writes the identity of the channel of a station into the database.
+     *
+     * <p>The work runs on the thread of the database, so that the player does
+     * not wait for it. The identity belongs to the channel and not to the user.
+     * Only the two fields of the channel are written, so the favourite flag, the
+     * folder and the history of the station stay as they are.</p>
+     *
+     * @param station the station that plays the channel.
+     * @param identity the identity of the channel.
+     */
+    private void storeChannelIdentity(@NonNull DataRadioStation station, @NonNull ChannelIdentity identity) {
+        final String stationUuid = station.StationUuid;
+        if (stationUuid == null || stationUuid.isEmpty()) {
+            return;
+        }
+        try {
+            final StationRepository repository = new StationRepository(this);
+            repository.getExecutor().execute(() -> {
+                if (!repository.storeChannelIdentity(stationUuid, identity.getChannelId(),
+                        identity.getChannelNumber())) {
+                    AppLog.w(TAG, "the channel of the station was not written into the database");
+                }
+            });
+        } catch (RuntimeException e) {
+            AppLog.w(TAG, "the channel of the station could not be written: " + e.getMessage());
+        }
     }
 
     /**
@@ -2015,15 +2062,18 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
     }
 
     /**
-     * Whether the track that is known comes from the xmplaylist service and
-     * is still fresh. Such a track is better than the title of the stream,
-     * because the stream of a channel does not report a song.
+     * Whether the track that is known comes from a service outside of the
+     * stream and is still fresh. Such a track is better than the title of the
+     * stream, because the stream of a channel does not report a song.
+     *
+     * <p>The question does not name the service, so that a second service
+     * behind the same rules does not have to change this place.</p>
      */
     private boolean hasFreshExternalMetadata() {
         if (currentMetadata == null) {
             return false;
         }
-        if (currentMetadata.getSource() != MetadataSource.XMPLAYLIST) {
+        if (!currentMetadata.getSource().isExternalService()) {
             return false;
         }
         long age = System.currentTimeMillis() - currentMetadata.getTimestamp();

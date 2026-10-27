@@ -88,6 +88,7 @@ class XmPlaylistNowPlayingTest {
 
         final List<String> resolvedIds = new ArrayList<>();
         final List<String> resolvedDeeplinks = new ArrayList<>();
+        final List<Boolean> resolvedCertain = new ArrayList<>();
         final List<XmPlaylistTrack> tracks = new ArrayList<>();
 
         @Override
@@ -96,9 +97,10 @@ class XmPlaylistNowPlayingTest {
         }
 
         @Override
-        public void onChannelResolved(@NonNull String channelId, @NonNull String deeplink) {
-            resolvedIds.add(channelId);
-            resolvedDeeplinks.add(deeplink);
+        public void onChannelResolved(@NonNull XmPlaylistChannel channel, boolean certain) {
+            resolvedIds.add(channel.id);
+            resolvedDeeplinks.add(channel.deeplink);
+            resolvedCertain.add(certain);
         }
     }
 

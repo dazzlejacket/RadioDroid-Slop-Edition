@@ -2,6 +2,8 @@ package net.programmierecke.radiodroid2.station.live.metadata.xmplaylist;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
@@ -131,5 +133,33 @@ class XmPlaylistMatcherTest {
         assertFalse(XmPlaylistMatcher.looksLikeXmChannel("BBC Radio 4"));
         assertFalse(XmPlaylistMatcher.looksLikeXmChannel(""));
         assertFalse(XmPlaylistMatcher.looksLikeXmChannel(null));
+    }
+
+    @Test
+    void theSameNameIsAnExactMatch() {
+        XmPlaylistMatcher.Match match = XmPlaylistMatcher.findBestMatch(channels(), "SiriusXM Hits 1");
+
+        assertNotNull(match);
+        assertTrue(match.isExact());
+        assertEquals(0, match.getIndex());
+    }
+
+    @Test
+    void aNameThatOnlyLooksLikeTheNameIsNoExactMatch() {
+        // The name of the station carries something extra, so the channel is a
+        // guess and not a sure answer.
+        XmPlaylistMatcher.Match match = XmPlaylistMatcher.findBestMatch(channels(), "SiriusXM Hits 1 (HD)");
+
+        assertNotNull(match);
+        assertFalse(match.isExact());
+        assertEquals(0, match.getIndex());
+    }
+
+    @Test
+    void noChannelAtAllIsNoMatch() {
+        assertNull(XmPlaylistMatcher.findBestMatch(channels(), "BBC Radio 4"));
+        assertNull(XmPlaylistMatcher.findBestMatch(null, "Hits 1"));
+        assertNull(XmPlaylistMatcher.findBestMatch(channels(), ""));
+        assertNull(XmPlaylistMatcher.findBestMatch(channels(), null));
     }
 }

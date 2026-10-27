@@ -61,10 +61,13 @@ public class XmPlaylistNowPlaying {
          * <p>The call happens on the thread of the lookup, so the app has to
          * move the work to its own thread.</p>
          *
-         * @param channelId the stable number of the channel.
-         * @param deeplink  the short name of the channel.
+         * @param channel  the channel of the station that plays right now.
+         * @param certain  whether the channel was found without a guess. The
+         *                 app may keep the number of the channel at the station
+         *                 only when the answer was certain, because a guess
+         *                 cannot be taken back.
          */
-        default void onChannelResolved(@NonNull String channelId, @NonNull String deeplink) {
+        default void onChannelResolved(@NonNull XmPlaylistChannel channel, boolean certain) {
             // A listener that does not need the channel does not have to do
             // anything here.
         }
@@ -353,7 +356,7 @@ public class XmPlaylistNowPlaying {
                 return;
             }
 
-            listener.onChannelResolved(channel.id, channel.deeplink);
+            listener.onChannelResolved(channel, result.isCertain());
         } catch (Exception e) {
             AppLog.w(TAG, "the channel of '" + stationName + "' could not be found: " + e.getMessage());
         }

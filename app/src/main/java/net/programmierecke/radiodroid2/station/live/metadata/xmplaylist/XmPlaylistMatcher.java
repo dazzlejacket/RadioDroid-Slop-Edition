@@ -22,7 +22,54 @@ public final class XmPlaylistMatcher {
     /** The best match was not found. */
     public static final int NO_MATCH = -1;
 
+    /**
+     * The score of a match where the name of the station and the name of the
+     * channel are the same.
+     *
+     * <p>A match with this score is not a guess: there is only one way to
+     * write the name, so the channel is the one that the station means.</p>
+     */
+    public static final int EXACT_SCORE = 100;
+
     private XmPlaylistMatcher() {
+    }
+
+    /**
+     * The channel that belongs to a station, with the score of the match.
+     *
+     * <p>The score says how sure the match is. A match that is not exact can
+     * be wrong, and the app must not build something on it that it cannot
+     * take back.</p>
+     */
+    public static final class Match {
+
+        private final int index;
+        private final int score;
+
+        Match(int index, int score) {
+            this.index = index;
+            this.score = score;
+        }
+
+        /** The place of the channel in the list of the channels. */
+        public int getIndex() {
+            return index;
+        }
+
+        /** How well the channel fits the station. */
+        public int getScore() {
+            return score;
+        }
+
+        /**
+         * Whether the name of the station and the name of the channel are the
+         * same.
+         *
+         * @return true when the match is not a guess.
+         */
+        public boolean isExact() {
+            return score >= EXACT_SCORE;
+        }
     }
 
     /**
@@ -36,13 +83,29 @@ public final class XmPlaylistMatcher {
      */
     public static int findChannelIndex(@Nullable List<XmPlaylistChannel> channels,
                                        @Nullable String stationName) {
+        Match match = findBestMatch(channels, stationName);
+        return (match == null) ? NO_MATCH : match.index;
+    }
+
+    /**
+     * Finds the channel that belongs to a station, with the score of the
+     * match.
+     *
+     * @param channels the channels of the service.
+     * @param stationName the name of the station, as it was written in the
+     *                   playlist.
+     * @return the match, or null when no channel fits.
+     */
+    @Nullable
+    public static Match findBestMatch(@Nullable List<XmPlaylistChannel> channels,
+                                      @Nullable String stationName) {
         if (channels == null || channels.isEmpty() || stationName == null) {
-            return NO_MATCH;
+            return null;
         }
 
         String needle = XmPlaylistChannel.normalize(stationName);
         if (needle.isEmpty()) {
-            return NO_MATCH;
+            return null;
         }
 
         int bestIndex = NO_MATCH;
@@ -57,7 +120,10 @@ public final class XmPlaylistMatcher {
             }
         }
 
-        return bestIndex;
+        if (bestIndex == NO_MATCH) {
+            return null;
+        }
+        return new Match(bestIndex, bestScore);
     }
 
     /**

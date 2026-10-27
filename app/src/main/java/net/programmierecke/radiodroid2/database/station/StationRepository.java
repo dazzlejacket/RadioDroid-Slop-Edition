@@ -323,6 +323,30 @@ public class StationRepository {
     }
 
     /**
+     * Writes the identity of the channel of a station into the database.
+     *
+     * <p>The identity is the stable number of the channel and the number of the
+     * channel. It is written so that the channel is found by the stable number
+     * the next time the station plays, and not by the name of the station,
+//     which the service may change.</p>
+     *
+     * <p>Only the two fields of the channel are written. The favourite flag, the
+     * folder and the history of the station stay as they are.</p>
+     *
+     * @param stationUuid the station that plays the channel.
+     * @param channelId the stable number of the channel.
+     * @param channelNumber the number of the channel.
+     * @return true when the station was found and was written.
+     */
+    public boolean storeChannelIdentity(@NonNull String stationUuid, @NonNull String channelId,
+                                        @NonNull String channelNumber) {
+        if (stationUuid.isEmpty() || channelId.isEmpty()) {
+            return false;
+        }
+        return database.stationDao().updateChannelIdentity(stationUuid, channelId, channelNumber) > 0;
+    }
+
+    /**
      * Copies the favourites of the user into the local database.
      *
      * <p>The favourites stay in the preferences - this method only adds a

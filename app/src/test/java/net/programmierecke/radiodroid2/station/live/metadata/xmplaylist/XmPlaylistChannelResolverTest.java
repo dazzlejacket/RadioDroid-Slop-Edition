@@ -142,4 +142,48 @@ class XmPlaylistChannelResolverTest {
         assertNotNull(result.channel);
         assertSame(list.get(2), result.channel);
     }
+
+    @Test
+    void theStableNumberIsACertainAnswer() {
+        XmPlaylistChannelResolver.Result result = XmPlaylistChannelResolver.resolve(
+                channels(), ID_HITS_1, "", "");
+
+        assertTrue(result.isCertain());
+    }
+
+    @Test
+    void theNumberOfTheChannelIsACertainAnswer() {
+        XmPlaylistChannelResolver.Result result = XmPlaylistChannelResolver.resolve(
+                channels(), "", "3", "");
+
+        assertTrue(result.isCertain());
+    }
+
+    @Test
+    void aNameThatIsTheSameIsACertainAnswer() {
+        XmPlaylistChannelResolver.Result result = XmPlaylistChannelResolver.resolve(
+                channels(), "", "", "SXM Hits 2");
+
+        assertEquals(XmPlaylistChannelResolver.RULE_NORMALIZED_NAME, result.rule);
+        assertTrue(result.isCertain());
+    }
+
+    @Test
+    void aNameThatIsOnlyNearIsNoCertainAnswer() {
+        // The name of the station carries something extra, so the channel is a
+        // guess. A guess must not be kept at the station.
+        XmPlaylistChannelResolver.Result result = XmPlaylistChannelResolver.resolve(
+                channels(), "", "", "SiriusXM Hits 2 HD");
+
+        assertEquals(XmPlaylistChannelResolver.RULE_NORMALIZED_NAME, result.rule);
+        assertFalse(result.isCertain());
+    }
+
+    @Test
+    void nothingIsCertainWhenNoChannelWasFound() {
+        XmPlaylistChannelResolver.Result result = XmPlaylistChannelResolver.resolve(
+                channels(), "", "", "BBC Radio 4");
+
+        assertFalse(result.isCertain());
+    }
 }
