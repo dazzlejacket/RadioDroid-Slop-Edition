@@ -445,6 +445,35 @@
             android:summary="@string/settings_xmplaylist_enabled_summary"
             android:title="@string/settings_xmplaylist_enabled" />
 
+        <!-- The second service of the name of the track. The key of that
+             service belongs to the user, so the app has no key of its own and
+             asks the service only when the user has entered one. -->
+        <androidx.preference.SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="stellartuner_enabled"
+            android:summary="@string/settings_stellartuner_enabled_summary"
+            android:title="@string/settings_stellartuner_enabled" />
+
+        <androidx.preference.EditTextPreference
+            android:key="stellartuner_api_key"
+            android:title="@string/settings_stellartuner_api_key"
+            android:summary="@string/settings_stellartuner_api_key_desc" />
+
+        <!-- The page of the service, where the key is got and where the terms
+             of the service stand. The terms ask for a link to the service. -->
+        <Preference
+            android:key="stellartuner_api_key_help"
+            android:summary="@string/settings_stellartuner_link_desc"
+            android:title="@string/settings_stellartuner_link" />
+
+        <androidx.preference.ListPreference
+            android:defaultValue="xmplaylist"
+            android:entries="@array/settings_metadata_provider_entries"
+            android:entryValues="@array/settings_metadata_provider_values"
+            android:key="metadata_provider_priority"
+            android:summary="@string/settings_metadata_provider_priority_desc"
+            android:title="@string/settings_metadata_provider_priority" />
+
         <androidx.preference.EditTextPreference
             android:key="last_fm_api_key"
             android:title="@string/settings_lastfm_api_key"

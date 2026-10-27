@@ -76,4 +76,14 @@
         <item>lrclib</item>
     </string-array>
 
+    <string-array name="settings_metadata_provider_entries">
+        <item>@string/settings_metadata_provider_xmplaylist</item>
+        <item>@string/settings_metadata_provider_stellartuner</item>
+    </string-array>
+
+    <string-array name="settings_metadata_provider_values" translatable="false">
+        <item>xmplaylist</item>
+        <item>stellartuner</item>
+    </string-array>
+
 </resources>

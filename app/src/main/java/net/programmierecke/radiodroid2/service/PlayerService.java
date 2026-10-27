@@ -1,5 +1,6 @@
 package net.programmierecke.radiodroid2.service;
 
+import java.io.File;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
@@ -40,6 +41,7 @@ import android.os.RemoteException;
 import android.support.v4.media.MediaMetadataCompat;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.media.app.NotificationCompat.MediaStyle;
 import androidx.media.session.MediaButtonReceiver;
 import androidx.media3.common.MediaMetadata;
@@ -80,14 +82,21 @@ import net.programmierecke.radiodroid2.players.selector.PlayerType;
 import net.programmierecke.radiodroid2.station.DataRadioStation;
 import net.programmierecke.radiodroid2.station.live.ShoutcastInfo;
 import net.programmierecke.radiodroid2.station.live.StreamLiveInfo;
+import net.programmierecke.radiodroid2.station.live.metadata.MetadataProvider;
+import net.programmierecke.radiodroid2.station.live.metadata.MetadataProviderChoice;
+import net.programmierecke.radiodroid2.station.live.metadata.MetadataProviderSettings;
 import net.programmierecke.radiodroid2.station.live.metadata.MetadataSource;
 import net.programmierecke.radiodroid2.station.live.metadata.NormalizedTrackMetadata;
+import net.programmierecke.radiodroid2.station.live.metadata.ProviderTrack;
 import net.programmierecke.radiodroid2.station.live.metadata.TrackEventTracker;
 import net.programmierecke.radiodroid2.station.live.metadata.TrackFreshness;
 import net.programmierecke.radiodroid2.station.live.metadata.TrackMetadataNormalizer;
 import net.programmierecke.radiodroid2.station.live.metadata.lastfm.LfmApiClient;
 import net.programmierecke.radiodroid2.station.live.metadata.lastfm.LfmScrobbler;
 import net.programmierecke.radiodroid2.station.live.metadata.lastfm.LfmSettings;
+import net.programmierecke.radiodroid2.station.live.metadata.stellartuner.StellarTunerNowPlaying;
+import net.programmierecke.radiodroid2.station.live.metadata.stellartuner.StellarTunerSettings;
+import net.programmierecke.radiodroid2.station.live.metadata.stellartuner.StellarTunerTrack;
 import net.programmierecke.radiodroid2.station.live.metadata.xmplaylist.ChannelIdentity;
 import net.programmierecke.radiodroid2.station.live.metadata.xmplaylist.XmPlaylistChannel;
 import net.programmierecke.radiodroid2.station.live.metadata.xmplaylist.XmPlaylistNowPlaying;
@@ -231,6 +240,34 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
         }
     };
 
+    // The name of the track of the channels, from the StellarTunerLog service.
+    // The service needs a key that belongs to the user, so it is only used when
+    // the user has entered one.
+    private StellarTunerNowPlaying stellarTunerNowPlaying;
+    private final Runnable stellarTunerPollRunnable = new Runnable() {
+        @Override
+        public void run() {
+            if (stellarTunerNowPlaying != null) {
+                DataRadioStation station = currentStation;
+                stellarTunerNowPlaying.poll(
+                        station == null ? "" : station.XmPlaylistChannelId,
+                        station == null ? "" : station.XmPlaylistChannelNumber);
+            }
+            handler.postDelayed(this, XM_PLAYLIST_POLL_INTERVAL_MS);
+        }
+    };
+
+    // The track that each service named. The service that the user put first
+    // is asked first, and the other one is only a way out.
+    @Nullable
+    private ProviderTrack xmPlaylistTrack;
+
+    @Nullable
+    private ProviderTrack stellarTunerTrack;
+
+    /** Whether the user was already told that the key of the service was refused. */
+    private boolean stellarTunerKeyRefused;
+
     // How often the scrobbling is checked. The track has to be heard for the
     // minimum time, so checking every few seconds is enough.
     private static final long LFM_TICK_INTERVAL_MS = 10_000L;
@@ -240,18 +277,18 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
 
     // How long the track of a channel is still the better value than
     // the title of the stream.
-    private static final long XM_PLAYLIST_FRESH_MS = 2 * XM_PLAYLIST_POLL_INTERVAL_MS;
+    private static final long EXTERNAL_METADATA_FRESH_MS = 2 * XM_PLAYLIST_POLL_INTERVAL_MS;
 
     /**
-     * How long a track of the xmplaylist service is taken to be the song that
-     * plays right now.
+     * How long a track of a service is taken to be the song that plays right
+     * now.
      *
      * <p>The service writes the time into every entry, so the age of the
      * entry says how long ago the song was started. A song of a few minutes
      * is the song that plays now. An older song is the last known song, and
      * the app says so instead of claiming that it plays now.</p>
      */
-    private static final long XM_PLAYLIST_NOW_PLAYING_MAX_AGE_MS = 6 * 60 * 1000L;
+    private static final long NOW_PLAYING_MAX_AGE_MS = 6 * 60 * 1000L;
 
     /** The key of the setting that switches the lookup of the track on. */
     private static final String PREF_XMPLAYLIST_ENABLED = XmPlaylistSettings.PREF_ENABLED;
@@ -640,6 +677,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
 
         setupLastFmScrobbler(radioDroidApp);
         setupXmPlaylist(radioDroidApp);
+        setupStellarTuner(radioDroidApp);
     }
 
     /**
@@ -700,6 +738,72 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
     }
 
     /**
+     * Sets up the lookup of the track at the StellarTunerLog service.
+     *
+     * <p>The service needs a key that belongs to the user, so the lookup only
+     * happens when the user has entered one. The key stays on the device, it
+     * is only sent to the address of the service, and it never goes into the
+     * log.</p>
+     *
+     * <p>The list of the channels is kept in the cache of the app, and not in
+     * the database of the stations, so that the data of the service does not
+     * become part of the data of the user.</p>
+     */
+    private void setupStellarTuner(RadioDroidApp radioDroidApp) {
+        File channelMapFile = new File(itsContext.getCacheDir(), "stellartuner-channels.txt");
+
+        stellarTunerNowPlaying = new StellarTunerNowPlaying(
+                radioDroidApp.getHttpClient(), lfmExecutor,
+                new StellarTunerNowPlaying.Listener() {
+                    @Override
+                    public void onNowPlaying(@NonNull StellarTunerTrack track) {
+                        handler.post(() -> {
+                            stellarTunerTrack = new ProviderTrack(MetadataSource.STELLARTUNER,
+                                    track.artist, track.title,
+                                    stellarTunerNowPlaying.getTracksUpdated(),
+                                    track.channelId, track.channelNumber);
+                            showBestTrack();
+                        });
+                    }
+
+                    @Override
+                    public void onAuthenticationFailed() {
+                        handler.post(() -> {
+                            stellarTunerTrack = null;
+                            if (!stellarTunerKeyRefused) {
+                                // The user is told once, and not again for
+                                // every try.
+                                stellarTunerKeyRefused = true;
+                                toastOnUi(R.string.stellartuner_key_refused);
+                            }
+                        });
+                    }
+                }, channelMapFile);
+
+        applyStellarTunerSettings();
+
+        handler.postDelayed(stellarTunerPollRunnable, XM_PLAYLIST_POLL_INTERVAL_MS);
+    }
+
+    /**
+     * Reads the settings of the StellarTunerLog service.
+     *
+     * <p>The settings are read again, so that a change in the settings takes
+     * effect without restarting the playback.</p>
+     */
+    private void applyStellarTunerSettings() {
+        if (stellarTunerNowPlaying == null) {
+            return;
+        }
+        boolean usable = StellarTunerSettings.isUsable(this);
+        stellarTunerNowPlaying.setEnabled(usable);
+        stellarTunerNowPlaying.setApiKey(StellarTunerSettings.getApiKey(this));
+        if (!usable) {
+            stellarTunerTrack = null;
+        }
+    }
+
+    /**
      * Writes the identity of the channel of a station into the database.
      *
      * <p>The work runs on the thread of the database, so that the player does
@@ -744,24 +848,61 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
             return;
         }
 
-        String artist = track.getArtistText();
-        String title = track.title;
+        xmPlaylistTrack = new ProviderTrack(MetadataSource.XMPLAYLIST,
+                track.getArtistText(), track.title, track.timestampMillis,
+                channel == null ? "" : channel.id, channel == null ? "" : channel.number);
 
+        showBestTrack();
+    }
+
+    /**
+     * Shows the track of the service that the user put first.
+     *
+     * <p>The other service is only a way out: when the first one has nothing
+     * to say, the other one is used. So a service that is down, or a service
+     * whose key is wrong, does not leave the player without the name of the
+     * track.</p>
+     */
+    private void showBestTrack() {
+        MetadataProvider preferred = MetadataProviderSettings.getPriority(this);
+        ProviderTrack chosen = MetadataProviderChoice.choose(preferred,
+                MetadataProviderChoice.preferredTrack(preferred, xmPlaylistTrack, stellarTunerTrack),
+                MetadataProviderChoice.otherTrack(preferred, xmPlaylistTrack, stellarTunerTrack));
+        if (chosen == null) {
+            return;
+        }
+        applyProviderTrack(chosen);
+    }
+
+    /**
+     * Shows the track that a service named.
+     *
+     * <p>The information of the stream is replaced, because the stream of a
+     * channel does not report anything.</p>
+     *
+     * <p>The service names the track that it was told about. The audio of a
+     * third party stream is not always in step with it, so the app does not
+     * claim that the track plays right now: it shows how fresh the
+     * information is.</p>
+     *
+     * @param track the track that the service named.
+     */
+    private void applyProviderTrack(@NonNull ProviderTrack track) {
         DataRadioStation station = currentStation;
         NormalizedTrackMetadata metadata = TrackMetadataNormalizer.normalize(
                 new NormalizedTrackMetadata.Builder()
                         .stationId(station == null ? "" : station.StationUuid)
                         .stationName(station == null ? "" : station.Name)
-                        .rawTitle(title)
-                        .rawArtist(artist)
+                        .rawTitle(track.title)
+                        .rawArtist(track.artist)
                         .album(station == null ? "" : station.Name)
-                        .source(MetadataSource.XMPLAYLIST)
+                        .source(track.source)
                         .timestamp(System.currentTimeMillis())
                         .separators(Utils.getMetadataSeparators(itsContext))
-                        .xmPlaylistChannelId(channel == null ? "" : channel.id)
-                        .channelNumber(channel == null ? "" : channel.number)
+                        .xmPlaylistChannelId(track.channelId)
+                        .channelNumber(track.channelNumber)
                         .eventStamp(track.timestampMillis)
-                        .freshness(freshnessOfXmPlaylistTrack(track)));
+                        .freshness(freshnessOfTimestamp(track.timestampMillis)));
 
         NormalizedTrackMetadata previous = this.currentMetadata;
         boolean isNewEvent = trackEventTracker.isNewEvent(metadata);
@@ -773,7 +914,8 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
         if (isNewEvent) {
             // Only a new song is written into the log, so that the log does
             // not fill up with the same track again and again.
-            logMetadataDecision("xmplaylist", metadata, track.timestampMillis);
+            logMetadataDecision(MetadataProvider.nameOf(track.source), metadata,
+                    track.timestampMillis);
         }
 
         this.liveInfo = StreamLiveInfo.fromNormalized(null, metadata);
@@ -806,7 +948,22 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
      */
     @NonNull
     private TrackFreshness freshnessOfXmPlaylistTrack(@NonNull XmPlaylistTrack track) {
-        long stamp = track.timestampMillis;
+        return freshnessOfTimestamp(track.timestampMillis);
+    }
+
+    /**
+     * How fresh the track of a service is.
+     *
+     * <p>The service writes the time into its answer, so the age of the entry
+     * says how long ago the song was seen. A song of a few minutes is the
+     * song that plays now. An older song is the last known song, and the app
+     * says so instead of claiming that it plays now.</p>
+     *
+     * @param stamp the time the service saw the track, in milliseconds.
+     * @return how sure the app is that the track plays right now.
+     */
+    @NonNull
+    private TrackFreshness freshnessOfTimestamp(long stamp) {
         if (stamp <= 0) {
             return TrackFreshness.UNKNOWN;
         }
@@ -816,7 +973,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
             // the track cannot be too old.
             return TrackFreshness.RECENT;
         }
-        if (age <= XM_PLAYLIST_NOW_PLAYING_MAX_AGE_MS) {
+        if (age <= NOW_PLAYING_MAX_AGE_MS) {
             return TrackFreshness.RECENT;
         }
         return TrackFreshness.STALE;
@@ -1040,6 +1197,12 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
             // takes effect without restarting the playback.
             xmPlaylistNowPlaying.setEnabled(XmPlaylistSettings.isEnabled(this));
             xmPlaylistNowPlaying.onStationChanged(station);
+        }
+
+        if (stellarTunerNowPlaying != null) {
+            // The settings are read again, so that a change in the settings
+            // takes effect without restarting the playback.
+            applyStellarTunerSettings();
         }
     }
 
@@ -2077,6 +2240,6 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
             return false;
         }
         long age = System.currentTimeMillis() - currentMetadata.getTimestamp();
-        return age < XM_PLAYLIST_FRESH_MS;
+        return age < EXTERNAL_METADATA_FRESH_MS;
     }
 }

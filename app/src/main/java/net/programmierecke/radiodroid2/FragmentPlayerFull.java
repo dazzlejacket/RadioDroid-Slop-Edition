@@ -64,6 +64,7 @@ import net.programmierecke.radiodroid2.station.StationActions;
 import net.programmierecke.radiodroid2.station.live.ShoutcastInfo;
 import net.programmierecke.radiodroid2.station.live.StreamLiveInfo;
 import net.programmierecke.radiodroid2.station.live.metadata.MetadataSource;
+import net.programmierecke.radiodroid2.station.live.metadata.TrackFreshness;
 import net.programmierecke.radiodroid2.station.live.metadata.TrackMetadata;
 import net.programmierecke.radiodroid2.station.live.metadata.TrackMetadataCallback;
 import net.programmierecke.radiodroid2.station.live.metadata.TrackMetadataSearcher;
@@ -703,16 +704,45 @@ public class FragmentPlayerFull extends Fragment {
      */
     @NonNull
     private String metadataSourceText(@Nullable StreamLiveInfo liveInfo) {
-        if (liveInfo == null || liveInfo.getSource() != MetadataSource.XMPLAYLIST) {
+        if (liveInfo == null) {
             return "";
         }
-        switch (liveInfo.getFreshness()) {
+        MetadataSource source = liveInfo.getSource();
+        if (source == MetadataSource.STELLARTUNER) {
+            return metadataText(liveInfo.getFreshness(),
+                    R.string.player_info_stellartuner_source,
+                    R.string.player_info_stellartuner_recent,
+                    R.string.player_info_stellartuner_stale);
+        }
+        if (source != MetadataSource.XMPLAYLIST) {
+            return "";
+        }
+        return metadataText(liveInfo.getFreshness(),
+                R.string.player_info_xmplaylist_source,
+                R.string.player_info_xmplaylist_recent,
+                R.string.player_info_xmplaylist_stale);
+    }
+
+    /**
+     * The text that says where the name of the track came from and how fresh
+     * it is.
+     *
+     * @param freshness how fresh the name of the track is.
+     * @param sourceText the text for a name of unknown age.
+     * @param recentText the text for a name of a song that plays now.
+     * @param staleText the text for the last known song.
+     * @return the text for the screen.
+     */
+    @NonNull
+    private String metadataText(@NonNull TrackFreshness freshness, int sourceText,
+                                int recentText, int staleText) {
+        switch (freshness) {
             case RECENT:
-                return getString(R.string.player_info_xmplaylist_recent);
+                return getString(recentText);
             case STALE:
-                return getString(R.string.player_info_xmplaylist_stale);
+                return getString(staleText);
             default:
-                return getString(R.string.player_info_xmplaylist_source);
+                return getString(sourceText);
         }
     }
 

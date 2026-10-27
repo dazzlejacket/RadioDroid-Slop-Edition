@@ -467,6 +467,9 @@
     <string name="player_info_xmplaylist_source">Song info · xmplaylist</string>
     <string name="player_info_xmplaylist_recent">Song info · xmplaylist (recent)</string>
     <string name="player_info_xmplaylist_stale">Last known song · xmplaylist</string>
+    <string name="player_info_stellartuner_source">Song info · StellarTunerLog</string>
+    <string name="player_info_stellartuner_recent">Song info · StellarTunerLog (recent)</string>
+    <string name="player_info_stellartuner_stale">Last known song · StellarTunerLog</string>
     <string name="import_error_top_categories">The top categories could not be read</string>
     <string name="import_filter_hint">Filter the stations</string>
     <string name="import_select_all">All</string>
@@ -491,6 +494,21 @@
     -->
     <string name="settings_xmplaylist_enabled">xmplaylist</string>
     <string name="settings_xmplaylist_enabled_summary">The name of the track is looked up at the xmplaylist service, because the streams of the channels do not report it. It is looked up for the stations of an imported playlist as well.</string>
+
+    <!-- The second service of the name of the track. It needs a key that
+         belongs to the user, so the app has no key of its own. -->
+    <string name="settings_stellartuner_enabled">StellarTunerLog</string>
+    <string name="settings_stellartuner_enabled_summary">The name of the track is looked up at the StellarTunerLog service. The service needs a key that belongs to you, so the app asks it only when you have entered a key below.</string>
+    <string name="settings_stellartuner_api_key">The key of StellarTunerLog</string>
+    <string name="settings_stellartuner_api_key_desc">You get the key at the service. It stays on your device and is only sent to the address of the service.</string>
+    <string name="settings_stellartuner_link">The service StellarTunerLog</string>
+    <string name="settings_stellartuner_link_desc">The site of the service, where you get the key and where the terms of the service stand.</string>
+    <string name="settings_metadata_provider_priority">The service that is asked first</string>
+    <string name="settings_metadata_provider_priority_desc">The other service is only a way out: when the first one has nothing to say, the second one is used.</string>
+    <string name="settings_metadata_provider_xmplaylist">xmplaylist</string>
+    <string name="settings_metadata_provider_stellartuner">StellarTunerLog</string>
+    <string name="stellartuner_key_refused">The key of StellarTunerLog was refused. Please check it in the settings.</string>
+    <string name="stellartuner_link_failed">The page of the service could not be opened.</string>
 
     <string name="settings_update_available_title">An update is available</string>
     <string name="settings_update_install">Download and install</string>

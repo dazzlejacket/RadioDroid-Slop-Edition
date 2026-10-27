@@ -47,8 +47,10 @@ import net.programmierecke.radiodroid2.logging.LogSharer;
 import net.programmierecke.radiodroid2.logging.LogViewerFragment;
 import net.programmierecke.radiodroid2.proxy.ProxySettingsDialog;
 import net.programmierecke.radiodroid2.ui.EqualizerActivity;
+import net.programmierecke.radiodroid2.station.live.metadata.MetadataProviderSettings;
 import net.programmierecke.radiodroid2.station.live.metadata.lastfm.LfmApiClient;
 import net.programmierecke.radiodroid2.station.live.metadata.lastfm.LfmSettings;
+import net.programmierecke.radiodroid2.station.live.metadata.stellartuner.StellarTunerSettings;
 import net.programmierecke.radiodroid2.station.live.metadata.xmplaylist.XmPlaylistSettings;
 import net.programmierecke.radiodroid2.updater.UpdateChecker;
 import net.programmierecke.radiodroid2.updater.UpdateDownloader;
@@ -73,6 +75,15 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
      * registration.</p>
      */
     private static final String LASTFM_API_KEY_SIGNUP_URL = "https://www.last.fm/api/account/create";
+
+    /**
+     * The page of the service of the tracks of the channels.
+     *
+     * <p>The key of that service belongs to the user, so RadioDroid cannot
+     * ship one of its own. The page where the key is got, and where the terms
+     * of the service stand, is one tap away.</p>
+     */
+    private static final String STELLARTUNER_URL = "https://stellartunerlog.com/";
 
     public static FragmentSettings openNewSettingsSubFragment(ActivityMain activity, String key) {
         FragmentSettings f = new FragmentSettings();
@@ -266,6 +277,37 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
                     }
                     return true;
                 });
+            }
+
+            // The key of the StellarTunerLog service belongs to the user, so
+            // the app asks the service only when the user has entered one. The
+            // page where the key is got is one tap away.
+            Preference stellarTunerHelp = findPreference("stellartuner_api_key_help");
+            if (stellarTunerHelp != null) {
+                stellarTunerHelp.setOnPreferenceClickListener(preference -> {
+                    Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(STELLARTUNER_URL));
+                    try {
+                        startActivity(intent);
+                    } catch (Exception e) {
+                        Toast.makeText(getContext(), R.string.stellartuner_link_failed, Toast.LENGTH_LONG).show();
+                    }
+                    return true;
+                });
+            }
+
+            // The key is a credential, so it does not stand in the list of the
+            // settings as the text of the entry.
+            Preference stellarTunerKey = findPreference(StellarTunerSettings.PREF_API_KEY);
+            if (stellarTunerKey != null) {
+                stellarTunerKey.setSummary(R.string.settings_stellartuner_api_key_desc);
+            }
+
+            // The list of the services shows the one that is asked first in the
+            // dialog, so the text of the entry explains what the other service
+            // is for.
+            Preference providerPriority = findPreference(MetadataProviderSettings.PREF_PRIORITY);
+            if (providerPriority != null) {
+                providerPriority.setSummary(R.string.settings_metadata_provider_priority_desc);
             }
 
             findPreference("show_statistics").setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
