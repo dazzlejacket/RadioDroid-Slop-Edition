@@ -41,6 +41,20 @@ public interface StationDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     long insertIfAbsent(@NonNull StationEntity station);
 
+    /**
+     * Marks a station that is already in the database as an imported one.
+     *
+     * <p>A station that the database already knew - because the user had it
+     * as a favourite, or because a playlist was imported before - was never
+     * written with the imported flag, so it would stay invisible in the list
+     * of the imported stations. This query sets the flag without touching any
+     * other column of the station.</p>
+     *
+     * @return the number of stations that were changed.
+     */
+    @Query("UPDATE stations SET imported = 1 WHERE stationUuid = :uuid AND imported = 0")
+    int markImported(@NonNull String uuid);
+
     @Update
     void update(@NonNull StationEntity station);
 

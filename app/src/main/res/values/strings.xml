@@ -487,6 +487,8 @@
 
     <string name="settings_xmplaylist_enabled">Show the track of the SiriusXM channels</string>
     <string name="settings_xmplaylist_enabled_summary">The name of the track is looked up at the xmplaylist service, because the streams do not report it</string>
+    <string name="settings_siriusxm">SiriusXM</string>
+    <string name="settings_siriusxm_summary">The stations of the SiriusXM channels and the lookup of the track that they play</string>
 
     <string name="settings_update_available_title">An update is available</string>
     <string name="settings_update_install">Download and install</string>

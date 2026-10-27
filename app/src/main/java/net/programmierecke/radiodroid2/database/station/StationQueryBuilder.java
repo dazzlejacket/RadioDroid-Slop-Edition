@@ -5,6 +5,7 @@ import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Builds the SQL of a station query from a filter and an order.
@@ -220,5 +221,83 @@ public final class StationQueryBuilder {
             builder.append(" LIMIT ").append(limit);
         }
         return builder.toString();
+    }
+
+    /**
+     * The statement that finds the imported stations that match a term.
+     *
+     * <p>The field that is looked at is the same one that the radio browser
+     * looks at for its own stations, so that both kinds of stations are found
+     * by the same word. A term that holds a percent sign or an underline is
+     * escaped, so that it is searched for literally and not as a wildcard.</p>
+     *
+     * @param field the field of the station that the term is looked for in.
+     * @param limit the maximum number of rows, or 0 for no limit.
+     */
+    @NonNull
+    public static String buildImportedQuery(@NonNull ImportedSearchField field, int limit) {
+        StringBuilder builder = new StringBuilder("SELECT * FROM stations WHERE imported = 1 AND ");
+        switch (field) {
+            case NAME:
+                builder.append("LOWER(name) LIKE ? ESCAPE '\\'");
+                break;
+            case COUNTRY_CODE:
+                builder.append("LOWER(countryCode) = ?");
+                break;
+            case LANGUAGE:
+                builder.append("LOWER(language) = ?");
+                break;
+            case TAGS:
+                // The genres of a station are a comma separated list, so the
+                // term has to be matched against the whole list.
+                builder.append("(',' || LOWER(tags) || ',') LIKE ? ESCAPE '\\'");
+                break;
+            default:
+                throw new IllegalArgumentException("Unknown search field: " + field);
+        }
+        if (limit > 0) {
+            builder.append(" LIMIT ").append(limit);
+        }
+        return builder.toString();
+    }
+
+    /**
+     * The pattern of a search for an imported station.
+     *
+     * @param field the field of the station that the term is looked for in.
+     * @param term  the term that the user typed.
+     * @return the pattern for the statement of the search.
+     */
+    @NonNull
+    public static String buildImportedPattern(@NonNull ImportedSearchField field, @Nullable String term) {
+        if (term == null) {
+            return "";
+        }
+        String trimmed = term.trim();
+        if (trimmed.isEmpty()) {
+            // A term that is not there must not match every station.
+            return "";
+        }
+        String escaped = escape(trimmed.toLowerCase(Locale.US));
+        switch (field) {
+            case NAME:
+                return "%" + escaped + "%";
+            case TAGS:
+                return "%," + escaped + ",%";
+            case COUNTRY_CODE:
+            case LANGUAGE:
+            default:
+                return escaped;
+        }
+    }
+
+    /**
+     * Escapes the wildcards of a term, so that it is searched for literally.
+     */
+    @NonNull
+    private static String escape(@NonNull String term) {
+        return term.replace("\\", "\\\\")
+                .replace("%", "\\%")
+                .replace("_", "\\_");
     }
 }

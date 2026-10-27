@@ -23,7 +23,23 @@ public final class ImportDecision {
         /** The station is known and nothing has changed. */
         UNCHANGED,
         /** The station can not be used and has to be left out. */
-        SKIPPED
+        SKIPPED;
+
+        /**
+         * Whether the station is in the database after the import.
+         *
+         * <p>A station that the database knew already is in it as well - it
+         * is only the data of the playlist that was written again. Such a
+         * station belongs to the import, even when the database held it
+         * before, because the user asked for the stations of this
+         * playlist.</p>
+         *
+         * <p>A station that was left out is not in the database and does not
+         * belong to the import.</p>
+         */
+        public boolean isStored() {
+            return this != SKIPPED;
+        }
     }
 
     /** What has to be done with the station. */

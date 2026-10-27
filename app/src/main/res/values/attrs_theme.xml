@@ -14,8 +14,22 @@
 
     <attr name="iconsInItemBackgroundColor" format="reference" />
 
+    <attr name="folderSelectionBackgroundColor" format="reference" />
+
     <attr name="swipeDeleteIconColor" format="reference" />
     <attr name="swipeDeleteBackgroundColor" format="reference" />
 
     <attr name="colorAccentMy" format="reference" />
+    <attr name="appBarBackgroundColor" format="reference" />
+
+    <!-- The colour of the text that stands on the bar at the top. -->
+    <attr name="appBarTextColor" format="reference" />
+
+    <!--
+      The colour of the second line of a row: the tags of a station, the
+      distance of a station of the "near me" list and the address of a
+      station of the import list. It is an attribute of the app and not the
+      one of the library, because the colour of the library does not know
+      enough about the two themes of the app.
+    -->
 </resources>

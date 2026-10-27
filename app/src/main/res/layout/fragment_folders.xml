@@ -86,7 +86,7 @@
         android:id="@+id/layoutSelection"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="?attr/boxBackgroundColor"
+        android:background="?attr/folderSelectionBackgroundColor"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="16dp"

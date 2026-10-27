@@ -84,6 +84,9 @@ public class FragmentImport extends Fragment implements ImportStationAdapter.Sel
     private Button importButton;
     private EditText filter;
 
+    /** The switch of the lookup of the track of the SiriusXM channels. */
+    private SwitchCompat xmPlaylistSwitch;
+
     private ImportStationAdapter adapter;
 
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
@@ -133,11 +136,12 @@ public class FragmentImport extends Fragment implements ImportStationAdapter.Sel
 
         // The streams of the SiriusXM channels do not report the track that is
         // played, so it is looked up at the xmplaylist service. The switch
-        // belongs here, where the channels come from, and not somewhere in
-        // the settings.
-        SwitchCompat xmPlaylist = view.findViewById(R.id.importXmPlaylist);
-        xmPlaylist.setChecked(XmPlaylistSettings.isEnabled(requireContext()));
-        xmPlaylist.setOnCheckedChangeListener((button, checked) ->
+        // stands here, where the channels come from, and it stands in the
+        // settings of the app as well. Both of them write into the same
+        // preference, so that there is only one decision.
+        xmPlaylistSwitch = view.findViewById(R.id.importXmPlaylist);
+        xmPlaylistSwitch.setChecked(XmPlaylistSettings.isEnabled(requireContext()));
+        xmPlaylistSwitch.setOnCheckedChangeListener((button, checked) ->
                 XmPlaylistSettings.setEnabled(requireContext(), checked));
 
         filter.addTextChangedListener(new TextWatcher() {
@@ -162,6 +166,20 @@ public class FragmentImport extends Fragment implements ImportStationAdapter.Sel
     public void onDestroyView() {
         super.onDestroyView();
         executor.shutdownNow();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        // The same switch stands in the settings of the app. The switch has
+        // to show the value that is stored now, not the one of the moment
+        // that the screen was built.
+        if (xmPlaylistSwitch != null && getContext() != null) {
+            boolean enabled = XmPlaylistSettings.isEnabled(getContext());
+            if (xmPlaylistSwitch.isChecked() != enabled) {
+                xmPlaylistSwitch.setChecked(enabled);
+            }
+        }
     }
 
     // ------------------------------------------------------------------

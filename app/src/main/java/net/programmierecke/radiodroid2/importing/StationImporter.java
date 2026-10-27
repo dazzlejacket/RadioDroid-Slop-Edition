@@ -118,6 +118,16 @@ public class StationImporter {
                         summary.existing();
                         break;
                 }
+
+                // A station that the import has stored belongs to the
+                // import, even when the database knew it already - the user
+                // may have had it as a favourite, or a playlist may have been
+                // imported before. Such a station was never written with the
+                // imported flag, so without this it would stay invisible in
+                // the list of the imported stations and in the search.
+                if (decision.outcome.isStored()) {
+                    repository.markImported(uuidOf(station, existing));
+                }
             } catch (Exception e) {
                 // One station that fails does not stop the whole import.
                 AppLog.e(TAG, "The station '" + station.getDisplayName()
@@ -208,6 +218,27 @@ public class StationImporter {
             return false;
         }
         return ImportCategories.isFolderOfSource(existingFolderId, sourceFolderId);
+    }
+
+    /**
+     * The uuid under which the station is known in the local database.
+     *
+     * <p>A station that the database knew already keeps the uuid that it
+     * had there. A station that was looked up by its address may carry a
+     * different uuid than the one that the playlist gives it, and the one of
+     * the database is the one that the row has.</p>
+     *
+     * @param station  the station of the playlist.
+     * @param existing the station that the database already knows, or
+     *                 {@code null} when the database does not know it.
+     * @return the uuid of the row in the database.
+     */
+    @NonNull
+    private static String uuidOf(@NonNull ImportStation station, @Nullable StationEntity existing) {
+        if (existing != null && existing.stationUuid != null && !existing.stationUuid.isEmpty()) {
+            return existing.stationUuid;
+        }
+        return station.stationUuid;
     }
 
     /**

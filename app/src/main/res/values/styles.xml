@@ -16,6 +16,8 @@
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
         <item name="colorAccent">@color/colorAccent</item>
+        <item name="appBarBackgroundColor">@color/colorPrimary</item>
+        <item name="appBarTextColor">@android:color/white</item>
 
         <item name="preferenceTheme">@style/PreferenceThemeOverlay</item>
 
@@ -38,6 +40,8 @@
 
         <item name="android:itemBackground">@color/windowBackground</item>
         <item name="iconsInItemBackgroundColor">@color/iconsInItemBackgroundColor</item>
+        <item name="folderSelectionBackgroundColor">@color/folderSelectionBackgroundColor</item>
+
 
         <item name="met_baseColor">?android:textColorPrimary</item>
         <item name="met_textColorHint">?android:textColorHint</item>
@@ -60,9 +64,10 @@
         <item name="android:windowBackground">@color/windowBackgroundDark</item>
         <item name="colorPrimary">@color/colorPrimaryDark</item>
         <item name="colorPrimaryDark">@color/colorPrimary</item>
-        <item name="colorAccent">@color/colorAccentDark</item>
+        <item name="appBarBackgroundColor">@color/colorPrimaryDark</item>
+        <item name="appBarTextColor">@android:color/white</item>
 
-        <item name="preferenceTheme">@style/PreferenceThemeOverlay</item>
+        <item name="preferenceTheme">@style/PreferenceThemeOverlay.Dark</item>
 
         <item name="colorPlayerBackground">@color/colorPlayerBackgroundDark</item>
         <item name="colorPlayerShadow">@color/colorPlayerShadowDark</item>
@@ -84,6 +89,8 @@
 
         <item name="android:itemBackground">@color/windowBackgroundDark</item>
         <item name="iconsInItemBackgroundColor">@color/iconsInItemBackgroundColorDark</item>
+        <item name="folderSelectionBackgroundColor">@color/folderSelectionBackgroundColorDark</item>
+
 
         <item name="met_baseColor">?android:textColorPrimary</item>
         <item name="met_textColorHint">?android:textColorHint</item>
@@ -118,6 +125,10 @@
 
     <style name="AlertTheme.Dark" parent="Theme.AppCompat.Dialog.Alert">
         <item name="android:windowBackground">@color/windowBackgroundDark</item>
+    </style>
+
+    <style name="PreferenceThemeOverlay.Dark" parent="PreferenceThemeOverlay">
+        <item name="preferenceCategoryTitleTextColor">@color/colorPrimaryOnDark</item>
     </style>
 
     <style name="BottomSheetDialogTheme" parent="Theme.MaterialComponents.Light.BottomSheetDialog">

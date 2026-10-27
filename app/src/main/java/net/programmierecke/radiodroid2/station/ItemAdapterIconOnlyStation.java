@@ -92,7 +92,11 @@ public class ItemAdapterIconOnlyStation extends ItemAdapaterContextMenuStation i
             holder.frameLayout.setBackgroundColor(tv.data);
             holder.transparentImageView.setColorFilter(tv.data);
         } else {
-            getContext().getTheme().resolveAttribute(R.attr.boxBackgroundColor, tv, true);
+            // The icon stands on the background of the window. The attribute
+            // of the library that was used here before does not exist in the
+            // theme of the app, so the background was black in the dark
+            // theme.
+            getContext().getTheme().resolveAttribute(android.R.attr.windowBackground, tv, true);
             holder.frameLayout.setBackgroundColor(tv.data);
         }
     }

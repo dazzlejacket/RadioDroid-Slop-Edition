@@ -27,6 +27,7 @@ import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.Preference.OnPreferenceClickListener;
 import androidx.preference.PreferenceScreen;
 import androidx.preference.ListPreference;
+import androidx.preference.SwitchPreferenceCompat;
 
 import java.io.File;
 import java.util.List;
@@ -48,6 +49,7 @@ import net.programmierecke.radiodroid2.proxy.ProxySettingsDialog;
 import net.programmierecke.radiodroid2.ui.EqualizerActivity;
 import net.programmierecke.radiodroid2.station.live.metadata.lastfm.LfmApiClient;
 import net.programmierecke.radiodroid2.station.live.metadata.lastfm.LfmSettings;
+import net.programmierecke.radiodroid2.station.live.metadata.xmplaylist.XmPlaylistSettings;
 import net.programmierecke.radiodroid2.updater.UpdateChecker;
 import net.programmierecke.radiodroid2.updater.UpdateDownloader;
 import net.programmierecke.radiodroid2.updater.UpdateInfo;
@@ -104,6 +106,7 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
         findPreference("pref_category_recordings").setIcon(Utils.IconicsIcon(getContext(), CommunityMaterial.Icon2.cmd_record_rec));
         findPreference("pref_category_mpd").setIcon(Utils.IconicsIcon(getContext(), CommunityMaterial.Icon2.cmd_speaker_wireless));
         findPreference("pref_category_other").setIcon(Utils.IconicsIcon(getContext(), CommunityMaterial.Icon2.cmd_information_outline));
+        findPreference("pref_category_siriusxm").setIcon(Utils.IconicsIcon(getContext(), CommunityMaterial.Icon.cmd_antenna));
         findPreference("pref_category_diagnostics").setIcon(Utils.IconicsIcon(getContext(), CommunityMaterial.Icon2.cmd_ladybug));
     }
 
@@ -705,6 +708,15 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
 
         if(isToplevel())
             refreshToplevelIcons();
+
+        // The switch of the SiriusXM channels stands on the screen of the
+        // import as well. Both of them write into the same preference, so the
+        // switch of the settings has to show the value that is stored now.
+        Preference xmPlaylist = findPreference(XmPlaylistSettings.PREF_ENABLED);
+        if (xmPlaylist instanceof SwitchPreferenceCompat && getContext() != null) {
+            ((SwitchPreferenceCompat) xmPlaylist)
+                    .setChecked(XmPlaylistSettings.isEnabled(getContext()));
+        }
 
         if(findPreference("shareapp_package") != null)
             findPreference("shareapp_package").setSummary(getPreferenceManager().getSharedPreferences().getString("shareapp_package", ""));

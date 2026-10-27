@@ -65,6 +65,28 @@ public class StationRepository {
         return toStations(database.stationDao().search(new BindArgumentQuery(sql, new Object[]{match})));
     }
 
+    /**
+     * The search over the imported stations of the local database.
+     *
+     * <p>The stations that the user brought into the app with a playlist live
+     * in the local database only. A search that only asks the radio browser
+     * would never find them, so they are searched for here. The field that is
+     * looked at is the same one that the radio browser looks at, so that both
+     * kinds of stations are found by the same word.</p>
+     *
+     * @return the matching stations, or an empty list when the term is empty.
+     */
+    @NonNull
+    public List<DataRadioStation> searchImported(@Nullable String searchTerm,
+                                                 @NonNull ImportedSearchField field, int limit) {
+        String pattern = StationQueryBuilder.buildImportedPattern(field, searchTerm);
+        if (pattern.isEmpty()) {
+            return new ArrayList<>();
+        }
+        String sql = StationQueryBuilder.buildImportedQuery(field, limit);
+        return toStations(database.stationDao().search(new BindArgumentQuery(sql, new Object[]{pattern})));
+    }
+
     /** The stations that were played the last time. */
     @NonNull
     public List<DataRadioStation> getRecentlyPlayed(int limit) {
@@ -156,6 +178,23 @@ public class StationRepository {
             updateSearchIndex(station);
         }
         return id;
+    }
+
+    /**
+     * Marks a station that is already in the database as an imported one.
+     *
+     * <p>A station that the database already knew was never written with the
+     * imported flag, so it would stay invisible in the list of the imported
+     * stations and in the search. This method sets the flag without touching
+     * any other column of the station.</p>
+     *
+     * @return true when the flag was set.
+     */
+    public boolean markImported(@NonNull String uuid) {
+        if (uuid == null || uuid.isEmpty()) {
+            return false;
+        }
+        return database.stationDao().markImported(uuid) > 0;
     }
 
     /**

@@ -221,6 +221,23 @@
             android:title="@string/settings_lyrics_provider" />
     </PreferenceScreen>
 
+    <PreferenceScreen android:title="@string/settings_siriusxm"
+        search:ignore="true"
+        android:key="pref_category_siriusxm">
+
+        <!--
+            The setting is here, in the settings of the app, so that it can be
+            found. The same switch stands on the screen of the import, where
+            the channels come from. Both of them write into the same
+            preference, so that there is only one decision.
+        -->
+        <androidx.preference.SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="xmplaylist_enabled"
+            android:summary="@string/settings_xmplaylist_enabled_summary"
+            android:title="@string/settings_xmplaylist_enabled" />
+    </PreferenceScreen>
+
     <PreferenceScreen android:title="@string/settings_lastfm"
         search:ignore="true"
         android:key="pref_category_lastfm">

@@ -10,6 +10,8 @@ import androidx.preference.PreferenceManager;
 
 import net.programmierecke.radiodroid2.RadioDroidApp;
 import net.programmierecke.radiodroid2.Utils;
+import net.programmierecke.radiodroid2.database.station.ImportedSearchField;
+import net.programmierecke.radiodroid2.database.station.StationRepository;
 import net.programmierecke.radiodroid2.utils.CustomFilter;
 
 import org.jetbrains.annotations.NotNull;
@@ -57,6 +59,9 @@ public class StationsFilter extends CustomFilter {
 
     private final String TAG = "StationsFilter";
     private final int FUZZY_SEARCH_THRESHOLD = 55;
+
+    /** The number of imported stations that a search brings to the top. */
+    private static final int IMPORTED_SEARCH_LIMIT = 100;
 
     private final FilterType filterType;
     private final Context context;
@@ -119,18 +124,23 @@ public class StationsFilter extends CustomFilter {
         queryEncoded = queryEncoded.replace("+", "%20");
 
         String searchUrl = null;
+        ImportedSearchField importedField;
         switch (searchStyle){
             case ByName:
                 searchUrl = "json/stations/byname/" + queryEncoded;
+                importedField = ImportedSearchField.NAME;
                 break;
             case ByCountryCodeExact:
                 searchUrl = "json/stations/bycountrycodeexact/" + queryEncoded;
+                importedField = ImportedSearchField.COUNTRY_CODE;
                 break;
             case ByLanguageExact:
                 searchUrl = "json/stations/bylanguageexact/" + queryEncoded;
+                importedField = ImportedSearchField.LANGUAGE;
                 break;
             case ByTagExact:
                 searchUrl = "json/stations/bytagexact/" + queryEncoded;
+                importedField = ImportedSearchField.TAGS;
                 break;
             default:
                 AppLog.d("FILTER", "unknown search style: "+searchStyle);
@@ -141,16 +151,51 @@ public class StationsFilter extends CustomFilter {
         AppLog.d("FILTER", "searchGlobal 2:" + query);
 
         String resultString = Utils.downloadFeedRelative(httpClient, radioDroidApp, searchUrl, false, p);
+        List<DataRadioStation> remote;
         if (resultString != null) {
             AppLog.d("FILTER", "searchGlobal 3a:" + query);
-            List<DataRadioStation> result = DataRadioStation.DecodeJson(resultString);
+            remote = DataRadioStation.DecodeJson(resultString);
             lastRemoteSearchStatus = SearchStatus.SUCCESS;
-            return result;
         }else{
             AppLog.d("FILTER", "searchGlobal 3b:" + query);
             lastRemoteSearchStatus = SearchStatus.ERROR;
-            return new ArrayList<>();
+            remote = new ArrayList<>();
         }
+        return mergeImported(query, importedField, remote);
+    }
+
+    /**
+     * Puts the stations that the user imported into the result of the radio
+     * browser.
+     *
+     * <p>The radio browser does not know the stations of a playlist, so a
+     * search that only asks it would never find them. They live in the local
+     * database and are searched for there.</p>
+     *
+     * @param query  the term that the user typed.
+     * @param field  the field of the station that the term is looked for in.
+     * @param remote the stations that the radio browser knows.
+     * @return the merged list of stations.
+     */
+    @NonNull
+    private List<DataRadioStation> mergeImported(@NonNull String query,
+                                                 @NonNull ImportedSearchField field,
+                                                 @NonNull List<DataRadioStation> remote) {
+        List<DataRadioStation> imported = new ArrayList<>();
+        try {
+            imported = new StationRepository(context)
+                    .searchImported(query, field, IMPORTED_SEARCH_LIMIT);
+        } catch (Exception e) {
+            // The local database must never break the search of the radio
+            // browser.
+            AppLog.w(TAG, "The imported stations could not be searched: " + e.getMessage());
+        }
+        if (imported.isEmpty()) {
+            return remote;
+        }
+        AppLog.d(TAG, "searchGlobal: " + remote.size() + " stations of the radio browser, "
+                + imported.size() + " imported stations");
+        return ImportedStationMerge.merge(remote, imported);
     }
 
     public void clearList(){

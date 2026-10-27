@@ -4,12 +4,13 @@
     <color name="windowBackgroundDark">#2c2c2e</color>
     <color name="colorPrimary">#125688</color>
     <color name="colorPrimaryDark">#232325</color>
+    <color name="colorPrimaryOnDark">#5aaae0</color>
     <color name="textColorPrimary">#FFFFFF</color>
     <color name="navigationBarColor">#000000</color>
     <color name="colorAccent">#1d6293</color>
     <color name="colorAccentDark">#1d6293</color>
     <color name="colorTabUnderline">#e0347f</color>
-    <color name="colorTabUnderlineDark">@color/colorAccentDark</color>
+    <color name="colorTabUnderlineDark">@color/colorPrimaryOnDark</color>
     <color name="colorStationSwipeBackground">#ff4081</color>
 
     <color name="colorPlayerBackground">#ffffff</color>
@@ -36,6 +37,9 @@
 
     <color name="iconsInItemBackgroundColor">@android:color/black</color>
     <color name="iconsInItemBackgroundColorDark">@android:color/white</color>
+
+    <color name="folderSelectionBackgroundColor">#f0f0f0</color>
+    <color name="folderSelectionBackgroundColorDark">#3a3a3c</color>
 
     <color name="swipeDeleteIconColor">@color/windowBackground</color>
     <color name="swipeDeleteIconColorDark">@color/windowBackgroundDark</color>

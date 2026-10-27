@@ -72,6 +72,7 @@ import net.programmierecke.radiodroid2.alarm.FragmentAlarm;
 import net.programmierecke.radiodroid2.alarm.TimePickerFragment;
 import net.programmierecke.radiodroid2.importing.FragmentImport;
 import net.programmierecke.radiodroid2.station.FragmentFolders;
+import net.programmierecke.radiodroid2.station.FragmentImported;
 import net.programmierecke.radiodroid2.station.FragmentNearMe;
 import net.programmierecke.radiodroid2.station.FragmentSearch;
 import net.programmierecke.radiodroid2.cast.CastAwareActivity;
@@ -85,6 +86,7 @@ import net.programmierecke.radiodroid2.service.MediaSessionCallback;
 import net.programmierecke.radiodroid2.service.PlayerService;
 import net.programmierecke.radiodroid2.service.PlayerServiceUtil;
 import net.programmierecke.radiodroid2.station.DataRadioStation;
+import net.programmierecke.radiodroid2.station.StationActions;
 import net.programmierecke.radiodroid2.station.StationsFilter;
 import net.programmierecke.radiodroid2.utils.EdgeToEdgeHelper;
 import net.programmierecke.radiodroid2.utils.NotificationPermissionHelper;
@@ -487,6 +489,8 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
             f = new FragmentAlarm();
         } else if (selectedMenuItem == R.id.nav_item_import) {
             f = new FragmentImport();
+        } else if (selectedMenuItem == R.id.nav_item_imported) {
+            f = new FragmentImported();
         } else if (selectedMenuItem == R.id.nav_item_near_me) {
             f = new FragmentNearMe();
         } else if (selectedMenuItem == R.id.nav_item_folders) {
@@ -913,7 +917,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
             if (radioDroidApp.getFavouriteManager().isEmpty()) {
                 menuItemDelete.setVisible(false);
             } else {
-                menuItemDelete.setVisible(true).setTitle(R.string.action_delete_favorites);
+                menuItemDelete.setVisible(true).setTitle(R.string.action_clear_all_favorites);
             }
             myToolbar.setTitle(R.string.nav_item_starred);
         } else if (selectedMenuItem == R.id.nav_item_history) {
@@ -931,6 +935,8 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
             myToolbar.setTitle(R.string.nav_item_alarm);
         } else if (selectedMenuItem == R.id.nav_item_import) {
             myToolbar.setTitle(R.string.nav_item_import);
+        } else if (selectedMenuItem == R.id.nav_item_imported) {
+            myToolbar.setTitle(R.string.imported_title);
         } else if (selectedMenuItem == R.id.nav_item_near_me) {
             myToolbar.setTitle(R.string.nav_item_near_me);
         } else if (selectedMenuItem == R.id.nav_item_folders) {
@@ -1125,23 +1131,9 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
                             .show();
                 }
                 if (selectedMenuItem == R.id.nav_item_starred) {
-                    new AlertDialog.Builder(this)
-                            .setMessage(this.getString(R.string.alert_delete_favorites))
-                            .setCancelable(true)
-                            .setPositiveButton(this.getString(R.string.yes), new DialogInterface.OnClickListener() {
-                                public void onClick(DialogInterface dialog, int id) {
-                                    RadioDroidApp radioDroidApp = (RadioDroidApp) getApplication();
-                                    FavouriteManager favouriteManager = radioDroidApp.getFavouriteManager();
-
-                                    favouriteManager.clear();
-
-                                    Toast toast = Toast.makeText(getApplicationContext(), getString(R.string.notify_deleted_favorites), Toast.LENGTH_SHORT);
-                                    toast.show();
-                                    recreate();
-                                }
-                            })
-                            .setNegativeButton(this.getString(R.string.no), null)
-                            .show();
+                    // The station actions ask the user, clear the list and
+                    // offer the undo of the clearing.
+                    StationActions.clearAllFavourites(this);
                 }
             return true;
         } else if (itemId == R.id.action_list_view) {
@@ -1717,6 +1709,8 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
                 return R.id.nav_item_alarm;
             } else if (currentFragment instanceof FragmentImport) {
                 return R.id.nav_item_import;
+            } else if (currentFragment instanceof FragmentImported) {
+                return R.id.nav_item_imported;
             } else if (currentFragment instanceof FragmentNearMe) {
                 return R.id.nav_item_near_me;
             } else if (currentFragment instanceof FragmentFolders) {
