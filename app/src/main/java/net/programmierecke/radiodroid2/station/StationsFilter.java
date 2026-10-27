@@ -218,7 +218,8 @@ public class StationsFilter extends CustomFilter {
 
             boolean needsFiltering = false;
 
-            if (!lastRemoteQuery.isEmpty() && query.startsWith(lastRemoteQuery) && lastRemoteSearchStatus != SearchStatus.ERROR) {
+            if (filterType == FilterType.LOCAL && !lastRemoteQuery.isEmpty()
+                    && query.startsWith(lastRemoteQuery) && lastRemoteSearchStatus != SearchStatus.ERROR) {
                 AppLog.d("FILTER", "performFiltering() 3a " + query + " lastRemoteQuery=" + lastRemoteQuery);
                 // We can filter already existing list without making costly http call.
                 stationsToFilter = filteredStationsList;

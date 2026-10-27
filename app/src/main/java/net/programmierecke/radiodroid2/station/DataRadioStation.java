@@ -207,7 +207,7 @@ public class DataRadioStation implements Parcelable {
 	public static List<DataRadioStation> DecodeJson(String result) {
 		List<DataRadioStation> aList = new ArrayList<DataRadioStation>();
 		if (result != null) {
-			if (TextUtils.isGraphic(result)) {
+			if (!result.trim().isEmpty()) {
 				try {
 					JSONArray jsonArray = new JSONArray(result);
 					for (int i = 0; i < jsonArray.length(); i++) {
@@ -290,7 +290,7 @@ public class DataRadioStation implements Parcelable {
 
 	public static DataRadioStation DecodeJsonSingle(String result) {
 		if (result != null) {
-			if (TextUtils.isGraphic(result)) {
+			if (!result.trim().isEmpty()) {
 				try {
 					JSONObject anObject = new JSONObject(result);
 
@@ -390,6 +390,7 @@ public class DataRadioStation implements Parcelable {
 			obj.put("codec",Codec);
 			obj.put("lastcheckok",Working ? "1" : "0");
 			obj.put("DeletedOnServer",DeletedOnServer ? "1" : "0");
+			obj.put("hls", Hls ? "1" : "0");
 			if (imported) {
 				obj.put("imported", "1");
 			}
@@ -427,7 +428,7 @@ public class DataRadioStation implements Parcelable {
 	}
 
 	public boolean hasValidUuid() {
-		return !TextUtils.isEmpty(StationUuid);
+		return StationUuid != null && !StationUuid.isEmpty();
 	}
 
 	/**

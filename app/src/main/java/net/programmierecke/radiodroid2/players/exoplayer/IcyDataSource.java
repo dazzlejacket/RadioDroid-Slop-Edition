@@ -83,6 +83,8 @@ public class IcyDataSource implements HttpDataSource {
     private Request request;
 
     private ResponseBody responseBody;
+    private Uri responseUri;
+    private int responseCode = -1;
     private Map<String, List<String>> responseHeaders;
 
     int metadataBytesToSkip = 0;
@@ -121,7 +123,9 @@ public class IcyDataSource implements HttpDataSource {
         try {
             return connect();
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            close();
+            if (e instanceof HttpDataSourceException) throw (HttpDataSourceException) e;
+            throw new HttpDataSourceException(e, dataSpec, HttpDataSourceException.TYPE_OPEN);
         }
     }
 
@@ -134,14 +138,18 @@ public class IcyDataSource implements HttpDataSource {
                     dataSpec, HttpDataSourceException.TYPE_OPEN);
         }
 
-        final int responseCode = response.code();
+        responseCode = response.code();
 
         if (!response.isSuccessful()) {
-            final Map<String, List<String>> headers = request.headers().toMultimap();
-            assert response.body() != null;
-            throw new InvalidResponseCodeException(responseCode, response.message(), null, headers, dataSpec, response.body().bytes());
+            final Map<String, List<String>> headers = response.headers().toMultimap();
+            String message = response.message();
+            response.close();
+            throw new InvalidResponseCodeException(responseCode, message, null, headers, dataSpec, new byte[0]);
         }
 
+        // Media3 resolves relative HLS segments against getUri(), which must
+        // be the final URL after redirects, not the address originally requested.
+        responseUri = Uri.parse(response.request().url().toString());
         responseBody = response.body();
         assert responseBody != null;
 
@@ -181,6 +189,7 @@ public class IcyDataSource implements HttpDataSource {
 
     @Override
     public void close() throws HttpDataSourceException {
+        responseUri = null;
         if (opened) {
             opened = false;
             transferListener.onTransferEnd(this, dataSpec, true);
@@ -196,7 +205,7 @@ public class IcyDataSource implements HttpDataSource {
     public int read(byte[] buffer, int offset, int readLength) throws HttpDataSourceException {
         try {
             final int bytesTransferred = readInternal(buffer, offset, readLength);
-            transferListener.onBytesTransferred(this, dataSpec, true, bytesTransferred);
+            if (bytesTransferred > 0) transferListener.onBytesTransferred(this, dataSpec, true, bytesTransferred);
             return bytesTransferred;
         } catch (HttpDataSourceException readError) {
             dataSourceListener.onDataSourceConnectionLost();
@@ -254,7 +263,7 @@ public class IcyDataSource implements HttpDataSource {
 
     @Override
     public Uri getUri() {
-        return dataSpec.uri;
+        return responseUri;
     }
 
     @Override
@@ -274,12 +283,12 @@ public class IcyDataSource implements HttpDataSource {
 
     @Override
     public Map<String, List<String>> getResponseHeaders() {
-        return responseHeaders;
+        return responseHeaders == null ? java.util.Collections.emptyMap() : responseHeaders;
     }
 
     @Override
     public int getResponseCode() {
-        return 0;
+        return responseCode;
     }
 
     @Override

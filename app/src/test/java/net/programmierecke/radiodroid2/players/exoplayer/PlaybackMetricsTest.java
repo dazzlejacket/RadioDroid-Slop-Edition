@@ -93,7 +93,7 @@ class PlaybackMetricsTest {
     }
 
     @Test
-    @DisplayName("The time that was really audible is the time the player was playing")
+    @DisplayName("Reported playing-state duration is distinct from rendered progress")
     void audibleTimeIsMeasured() {
         PlaybackMetrics metrics = new PlaybackMetrics();
         metrics.onStreamStarted(0L);
@@ -105,7 +105,7 @@ class PlaybackMetricsTest {
         metrics.onPlayingStateChanged(7_000L, true);
         metrics.onPlayingStateChanged(9_000L, false);
 
-        assertEquals(6_000L, metrics.getAudibleMillis(9_000L));
+        assertEquals(6_000L, metrics.getPlayingStateMillis(9_000L));
     }
 
     @Test
@@ -118,8 +118,8 @@ class PlaybackMetricsTest {
         // still running when the numbers are written.
         metrics.onPlayingStateChanged(1_000L, true);
 
-        assertEquals(4_000L, metrics.getAudibleMillis(5_000L));
-        assertEquals(4_000L, metrics.asMap(5_000L).get("audible_ms"));
+        assertEquals(4_000L, metrics.getPlayingStateMillis(5_000L));
+        assertEquals(4_000L, metrics.asMap(5_000L).get("playing_state_ms"));
     }
 
     @Test
@@ -181,4 +181,69 @@ class PlaybackMetricsTest {
         assertEquals(12_345L, metrics.asMap(8_000L).get("bytes"));
         assertEquals(8_000L, metrics.asMap(8_000L).get("duration_ms"));
     }
+    @Test void readyWithoutRendererOrPositionProgressIsNotAudioEvidence() {
+        PlaybackMetrics metrics = new PlaybackMetrics();
+        metrics.onStreamStarted(0);
+        metrics.onPlayingStateChanged(0, true);
+        metrics.onPositionSample(1000, 0, true);
+        metrics.onPositionSample(5000, 0, true);
+        assertEquals(-1L, metrics.getTimeToFirstAudioMillis());
+        assertEquals(0L, metrics.asMap(5000).get("rendered_progress_ms"));
+        assertEquals(5000L, metrics.asMap(5000).get("playing_state_ms"));
+    }
+
+    @Test void renderedProgressExcludesFrozenPositionAndDoesNotCountASeekAsHoursOfAudio() {
+        PlaybackMetrics metrics = new PlaybackMetrics();
+        metrics.onStreamStarted(0);
+        metrics.onAudioAdvancing(1000, 0);
+        metrics.onPositionSample(1000, 0, true);
+        metrics.onPositionSample(2000, 1000, true);
+        metrics.onPositionSample(3000, 1000, true);
+        metrics.onPositionSample(4000, 3600000, true);
+        assertEquals(2000L, metrics.asMap(4000).get("rendered_progress_ms"));
+    }
+
+    @Test void underrunsAreNotDecoderFailuresAndOpenBuffersAreIncluded() {
+        PlaybackMetrics metrics = new PlaybackMetrics();
+        metrics.onStreamStarted(0);
+        metrics.onAudioUnderrun();
+        metrics.onBufferingStarted(1000);
+        assertEquals(1, metrics.asMap(4000).get("audio_underruns"));
+        assertEquals(0, metrics.asMap(4000).get("decoder_errors"));
+        assertEquals(3000L, metrics.asMap(4000).get("buffering_total_ms"));
+    }
+
+    @Test void timestampJumpsRemainErrorsWithoutBeingMisreportedAsCodecFailures() {
+        PlaybackMetrics metrics = new PlaybackMetrics();
+        metrics.onStreamStarted(0);
+        metrics.onError(1000, PlaybackMetrics.ErrorKind.TIMESTAMP_DISCONTINUITY);
+        assertEquals(1, metrics.getErrorCount());
+        assertEquals(1, metrics.asMap(1000).get("timestamp_discontinuities"));
+        assertEquals(0, metrics.asMap(1000).get("decoder_errors"));
+    }
+
+    @Test void resumingAfterATimestampJumpDoesNotInventAReconnect() {
+        PlaybackMetrics metrics = new PlaybackMetrics();
+        metrics.onStreamStarted(0);
+        metrics.onAudioAdvancing(1000, 0);
+        metrics.onError(2000, PlaybackMetrics.ErrorKind.TIMESTAMP_DISCONTINUITY);
+        metrics.onAudioAdvancing(3000, 2000);
+        assertEquals(0, metrics.asMap(3000).get("reconnect_successes"));
+        assertEquals(-1L, metrics.getRecoveryMillis());
+        assertEquals(1, metrics.getErrorCount());
+    }
+
+    @Test void aRecoveryIsOnlyCountedAsAReconnectWhenAnAttemptWasActuallyMade() {
+        PlaybackMetrics metrics = new PlaybackMetrics();
+        metrics.onStreamStarted(0);
+        metrics.onError(1000, PlaybackMetrics.ErrorKind.TRANSPORT);
+        metrics.onAudioAdvancing(2000, 0);
+        assertEquals(1000L, metrics.getRecoveryMillis());
+        assertEquals(0, metrics.asMap(2000).get("reconnect_successes"));
+        metrics.onError(3000, PlaybackMetrics.ErrorKind.TRANSPORT);
+        metrics.onReconnectAttempt(4000);
+        metrics.onAudioAdvancing(5000, 1000);
+        assertEquals(1, metrics.asMap(5000).get("reconnect_successes"));
+    }
+
 }

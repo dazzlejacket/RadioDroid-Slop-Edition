@@ -24,13 +24,14 @@ import net.programmierecke.radiodroid2.station.DataRadioStation;
 import net.programmierecke.radiodroid2.interfaces.IAdapterRefreshable;
 import net.programmierecke.radiodroid2.station.StationActions;
 import net.programmierecke.radiodroid2.station.StationsFilter;
+import net.programmierecke.radiodroid2.station.SavedStationLoader;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import okhttp3.OkHttpClient;
 
-public class FragmentHistory extends Fragment implements IAdapterRefreshable {
+public class FragmentHistory extends Fragment implements IAdapterRefreshable, java.util.Observer {
     private static final String TAG = "FragmentHistory";
 
     private RecyclerView rvStations;
@@ -64,6 +65,7 @@ public class FragmentHistory extends Fragment implements IAdapterRefreshable {
                              Bundle savedInstanceState) {
         RadioDroidApp radioDroidApp = (RadioDroidApp) getActivity().getApplication();
         historyManager = radioDroidApp.getHistoryManager();
+        historyManager.addObserver(this);
 
         ItemAdapterStation adapter = new ItemAdapterStation(getActivity(), R.layout.list_item_station, StationsFilter.FilterType.LOCAL);
         adapter.setStationActionsListener(new ItemAdapterStation.StationActionsListener() {
@@ -138,16 +140,13 @@ public class FragmentHistory extends Fragment implements IAdapterRefreshable {
     void RefreshDownloadList(){
         RadioDroidApp radioDroidApp = (RadioDroidApp) getActivity().getApplication();
         final OkHttpClient httpClient = radioDroidApp.getHttpClient();
-        ArrayList<String> listUUids = new ArrayList<String>();
-        for (DataRadioStation station : historyManager.listStations){
-            listUUids.add(station.StationUuid);
-        }
-        AppLog.d(TAG, "Search for items: "+listUUids.size());
+        final android.content.Context refreshContext = requireContext().getApplicationContext();
+        final List<DataRadioStation> saved = new ArrayList<>(historyManager.listStations);
 
         task = new AsyncTask<Void, Void, List<DataRadioStation>>() {
             @Override
             protected List<DataRadioStation> doInBackground(Void... params) {
-                return Utils.getStationsByUuid(httpClient, getActivity(), listUUids);
+                return SavedStationLoader.load(refreshContext, httpClient, saved, true);
             }
 
             @Override
@@ -180,29 +179,7 @@ public class FragmentHistory extends Fragment implements IAdapterRefreshable {
     }
 
     private void SyncList(List<DataRadioStation> list_new) {
-        ArrayList<String> to_remove = new ArrayList<String>();
-        for (DataRadioStation station_current: historyManager.listStations){
-            boolean found = false;
-            for (DataRadioStation station_new: list_new){
-                if (station_new.StationUuid.equals(station_current.StationUuid)) {
-                    found = true;
-                    break;
-                }
-            }
-            if (!found){
-                AppLog.d(TAG,"Remove station: " + station_current.StationUuid + " - " + station_current.Name);
-                to_remove.add(station_current.StationUuid);
-                station_current.DeletedOnServer = true;
-            }
-        }
-        AppLog.d(TAG,"replace items");
         historyManager.replaceList(list_new);
-        AppLog.d(TAG,"fin save");
-
-        if (to_remove.size() > 0) {
-            Toast toast = Toast.makeText(getContext(), getResources().getString(R.string.notify_sync_list_deleted_entries, to_remove.size(), historyManager.size()), Toast.LENGTH_LONG);
-            toast.show();
-        }
     }
 
     protected void DownloadFinished() {
@@ -214,7 +191,13 @@ public class FragmentHistory extends Fragment implements IAdapterRefreshable {
     @Override
     public void onDestroyView() {
         super.onDestroyView();
+        historyManager.deleteObserver(this);
         rvStations.setAdapter(null);
+    }
+
+    @Override
+    public void update(java.util.Observable source, Object value) {
+        if (rvStations != null) RefreshListGui();
     }
 
     /**

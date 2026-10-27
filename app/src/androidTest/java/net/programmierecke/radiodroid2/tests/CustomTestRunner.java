@@ -30,6 +30,10 @@ public class CustomTestRunner extends AndroidJUnitRunner {
 
     @Override
     public void callApplicationOnCreate(Application app) {
+        if (preserveUserData()) {
+            super.callApplicationOnCreate(app);
+            return;
+        }
         resetGlobalState(app);
         setupMockWebServer();
 
@@ -43,7 +47,11 @@ public class CustomTestRunner extends AndroidJUnitRunner {
     public void onStart() {
         super.onStart();
 
-        clearUnintendedDialogs();
+        if (!preserveUserData()) clearUnintendedDialogs();
+    }
+
+    private boolean preserveUserData() {
+        return "true".equals(InstrumentationRegistry.getArguments().getString("preserveUserData"));
     }
 
     public void setCustomRequestDispatcher(@Nullable MockHttpDispatcher.CustomRequestDispatcher customRequestDispatcher) {

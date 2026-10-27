@@ -348,12 +348,33 @@ public class StationSaveManager extends Observable {
                 station.queue = this;
             }
             listStations.addAll(arr);
+            repairSavedImports();
             if (hasInvalidUuids() && Utils.hasAnyConnection(context)) {
                 refreshStationsFromServer();
             }
         } else {
             AppLog.w("SAVE", "Load() no stations to load");
         }
+    }
+
+    public void repairSavedImports() {
+        final List<DataRadioStation> snapshot = new ArrayList<>(listStations);
+        saveExecutor.execute(() -> {
+            try {
+                List<DataRadioStation> repaired = net.programmierecke.radiodroid2.station.SavedStationLoader
+                        .load(context, null, snapshot, false);
+                new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
+                    // Do not resurrect removed entries or overwrite a newer replacement.
+                    List<DataRadioStation> current = new ArrayList<>();
+                    for (int i = 0; i < snapshot.size(); i++) {
+                        if (getById(snapshot.get(i).StationUuid) == snapshot.get(i)) current.add(repaired.get(i));
+                    }
+                    replaceList(current);
+                });
+            } catch (Exception e) {
+                AppLog.w("SAVE", "Saved imports could not be resolved: " + e.getClass().getSimpleName());
+            }
+        });
     }
 
     void Save() {
@@ -372,7 +393,7 @@ public class StationSaveManager extends Observable {
             SharedPreferences.Editor editor = sharedPref.edit();
             String str = arr.toString();
             if (BuildConfig.DEBUG) {
-                AppLog.d("SAVE", "wrote: " + str);
+                AppLog.d("SAVE", "Saved station count: " + snapshot.size());
             }
             editor.putString(getSaveId(), str);
             // apply() updates the in memory value right away and writes the

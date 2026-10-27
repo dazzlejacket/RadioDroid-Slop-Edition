@@ -19,12 +19,9 @@ import java.util.Set;
  * only asks the radio browser therefore never finds them, even though they sit
  * in the local database. This class merges the two lists into one.</p>
  *
- * <p>The class is pure: it neither touches Android nor the database. The
- * order of the radio browser is kept and the imported stations are added after
- * it, so that the stations that the whole world listens to stay at the top.
- * A station that is in both lists is shown only once - the radio browser
- * knows more about it - but it keeps the channel of the playlist, so that the
- * lookup of the song of a channel still works.</p>
+ * <p>Imported matches come first so a private station is not buried behind
+ * hundreds of directory results. Identity and stream address deduplicate the
+ * lists; names never do. A shared entry retains the local station identity.</p>
  */
 public final class ImportedStationMerge {
 
@@ -42,43 +39,25 @@ public final class ImportedStationMerge {
     public static List<DataRadioStation> merge(@Nullable List<DataRadioStation> remote,
                                                @Nullable List<DataRadioStation> imported) {
         List<DataRadioStation> merged = new ArrayList<>();
-        if (remote != null) {
-            merged.addAll(remote);
-        }
-        if (imported == null || imported.isEmpty()) {
-            return merged;
-        }
-
+        List<DataRadioStation> candidates = new ArrayList<>();
+        if (imported != null) candidates.addAll(imported);
+        if (remote != null) candidates.addAll(remote);
         Map<String, DataRadioStation> known = new HashMap<>();
-        for (DataRadioStation station : merged) {
-            for (String key : keysOf(station)) {
-                known.put(key, station);
-            }
-        }
-
-        for (DataRadioStation station : imported) {
-            if (station == null) {
-                continue;
-            }
+        for (DataRadioStation station : candidates) {
+            if (station == null) continue;
             Set<String> keys = keysOf(station);
             DataRadioStation twin = null;
             for (String key : keys) {
                 DataRadioStation found = known.get(key);
-                if (found != null) {
-                    twin = found;
-                    break;
-                }
+                if (found != null) { twin = found; break; }
             }
             if (twin != null) {
-                // The station is known to the radio browser as well. It is
-                // shown only once, but it keeps the channel of the playlist.
                 keepPlaylistData(twin, station);
+                for (String key : keys) known.put(key, twin);
                 continue;
             }
             merged.add(station);
-            for (String key : keys) {
-                known.put(key, station);
-            }
+            for (String key : keys) known.put(key, station);
         }
         return merged;
     }
@@ -105,13 +84,7 @@ public final class ImportedStationMerge {
         return keys;
     }
 
-    /**
-     * Gives the station of the radio browser the channel of the playlist.
-     *
-     * <p>The radio browser does not know the channel of such a station,
-     * so without this the lookup of the song of that channel would not work
-     * for a station that the radio browser knows as well.</p>
-     */
+    /** Fills missing channel hints without replacing the winning local identity or explicit hints. */
     private static void keepPlaylistData(@NonNull DataRadioStation target,
                                          @NonNull DataRadioStation source) {
         if (isEmpty(target.XmPlaylistChannelId) && !isEmpty(source.XmPlaylistChannelId)) {

@@ -1,7 +1,5 @@
 package net.programmierecke.radiodroid2.importing;
 
-import net.programmierecke.radiodroid2.logging.AppLog;
-
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
@@ -29,8 +27,6 @@ import okhttp3.ResponseBody;
  */
 public class XtreamClient {
 
-    private static final String TAG = "XtreamClient";
-
     /** The categories of the channels of the account. */
     public static class Category {
         public final String id;
@@ -50,6 +46,7 @@ public class XtreamClient {
 
     private final OkHttpClient httpClient;
     private final XtreamCredentials credentials;
+    private final List<String> allowedFormats = new ArrayList<>();
 
     public XtreamClient(@NonNull OkHttpClient httpClient, @NonNull XtreamCredentials credentials) {
         this.httpClient = httpClient;
@@ -72,20 +69,25 @@ public class XtreamClient {
             JSONObject root = new JSONObject(response);
             JSONObject userInfo = root.optJSONObject("user_info");
             if (userInfo != null) {
+                allowedFormats.clear();
+                JSONArray formats = userInfo.optJSONArray("allowed_output_formats");
+                if (formats != null) {
+                    for (int i = 0; i < formats.length(); i++) allowedFormats.add(formats.optString(i, ""));
+                }
                 if (userInfo.has("auth")) {
-                    return userInfo.optInt("auth", 0) > 0;
+                    return userInfo.optInt("auth", 0) == 1
+                            && "Active".equalsIgnoreCase(userInfo.optString("status", "Active"));
                 }
                 // Some servers do not write the auth flag, but they do write
                 // the name of the account.
-                return !userInfo.optString("username", "").isEmpty();
+                throw new XtreamException(XtreamException.Kind.RESPONSE, 0);
             }
             // Some servers answer with an empty object when the account is
             // wrong. A list means that the server answered without asking
             // for the account, which is not what we expect here.
-            return false;
+            throw new XtreamException(XtreamException.Kind.RESPONSE, 0);
         } catch (JSONException e) {
-            AppLog.w(TAG, "The answer of the server could not be read: " + e.getMessage());
-            return false;
+            throw new XtreamException(XtreamException.Kind.RESPONSE, 0);
         }
     }
 
@@ -118,7 +120,7 @@ public class XtreamClient {
                 }
             }
         } catch (JSONException e) {
-            AppLog.w(TAG, "The categories could not be read: " + e.getMessage());
+            throw new XtreamException(XtreamException.Kind.RESPONSE, 0);
         }
 
         return categories;
@@ -154,9 +156,30 @@ public class XtreamClient {
                 }
             }
         } catch (JSONException e) {
-            AppLog.w(TAG, "The channels could not be read: " + e.getMessage());
+            throw new XtreamException(XtreamException.Kind.RESPONSE, 0);
         }
 
+        return stations;
+    }
+
+    /** Category labels are optional enrichment; their endpoint must not hide a valid catalogue. */
+    @NonNull
+    public List<ImportStation> getLiveCatalog() throws IOException {
+        List<ImportStation> stations = getLiveStreams(null);
+        List<Category> categories;
+        try {
+            categories = getCategories();
+        } catch (IOException unavailableLabels) {
+            categories = new ArrayList<>();
+        }
+        for (ImportStation station : stations) {
+            for (Category category : categories) {
+                if (category.id.equals(station.group)) {
+                    station.group = category.name;
+                    break;
+                }
+            }
+        }
         return stations;
     }
 
@@ -166,9 +189,6 @@ public class XtreamClient {
     @Nullable
     private ImportStation toStation(@NonNull JSONObject item) {
         String streamId = item.optString("stream_id", "");
-        if (streamId.isEmpty()) {
-            streamId = item.optString("num", "");
-        }
         if (streamId.isEmpty()) {
             return null;
         }
@@ -182,9 +202,10 @@ public class XtreamClient {
         // It is not the identifier of a channel at the xmplaylist service and
         // must never be written into that field.
         station.xtreamStreamId = item.optString("stream_id", "");
+        station.xtreamBaseUrl = credentials.baseUrl;
         station.bitrate = item.optInt("bitrate", 0);
 
-        String extension = item.optString("container_extension", "");
+        String extension = XtreamOutputFormat.choose(item.optString("container_extension", ""), allowedFormats);
         String directSource = item.optString("direct_source", "");
         if (!directSource.isEmpty()) {
             station.streamUrl = directSource;
@@ -215,7 +236,7 @@ public class XtreamClient {
      *         failed.
      */
     @Nullable
-    private String get(@Nullable String action) {
+    private String get(@Nullable String action) throws IOException {
         return get(action, null);
     }
 
@@ -229,12 +250,14 @@ public class XtreamClient {
      *         failed.
      */
     @Nullable
-    private String get(@Nullable String action, @Nullable String categoryId) {
+    private String get(@Nullable String action, @Nullable String categoryId) throws IOException {
         if (!credentials.isComplete()) {
             return null;
         }
 
-        HttpUrl.Builder urlBuilder = HttpUrl.parse(credentials.getPlayerApiUrl()).newBuilder();
+        HttpUrl apiUrl = HttpUrl.parse(credentials.getPlayerApiUrl());
+        if (apiUrl == null) throw new XtreamException(XtreamException.Kind.RESPONSE, 0);
+        HttpUrl.Builder urlBuilder = apiUrl.newBuilder();
         urlBuilder.addQueryParameter("username", credentials.username);
         urlBuilder.addQueryParameter("password", credentials.password);
         if (action != null) {
@@ -252,13 +275,13 @@ public class XtreamClient {
         try (Response response = httpClient.newCall(request).execute()) {
             ResponseBody body = response.body();
             if (!response.isSuccessful() || body == null) {
-                AppLog.w(TAG, "The server answered with " + response.code());
-                return null;
+                throw new XtreamException(XtreamException.Kind.HTTP, response.code());
             }
             return body.string();
+        } catch (XtreamException e) {
+            throw e;
         } catch (IOException e) {
-            AppLog.w(TAG, "The server could not be reached: " + e.getMessage());
-            return null;
+            throw new XtreamException(XtreamException.Kind.NETWORK, 0);
         }
     }
 
@@ -271,6 +294,7 @@ public class XtreamClient {
         return client.newBuilder()
                 .connectTimeout(20, TimeUnit.SECONDS)
                 .readTimeout(30, TimeUnit.SECONDS)
+                .callTimeout(60, TimeUnit.SECONDS)
                 .build();
     }
 }

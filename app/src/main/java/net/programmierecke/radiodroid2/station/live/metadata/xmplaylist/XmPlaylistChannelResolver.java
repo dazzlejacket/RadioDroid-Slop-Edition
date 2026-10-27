@@ -134,7 +134,11 @@ public final class XmPlaylistChannelResolver {
             }
         }
 
-        XmPlaylistMatcher.Match match = XmPlaylistMatcher.findBestMatch(channels, stationName);
+        // Some Xtream providers prepend a media-type label to every radio entry.
+        // Strip only this explicit prefix, never words inside an actual channel name.
+        String matchName = stationName == null ? null
+                : stationName.replaceFirst("(?i)^\\s*radio\\s*:\\s*", "");
+        XmPlaylistMatcher.Match match = XmPlaylistMatcher.findBestMatch(channels, matchName);
         if (match != null) {
             // A match by the name is only certain when the names are the same.
             // A match that is only near is a guess, and a guess must not be

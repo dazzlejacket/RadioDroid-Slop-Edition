@@ -153,7 +153,8 @@ public class StationFtsDatabaseTest {
         station.tags = tags;
         station.country = country;
         station.language = language;
-        database.stationDao().insert(station);
+        station.id = database.stationDao().insert(station);
+        assertTrue("The fixture must retain its generated key for update/delete", station.id > 0);
         return station;
     }
 

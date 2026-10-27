@@ -22,10 +22,9 @@ import java.util.Map;
  *     <li>How much of the time did the playback position really move?</li>
  * </ul>
  *
- * <p>The position of the player is the honest signal for "the audio is
- * playing": it only moves when the player hands samples to the audio output.
- * The class therefore counts the time between two advances of the position
- * and reports it as the time that was really audible.</p>
+ * <p>READY is a state, not proof of audio. The renderer callback confirms
+ * first playout; periodic media-position samples measure progress separately
+ * from time spent in the playing state. Neither proves acoustic output.</p>
  *
  * <p>The class is plain Java without any Android dependency, so the numbers
  * can be checked in a unit test.</p>
@@ -41,7 +40,9 @@ public final class PlaybackMetrics {
         /** The decoder failed: the stream was read, but the samples were not playable. */
         DECODER,
         /** Something else. */
-        OTHER
+        OTHER,
+        /** The sink detected a timestamp jump; keep it distinct from codec failure. */
+        TIMESTAMP_DISCONTINUITY
     }
 
     private long startedAtMillis = -1;
@@ -58,9 +59,11 @@ public final class PlaybackMetrics {
     private int extractorErrors;
     private int decoderErrors;
     private int otherErrors;
+    private int timestampDiscontinuities;
 
     private int reconnectAttempts;
     private int reconnectSuccesses;
+    private boolean reconnectPending;
 
     private long lastFailureAtMillis = -1;
     private long recoveryMillis = -1;
@@ -72,6 +75,11 @@ public final class PlaybackMetrics {
 
     private long bytesRead;
     private long audibleMillis;
+    private long renderedProgressMillis;
+    private long sampledAtMillis = -1;
+    private long sampledPositionMillis = -1;
+    private boolean sampledPlaying;
+    private int audioUnderruns;
 
     /** When the player started to play the last time. */
     private long playingSinceMillis = -1;
@@ -105,8 +113,10 @@ public final class PlaybackMetrics {
         extractorErrors = 0;
         decoderErrors = 0;
         otherErrors = 0;
+        timestampDiscontinuities = 0;
         reconnectAttempts = 0;
         reconnectSuccesses = 0;
+        reconnectPending = false;
         lastFailureAtMillis = -1;
         recoveryMillis = -1;
         stalls = 0;
@@ -114,6 +124,11 @@ public final class PlaybackMetrics {
         unexpectedStops = 0;
         bytesRead = 0;
         audibleMillis = 0;
+        renderedProgressMillis = 0;
+        sampledAtMillis = -1;
+        sampledPositionMillis = -1;
+        sampledPlaying = false;
+        audioUnderruns = 0;
         playingSinceMillis = -1;
         lastKnownPositionMillis = -1;
         positionJumps = 0;
@@ -166,11 +181,17 @@ public final class PlaybackMetrics {
             case DECODER:
                 decoderErrors++;
                 break;
+            case TIMESTAMP_DISCONTINUITY:
+                timestampDiscontinuities++;
+                break;
             default:
                 otherErrors++;
                 break;
         }
-        lastFailureAtMillis = nowMillis;
+        if (kind != ErrorKind.TIMESTAMP_DISCONTINUITY) {
+            lastFailureAtMillis = nowMillis;
+            recoveryMillis = -1;
+        }
     }
 
     /**
@@ -178,13 +199,17 @@ public final class PlaybackMetrics {
      */
     public void onReconnectAttempt(long nowMillis) {
         reconnectAttempts++;
+        reconnectPending = true;
     }
 
     /**
      * The stream was opened again and the audio is playing again.
      */
     public void onReconnectSucceeded(long nowMillis) {
-        reconnectSuccesses++;
+        if (reconnectPending) {
+            reconnectSuccesses++;
+            reconnectPending = false;
+        }
         if (lastFailureAtMillis >= 0 && recoveryMillis < 0) {
             recoveryMillis = Math.max(0, nowMillis - lastFailureAtMillis);
         }
@@ -227,6 +252,7 @@ public final class PlaybackMetrics {
      * @param positionMillis the new position of the player.
      */
     public void onAudioAdvancing(long nowMillis, long positionMillis) {
+        onFirstAudio(nowMillis);
         if (lastPositionValue >= 0) {
             long step = positionMillis - lastPositionValue;
             if (step > POSITION_JUMP_MILLIS) {
@@ -240,16 +266,31 @@ public final class PlaybackMetrics {
         lastPositionAtMillis = nowMillis;
         lastKnownPositionMillis = positionMillis;
 
-        // The audio plays again after a failure.
-        if (lastFailureAtMillis >= 0 && recoveryMillis < 0) {
-            recoveryMillis = Math.max(0, nowMillis - lastFailureAtMillis);
+        // Only an actual pending reopen may become a successful reconnect.
+        if (reconnectPending || (lastFailureAtMillis >= 0 && recoveryMillis < 0)) {
+            onReconnectSucceeded(nowMillis);
         }
     }
+
+    /** Samples progressing media time separately from the player's reported state. */
+    public void onPositionSample(long nowMillis, long positionMillis, boolean playing) {
+        if (firstAudioAtMillis >= 0 && sampledPlaying && playing && sampledAtMillis >= 0
+                && positionMillis >= sampledPositionMillis) {
+            renderedProgressMillis += Math.min(Math.max(0, nowMillis - sampledAtMillis),
+                    positionMillis - sampledPositionMillis);
+        }
+        sampledAtMillis = nowMillis;
+        sampledPositionMillis = positionMillis;
+        sampledPlaying = playing;
+        lastKnownPositionMillis = positionMillis;
+    }
+
+    public void onAudioUnderrun() { audioUnderruns++; }
 
     /**
      * The player changed between playing and not playing.
      *
-     * <p>This is the honest measure of the time that was audible: the player
+     * <p>This measures reported playing-state time only: the player
      * is in the ready state and wants to play, so the audio is handed to the
      * output. The position of a live stream cannot be used for it, because
      * the position of a live stream jumps instead of running.</p>
@@ -281,14 +322,14 @@ public final class PlaybackMetrics {
     }
 
     /**
-     * The time the stream was played, measured with the playback position.
+     * The time spent in the reported playing state; not proof of rendered audio.
      *
      * @param nowMillis the current time. A running interval of playing is
      *                   added, so that the number is right even when the
      *                   player did not change its state since the last
      *                   report.
      */
-    public long getAudibleMillis(long nowMillis) {
+    public long getPlayingStateMillis(long nowMillis) {
         long running = playingSinceMillis >= 0 ? Math.max(0, nowMillis - playingSinceMillis) : 0;
         return audibleMillis + running;
     }
@@ -318,7 +359,7 @@ public final class PlaybackMetrics {
      * The number of failures of the stream.
      */
     public int getErrorCount() {
-        return transportErrors + extractorErrors + decoderErrors + otherErrors;
+        return transportErrors + extractorErrors + decoderErrors + otherErrors + timestampDiscontinuities;
     }
 
     /**
@@ -375,14 +416,17 @@ public final class PlaybackMetrics {
         Map<String, Object> values = new LinkedHashMap<>();
         values.put("duration_ms", durationMillis(nowMillis));
         values.put("first_audio_ms", getTimeToFirstAudioMillis());
-        values.put("audible_ms", getAudibleMillis(nowMillis));
+        values.put("playing_state_ms", getPlayingStateMillis(nowMillis));
+        values.put("rendered_progress_ms", renderedProgressMillis);
+        values.put("audio_underruns", audioUnderruns);
         values.put("buffering_events", bufferingEvents);
-        values.put("buffering_total_ms", totalBufferingMillis);
-        values.put("buffering_longest_ms", longestBufferingMillis);
+        values.put("buffering_total_ms", totalBufferingMillis + (bufferingStartedAtMillis < 0 ? 0 : Math.max(0, nowMillis - bufferingStartedAtMillis)));
+        values.put("buffering_longest_ms", Math.max(longestBufferingMillis, bufferingStartedAtMillis < 0 ? 0 : Math.max(0, nowMillis - bufferingStartedAtMillis)));
         values.put("errors", getErrorCount());
         values.put("transport_errors", transportErrors);
         values.put("extractor_errors", extractorErrors);
         values.put("decoder_errors", decoderErrors);
+        values.put("timestamp_discontinuities", timestampDiscontinuities);
         values.put("reconnects", reconnectAttempts);
         values.put("reconnect_successes", reconnectSuccesses);
         values.put("recovery_ms", recoveryMillis);

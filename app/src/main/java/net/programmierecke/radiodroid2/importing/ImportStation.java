@@ -81,6 +81,9 @@ public class ImportStation {
      */
     public String xtreamStreamId = "";
 
+    /** Provider namespace used only while importing, never an account credential. */
+    public String xtreamBaseUrl = "";
+
     /** The uuid of the station in the radio browser, or an empty string. */
     public String radioBrowserUuid = "";
 
@@ -92,6 +95,12 @@ public class ImportStation {
      * twice is not added twice.</p>
      */
     public String stationUuid = "";
+
+    /** A catalogue that omits metadata identity must not erase a previously resolved channel. */
+    public void preserveMissingChannelIdentity(String channelId, String channelNumber) {
+        if (xmPlaylistChannelId.isEmpty() && channelId != null) xmPlaylistChannelId = channelId;
+        if (xmPlaylistChannelNumber.isEmpty() && channelNumber != null) xmPlaylistChannelNumber = channelNumber;
+    }
 
     /** Whether the user picked this station in the import preview. */
     public boolean selected = true;
@@ -118,6 +127,11 @@ public class ImportStation {
      */
     public void ensureUuid() {
         if (!stationUuid.isEmpty()) {
+            return;
+        }
+        String providerUuid = XtreamIdentity.uuid(xtreamBaseUrl, xtreamStreamId);
+        if (!providerUuid.isEmpty()) {
+            stationUuid = providerUuid;
             return;
         }
         stationUuid = net.programmierecke.radiodroid2.station.DataRadioStation

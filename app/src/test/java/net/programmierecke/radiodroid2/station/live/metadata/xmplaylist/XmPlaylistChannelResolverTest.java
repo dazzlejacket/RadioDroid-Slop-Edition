@@ -186,4 +186,15 @@ class XmPlaylistChannelResolverTest {
 
         assertFalse(result.isCertain());
     }
+    @Test void theActualXtreamMediaTypePrefixDoesNotHideTheChannel() {
+        List<XmPlaylistChannel> catalogue = Arrays.asList(
+                channel("dead", "Grateful Dead", "23", "gratefuldead"),
+                channel("pearl", "Pearl Jam Radio", "22", "pearljam"),
+                channel(ID_HITS_1, "SiriusXM Hits 1", "2", "siriusxmhits1"));
+        assertEquals("dead", XmPlaylistChannelResolver.resolve(catalogue, "", "", "Radio: Grateful Dead").channel.id);
+        assertEquals("pearl", XmPlaylistChannelResolver.resolve(catalogue, "", "", "Radio: Pearl Jam Radio").channel.id);
+        assertEquals(ID_HITS_1, XmPlaylistChannelResolver.resolve(catalogue, "", "", "Radio: SiriusXM Hits 1").channel.id);
+        assertTrue(XmPlaylistChannelResolver.resolve(catalogue, "", "", "Radio: Grateful Dead").isCertain());
+    }
+
 }

@@ -71,6 +71,9 @@ public interface StationDao {
     @Nullable
     StationEntity findByUuid(@NonNull String uuid);
 
+    @Query("SELECT * FROM stations WHERE xtreamStreamId = :streamId")
+    List<StationEntity> findByXtreamStreamId(@NonNull String streamId);
+
     @Query("SELECT * FROM stations WHERE id = :id LIMIT 1")
     @Nullable
     StationEntity findById(long id);

@@ -415,11 +415,18 @@ public class FragmentImport extends Fragment implements ImportStationAdapter.Sel
                 if (!client.authenticate()) {
                     error = context.getString(R.string.import_error_xtream);
                 } else {
-                    stations = client.getLiveStreams(null);
+                    stations = client.getLiveCatalog();
+                }
+            } catch (XtreamException e) {
+                AppLog.w(TAG, e.getMessage());
+                switch (e.kind) {
+                    case NETWORK: error = context.getString(R.string.import_xtream_network); break;
+                    case HTTP: error = context.getString(R.string.import_xtream_http, e.httpStatus); break;
+                    default: error = context.getString(R.string.import_xtream_response); break;
                 }
             } catch (Exception e) {
-                AppLog.w(TAG, "The server could not be read: " + e.getMessage());
-                error = context.getString(R.string.import_error_xtream);
+                AppLog.w(TAG, "Xtream import failed: " + e.getClass().getSimpleName());
+                error = context.getString(R.string.import_xtream_response);
             }
 
             final List<ImportStation> result = stations;
@@ -429,6 +436,7 @@ public class FragmentImport extends Fragment implements ImportStationAdapter.Sel
                 showProgress(false);
                 if (message != null) {
                     Toast.makeText(context, message, Toast.LENGTH_LONG).show();
+                    return;
                 }
                 showStations(result, xtreamSource);
             });
@@ -488,9 +496,9 @@ public class FragmentImport extends Fragment implements ImportStationAdapter.Sel
 
     @Override
     public void onSelectionChanged(@NonNull List<ImportStation> selectedStations, int selectedCount, int totalCount) {
-        updateSummary(selectedCount, totalCount);
+        updateSummary(ImportSelection.selected(allStations).size(), allStations.size());
         if (importButton != null) {
-            importButton.setEnabled(selectedCount > 0);
+            importButton.setEnabled(!ImportSelection.selected(allStations).isEmpty());
         }
     }
 
@@ -522,7 +530,7 @@ public class FragmentImport extends Fragment implements ImportStationAdapter.Sel
             return;
         }
 
-        final List<ImportStation> selected = adapter.getSelectedStations();
+        final List<ImportStation> selected = ImportSelection.selected(allStations);
         if (selected.isEmpty()) {
             return;
         }
@@ -571,6 +579,10 @@ public class FragmentImport extends Fragment implements ImportStationAdapter.Sel
     private void showResult(@NonNull Context context, @NonNull ImportSummary summary) {
         String template = context.getString(R.string.import_result_counts);
         Toast.makeText(context, summary.format(template), Toast.LENGTH_LONG).show();
+
+        RadioDroidApp app = (RadioDroidApp) context.getApplicationContext();
+        app.getFavouriteManager().repairSavedImports();
+        app.getHistoryManager().repairSavedImports();
 
         // The other screens show the new state without a restart of the app.
         LocalBroadcastManager.getInstance(context)

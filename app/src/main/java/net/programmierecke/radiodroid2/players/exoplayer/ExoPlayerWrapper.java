@@ -441,7 +441,6 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
                     AppLog.i(TAG, "Player is ready. playWhenReady=" + playWhenReady);
                 }
                 metrics.onBufferingEnded(now);
-                metrics.onFirstAudio(now);
                 break;
             case Player.STATE_IDLE:
                 bufferingStartedAt = 0;
@@ -915,6 +914,8 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
             return;
         }
 
+        metrics.onPositionSample(System.currentTimeMillis(), player.getCurrentPosition(), player.isPlaying());
+
         // Only a player that believes it is playing can stall. A buffering
         // player is waiting for data, which is not a stall - unless it waits
         // for ever, which is handled by the check below.
@@ -1143,6 +1144,8 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
 
     @Override
     public void onPlayerErrorChanged(PlaybackException error) {
+        // Media3 also calls this when an error is cleared. That is not a new failure.
+        if (error == null) return;
         AppLog.d(TAG, "Player error: ", error);
 
         long now = System.currentTimeMillis();
@@ -1309,24 +1312,36 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
         }
 
         @Override
-        public void onAudioPositionAdvancing(@NonNull EventTime eventTime, long positionMs) {
+        public void onAudioPositionAdvancing(@NonNull EventTime eventTime, long playoutStartSystemTimeMs) {
             // The position only moves when the player hands samples to the
             // audio output, so it is the honest signal for "the audio is
             // playing".
-            metrics.onAudioAdvancing(System.currentTimeMillis(), positionMs);
+            // Media3's callback argument is a wall-clock timestamp, not media position.
+            metrics.onAudioAdvancing(System.currentTimeMillis(), player == null ? 0 : player.getCurrentPosition());
         }
 
         @Override
         public void onAudioUnderrun(@NonNull EventTime eventTime, int targetPlaybackTimeUs,
                                     long actualPlaybackTimeUs, long mediaTimeUs) {
             AppLog.w(TAG, "The audio output ran dry.");
-            metrics.onError(System.currentTimeMillis(), PlaybackMetrics.ErrorKind.DECODER);
+            metrics.onAudioUnderrun();
         }
 
         @Override
         public void onAudioSinkError(@NonNull EventTime eventTime, @NonNull Exception error) {
             AppLog.w(TAG, "The audio output failed: " + error.getClass().getSimpleName());
-            metrics.onError(System.currentTimeMillis(), PlaybackMetrics.ErrorKind.DECODER);
+            if (error instanceof androidx.media3.exoplayer.audio.AudioSink.UnexpectedDiscontinuityException) {
+                androidx.media3.exoplayer.audio.AudioSink.UnexpectedDiscontinuityException jump =
+                        (androidx.media3.exoplayer.audio.AudioSink.UnexpectedDiscontinuityException) error;
+                Map<String, Object> values = new HashMap<>();
+                values.put("actual_us", jump.actualPresentationTimeUs);
+                values.put("expected_us", jump.expectedPresentationTimeUs);
+                values.put("delta_ms", (jump.actualPresentationTimeUs - jump.expectedPresentationTimeUs) / 1000);
+                Diagnostics.summary(TAG, "audio_timestamp_discontinuity", values);
+                metrics.onError(System.currentTimeMillis(), PlaybackMetrics.ErrorKind.TIMESTAMP_DISCONTINUITY);
+            } else {
+                metrics.onError(System.currentTimeMillis(), PlaybackMetrics.ErrorKind.DECODER);
+            }
         }
 
         @Override

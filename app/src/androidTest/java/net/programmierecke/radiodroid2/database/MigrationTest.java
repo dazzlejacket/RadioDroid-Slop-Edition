@@ -74,9 +74,12 @@ public class MigrationTest {
         legacy.setVersion(1);
         legacy.close();
 
-        SupportSQLiteDatabase database = helper.runMigrationsAndValidate(TEST_DATABASE, 2, true,
+        SupportSQLiteDatabase database = helper.runMigrationsAndValidate(TEST_DATABASE, 2, false,
                 Migrations.MIGRATION_1_2);
 
+        // FTS is deliberately maintained outside Room's exported schema. Validate
+        // managed tables through Room, then explicitly reject unknown extra tables.
+        assertOnlyKnownTables(database);
         // The history of the version 1 is still there.
         assertEquals(1, countRows(database, "track_history"));
         // The new table exists and is empty.
@@ -109,9 +112,12 @@ public class MigrationTest {
         legacy.setVersion(1);
         legacy.close();
 
-        SupportSQLiteDatabase database = helper.runMigrationsAndValidate(TEST_DATABASE, 3, true,
+        SupportSQLiteDatabase database = helper.runMigrationsAndValidate(TEST_DATABASE, 3, false,
                 Migrations.MIGRATION_1_2, Migrations.MIGRATION_2_3);
 
+        // FTS is deliberately maintained outside Room's exported schema. Validate
+        // managed tables through Room, then explicitly reject unknown extra tables.
+        assertOnlyKnownTables(database);
         // The history of the version 1 is still there.
         assertEquals(1, countRows(database, "track_history"));
         // The full text index exists and is a virtual table.
@@ -222,4 +228,16 @@ public class MigrationTest {
             cursor.close();
         }
     }
+    private void assertOnlyKnownTables(SupportSQLiteDatabase database) {
+        java.util.Set<String> allowed = new java.util.HashSet<>(java.util.Arrays.asList(
+                "android_metadata", "sqlite_sequence", "room_master_table", "track_history",
+                "stations", "station_folders", "station_fts", "station_fts_content",
+                "station_fts_segments", "station_fts_segdir", "station_fts_docsize", "station_fts_stat"));
+        try (android.database.Cursor tables = database.query("SELECT name FROM sqlite_master WHERE type='table'")) {
+            while (tables.moveToNext()) {
+                assertTrue("Unexpected table: " + tables.getString(0), allowed.contains(tables.getString(0)));
+            }
+        }
+    }
+
 }

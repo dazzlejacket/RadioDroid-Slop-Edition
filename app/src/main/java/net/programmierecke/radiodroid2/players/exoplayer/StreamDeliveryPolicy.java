@@ -16,10 +16,10 @@ package net.programmierecke.radiodroid2.players.exoplayer;
  *
  * <p>Two things follow from that.</p>
  *
- * <p>First, the silence cannot be bridged with a bigger buffer. The feed
- * delivers its audio at the rate the media needs, so a player can never build
- * up a reserve of more than a few seconds. The player has to keep the
- * connection open over the silence and let the small reserve run out.</p>
+ * <p>First, a player needs buffered media to bridge a delivery gap. An
+ * initial reserve adds latency; it cannot be created merely by raising a
+ * timeout. A near-realtime feed replenishes that reserve slowly, and an HLS
+ * window can limit how much older media is available.</p>
  *
  * <p>Second, both timers that give up on a stream have to be longer than the
  * longest silence of the feed. The read timeout of the socket tears the

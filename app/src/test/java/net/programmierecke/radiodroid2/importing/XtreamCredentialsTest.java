@@ -83,4 +83,22 @@ class XtreamCredentialsTest {
         assertFalse(new XtreamCredentials("http://panel.example.com", "user", "").isComplete());
         assertTrue(new XtreamCredentials("http://panel.example.com", "user", "pass").isComplete());
     }
+    @Test void copiedUrlWhitespaceAndQueryAreNormalized() {
+        assertEquals("https://panel.example.com", XtreamCredentials.normalizeBaseUrl(
+                "\u00a0https://panel.example.com/player_api.php?username=example&password=example\u00a0"));
+    }
+
+    @Test void malformedOrUnsupportedServersAreRejected() {
+        assertEquals("", XtreamCredentials.normalizeBaseUrl("ftp://panel.example.com"));
+        assertEquals("", XtreamCredentials.normalizeBaseUrl("https://"));
+        assertEquals("", XtreamCredentials.normalizeBaseUrl("https://user:pass@panel.example.com"));
+    }
+
+    @Test void passwordsArePreservedAndPathSegmentsAreEncoded() {
+        XtreamCredentials credentials = new XtreamCredentials("https://panel.example.com", "u/name", " p/#? ");
+        assertEquals(" p/#? ", credentials.password);
+        assertEquals("https://panel.example.com/live/u%2Fname/%20p%2F%23%3F%20/123.ts",
+                credentials.getLiveStreamUrl("123", null));
+    }
+
 }

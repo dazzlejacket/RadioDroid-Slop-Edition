@@ -33,6 +33,7 @@ import net.programmierecke.radiodroid2.station.ItemAdapterIconOnlyStation;
 import net.programmierecke.radiodroid2.interfaces.IAdapterRefreshable;
 import net.programmierecke.radiodroid2.station.StationActions;
 import net.programmierecke.radiodroid2.station.StationsFilter;
+import net.programmierecke.radiodroid2.station.SavedStationLoader;
 
 import java.lang.reflect.Array;
 import java.util.ArrayList;
@@ -154,16 +155,13 @@ public class FragmentStarred extends Fragment implements IAdapterRefreshable, Ob
     void RefreshDownloadList(){
         RadioDroidApp radioDroidApp = (RadioDroidApp) getActivity().getApplication();
         final OkHttpClient httpClient = radioDroidApp.getHttpClient();
-        ArrayList<String> listUUids = new ArrayList<String>();
-        for (DataRadioStation station : favouriteManager.listStations){
-            listUUids.add(station.StationUuid);
-        }
-        AppLog.d(TAG, "Search for items: "+listUUids.size());
+        final Context refreshContext = requireContext().getApplicationContext();
+        final List<DataRadioStation> saved = new ArrayList<>(favouriteManager.listStations);
 
         task = new AsyncTask<Void, Void, List<DataRadioStation>>() {
             @Override
             protected List<DataRadioStation> doInBackground(Void... params) {
-                return Utils.getStationsByUuid(httpClient, getActivity(), listUUids);
+                return SavedStationLoader.load(refreshContext, httpClient, saved, true);
             }
 
             @Override
@@ -196,29 +194,7 @@ public class FragmentStarred extends Fragment implements IAdapterRefreshable, Ob
     }
 
     private void SyncList(List<DataRadioStation> list_new) {
-        ArrayList<String> to_remove = new ArrayList<String>();
-        for (DataRadioStation station_current: favouriteManager.listStations){
-            boolean found = false;
-            for (DataRadioStation station_new: list_new){
-                if (station_new.StationUuid.equals(station_current.StationUuid)) {
-                    found = true;
-                    break;
-                }
-            }
-            if (!found){
-                AppLog.d(TAG,"Remove station: " + station_current.StationUuid + " - " + station_current.Name);
-                to_remove.add(station_current.StationUuid);
-                station_current.DeletedOnServer = true;
-            }
-        }
-        AppLog.d(TAG,"replace items");
         favouriteManager.replaceList(list_new);
-        AppLog.d(TAG,"fin save");
-
-        if (to_remove.size() > 0) {
-            Toast toast = Toast.makeText(getContext(), getResources().getString(R.string.notify_sync_list_deleted_entries, to_remove.size(), favouriteManager.size()), Toast.LENGTH_LONG);
-            toast.show();
-        }
     }
 
     protected void DownloadFinished() {

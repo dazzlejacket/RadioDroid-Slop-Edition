@@ -44,7 +44,7 @@ class ImportedStationMergeTest {
     }
 
     @Test
-    void theImportedStationsAreAddedBehindTheRadioBrowser() {
+    void theImportedStationsAreVisibleBeforeTheRadioBrowser() {
         List<DataRadioStation> remote = Collections.singletonList(
                 station("BBC Radio 4", "uuid-1", "http://example.com/1"));
         List<DataRadioStation> imported = Collections.singletonList(
@@ -53,8 +53,8 @@ class ImportedStationMergeTest {
         List<DataRadioStation> merged = ImportedStationMerge.merge(remote, imported);
 
         assertEquals(2, merged.size());
-        assertEquals("BBC Radio 4", merged.get(0).Name);
-        assertEquals("Grateful Dead", merged.get(1).Name);
+        assertEquals("Grateful Dead", merged.get(0).Name);
+        assertEquals("BBC Radio 4", merged.get(1).Name);
     }
 
     @Test
@@ -66,7 +66,7 @@ class ImportedStationMergeTest {
                 Collections.singletonList(fromBrowser), Collections.singletonList(imported));
 
         assertEquals(1, merged.size());
-        assertSame(fromBrowser, merged.get(0));
+        assertSame(imported, merged.get(0));
     }
 
     @Test
@@ -100,7 +100,7 @@ class ImportedStationMergeTest {
     }
 
     @Test
-    void theChannelOfTheRadioBrowserIsNotThrownAway() {
+    void anExplicitImportedChannelWinsOverTheDirectoryCopy() {
         DataRadioStation fromBrowser = station("Grateful Dead", "uuid-1", "http://example.com/1");
         fromBrowser.XmPlaylistChannelId = "sxm.frombrowser";
         DataRadioStation imported = station("Grateful Dead", "uuid-1", "http://example.com/1");
@@ -109,7 +109,7 @@ class ImportedStationMergeTest {
         List<DataRadioStation> merged = ImportedStationMerge.merge(
                 Collections.singletonList(fromBrowser), Collections.singletonList(imported));
 
-        assertEquals("sxm.frombrowser", merged.get(0).XmPlaylistChannelId);
+        assertEquals("sxm.fromplaylist", merged.get(0).XmPlaylistChannelId);
     }
 
     @Test
@@ -145,4 +145,25 @@ class ImportedStationMergeTest {
         assertEquals("Grateful Dead", merged.get(0).Name);
         assertTrue(merged.get(0).Name.contains("Grateful"));
     }
+    @Test void sameNamesDoNotDiscardPrivateImportsAndManyRemoteMatchesCannotBuryThem() {
+        List<DataRadioStation> remote = new ArrayList<>();
+        for (int i = 0; i < 1000; i++) remote.add(station("Hits 1", "public-" + i, "https://public.test/" + i));
+        DataRadioStation local = station("Hits 1", "private", "https://provider.test/live/example/example/32.m3u8");
+        local.setImported(true);
+        List<DataRadioStation> result = ImportedStationMerge.merge(remote, Collections.singletonList(local));
+        assertEquals(1001, result.size());
+        assertSame(local, result.get(0));
+        assertTrue(result.get(0).isImported());
+    }
+
+    @Test void anIdenticalStreamKeepsItsLocalUuidAndImportedPlaybackPath() {
+        DataRadioStation local = station("Hits 1", "private", "https://provider.test/stream");
+        local.setImported(true);
+        DataRadioStation remote = station("Hits 1", "public", local.StreamUrl);
+        List<DataRadioStation> result = ImportedStationMerge.merge(Collections.singletonList(remote), Collections.singletonList(local));
+        assertEquals(1, result.size());
+        assertEquals("private", result.get(0).StationUuid);
+        assertTrue(result.get(0).isImported());
+    }
+
 }

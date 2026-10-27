@@ -37,8 +37,12 @@ public class StationImporter {
     private final FolderManager folderManager;
 
     public StationImporter(@NonNull Context context) {
-        this.repository = new StationRepository(context);
-        this.folderManager = new FolderManager(context);
+        this(new StationRepository(context), new FolderManager(context));
+    }
+
+    StationImporter(@NonNull StationRepository repository, @NonNull FolderManager folderManager) {
+        this.repository = repository;
+        this.folderManager = folderManager;
     }
 
     /**
@@ -73,6 +77,9 @@ public class StationImporter {
                 String stationFolderId = folderOfStation(folderId, station);
 
                 StationEntity existing = findExisting(station);
+                if (existing != null) {
+                    station.preserveMissingChannelIdentity(existing.xmPlaylistChannelId, existing.xmPlaylistChannelNumber);
+                }
                 ImportDecision decision = ImportDecision.decide(station, toExisting(existing));
 
                 switch (decision.outcome) {
@@ -254,7 +261,9 @@ public class StationImporter {
         if (existing != null) {
             return existing;
         }
-        return repository.findByNormalizedUrl(ImportDecision.normalize(station.streamUrl));
+        existing = repository.findByNormalizedUrl(ImportDecision.normalize(station.streamUrl));
+        if (existing != null) return existing;
+        return repository.findXtreamIdentity(station.xtreamBaseUrl, station.xtreamStreamId);
     }
 
     /**

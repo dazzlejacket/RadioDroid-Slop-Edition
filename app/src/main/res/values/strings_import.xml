@@ -7,4 +7,7 @@
 -->
 <resources>
     <string name="import_result_counts">{parsed} read, {selected} picked, {added} added, {updated} updated, {existing} unchanged, {skipped} skipped, {failed} failed</string>
+    <string name="import_xtream_network">Could not reach the Xtream server. Check the connection and server address.</string>
+    <string name="import_xtream_http">The Xtream server returned HTTP %1$d.</string>
+    <string name="import_xtream_response">The server returned an unsupported Xtream response.</string>
 </resources>

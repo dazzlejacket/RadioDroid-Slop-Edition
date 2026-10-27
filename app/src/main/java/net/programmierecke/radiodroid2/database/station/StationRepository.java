@@ -31,7 +31,11 @@ public class StationRepository {
     private final Executor executor;
 
     public StationRepository(@NonNull Context context) {
-        this.database = RadioDroidDatabase.getDatabase(context.getApplicationContext());
+        this(RadioDroidDatabase.getDatabase(context.getApplicationContext()));
+    }
+
+    public StationRepository(@NonNull RadioDroidDatabase database) {
+        this.database = database;
         this.executor = database.getQueryExecutor();
     }
 
@@ -255,6 +259,20 @@ public class StationRepository {
     /**
      * The number of stations of a folder.
      */
+    @Nullable
+    public StationEntity findXtreamIdentity(@NonNull String baseUrl, @NonNull String streamId) {
+        String provider = net.programmierecke.radiodroid2.importing.XtreamIdentity.provider(baseUrl);
+        if (provider.isEmpty() || streamId.isEmpty()) return null;
+        StationEntity match = null;
+        for (StationEntity row : database.stationDao().findByXtreamStreamId(streamId)) {
+            if (provider.equals(net.programmierecke.radiodroid2.importing.XtreamIdentity.provider(row.streamUrl))) {
+                if (match != null) return null;
+                match = row;
+            }
+        }
+        return match;
+    }
+
     public int countInFolder(@NonNull String folderId) {
         return database.stationDao().countStationsInFolder(folderId);
     }
@@ -363,9 +381,17 @@ public class StationRepository {
                 continue;
             }
             StationEntity existing = database.stationDao().findByUuid(station.StationUuid);
+            if (existing != null && (existing.toStation().isImported() || station.isImported())) {
+                // Preferences are a saved snapshot; never overwrite newer imported content.
+                database.stationDao().setFavourite(existing.stationUuid);
+                database.stationDao().markImported(existing.stationUuid);
+                migrated++;
+                continue;
+            }
             StationEntity entity = StationEntity.from(station);
             entity.favourite = true;
             if (existing != null) {
+                // Public-directory Favorites retain their original metadata refresh behavior.
                 entity.id = existing.id;
                 entity.folderId = existing.folderId;
                 entity.sortOrder = existing.sortOrder;

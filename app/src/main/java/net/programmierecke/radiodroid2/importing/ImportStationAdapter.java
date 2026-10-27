@@ -115,7 +115,7 @@ public class ImportStationAdapter extends RecyclerView.Adapter<ImportStationAdap
         holder.details.setText(details);
         holder.details.setVisibility(details.isEmpty() ? View.GONE : View.VISIBLE);
 
-        holder.url.setText(station.streamUrl);
+        holder.url.setText(net.programmierecke.radiodroid2.logging.LogRedactor.redact(station.streamUrl));
 
         if (station.logoUrl != null && !station.logoUrl.isEmpty()) {
             ImageLoader.loadStationIcon(context, station.logoUrl, holder.icon);

@@ -4,6 +4,10 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.Locale;
+import java.net.URI;
+import java.net.URISyntaxException;
+import java.net.URLEncoder;
+import java.io.UnsupportedEncodingException;
 
 /**
  * The address and the account of an Xtream Codes server.
@@ -37,7 +41,7 @@ public final class XtreamCredentials {
     public XtreamCredentials(@Nullable String baseUrl, @Nullable String username, @Nullable String password) {
         this.baseUrl = normalizeBaseUrl(baseUrl);
         this.username = username == null ? "" : username.trim();
-        this.password = password == null ? "" : password.trim();
+        this.password = password == null ? "" : password;
     }
 
     /**
@@ -52,10 +56,18 @@ public final class XtreamCredentials {
             return "";
         }
 
-        String result = url.trim();
+        String result = url.replaceAll("^[\\s\\p{Z}]+|[\\s\\p{Z}]+$", "");
+        int query = result.indexOf('?');
+        if (query >= 0) result = result.substring(0, query);
+        int fragment = result.indexOf('#');
+        if (fragment >= 0) result = result.substring(0, fragment);
         if (result.isEmpty()) {
             return "";
         }
+
+        String schemeCheck = result.toLowerCase(Locale.US);
+        if (schemeCheck.contains("://") && !schemeCheck.startsWith("http://")
+                && !schemeCheck.startsWith("https://")) return "";
 
         // The trailing slashes are removed first, so that an address that
         // was written as "…/get.php/" is recognised as well.
@@ -77,10 +89,18 @@ public final class XtreamCredentials {
             result = result.substring(0, result.length() - 1);
         }
 
-        if (!result.isEmpty() && !lower.startsWith("http://") && !lower.startsWith("https://")) {
+        if (!result.isEmpty() && !schemeCheck.startsWith("http://") && !schemeCheck.startsWith("https://")) {
             result = "http://" + result;
         }
 
+        try {
+            URI parsed = new URI(result);
+            if (parsed.getHost() == null || parsed.getUserInfo() != null
+                    || !("http".equalsIgnoreCase(parsed.getScheme())
+                    || "https".equalsIgnoreCase(parsed.getScheme()))) return "";
+        } catch (URISyntaxException e) {
+            return "";
+        }
         return result;
     }
 
@@ -107,6 +127,13 @@ public final class XtreamCredentials {
         if (!ext.startsWith(".")) {
             ext = "." + ext;
         }
-        return baseUrl + "/live/" + username + "/" + password + "/" + streamId + ext;
+        return baseUrl + "/live/" + encodeSegment(username) + "/" + encodeSegment(password) + "/" + encodeSegment(streamId) + ext;
+    }
+    private static String encodeSegment(String value) {
+        try {
+            return URLEncoder.encode(value, "UTF-8").replace("+", "%20");
+        } catch (UnsupportedEncodingException impossible) {
+            throw new AssertionError(impossible);
+        }
     }
 }
