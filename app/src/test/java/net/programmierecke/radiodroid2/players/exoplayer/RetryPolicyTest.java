@@ -60,4 +60,46 @@ class RetryPolicyTest {
 
         assertEquals(1000, policy.delayForAttempt(-1));
     }
+
+    @Test
+    void thePeriodicAttemptsStartWhenTheNormalAttemptsAreUsedUp() {
+        RetryPolicy policy = new RetryPolicy(5, 1000, 30_000);
+
+        assertFalse(policy.isPeriodicAttempt(0));
+        assertFalse(policy.isPeriodicAttempt(3));
+        assertTrue(policy.isPeriodicAttempt(4));
+        assertTrue(policy.isPeriodicAttempt(5));
+    }
+
+    @Test
+    void theDelayOfThePeriodicAttemptsGrowsAndIsBounded() {
+        RetryPolicy policy = new RetryPolicy(5, 1000, 30_000, 60_000, 900_000);
+
+        // The first periodic attempt waits a minute.
+        assertEquals(60_000, policy.delayForPeriodicAttempt(4));
+
+        // Every further attempt waits twice as long.
+        assertEquals(120_000, policy.delayForPeriodicAttempt(5));
+        assertEquals(240_000, policy.delayForPeriodicAttempt(6));
+
+        // The delay never grows beyond the maximum.
+        assertEquals(900_000, policy.delayForPeriodicAttempt(20));
+        assertEquals(900_000, policy.delayForPeriodicAttempt(1000));
+    }
+
+    @Test
+    void aHugePeriodicAttemptNumberDoesNotOverflowIntoANegativeDelay() {
+        RetryPolicy policy = new RetryPolicy(5, 1000, 30_000, 60_000, 900_000);
+
+        assertTrue(policy.delayForPeriodicAttempt(1000) >= 0);
+    }
+
+    @Test
+    void thePeriodicDelayIsNeverShorterThanTheMaximumOfTheNormalAttempts() {
+        RetryPolicy policy = new RetryPolicy(5, 1000, 30_000, 60_000, 900_000);
+
+        assertTrue(policy.getPeriodicDelayMillis() >= policy.getMaxPeriodicDelayMillis() / 16);
+        assertEquals(60_000, policy.getPeriodicDelayMillis());
+        assertEquals(900_000, policy.getMaxPeriodicDelayMillis());
+    }
 }

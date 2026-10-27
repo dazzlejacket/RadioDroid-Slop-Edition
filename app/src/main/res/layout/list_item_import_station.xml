@@ -50,8 +50,8 @@
             android:layout_height="wrap_content"
             android:ellipsize="middle"
             android:maxLines="1"
-            android:textColor="@color/textColorSecondary"
-            android:textSize="11sp" />
+            android:textColor="?attr/secondaryTextColor"
+            android:textSize="14sp" />
     </LinearLayout>
 
     <CheckBox

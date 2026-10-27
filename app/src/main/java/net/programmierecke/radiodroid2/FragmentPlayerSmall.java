@@ -66,6 +66,10 @@ public class FragmentPlayerSmall extends Fragment {
         // Inflate the layout for this fragment
         View view = inflater.inflate(R.layout.layout_player_small, container, false);
 
+        // The mini player becomes the header of the full player, so it can end
+        // up at the top of the screen. The system bars are kept off it.
+        FragmentPlayerFull.applySystemBarInsets(view);
+
         RadioDroidApp radioDroidApp = (RadioDroidApp) requireActivity().getApplication();
         mpdClient = radioDroidApp.getMpdClient();
 

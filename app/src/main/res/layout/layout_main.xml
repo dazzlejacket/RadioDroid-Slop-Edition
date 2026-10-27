@@ -25,7 +25,7 @@
                 android:id="@+id/app_bar_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="?attr/colorPrimary">
+                android:background="?attr/appBarBackgroundColor">
 
                 <com.google.android.material.appbar.CollapsingToolbarLayout
                     android:id="@+id/collapsible_toolbar"
@@ -43,7 +43,7 @@
                             android:id="@+id/my_awesome_toolbar"
                             android:layout_width="match_parent"
                             android:layout_height="?attr/actionBarSize"
-                            android:background="?attr/colorPrimary"
+                            android:background="?attr/appBarBackgroundColor"
                             android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
                             app:popupTheme="@style/ThemeOverlay.AppCompat.Light">
 
@@ -63,12 +63,12 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_gravity="bottom"
-                            android:background="?attr/colorPrimary"
+                            android:background="?attr/appBarBackgroundColor"
                             android:visibility="gone"
                             app:tabIndicatorColor="?attr/colorTabUnderline"
                             app:tabMode="scrollable"
-                            app:tabSelectedTextColor="@color/windowBackground"
-                            app:tabTextColor="@color/windowBackground" />
+                            app:tabSelectedTextColor="?attr/appBarTextColor"
+                            app:tabTextColor="?attr/appBarTextColor" />
                     </LinearLayout>
 
 

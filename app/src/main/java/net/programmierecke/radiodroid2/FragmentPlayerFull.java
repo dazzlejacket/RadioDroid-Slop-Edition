@@ -17,7 +17,6 @@ import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
 import android.view.animation.AnimationUtils;
 import android.widget.ImageButton;
 import android.widget.ImageView;
@@ -29,6 +28,9 @@ import androidx.annotation.Nullable;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.constraintlayout.widget.Group;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProviders;
@@ -40,6 +42,8 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager.widget.PagerAdapter;
 import androidx.viewpager.widget.ViewPager;
+
+import com.google.android.material.tabs.TabLayout;
 
 import net.programmierecke.radiodroid2.utils.ImageLoader;
 
@@ -194,11 +198,19 @@ public class FragmentPlayerFull extends Fragment {
 
         View view = inflater.inflate(R.layout.layout_player_full, container, false);
 
+        // The player is shown in a bottom sheet that can cover the app bar, so
+        // the system bars have to be kept off the player itself.
+        applySystemBarInsets(view);
+
         scrollViewContent = view.findViewById(R.id.scrollViewContent);
 
         pagerArtAndInfo = view.findViewById(R.id.pagerArtAndInfo);
         artAndInfoPagerAdapter = new ArtAndInfoPagerAdapter(requireContext(), pagerArtAndInfo);
         pagerArtAndInfo.setAdapter(artAndInfoPagerAdapter);
+
+        // The tabs of the pager are a TabLayout, so that they can scroll
+        // instead of being cut off when they do not fit on the screen.
+        bindTabsToPager(view.findViewById(R.id.tabLayoutArtAndInfo), pagerArtAndInfo);
 
         /* A hack to make horizontal ViewPager play nice with vertical ScrollView
          * Credits to https://stackoverflow.com/a/16224484/1741638
@@ -253,6 +265,8 @@ public class FragmentPlayerFull extends Fragment {
         historyAndRecordsPagerAdapter = new HistoryAndRecordsPagerAdapter(requireContext(), pagerHistoryAndRecordings);
         pagerHistoryAndRecordings.setAdapter(historyAndRecordsPagerAdapter);
 
+        bindTabsToPager(view.findViewById(R.id.tabLayoutHistoryAndRecordings), pagerHistoryAndRecordings);
+
         btnPlay = view.findViewById(R.id.buttonPlay);
         btnPrev = view.findViewById(R.id.buttonPrev);
         btnNext = view.findViewById(R.id.buttonNext);
@@ -296,21 +310,127 @@ public class FragmentPlayerFull extends Fragment {
 
         historyAndRecordsPagerAdapter.recyclerViewRecordings.addItemDecoration(dividerItemDecoration);
 
-        // The scrollable part of the player should have the height of its parent but
-        // we only can do this at the runtime.
-        ViewTreeObserver viewTreeObserver = pagerHistoryAndRecordings.getViewTreeObserver();
-        if (viewTreeObserver.isAlive()) {
-            viewTreeObserver.addOnGlobalLayoutListener(() -> {
-                ViewGroup.LayoutParams layoutParams = pagerHistoryAndRecordings.getLayoutParams();
-                final int newHeight = scrollViewContent.getHeight();
-                if (newHeight != layoutParams.height) {
-                    layoutParams.height = newHeight;
-                    pagerHistoryAndRecordings.setLayoutParams(layoutParams);
-                }
-            });
+        return view;
+    }
+
+    /**
+     * Binds a tab layout to a pager.
+     *
+     * <p>The tabs of the player are a Material TabLayout, so that they scroll
+     * instead of being cut off when they do not fit on the screen. The
+     * TabLayoutMediator of the Material library only works with the ViewPager2,
+     * and this player uses the older ViewPager, so the two are connected by
+     * hand. The titles of the tabs are the titles of the pages.</p>
+     *
+     * @param tabLayout the tabs
+     * @param viewPager the pager with the pages
+     */
+    private void bindTabsToPager(@NonNull TabLayout tabLayout, @NonNull ViewPager viewPager) {
+        final PagerAdapter adapter = viewPager.getAdapter();
+        if (adapter == null) {
+            return;
         }
 
-        return view;
+        for (int position = 0; position < adapter.getCount(); position++) {
+            TabLayout.Tab tab = tabLayout.newTab();
+            tab.setText(adapter.getPageTitle(position));
+            tabLayout.addTab(tab);
+        }
+
+        tabLayout.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
+            @Override
+            public void onTabSelected(TabLayout.Tab tab) {
+                final int position = tab.getPosition();
+                if (viewPager.getCurrentItem() != position) {
+                    viewPager.setCurrentItem(position, true);
+                }
+            }
+
+            @Override
+            public void onTabUnselected(TabLayout.Tab tab) {
+            }
+
+            @Override
+            public void onTabReselected(TabLayout.Tab tab) {
+            }
+        });
+
+        viewPager.addOnPageChangeListener(new ViewPager.SimpleOnPageChangeListener() {
+            @Override
+            public void onPageSelected(int position) {
+                final TabLayout.Tab tab = tabLayout.getTabAt(position);
+                if (tab != null && !tab.isSelected()) {
+                    tab.select();
+                }
+            }
+        });
+
+        // The pager can already show a page when the tabs are added.
+        final TabLayout.Tab currentTab = tabLayout.getTabAt(viewPager.getCurrentItem());
+        if (currentTab != null) {
+            currentTab.select();
+        }
+    }
+
+    /**
+     * Keeps the player clear of the system bars.
+     *
+     * <p>The player is shown in a bottom sheet that can cover the app bar, so
+     * the insets of the window have to be applied to the player itself and not
+     * to the window of the activity. The insets are not consumed, so the rest
+     * of the app keeps its own handling of them.</p>
+     *
+     * <p>Only the part of a system bar that really overlaps the player is
+     * added as padding. The player moves when the bottom sheet is opened and
+     * closed, so the padding is recalculated after every layout.</p>
+     *
+     * @param view the root view of the player
+     */
+    static void applySystemBarInsets(@NonNull final View view) {
+        ViewCompat.setOnApplyWindowInsetsListener(view, (v, windowInsets) -> {
+            updateSystemBarPadding(v);
+            return windowInsets;
+        });
+        view.addOnLayoutChangeListener((v, left, top, right, bottom,
+                oldLeft, oldTop, oldRight, oldBottom) -> updateSystemBarPadding(v));
+        ViewCompat.requestApplyInsets(view);
+    }
+
+    /**
+     * Adds the part of the system bars that overlaps the given view to the
+     * padding of the view, so that the content of the player is never hidden
+     * behind the status bar or behind the navigation bar.
+     *
+     * @param view the view that has to stay clear of the system bars
+     */
+    private static void updateSystemBarPadding(@NonNull View view) {
+        final WindowInsetsCompat windowInsets = ViewCompat.getRootWindowInsets(view);
+        if (windowInsets == null) {
+            return;
+        }
+
+        final Insets systemBars = windowInsets.getInsets(
+                WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+
+        final int[] location = new int[2];
+        view.getLocationInWindow(location);
+        final int viewTop = location[1];
+        final int viewBottom = viewTop + view.getHeight();
+        final int windowHeight = view.getRootView().getHeight();
+
+        int paddingTop = 0;
+        int paddingBottom = 0;
+        if (viewTop < windowHeight && viewBottom > 0) {
+            // Only the part of the view that is on the screen is padded.
+            final int visibleTop = Math.max(viewTop, 0);
+            final int visibleBottom = Math.min(viewBottom, windowHeight);
+            paddingTop = Math.max(0, systemBars.top - visibleTop);
+            paddingBottom = Math.max(0, visibleBottom - (windowHeight - systemBars.bottom));
+        }
+
+        if (view.getPaddingTop() != paddingTop || view.getPaddingBottom() != paddingBottom) {
+            view.setPadding(view.getPaddingLeft(), paddingTop, view.getPaddingRight(), paddingBottom);
+        }
     }
 
     public void init() {

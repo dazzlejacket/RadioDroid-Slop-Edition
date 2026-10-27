@@ -17,7 +17,8 @@
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="@string/folders_expand"
         android:padding="8dp"
-        app:srcCompat="@drawable/ic_expand_more_black_24dp" />
+        app:srcCompat="@drawable/ic_expand_more_black_24dp"
+        app:tint="?attr/iconsInItemBackgroundColor" />
 
     <ImageView
         android:id="@+id/imageViewFolder"

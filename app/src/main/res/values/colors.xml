@@ -4,12 +4,24 @@
     <color name="windowBackgroundDark">#2c2c2e</color>
     <color name="colorPrimary">#125688</color>
     <color name="colorPrimaryDark">#232325</color>
+    <!--
+      The accent of the app when the app is dark. It is the blue of the light
+      theme, but a lighter one: the dark theme uses it for the text and the
+      outlines of the buttons and for the switches, and a dark blue would not
+      be readable on a dark background.
+    -->
     <color name="colorPrimaryOnDark">#5aaae0</color>
     <color name="textColorPrimary">#FFFFFF</color>
     <color name="navigationBarColor">#000000</color>
     <color name="colorAccent">#1d6293</color>
     <color name="colorAccentDark">#1d6293</color>
     <color name="colorTabUnderline">#e0347f</color>
+    <!--
+      The underline of the tabs of the player in the dark theme. It is the
+      light blue of the dark theme and not the dark blue of the light theme,
+      because a dark blue is not visible on the dark background of the
+      player.
+    -->
     <color name="colorTabUnderlineDark">@color/colorPrimaryOnDark</color>
     <color name="colorStationSwipeBackground">#ff4081</color>
 
@@ -19,6 +31,37 @@
     <color name="colorPlayerShadowDark">#000000</color>
 
     <color name="textColorSecondary">#777</color>
+
+    <!--
+      The colour of the second line of a row: the tags of a station, the
+      distance of a station of the "near me" list and the address of a
+      station of the import list. The dark theme needs a much lighter grey
+      than the light one: the grey of the light theme has a contrast of
+      3.3:1 on the dark background of the app and is not readable.
+    -->
+    <color name="secondaryTextColor">#757575</color>
+    <color name="secondaryTextColorDark">#c0c0c1</color>
+
+    <!-- The lines that separate the parts of the details of a station. -->
+    <color name="separatorColor">#dcdcdc</color>
+    <color name="separatorColorDark">#7a7a7d</color>
+
+    <!--
+      The background of a row of the station list that marks a station that
+      was deleted on the server. The bright red of the light theme would
+      carry the white text of the dark theme badly.
+    -->
+    <color name="stationStatusDeletedBackgroundColor">#ff0000</color>
+    <color name="stationStatusDeletedBackgroundColorDark">#8b0000</color>
+
+    <!--
+      The background of a row of the station list that marks a station that
+      does not work. The bright yellow of the light theme would carry the
+      white text of the dark theme badly.
+    -->
+    <color name="stationStatusBrokenBackgroundColor">#ffff00</color>
+    <color name="stationStatusBrokenBackgroundColorDark">#4d4d00</color>
+
     <color name="tagBackgroundColor">#E0E0E0</color>
     <color name="tagBackgroundColorDark">#212121</color>
 
@@ -38,6 +81,7 @@
     <color name="iconsInItemBackgroundColor">@android:color/black</color>
     <color name="iconsInItemBackgroundColorDark">@android:color/white</color>
 
+    <!-- The bar that shows the selection of the folders screen. -->
     <color name="folderSelectionBackgroundColor">#f0f0f0</color>
     <color name="folderSelectionBackgroundColorDark">#3a3a3c</color>
 

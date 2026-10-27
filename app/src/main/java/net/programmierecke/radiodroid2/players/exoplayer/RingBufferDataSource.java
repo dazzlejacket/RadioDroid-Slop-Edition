@@ -153,11 +153,28 @@ public class RingBufferDataSource implements DataSource {
                         n = delegate.read(tmp, 0, tmp.length);
                     } catch (IOException e) {
                         if (!closed) {
-                            readerError = e;
+                            recordReaderError(e);
+                        }
+                        break;
+                    } catch (RuntimeException e) {
+                        // A runtime exception of the data source would kill this
+                        // thread without a word. The reader of the stream would
+                        // then wait for bytes that never come.
+                        if (!closed) {
+                            recordReaderError(new IOException("The reader of the live stream failed.", e));
                         }
                         break;
                     }
-                    if (n == C.RESULT_END_OF_INPUT || n < 0) {
+                    if (LiveStreamEnd.isFailure(n)) {
+                        // A live stream has no end. The end of the data means
+                        // that the server, a proxy or the network closed the
+                        // connection. That is a failure and not the normal end
+                        // of a stream, so it is reported as one. Without it the
+                        // player would wait for bytes that never come and the
+                        // radio would stay silent for ever.
+                        if (!closed) {
+                            recordReaderError(LiveStreamEnd.failure());
+                        }
                         break;
                     }
                     if (n > 0) {
@@ -183,6 +200,24 @@ public class RingBufferDataSource implements DataSource {
         }, "RadioRingBufferReader");
         readerThread.setDaemon(true);
         readerThread.start();
+    }
+
+    /**
+     * Remembers why the reader of the stream stopped and wakes up everybody
+     * that waits for data.
+     *
+     * <p>The error is written while the lock is held, so that a reader that
+     * waits for data sees it and does not wait for bytes that will never
+     * arrive.</p>
+     */
+    private void recordReaderError(IOException error) {
+        synchronized (lock) {
+            if (readerError == null) {
+                readerError = error;
+            }
+            lock.notifyAll();
+        }
+        AppLog.w(TAG, "The reader of the live stream stopped: " + error.getMessage());
     }
 
     @Override

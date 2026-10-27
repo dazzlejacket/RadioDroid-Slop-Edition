@@ -26,8 +26,8 @@ import java.util.List;
  *
  * <p>The full text index is a virtual table, and the rules of SQLite for
  * virtual tables are not the rules of a normal table: a virtual table cannot
- * be indexed, and a statement that is valid for one table can be rejected
- * for the next one. The stubs of the android.jar cannot show that, so the
+ * be indexed, and a statement that is valid for one table can be rejected for
+ * the next one. The stubs of the android.jar cannot show that, so the
  * statements are run against a real SQLite here.</p>
  *
  * <p>The statements are not written out in the test - they are the ones that

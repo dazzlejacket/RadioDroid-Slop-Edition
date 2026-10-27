@@ -24,17 +24,36 @@ class ReconnectControllerTest {
     }
 
     @Test
-    void thePlaybackGivesUpWhenTheAttemptsAreUsedUp() {
+    void theStreamIsTriedAgainPeriodicallyWhenTheAttemptsAreUsedUp() {
         ReconnectController controller = new ReconnectController(new RetryPolicy(3, 1000, 30_000));
 
         controller.onStreamFailure(true);
         controller.onStreamFailure(true);
 
-        assertEquals(ReconnectController.Decision.GIVE_UP, controller.onStreamFailure(true));
+        // The normal attempts are used up, but the stream is not abandoned.
+        assertEquals(ReconnectController.Decision.RETRY_PERIODIC, controller.onStreamFailure(true));
+        assertTrue(controller.isInPeriodicPhase());
     }
 
     @Test
-    void theDelayGrowsWithEveryAttempt() {
+    void thePeriodicDelayGrowsSoThatTheServerIsNotHampered() {
+        ReconnectController controller = new ReconnectController(new RetryPolicy(3, 1000, 30_000));
+
+        controller.onStreamFailure(true);
+        controller.onStreamFailure(true);
+
+        controller.onStreamFailure(true);
+        assertEquals(60_000, controller.getDelayMillis());
+
+        controller.onStreamFailure(true);
+        assertEquals(120_000, controller.getDelayMillis());
+
+        controller.onStreamFailure(true);
+        assertEquals(240_000, controller.getDelayMillis());
+    }
+
+    @Test
+    void theDelayOfTheNormalAttemptsGrowsWithEveryAttempt() {
         ReconnectController controller = new ReconnectController(new RetryPolicy(5, 1000, 30_000));
 
         controller.onStreamFailure(true);
@@ -73,7 +92,7 @@ class ReconnectControllerTest {
         assertEquals(0, controller.getAttempt());
         assertEquals(ReconnectController.Decision.RECONNECT, controller.onStreamFailure(true));
         assertEquals(ReconnectController.Decision.RECONNECT, controller.onStreamFailure(true));
-        assertEquals(ReconnectController.Decision.GIVE_UP, controller.onStreamFailure(true));
+        assertEquals(ReconnectController.Decision.RETRY_PERIODIC, controller.onStreamFailure(true));
     }
 
     @Test
@@ -110,11 +129,37 @@ class ReconnectControllerTest {
         ReconnectController controller = new ReconnectController(new RetryPolicy(2, 1000, 30_000));
 
         controller.onStreamFailure(true);
-        assertEquals(ReconnectController.Decision.GIVE_UP, controller.onStreamFailure(true));
+        assertEquals(ReconnectController.Decision.RETRY_PERIODIC, controller.onStreamFailure(true));
 
         controller.onManualReconnectRequested();
 
         assertEquals(ReconnectController.Decision.RECONNECT, controller.onStreamFailure(true));
+    }
+
+    @Test
+    void aFailureIsIgnoredAfterTheUserStoppedInThePeriodicPhase() {
+        ReconnectController controller = new ReconnectController(new RetryPolicy(2, 1000, 30_000));
+
+        controller.onStreamFailure(true);
+        controller.onStreamFailure(true);
+        assertEquals(ReconnectController.Decision.RETRY_PERIODIC, controller.onStreamFailure(true));
+
+        // The user stopped the playback, so nothing may be opened again.
+        controller.onUserStopped();
+
+        assertEquals(ReconnectController.Decision.IGNORE, controller.onStreamFailure(true));
+    }
+
+    @Test
+    void aFailureIsIgnoredAfterTheUserPausedInThePeriodicPhase() {
+        ReconnectController controller = new ReconnectController(new RetryPolicy(2, 1000, 30_000));
+
+        controller.onStreamFailure(true);
+        controller.onStreamFailure(true);
+
+        controller.onUserPaused();
+
+        assertEquals(ReconnectController.Decision.IGNORE, controller.onStreamFailure(true));
     }
 
     @Test

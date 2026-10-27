@@ -146,7 +146,7 @@ class StationQueryBuilderTest {
     /**
      * The words of a search term are joined by a space and not by the word
      * "AND": FTS4 has no AND operator, the word "AND" would be searched for
-     * like any other word and a search for two words would never find
+     * like any other word and a search with two words would never find
      * anything.
      */
     @Test

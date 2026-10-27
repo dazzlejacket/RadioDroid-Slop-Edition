@@ -31,6 +31,7 @@ import android.view.ViewGroup;
 import android.view.ViewStub;
 import android.widget.*;
 
+import com.google.android.material.color.MaterialColors;
 import com.mikepenz.iconics.IconicsDrawable;
 import com.mikepenz.iconics.IconicsSize;
 import com.mikepenz.iconics.typeface.library.community.material.CommunityMaterial;
@@ -270,10 +271,12 @@ public class ItemAdapterStation
         boolean useCircularIcons = Utils.useCircularIcons(getContext());
         if (station.DeletedOnServer){
             // set to red
-            holder.itemView.setBackgroundColor(0xFFFF0000);
+            holder.itemView.setBackgroundColor(MaterialColors.getColor(holder.itemView,
+                    R.attr.stationStatusDeletedBackgroundColor));
         }else if (!station.Working){
             // set to yellow
-            holder.itemView.setBackgroundColor(0xFFFFFF00);
+            holder.itemView.setBackgroundColor(MaterialColors.getColor(holder.itemView,
+                    R.attr.stationStatusBrokenBackgroundColor));
         }else{
             // set to transparent
             holder.itemView.setBackgroundColor(0x00000000);

@@ -49,6 +49,6 @@
             android:ellipsize="end"
             android:lines="1"
             android:textAppearance="@style/TextAppearance.AppCompat.Body1"
-            android:textColor="@color/textColorSecondary" />
+            android:textColor="?attr/secondaryTextColor" />
     </LinearLayout>
 </LinearLayout>

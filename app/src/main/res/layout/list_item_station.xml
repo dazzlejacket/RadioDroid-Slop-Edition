@@ -100,7 +100,7 @@
                     android:ellipsize="end"
                     android:lines="1"
                     android:scrollbars="none"
-                    android:textColor="@color/textColorSecondary"
+                    android:textColor="?attr/secondaryTextColor"
                     android:textAppearance="@style/TextAppearance.AppCompat.Body1" />
 
         </LinearLayout>

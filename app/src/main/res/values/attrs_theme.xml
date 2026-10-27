@@ -14,12 +14,23 @@
 
     <attr name="iconsInItemBackgroundColor" format="reference" />
 
+    <!--
+      The background of the bar that shows how many stations of a folder are
+      selected. It is an attribute of the app and not one of the library,
+      because the library has no bar of its own.
+    -->
     <attr name="folderSelectionBackgroundColor" format="reference" />
 
     <attr name="swipeDeleteIconColor" format="reference" />
     <attr name="swipeDeleteBackgroundColor" format="reference" />
 
     <attr name="colorAccentMy" format="reference" />
+
+    <!--
+      The colour of the bar at the top of the app. It is not the accent of
+      the app: the bar carries light text in both themes, so it needs a dark
+      background of its own in the dark theme.
+    -->
     <attr name="appBarBackgroundColor" format="reference" />
 
     <!-- The colour of the text that stands on the bar at the top. -->
@@ -32,4 +43,28 @@
       one of the library, because the colour of the library does not know
       enough about the two themes of the app.
     -->
+    <attr name="secondaryTextColor" format="reference" />
+
+    <!--
+      The colour of the thin lines that separate the parts of the details of
+      a station. A fixed light grey is far too bright on the dark background
+      of the app.
+    -->
+    <attr name="separatorColor" format="reference" />
+
+    <!--
+      The background of a row of the station list that marks a station that
+      was deleted on the server. The bright red of the light theme would
+      carry white text of the dark theme badly, so the dark theme has a dark
+      red of its own.
+    -->
+    <attr name="stationStatusDeletedBackgroundColor" format="reference" />
+
+    <!--
+      The background of a row of the station list that marks a station that
+      does not work. The bright yellow of the light theme would carry white
+      text of the dark theme badly, so the dark theme has a dark yellow of
+      its own.
+    -->
+    <attr name="stationStatusBrokenBackgroundColor" format="reference" />
 </resources>

@@ -11,10 +11,17 @@
     app:behavior_peekHeight="?android:attr/actionBarSize"
     app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior">
 
+    <!--
+      The header of the sheet is the small player. When the sheet is open,
+      the header is at the top of the screen and the status bar covers it.
+      The small player moves its content down by the height of the status
+      bar, so the header has to grow with it.
+    -->
     <FrameLayout
         android:id="@+id/fragment_player_small"
         android:layout_width="match_parent"
-        android:layout_height="?android:attr/actionBarSize"
+        android:layout_height="wrap_content"
+        android:minHeight="?android:attr/actionBarSize"
         android:tag="1" />
 
     <FrameLayout

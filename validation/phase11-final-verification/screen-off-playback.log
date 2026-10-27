@@ -1,0 +1,26 @@
+=== the last station is played again with the media button ===
+    the session: state=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=178996671, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131229577, mExtras=null], active item id=-1, error=null}
+    the track: 118    yes  28000    1705      91 A  0x000 00000001 00000003  44100  3   1  2   -50     0     0     0  0009EF19  22050   22050 A         0        0      false        false  614.02 t
+
+=== the screen is switched off ===
+    mWakefulness=Dozing
+
+=== waiting 60 s ===
+    the session: state=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=178996671, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131229577, mExtras=null], active item id=-1, error=null}
+    the track: 118    yes  28000    1705      91 A  0x000 00000001 00000003  44100  3   1  2   -50     0     0     0  00354240  22050   22050 A         0        0      false        false  614.24 t
+    the frames written by the server: 651033 -> 3490368
+    the errors of the player: 0
+
+=== the screen is switched on again ===
+
+PASS: the stream went on while the screen was off: the audio server wrote 2839335 frames more, the track stayed active, there were no underruns, the session stayed PLAYING and there was no error.
+
+Device: moto g power 5G (2024), Android 15 (SDK 35), 1080x2400, serial ZD222N4S4K.
+Station: Grateful Dead (XM channel), the stream was read from the network.
+Command: python scripts/check-screen-off.py
+
+The report of the buffer of the stream stands on the main thread of the app
+("D/RadioPlayer: buffered N ms."), and the main thread of the app is idle
+while the device is dozing. The frames that the audio server has written are
+counted instead, because they show that the data of the stream reaches the
+speaker.

@@ -81,6 +81,14 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
     // stream is opened again then.
     private static final int STREAM_READ_TIMEOUT_SECONDS = 15;
 
+    // How long the player may wait for data before the stream is opened
+    // again. A player that buffers is waiting for data, and that is normal
+    // while a station starts. But a player that waits for ever gets no data,
+    // because the connection is gone, and then the radio would be silent
+    // without a word. The time is generous, so that a slow station is not
+    // taken for a broken one.
+    private static final long STUCK_BUFFERING_TIMEOUT_MS = 60_000L;
+
     private ExoPlayer player;
     private PlayListener stateListener;
 
@@ -130,6 +138,10 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
     // The pending automatic reconnect, if any.
     private Runnable pendingReconnect;
 
+    // Whether the user was already told that the stream is broken and that
+    // the app keeps trying. The message is shown only once per stream.
+    private boolean periodicRecoveryReported = false;
+
     // Keeps the bytes of the pre recording and the bytes of the live stream
     // in the right order in the recorded file.
     private final Object recordingLock = new Object();
@@ -173,6 +185,7 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
 
         // A new stream starts with a full attempt budget.
         reconnectController.onPlaybackStarted();
+        periodicRecoveryReported = false;
         stallDetector.onStreamStarted(System.currentTimeMillis());
 
         stateListener.onStateChanged(PlayState.PrePlaying);
@@ -827,9 +840,10 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
     /**
      * Starts the periodic check for a stream that stopped delivering audio.
      *
-     * <p>The check runs on the player thread and only looks at a player that
-     * believes it is playing. A player that is buffering or that the user
-     * paused is never reported as stalled.</p>
+     * <p>The check runs on the player thread. It looks at a player that
+     * believes it is playing, and at a player that waits for data for so
+     * long that it will never get any. A player that the user paused is
+     * never reported.</p>
      */
     private void startStallWatchdog() {
         stopStallWatchdog();
@@ -867,8 +881,12 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
         }
 
         // Only a player that believes it is playing can stall. A buffering
-        // player is waiting for data, which is not a stall.
+        // player is waiting for data, which is not a stall - unless it waits
+        // for ever, which is handled by the check below.
         if (player.getPlaybackState() != Player.STATE_READY || !player.getPlayWhenReady()) {
+            if (checkForStuckBuffering()) {
+                return;
+            }
             stallDetector.onPlaybackResumed(System.currentTimeMillis());
             return;
         }
@@ -888,6 +906,49 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
         stallDetector.onStreamStarted(now);
 
         recoverFromFailure();
+    }
+
+    /**
+     * Whether the player waits for data for so long that the stream has to
+     * be opened again.
+     *
+     * <p>A player that buffers is waiting for data, and that is not a stall.
+     * But a player that waits for data for ever gets no data, because the
+     * connection to the station is gone. Such a player has to be rescued,
+     * otherwise the radio stays silent and the user does not learn why.</p>
+     *
+     * @return true when the recovery was started.
+     */
+    private boolean checkForStuckBuffering() {
+        if (player.getPlaybackState() != Player.STATE_BUFFERING || !player.getPlayWhenReady()) {
+            return false;
+        }
+
+        long now = System.currentTimeMillis();
+        if (bufferingStartedAt <= 0) {
+            bufferingStartedAt = now;
+            return false;
+        }
+
+        long waiting = now - bufferingStartedAt;
+        if (waiting < STUCK_BUFFERING_TIMEOUT_MS) {
+            return false;
+        }
+
+        AppLog.w(TAG, "The player waits " + waiting + " ms for data of the stream. Opening it again.");
+
+        // The clock starts again, so that the recovery is not reported over
+        // and over while it is running. The recovery itself is protected by
+        // the reconnect controller, which ignores a failure while another
+        // recovery is already running.
+        bufferingStartedAt = 0;
+
+        // The detector forgets the silence, so the recovery is not reported
+        // again and again while the recovery itself is running.
+        stallDetector.onStreamStarted(now);
+
+        recoverFromFailure();
+        return true;
     }
 
     /**
@@ -937,10 +998,15 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
                 // The user paused or stopped, so the failure is expected.
                 AppLog.i(TAG, "The stream failed, but the user stopped the playback. Not recovering.");
                 break;
-            case GIVE_UP:
-                AppLog.w(TAG, "The stream failed and the attempts are used up. Giving up.");
-                stop();
-                stateListener.onPlayerError(R.string.error_play_stream);
+            case RETRY_PERIODIC:
+                // The normal attempts are used up. The stream is not
+                // abandoned: it is tried again later, so that a station that
+                // comes back is picked up again. The user is told about it
+                // once, so that a station that stays down does not fill the
+                // screen with messages.
+                AppLog.w(TAG, "The stream failed and the attempts are used up. Trying again later.");
+                reportPeriodicRecovery();
+                scheduleReconnect(reconnectController.getDelayMillis());
                 break;
             case WAIT_FOR_NETWORK:
                 AppLog.i(TAG, "The stream failed and there is no network. Waiting for the network.");
@@ -955,6 +1021,27 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
         }
     }
 
+    /**
+     * Tells the user that the stream is broken and that the app keeps
+     * trying.
+     *
+     * <p>The message is shown once per stream, so that a station that stays
+     * down does not fill the screen with messages.</p>
+     */
+    private void reportPeriodicRecovery() {
+        if (periodicRecoveryReported) {
+            return;
+        }
+        periodicRecoveryReported = true;
+        stateListener.onPlayerWarning(R.string.warning_reconnecting_later);
+    }
+
+    /**
+     * Tells the user that the stream is opened again.
+     *
+     * <p>The message is shown once per recovery, so a stream that stays
+     * broken does not fill the screen with toasts.</p>
+     */
     private void reportReconnecting() {
         if (reconnectController.getAttempt() != 1) {
             return;
@@ -973,8 +1060,13 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
         cancelReconnect();
 
         final long delay = Math.max(0, delayMillis);
-        AppLog.i(TAG, "Reconnecting in " + delay + " ms (attempt "
-                + reconnectController.getAttempt() + " of " + reconnectController.getMaxAttempts() + ").");
+        if (reconnectController.isInPeriodicPhase()) {
+            AppLog.i(TAG, "Trying again in " + delay + " ms (attempt "
+                    + reconnectController.getAttempt() + ").");
+        } else {
+            AppLog.i(TAG, "Reconnecting in " + delay + " ms (attempt "
+                    + reconnectController.getAttempt() + " of " + reconnectController.getMaxAttempts() + ").");
+        }
 
         pendingReconnect = new Runnable() {
             @Override

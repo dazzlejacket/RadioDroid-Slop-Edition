@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_checked="true" android:color="@color/menuTextColorSelected" />
-    <!-- Default State -->
-    <item android:color="@color/textColorSecondary" />
+    <!--
+      Default State. The grey of the light theme is too dark for the dark
+      theme, so the colour of the theme is used instead of a fixed one.
+    -->
+    <item android:color="?attr/secondaryTextColor" />
 </selector>

@@ -26,6 +26,13 @@ public final class ReconnectController {
         /** Open the stream again after {@link #getDelayMillis()}. */
         RECONNECT,
         /**
+         * The normal attempts are used up. The stream is not abandoned, but
+         * it is tried again only after a long delay, so that a station which
+         * comes back is picked up again and the server of the station is not
+         * hammered.
+         */
+        RETRY_PERIODIC,
+        /**
          * There is no network, so the attempt waits for the network to come
          * back. The attempt budget is not touched by such a failure.
          */
@@ -34,9 +41,7 @@ public final class ReconnectController {
          * The user paused or stopped the playback, so the failure is not
          * ours to fix.
          */
-        IGNORE,
-        /** The attempts are used up and the playback has to give up. */
-        GIVE_UP
+        IGNORE
     }
 
     private RetryPolicy policy;
@@ -124,7 +129,14 @@ public final class ReconnectController {
 
         int failedAttempt = attempt;
         attempt++;
-        return policy.shouldRetry(failedAttempt) ? Decision.RECONNECT : Decision.GIVE_UP;
+        if (policy.shouldRetry(failedAttempt)) {
+            return Decision.RECONNECT;
+        }
+        // The normal attempts are used up. The stream is not abandoned: it is
+        // tried again later, with a delay that grows, so that a station that
+        // comes back is picked up again and the server of the station is not
+        // hammered.
+        return Decision.RETRY_PERIODIC;
     }
 
     /**
@@ -137,7 +149,19 @@ public final class ReconnectController {
         if (attempt <= 0) {
             return 0;
         }
-        return policy.delayForAttempt(attempt - 1);
+        int index = attempt - 1;
+        if (policy.isPeriodicAttempt(index)) {
+            return policy.delayForPeriodicAttempt(index);
+        }
+        return policy.delayForAttempt(index);
+    }
+
+    /**
+     * Whether the normal attempts are used up and the stream is only tried
+     * again after a long delay.
+     */
+    public boolean isInPeriodicPhase() {
+        return attempt > 0 && policy.isPeriodicAttempt(attempt - 1);
     }
 
     /** The number of attempts that were made since the stream started. */

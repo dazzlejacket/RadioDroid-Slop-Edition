@@ -3,6 +3,12 @@
     <!-- The playback is recovering from a broken stream. -->
     <string name="warning_reconnecting">The stream was interrupted. Reconnecting…</string>
 
+    <!--
+      The normal attempts to open the stream are used up. The app keeps
+      trying, but only once in a while, so the server of the station is not
+      hammered.
+    -->
+    <string name="warning_reconnecting_later">The station does not answer. Trying again later…</string>
 
     <!-- The longest wait between two attempts to open a broken stream. -->
     <string name="settings_retry_max_delay">Longest reconnection delay</string>

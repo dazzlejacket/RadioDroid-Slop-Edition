@@ -19,6 +19,7 @@
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
         <item name="colorAccent">@color/colorAccent</item>
+        <item name="colorOnPrimary">@android:color/white</item>
         <item name="appBarBackgroundColor">@color/colorPrimary</item>
         <item name="appBarTextColor">@android:color/white</item>
 
@@ -45,6 +46,10 @@
         <item name="iconsInItemBackgroundColor">@color/iconsInItemBackgroundColor</item>
         <item name="folderSelectionBackgroundColor">@color/folderSelectionBackgroundColor</item>
 
+        <item name="secondaryTextColor">@color/secondaryTextColor</item>
+        <item name="separatorColor">@color/separatorColor</item>
+        <item name="stationStatusDeletedBackgroundColor">@color/stationStatusDeletedBackgroundColor</item>
+        <item name="stationStatusBrokenBackgroundColor">@color/stationStatusBrokenBackgroundColor</item>
 
         <item name="met_baseColor">?android:textColorPrimary</item>
         <item name="met_textColorHint">?android:textColorHint</item>
@@ -66,8 +71,16 @@
         <item name="bottomSheetDialogTheme">@style/BottomSheetDialogTheme.Dark</item>
         <item name="android:windowBackground">@color/windowBackgroundDark</item>
         <item name="android:statusBarColor">@color/colorPrimaryDark</item>
-        <item name="colorPrimary">@color/colorPrimaryDark</item>
+        <item name="colorPrimary">@color/colorPrimaryOnDark</item>
         <item name="colorPrimaryDark">@color/colorPrimary</item>
+        <item name="colorAccent">@color/colorPrimaryOnDark</item>
+        <!--
+            The accent of the dark theme is a light blue: the buttons, the
+            switches and the boxes of the settings use it for their text and
+            their outlines, and a dark colour would not be readable on the
+            dark background of the app.
+        -->
+        <item name="colorOnPrimary">@color/colorPrimaryDark</item>
         <item name="appBarBackgroundColor">@color/colorPrimaryDark</item>
         <item name="appBarTextColor">@android:color/white</item>
 
@@ -95,15 +108,19 @@
         <item name="iconsInItemBackgroundColor">@color/iconsInItemBackgroundColorDark</item>
         <item name="folderSelectionBackgroundColor">@color/folderSelectionBackgroundColorDark</item>
 
+        <item name="secondaryTextColor">@color/secondaryTextColorDark</item>
+        <item name="separatorColor">@color/separatorColorDark</item>
+        <item name="stationStatusDeletedBackgroundColor">@color/stationStatusDeletedBackgroundColorDark</item>
+        <item name="stationStatusBrokenBackgroundColor">@color/stationStatusBrokenBackgroundColorDark</item>
 
         <item name="met_baseColor">?android:textColorPrimary</item>
         <item name="met_textColorHint">?android:textColorHint</item>
-        <item name="met_primaryColor">?android:colorPrimaryDark</item>
+        <item name="met_primaryColor">@color/colorPrimaryOnDark</item>
 
         <item name="snackbarButtonStyle">@style/SnackBarButtonDark</item>
 
         <!-- workaround for lower API -->
-        <item name="colorAccentMy">@color/colorAccentDark</item>
+        <item name="colorAccentMy">@color/colorPrimaryOnDark</item>
 
         <item name="viewInflaterClass">androidx.appcompat.app.AppCompatViewInflater</item>
     </style>

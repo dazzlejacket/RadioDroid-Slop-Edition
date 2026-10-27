@@ -3,7 +3,8 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="?android:attr/actionBarSize"
+    android:layout_height="wrap_content"
+    android:minHeight="?android:attr/actionBarSize"
     android:background="?attr/colorPlayerBackground"
     android:clickable="true"
     android:focusable="true">
@@ -68,7 +69,7 @@
         android:ellipsize="end"
         android:gravity="top"
         android:singleLine="true"
-        android:textColor="@color/textColorSecondary"
+        android:textColor="?attr/secondaryTextColor"
         android:textSize="12sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@id/barrierEndButtons"
