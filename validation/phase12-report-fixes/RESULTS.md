@@ -31,7 +31,8 @@ Two things came out of that:
 * A logo that is wider than it is high **lost its sides**. The logos of the
   stations of the test list ("Les Tubes Franco", "Latidos", "Mannheim
   Steamroller", "Hip-Hop Chronicles") were cut in half. The picture of the
-  screen `screens/01-list-logos-light.png` shows the difference: the logos are
+  screen of the history, where the stations stand in a list
+  (`screens/01-list-logos-light.png`), shows the difference: the logos are
   whole now.
 * A logo that is **white** became a white square. The mini player is white in
   the light theme, so the logo disappeared into it and the mini player looked
@@ -63,7 +64,7 @@ the station in the mini player on its tile.
 
 | Question | Result |
 |---|---|
-| Is the whole logo shown in the list of the stations? | **PASS** (`screens/01-list-logos-light.png`, `screens/06-list-logos-dark.png`) |
+| Is the whole logo shown in the list of the stations? | **PASS** — checked on the device with the list of the history (`screens/01-list-logos-light.png`, `screens/06-list-logos-dark.png`); the lists of the near-me and of the import use the same rule and are covered by the unit test |
 | Can a logo that is white be seen in the mini player? | **PASS** — the logo stands on a tile in both themes |
 | Do the rows of the list still have the same height? | **PASS** — the logo has a height of its own |
 
