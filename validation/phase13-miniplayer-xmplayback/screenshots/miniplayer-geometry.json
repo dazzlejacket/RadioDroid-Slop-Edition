@@ -1,0 +1,365 @@
+[
+  {
+    "screen": "light/Stations",
+    "sheet": [
+      0,
+      2060,
+      1080,
+      2200
+    ],
+    "sheet_height": 140,
+    "nav": [
+      0,
+      2200,
+      1080,
+      2400
+    ],
+    "sits_on_the_navigation": true,
+    "logo": [
+      10,
+      2085,
+      100,
+      2175
+    ],
+    "logo_height": 90,
+    "logo_fully_visible": true,
+    "station": [
+      120,
+      2110,
+      970,
+      2151
+    ],
+    "problems": [],
+    "ok": true
+  },
+  {
+    "screen": "light/Favorites",
+    "sheet": [
+      0,
+      2060,
+      1080,
+      2200
+    ],
+    "sheet_height": 140,
+    "nav": [
+      0,
+      2200,
+      1080,
+      2400
+    ],
+    "sits_on_the_navigation": true,
+    "logo": [
+      10,
+      2085,
+      100,
+      2175
+    ],
+    "logo_height": 90,
+    "logo_fully_visible": true,
+    "station": [
+      120,
+      2110,
+      970,
+      2151
+    ],
+    "problems": [],
+    "ok": true
+  },
+  {
+    "screen": "light/History",
+    "sheet": [
+      0,
+      2060,
+      1080,
+      2200
+    ],
+    "sheet_height": 140,
+    "nav": [
+      0,
+      2200,
+      1080,
+      2400
+    ],
+    "sits_on_the_navigation": true,
+    "logo": [
+      10,
+      2085,
+      100,
+      2175
+    ],
+    "logo_height": 90,
+    "logo_fully_visible": true,
+    "station": [
+      120,
+      2110,
+      970,
+      2151
+    ],
+    "problems": [],
+    "ok": true
+  },
+  {
+    "screen": "light/Alarms",
+    "sheet": [
+      0,
+      2060,
+      1080,
+      2200
+    ],
+    "sheet_height": 140,
+    "nav": [
+      0,
+      2200,
+      1080,
+      2400
+    ],
+    "sits_on_the_navigation": true,
+    "logo": [
+      10,
+      2085,
+      100,
+      2175
+    ],
+    "logo_height": 90,
+    "logo_fully_visible": true,
+    "station": [
+      120,
+      2110,
+      970,
+      2151
+    ],
+    "problems": [],
+    "ok": true
+  },
+  {
+    "screen": "light/Settings",
+    "sheet": [
+      0,
+      2060,
+      1080,
+      2200
+    ],
+    "sheet_height": 140,
+    "nav": [
+      0,
+      2200,
+      1080,
+      2400
+    ],
+    "sits_on_the_navigation": true,
+    "logo": [
+      10,
+      2085,
+      100,
+      2175
+    ],
+    "logo_height": 90,
+    "logo_fully_visible": true,
+    "station": [
+      120,
+      2110,
+      970,
+      2151
+    ],
+    "problems": [],
+    "ok": true
+  },
+  {
+    "screen": "dark/Stations",
+    "sheet": [
+      0,
+      2060,
+      1080,
+      2200
+    ],
+    "sheet_height": 140,
+    "nav": [
+      0,
+      2200,
+      1080,
+      2400
+    ],
+    "sits_on_the_navigation": true,
+    "logo": [
+      10,
+      2085,
+      100,
+      2175
+    ],
+    "logo_height": 90,
+    "logo_fully_visible": true,
+    "station": [
+      120,
+      2110,
+      970,
+      2151
+    ],
+    "problems": [],
+    "ok": true
+  },
+  {
+    "screen": "dark/Favorites",
+    "sheet": [
+      0,
+      2060,
+      1080,
+      2200
+    ],
+    "sheet_height": 140,
+    "nav": [
+      0,
+      2200,
+      1080,
+      2400
+    ],
+    "sits_on_the_navigation": true,
+    "logo": [
+      10,
+      2085,
+      100,
+      2175
+    ],
+    "logo_height": 90,
+    "logo_fully_visible": true,
+    "station": [
+      120,
+      2110,
+      970,
+      2151
+    ],
+    "problems": [],
+    "ok": true
+  },
+  {
+    "screen": "dark/History",
+    "sheet": [
+      0,
+      2060,
+      1080,
+      2200
+    ],
+    "sheet_height": 140,
+    "nav": [
+      0,
+      2200,
+      1080,
+      2400
+    ],
+    "sits_on_the_navigation": true,
+    "logo": [
+      10,
+      2085,
+      100,
+      2175
+    ],
+    "logo_height": 90,
+    "logo_fully_visible": true,
+    "station": [
+      120,
+      2110,
+      970,
+      2151
+    ],
+    "problems": [],
+    "ok": true
+  },
+  {
+    "screen": "dark/Alarms",
+    "sheet": [
+      0,
+      2060,
+      1080,
+      2200
+    ],
+    "sheet_height": 140,
+    "nav": [
+      0,
+      2200,
+      1080,
+      2400
+    ],
+    "sits_on_the_navigation": true,
+    "logo": [
+      10,
+      2085,
+      100,
+      2175
+    ],
+    "logo_height": 90,
+    "logo_fully_visible": true,
+    "station": [
+      120,
+      2110,
+      970,
+      2151
+    ],
+    "problems": [],
+    "ok": true
+  },
+  {
+    "screen": "dark/Settings",
+    "sheet": [
+      0,
+      2060,
+      1080,
+      2200
+    ],
+    "sheet_height": 140,
+    "nav": [
+      0,
+      2200,
+      1080,
+      2400
+    ],
+    "sits_on_the_navigation": true,
+    "logo": [
+      10,
+      2085,
+      100,
+      2175
+    ],
+    "logo_height": 90,
+    "logo_fully_visible": true,
+    "station": [
+      120,
+      2110,
+      970,
+      2151
+    ],
+    "problems": [],
+    "ok": true
+  },
+  {
+    "screen": "restart/again",
+    "sheet": [
+      0,
+      2060,
+      1080,
+      2200
+    ],
+    "sheet_height": 140,
+    "nav": [
+      0,
+      2200,
+      1080,
+      2400
+    ],
+    "sits_on_the_navigation": true,
+    "logo": [
+      10,
+      2085,
+      100,
+      2175
+    ],
+    "logo_height": 90,
+    "logo_fully_visible": true,
+    "station": [
+      120,
+      2110,
+      970,
+      2151
+    ],
+    "problems": [],
+    "ok": true
+  }
+]

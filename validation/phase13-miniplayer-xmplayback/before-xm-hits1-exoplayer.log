@@ -1,0 +1,37 @@
+﻿10-27 14:22:44.013 I/ExoPlayerWrapper(13535): Buffering started. playWhenReady=true
+10-27 14:22:45.559 I/ExoPlayerWrapper(13535): Buffering ended after 1545 ms. playWhenReady=true
+10-27 14:23:38.942 I/ExoPlayerWrapper(13535): Buffering started. playWhenReady=true
+10-27 14:23:48.632 I/ExoPlayerWrapper(13535): Buffering ended after 9690 ms. playWhenReady=true
+10-27 14:23:48.762 D/ExoPlayerWrapper(13535): Player error: 
+10-27 14:23:48.762 D/ExoPlayerWrapper(13535): androidx.media3.exoplayer.ExoPlaybackException: Source error
+10-27 14:23:48.762 D/ExoPlayerWrapper(13535): 	at androidx.media3.exoplayer.ExoPlayerImplInternal.handleIoException(ExoPlayerImplInternal.java:1021)
+10-27 14:23:48.762 D/ExoPlayerWrapper(13535): 	at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:993)
+10-27 14:23:48.762 D/ExoPlayerWrapper(13535): 	at android.os.Handler.dispatchMessage(Handler.java:108)
+10-27 14:23:48.762 D/ExoPlayerWrapper(13535): 	at android.os.Looper.loopOnce(Looper.java:268)
+10-27 14:23:48.762 D/ExoPlayerWrapper(13535): 	at android.os.Looper.loop(Looper.java:384)
+10-27 14:23:48.762 D/ExoPlayerWrapper(13535): 	at android.os.HandlerThread.run(HandlerThread.java:103)
+10-27 14:23:48.762 D/ExoPlayerWrapper(13535): Caused by: androidx.media3.datasource.HttpDataSource$HttpDataSourceException: java.net.SocketTimeoutException: timeout
+10-27 14:23:48.762 D/ExoPlayerWrapper(13535): 	at net.programmierecke.radiodroid2.players.exoplayer.IcyDataSource.readInternal(IcyDataSource.java:247)
+10-27 14:23:48.762 D/ExoPlayerWrapper(13535): 	at net.programmierecke.radiodroid2.players.exoplayer.IcyDataSource.read(IcyDataSource.java:198)
+10-27 14:23:48.762 D/ExoPlayerWrapper(13535): 	at net.programmierecke.radiodroid2.players.exoplayer.RingBufferDataSource.lambda$startReaderThread$0(RingBufferDataSource.java:153)
+10-27 14:23:48.762 D/ExoPlayerWrapper(13535): 	at net.programmierecke.radiodroid2.players.exoplayer.RingBufferDataSource.$r8$lambda$LQg8OgbysLOVajWaZ32kUba1iJw(Unknown Source:0)
+10-27 14:23:48.762 D/ExoPlayerWrapper(13535): 	at net.programmierecke.radiodroid2.players.exoplayer.RingBufferDataSource$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+10-27 14:23:48.762 D/ExoPlayerWrapper(13535): 	at java.lang.Thread.run(Thread.java:1012)
+10-27 14:23:48.762 D/ExoPlayerWrapper(13535): Caused by: java.net.SocketTimeoutException: timeout
+10-27 14:23:48.762 D/ExoPlayerWrapper(13535): 	at okhttp3.internal.http2.Http2Stream$StreamTimeout.newTimeoutException(Http2Stream.kt:731)
+10-27 14:23:48.762 D/ExoPlayerWrapper(13535): 	at okhttp3.internal.http2.Http2Stream$StreamTimeout.exitAndThrowIfTimedOut(Http2Stream.kt:739)
+10-27 14:23:48.762 D/ExoPlayerWrapper(13535): 	at okhttp3.internal.http2.Http2Stream$FramingSource.read(Http2Stream.kt:424)
+10-27 14:23:48.762 D/ExoPlayerWrapper(13535): 	at okhttp3.internal.connection.Exchange$ResponseBodySource.read(Exchange.kt:346)
+10-27 14:23:48.762 D/ExoPlayerWrapper(13535): 	at okio.RealBufferedSource$inputStream$1.read(RealBufferedSource.kt:169)
+10-27 14:23:48.762 D/ExoPlayerWrapper(13535): 	at net.programmierecke.radiodroid2.players.exoplayer.IcyDataSource.readInternal(IcyDataSource.java:245)
+10-27 14:23:48.762 D/ExoPlayerWrapper(13535): 	... 5 more
+10-27 14:23:48.763 I/ExoPlayerWrapper(13535): Player is idle. playWhenReady=true
+10-27 14:23:48.773 I/ExoPlayerWrapper(13535): Reconnecting in 1000 ms (attempt 1 of 5).
+10-27 14:23:49.777 I/ExoPlayerWrapper(13535): The stream is opened again. url=http://cdn.stackpop.io:80/arF57nVU27144/fwzxYD5Tdg/522277
+10-27 14:23:49.781 D/ExoPlayerWrapper(13535): Player error: 
+10-27 14:23:49.781 I/ExoPlayerWrapper(13535): Buffering started. playWhenReady=true
+10-27 14:23:49.785 I/ExoPlayerWrapper(13535): Reconnecting in 2000 ms (attempt 2 of 5).
+10-27 14:23:50.580 I/ExoPlayerWrapper(13535): Buffering ended after 799 ms. playWhenReady=true
+10-27 14:23:51.787 I/ExoPlayerWrapper(13535): The stream is opened again. url=http://cdn.stackpop.io:80/arF57nVU27144/fwzxYD5Tdg/522277
+10-27 14:23:51.793 I/ExoPlayerWrapper(13535): Buffering started. playWhenReady=true
+10-27 14:23:52.361 I/ExoPlayerWrapper(13535): Buffering ended after 568 ms. playWhenReady=true

@@ -1,0 +1,6 @@
+﻿10-27 14:23:48.732 E/ExoPlayerImplInternal(13535):       at net.programmierecke.radiodroid2.players.exoplayer.IcyDataSource.readInternal(IcyDataSource.java:247)
+10-27 14:23:48.732 E/ExoPlayerImplInternal(13535):       at net.programmierecke.radiodroid2.players.exoplayer.IcyDataSource.read(IcyDataSource.java:198)
+10-27 14:23:48.732 E/ExoPlayerImplInternal(13535):       at net.programmierecke.radiodroid2.players.exoplayer.IcyDataSource.readInternal(IcyDataSource.java:245)
+10-27 14:23:48.762 D/ExoPlayerWrapper(13535): 	at net.programmierecke.radiodroid2.players.exoplayer.IcyDataSource.readInternal(IcyDataSource.java:247)
+10-27 14:23:48.762 D/ExoPlayerWrapper(13535): 	at net.programmierecke.radiodroid2.players.exoplayer.IcyDataSource.read(IcyDataSource.java:198)
+10-27 14:23:48.762 D/ExoPlayerWrapper(13535): 	at net.programmierecke.radiodroid2.players.exoplayer.IcyDataSource.readInternal(IcyDataSource.java:245)

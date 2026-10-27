@@ -1,0 +1,18 @@
+﻿10-27 15:04:49.804 I/ExoPlayerWrapper(23184): Buffering ended after 3671 ms. playWhenReady=true
+10-27 15:05:50.177 I/ExoPlayerWrapper(23184): DIAG what=playback_metrics audible_ms=60363 buffering_events=1 buffering_longest_ms=3677 buffering_total_ms=3677 bytes=2545712 decoder_errors=0 duration_ms=64176 errors=0 extractor_errors=0 first_audio_ms=3810 longest_position_jump_ms=0 longest_stall_ms=0 position_jumps=0 position_ms=1793127889920 reconnect_successes=0 reconnects=0 recovery_ms=-1 stalls=0 transport_errors=0 unexpected_stops=0
+10-27 15:05:50.183 I/ExoPlayerWrapper(23184): The playback numbers (running) are in the log.
+10-27 15:06:50.218 I/ExoPlayerWrapper(23184): DIAG what=playback_metrics audible_ms=120403 buffering_events=1 buffering_longest_ms=3677 buffering_total_ms=3677 bytes=4948160 decoder_errors=0 duration_ms=124216 errors=0 extractor_errors=0 first_audio_ms=3810 longest_position_jump_ms=0 longest_stall_ms=0 position_jumps=0 position_ms=1793127889920 reconnect_successes=0 reconnects=0 recovery_ms=-1 stalls=0 transport_errors=0 unexpected_stops=0
+10-27 15:06:50.223 I/ExoPlayerWrapper(23184): The playback numbers (running) are in the log.
+10-27 15:06:59.991 I/ExoPlayerWrapper(23184): Buffering started. playWhenReady=true
+10-27 15:07:03.485 W/ExoPlayerWrapper(23184): The audio output ran dry.
+10-27 15:07:03.578 I/ExoPlayerWrapper(23184): Buffering ended after 3587 ms. playWhenReady=true
+10-27 15:07:50.270 I/ExoPlayerWrapper(23184): DIAG what=playback_metrics audible_ms=176874 buffering_events=2 buffering_longest_ms=3677 buffering_total_ms=7264 bytes=6852788 decoder_errors=1 duration_ms=184270 errors=1 extractor_errors=0 first_audio_ms=3810 longest_position_jump_ms=133789 longest_stall_ms=0 position_jumps=1 position_ms=1793128023709 reconnect_successes=0 reconnects=0 recovery_ms=276 stalls=0 transport_errors=0 unexpected_stops=0
+10-27 15:07:50.276 I/ExoPlayerWrapper(23184): The playback numbers (running) are in the log.
+10-27 15:08:30.520 W/ExoPlayerWrapper(23184): The audio output ran dry.
+10-27 15:08:50.313 I/ExoPlayerWrapper(23184): DIAG what=playback_metrics audible_ms=236919 buffering_events=2 buffering_longest_ms=3677 buffering_total_ms=7264 bytes=9518252 decoder_errors=2 duration_ms=244315 errors=2 extractor_errors=0 first_audio_ms=3810 longest_position_jump_ms=133789 longest_stall_ms=0 position_jumps=1 position_ms=1793128023709 reconnect_successes=0 reconnects=0 recovery_ms=276 stalls=0 transport_errors=0 unexpected_stops=0
+10-27 15:08:50.318 I/ExoPlayerWrapper(23184): The playback numbers (running) are in the log.
+10-27 15:09:43.824 I/ExoPlayerWrapper(23184): Buffering started. playWhenReady=true
+10-27 15:09:47.548 W/ExoPlayerWrapper(23184): The audio output ran dry.
+10-27 15:09:47.628 I/ExoPlayerWrapper(23184): Buffering ended after 3804 ms. playWhenReady=true
+10-27 15:09:50.362 I/ExoPlayerWrapper(23184): DIAG what=playback_metrics audible_ms=293165 buffering_events=3 buffering_longest_ms=3804 buffering_total_ms=11068 bytes=11686272 decoder_errors=3 duration_ms=304364 errors=3 extractor_errors=0 first_audio_ms=3810 longest_position_jump_ms=164039 longest_stall_ms=0 position_jumps=2 position_ms=1793128187748 reconnect_successes=0 reconnects=0 recovery_ms=276 stalls=0 transport_errors=0 unexpected_stops=0
+10-27 15:09:50.367 I/ExoPlayerWrapper(23184): The playback numbers (running) are in the log.
