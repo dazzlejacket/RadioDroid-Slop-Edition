@@ -3,6 +3,7 @@ package net.programmierecke.radiodroid2.recording;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
@@ -25,6 +26,19 @@ public final class RecordingFileNaming {
 
     /** The longest name that is used, so that the file system accepts it. */
     public static final int MAX_NAME_LENGTH = 120;
+
+    /**
+     * The longest name in bytes, so that the file system accepts it.
+     *
+     * <p>The limit of the file system counts the bytes and not the characters.
+     * A name of Chinese, Japanese or Korean characters is three bytes per
+     * character, so a name of 120 characters can be 360 bytes long. Such a name
+     * is refused by the file system, and the recording is lost.</p>
+     *
+     * <p>The room that is left is for the extension of the file, which is added
+     * after the name.</p>
+     */
+    public static final int MAX_NAME_BYTES = 240;
 
     private RecordingFileNaming() {
     }
@@ -89,12 +103,54 @@ public final class RecordingFileNaming {
 
     /**
      * Shortens a name so that it stays inside the limit.
+     *
+     * <p>The name is shortened by characters and by bytes, because the file
+     * system counts the bytes of a name.</p>
      */
     @NonNull
     private static String trimToLimit(@NonNull String name) {
-        if (name.length() <= MAX_NAME_LENGTH) {
+        String shortened = (name.length() <= MAX_NAME_LENGTH)
+                ? name
+                : cutAtCharacter(name, MAX_NAME_LENGTH);
+        return trimToByteLimit(shortened, MAX_NAME_BYTES);
+    }
+
+    /**
+     * Cuts a name at the given place.
+     *
+     * <p>A character that is written with two characters belongs together, so
+     * it is never cut in half. The name would carry a broken character
+     * otherwise, and the file system would not take it.</p>
+     */
+    @NonNull
+    private static String cutAtCharacter(@NonNull String name, int maxChars) {
+        int end = Math.min(name.length(), maxChars);
+        if (end > 0 && end < name.length() && Character.isHighSurrogate(name.charAt(end - 1))) {
+            // The character behind the cut belongs to the one before it, so
+            // the one before it is dropped.
+            end--;
+        }
+        return name.substring(0, end);
+    }
+
+    /**
+     * Shortens a name so that it stays inside the limit of the bytes.
+     *
+     * <p>A character is never cut in half, so that the name stays readable and
+     * the file system still accepts it.</p>
+     */
+    @NonNull
+    private static String trimToByteLimit(@NonNull String name, int maxBytes) {
+        if (name.getBytes(StandardCharsets.UTF_8).length <= maxBytes) {
             return name;
         }
-        return name.substring(0, MAX_NAME_LENGTH);
+        int end = name.length();
+        while (end > 0) {
+            end--;
+            if (name.substring(0, end).getBytes(StandardCharsets.UTF_8).length <= maxBytes) {
+                break;
+            }
+        }
+        return cutAtCharacter(name, end);
     }
 }
