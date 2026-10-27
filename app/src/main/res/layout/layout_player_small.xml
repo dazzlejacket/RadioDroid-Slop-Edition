@@ -23,12 +23,20 @@
         android:layout_centerVertical="true"
         android:layout_marginStart="4dp"
         android:layout_marginLeft="4dp"
+        android:background="@drawable/player_icon_background"
         android:contentDescription="@null"
+        android:padding="3dp"
+        android:scaleType="fitCenter"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         tools:src="@drawable/flag_nl" />
 
+    <!--
+      The circle hides the corners of the logo when the icons of the app are
+      round. It has the colour of the tile, because the tile is what stands
+      behind the logo.
+    -->
     <ImageView
         android:id="@+id/transparentCircle"
         android:layout_width="36dp"
@@ -41,7 +49,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:srcCompat="@drawable/ic_transparent_circle"
-        app:tint="?attr/colorPlayerBackground" />
+        app:tint="?attr/playerIconBackground" />
 
     <TextView
         android:id="@+id/textViewStationName"

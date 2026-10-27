@@ -11,6 +11,7 @@ import com.bumptech.glide.request.target.CustomTarget;
 import com.bumptech.glide.request.transition.Transition;
 import com.bumptech.glide.load.resource.bitmap.CircleCrop;
 import com.bumptech.glide.load.resource.bitmap.CenterCrop;
+import com.bumptech.glide.load.resource.bitmap.CenterInside;
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 
@@ -134,23 +135,28 @@ public class ImageLoader {
     /**
      * Load station icon with offline-first strategy and fallback
      * Mimics Picasso's NetworkPolicy.OFFLINE behavior
+     *
+     * <p>The logo of a station is shown as it is. A logo that is wider than
+     * it is high would be cut off by a crop, and the part that is left can be
+     * empty: the mini player of the app is white in the light theme, so a
+     * white logo would make it look empty.</p>
      */
     public static void loadStationIconOfflineFirst(Context context, String url, ImageView imageView, Drawable placeholder) {
         final float px = android.util.TypedValue.applyDimension(
-                android.util.TypedValue.COMPLEX_UNIT_DIP, 70, 
+                android.util.TypedValue.COMPLEX_UNIT_DIP, 70,
                 context.getResources().getDisplayMetrics());
 
         RequestOptions offlineOptions = new RequestOptions()
                 .placeholder(placeholder)
-                .override((int) px, (int) px)  // Force square aspect ratio
-                .transform(new CenterCrop())
+                .override((int) px, (int) px)  // The size of the logo of a station
+                .transform(new CenterInside())
                 .diskCacheStrategy(DiskCacheStrategy.DATA)
                 .onlyRetrieveFromCache(true);
 
         RequestOptions fallbackOptions = new RequestOptions()
                 .placeholder(placeholder)
-                .override((int) px, (int) px)  // Force square aspect ratio
-                .transform(new CenterCrop())
+                .override((int) px, (int) px)  // The size of the logo of a station
+                .transform(new CenterInside())
                 .diskCacheStrategy(DiskCacheStrategy.ALL);
 
         // Create a fallback request using Glide's error() method

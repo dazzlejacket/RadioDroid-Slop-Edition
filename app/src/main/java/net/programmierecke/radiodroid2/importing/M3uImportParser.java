@@ -304,10 +304,10 @@ public final class M3uImportParser {
      * @return the identifier of the channel, or an empty string.
      */
     /**
-     * Reads the number of the SiriusXM channel out of the attributes of an
+     * Reads the number of the channel out of the attributes of an
      * entry.
      *
-     * <p>The number belongs to the channel of SiriusXM, for example "22" for
+     * <p>The number belongs to the channel, for example "22" for
      * Pearl Jam Radio. It is not the identifier of a stream at the provider of
      * the station.</p>
      *

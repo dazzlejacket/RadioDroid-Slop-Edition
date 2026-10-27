@@ -24,7 +24,7 @@ import java.util.Set;
  * it, so that the stations that the whole world listens to stay at the top.
  * A station that is in both lists is shown only once - the radio browser
  * knows more about it - but it keeps the channel of the playlist, so that the
- * lookup of the song of a SiriusXM channel still works.</p>
+ * lookup of the song of a channel still works.</p>
  */
 public final class ImportedStationMerge {
 
@@ -108,7 +108,7 @@ public final class ImportedStationMerge {
     /**
      * Gives the station of the radio browser the channel of the playlist.
      *
-     * <p>The radio browser does not know the channel of a SiriusXM station,
+     * <p>The radio browser does not know the channel of such a station,
      * so without this the lookup of the song of that channel would not work
      * for a station that the radio browser knows as well.</p>
      */

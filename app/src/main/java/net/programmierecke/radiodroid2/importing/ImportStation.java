@@ -63,10 +63,10 @@ public class ImportStation {
     public String xmPlaylistChannelId = "";
 
     /**
-     * The number of the SiriusXM channel of the station, for example "22" for
+     * The number of the channel of the station, for example "22" for
      * Pearl Jam Radio.
      *
-     * <p>The number belongs to the channel of SiriusXM and not to the stream
+     * <p>The number belongs to the channel and not to the stream
      * at the provider of the station.</p>
      */
     public String xmPlaylistChannelNumber = "";

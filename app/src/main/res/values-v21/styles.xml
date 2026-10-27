@@ -27,6 +27,7 @@
 
         <item name="colorPlayerBackground">@color/colorPlayerBackground</item>
         <item name="colorPlayerShadow">@color/colorPlayerShadow</item>
+    <item name="playerIconBackground">@color/playerIconBackground</item>
         <item name="tagBackgroundColor">@color/tagBackgroundColor</item>
 
         <item name="menuTextColorSelected">@color/menuTextColorSelected</item>
@@ -88,6 +89,7 @@
 
         <item name="colorPlayerBackground">@color/colorPlayerBackgroundDark</item>
         <item name="colorPlayerShadow">@color/colorPlayerShadowDark</item>
+    <item name="playerIconBackground">@color/playerIconBackgroundDark</item>
 
         <item name="tagBackgroundColor">@color/tagBackgroundColorDark</item>
 

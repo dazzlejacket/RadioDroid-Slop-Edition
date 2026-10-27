@@ -84,7 +84,7 @@ public class FragmentImport extends Fragment implements ImportStationAdapter.Sel
     private Button importButton;
     private EditText filter;
 
-    /** The switch of the lookup of the track of the SiriusXM channels. */
+    /** The switch of the lookup of the track of the channels. */
     private SwitchCompat xmPlaylistSwitch;
 
     private ImportStationAdapter adapter;
@@ -134,7 +134,7 @@ public class FragmentImport extends Fragment implements ImportStationAdapter.Sel
         view.findViewById(R.id.importButtonSelectNone).setOnClickListener(v -> adapter.selectNone());
         importButton.setOnClickListener(v -> importSelected());
 
-        // The streams of the SiriusXM channels do not report the track that is
+        // The streams of the channels do not report the track that is
         // played, so it is looked up at the xmplaylist service. The switch
         // stands here, where the channels come from, and it stands in the
         // settings of the app as well. Both of them write into the same

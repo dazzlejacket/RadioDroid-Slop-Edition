@@ -181,7 +181,7 @@ public final class ImportDecision {
         /** The identifier of the channel at the xmplaylist service. */
         public final String xmPlaylistChannelId;
 
-        /** The number of the SiriusXM channel of the station. */
+        /** The number of the channel of the station. */
         public final String xmPlaylistChannelNumber;
 
         /** The identifier of the stream at the provider. */
@@ -212,7 +212,7 @@ public final class ImportDecision {
          * @param hls                      whether the stream is an HLS stream
          * @param xmPlaylistChannelId      the identifier of the channel
          * @param xtreamStreamId           the identifier of the stream
-         * @param xmPlaylistChannelNumber  the number of the SiriusXM channel
+         * @param xmPlaylistChannelNumber  the number of the channel
          */
         public Existing(@Nullable String name, @Nullable String streamUrl, @Nullable String logoUrl,
                         @Nullable String group, @Nullable String tags, @Nullable String language,

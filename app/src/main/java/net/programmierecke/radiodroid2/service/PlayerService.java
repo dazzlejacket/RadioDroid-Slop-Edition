@@ -216,7 +216,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
         }
     };
 
-    // The name of the track of the SiriusXM channels. The streams do not
+    // The name of the track of the channels. The streams do not
     // report it, so it is looked up at the xmplaylist service.
     private XmPlaylistNowPlaying xmPlaylistNowPlaying;
     private final Runnable xmPlaylistPollRunnable = new Runnable() {
@@ -233,15 +233,15 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
     // minimum time, so checking every few seconds is enough.
     private static final long LFM_TICK_INTERVAL_MS = 10_000L;
 
-    // How often the name of the track of a SiriusXM channel is looked up.
+    // How often the name of the track of a channel is looked up.
     private static final long XM_PLAYLIST_POLL_INTERVAL_MS = 30_000L;
 
-    // How long the track of a SiriusXM channel is still the better value than
+    // How long the track of a channel is still the better value than
     // the title of the stream.
     private static final long XM_PLAYLIST_FRESH_MS = 2 * XM_PLAYLIST_POLL_INTERVAL_MS;
 
     /**
-     * How long a track of the SiriusXM service is taken to be the song that
+     * How long a track of the xmplaylist service is taken to be the song that
      * plays right now.
      *
      * <p>The service writes the time into every entry, so the age of the
@@ -251,7 +251,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
      */
     private static final long XM_PLAYLIST_NOW_PLAYING_MAX_AGE_MS = 6 * 60 * 1000L;
 
-    /** The key of the setting that switches the SiriusXM lookup on. */
+    /** The key of the setting that switches the lookup of the track on. */
     private static final String PREF_XMPLAYLIST_ENABLED = XmPlaylistSettings.PREF_ENABLED;
 
     // The keys under which the state of the player is published for the home
@@ -641,7 +641,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
     }
 
     /**
-     * Sets up the lookup of the track of the SiriusXM channels.
+     * Sets up the lookup of the track of the channels.
      *
      * <p>The lookup only happens when the user switched it on, because it
      * sends the name of the station to another service.</p>
@@ -685,7 +685,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
      * Shows the track that the xmplaylist service found.
      *
      * <p>The information of the stream is replaced, because the stream of a
-     * SiriusXM channel does not report anything.</p>
+     * channel does not report anything.</p>
      *
      * <p>The service names the track that it was told about. The audio of a
      * third party stream is not always in step with it, so the app does not
@@ -780,7 +780,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
      *
      * <p>The line carries the text that the source sent, the values that the
      * normalisation found, the rule that was used and the state of the
-     * mapping of the station to the SiriusXM service. That is everything that
+     * mapping of the station to the xmplaylist service. That is everything that
      * is needed to see why a track looks the way it looks.</p>
      *
      * @param source    where the information came from
@@ -1864,7 +1864,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
         NormalizedTrackMetadata metadata = normalizeMetadata(liveInfo, sourceOfStreamInfo(liveInfo));
 
         if (hasFreshExternalMetadata()) {
-            // The track of a SiriusXM channel comes from the xmplaylist
+            // The track of a channel comes from the xmplaylist
             // service. The stream of such a channel does not report a song, so
             // the value from the service is the better one and it stays.
             if (BuildConfig.DEBUG) AppLog.d(TAG, "the track of the channel is known already");
@@ -2017,7 +2017,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
     /**
      * Whether the track that is known comes from the xmplaylist service and
      * is still fresh. Such a track is better than the title of the stream,
-     * because the stream of a SiriusXM channel does not report a song.
+     * because the stream of a channel does not report a song.
      */
     private boolean hasFreshExternalMetadata() {
         if (currentMetadata == null) {

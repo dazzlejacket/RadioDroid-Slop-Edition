@@ -693,7 +693,7 @@ public class FragmentPlayerFull extends Fragment {
      * The place the name of the song came from.
      *
      * <p>Only the xmplaylist service is named, because the streams of the
-     * SiriusXM channels do not report the track that they play. Every other
+     * channels do not report the track that they play. Every other
      * source is the station itself, and that needs no explanation.</p>
      *
      * <p>The service says what it was told, and the audio of the stream is

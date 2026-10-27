@@ -106,7 +106,6 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
         findPreference("pref_category_recordings").setIcon(Utils.IconicsIcon(getContext(), CommunityMaterial.Icon2.cmd_record_rec));
         findPreference("pref_category_mpd").setIcon(Utils.IconicsIcon(getContext(), CommunityMaterial.Icon2.cmd_speaker_wireless));
         findPreference("pref_category_other").setIcon(Utils.IconicsIcon(getContext(), CommunityMaterial.Icon2.cmd_information_outline));
-        findPreference("pref_category_siriusxm").setIcon(Utils.IconicsIcon(getContext(), CommunityMaterial.Icon.cmd_antenna));
         findPreference("pref_category_diagnostics").setIcon(Utils.IconicsIcon(getContext(), CommunityMaterial.Icon2.cmd_ladybug));
     }
 

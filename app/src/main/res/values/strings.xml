@@ -485,10 +485,12 @@
     <string name="import_error_url">The playlist could not be read from the address</string>
     <string name="import_error_xtream">The server did not accept the address or the account</string>
 
-    <string name="settings_xmplaylist_enabled">Show the track of the SiriusXM channels</string>
-    <string name="settings_xmplaylist_enabled_summary">The name of the track is looked up at the xmplaylist service, because the streams do not report it</string>
-    <string name="settings_siriusxm">SiriusXM</string>
-    <string name="settings_siriusxm_summary">The stations of the SiriusXM channels and the lookup of the track that they play</string>
+    <!--
+      The name of the service is the name of the service. The brand of the
+      channels is not used, because the app does not belong to it.
+    -->
+    <string name="settings_xmplaylist_enabled">xmplaylist</string>
+    <string name="settings_xmplaylist_enabled_summary">The name of the track is looked up at the xmplaylist service, because the streams of the channels do not report it. It is looked up for the stations of an imported playlist as well.</string>
 
     <string name="settings_update_available_title">An update is available</string>
     <string name="settings_update_install">Download and install</string>

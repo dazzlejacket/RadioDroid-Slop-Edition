@@ -3,6 +3,14 @@
     <attr name="colorPlayerBackground" format="reference"/>
     <attr name="colorPlayerShadow" format="reference"/>
 
+    <!--
+      The background of the logo of the station in the mini player. The mini
+      player is white in the light theme, so a logo that is white itself would
+      disappear on it. The logo stands on a tile of its own, so that it can be
+      seen in every theme.
+    -->
+    <attr name="playerIconBackground" format="reference"/>
+
     <attr name="menuTextColorSelected" format="reference"/>
     <attr name="menuTextColorDefault" format="reference"/>
 
