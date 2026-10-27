@@ -7,6 +7,7 @@ import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
 import net.programmierecke.radiodroid2.logging.AppLog;
+import net.programmierecke.radiodroid2.logging.Diagnostics;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -15,7 +16,6 @@ import androidx.preference.PreferenceManager;
 import androidx.media3.common.C;
 import androidx.media3.exoplayer.DefaultLoadControl;
 import androidx.media3.exoplayer.ExoPlayer;
-import androidx.media3.exoplayer.LoadControl;
 import androidx.media3.common.MediaItem;
 import androidx.media3.common.PlaybackException;
 import androidx.media3.common.PlaybackParameters;
@@ -78,8 +78,9 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
     private static final long STALL_CHECK_INTERVAL_MS = 2_000L;
 
     // How long the stream may be silent before the read is given up. The
-    // stream is opened again then.
-    private static final int STREAM_READ_TIMEOUT_SECONDS = 15;
+    // stream is opened again then. The value comes from the delivery policy,
+    // because it has to be longer than the silence of a live feed.
+    private static final int STREAM_READ_TIMEOUT_SECONDS = StreamDeliveryPolicy.READ_TIMEOUT_SECONDS;
 
     // How long the player may wait for data before the stream is opened
     // again. A player that buffers is waiting for data, and that is normal
@@ -130,8 +131,22 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
     private final ReconnectController reconnectController = new ReconnectController(new RetryPolicy());
 
     // Detects a stream that stopped delivering audio while the player still
-    // believes it is playing.
-    private final PlaybackStallDetector stallDetector = new PlaybackStallDetector();
+    // believes it is playing. The threshold comes from the delivery policy:
+    // it has to be longer than the silence of a live feed, so that a feed
+    // that pauses is not taken for a broken one.
+    private final PlaybackStallDetector stallDetector = new PlaybackStallDetector(
+            StreamDeliveryPolicy.STALL_THRESHOLD_MILLIS,
+            PlaybackStallDetector.DEFAULT_STARTUP_GRACE_MILLIS);
+
+    // The numbers that say how the playback went. They are written into the
+    // log, so that a stream that does not sound right can be looked at.
+    private final PlaybackMetrics metrics = new PlaybackMetrics();
+
+    // When the numbers were written into the log the last time.
+    private long metricsWrittenAtMillis = 0;
+
+    // How often the numbers of a running playback are written into the log.
+    private static final long METRICS_INTERVAL_MILLIS = 60_000L;
 
     private Runnable stallWatchdogTask;
 
@@ -187,6 +202,8 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
         reconnectController.onPlaybackStarted();
         periodicRecoveryReported = false;
         stallDetector.onStreamStarted(System.currentTimeMillis());
+        metrics.onStreamStarted(System.currentTimeMillis());
+        metricsWrittenAtMillis = 0;
 
         stateListener.onStateChanged(PlayState.PrePlaying);
 
@@ -201,15 +218,22 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
 
         if (player == null) {
             ExoPlayer.Builder playerBuilder = new ExoPlayer.Builder(context);
+            // The buffer of a live stream has to bridge the silence of the
+            // feed. The values come from the delivery policy, so that the
+            // buffer and the timers of the stream cannot drift apart.
+            DefaultLoadControl.Builder loadControlBuilder = new DefaultLoadControl.Builder()
+                    .setBufferDurationsMs(
+                            StreamDeliveryPolicy.MIN_BUFFER_MS,
+                            StreamDeliveryPolicy.MAX_BUFFER_MS,
+                            StreamDeliveryPolicy.BUFFER_FOR_PLAYBACK_MS,
+                            StreamDeliveryPolicy.BUFFER_FOR_PLAYBACK_AFTER_REBUFFER_MS);
             if (rewindEnabled) {
                 // Ask ExoPlayer to retain already-played audio so backward seeks are accepted,
                 // retained from the last keyframe so they land on a decodable position. The
                 // RingBufferDataSource holds the corresponding raw bytes for the actual rewind.
-                LoadControl loadControl = new DefaultLoadControl.Builder()
-                        .setBackBuffer(REWIND_BACK_BUFFER_MS, /* retainBackBufferFromKeyframe= */ true)
-                        .build();
-                playerBuilder.setLoadControl(loadControl);
+                loadControlBuilder.setBackBuffer(REWIND_BACK_BUFFER_MS, /* retainBackBufferFromKeyframe= */ true);
             }
+            playerBuilder.setLoadControl(loadControlBuilder.build());
             player = playerBuilder.build();
             player.setAudioAttributes(new AudioAttributes.Builder().setContentType(C.AUDIO_CONTENT_TYPE_MUSIC)
                     .setUsage(isAlarm ? C.USAGE_ALARM : C.USAGE_MEDIA).build(), false);
@@ -340,6 +364,7 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
         // was silent before the reconnect would be reported as stalled right
         // away.
         stallDetector.onStreamStarted(System.currentTimeMillis());
+        metrics.onReconnectAttempt(System.currentTimeMillis());
 
         // The factory builds a fresh data source for every stream, so the
         // broken connection is not used again.
@@ -404,6 +429,7 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
         switch (playbackState) {
             case Player.STATE_BUFFERING:
                 bufferingStartedAt = now;
+                metrics.onBufferingStarted(now);
                 AppLog.i(TAG, "Buffering started. playWhenReady=" + playWhenReady);
                 break;
             case Player.STATE_READY:
@@ -414,13 +440,18 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
                 } else {
                     AppLog.i(TAG, "Player is ready. playWhenReady=" + playWhenReady);
                 }
+                metrics.onBufferingEnded(now);
+                metrics.onFirstAudio(now);
                 break;
             case Player.STATE_IDLE:
                 bufferingStartedAt = 0;
+                metrics.onBufferingEnded(now);
                 AppLog.i(TAG, "Player is idle. playWhenReady=" + playWhenReady);
                 break;
             case Player.STATE_ENDED:
                 bufferingStartedAt = 0;
+                metrics.onBufferingEnded(now);
+                metrics.onUnexpectedStop(now);
                 AppLog.i(TAG, "Playback ended. playWhenReady=" + playWhenReady);
                 break;
             default:
@@ -462,6 +493,9 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
         // The user stopped on purpose, so nothing may restart the stream.
         reconnectController.onUserStopped();
         stallDetector.reset();
+
+        // The numbers of the stream that just ended are written into the log.
+        writeMetrics("stopped");
 
         if (player != null) {
             player.stop();
@@ -743,6 +777,7 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
 
         // Data is arriving, so the stream is not stalled.
         stallDetector.onBytesRead(System.currentTimeMillis());
+        metrics.onBytesRead(length);
 
         // Create a copy of the buffer to avoid race conditions with buffer reuse
         byte[] recordingBuffer = new byte[length];
@@ -894,12 +929,23 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
         long now = System.currentTimeMillis();
         stallDetector.onPositionChanged(now, player.getCurrentPosition());
 
+        // The numbers of a running playback are written into the log from
+        // time to time, so that a stream that misbehaves later on still has
+        // the numbers of the time before.
+        if (metricsWrittenAtMillis == 0) {
+            metricsWrittenAtMillis = now;
+        } else if (now - metricsWrittenAtMillis >= METRICS_INTERVAL_MILLIS) {
+            metricsWrittenAtMillis = now;
+            writeMetrics("running");
+        }
+
         if (!stallDetector.isStalled(now)) {
             return;
         }
 
         long stalledFor = stallDetector.getStalledForMillis(now);
         AppLog.w(TAG, "The stream is silent for " + stalledFor + " ms, recovering.");
+        metrics.onStall(now, stalledFor);
 
         // The detector forgets the silence, so the recovery is not reported
         // again and again while the recovery itself is running.
@@ -1099,12 +1145,67 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
     public void onPlayerErrorChanged(PlaybackException error) {
         AppLog.d(TAG, "Player error: ", error);
 
+        long now = System.currentTimeMillis();
+        metrics.onError(now, kindOf(error));
+
         // The error is not reported to the user right away. The reconnect
         // controller decides whether the stream is opened again, whether the
         // playback waits for the network, or whether the playback gives up.
         // Only the last case reports the error, so the user gets exactly one
         // message per failed stream.
         recoverFromFailure();
+
+        // The numbers of the failed stream are written into the log, so that
+        // the failure can be looked at afterwards.
+        writeMetrics("error");
+    }
+
+    /**
+     * The kind of a failure, so that the numbers say whether the connection,
+     * the extractor or the decoder was the problem.
+     *
+     * @param error the failure of the player.
+     * @return the kind of the failure.
+     */
+    private static PlaybackMetrics.ErrorKind kindOf(PlaybackException error) {
+        if (error == null) {
+            return PlaybackMetrics.ErrorKind.OTHER;
+        }
+        switch (error.errorCode) {
+            case PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED:
+            case PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT:
+            case PlaybackException.ERROR_CODE_IO_READ_POSITION_OUT_OF_RANGE:
+            case PlaybackException.ERROR_CODE_IO_NO_PERMISSION:
+            case PlaybackException.ERROR_CODE_IO_CLEARTEXT_NOT_PERMITTED:
+            case PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS:
+            case PlaybackException.ERROR_CODE_IO_FILE_NOT_FOUND:
+                return PlaybackMetrics.ErrorKind.TRANSPORT;
+            case PlaybackException.ERROR_CODE_PARSING_CONTAINER_MALFORMED:
+            case PlaybackException.ERROR_CODE_PARSING_MANIFEST_MALFORMED:
+            case PlaybackException.ERROR_CODE_PARSING_CONTAINER_UNSUPPORTED:
+            case PlaybackException.ERROR_CODE_PARSING_MANIFEST_UNSUPPORTED:
+                return PlaybackMetrics.ErrorKind.EXTRACTOR;
+            case PlaybackException.ERROR_CODE_DECODER_INIT_FAILED:
+            case PlaybackException.ERROR_CODE_DECODER_QUERY_FAILED:
+            case PlaybackException.ERROR_CODE_DECODING_FAILED:
+            case PlaybackException.ERROR_CODE_DECODING_FORMAT_UNSUPPORTED:
+            case PlaybackException.ERROR_CODE_DECODING_FORMAT_EXCEEDS_CAPABILITIES:
+            case PlaybackException.ERROR_CODE_AUDIO_TRACK_INIT_FAILED:
+            case PlaybackException.ERROR_CODE_AUDIO_TRACK_WRITE_FAILED:
+                return PlaybackMetrics.ErrorKind.DECODER;
+            default:
+                return PlaybackMetrics.ErrorKind.OTHER;
+        }
+    }
+
+    /**
+     * Writes the numbers of the playback into the log.
+     *
+     * @param reason what happened, so that the line can be found again.
+     */
+    private void writeMetrics(String reason) {
+        Diagnostics.summary(TAG, "playback_metrics", metrics.asMap(System.currentTimeMillis()));
+        AppLog.i(TAG, "The playback numbers (" + reason + ") are in the log.");
     }
 
     @Override
@@ -1176,6 +1277,11 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
 
             logPlaybackState(playWhenReady, playbackState);
 
+            // The time that was really audible: the player is ready and wants
+            // to play, so the audio is handed to the output.
+            metrics.onPlayingStateChanged(System.currentTimeMillis(),
+                    playbackState == Player.STATE_READY && playWhenReady);
+
             switch (playbackState) {
                 case Player.STATE_READY:
                     cancelStopTask();
@@ -1200,6 +1306,33 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
                 AppLog.w(TAG, "The stream ended. Recovering.");
                 recoverFromFailure();
             }
+        }
+
+        @Override
+        public void onAudioPositionAdvancing(@NonNull EventTime eventTime, long positionMs) {
+            // The position only moves when the player hands samples to the
+            // audio output, so it is the honest signal for "the audio is
+            // playing".
+            metrics.onAudioAdvancing(System.currentTimeMillis(), positionMs);
+        }
+
+        @Override
+        public void onAudioUnderrun(@NonNull EventTime eventTime, int targetPlaybackTimeUs,
+                                    long actualPlaybackTimeUs, long mediaTimeUs) {
+            AppLog.w(TAG, "The audio output ran dry.");
+            metrics.onError(System.currentTimeMillis(), PlaybackMetrics.ErrorKind.DECODER);
+        }
+
+        @Override
+        public void onAudioSinkError(@NonNull EventTime eventTime, @NonNull Exception error) {
+            AppLog.w(TAG, "The audio output failed: " + error.getClass().getSimpleName());
+            metrics.onError(System.currentTimeMillis(), PlaybackMetrics.ErrorKind.DECODER);
+        }
+
+        @Override
+        public void onAudioCodecError(@NonNull EventTime eventTime, @NonNull Exception error) {
+            AppLog.w(TAG, "The audio decoder failed: " + error.getClass().getSimpleName());
+            metrics.onError(System.currentTimeMillis(), PlaybackMetrics.ErrorKind.DECODER);
         }
 
         @Override
