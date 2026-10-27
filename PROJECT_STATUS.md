@@ -566,12 +566,12 @@ and the third gave three defects of ours that it has already fixed.
 | 14.6 | **StellarTunerLog was not wired in.** Its API needs a key, its terms forbid the keyless use, and the free tier is for personal use. The interfaces and the terms were verified against the live service, and nothing was implemented | **open** | the report of the workspace, § 6 |
 | 14.7 | **Nothing was verified on a device.** The changes were checked by the unit tests and by the build only | **UNVERIFIED** | `validation/upstream-sync/RESULTS.md` § 8 |
 
-The build of the phase:
+The build of the phase, run again on the committed state:
 
 ```
 suites=91  tests=799  failures=0  errors=0    (768 before the phase)
 lint: 0 errors
-APK free 18.7 MB · APK play 20.4 MB
+APK free 16.5 MB · APK play 17.9 MB   (0.86.912-morckx-4230e8db)
 ```
 
 ---

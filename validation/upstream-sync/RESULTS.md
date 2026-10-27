@@ -287,14 +287,29 @@ BUILD SUCCESSFUL in 24s
 ```
 suites=91  tests=799  failures=0  errors=0  skipped=0
 lint: 0 errors, 899 warnings (the same warnings as before the phase)
-APK: RadioDroid-free-debug-DEV-0.86.912-morckx-891cfa47.apk   18.7 MB
-APK: RadioDroid-play-debug-DEV-0.86.912-morckx-891cfa47.apk   20.4 MB
 ```
 
 31 tests were added, all of them pass. The log is in `after-changes-build.log`.
 
-The name of the APK carries the commit of the build, so it still shows
-`891cfa47` — the phase was not committed when the build was made.
+### 6.3 The build of the committed state
+
+The phase was committed, and the build was run again, so that the state that
+is committed is the state that was checked:
+
+```
+$ gradlew.bat :app:testFreeDebugUnitTest :app:lintFreeDebug \
+               :app:assembleFreeDebug :app:assemblePlayDebug
+BUILD SUCCESSFUL in 14s
+```
+
+```
+suites=91  tests=799  failures=0  errors=0  skipped=0
+APK: RadioDroid-free-debug-DEV-0.86.912-morckx-4230e8db.apk   16.5 MB
+APK: RadioDroid-play-debug-DEV-0.86.912-morckx-4230e8db.apk   17.9 MB
+```
+
+The name of the APK carries the commit of the build, so it shows `4230e8db`.
+The log is in `final-build.log`.
 
 ---
 
