@@ -142,3 +142,10 @@ The two new classes hold 8 of those tests.
 
 The work of this phase is one commit of its own, on the same branch. Nothing
 was pushed.
+
+| Commit | Phase | Content |
+|---|---|---|
+| `2b5741f` | 12 | the whole logo of a station and the tile in the mini player, the name of the service is xmplaylist, the two new test classes, the evidence of this phase |
+
+The status tracker was written down afterwards, in a commit of its own, like
+the tracker of the phases 9, 10 and 11.

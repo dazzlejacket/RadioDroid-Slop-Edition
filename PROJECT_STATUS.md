@@ -7,7 +7,7 @@
 **Licence:** GPL-3.0 (preserved, with upstream attribution).
 **Status date:** 2026-10-27
 **Branch of this phase:** `feature/metadata-pipeline-audit`
-**Commits of the last phases:** `9474485` (phase 9) · `faface0` (phase 10) · `a8be189` (phase 11) — nothing was pushed
+**Commits of the last phases:** `9474485` (phase 9) · `faface0` (phase 10) · `a8be189` (phase 11) · `2b5741f` (phase 12) — nothing was pushed
 
 This file mirrors the phase tracker of `validation/radiodroid-audit/ROADMAP.md`
 §5. Every claim below is backed by an entry in
@@ -500,6 +500,28 @@ The first two points and the third point of that list were repaired in
 
 ---
 
+## Phase 12 — The fixes of the report of the user (2026-10-27) ✅
+
+**Date:** 2026-10-27 · **Device:** `moto g power 5G (2024)`, Android 15 (SDK 35) ·
+**Commit:** `2b5741f`
+**Full report:** [`validation/phase12-report-fixes/RESULTS.md`](validation/phase12-report-fixes/RESULTS.md)
+
+The report had two points: the mini player was completely white on some
+stations, and the setting of the channels was named after a brand.
+
+| # | Item | State | Evidence |
+|---|------|-------|----------|
+| 12.1 | **The white mini player.** The loader of the logo cut the picture into a square (`CenterCrop`, which came in with the change from Picasso to Glide), so a wide logo lost its sides and a white logo became a white square on the white mini player of the light theme. The logo is loaded with `CenterInside` now, the view of a logo has a height of its own, and the logo of the mini player stands on a tile of the theme | **Done** | `ImageLoader.loadStationIconOfflineFirst`, `list_item_station.xml`, `layout_player_small.xml`, `drawable/player_icon_background.xml` |
+| 12.2 | The name of the brand is not in the app any more: the group of the settings is gone, the switch stands in the group **Other** and it is called **xmplaylist** | **Done** | `preferences.xml`, `strings.xml`, `FragmentSettings.java`, `RESULTS.md` § 2 |
+| 12.3 | The key of the preference (`xmplaylist_enabled`) did not change, so the choice of the user survives the update | **Done** | the switch was still on after the update on the device, `RESULTS.md` § 2.2 |
+| 12.4 | The format of a playlist still reads the attributes `x-siriusxm-id` and `x-siriusxm-channel`, and the example of a playlist is left as it is written in the world — that is the format of the data, not the name of the app | **Done** | `M3uImportParser.java` |
+| 12.5 | The logos are whole in the list of the stations, in the near-me list and in the list of the import, in the light and in the dark theme | **Done** | `screens/01-list-logos-light.png`, `screens/06-list-logos-dark.png` |
+| 12.6 | The unit tests of the tree of this phase alone are green | **Done** | **746 tests, 0 failures**, lint **0 errors** |
+| 12.7 | **The mini player of the device of the user** | **UNVERIFIED** | The stations of the report are not on the device of the check (`moto g power 5G`). The cause was found in the code and the fix was checked with the logos of the test list. The stations of the report should be looked at once (`RESULTS.md` § 4) |
+| 12.8 | **The mini player is covered by the bar of the navigation of the app** | **reported, not repaired** | The defect is older than this phase — the picture of phase 11 (`screens-dark/player_small.png`) shows the same. The sheet of the player has to end above the bar of the navigation of the app; that is a phase of its own (`RESULTS.md` § 4) |
+
+---
+
 ## Known gaps / not verified
 
 These are **not** claimed as done anywhere in this repository.
@@ -529,6 +551,21 @@ These are **not** claimed as done anywhere in this repository.
   it is not the layout of the full player
   (`validation/phase11-final-verification/RESULTS.md` § 4.5). It is worth a
   phase of its own.
+* **The mini player of the app is covered by the bar of the navigation of the
+  app.** Only the upper part of the mini player can be seen in the portrait
+  mode. The defect is older than Phase 12 — the picture of Phase 11
+  (`validation/phase11-final-verification/screens-dark/player_small.png`) shows
+  the same — and it was reported, not repaired, because the sheet of the player
+  has to end above the bar of the navigation of the app and that is a change of
+  the layout of the app
+  (`validation/phase12-report-fixes/RESULTS.md` § 4).
+* **The stations of the report of the user (the "akl" stations) were not on the
+  device of the check.** The cause of the white mini player was found in the
+  code — the crop of the logo that came in with the change from Picasso to
+  Glide — and the repair was checked on the device with the logos of the test
+  list. The stations of the report themselves were **not** seen on a device, so
+  that point stays **UNVERIFIED**
+  (`validation/phase12-report-fixes/RESULTS.md` § 4).
 * **The device run of Phase 8 covered one channel of the SiriusXM service.** The
   channel of the Grateful Dead was played, the channel was found by the identifier
   of the playlist, the list of the channels and the list of the tracks were read
@@ -580,26 +617,36 @@ These are **not** claimed as done anywhere in this repository.
    reported, not repaired
    ([`validation/phase11-final-verification/RESULTS.md`](validation/phase11-final-verification/RESULTS.md)
    § 4.5).
-2. **Check Android Auto on a device.** There is no car head unit on the
+2. **Let the mini player stand above the bar of the navigation of the app** —
+   only the upper part of it can be seen in the portrait mode. The defect is
+   older than Phase 12 and was reported, not repaired
+   ([`validation/phase12-report-fixes/RESULTS.md`](validation/phase12-report-fixes/RESULTS.md)
+   § 4).
+3. **Look at the mini player of the stations of the report of the user** on
+   the phone of the user — those stations were not on the device of the check,
+   so that point is still **UNVERIFIED**
+   ([`validation/phase12-report-fixes/RESULTS.md`](validation/phase12-report-fixes/RESULTS.md)
+   § 4).
+4. **Check Android Auto on a device.** There is no car head unit on the
    machine, so the tree of the car was not walked on a device in Phase 11
    ([`validation/phase11-final-verification/RESULTS.md`](validation/phase11-final-verification/RESULTS.md)
    § 9).
-3. **Put the source of the name next to the name of the song** and give it a
+5. **Put the source of the name next to the name of the song** and give it a
    composed label for the screen reader — proposals 1, 2, 3 and 4 of
    [`docs/ux-research-and-proposal.md`](docs/ux-research-and-proposal.md).
-4. **Write the rules for a text of the stream that is not a song** (a public
+6. **Write the rules for a text of the stream that is not a song** (a public
    service announcement, a donation, the name of a show), so that they do not
    go into the history of the songs and into the scrobbler.
-5. Install the build of Phase 3.4 on the Android 17 device and check that the
+7. Install the build of Phase 3.4 on the Android 17 device and check that the
    drawer button is on every screen, that the import reports the counts of the stations,
    that a SiriusXM channel shows its track and that the title and the artist of a song
    are right. Then check that the app opens and that the log is written (see
    [`validation/applog-recursion/RESULTS.md`](validation/applog-recursion/RESULTS.md)
    § 7).
-6. Run the instrumented test suite on an emulator (API 24 / 30 / 34 / 37).
-7. Wire up CI with the same matrix and `lint { abortOnError true }`.
-8. Produce a release build signed with the upstream Play upload key so that
-   existing installations can upgrade in place.
-9. Phase 4 — the continuous recovery of a broken MPEG-TS stream (the part of
-   the OpenStream reference that needs a rewrite of the playback).
-10. Phase 5 — the Android Auto tree for the imported stations and the folders.
+8. Run the instrumented test suite on an emulator (API 24 / 30 / 34 / 37).
+9. Wire up CI with the same matrix and `lint { abortOnError true }`.
+10. Produce a release build signed with the upstream Play upload key so that
+    existing installations can upgrade in place.
+11. Phase 4 — the continuous recovery of a broken MPEG-TS stream (the part of
+    the OpenStream reference that needs a rewrite of the playback).
+12. Phase 5 — the Android Auto tree for the imported stations and the folders.
