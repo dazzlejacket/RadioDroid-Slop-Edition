@@ -121,11 +121,19 @@ linter:
   brand, and the name of the service is the name of the service.
 
 ```
-:app:testFreeDebugUnitTest   BUILD SUCCESSFUL   746 tests, 0 failures
+:app:testFreeDebugUnitTest   BUILD SUCCESSFUL   746 tests in 84 suites, 0 failures
 :app:lintFreeDebug            BUILD SUCCESSFUL
+:app:assembleFreeDebug        BUILD SUCCESSFUL   17.3 MB
+:app:assemblePlayDebug        BUILD SUCCESSFUL   18.7 MB
 ```
 
-The two new classes hold 8 of those tests.
+The two new classes hold 8 of those tests. The whole run was made again on the
+tree of the commit `2b5741f` and is written down in
+[`build-logs/phase12-final-build.log`](../../../build-logs/phase12-final-build.log)
+(`BUILD SUCCESSFUL in 1 m 7 s`).
+
+The free package was installed on the device and the screens of the report
+were opened with it.
 
 ---
 
