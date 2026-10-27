@@ -1,0 +1,342 @@
+# Build of the committed state of the phase StellarTunerLog integration.
+# Date: 2026-10-27
+# Repository: radiodroid-modern (inner repository)
+# Branch: feature/metadata-pipeline-audit
+# Head: c9aa1eaa
+
+> & gradlew.bat -p <repo> clean :app:testFreeDebugUnitTest :app:lintFreeDebug :app:assembleFreeDebug :app:assemblePlayDebug --console=plain
+
+
+> Configure project :app
+WARNING: The option setting 'android.nonFinalResIds=false' is deprecated.
+The current default is 'true'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+WARNING: The option setting 'android.enableJetifier=true' is deprecated.
+The current default is 'false'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+
+> Task :app:clean
+
+[Incubating] Problems report is available at: file:///C:/Users/grego/Documents/Codex%20Projects/RadioDroid/radiodroid-modern/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 6s
+1 actionable task: 1 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.7.1/userguide/configuration_cache_enabling.html
+
+
+> Configure project :app
+WARNING: The option setting 'android.nonFinalResIds=false' is deprecated.
+The current default is 'true'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+WARNING: The option setting 'android.enableJetifier=true' is deprecated.
+The current default is 'false'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preFreeDebugBuild UP-TO-DATE
+> Task :app:dataBindingMergeDependencyArtifactsFreeDebug
+> Task :app:generateFreeDebugResValues
+> Task :app:generateFreeDebugResources
+> Task :app:compileFreeDebugAidl
+> Task :app:generateFreeDebugBuildConfig
+> Task :app:packageFreeDebugResources
+> Task :app:processFreeDebugNavigationResources
+> Task :app:mapFreeDebugSourceSetPaths
+> Task :app:compileFreeDebugNavigationResources
+> Task :app:createFreeDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksFreeDebug
+> Task :app:checkFreeDebugAarMetadata
+> Task :app:parseFreeDebugLocalResources
+> Task :app:javaPreCompileFreeDebug
+> Task :app:processFreeDebugMainManifest
+> Task :app:processFreeDebugManifest
+> Task :app:preFreeDebugUnitTestBuild UP-TO-DATE
+> Task :app:preFreeDebugAndroidTestBuild SKIPPED
+> Task :app:javaPreCompileFreeDebugUnitTest
+> Task :app:generateFreeDebugAndroidTestResValues
+> Task :app:extractProguardFiles
+> Task :app:mergeFreeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateFreeDebugAssets UP-TO-DATE
+> Task :app:generateFreeDebugRFile
+> Task :app:mergeFreeDebugAssets
+> Task :app:compressFreeDebugAssets
+> Task :app:generateFreeDebugGlobalSynthetics
+> Task :app:desugarFreeDebugFileDependencies
+> Task :app:mergeFreeDebugJniLibFolders
+> Task :app:mergeFreeDebugNativeLibs NO-SOURCE
+> Task :app:stripFreeDebugDebugSymbols NO-SOURCE
+> Task :app:validateSigningFreeDebug
+> Task :app:writeFreeDebugAppMetadata
+> Task :app:writeFreeDebugSigningConfigVersions
+> Task :app:prePlayDebugBuild UP-TO-DATE
+> Task :app:mergePlayDebugNativeDebugMetadata NO-SOURCE
+> Task :app:dataBindingMergeDependencyArtifactsPlayDebug
+> Task :app:generatePlayDebugResValues
+> Task :app:generatePlayDebugResources
+> Task :app:mergeFreeDebugResources
+> Task :app:compilePlayDebugAidl
+> Task :app:checkFreeDebugDuplicateClasses
+> Task :app:dataBindingGenBaseClassesFreeDebug
+> Task :app:mergeLibDexFreeDebug
+> Task :app:generatePlayDebugBuildConfig
+> Task :app:packagePlayDebugResources
+> Task :app:processPlayDebugNavigationResources
+> Task :app:generatePlayDebugAssets UP-TO-DATE
+> Task :app:javaPreCompilePlayDebug
+> Task :app:mergePlayDebugAssets
+> Task :app:compressPlayDebugAssets
+
+> Task :app:compileFreeDebugKotlin
+w: file:///C:/Users/grego/Documents/Codex%20Projects/RadioDroid/radiodroid-modern/app/src/main/java/net/programmierecke/radiodroid2/station/StationPopupMenu.kt:45:107 'fun execute(vararg p0: Void!): AsyncTask<Void!, Void!, String!>!' is deprecated. Deprecated in Java.
+w: file:///C:/Users/grego/Documents/Codex%20Projects/RadioDroid/radiodroid-modern/app/src/main/java/net/programmierecke/radiodroid2/utils/TvChannelManager.kt:37:50 'interface Observer : Any' is deprecated. Deprecated in Java.
+w: file:///C:/Users/grego/Documents/Codex%20Projects/RadioDroid/radiodroid-modern/app/src/main/java/net/programmierecke/radiodroid2/utils/TvChannelManager.kt:131:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///C:/Users/grego/Documents/Codex%20Projects/RadioDroid/radiodroid-modern/app/src/main/java/net/programmierecke/radiodroid2/utils/TvChannelManager.kt:131:29 'class Observable : Any' is deprecated. Deprecated in Java.
+
+> Task :app:generatePlayDebugGlobalSynthetics
+> Task :app:parsePlayDebugLocalResources
+> Task :app:desugarPlayDebugFileDependencies
+> Task :app:checkPlayDebugDuplicateClasses
+> Task :app:mergePlayDebugResources
+> Task :app:mergeExtDexFreeDebug
+
+> Task :app:compileFreeDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :app:processFreeDebugJavaRes
+> Task :app:generateFreeDebugLintReportModel
+> Task :app:processFreeDebugManifestForPackage
+> Task :app:dataBindingGenBaseClassesPlayDebug
+> Task :app:mergeLibDexPlayDebug
+> Task :app:generatePlayDebugRFile
+> Task :app:mapPlayDebugSourceSetPaths
+> Task :app:checkPlayDebugAarMetadata
+> Task :app:compilePlayDebugNavigationResources
+> Task :app:createPlayDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksPlayDebug
+> Task :app:processPlayDebugMainManifest
+> Task :app:processPlayDebugManifest
+> Task :app:mergePlayDebugJniLibFolders
+> Task :app:mergePlayDebugNativeLibs NO-SOURCE
+> Task :app:stripPlayDebugDebugSymbols NO-SOURCE
+> Task :app:validateSigningPlayDebug
+> Task :app:writePlayDebugAppMetadata
+> Task :app:writePlayDebugSigningConfigVersions
+> Task :app:processPlayDebugManifestForPackage
+> Task :app:processFreeDebugResources
+> Task :app:bundleFreeDebugClassesToRuntimeJar
+> Task :app:bundleFreeDebugClassesToCompileJar
+> Task :app:mergeFreeDebugJavaResource
+
+> Task :app:compilePlayDebugKotlin
+w: file:///C:/Users/grego/Documents/Codex%20Projects/RadioDroid/radiodroid-modern/app/src/main/java/net/programmierecke/radiodroid2/station/StationPopupMenu.kt:45:107 'fun execute(vararg p0: Void!): AsyncTask<Void!, Void!, String!>!' is deprecated. Deprecated in Java.
+w: file:///C:/Users/grego/Documents/Codex%20Projects/RadioDroid/radiodroid-modern/app/src/main/java/net/programmierecke/radiodroid2/utils/TvChannelManager.kt:37:50 'interface Observer : Any' is deprecated. Deprecated in Java.
+w: file:///C:/Users/grego/Documents/Codex%20Projects/RadioDroid/radiodroid-modern/app/src/main/java/net/programmierecke/radiodroid2/utils/TvChannelManager.kt:131:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///C:/Users/grego/Documents/Codex%20Projects/RadioDroid/radiodroid-modern/app/src/main/java/net/programmierecke/radiodroid2/utils/TvChannelManager.kt:131:29 'class Observable : Any' is deprecated. Deprecated in Java.
+w: file:///C:/Users/grego/Documents/Codex%20Projects/RadioDroid/radiodroid-modern/app/src/play/java/net/programmierecke/radiodroid2/CastHandler.kt:115:41 'fun load(p0: MediaInfo, p1: Boolean): PendingResult<RemoteMediaClient.MediaChannelResult!>' is deprecated. Deprecated in Java.
+
+> Task :app:processPlayDebugResources
+> Task :app:mergeExtDexPlayDebug
+> Task :app:dexBuilderFreeDebug
+> Task :app:generateFreeDebugAndroidTestLintModel
+> Task :app:generateFreeDebugUnitTestLintModel
+> Task :app:mergeProjectDexFreeDebug
+> Task :app:compileFreeDebugUnitTestKotlin
+> Task :app:lintAnalyzeFreeDebugAndroidTest
+> Task :app:lintAnalyzeFreeDebugUnitTest
+
+> Task :app:compilePlayDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :app:compileFreeDebugUnitTestJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:processFreeDebugUnitTestJavaRes
+> Task :app:lintAnalyzeFreeDebug
+> Task :app:testFreeDebugUnitTest
+> Task :app:processPlayDebugJavaRes
+
+> Task :app:lintReportFreeDebug
+Wrote HTML report to file:///C:/Users/grego/Documents/Codex%20Projects/RadioDroid/radiodroid-modern/app/build/reports/lint-results-freeDebug.html
+Couldn't compute fix edits for Replace with �
+java.lang.IllegalArgumentException: Did not find "..." in "Importando de %1$&#47;%2$s, aguard" in app\src\main\res\values-pt-rBR\strings.xml as suggested in the quickfix.
+System.Management.Automation.RemoteException
+Consider calling ReplaceStringBuilder#range() to set a larger range to
+search than the default highlight range.
+System.Management.Automation.RemoteException
+(This fix is associated with the issue id `TypographyEllipsis`,
+reported via com.android.tools.lint.checks.TypographyDetector.)
+	at com.android.tools.lint.client.api.LintFixPerformer.addReplaceString(LintFixPerformer.kt:710)
+	at com.android.tools.lint.client.api.LintFixPerformer.addEdits(LintFixPerformer.kt:366)
+	at com.android.tools.lint.client.api.LintFixPerformer.addEdits$default(LintFixPerformer.kt:341)
+	at com.android.tools.lint.client.api.LintFixPerformer.registerFix(LintFixPerformer.kt:98)
+	at com.android.tools.lint.client.api.LintFixPerformer.computeEdits(LintFixPerformer.kt:823)
+	at com.android.tools.lint.LintCliFixPerformer.computeEdits(LintCliFixPerformer.kt:80)
+	at com.android.tools.lint.SarifReporter.writeQuickFixes(SarifReporter.kt:568)
+	at com.android.tools.lint.SarifReporter.writeResults(SarifReporter.kt:315)
+	at com.android.tools.lint.SarifReporter.write(SarifReporter.kt:124)
+	at com.android.tools.lint.LintCliClient.writeReports(LintCliClient.kt:468)
+	at com.android.tools.lint.LintCliClient.performReporting(LintCliClient.kt:335)
+	at com.android.tools.lint.LintCliClient.mergeOnly$lambda$1(LintCliClient.kt:286)
+	at com.android.tools.lint.LintCliClient.run(LintCliClient.kt:323)
+	at com.android.tools.lint.LintCliClient.mergeOnly(LintCliClient.kt:286)
+	at com.android.tools.lint.Main.run(Main.java:1788)
+	at com.android.tools.lint.Main.run(Main.java:287)
+	at jdk.internal.reflect.GeneratedMethodAccessor2283.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at com.android.build.gradle.internal.lint.AndroidLintWorkAction.invokeLintMainRunMethod(AndroidLintWorkAction.kt:103)
+	at com.android.build.gradle.internal.lint.AndroidLintWorkAction.runLint(AndroidLintWorkAction.kt:90)
+	at com.android.build.gradle.internal.lint.AndroidLintWorkAction.execute(AndroidLintWorkAction.kt:64)
+	at org.gradle.workers.internal.DefaultWorkerServer.execute(DefaultWorkerServer.java:68)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:64)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:61)
+	at org.gradle.internal.classloader.ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:103)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.lambda$execute$0(NoIsolationWorkerFactory.java:61)
+	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:44)
+	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:41)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+	at org.gradle.workers.internal.AbstractWorker.executeWrappedInBuildOperation(AbstractWorker.java:41)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.execute(NoIsolationWorkerFactory.java:58)
+	at org.gradle.workers.internal.DefaultWorkerExecutor.lambda$submitWork$1(DefaultWorkerExecutor.java:169)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runExecution(DefaultConditionalExecutionQueue.java:191)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.access$600(DefaultConditionalExecutionQueue.java:112)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner$1.run(DefaultConditionalExecutionQueue.java:168)
+	at org.gradle.internal.Factories$1.create(Factories.java:30)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.lambda$runAndReleaseLocks$0(DefaultWorkerLeaseService.java:302)
+	at org.gradle.internal.work.ResourceLockStatistics$1.measure(ResourceLockStatistics.java:43)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAndReleaseLocks(DefaultWorkerLeaseService.java:300)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocksAcquired(DefaultWorkerLeaseService.java:296)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:288)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:131)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:137)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runBatch(DefaultConditionalExecutionQueue.java:163)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.run(DefaultConditionalExecutionQueue.java:125)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:65)
+	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+Couldn't compute fix edits for Replace with �
+java.lang.IllegalArgumentException: Did not find "..." in "Exportando ao %1$s&#47;%2$s, aguard" in app\src\main\res\values-pt-rBR\strings.xml as suggested in the quickfix.
+System.Management.Automation.RemoteException
+Consider calling ReplaceStringBuilder#range() to set a larger range to
+search than the default highlight range.
+System.Management.Automation.RemoteException
+(This fix is associated with the issue id `TypographyEllipsis`,
+reported via com.android.tools.lint.checks.TypographyDetector.)
+	at com.android.tools.lint.client.api.LintFixPerformer.addReplaceString(LintFixPerformer.kt:710)
+	at com.android.tools.lint.client.api.LintFixPerformer.addEdits(LintFixPerformer.kt:366)
+	at com.android.tools.lint.client.api.LintFixPerformer.addEdits$default(LintFixPerformer.kt:341)
+	at com.android.tools.lint.client.api.LintFixPerformer.registerFix(LintFixPerformer.kt:98)
+	at com.android.tools.lint.client.api.LintFixPerformer.computeEdits(LintFixPerformer.kt:823)
+	at com.android.tools.lint.LintCliFixPerformer.computeEdits(LintCliFixPerformer.kt:80)
+	at com.android.tools.lint.SarifReporter.writeQuickFixes(SarifReporter.kt:568)
+	at com.android.tools.lint.SarifReporter.writeResults(SarifReporter.kt:315)
+	at com.android.tools.lint.SarifReporter.write(SarifReporter.kt:124)
+	at com.android.tools.lint.LintCliClient.writeReports(LintCliClient.kt:468)
+	at com.android.tools.lint.LintCliClient.performReporting(LintCliClient.kt:335)
+	at com.android.tools.lint.LintCliClient.mergeOnly$lambda$1(LintCliClient.kt:286)
+	at com.android.tools.lint.LintCliClient.run(LintCliClient.kt:323)
+	at com.android.tools.lint.LintCliClient.mergeOnly(LintCliClient.kt:286)
+	at com.android.tools.lint.Main.run(Main.java:1788)
+	at com.android.tools.lint.Main.run(Main.java:287)
+	at jdk.internal.reflect.GeneratedMethodAccessor2283.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at com.android.build.gradle.internal.lint.AndroidLintWorkAction.invokeLintMainRunMethod(AndroidLintWorkAction.kt:103)
+	at com.android.build.gradle.internal.lint.AndroidLintWorkAction.runLint(AndroidLintWorkAction.kt:90)
+	at com.android.build.gradle.internal.lint.AndroidLintWorkAction.execute(AndroidLintWorkAction.kt:64)
+	at org.gradle.workers.internal.DefaultWorkerServer.execute(DefaultWorkerServer.java:68)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:64)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:61)
+	at org.gradle.internal.classloader.ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:103)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.lambda$execute$0(NoIsolationWorkerFactory.java:61)
+	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:44)
+	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:41)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+	at org.gradle.workers.internal.AbstractWorker.executeWrappedInBuildOperation(AbstractWorker.java:41)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.execute(NoIsolationWorkerFactory.java:58)
+	at org.gradle.workers.internal.DefaultWorkerExecutor.lambda$submitWork$1(DefaultWorkerExecutor.java:169)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runExecution(DefaultConditionalExecutionQueue.java:191)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.access$600(DefaultConditionalExecutionQueue.java:112)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner$1.run(DefaultConditionalExecutionQueue.java:168)
+	at org.gradle.internal.Factories$1.create(Factories.java:30)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.lambda$runAndReleaseLocks$0(DefaultWorkerLeaseService.java:302)
+	at org.gradle.internal.work.ResourceLockStatistics$1.measure(ResourceLockStatistics.java:43)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAndReleaseLocks(DefaultWorkerLeaseService.java:300)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocksAcquired(DefaultWorkerLeaseService.java:296)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:288)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:131)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:137)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runBatch(DefaultConditionalExecutionQueue.java:163)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.run(DefaultConditionalExecutionQueue.java:125)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:65)
+	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+Wrote SARIF report to file:///C:/Users/grego/Documents/Codex%20Projects/RadioDroid/radiodroid-modern/app/build/reports/lint-results-freeDebug.sarif
+
+> Task :app:mergePlayDebugJavaResource
+> Task :app:dexBuilderPlayDebug
+> Task :app:lintFreeDebug
+> Task :app:packageFreeDebug
+> Task :app:createFreeDebugApkListingFileRedirect
+> Task :app:assembleFreeDebug
+> Task :app:mergeProjectDexPlayDebug
+> Task :app:packagePlayDebug
+> Task :app:createPlayDebugApkListingFileRedirect
+> Task :app:assemblePlayDebug
+
+[Incubating] Problems report is available at: file:///C:/Users/grego/Documents/Codex%20Projects/RadioDroid/radiodroid-modern/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 57s
+97 actionable tasks: 97 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.7.1/userguide/configuration_cache_enabling.html
+
+gradle exit code: 0
+unit tests: suites=98 tests=850 failures=0 errors=0 skipped=0
+lint: errors=0 warnings=899 hints=1
+APK free: RadioDroid-free-debug-DEV-0.86.912-morckx-c9aa1eaa.apk  16.5 MB  (17351089 bytes)
+APK play: RadioDroid-play-debug-DEV-0.86.912-morckx-c9aa1eaa.apk  17.9 MB  (18753233 bytes)

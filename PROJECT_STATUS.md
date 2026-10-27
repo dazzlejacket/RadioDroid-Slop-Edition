@@ -7,7 +7,7 @@
 **Licence:** GPL-3.0 (preserved, with upstream attribution).
 **Status date:** 2026-10-27
 **Branch of this phase:** `feature/metadata-pipeline-audit`
-**Commits of the last phases:** `9474485` (phase 9) · `faface0` (phase 10) · `a8be189` (phase 11) · `2b5741f` (phase 12) · `891cfa47` (phase 13) · `ef990555` … `1d51077a` (phase 14) — nothing was pushed
+**Commits of the last phases:** `9474485` (phase 9) · `faface0` (phase 10) · `a8be189` (phase 11) · `2b5741f` (phase 12) · `891cfa47` (phase 13) · `ef990555` … `1d51077a` (phase 14) · `e19b2e5c` … `c9aa1eaa` (phase 15) — nothing was pushed
 
 This file mirrors the phase tracker of `validation/radiodroid-audit/ROADMAP.md`
 §5. Every claim below is backed by an entry in
@@ -563,7 +563,7 @@ and the third gave three defects of ours that it has already fixed.
 | 14.3 | **The identity of the channel of a station was never kept.** The stable number of the channel was only written into the object of the station in memory, so it was lost when the app closed and the strongest rule of the resolver was dead in practice. It is now written into the database — but only when the channel was found **without a guess**, because a guess cannot be taken back | **Done** | `station/live/metadata/xmplaylist/ChannelIdentity.java`, `StationDao.java`, `StationRepository.java`, `PlayerService.java`, 24 tests |
 | 14.4 | **The seam for a second service.** The question "is this track from a service outside of the stream?" was answered with the name of the one service. `MetadataSource.isExternalService()` answers it without naming the service. The order of the values of the enum did not change, because the enum is written into the saved state by its place in the list | **Done** | `station/live/metadata/MetadataSource.java`, `MetadataSourceTest.java` |
 | 14.5 | **The identifiers of the two services are the same values.** The `guid` of a channel of StellarTunerLog is the same UUID as the `id` of a channel of xmplaylist — 165 of 165 — and the 23 channels of `StationArtistIdentity` are in both catalogues with no drift in the number. A second service therefore needs no new field at the station and no migration | **Done** | the report of the workspace, § 4.3 |
-| 14.6 | **StellarTunerLog was not wired in.** Its API needs a key, its terms forbid the keyless use, and the free tier is for personal use. The interfaces and the terms were verified against the live service, and nothing was implemented | **open** | the report of the workspace, § 6 |
+| 14.6 | **StellarTunerLog was not wired in.** Its API needs a key, its terms forbid the keyless use, and the free tier is for personal use. The interfaces and the terms were verified against the live service, and nothing was implemented | **done in phase 15** | the report of the workspace, § 6 — the object of the phase was withdrawn by the owner of the project, because the app is free and non-commercial and stays free |
 | 14.7 | **Nothing was verified on a device.** The changes were checked by the unit tests and by the build only | **UNVERIFIED** | `validation/upstream-sync/RESULTS.md` § 8 |
 
 The build of the phase, run again on the committed state:
@@ -572,6 +572,40 @@ The build of the phase, run again on the committed state:
 suites=91  tests=799  failures=0  errors=0    (768 before the phase)
 lint: 0 errors
 APK free and APK play 0.86.912-morckx-3df29828
+```
+
+---
+
+## Phase 15 — The StellarTunerLog integration (2026-10-27) ✅
+
+**Date:** 2026-10-27 · **Branch:** `feature/metadata-pipeline-audit`
+**Full report:** [`validation/stellartuner-integration/RESULTS.md`](validation/stellartuner-integration/RESULTS.md) ·
+the report of the workspace in `../validation/stellartuner-integration/RESULTS.md`
+
+StellarTunerLog is a second service that can name the track that plays on a
+channel. It is **optional** and it is **free**: the user brings the key, the
+app asks the service only when the key is there, and the default order of the
+services is still xmplaylist, so nothing changes for the user who does
+nothing.
+
+| # | Item | State | Evidence |
+|---|------|-------|----------|
+| 15.1 | **The rule of the order of the services is plain Java.** `MetadataProviderChoice.choose()` decides, and `PlayerService.showBestTrack()` is the only place that calls it. The service that the user put first wins; the other one is the way out | **Done** | `station/live/metadata/MetadataProviderChoice.java`, `MetadataProviderTest`, `MetadataProviderChoiceTest`, 11 tests |
+| 15.2 | **The talk to the service.** The key of the user is sent in the header `X-API-Key`, only to the address of the service. The key never stands in the log | **Done** | `stellartuner/StellarTunerClient.java`, `StellarTunerKeyTest` |
+| 15.3 | **The identity of a channel is the one that is already there.** The `guid` of StellarTunerLog is the same UUID as the `id` of xmplaylist (165 of 165 measured). No new field, no new rule of the import, no migration. The number of the channel is only a way out, and only when it belongs to one channel | **Done** | `stellartuner/StellarTunerChannelMap.java`, 10 tests |
+| 15.4 | **The rules of the lookup.** The list of the channels is fetched once and kept in the cache of the app for 12 h. The tracks are fetched at most every 30 s — the time that the service itself asks for. A failure doubles the wait up to 5 min, a refused key waits 15 min and tells the user once, too many calls wait 5 min | **Done** | `stellartuner/StellarTunerNowPlaying.java`, 15 tests |
+| 15.5 | **The key belongs to the user.** No key of the app is shipped. The key lives in the preferences of the app, is never shown in the list of the settings and never leaves the device | **Done** | `stellartuner/StellarTunerSettings.java`, `FragmentSettings.java` |
+| 15.6 | **Both flavours.** Every new class stands in `app/src/main/`, and the `free` and the `play` flavour differ only in the Cast and the Google helpers. So the integration is in both, and there is no work that is done twice | **Done** | `app/src/main/`, the two APKs of § 15.8 |
+| 15.7 | **The terms of the service were read, and the app stays inside them.** No scraping, no keyless use, no resale, no redistribution of the database. The remaining question of the "personal use" is written down with the address that the terms give for it | **Done** | the report of the workspace, `../validation/stellartuner-integration/RESULTS.md` |
+| 15.8 | **The build of the phase, run again on the committed state** | **Done** | see below |
+| 15.9 | **Nothing was verified on a device, and the service was never called with a key.** No account was created, by design: the key belongs to the user. The reader of the answers is covered by the tests, the talk to the service is not | **UNVERIFIED** | `validation/stellartuner-integration/RESULTS.md` § 10 |
+
+The build of the phase, run again on the committed state:
+
+```
+suites=98  tests=850  failures=0  errors=0    (799 before the phase)
+lint: 0 errors
+APK free and APK play 0.86.912-morckx-c9aa1eaa
 ```
 
 ---
@@ -659,7 +693,16 @@ These are **not** claimed as done anywhere in this repository.
   new code in this workspace does not use it.
 * **The Last.fm scrobbling needs an API key of the user** — RadioDroid ships
   no key of its own. The **xmplaylist** lookup is off by default. The
-  **pre recording** needs the rewind to be switched on.
+  **StellarTunerLog** lookup is off by default and needs a key of the user.
+  The **pre recording** needs the rewind to be switched on.
+* **The "personal use" of the terms of StellarTunerLog is not defined by the
+  service.** RadioDroid is free and non-commercial, it is not paid and it does
+  not resell anything, but a service that is widely distributed is not
+  clearly a "personal" use. § 4 and § 9 of the terms give an address for the
+  question of a licence (`api@stellarlog.com`); nothing was asked there, so
+  the question is open. The reading of the terms is in
+  [`validation/stellartuner-integration/RESULTS.md`](validation/stellartuner-integration/RESULTS.md)
+  of the outer repository.
 
 ---
 
