@@ -33,6 +33,7 @@
     <string name="action_delete">Delete</string>
     <string name="action_delete_history">Delete history</string>
     <string name="action_delete_favorites">Delete favorites</string>
+    <string name="action_clear_all_favorites">Clear all favorites</string>
     <string name="action_delete_stream_history">Clear track history</string>
     <string name="action_ok">OK</string>
     <string name="action_cancel">Cancel</string>
@@ -236,6 +237,7 @@
     <string name="notify_autostarred">Station has been automatically added to favorites</string>
     <string name="notify_unstarred">Station has been removed from favorites</string>
     <string name="notify_deleted_favorites">The favorites have been deleted</string>
+    <string name="notify_cleared_all_favorites">%1$d favorites have been cleared</string>
     <string name="notify_deleted_history">The history has been deleted</string>
 
     <string name="notify_open_link_failure">No application found to open the link</string>
@@ -247,6 +249,7 @@
 
     <string name="alert_delete_history">Do you really want to delete the history?</string>
     <string name="alert_delete_favorites">Do you really want to delete all favorites?</string>
+    <string name="alert_clear_all_favorites">Do you really want to remove all favorites?\n\nThe stations that you imported from a playlist stay in their folders.</string>
     <string name="yes">Yes</string>
     <string name="no">No</string>
 

@@ -110,4 +110,31 @@ public class ExplicitArtistTest {
 
         assertEquals(ExplicitArtist.Kind.ARTIST, result.getKind());
     }
+
+    @Test
+    public void aDateWithTheNameOfTheMonthIsAConcert() {
+        ExplicitArtist result = ExplicitArtist.parse("Oct 22 2003 Seattle, WA");
+
+        assertEquals(ExplicitArtist.Kind.CONCERT, result.getKind());
+        assertEquals("Oct 22 2003", result.getConcertInfo().getDateText());
+        assertEquals("Seattle, WA", result.getConcertInfo().getVenueText());
+    }
+
+    @Test
+    public void aYearWithAVenueIsAConcert() {
+        ExplicitArtist result = ExplicitArtist.parse("1990 Honolulu");
+
+        assertEquals(ExplicitArtist.Kind.CONCERT, result.getKind());
+        assertEquals("1990", result.getConcertInfo().getDateText());
+        assertEquals("Honolulu", result.getConcertInfo().getVenueText());
+    }
+
+    @Test
+    public void aBandWithAYearInItsNameIsAnArtist() {
+        // "The 1975" is a band and not a concert.
+        ExplicitArtist result = ExplicitArtist.parse("The 1975");
+
+        assertEquals(ExplicitArtist.Kind.ARTIST, result.getKind());
+        assertEquals("The 1975", result.getValue());
+    }
 }

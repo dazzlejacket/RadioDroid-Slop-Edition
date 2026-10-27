@@ -238,6 +238,7 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.JELLY_BEAN) {
                 findPreference("settings_retry_timeout").setVisible(false);
                 findPreference("settings_retry_delay").setVisible(false);
+                findPreference("settings_retry_max_delay").setVisible(false);
             }
         } else if (s.equals("pref_category_mpd")) {
             findPreference("mpd_servers_viewer").setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {

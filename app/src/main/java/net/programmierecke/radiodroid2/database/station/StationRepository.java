@@ -244,6 +244,30 @@ public class StationRepository {
         return true;
     }
 
+    /**
+     * Brings the copy of the favourites in the database in step with the list
+     * of the preferences.
+     *
+     * <p>The favourites of the user live in the preferences. The database only
+     * holds a copy of them, so that the search for the favourites and the list
+     * of the Android Auto can find them. Without this copy being in step, a
+     * station that the user has removed would still be found by the search for
+     * the favourites and would still be shown in the car.</p>
+     *
+     * <p>The full text index does not hold the favourite flag, so the index
+     * does not have to be rebuilt.</p>
+     *
+     * @param favouriteUuids the uuids of the favourites of the user.
+     */
+    public void syncFavouriteFlags(@NonNull List<String> favouriteUuids) {
+        database.stationDao().clearAllFavourites();
+        for (String uuid : favouriteUuids) {
+            if (uuid != null && !uuid.isEmpty()) {
+                database.stationDao().setFavourite(uuid);
+            }
+        }
+    }
+
     /** Moves a station into a folder. */
     public boolean moveToFolder(@NonNull String stationUuid, @Nullable String folderId, int sortOrder) {
         int changed = database.stationDao().moveToFolder(stationUuid, folderId, sortOrder);

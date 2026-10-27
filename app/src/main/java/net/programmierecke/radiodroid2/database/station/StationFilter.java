@@ -24,6 +24,7 @@ public class StationFilter {
     private boolean favouritesOnly;
     @Nullable
     private String folderId;
+    private boolean importedOnly;
 
     @Nullable
     public String getGenre() {
@@ -98,10 +99,26 @@ public class StationFilter {
         this.folderId = emptyToNull(folderId);
     }
 
+    /**
+     * True when only the imported stations are listed.
+     *
+     * <p>An imported station is a station that came from a playlist or from a
+     * Xtream account. The imported stations are kept in the local database,
+     * so that they can be searched and browsed like every other station.</p>
+     */
+    public boolean isImportedOnly() {
+        return importedOnly;
+    }
+
+    public void setImportedOnly(boolean importedOnly) {
+        this.importedOnly = importedOnly;
+    }
+
     /** True when no filter at all is set. */
     public boolean isEmpty() {
         return genre == null && country == null && language == null && codec == null
-                && minBitrate == 0 && maxBitrate == 0 && !favouritesOnly && folderId == null;
+                && minBitrate == 0 && maxBitrate == 0 && !favouritesOnly && folderId == null
+                && !importedOnly;
     }
 
     /** A copy of this filter, so a change does not affect the original. */
@@ -115,6 +132,7 @@ public class StationFilter {
         copy.maxBitrate = maxBitrate;
         copy.favouritesOnly = favouritesOnly;
         copy.folderId = folderId;
+        copy.importedOnly = importedOnly;
         return copy;
     }
 

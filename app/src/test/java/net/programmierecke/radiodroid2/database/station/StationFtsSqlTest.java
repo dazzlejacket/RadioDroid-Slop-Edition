@@ -204,10 +204,62 @@ class StationFtsSqlTest {
         assertEquals(42, result.getInt(1));
     }
 
+    /**
+     * An imported station has to be found by the global search as well.
+     *
+     * <p>The imported stations live in the local database, next to every other
+     * station, so the search finds them like every other station. A user who
+     * imports a playlist expects to find its stations by their name.</p>
+     */
+    @Test
+    void anImportedStationIsFoundByTheGlobalSearch() throws Exception {
+        createTablesWithImportedColumns();
+        insertStation(1, "Pearl Jam Radio", "rock", "United States", "english");
+        statement.execute("UPDATE `stations` SET `imported` = 1 WHERE `id` = 1");
+        statement.execute(StationFts.INSERT_ALL);
+
+        assertEquals(Arrays.asList("Pearl Jam Radio"), search("Pearl Jam"));
+    }
+
+    /**
+     * The filter of the imported stations has to return the imported stations
+     * of every source and nothing else.
+     */
+    @Test
+    void theImportedFilterReturnsOnlyTheImportedStations() throws Exception {
+        createTablesWithImportedColumns();
+        insertStation(1, "Pearl Jam Radio", "rock", "United States", "english");
+        insertStation(2, "BBC Radio 4", "classical", "United Kingdom", "english");
+        insertStation(3, "Bruce Springsteen Radio", "rock", "United States", "english");
+        statement.execute("UPDATE `stations` SET `imported` = 1 WHERE `id` IN (1, 3)");
+
+        StationFilter filter = new StationFilter();
+        filter.setImportedOnly(true);
+
+        List<String> names = queryWithFilter(filter);
+
+        assertEquals(2, names.size());
+        assertTrue(names.contains("Pearl Jam Radio"));
+        assertTrue(names.contains("Bruce Springsteen Radio"));
+        assertFalse(names.contains("BBC Radio 4"));
+    }
+
     /** The tables that the app creates: the stations and the full text index. */
     private void createTables() throws SQLException {
         statement.execute(Migrations.CREATE_STATIONS_TABLE);
         statement.execute(StationFts.CREATE);
+    }
+
+    /**
+     * The tables of a database that already knows the imported stations. The
+     * fields are added by the same statements that the migration uses, so that
+     * the test and the app cannot drift apart.
+     */
+    private void createTablesWithImportedColumns() throws SQLException {
+        createTables();
+        for (String sql : Migrations.ADD_IMPORTED_FIELDS) {
+            statement.execute(sql);
+        }
     }
 
     private void insertStation(int id, String name, String tags, String country, String language)
@@ -239,6 +291,28 @@ class StationFtsSqlTest {
         List<String> names = new ArrayList<>();
         PreparedStatement query = connection.prepareStatement(sql);
         query.setString(1, match);
+        ResultSet result = query.executeQuery();
+        while (result.next()) {
+            names.add(result.getString("name"));
+        }
+        query.close();
+        return names;
+    }
+
+    /**
+     * The station query of the app, with the statements of the app.
+     *
+     * @return the names of the stations that were found.
+     */
+    private List<String> queryWithFilter(StationFilter filter) throws SQLException {
+        String sql = StationQueryBuilder.buildQuery(filter, StationSort.NAME, 0);
+        List<Object> args = StationQueryBuilder.buildArguments(filter);
+
+        List<String> names = new ArrayList<>();
+        PreparedStatement query = connection.prepareStatement(sql);
+        for (int i = 0; i < args.size(); i++) {
+            query.setObject(i + 1, args.get(i));
+        }
         ResultSet result = query.executeQuery();
         while (result.next()) {
             names.add(result.getString("name"));

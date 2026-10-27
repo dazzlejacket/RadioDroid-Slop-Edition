@@ -1,6 +1,7 @@
 package net.programmierecke.radiodroid2.database.station;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -68,6 +69,37 @@ class StationQueryBuilderTest {
 
         assertEquals("favourite = 1", StationQueryBuilder.buildWhereClause(filter));
         assertTrue(StationQueryBuilder.buildArguments(filter).isEmpty());
+    }
+
+    /**
+     * The imported stations are marked with a flag in the database, so the
+     * filter has no bind argument either.
+     */
+    @Test
+    void anImportedFilterHasNoArgument() {
+        StationFilter filter = new StationFilter();
+        filter.setImportedOnly(true);
+
+        assertEquals("imported = 1", StationQueryBuilder.buildWhereClause(filter));
+        assertTrue(StationQueryBuilder.buildArguments(filter).isEmpty());
+    }
+
+    @Test
+    void theImportedFilterIsNotAnEmptyFilter() {
+        StationFilter filter = new StationFilter();
+        filter.setImportedOnly(true);
+
+        assertFalse(filter.isEmpty());
+    }
+
+    @Test
+    void aCopyKeepsTheImportedFilter() {
+        StationFilter filter = new StationFilter();
+        filter.setImportedOnly(true);
+
+        StationFilter copy = filter.copy();
+
+        assertTrue(copy.isImportedOnly());
     }
 
     @Test
@@ -162,5 +194,18 @@ class StationQueryBuilderTest {
         assertTrue(sql.contains("JOIN station_fts ON stations.id = station_fts.rowid"));
         assertTrue(sql.contains("station_fts MATCH ?"));
         assertTrue(sql.endsWith("LIMIT 25"));
+    }
+
+    /**
+     * The global search must not hide the imported stations. They live in the
+     * same table as every other station, so the search finds them like every
+     * other station.
+     */
+    @Test
+    void theSearchStatementDoesNotHideTheImportedStations() {
+        String sql = StationQueryBuilder.buildSearchQuery(StationSort.NAME, 25);
+
+        assertFalse(sql.contains("imported"),
+                "the search must find the imported stations as well");
     }
 }

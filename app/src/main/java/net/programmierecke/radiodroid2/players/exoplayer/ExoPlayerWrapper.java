@@ -214,7 +214,18 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
 
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context.getApplicationContext());
         final int retryTimeout = prefs.getInt("settings_retry_timeout", 10);
-        final int retryDelay = prefs.getInt("settings_retry_delay", 100);
+        final int retryDelay = prefs.getInt("settings_retry_delay", 1000);
+
+        // The backoff of the automatic recovery follows the settings of the
+        // user. The first attempt waits for the base delay, every following
+        // attempt waits twice as long, and no attempt waits longer than the
+        // maximum delay. The base delay has a lower bound, so that a station
+        // which is down is not hammered with requests.
+        long baseDelayMillis = Math.max(retryDelay, 1_000L);
+        long maxDelayMillis = Math.max(baseDelayMillis,
+                prefs.getInt("settings_retry_max_delay", (int) RetryPolicy.DEFAULT_MAX_DELAY_MILLIS));
+        reconnectController.setPolicy(new RetryPolicy(RetryPolicy.DEFAULT_MAX_ATTEMPTS,
+                baseDelayMillis, maxDelayMillis));
 
         // Enable the time-shift ring buffer only when rewind is enabled and for progressive
         // (ICY) streams; HLS has its own live window and a different seek path.
@@ -311,6 +322,11 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
         }
 
         AppLog.i(TAG, "The stream is opened again. url=" + streamUrl);
+
+        // The new stream needs a new silence clock. Otherwise a stream that
+        // was silent before the reconnect would be reported as stalled right
+        // away.
+        stallDetector.onStreamStarted(System.currentTimeMillis());
 
         // The factory builds a fresh data source for every stream, so the
         // broken connection is not used again.
@@ -651,6 +667,10 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
     @Override
     public void onDataSourceConnectionLostIrrecoverably() {
         AppLog.i(TAG, "Connection lost irrecoverably.");
+
+        // The data source gave up on the connection, so the stream is opened
+        // again by the recovery.
+        recoverFromFailure();
     }
 
     void resumeWhenNetworkConnected() {
@@ -878,6 +898,36 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
      * one attempt budget for all of them.</p>
      */
     private void recoverFromFailure() {
+        Handler handler = playerThreadHandler;
+        if (handler == null) {
+            return;
+        }
+
+        // A failure is reported by the player and by the loader, so the
+        // decision is made on the player thread. This also makes sure that a
+        // failure which arrives while the user stops the playback is ignored.
+        handler.post(this::recoverFromFailureOnPlayerThread);
+    }
+
+    /**
+     * The part of the recovery that runs on the player thread.
+     */
+    private void recoverFromFailureOnPlayerThread() {
+        if (player == null) {
+            // The playback was stopped while the failure was on its way.
+            AppLog.i(TAG, "The stream failed, but the playback is already stopped. Not recovering.");
+            return;
+        }
+
+        if (pendingReconnect != null) {
+            // A recovery is already running. The same failure is usually
+            // reported more than once - the data source gives up and the
+            // player reports the error - and such a second report must not
+            // use up another attempt.
+            AppLog.d(TAG, "A recovery is already running. The failure is ignored.");
+            return;
+        }
+
         boolean networkAvailable = (context != null) && Utils.hasAnyConnection(context);
 
         ReconnectController.Decision decision = reconnectController.onStreamFailure(networkAvailable);
@@ -894,14 +944,22 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
                 break;
             case WAIT_FOR_NETWORK:
                 AppLog.i(TAG, "The stream failed and there is no network. Waiting for the network.");
-                stateListener.onPlayerWarning(R.string.warning_no_network_trying_resume);
+                // The method warns the user itself.
                 resumeWhenNetworkConnected();
                 break;
             case RECONNECT:
             default:
+                reportReconnecting();
                 scheduleReconnect(reconnectController.getDelayMillis());
                 break;
         }
+    }
+
+    private void reportReconnecting() {
+        if (reconnectController.getAttempt() != 1) {
+            return;
+        }
+        stateListener.onPlayerWarning(R.string.warning_reconnecting);
     }
 
     /**
@@ -949,12 +1007,12 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
     public void onPlayerErrorChanged(PlaybackException error) {
         AppLog.d(TAG, "Player error: ", error);
 
-        // The player surfaces the error when the load error policy gave up.
-        // This is the only place that reports it, so the user gets exactly
-        // one message per failed stream.
-        cancelReconnect();
-        stop();
-        stateListener.onPlayerError(R.string.error_play_stream);
+        // The error is not reported to the user right away. The reconnect
+        // controller decides whether the stream is opened again, whether the
+        // playback waits for the network, or whether the playback gives up.
+        // Only the last case reports the error, so the user gets exactly one
+        // message per failed stream.
+        recoverFromFailure();
     }
 
     @Override
@@ -963,49 +1021,43 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
     }
 
     final class CustomLoadErrorHandlingPolicy extends DefaultLoadErrorHandlingPolicy {
-        final int MIN_RETRY_DELAY_MS = 10;
+        // A retry must not hammer the server of the station, so the delay has
+        // a sensible minimum even when the user sets a very small value.
+        final int MIN_RETRY_DELAY_MS = 500;
         final SharedPreferences sharedPrefs = PreferenceManager.getDefaultSharedPreferences(context);
 
         // We need to read the retry delay here on each error again because the user might change
         // this value between retries and experiment with different vales to get the best result for
         // the specific situation. We also need to make sure that a sensible minimum value is chosen.
         int getSanitizedRetryDelaySettingsMs() {
-            return Math.max(sharedPrefs.getInt("settings_retry_delay", 100), MIN_RETRY_DELAY_MS);
+            return Math.max(sharedPrefs.getInt("settings_retry_delay", 1000), MIN_RETRY_DELAY_MS);
         }
 
         @Override
         public long getRetryDelayMsFor(LoadErrorInfo loadErrorInfo) {
-
-            int retryDelay = getSanitizedRetryDelaySettingsMs();
             IOException exception = loadErrorInfo.exception;
 
             if (exception instanceof HttpDataSource.InvalidContentTypeException) {
                 // The content type is wrong, so the stream cannot play at all.
-                // The error is reported by onPlayerErrorChanged().
+                // The error is reported by the recovery.
                 return C.TIME_UNSET; // Immediately surface error if we cannot play content type
             }
 
-            boolean networkAvailable = Utils.hasAnyConnection(context);
-
-            // The reconnect controller owns the attempt budget and the backoff,
-            // so the player, the stall detector and the network monitor can
-            // never fight over who retries the stream.
-            ReconnectController.Decision decision = reconnectController.onStreamFailure(networkAvailable);
-
-            switch (decision) {
-                case IGNORE:
-                    // The user paused or stopped, so the failure is expected.
-                    return C.TIME_UNSET;
-                case GIVE_UP:
-                    // The error is reported by onPlayerErrorChanged().
-                    return C.TIME_UNSET;
-                case WAIT_FOR_NETWORK:
-                    resumeWhenNetworkConnected();
-                    return retryDelay;
-                case RECONNECT:
-                default:
-                    break;
+            if (!InPlaceRetryPolicy.allowsInPlaceRetry(isHls, loadErrorInfo.errorCount)) {
+                // A live stream must not be retried in place. Media3 restarts
+                // the extractor of a progressive stream when it retries, which
+                // throws the buffered audio away and leaves the playback
+                // silent. The reconnect controller opens the stream again
+                // instead, and it waits between the attempts.
+                //
+                // The attempt budget belongs to the reconnect controller, so
+                // this policy must not spend any of it.
+                return C.TIME_UNSET;
             }
+
+            // An HLS stream is a list of segments, so the player can ask for
+            // the next segment again without throwing the decoder away.
+            int retryDelay = getSanitizedRetryDelaySettingsMs();
 
             if (BuildConfig.DEBUG) {
                 AppLog.d(TAG, "Providing retry delay of " + retryDelay + "ms " +
@@ -1018,9 +1070,10 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
 
         @Override
         public int getMinimumLoadableRetryCount(int dataType) {
-            // The reconnect controller decides when the attempts are used up,
-            // so the player must not give up before it.
-            return reconnectController.getMaxAttempts() + 1;
+            // The in place retries of an HLS stream are few, and they do not
+            // use the budget of the reconnect controller. Every other stream
+            // is opened again by the controller.
+            return InPlaceRetryPolicy.minimumLoadableRetryCount(isHls);
         }
     }
 
@@ -1045,6 +1098,16 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
                     break;
             }
 
+            if (LiveStreamState.isDead(playbackState)) {
+                // A live stream has no end. When the player reports that the
+                // stream ended, the connection was closed by the server, a
+                // proxy or the network, and the stream has to be opened again.
+                // Nothing else reports the end of a live stream, so without
+                // this rule the radio would stay silent while the player
+                // still believes that it is playing.
+                AppLog.w(TAG, "The stream ended. Recovering.");
+                recoverFromFailure();
+            }
         }
 
         @Override

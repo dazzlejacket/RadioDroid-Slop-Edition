@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The playback is recovering from a broken stream. -->
+    <string name="warning_reconnecting">The stream was interrupted. Reconnecting…</string>
+
+
+    <!-- The longest wait between two attempts to open a broken stream. -->
+    <string name="settings_retry_max_delay">Longest reconnection delay</string>
+</resources>

@@ -93,4 +93,148 @@ public class ConcertInfoTest {
     public void theDateMustBeAtTheStart() {
         assertNull(ConcertInfo.parse("Seattle, WA 10.22.03"));
     }
+
+    // A date that names the month.
+
+    @Test
+    public void aDateWithTheNameOfTheMonthIsAConcert() {
+        ConcertInfo info = ConcertInfo.parse("Oct 22 2003 Seattle, WA");
+
+        assertNotNull(info);
+        assertEquals("Oct 22 2003", info.getDateText());
+        assertEquals("Seattle, WA", info.getVenueText());
+        assertEquals("Oct 22 2003 Seattle, WA", info.getFullText());
+    }
+
+    @Test
+    public void aDateWithTheFullNameOfTheMonthIsAConcert() {
+        ConcertInfo info = ConcertInfo.parse("October 22, 2003 Seattle, WA");
+
+        assertNotNull(info);
+        assertEquals("October 22, 2003", info.getDateText());
+        assertEquals("Seattle, WA", info.getVenueText());
+    }
+
+    @Test
+    public void aDateWithTheDayInFrontOfTheMonthIsAConcert() {
+        ConcertInfo info = ConcertInfo.parse("22 Oct 2003 Seattle, WA");
+
+        assertNotNull(info);
+        assertEquals("22 Oct 2003", info.getDateText());
+        assertEquals("Seattle, WA", info.getVenueText());
+    }
+
+    @Test
+    public void aDateWithTheYearInFrontOfTheMonthIsAConcert() {
+        ConcertInfo info = ConcertInfo.parse("2003 Oct 22 Seattle, WA");
+
+        assertNotNull(info);
+        assertEquals("2003 Oct 22", info.getDateText());
+        assertEquals("Seattle, WA", info.getVenueText());
+    }
+
+    @Test
+    public void aDateWithTheYearInFrontOfTheDayIsAConcert() {
+        ConcertInfo info = ConcertInfo.parse("2003 22 Oct Seattle, WA");
+
+        assertNotNull(info);
+        assertEquals("2003 22 Oct", info.getDateText());
+        assertEquals("Seattle, WA", info.getVenueText());
+    }
+
+    @Test
+    public void aDateWithTheNameOfTheMonthInSmallLettersIsAConcert() {
+        assertNotNull(ConcertInfo.parse("sept 5 1990 Boston, MA"));
+        assertNotNull(ConcertInfo.parse("22nd Oct 2003 Boston, MA"));
+    }
+
+    @Test
+    public void aDateWithTheNameOfTheMonthThatDoesNotExistIsNoConcert() {
+        assertNull(ConcertInfo.parse("Feb 30 2003 Seattle, WA"));
+        assertNull(ConcertInfo.parse("Foobar 22 2003 Seattle, WA"));
+    }
+
+    @Test
+    public void aDateWithTheNameOfTheMonthNeedsFourDigitsOfTheYear() {
+        assertNull(ConcertInfo.parse("Oct 22 03 Seattle, WA"));
+    }
+
+    // The day and the month in the wrong order.
+
+    @Test
+    public void aDateWithTheDayBeforeTheMonthIsAConcert() {
+        ConcertInfo info = ConcertInfo.parse("22.10.03 Seattle, WA");
+
+        assertNotNull(info);
+        assertEquals("22.10.03", info.getDateText());
+        assertEquals("Seattle, WA", info.getVenueText());
+    }
+
+    @Test
+    public void aDateWithTheLastDayOfTheMonthInFrontIsAConcert() {
+        ConcertInfo info = ConcertInfo.parse("31.12.95 Seattle, WA");
+
+        assertNotNull(info);
+        assertEquals("31.12.95", info.getDateText());
+        assertEquals("Seattle, WA", info.getVenueText());
+    }
+
+    @Test
+    public void aDateThatCannotBeADateIsNoConcert() {
+        // Both numbers are too big to be a month, so no order works.
+        assertNull(ConcertInfo.parse("13.45.99 Seattle, WA"));
+        assertNull(ConcertInfo.parse("22.13.03 Seattle, WA"));
+    }
+
+    // A year at the beginning of the text.
+
+    @Test
+    public void aYearWithAVenueBehindItIsAConcert() {
+        ConcertInfo info = ConcertInfo.parse("1990 Honolulu");
+
+        assertNotNull(info);
+        assertEquals("1990", info.getDateText());
+        assertEquals("Honolulu", info.getVenueText());
+        assertEquals("1990 Honolulu", info.getFullText());
+    }
+
+    @Test
+    public void aLonelyYearIsNoConcert() {
+        // A lonely year says nothing about a concert.
+        assertNull(ConcertInfo.parse("1990"));
+        assertNull(ConcertInfo.parse("1990   "));
+    }
+
+    @Test
+    public void aBandWithAYearInItsNameIsNoConcert() {
+        assertNull(ConcertInfo.parse("The 1975"));
+        assertNull(ConcertInfo.parse("Blink 182"));
+    }
+
+    @Test
+    public void theYearOfTheConcertHasToBeAPlausibleOne() {
+        assertNull(ConcertInfo.parse("1890 Honolulu"));
+        assertNull(ConcertInfo.parse("2190 Honolulu"));
+    }
+
+    // The length of the date and the reading of the concert have to agree.
+
+    @Test
+    public void theLengthOfTheDateIsTheSameForEveryForm() {
+        assertEquals(8, ConcertInfo.datePrefixLength("10.22.03 Seattle, WA"));
+        assertEquals(10, ConcertInfo.datePrefixLength("2003-10-22 Seattle, WA"));
+        assertEquals(11, ConcertInfo.datePrefixLength("Oct 22 2003 Seattle, WA"));
+        assertEquals(16, ConcertInfo.datePrefixLength("October 22, 2003 Seattle, WA"));
+        assertEquals(11, ConcertInfo.datePrefixLength("22 Oct 2003 Seattle, WA"));
+        assertEquals(4, ConcertInfo.datePrefixLength("1990 Honolulu"));
+    }
+
+    @Test
+    public void aTextThatIsNoDateHasNoLengthOfTheDate() {
+        assertEquals(0, ConcertInfo.datePrefixLength("The 1975"));
+        assertEquals(0, ConcertInfo.datePrefixLength("13.45.99 Seattle, WA"));
+        assertEquals(0, ConcertInfo.datePrefixLength("1990"));
+        assertEquals(0, ConcertInfo.datePrefixLength(""));
+        assertEquals(0, ConcertInfo.datePrefixLength(null));
+    }
 }

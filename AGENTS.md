@@ -36,7 +36,10 @@ remote and do not rewrite published history.
    do not rewrite it.
 6. **Preserve the UX.** Do not remove, rename or re-key user-facing settings,
    strings or preferences. `settings_*` keys in `res/xml/preferences.xml` are
-   persisted on users' devices.
+   persisted on users' devices. A new key may be added when a setting is
+   needed. The key `settings_retry_delay` keeps its key and its title; since
+   2026-10-26 it is the base delay of the automatic reconnection, and
+   `settings_retry_max_delay` is the longest wait between two attempts.
 7. **No secrets.** No API keys, tokens or passwords in the repository. The
    Last.fm key is read from the build config, not hard-coded.
 8. **Target SDK policy.** `compileSdk` / `targetSdk` are **37**. When a new
@@ -75,9 +78,18 @@ remote and do not rewrite published history.
 14. **One strings file per new screen.** A new screen puts its strings into
     its own file under `app/src/main/res/values/` (`strings_folders.xml`,
     `strings_search.xml`, `strings_near_me.xml`, `strings_lyrics.xml`,
-    `strings_widget.xml`, `strings_recording.xml`). That keeps the big
-    translation files of the app untouched and makes the screen easy to
-    remove again.
+    `strings_widget.xml`, `strings_recording.xml`, `strings_playback.xml`,
+    `strings_imported.xml`). That keeps the big translation files of the app
+    untouched and makes the screen easy to remove again.
+15. **One retry budget, one owner.** `players/exoplayer/ReconnectController`
+    owns the decision to open a broken stream again and the attempt budget.
+    The load error policy of the player (`CustomLoadErrorHandlingPolicy`) must
+    not decide a retry of its own and must not spend an attempt of the
+    controller: a progressive live stream is never retried in place, because
+    Media3 restarts its extractor and throws the buffered audio away. The rule
+    lives in `players/exoplayer/InPlaceRetryPolicy`, the end of a live stream
+    is recognised by `players/exoplayer/LiveStreamState`, and both are plain
+    Java, so they can be checked in a unit test.
 
 ## Toolchain
 

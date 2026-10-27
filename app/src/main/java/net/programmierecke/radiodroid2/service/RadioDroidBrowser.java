@@ -29,6 +29,7 @@ import net.programmierecke.radiodroid2.database.station.StationRepository;
 import net.programmierecke.radiodroid2.database.station.StationSort;
 import net.programmierecke.radiodroid2.logging.AppLog;
 import net.programmierecke.radiodroid2.station.DataRadioStation;
+import net.programmierecke.radiodroid2.station.ImportedStationQuery;
 import net.programmierecke.radiodroid2.station.live.StreamLiveInfo;
 
 import java.util.ArrayList;
@@ -88,6 +89,11 @@ public class RadioDroidBrowser {
      * The number of stations that a search returns.
      */
     private static final int SEARCH_LIST_SIZE = 30;
+
+    /**
+     * The number of imported stations that are shown.
+     */
+    private static final int IMPORTED_LIST_SIZE = 50;
 
     /**
      * How long the content of a node is kept, so that the car gets it again
@@ -199,6 +205,11 @@ public class RadioDroidBrowser {
 
         if (AutoBrowseIds.FOLDERS.equals(baseId)) {
             loadFolders(result);
+            return;
+        }
+
+        if (BrowserItemFactory.IMPORTED_STATIONS.equals(baseId)) {
+            loadImportedStations(result);
             return;
         }
 
@@ -356,6 +367,34 @@ public class RadioDroidBrowser {
             }
             cache.put(AutoBrowseIds.FOLDERS, new BrowseResult(items));
             sendResult(result, items);
+        });
+    }
+
+    /**
+     * The stations that the user imported into the app.
+     *
+     * <p>The import puts the stations into the local database, so the car can
+     * show them without asking the radio browser for them. They are the
+     * stations of every playlist and of every Xtream account, in one flat
+     * list - the same list that the screen of the phone shows.</p>
+     */
+    private void loadImportedStations(MediaBrowserServiceCompat.Result<List<MediaBrowserCompat.MediaItem>> result) {
+        if (sendFromCache(BrowserItemFactory.IMPORTED_STATIONS, result)) {
+            return;
+        }
+
+        result.detach();
+
+        networkExecutor.execute(() -> {
+            List<DataRadioStation> stations = new ArrayList<>();
+            try {
+                StationRepository repository = new StationRepository(radioDroidApp);
+                stations.addAll(repository.list(ImportedStationQuery.buildFilter(),
+                        ImportedStationQuery.getSort(), IMPORTED_LIST_SIZE));
+            } catch (Exception e) {
+                AppLog.e(TAG, "Could not load the imported stations: " + e.getMessage());
+            }
+            deliverStations(BrowserItemFactory.IMPORTED_STATIONS, stations, result);
         });
     }
 
@@ -689,6 +728,10 @@ public class RadioDroidBrowser {
         items.add(rootItem(AutoBrowseIds.FOLDERS,
                 resources.getString(R.string.settings_folders),
                 resourceToUri(resources, R.drawable.ic_folder_white_24dp)));
+
+        items.add(BrowserItemFactory.toBrowserItem(BrowserItemFactory.importedStationsItem(
+                resources.getString(R.string.nav_item_imported),
+                resourceToUri(resources, R.drawable.ic_load_playlist_24dp))));
 
         items.add(rootItem(AutoBrowseIds.RECENT,
                 resources.getString(R.string.browser_recently_played),

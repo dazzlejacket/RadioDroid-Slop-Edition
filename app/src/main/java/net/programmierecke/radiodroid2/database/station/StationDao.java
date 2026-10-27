@@ -159,6 +159,25 @@ public interface StationDao {
     @Query("UPDATE stations SET favourite = 0 WHERE stationUuid = :uuid")
     int clearFavourite(@NonNull String uuid);
 
+    /**
+     * Removes the favourite flag of every station.
+     *
+     * <p>Used to bring the copy of the favourites in the database in step with
+     * the list of the preferences.</p>
+     */
+    @Query("UPDATE stations SET favourite = 0 WHERE favourite = 1")
+    int clearAllFavourites();
+
+    /**
+     * Sets the favourite flag of a station, without touching the time it was
+     * added.
+     *
+     * <p>Used to bring the copy of the favourites in the database in step with
+     * the list of the preferences.</p>
+     */
+    @Query("UPDATE stations SET favourite = 1 WHERE stationUuid = :uuid")
+    int setFavourite(@NonNull String uuid);
+
     @Query("UPDATE stations SET folderId = :folderId, sortOrder = :sortOrder WHERE stationUuid = :uuid")
     int moveToFolder(@NonNull String uuid, @Nullable String folderId, int sortOrder);
 

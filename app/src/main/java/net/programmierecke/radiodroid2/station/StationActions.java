@@ -26,6 +26,7 @@ import com.google.android.material.snackbar.Snackbar;
 
 import net.programmierecke.radiodroid2.ActivityMain;
 import net.programmierecke.radiodroid2.FavouriteManager;
+import net.programmierecke.radiodroid2.FavouritesUndo;
 import net.programmierecke.radiodroid2.R;
 import net.programmierecke.radiodroid2.RadioBrowserServerManager;
 import net.programmierecke.radiodroid2.RadioDroidApp;
@@ -141,15 +142,104 @@ public class StationActions {
         final FavouriteManager favouriteManager = radioDroidApp.getFavouriteManager();
         final int removedIdx = favouriteManager.remove(station.StationUuid);
 
-        if (view != null) {
-            final View viewAttachTo = view.getRootView().findViewById(R.id.fragment_player_small);
-
-            Snackbar snackbar = Snackbar
-                    .make(viewAttachTo, R.string.notify_station_removed_from_list, 6000);
-            snackbar.setAnchorView(viewAttachTo);
-            snackbar.setAction(R.string.action_station_removed_from_list_undo, view1 -> favouriteManager.restore(station, removedIdx));
-            snackbar.show();
+        if (view == null) {
+            return;
         }
+
+        final View viewAttachTo = view.getRootView().findViewById(R.id.fragment_player_small);
+
+        if (viewAttachTo == null) {
+            // There is no view to hold the message, so the user only gets a
+            // toast, without the undo. The station is out of the list in any
+            // case.
+            Toast toast = Toast.makeText(context, context.getString(R.string.notify_unstarred), Toast.LENGTH_SHORT);
+            toast.show();
+            return;
+        }
+
+        Snackbar snackbar = Snackbar
+                .make(viewAttachTo, R.string.notify_station_removed_from_list, 6000);
+        snackbar.setAnchorView(viewAttachTo);
+        snackbar.setAction(R.string.action_station_removed_from_list_undo, view1 -> favouriteManager.restore(station, removedIdx));
+        snackbar.show();
+    }
+
+    /**
+     * Asks the user whether all of the favourites should be removed and
+     * removes them when the user agrees.
+     *
+     * <p>The list on the screen is empty right after the removal, because the
+     * manager tells its observers about the change. The removal can be
+     * undone, as long as the user presses the undo button of the message
+     * that appears afterwards.</p>
+     *
+     * <p>The stations of the local database are not touched: a station that
+     * was imported from a playlist keeps its row and its folder, it is only
+     * not a favourite any more.</p>
+     *
+     * @param activity the activity that shows the question and the message.
+     */
+    public static void clearAllFavourites(final @NonNull FragmentActivity activity) {
+        final RadioDroidApp radioDroidApp = (RadioDroidApp) activity.getApplicationContext();
+        final FavouriteManager favouriteManager = radioDroidApp.getFavouriteManager();
+
+        if (favouriteManager.isEmpty()) {
+            return;
+        }
+
+        new AlertDialog.Builder(activity)
+                .setMessage(activity.getString(R.string.alert_clear_all_favorites))
+                .setCancelable(true)
+                .setPositiveButton(activity.getString(R.string.yes), (dialog, which) -> {
+                    final FavouritesUndo undo = favouriteManager.clearAllFavourites();
+
+                    // The list is empty now, so the action that clears it has
+                    // nothing to do any more.
+                    activity.invalidateOptionsMenu();
+
+                    showUndoForClearedFavourites(activity, favouriteManager, undo);
+                })
+                .setNegativeButton(activity.getString(R.string.no), null)
+                .show();
+    }
+
+    /**
+     * Shows the message that tells the user that the favourites are gone and
+     * that the removal can be undone.
+     *
+     * @param activity the activity that shows the message.
+     * @param favouriteManager the manager that holds the favourites.
+     * @param undo the stations that were removed.
+     */
+    private static void showUndoForClearedFavourites(final @NonNull FragmentActivity activity,
+                                                     final @NonNull FavouriteManager favouriteManager,
+                                                     final @NonNull FavouritesUndo undo) {
+        // The message sits above the player, like the message of the removal
+        // of a single station.
+        final View viewAttachTo = activity.findViewById(R.id.fragment_player_small);
+
+        if (viewAttachTo == null) {
+            // There is no view to hold the message, so the user only gets a
+            // toast, without the undo.
+            Toast toast = Toast.makeText(activity, activity.getString(R.string.notify_cleared_all_favorites, undo.size()), Toast.LENGTH_SHORT);
+            toast.show();
+            return;
+        }
+
+        // The user has to look at the whole list to decide whether the
+        // removal was a mistake, so the message stays longer than the one of
+        // the removal of a single station.
+        Snackbar snackbar = Snackbar
+                .make(viewAttachTo, activity.getString(R.string.notify_cleared_all_favorites, undo.size()), 10000);
+        snackbar.setAnchorView(viewAttachTo);
+        snackbar.setAction(R.string.action_station_removed_from_list_undo, view1 -> {
+            favouriteManager.restoreAllFavourites(undo);
+
+            // The list is not empty any more, so the action that clears it
+            // has something to do again.
+            activity.invalidateOptionsMenu();
+        });
+        snackbar.show();
     }
 
     public static void share(final @NonNull Context context, final @NonNull DataRadioStation station) {

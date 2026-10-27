@@ -19,7 +19,30 @@ import androidx.media3.common.MediaMetadata;
  */
 public final class BrowserItemFactory {
 
+    /**
+     * The identifier of the list of the imported stations.
+     *
+     * <p>The identifiers of the other nodes of the tree live in
+     * {@link AutoBrowseIds}. This one belongs to a list that the app builds
+     * itself - the stations that the user imported - so it lives here, next to
+     * the item that carries it.</p>
+     */
+    public static final String IMPORTED_STATIONS = "__IMPORTED_STATIONS__";
+
     private BrowserItemFactory() {
+    }
+
+    /**
+     * Builds the node of the list of the imported stations.
+     *
+     * <p>The node can be browsed, but it cannot be played - the stations
+     * inside of it are the ones that the user imported.</p>
+     *
+     * @param title      the name of the node
+     * @param artworkUri the icon of the node
+     */
+    public static MediaItem importedStationsItem(String title, @Nullable Uri artworkUri) {
+        return browsableItem(IMPORTED_STATIONS, title, artworkUri);
     }
 
     /**

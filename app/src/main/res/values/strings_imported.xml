@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The texts of the screen with the imported stations.
+
+    The stations that the user imported from a playlist or from an Xtream
+    account are kept in the local database. This screen shows all of them in
+    one list, so that the user does not have to walk through the tree of the
+    folders to find them.
+
+    The texts live in a file of their own, so that they can be changed without
+    touching the big translation file of the app.
+-->
+<resources>
+    <!-- The entry of the navigation drawer that opens the screen. -->
+    <string name="nav_item_imported">Imported Stations</string>
+
+    <!-- The title of the screen in the toolbar. -->
+    <string name="imported_title">Imported Stations</string>
+
+    <!-- The hint of the progress bar while the stations are read. -->
+    <string name="imported_loading">Loading the imported stations</string>
+
+    <!-- The message that is shown when the user has not imported anything yet. -->
+    <string name="imported_empty">No station has been imported yet. Import a playlist or an Xtream account and the stations will show up here.</string>
+</resources>

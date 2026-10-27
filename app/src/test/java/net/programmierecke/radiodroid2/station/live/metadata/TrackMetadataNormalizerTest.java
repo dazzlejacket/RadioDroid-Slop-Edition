@@ -350,4 +350,41 @@ public class TrackMetadataNormalizerTest {
         assertTrue(result.getConfidence().getValue() > 0);
         assertEquals(TrackMetadataNormalizer.RULE_ARTIST_TRACK_SEPARATOR, result.getRuleId());
     }
+
+    // The channels of the artists that were added to the list.
+
+    @Test
+    public void theConcertOfANewChannelMovesIntoTheTitle() {
+        NormalizedTrackMetadata result = fromStream(
+                "Around The Bend", "The Beatles Channel", "22 Oct 2003 London");
+
+        assertEquals("Around The Bend (22 Oct 2003 London)", result.getSongTitle());
+        assertEquals("The Beatles", result.getSongArtist());
+        assertEquals(TrackMetadataNormalizer.RULE_CONCERT_INFO, result.getRuleId());
+        assertNotNull(result.getConcertInfo());
+        assertEquals("22 Oct 2003", result.getConcertInfo().getDateText());
+        assertEquals("London", result.getConcertInfo().getVenueText());
+    }
+
+    @Test
+    public void theArtistIsReadFromTheNameOfTheStation() {
+        // The name of the station names the act, and the list knows the act.
+        NormalizedTrackMetadata result = fromStream(
+                "Alive", "Tom Petty Radio HD", null);
+
+        assertEquals("Alive", result.getSongTitle());
+        assertEquals("Tom Petty", result.getSongArtist());
+        assertEquals(TrackMetadataNormalizer.RULE_STATION_ARTIST, result.getRuleId());
+    }
+
+    @Test
+    public void aChannelOfAGenreKeepsTheArtistThatTheStationSent() {
+        // "Classic Rock" is not an act of the list, so no artist is made up.
+        NormalizedTrackMetadata result = fromStream(
+                "Song Title", "Classic Rock Radio", "10.22.03 Seattle, WA");
+
+        assertEquals("Song Title", result.getSongTitle());
+        assertEquals("10.22.03 Seattle, WA", result.getSongArtist());
+        assertNull(result.getConcertInfo());
+    }
 }

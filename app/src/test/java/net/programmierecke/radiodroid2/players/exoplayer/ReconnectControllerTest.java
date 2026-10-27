@@ -137,4 +137,27 @@ class ReconnectControllerTest {
         assertEquals(0, controller.getAttempt());
         assertEquals(ReconnectController.Decision.RECONNECT, controller.onStreamFailure(true));
     }
+
+    @Test
+    void aNewPolicyReplacesTheBackoff() {
+        ReconnectController controller = new ReconnectController(new RetryPolicy(5, 1000, 30_000));
+
+        controller.setPolicy(new RetryPolicy(5, 2000, 60_000));
+
+        controller.onStreamFailure(true);
+
+        assertEquals(2000, controller.getDelayMillis());
+        assertEquals(5, controller.getMaxAttempts());
+    }
+
+    @Test
+    void aNullPolicyKeepsTheCurrentOne() {
+        ReconnectController controller = new ReconnectController(new RetryPolicy(5, 1000, 30_000));
+
+        controller.setPolicy(null);
+
+        controller.onStreamFailure(true);
+
+        assertEquals(1000, controller.getDelayMillis());
+    }
 }

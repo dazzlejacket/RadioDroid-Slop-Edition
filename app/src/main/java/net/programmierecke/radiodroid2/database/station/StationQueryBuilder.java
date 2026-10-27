@@ -59,6 +59,11 @@ public final class StationQueryBuilder {
         if (filter.getFolderId() != null) {
             conditions.add("folderId = ?");
         }
+        if (filter.isImportedOnly()) {
+            // The imported stations are kept in the local database, so they
+            // can be listed like every other station.
+            conditions.add("imported = 1");
+        }
 
         return String.join(" AND ", conditions);
     }

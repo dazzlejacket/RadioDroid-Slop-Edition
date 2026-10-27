@@ -39,7 +39,7 @@ public final class ReconnectController {
         GIVE_UP
     }
 
-    private final RetryPolicy policy;
+    private RetryPolicy policy;
 
     private int attempt;
     private boolean pausedByUser;
@@ -47,6 +47,17 @@ public final class ReconnectController {
 
     public ReconnectController(RetryPolicy policy) {
         this.policy = (policy != null) ? policy : new RetryPolicy();
+    }
+
+    /**
+     * Replaces the policy, so that the settings of the user shape the backoff.
+     *
+     * @param policy the new policy. A null value keeps the current one.
+     */
+    public void setPolicy(RetryPolicy policy) {
+        if (policy != null) {
+            this.policy = policy;
+        }
     }
 
     /** A fresh stream is starting, so the attempt budget is restored. */

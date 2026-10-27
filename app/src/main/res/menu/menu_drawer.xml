@@ -27,6 +27,11 @@
             android:title="@string/nav_item_import" />
 
         <item
+            android:id="@+id/nav_item_imported"
+            android:icon="@drawable/ic_store_black_24dp"
+            android:title="@string/nav_item_imported" />
+
+        <item
             android:id="@+id/nav_item_near_me"
             android:icon="@drawable/ic_place_black_24dp"
             android:title="@string/nav_item_near_me" />
