@@ -3,11 +3,11 @@
 **Workspace:** `radiodroid-modern/` (separate Git repository)
 **Base:** `morckx/RadioDroid` @ `8745ccb` (`origin`)
 **Upstream remote:** `segler-alex/RadioDroid` @ `4325633a` (`upstream`)
-**Lineage:** merge-base `4325633a` — 145 commits ahead of upstream, 0 behind.
+**Lineage:** merge-base `4325633a` — 198 commits ahead of upstream, 0 behind.
 **Licence:** GPL-3.0 (preserved, with upstream attribution).
 **Status date:** 2026-10-27
 **Branch of this phase:** `feature/metadata-pipeline-audit`
-**Commits of the last phases:** `9474485` (phase 9) · `faface0` (phase 10) · `a8be189` (phase 11) · `2b5741f` (phase 12) — nothing was pushed
+**Commits of the last phases:** `9474485` (phase 9) · `faface0` (phase 10) · `a8be189` (phase 11) · `2b5741f` (phase 12) · `891cfa47` (phase 13) · `ef990555` … `1d51077a` (phase 14) — nothing was pushed
 
 This file mirrors the phase tracker of `validation/radiodroid-audit/ROADMAP.md`
 §5. Every claim below is backed by an entry in
@@ -295,9 +295,8 @@ are in the table in `ROOT_CAUSE.md` § 5.
 
 ### What was not done
 
-* The identifier of the channel that was found at runtime is kept on the station in memory
-  and is written into the database the next time the station is saved. There is no separate
-  write for it yet.
+* The identifier of the channel that was found at runtime is now written into the database at
+  once, and only when the channel was found without a guess — see Phase 14.3.
 * The instrumented tests were not executed — there is no device in this environment. The
   new case in `MigrationTest` (version 3 to 4) compiles but has not run.
 
@@ -543,6 +542,37 @@ showed a white gap, and the XM streams stuttered.
 | 13.7 | **The unit tests of the tree of this phase alone are green** | **Done** | see `RESULTS.md` § 3 |
 | 13.8 | **OpenRadio+ was not run on the device.** The comparison is a comparison of the sources plus the measurements OpenRadio+ itself published | **UNVERIFIED** | `PHASE13_PLAYBACK_INVESTIGATION.md` § 6 |
 | 13.9 | **The buffer of the player is a fixed value.** OpenRadio+ sizes its buffer from the gap it measures on the feed that is playing. That adaptive part is not in RadioDroid yet | **open** | `PHASE13_PLAYBACK_INVESTIGATION.md` § 6 |
+
+---
+
+## Phase 14 — The synchronisation with the upstreams (2026-10-27) ✅
+
+**Date:** 2026-10-27 · **Branch:** `feature/metadata-pipeline-audit`
+**Full report:** [`validation/upstream-sync/RESULTS.md`](validation/upstream-sync/RESULTS.md) ·
+[`FEATURE_AUDIT.md`](validation/upstream-sync/FEATURE_AUDIT.md) ·
+the report of the workspace in `../validation/upstream-sync/UPSTREAM_SYNC_REPORT.md`
+
+The three upstreams were read on the day: `segler-alex/RadioDroid`,
+`morckx/RadioDroid` and `xueshi86/RadioDroid`. The first two have not moved,
+and the third gave three defects of ours that it has already fixed.
+
+| # | Item | State | Evidence |
+|---|------|-------|----------|
+| 14.1 | **The length byte of the metadata of an icy stream was read as a signed number.** `IcyDataSource` computed `buffer[offset] * 16 + 1` from a `byte`, so a length byte of `0x80` became −128 and the number of bytes to skip became negative. The offset in the buffer then moved backwards and the source handed over bytes from before the start of the buffer. `RingBufferDataSource` and `StreamProxy` already read that byte the right way — `IcyDataSource` was the only place that did not | **Done** | `players/exoplayer/IcyMetadataBlock.java`, `IcyDataSource.java`, 7 tests |
+| 14.2 | **The name of a recording file was limited by characters and not by bytes.** 120 characters of a Chinese or Japanese name are 360 bytes, which the file system refuses, so the recording was lost. The same cut could also cut a character that is written with two characters in half | **Done** | `recording/RecordingFileNaming.java`, 13 tests |
+| 14.3 | **The identity of the channel of a station was never kept.** The stable number of the channel was only written into the object of the station in memory, so it was lost when the app closed and the strongest rule of the resolver was dead in practice. It is now written into the database — but only when the channel was found **without a guess**, because a guess cannot be taken back | **Done** | `station/live/metadata/xmplaylist/ChannelIdentity.java`, `StationDao.java`, `StationRepository.java`, `PlayerService.java`, 24 tests |
+| 14.4 | **The seam for a second service.** The question "is this track from a service outside of the stream?" was answered with the name of the one service. `MetadataSource.isExternalService()` answers it without naming the service. The order of the values of the enum did not change, because the enum is written into the saved state by its place in the list | **Done** | `station/live/metadata/MetadataSource.java`, `MetadataSourceTest.java` |
+| 14.5 | **The identifiers of the two services are the same values.** The `guid` of a channel of StellarTunerLog is the same UUID as the `id` of a channel of xmplaylist — 165 of 165 — and the 23 channels of `StationArtistIdentity` are in both catalogues with no drift in the number. A second service therefore needs no new field at the station and no migration | **Done** | the report of the workspace, § 4.3 |
+| 14.6 | **StellarTunerLog was not wired in.** Its API needs a key, its terms forbid the keyless use, and the free tier is for personal use. The interfaces and the terms were verified against the live service, and nothing was implemented | **open** | the report of the workspace, § 6 |
+| 14.7 | **Nothing was verified on a device.** The changes were checked by the unit tests and by the build only | **UNVERIFIED** | `validation/upstream-sync/RESULTS.md` § 8 |
+
+The build of the phase:
+
+```
+suites=91  tests=799  failures=0  errors=0    (768 before the phase)
+lint: 0 errors
+APK free 18.7 MB · APK play 20.4 MB
+```
 
 ---
 
