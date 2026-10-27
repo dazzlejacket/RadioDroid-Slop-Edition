@@ -522,6 +522,30 @@ stations, and the setting of the channels was named after a brand.
 
 ---
 
+## Phase 13 — The mini player and the XM playback (2026-10-27) ✅
+
+**Date:** 2026-10-27 · **Device:** `moto g power 5G (2024)`, Android 15 (SDK 35)
+**Full report:** [`validation/phase13-miniplayer-xmplayback/RESULTS.md`](validation/phase13-miniplayer-xmplayback/RESULTS.md) ·
+[`PHASE13_UI_VERIFICATION.md`](validation/phase13-miniplayer-xmplayback/PHASE13_UI_VERIFICATION.md) ·
+[`PHASE13_PLAYBACK_INVESTIGATION.md`](validation/phase13-miniplayer-xmplayback/PHASE13_PLAYBACK_INVESTIGATION.md)
+
+Two reports: the mini player was drawn over by the bar of the navigation and
+showed a white gap, and the XM streams stuttered.
+
+| # | Item | State | Evidence |
+|---|------|-------|----------|
+| 13.1 | **The cause of the white gap and of the covered mini player.** The padding of the status bar was computed from the position of the view of the mini player. The view lives inside the bottom sheet, and the sheet is moved by the behaviour of the sheet, so the position says nothing about the state of the player. At the moment the insets arrived the sheet was not placed yet, the view reported the position 0, and the collapsed row kept 117 px of padding inside a 140 px row. The content was pushed out of the row and only 23 px of the logo were drawn | **Done** | `ui-before.xml`, the pixel analysis of the screenshot, `FragmentPlayerFull.applySystemBarInsets` |
+| 13.2 | **The fix.** The padding is decided from the role of the mini player (`HEADER` when the sheet is open, `PLAYER` when it is closed) and not from its position. The decision is a plain class, `utils/PlayerSheetInsets`, so that it can be checked in a unit test | **Done** | `PlayerSheetInsets.java`, `FragmentPlayerSmall.java`, 5 tests |
+| 13.3 | **The mini player on every screen, in the light and in the dark theme.** The row is 56 dp, stands directly on the bar of the navigation and shows the logo of the station in full | **Done** | `phase13-ui-check.py`, `screenshots/miniplayer-*.png`, `miniplayer-geometry.json` |
+| 13.4 | **The cause of the stutter of the XM streams.** A XM feed delivers its audio in bursts and pauses for up to 20 s in between. The read timeout of the socket of a stream was 15 s, so every pause of the feed tore the connection down, threw the buffered audio away and started the extractor again | **Done** | `before-xm-hits1-exoplayer.log`: `SocketTimeoutException` 15.0 s after the last read, two reconnects |
+| 13.5 | **The fix of the stutter.** The read timeout and the threshold of the stall detector are 30 s, so that a pause of the feed is waited out. The buffer of the player is 30 s … 60 s, so that the reserve of the player bridges a pause. All the numbers are in one place, `players/exoplayer/StreamDeliveryPolicy` | **Done** | `after-xm-hits1-exoplayer.log`, `after-xm-hits1-diag.log` |
+| 13.6 | **The numbers of a playback.** The player writes one line into the log every minute: the time to the first audio, the time that was audible, the buffers and how long they lasted, the failures by kind, the reconnects, the time from a failure to the audio that plays again, the silences and the bytes. The numbers are counted in a plain class, `players/exoplayer/PlaybackMetrics` | **Done** | `DIAG what=playback_metrics …`, 9 tests |
+| 13.7 | **The unit tests of the tree of this phase alone are green** | **Done** | see `RESULTS.md` § 3 |
+| 13.8 | **OpenRadio+ was not run on the device.** The comparison is a comparison of the sources plus the measurements OpenRadio+ itself published | **UNVERIFIED** | `PHASE13_PLAYBACK_INVESTIGATION.md` § 6 |
+| 13.9 | **The buffer of the player is a fixed value.** OpenRadio+ sizes its buffer from the gap it measures on the feed that is playing. That adaptive part is not in RadioDroid yet | **open** | `PHASE13_PLAYBACK_INVESTIGATION.md` § 6 |
+
+---
+
 ## Known gaps / not verified
 
 These are **not** claimed as done anywhere in this repository.
@@ -617,16 +641,19 @@ These are **not** claimed as done anywhere in this repository.
    reported, not repaired
    ([`validation/phase11-final-verification/RESULTS.md`](validation/phase11-final-verification/RESULTS.md)
    § 4.5).
-2. **Let the mini player stand above the bar of the navigation of the app** —
-   only the upper part of it can be seen in the portrait mode. The defect is
-   older than Phase 12 and was reported, not repaired
-   ([`validation/phase12-report-fixes/RESULTS.md`](validation/phase12-report-fixes/RESULTS.md)
-   § 4).
-3. **Look at the mini player of the stations of the report of the user** on
+2. **Look at the mini player of the stations of the report of the user** on
    the phone of the user — those stations were not on the device of the check,
    so that point is still **UNVERIFIED**
    ([`validation/phase12-report-fixes/RESULTS.md`](validation/phase12-report-fixes/RESULTS.md)
-   § 4).
+   § 4). The layout of the mini player itself is repaired and checked on the
+   device since Phase 13.
+3. **Size the buffer of the player from the measured gap of the feed.** The
+   read timeout and the stall threshold are 30 s now and the buffer is
+   30 s … 60 s, all derived from the measured pause of the XM feed
+   ([`validation/phase13-miniplayer-xmplayback/PHASE13_PLAYBACK_INVESTIGATION.md`](validation/phase13-miniplayer-xmplayback/PHASE13_PLAYBACK_INVESTIGATION.md)).
+   OpenRadio+ measures the longest silence of the feed that is playing and
+   sizes its buffer after it (`BufferPreset.AUTO`). That adaptive part is the
+   open point of the playback.
 4. **Check Android Auto on a device.** There is no car head unit on the
    machine, so the tree of the car was not walked on a device in Phase 11
    ([`validation/phase11-final-verification/RESULTS.md`](validation/phase11-final-verification/RESULTS.md)
