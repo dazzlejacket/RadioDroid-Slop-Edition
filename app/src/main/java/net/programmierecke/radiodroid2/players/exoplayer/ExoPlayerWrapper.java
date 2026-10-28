@@ -1280,8 +1280,8 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
 
             logPlaybackState(playWhenReady, playbackState);
 
-            // The time that was really audible: the player is ready and wants
-            // to play, so the audio is handed to the output.
+            // READY plus play intent measures state time, not audible output.
+            // Renderer advancement is recorded separately below.
             metrics.onPlayingStateChanged(System.currentTimeMillis(),
                     playbackState == Player.STATE_READY && playWhenReady);
 

@@ -6,6 +6,8 @@ import android.net.Network;
 import android.net.NetworkCapabilities;
 import android.net.NetworkRequest;
 import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
 import net.programmierecke.radiodroid2.logging.AppLog;
 
 /**
@@ -30,6 +32,7 @@ public class NetworkMonitor {
     private ConnectivityManager connectivityManager;
     private ConnectivityManager.NetworkCallback networkCallback;
     private boolean registered;
+    private NetworkCallbackDelivery delivery;
 
     /**
      * Starts listening for network availability.
@@ -46,11 +49,17 @@ public class NetworkMonitor {
             return;
         }
 
+        // ConnectivityManager invokes callbacks on its own HandlerThread. Media3
+        // belongs to the main application thread; never resume it directly here.
+        Handler mainHandler = new Handler(Looper.getMainLooper());
+        NetworkCallbackDelivery currentDelivery = new NetworkCallbackDelivery(mainHandler::post);
+        currentDelivery.activate(callback::onNetworkAvailable);
+        delivery = currentDelivery;
         networkCallback = new ConnectivityManager.NetworkCallback() {
             @Override
             public void onAvailable(Network network) {
-                AppLog.i(TAG, "Network available, resuming.");
-                callback.onNetworkAvailable();
+                AppLog.i(TAG, "Network available.");
+                currentDelivery.available();
             }
         };
 
@@ -68,6 +77,7 @@ public class NetworkMonitor {
             // registerDefaultNetworkCallback throws when too many callbacks are
             // registered for the process. Do not crash the playback for it.
             AppLog.w(TAG, "Could not register the network callback: " + e.getMessage());
+            currentDelivery.deactivate();
             networkCallback = null;
         }
     }
@@ -76,6 +86,10 @@ public class NetworkMonitor {
      * Stops listening for network availability.
      */
     public void unregister(Context context) {
+        if (delivery != null) {
+            delivery.deactivate();
+            delivery = null;
+        }
         if (!registered || networkCallback == null) {
             registered = false;
             networkCallback = null;
