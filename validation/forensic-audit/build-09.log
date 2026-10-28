@@ -1,0 +1,326 @@
+
+> Configure project :app
+WARNING: The option setting 'android.nonFinalResIds=false' is deprecated.
+The current default is 'true'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+WARNING: The option setting 'android.enableJetifier=true' is deprecated.
+The current default is 'false'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preFreeDebugBuild UP-TO-DATE
+> Task :app:compileFreeDebugAidl UP-TO-DATE
+> Task :app:dataBindingMergeDependencyArtifactsFreeDebug UP-TO-DATE
+> Task :app:generateFreeDebugResValues
+> Task :app:generateFreeDebugResources UP-TO-DATE
+> Task :app:generateFreeDebugBuildConfig UP-TO-DATE
+> Task :app:packageFreeDebugResources
+> Task :app:processFreeDebugNavigationResources UP-TO-DATE
+> Task :app:javaPreCompileFreeDebug UP-TO-DATE
+> Task :app:checkFreeDebugAarMetadata UP-TO-DATE
+> Task :app:mapFreeDebugSourceSetPaths UP-TO-DATE
+> Task :app:compileFreeDebugNavigationResources UP-TO-DATE
+> Task :app:createFreeDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksFreeDebug UP-TO-DATE
+> Task :app:processFreeDebugMainManifest UP-TO-DATE
+> Task :app:processFreeDebugManifest UP-TO-DATE
+> Task :app:processFreeDebugManifestForPackage UP-TO-DATE
+> Task :app:preFreeDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileFreeDebugUnitTest UP-TO-DATE
+> Task :app:preFreeDebugAndroidTestBuild SKIPPED
+> Task :app:generateFreeDebugAndroidTestResValues
+> Task :app:extractProguardFiles UP-TO-DATE
+> Task :app:mergeFreeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateFreeDebugAssets UP-TO-DATE
+> Task :app:mergeFreeDebugAssets UP-TO-DATE
+> Task :app:compressFreeDebugAssets UP-TO-DATE
+> Task :app:generateFreeDebugGlobalSynthetics UP-TO-DATE
+> Task :app:checkFreeDebugDuplicateClasses UP-TO-DATE
+> Task :app:desugarFreeDebugFileDependencies UP-TO-DATE
+> Task :app:mergeExtDexFreeDebug UP-TO-DATE
+> Task :app:mergeLibDexFreeDebug UP-TO-DATE
+> Task :app:mergeFreeDebugJniLibFolders UP-TO-DATE
+> Task :app:mergeFreeDebugNativeLibs NO-SOURCE
+> Task :app:stripFreeDebugDebugSymbols NO-SOURCE
+> Task :app:validateSigningFreeDebug UP-TO-DATE
+> Task :app:writeFreeDebugAppMetadata UP-TO-DATE
+> Task :app:writeFreeDebugSigningConfigVersions UP-TO-DATE
+> Task :app:prePlayDebugBuild UP-TO-DATE
+> Task :app:mergePlayDebugNativeDebugMetadata NO-SOURCE
+> Task :app:compilePlayDebugAidl UP-TO-DATE
+> Task :app:dataBindingMergeDependencyArtifactsPlayDebug UP-TO-DATE
+> Task :app:generatePlayDebugResValues
+> Task :app:generatePlayDebugResources UP-TO-DATE
+> Task :app:parseFreeDebugLocalResources
+> Task :app:generateFreeDebugRFile UP-TO-DATE
+> Task :app:generatePlayDebugBuildConfig UP-TO-DATE
+> Task :app:mergeFreeDebugResources
+> Task :app:packagePlayDebugResources
+> Task :app:dataBindingGenBaseClassesFreeDebug UP-TO-DATE
+> Task :app:processPlayDebugNavigationResources UP-TO-DATE
+> Task :app:javaPreCompilePlayDebug UP-TO-DATE
+> Task :app:generatePlayDebugAssets UP-TO-DATE
+> Task :app:mergePlayDebugAssets UP-TO-DATE
+> Task :app:compressPlayDebugAssets UP-TO-DATE
+> Task :app:generatePlayDebugGlobalSynthetics UP-TO-DATE
+> Task :app:checkPlayDebugDuplicateClasses UP-TO-DATE
+> Task :app:desugarPlayDebugFileDependencies UP-TO-DATE
+> Task :app:compileFreeDebugKotlin
+> Task :app:mergeExtDexPlayDebug UP-TO-DATE
+> Task :app:parsePlayDebugLocalResources
+> Task :app:processFreeDebugResources
+
+> Task :app:compileFreeDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: C:\Users\grego\Documents\Codex Projects\RadioDroid\radiodroid-modern\app\src\main\java\net\programmierecke\radiodroid2\station\StationsFilter.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :app:processFreeDebugJavaRes UP-TO-DATE
+> Task :app:generateFreeDebugLintReportModel
+> Task :app:mergeFreeDebugJavaResource UP-TO-DATE
+> Task :app:bundleFreeDebugClassesToRuntimeJar
+> Task :app:bundleFreeDebugClassesToCompileJar
+> Task :app:dexBuilderFreeDebug
+> Task :app:mergePlayDebugResources
+> Task :app:compileFreeDebugUnitTestKotlin
+> Task :app:generateFreeDebugAndroidTestLintModel
+> Task :app:compileFreeDebugUnitTestJavaWithJavac UP-TO-DATE
+> Task :app:processFreeDebugUnitTestJavaRes UP-TO-DATE
+> Task :app:testFreeDebugUnitTest
+> Task :app:generateFreeDebugUnitTestLintModel
+> Task :app:dataBindingGenBaseClassesPlayDebug UP-TO-DATE
+> Task :app:generatePlayDebugRFile UP-TO-DATE
+> Task :app:mergeProjectDexFreeDebug
+> Task :app:mergeLibDexPlayDebug UP-TO-DATE
+> Task :app:checkPlayDebugAarMetadata UP-TO-DATE
+> Task :app:mapPlayDebugSourceSetPaths UP-TO-DATE
+> Task :app:compilePlayDebugNavigationResources UP-TO-DATE
+> Task :app:createPlayDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksPlayDebug UP-TO-DATE
+> Task :app:processPlayDebugMainManifest UP-TO-DATE
+> Task :app:processPlayDebugManifest UP-TO-DATE
+> Task :app:processPlayDebugManifestForPackage UP-TO-DATE
+> Task :app:mergePlayDebugJniLibFolders UP-TO-DATE
+> Task :app:mergePlayDebugNativeLibs NO-SOURCE
+> Task :app:stripPlayDebugDebugSymbols NO-SOURCE
+> Task :app:validateSigningPlayDebug UP-TO-DATE
+> Task :app:writePlayDebugAppMetadata UP-TO-DATE
+> Task :app:writePlayDebugSigningConfigVersions UP-TO-DATE
+> Task :app:compileFreeDebugAndroidTestAidl NO-SOURCE
+> Task :app:dataBindingMergeDependencyArtifactsFreeDebugAndroidTest UP-TO-DATE
+> Task :app:generateFreeDebugAndroidTestResources UP-TO-DATE
+> Task :app:compilePlayDebugKotlin
+> Task :app:mergeFreeDebugAndroidTestResources
+
+> Task :app:compilePlayDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: C:\Users\grego\Documents\Codex Projects\RadioDroid\radiodroid-modern\app\src\main\java\net\programmierecke\radiodroid2\station\StationsFilter.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :app:processPlayDebugResources
+> Task :app:processPlayDebugJavaRes UP-TO-DATE
+> Task :app:mergePlayDebugJavaResource UP-TO-DATE
+> Task :app:dexBuilderPlayDebug
+> Task :app:dataBindingGenBaseClassesFreeDebugAndroidTest UP-TO-DATE
+> Task :app:mergeFreeDebugAndroidTestManifest UP-TO-DATE
+> Task :app:processFreeDebugAndroidTestManifest UP-TO-DATE
+> Task :app:generateFreeDebugAndroidTestBuildConfig UP-TO-DATE
+> Task :app:packageFreeDebugAndroidTestResources
+> Task :app:processFreeDebugAndroidTestNavigationResources UP-TO-DATE
+> Task :app:parseFreeDebugAndroidTestLocalResources
+> Task :app:packageFreeDebug
+> Task :app:createFreeDebugApkListingFileRedirect UP-TO-DATE
+> Task :app:assembleFreeDebug
+> Task :app:generateFreeDebugAndroidTestRFile UP-TO-DATE
+> Task :app:compileFreeDebugAndroidTestKotlin NO-SOURCE
+> Task :app:javaPreCompileFreeDebugAndroidTest UP-TO-DATE
+> Task :app:mergeProjectDexPlayDebug
+> Task :app:lintAnalyzeFreeDebugAndroidTest
+> Task :app:compileFreeDebugAndroidTestJavaWithJavac
+> Task :app:generateFreeDebugAndroidTestAssets UP-TO-DATE
+> Task :app:mergeFreeDebugAndroidTestAssets UP-TO-DATE
+> Task :app:compressFreeDebugAndroidTestAssets UP-TO-DATE
+> Task :app:generateFreeDebugAndroidTestGlobalSynthetics UP-TO-DATE
+> Task :app:checkFreeDebugAndroidTestDuplicateClasses UP-TO-DATE
+> Task :app:desugarFreeDebugAndroidTestFileDependencies UP-TO-DATE
+> Task :app:mergeExtDexFreeDebugAndroidTest UP-TO-DATE
+> Task :app:processFreeDebugAndroidTestJavaRes UP-TO-DATE
+> Task :app:mergeFreeDebugAndroidTestJavaResource UP-TO-DATE
+> Task :app:mergeLibDexFreeDebugAndroidTest UP-TO-DATE
+> Task :app:checkFreeDebugAndroidTestAarMetadata UP-TO-DATE
+> Task :app:mapFreeDebugAndroidTestSourceSetPaths UP-TO-DATE
+> Task :app:compileFreeDebugAndroidTestNavigationResources UP-TO-DATE
+> Task :app:mergeFreeDebugAndroidTestJniLibFolders UP-TO-DATE
+> Task :app:mergeFreeDebugAndroidTestNativeLibs NO-SOURCE
+> Task :app:stripFreeDebugAndroidTestDebugSymbols NO-SOURCE
+> Task :app:validateSigningFreeDebugAndroidTest UP-TO-DATE
+> Task :app:writeFreeDebugAndroidTestSigningConfigVersions UP-TO-DATE
+> Task :app:packagePlayDebug
+> Task :app:createPlayDebugApkListingFileRedirect UP-TO-DATE
+> Task :app:assemblePlayDebug
+> Task :app:lintAnalyzeFreeDebugUnitTest
+> Task :app:processFreeDebugAndroidTestResources
+> Task :app:lintAnalyzeFreeDebug
+> Task :app:dexBuilderFreeDebugAndroidTest
+> Task :app:mergeProjectDexFreeDebugAndroidTest
+> Task :app:packageFreeDebugAndroidTest
+> Task :app:createFreeDebugAndroidTestApkListingFileRedirect UP-TO-DATE
+> Task :app:assembleFreeDebugAndroidTest
+
+> Task :app:lintReportFreeDebug
+Wrote HTML report to file:///C:/Users/grego/Documents/Codex%20Projects/RadioDroid/radiodroid-modern/app/build/reports/lint-results-freeDebug.html
+Couldn't compute fix edits for Replace with �
+java.lang.IllegalArgumentException: Did not find "..." in "Importando de %1$&#47;%2$s, aguard" in app\src\main\res\values-pt-rBR\strings.xml as suggested in the quickfix.
+
+Consider calling ReplaceStringBuilder#range() to set a larger range to
+search than the default highlight range.
+
+(This fix is associated with the issue id `TypographyEllipsis`,
+reported via com.android.tools.lint.checks.TypographyDetector.)
+	at com.android.tools.lint.client.api.LintFixPerformer.addReplaceString(LintFixPerformer.kt:710)
+	at com.android.tools.lint.client.api.LintFixPerformer.addEdits(LintFixPerformer.kt:366)
+	at com.android.tools.lint.client.api.LintFixPerformer.addEdits$default(LintFixPerformer.kt:341)
+	at com.android.tools.lint.client.api.LintFixPerformer.registerFix(LintFixPerformer.kt:98)
+	at com.android.tools.lint.client.api.LintFixPerformer.computeEdits(LintFixPerformer.kt:823)
+	at com.android.tools.lint.LintCliFixPerformer.computeEdits(LintCliFixPerformer.kt:80)
+	at com.android.tools.lint.SarifReporter.writeQuickFixes(SarifReporter.kt:568)
+	at com.android.tools.lint.SarifReporter.writeResults(SarifReporter.kt:315)
+	at com.android.tools.lint.SarifReporter.write(SarifReporter.kt:124)
+	at com.android.tools.lint.LintCliClient.writeReports(LintCliClient.kt:468)
+	at com.android.tools.lint.LintCliClient.performReporting(LintCliClient.kt:335)
+	at com.android.tools.lint.LintCliClient.mergeOnly$lambda$1(LintCliClient.kt:286)
+	at com.android.tools.lint.LintCliClient.run(LintCliClient.kt:323)
+	at com.android.tools.lint.LintCliClient.mergeOnly(LintCliClient.kt:286)
+	at com.android.tools.lint.Main.run(Main.java:1788)
+	at com.android.tools.lint.Main.run(Main.java:287)
+	at jdk.internal.reflect.GeneratedMethodAccessor2283.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at com.android.build.gradle.internal.lint.AndroidLintWorkAction.invokeLintMainRunMethod(AndroidLintWorkAction.kt:103)
+	at com.android.build.gradle.internal.lint.AndroidLintWorkAction.runLint(AndroidLintWorkAction.kt:90)
+	at com.android.build.gradle.internal.lint.AndroidLintWorkAction.execute(AndroidLintWorkAction.kt:64)
+	at org.gradle.workers.internal.DefaultWorkerServer.execute(DefaultWorkerServer.java:68)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:64)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:61)
+	at org.gradle.internal.classloader.ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:103)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.lambda$execute$0(NoIsolationWorkerFactory.java:61)
+	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:44)
+	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:41)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+	at org.gradle.workers.internal.AbstractWorker.executeWrappedInBuildOperation(AbstractWorker.java:41)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.execute(NoIsolationWorkerFactory.java:58)
+	at org.gradle.workers.internal.DefaultWorkerExecutor.lambda$submitWork$1(DefaultWorkerExecutor.java:169)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runExecution(DefaultConditionalExecutionQueue.java:191)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.access$600(DefaultConditionalExecutionQueue.java:112)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner$1.run(DefaultConditionalExecutionQueue.java:168)
+	at org.gradle.internal.Factories$1.create(Factories.java:30)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.lambda$runAndReleaseLocks$0(DefaultWorkerLeaseService.java:302)
+	at org.gradle.internal.work.ResourceLockStatistics$1.measure(ResourceLockStatistics.java:43)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAndReleaseLocks(DefaultWorkerLeaseService.java:300)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocksAcquired(DefaultWorkerLeaseService.java:296)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:288)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:131)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:137)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runBatch(DefaultConditionalExecutionQueue.java:163)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.run(DefaultConditionalExecutionQueue.java:125)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:65)
+	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+Couldn't compute fix edits for Replace with �
+java.lang.IllegalArgumentException: Did not find "..." in "Exportando ao %1$s&#47;%2$s, aguard" in app\src\main\res\values-pt-rBR\strings.xml as suggested in the quickfix.
+
+Consider calling ReplaceStringBuilder#range() to set a larger range to
+search than the default highlight range.
+
+(This fix is associated with the issue id `TypographyEllipsis`,
+reported via com.android.tools.lint.checks.TypographyDetector.)
+	at com.android.tools.lint.client.api.LintFixPerformer.addReplaceString(LintFixPerformer.kt:710)
+	at com.android.tools.lint.client.api.LintFixPerformer.addEdits(LintFixPerformer.kt:366)
+	at com.android.tools.lint.client.api.LintFixPerformer.addEdits$default(LintFixPerformer.kt:341)
+	at com.android.tools.lint.client.api.LintFixPerformer.registerFix(LintFixPerformer.kt:98)
+	at com.android.tools.lint.client.api.LintFixPerformer.computeEdits(LintFixPerformer.kt:823)
+	at com.android.tools.lint.LintCliFixPerformer.computeEdits(LintCliFixPerformer.kt:80)
+	at com.android.tools.lint.SarifReporter.writeQuickFixes(SarifReporter.kt:568)
+	at com.android.tools.lint.SarifReporter.writeResults(SarifReporter.kt:315)
+	at com.android.tools.lint.SarifReporter.write(SarifReporter.kt:124)
+	at com.android.tools.lint.LintCliClient.writeReports(LintCliClient.kt:468)
+	at com.android.tools.lint.LintCliClient.performReporting(LintCliClient.kt:335)
+	at com.android.tools.lint.LintCliClient.mergeOnly$lambda$1(LintCliClient.kt:286)
+	at com.android.tools.lint.LintCliClient.run(LintCliClient.kt:323)
+	at com.android.tools.lint.LintCliClient.mergeOnly(LintCliClient.kt:286)
+	at com.android.tools.lint.Main.run(Main.java:1788)
+	at com.android.tools.lint.Main.run(Main.java:287)
+	at jdk.internal.reflect.GeneratedMethodAccessor2283.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at com.android.build.gradle.internal.lint.AndroidLintWorkAction.invokeLintMainRunMethod(AndroidLintWorkAction.kt:103)
+	at com.android.build.gradle.internal.lint.AndroidLintWorkAction.runLint(AndroidLintWorkAction.kt:90)
+	at com.android.build.gradle.internal.lint.AndroidLintWorkAction.execute(AndroidLintWorkAction.kt:64)
+	at org.gradle.workers.internal.DefaultWorkerServer.execute(DefaultWorkerServer.java:68)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:64)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:61)
+	at org.gradle.internal.classloader.ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:103)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.lambda$execute$0(NoIsolationWorkerFactory.java:61)
+	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:44)
+	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:41)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+	at org.gradle.workers.internal.AbstractWorker.executeWrappedInBuildOperation(AbstractWorker.java:41)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.execute(NoIsolationWorkerFactory.java:58)
+	at org.gradle.workers.internal.DefaultWorkerExecutor.lambda$submitWork$1(DefaultWorkerExecutor.java:169)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runExecution(DefaultConditionalExecutionQueue.java:191)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.access$600(DefaultConditionalExecutionQueue.java:112)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner$1.run(DefaultConditionalExecutionQueue.java:168)
+	at org.gradle.internal.Factories$1.create(Factories.java:30)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.lambda$runAndReleaseLocks$0(DefaultWorkerLeaseService.java:302)
+	at org.gradle.internal.work.ResourceLockStatistics$1.measure(ResourceLockStatistics.java:43)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAndReleaseLocks(DefaultWorkerLeaseService.java:300)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocksAcquired(DefaultWorkerLeaseService.java:296)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:288)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:131)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:137)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runBatch(DefaultConditionalExecutionQueue.java:163)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.run(DefaultConditionalExecutionQueue.java:125)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:65)
+	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+Wrote SARIF report to file:///C:/Users/grego/Documents/Codex%20Projects/RadioDroid/radiodroid-modern/app/build/reports/lint-results-freeDebug.sarif
+
+> Task :app:lintFreeDebug
+
+[Incubating] Problems report is available at: file:///C:/Users/grego/Documents/Codex%20Projects/RadioDroid/radiodroid-modern/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 27s
+130 actionable tasks: 41 executed, 89 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.7.1/userguide/configuration_cache_enabling.html

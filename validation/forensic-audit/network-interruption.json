@@ -1,0 +1,9 @@
+{
+  "original": {
+    "wifi_on": "1",
+    "mobile_data": "1"
+  },
+  "disabledEpochMs": 1793156458427,
+  "plannedOfflineMs": 45000,
+  "restoredEpochMs": 1793156503767
+}

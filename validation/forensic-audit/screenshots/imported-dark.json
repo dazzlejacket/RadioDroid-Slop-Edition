@@ -1,0 +1,38 @@
+{
+  "bottom_sheet": {
+    "bounds": "[0,2060][1080,2200]",
+    "text": "",
+    "description": ""
+  },
+  "fragment_player_small": {
+    "bounds": "[0,2060][1080,2200]",
+    "text": "",
+    "description": ""
+  },
+  "playerRadioImage": {
+    "bounds": "[10,2085][100,2175]",
+    "text": "",
+    "description": ""
+  },
+  "textViewStationName": {
+    "bounds": "[120,2080][970,2121]",
+    "text": "Radio: Pearl Jam Radio",
+    "description": ""
+  },
+  "textViewLiveInfo": {
+    "bounds": "[120,2140][970,2180]",
+    "text": "Do The Evolution (1.31.98 Seattle, WA) - Pearl Jam",
+    "description": ""
+  },
+  "buttonPlay": {
+    "bounds": "[970,2085][1060,2175]",
+    "text": "",
+    "description": "Pause"
+  },
+  "bottom_navigation": {
+    "bounds": "[0,2200][1080,2340]",
+    "text": "",
+    "description": ""
+  },
+  "deletedLabels": 0
+}

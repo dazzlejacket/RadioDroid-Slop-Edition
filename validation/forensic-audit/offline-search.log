@@ -1,0 +1,42 @@
+{"text": "", "resource-id": "", "content-desc": "Collapse", "bounds": "[0,117][140,257]", "clickable": "true", "checked": "false"}
+{"text": "Grateful", "resource-id": "net.programmierecke.radiodroid2:id/search_src_text", "content-desc": "", "bounds": "[300,142][720,232]", "clickable": "true", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/search_close_btn", "content-desc": "Clear query", "bounds": "[720,127][820,247]", "clickable": "true", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/action_set_sleep_timer", "content-desc": "Sleep timer", "bounds": "[840,127][960,247]", "clickable": "true", "checked": "false"}
+{"text": "", "resource-id": "", "content-desc": "Cast. Disconnected", "bounds": "[960,117][1080,257]", "clickable": "true", "checked": "false"}
+{"text": "", "resource-id": "", "content-desc": "Tags", "bounds": "[0,257][124,377]", "clickable": "true", "checked": "false"}
+{"text": "TAGS", "resource-id": "", "content-desc": "", "bounds": "[0,293][82,340]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "", "content-desc": "Countries/Regions", "bounds": "[124,257][578,377]", "clickable": "true", "checked": "false"}
+{"text": "COUNTRIES/REGIONS", "resource-id": "", "content-desc": "", "bounds": "[154,293][548,340]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "", "content-desc": "Languages", "bounds": "[578,257][871,377]", "clickable": "true", "checked": "false"}
+{"text": "LANGUAGES", "resource-id": "", "content-desc": "", "bounds": "[608,293][841,340]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "", "content-desc": "Search", "bounds": "[871,257][1080,377]", "clickable": "false", "checked": "false"}
+{"text": "SEARCH", "resource-id": "", "content-desc": "", "bounds": "[901,293][1050,340]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/recyclerViewStations", "content-desc": "", "bounds": "[0,377][1080,2200]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/trendStatusIcon", "content-desc": "Popularity stable", "bounds": "[0,402][75,477]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/imageViewIcon", "content-desc": "Delete from favorites", "bounds": "[13,402][188,577]", "clickable": "true", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/starredStatusIcon", "content-desc": "Favorite", "bounds": "[150,402][225,477]", "clickable": "false", "checked": "false"}
+{"text": "Grateful Dead", "resource-id": "net.programmierecke.radiodroid2:id/textViewTitle", "content-desc": "", "bounds": "[238,419][955,466]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/buttonMore", "content-desc": "More", "bounds": "[955,377][1080,602]", "clickable": "true", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/trendStatusIcon", "content-desc": "Popularity stable", "bounds": "[0,630][75,705]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/imageViewIcon", "content-desc": "Add to favorites", "bounds": "[13,630][188,805]", "clickable": "true", "checked": "false"}
+{"text": "Grateful Dead", "resource-id": "net.programmierecke.radiodroid2:id/textViewTitle", "content-desc": "", "bounds": "[238,647][955,694]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/buttonMore", "content-desc": "More", "bounds": "[955,605][1080,830]", "clickable": "true", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/trendStatusIcon", "content-desc": "Popularity stable", "bounds": "[0,858][75,933]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/imageViewIcon", "content-desc": "Delete from favorites", "bounds": "[13,858][188,1033]", "clickable": "true", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/starredStatusIcon", "content-desc": "Favorite", "bounds": "[150,858][225,933]", "clickable": "false", "checked": "false"}
+{"text": "Radio: Grateful Dead", "resource-id": "net.programmierecke.radiodroid2:id/textViewTitle", "content-desc": "", "bounds": "[238,875][955,922]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/buttonMore", "content-desc": "More", "bounds": "[955,833][1080,1058]", "clickable": "true", "checked": "false"}
+{"text": "Could not connect to radio browser server", "resource-id": "net.programmierecke.radiodroid2:id/textError", "content-desc": "", "bounds": "[203,1265][878,1312]", "clickable": "false", "checked": "false"}
+{"text": "REFRESH", "resource-id": "net.programmierecke.radiodroid2:id/btnRefresh", "content-desc": "", "bounds": "[430,1312][650,1432]", "clickable": "true", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/bottom_sheet", "content-desc": "", "bounds": "[0,2060][1080,2200]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/fragment_player_small", "content-desc": "", "bounds": "[0,2060][1080,2200]", "clickable": "false", "checked": "false"}
+{"text": "Radio: SiriusXM Hits 1", "resource-id": "net.programmierecke.radiodroid2:id/textViewStationName", "content-desc": "", "bounds": "[120,2080][970,2121]", "clickable": "false", "checked": "false"}
+{"text": "Messy - Lola Young", "resource-id": "net.programmierecke.radiodroid2:id/textViewLiveInfo", "content-desc": "", "bounds": "[120,2140][970,2180]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/buttonPlay", "content-desc": "Play", "bounds": "[970,2085][1060,2175]", "clickable": "true", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/bottom_navigation", "content-desc": "", "bounds": "[0,2200][1080,2400]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/nav_item_stations", "content-desc": "Stations", "bounds": "[0,2200][240,2340]", "clickable": "false", "checked": "false"}
+{"text": "Stations", "resource-id": "net.programmierecke.radiodroid2:id/navigation_bar_item_large_label_view", "content-desc": "", "bounds": "[56,2283][183,2320]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/nav_item_starred", "content-desc": "Favorites", "bounds": "[240,2200][450,2340]", "clickable": "true", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/nav_item_history", "content-desc": "History", "bounds": "[450,2200][660,2340]", "clickable": "true", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/nav_item_alarm", "content-desc": "Alarm", "bounds": "[660,2200][870,2340]", "clickable": "true", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/nav_item_settings", "content-desc": "Settings", "bounds": "[870,2200][1080,2340]", "clickable": "true", "checked": "false"}

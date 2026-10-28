@@ -1,0 +1,92 @@
+
+> Configure project :app
+WARNING: The option setting 'android.nonFinalResIds=false' is deprecated.
+The current default is 'true'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+WARNING: The option setting 'android.enableJetifier=true' is deprecated.
+The current default is 'false'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preFreeDebugBuild UP-TO-DATE
+> Task :app:dataBindingMergeDependencyArtifactsFreeDebug
+> Task :app:generateFreeDebugResValues
+> Task :app:generateFreeDebugResources
+> Task :app:compileFreeDebugAidl
+> Task :app:generateFreeDebugBuildConfig
+> Task :app:packageFreeDebugResources
+> Task :app:processFreeDebugNavigationResources
+> Task :app:javaPreCompileFreeDebug
+> Task :app:mapFreeDebugSourceSetPaths
+> Task :app:compileFreeDebugNavigationResources
+> Task :app:checkFreeDebugAarMetadata
+> Task :app:createFreeDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksFreeDebug
+> Task :app:processFreeDebugMainManifest
+> Task :app:processFreeDebugManifest
+> Task :app:preFreeDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileFreeDebugUnitTest
+> Task :app:processFreeDebugManifestForPackage
+> Task :app:parseFreeDebugLocalResources
+> Task :app:generateFreeDebugRFile
+> Task :app:mergeFreeDebugResources
+> Task :app:dataBindingGenBaseClassesFreeDebug
+
+> Task :app:compileFreeDebugKotlin
+w: file:///C:/Users/grego/Documents/Codex%20Projects/RadioDroid/radiodroid-modern/app/src/main/java/net/programmierecke/radiodroid2/station/StationPopupMenu.kt:45:107 'fun execute(vararg p0: Void!): AsyncTask<Void!, Void!, String!>!' is deprecated. Deprecated in Java.
+w: file:///C:/Users/grego/Documents/Codex%20Projects/RadioDroid/radiodroid-modern/app/src/main/java/net/programmierecke/radiodroid2/utils/TvChannelManager.kt:37:50 'interface Observer : Any' is deprecated. Deprecated in Java.
+w: file:///C:/Users/grego/Documents/Codex%20Projects/RadioDroid/radiodroid-modern/app/src/main/java/net/programmierecke/radiodroid2/utils/TvChannelManager.kt:131:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///C:/Users/grego/Documents/Codex%20Projects/RadioDroid/radiodroid-modern/app/src/main/java/net/programmierecke/radiodroid2/utils/TvChannelManager.kt:131:29 'class Observable : Any' is deprecated. Deprecated in Java.
+
+> Task :app:processFreeDebugResources
+
+> Task :app:compileFreeDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :app:processFreeDebugJavaRes
+> Task :app:bundleFreeDebugClassesToCompileJar
+> Task :app:bundleFreeDebugClassesToRuntimeJar
+> Task :app:compileFreeDebugUnitTestKotlin
+
+> Task :app:compileFreeDebugUnitTestJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:processFreeDebugUnitTestJavaRes
+
+> Task :app:testFreeDebugUnitTest
+
+XtreamCredentialsTest > malformedOrUnsupportedServersAreRejected() FAILED
+    org.opentest4j.AssertionFailedError at XtreamCredentialsTest.java:93
+
+SavedStationRefreshTest > repairedSnapshotSurvivesSerializationAndAnotherRefresh() FAILED
+    java.lang.IndexOutOfBoundsException at SavedStationRefreshTest.java:71
+
+864 tests completed, 2 failed
+
+> Task :app:testFreeDebugUnitTest FAILED
+
+[Incubating] Problems report is available at: file:///C:/Users/grego/Documents/Codex%20Projects/RadioDroid/radiodroid-modern/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:testFreeDebugUnitTest'.
+> There were failing tests. See the report at: file:///C:/Users/grego/Documents/Codex%20Projects/RadioDroid/radiodroid-modern/app/build/reports/tests/testFreeDebugUnitTest/index.html
+
+* Try:
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 41s
+31 actionable tasks: 31 executed

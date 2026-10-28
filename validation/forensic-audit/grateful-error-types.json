@@ -1,0 +1,62 @@
+[
+  {
+    "deviceEpoch": 1793155829.652,
+    "exceptionClasses": [
+      "InvalidResponseCodeException"
+    ],
+    "httpCodes": [
+      509
+    ]
+  },
+  {
+    "deviceEpoch": 1793155830.956,
+    "exceptionClasses": [
+      "ExoPlaybackException"
+    ],
+    "httpCodes": []
+  },
+  {
+    "deviceEpoch": 1793155830.956,
+    "exceptionClasses": [],
+    "httpCodes": []
+  },
+  {
+    "deviceEpoch": 1793155830.956,
+    "exceptionClasses": [
+      "InvalidResponseCodeException"
+    ],
+    "httpCodes": [
+      509
+    ]
+  },
+  {
+    "deviceEpoch": 1793155830.989,
+    "exceptionClasses": [
+      "ExoPlaybackException"
+    ],
+    "httpCodes": []
+  },
+  {
+    "deviceEpoch": 1793155830.989,
+    "exceptionClasses": [],
+    "httpCodes": []
+  },
+  {
+    "deviceEpoch": 1793155830.989,
+    "exceptionClasses": [
+      "InvalidResponseCodeException"
+    ],
+    "httpCodes": [
+      509
+    ]
+  },
+  {
+    "deviceEpoch": 1793155909.831,
+    "exceptionClasses": [
+      "InvalidResponseCodeException"
+    ],
+    "httpCodes": [
+      509
+    ]
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "commit": "9ed2d0cd",
+  "offlineMs": 45297,
+  "pidBefore": "28551",
+  "pidAfterRestore": "28551",
+  "pidAtFinalProgress": "28551",
+  "sameProcess": true,
+  "firstRecoveryMetricAfterRestoreMs": 35555,
+  "reportedErrorToRendererRecoveryMs": 77302,
+  "reconnectAttempts": 1,
+  "reconnectSuccesses": 1,
+  "progressAtRecoveryMs": 45260,
+  "progressAtFinalMs": 101233,
+  "unexpectedStops": 0,
+  "extractorErrors": 0,
+  "decoderErrors": 0,
+  "timestampDiscontinuities": 0
+}

@@ -1,0 +1,161 @@
+
+> Configure project :app
+WARNING: The option setting 'android.nonFinalResIds=false' is deprecated.
+The current default is 'true'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+WARNING: The option setting 'android.enableJetifier=true' is deprecated.
+The current default is 'false'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preFreeDebugBuild UP-TO-DATE
+> Task :app:compileFreeDebugAidl UP-TO-DATE
+> Task :app:dataBindingMergeDependencyArtifactsFreeDebug UP-TO-DATE
+> Task :app:generateFreeDebugResValues
+> Task :app:generateFreeDebugResources UP-TO-DATE
+> Task :app:generateFreeDebugBuildConfig UP-TO-DATE
+> Task :app:packageFreeDebugResources
+> Task :app:processFreeDebugNavigationResources UP-TO-DATE
+> Task :app:javaPreCompileFreeDebug UP-TO-DATE
+> Task :app:checkFreeDebugAarMetadata UP-TO-DATE
+> Task :app:mapFreeDebugSourceSetPaths UP-TO-DATE
+> Task :app:compileFreeDebugNavigationResources UP-TO-DATE
+> Task :app:createFreeDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksFreeDebug UP-TO-DATE
+> Task :app:processFreeDebugMainManifest UP-TO-DATE
+> Task :app:processFreeDebugManifest UP-TO-DATE
+> Task :app:processFreeDebugManifestForPackage UP-TO-DATE
+> Task :app:preFreeDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileFreeDebugUnitTest UP-TO-DATE
+> Task :app:preFreeDebugAndroidTestBuild SKIPPED
+> Task :app:generateFreeDebugAndroidTestResValues
+> Task :app:extractProguardFiles UP-TO-DATE
+> Task :app:mergeFreeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateFreeDebugAssets UP-TO-DATE
+> Task :app:mergeFreeDebugAssets UP-TO-DATE
+> Task :app:compressFreeDebugAssets UP-TO-DATE
+> Task :app:generateFreeDebugGlobalSynthetics UP-TO-DATE
+> Task :app:checkFreeDebugDuplicateClasses UP-TO-DATE
+> Task :app:desugarFreeDebugFileDependencies UP-TO-DATE
+> Task :app:mergeExtDexFreeDebug UP-TO-DATE
+> Task :app:mergeLibDexFreeDebug UP-TO-DATE
+> Task :app:mergeFreeDebugJniLibFolders UP-TO-DATE
+> Task :app:mergeFreeDebugNativeLibs NO-SOURCE
+> Task :app:stripFreeDebugDebugSymbols NO-SOURCE
+> Task :app:validateSigningFreeDebug UP-TO-DATE
+> Task :app:writeFreeDebugAppMetadata UP-TO-DATE
+> Task :app:writeFreeDebugSigningConfigVersions UP-TO-DATE
+> Task :app:prePlayDebugBuild UP-TO-DATE
+> Task :app:mergePlayDebugNativeDebugMetadata NO-SOURCE
+> Task :app:compilePlayDebugAidl UP-TO-DATE
+> Task :app:dataBindingMergeDependencyArtifactsPlayDebug UP-TO-DATE
+> Task :app:generatePlayDebugResValues
+> Task :app:generatePlayDebugResources UP-TO-DATE
+> Task :app:parseFreeDebugLocalResources
+> Task :app:generateFreeDebugRFile UP-TO-DATE
+> Task :app:generatePlayDebugBuildConfig UP-TO-DATE
+> Task :app:packagePlayDebugResources
+> Task :app:processPlayDebugNavigationResources UP-TO-DATE
+> Task :app:javaPreCompilePlayDebug UP-TO-DATE
+> Task :app:generatePlayDebugAssets UP-TO-DATE
+> Task :app:mergePlayDebugAssets UP-TO-DATE
+> Task :app:compressPlayDebugAssets UP-TO-DATE
+> Task :app:generatePlayDebugGlobalSynthetics UP-TO-DATE
+> Task :app:checkPlayDebugDuplicateClasses UP-TO-DATE
+> Task :app:desugarPlayDebugFileDependencies UP-TO-DATE
+> Task :app:mergeExtDexPlayDebug UP-TO-DATE
+> Task :app:mergeLibDexPlayDebug UP-TO-DATE
+> Task :app:checkPlayDebugAarMetadata UP-TO-DATE
+> Task :app:mapPlayDebugSourceSetPaths UP-TO-DATE
+> Task :app:compilePlayDebugNavigationResources UP-TO-DATE
+> Task :app:createPlayDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksPlayDebug UP-TO-DATE
+> Task :app:processPlayDebugMainManifest UP-TO-DATE
+> Task :app:processPlayDebugManifest UP-TO-DATE
+> Task :app:processPlayDebugManifestForPackage UP-TO-DATE
+> Task :app:mergePlayDebugJniLibFolders UP-TO-DATE
+> Task :app:mergePlayDebugNativeLibs NO-SOURCE
+> Task :app:stripPlayDebugDebugSymbols NO-SOURCE
+> Task :app:validateSigningPlayDebug UP-TO-DATE
+> Task :app:writePlayDebugAppMetadata UP-TO-DATE
+> Task :app:writePlayDebugSigningConfigVersions UP-TO-DATE
+> Task :app:compileFreeDebugAndroidTestAidl NO-SOURCE
+> Task :app:dataBindingMergeDependencyArtifactsFreeDebugAndroidTest UP-TO-DATE
+> Task :app:generateFreeDebugAndroidTestResources UP-TO-DATE
+> Task :app:parsePlayDebugLocalResources
+> Task :app:mergeFreeDebugResources
+> Task :app:dataBindingGenBaseClassesFreeDebug UP-TO-DATE
+> Task :app:generatePlayDebugRFile UP-TO-DATE
+> Task :app:mergeFreeDebugAndroidTestManifest UP-TO-DATE
+> Task :app:processFreeDebugAndroidTestManifest UP-TO-DATE
+> Task :app:generateFreeDebugAndroidTestBuildConfig UP-TO-DATE
+> Task :app:packageFreeDebugAndroidTestResources
+> Task :app:processFreeDebugAndroidTestNavigationResources UP-TO-DATE
+> Task :app:javaPreCompileFreeDebugAndroidTest UP-TO-DATE
+> Task :app:generateFreeDebugAndroidTestAssets UP-TO-DATE
+> Task :app:mergeFreeDebugAndroidTestAssets UP-TO-DATE
+> Task :app:compressFreeDebugAndroidTestAssets UP-TO-DATE
+> Task :app:generateFreeDebugAndroidTestGlobalSynthetics UP-TO-DATE
+> Task :app:checkFreeDebugAndroidTestDuplicateClasses UP-TO-DATE
+> Task :app:parseFreeDebugAndroidTestLocalResources
+> Task :app:desugarFreeDebugAndroidTestFileDependencies
+> Task :app:generateFreeDebugAndroidTestRFile UP-TO-DATE
+> Task :app:mergeLibDexFreeDebugAndroidTest
+> Task :app:checkFreeDebugAndroidTestAarMetadata
+> Task :app:mapFreeDebugAndroidTestSourceSetPaths
+> Task :app:compileFreeDebugAndroidTestNavigationResources
+> Task :app:compileFreeDebugKotlin
+> Task :app:mergeFreeDebugAndroidTestJniLibFolders
+> Task :app:mergeExtDexFreeDebugAndroidTest
+> Task :app:mergeFreeDebugAndroidTestResources
+> Task :app:processFreeDebugResources
+> Task :app:mergePlayDebugResources
+
+> Task :app:compileFreeDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :app:processFreeDebugJavaRes UP-TO-DATE
+> Task :app:generateFreeDebugLintReportModel
+> Task :app:bundleFreeDebugClassesToRuntimeJar
+> Task :app:bundleFreeDebugClassesToCompileJar
+> Task :app:mergeFreeDebugJavaResource UP-TO-DATE
+> Task :app:generateFreeDebugAndroidTestLintModel
+> Task :app:compileFreeDebugUnitTestKotlin
+> Task :app:generateFreeDebugUnitTestLintModel
+> Task :app:compileFreeDebugUnitTestJavaWithJavac
+> Task :app:processFreeDebugUnitTestJavaRes UP-TO-DATE
+
+> Task :app:testFreeDebugUnitTest
+
+SavedStationRefreshTest > repairedSnapshotSurvivesSerializationAndAnotherRefresh() FAILED
+    java.lang.IndexOutOfBoundsException at SavedStationRefreshTest.java:78
+
+871 tests completed, 1 failed
+
+> Task :app:testFreeDebugUnitTest FAILED
+> Task :app:lintAnalyzeFreeDebug
+
+[Incubating] Problems report is available at: file:///C:/Users/grego/Documents/Codex%20Projects/RadioDroid/radiodroid-modern/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:testFreeDebugUnitTest'.
+> There were failing tests. See the report at: file:///C:/Users/grego/Documents/Codex%20Projects/RadioDroid/radiodroid-modern/app/build/reports/tests/testFreeDebugUnitTest/index.html
+
+* Try:
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 27s
+101 actionable tasks: 31 executed, 70 up-to-date

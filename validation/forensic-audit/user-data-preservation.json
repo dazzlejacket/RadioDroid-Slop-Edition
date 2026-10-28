@@ -1,0 +1,18 @@
+{
+  "baselineStations": 185,
+  "currentStations": 188,
+  "allOriginalStationUUIDsRetained": true,
+  "baselineTrackHistory": 113,
+  "currentTrackHistory": 113,
+  "trackHistoryRowsExactlyUnchanged": true,
+  "favourites": {
+    "baseline": 9,
+    "current": 10,
+    "allOriginalUUIDsRetained": true
+  },
+  "history": {
+    "baseline": 16,
+    "current": 19,
+    "allOriginalUUIDsRetained": true
+  }
+}

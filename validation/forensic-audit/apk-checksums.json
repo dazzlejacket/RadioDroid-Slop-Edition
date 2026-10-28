@@ -1,0 +1,14 @@
+[
+  {
+    "flavor": "free",
+    "file": "radiodroid-modern\\app\\build\\outputs\\apk\\free\\debug\\RadioDroid-free-debug-DEV-0.86.912-morckx-9ed2d0cd.apk",
+    "bytes": 17359623,
+    "sha256": "19e5bb2e8713d9e9a3e54b5501896d27200c26b6fab72b947937f43ff4f8f545"
+  },
+  {
+    "flavor": "play",
+    "file": "radiodroid-modern\\app\\build\\outputs\\apk\\play\\debug\\RadioDroid-play-debug-DEV-0.86.912-morckx-9ed2d0cd.apk",
+    "bytes": 18761833,
+    "sha256": "21c6b2455e3aa0b96f1f2fc6c8f393641a8cdeca350b3f07dcdc9356b1bd75ab"
+  }
+]

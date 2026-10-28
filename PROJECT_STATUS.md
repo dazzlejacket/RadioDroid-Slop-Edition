@@ -750,3 +750,35 @@ These are **not** claimed as done anywhere in this repository.
 11. Phase 4 — the continuous recovery of a broken MPEG-TS stream (the part of
     the OpenStream reference that needs a rewrite of the playback).
 12. Phase 5 — the Android Auto tree for the imported stations and the folders.
+
+## Phase 16 — Corrective forensic audit (2026-10-27, functional repairs verified)
+
+Product commits: `00cac0f5` (Xtream/identity/search/HLS/diagnostics) and `9ed2d0cd`
+(network-restoration thread repair). No push or pull request; frozen outer app untouched.
+
+The real account authenticates, enumerates 13,600 channels, imports the three target
+stations and plays them from normal global search. Private results appear first;
+same-name distinct sources stay distinct. Real reimport across separate filters and
+final-APK restart preserve identities and zero deleted flags. All 185 original
+station UUIDs and original Favorite/History UUIDs remain; all 113 track-history rows
+are exactly unchanged. Current deliberate totals: 188 imports, 10 Favorites, 19 History.
+
+Light/dark screen captures verify the mini-player above navigation. Fresh xmplaylist
+metadata was observed. Offline imported search passes. A controlled interruption
+found a Media3 wrong-thread crash; the repair passes a repeated 45-second interruption
+in the same process with automatic reconnect and sustained sampled media progress.
+Recovery remains slow (first recovered metric within 35.555 seconds of restoration).
+
+894 JVM tests / 105 suites and 17 selected non-clearing Android contracts pass;
+lint has no Error/Fatal issues, with existing warnings. Both debug APKs are built;
+the free 9ed2d0cd APK is installed in place. Original theme/rotation restored.
+
+Playback is not declared stutter-free: three long RadioDroid samples exposed buffering,
+HTTP errors and Pearl Jam timestamp discontinuities. The exact Pearl Jam URL in the
+installed reference also showed HTTP 509 and timestamp errors, then left live mode
+for ClosedRadio fallback at 394.454 seconds; post-fallback output is excluded.
+Hardware/API-matrix/release checks not run remain explicitly UNVERIFIED.
+
+Workspace reports: `validation/forensic-audit/` (outer repository).
+Product logs, sanitized metrics and screenshots: `radiodroid-modern/validation/forensic-audit/`
+from the workspace root. See REGRESSION_RESULTS.md for the PASS/FAIL/UNVERIFIED matrix.

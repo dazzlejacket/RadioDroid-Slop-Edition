@@ -1,0 +1,8 @@
+{
+  "station": "Pearl Jam Radio",
+  "exactAuthenticatedStreamUrlEqual": true,
+  "referenceStationCount": 178,
+  "referenceAddedTestStations": 1,
+  "device": "same USB-connected Android 15 phone",
+  "comparison": "sequential live playback, not simultaneous"
+}

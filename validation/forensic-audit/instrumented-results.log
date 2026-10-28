@@ -1,0 +1,414 @@
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.players.exoplayer.IcyDataSourceContractTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+net.programmierecke.radiodroid2.players.exoplayer.IcyDataSourceContractTest:
+INSTRUMENTATION_STATUS: test=relativeHlsSegmentsResolveAgainstTheFinalRedirectedPlaylist
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.players.exoplayer.IcyDataSourceContractTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=relativeHlsSegmentsResolveAgainstTheFinalRedirectedPlaylist
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.players.exoplayer.IcyDataSourceContractTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=httpFailuresRemainTypedAndCarryResponseHeaders
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.players.exoplayer.IcyDataSourceContractTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=httpFailuresRemainTypedAndCarryResponseHeaders
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.importing.ImportIdentityContractTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+net.programmierecke.radiodroid2.importing.ImportIdentityContractTest:
+INSTRUMENTATION_STATUS: test=equalNamesAndEqualStreamIdsAtDifferentProvidersDoNotCollide
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.importing.ImportIdentityContractTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=equalNamesAndEqualStreamIdsAtDifferentProvidersDoNotCollide
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.importing.ImportIdentityContractTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=legacyIdentityFavoriteHistoryAndNewAddressSurviveReimportAndReopen
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.importing.ImportIdentityContractTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=legacyIdentityFavoriteHistoryAndNewAddressSurviveReimportAndReopen
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.importing.ImportIdentityContractTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=specificQueriesFindImportsBeyondAPreviousHundredResultPage
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.importing.ImportIdentityContractTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=specificQueriesFindImportsBeyondAPreviousHundredResultPage
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.database.MigrationTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+net.programmierecke.radiodroid2.database.MigrationTest:
+INSTRUMENTATION_STATUS: test=migrateFrom1To2KeepsTheHistory
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.database.MigrationTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stack=java.lang.IllegalStateException: Migration didn't properly handle: Unexpected table station_fts
+	at androidx.room.BaseRoomConnectionManager.onMigrate(RoomConnectionManager.kt:212)
+	at androidx.room.testing.SupportSQLiteMigrationTestHelper$SupportTestConnectionManager.access$onMigrate(MigrationTestHelper.android.kt:533)
+	at androidx.room.testing.SupportSQLiteMigrationTestHelper$SupportTestConnectionManager$SupportOpenHelperCallback.onUpgrade(MigrationTestHelper.android.kt:569)
+	at androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper$OpenHelper.onUpgrade(FrameworkSQLiteOpenHelper.android.kt:245)
+	at android.database.sqlite.SQLiteOpenHelper.getDatabaseLocked(SQLiteOpenHelper.java:415)
+	at android.database.sqlite.SQLiteOpenHelper.getWritableDatabase(SQLiteOpenHelper.java:316)
+	at androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper$OpenHelper.getWritableOrReadableDatabase(FrameworkSQLiteOpenHelper.android.kt:224)
+	at androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper$OpenHelper.innerGetDatabase(FrameworkSQLiteOpenHelper.android.kt:180)
+	at androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper$OpenHelper.getSupportDatabase(FrameworkSQLiteOpenHelper.android.kt:141)
+	at androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper.getWritableDatabase(FrameworkSQLiteOpenHelper.android.kt:96)
+	at androidx.room.driver.SupportSQLiteDriver.open(SupportSQLiteDriver.android.kt:26)
+	at androidx.room.driver.SupportSQLiteDriver.open(SupportSQLiteDriver.android.kt:23)
+	at androidx.room.BaseRoomConnectionManager$DriverWrapper.openLocked$lambda$1(RoomConnectionManager.kt:72)
+	at androidx.room.BaseRoomConnectionManager$DriverWrapper$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+	at androidx.room.concurrent.ExclusiveLock.withLock(ExclusiveLock.kt:50)
+	at androidx.room.BaseRoomConnectionManager$DriverWrapper.openLocked(RoomConnectionManager.kt:65)
+	at androidx.room.BaseRoomConnectionManager$DriverWrapper.open(RoomConnectionManager.kt:57)
+	at androidx.room.testing.SupportSQLiteMigrationTestHelper$SupportTestConnectionManager.openConnection(MigrationTestHelper.android.kt:559)
+	at androidx.room.testing.MigrationTestHelperKt.runMigrationsAndValidateCommon(MigrationTestHelper.kt:160)
+	at androidx.room.testing.SupportSQLiteMigrationTestHelper.runMigrationsAndValidate(MigrationTestHelper.android.kt:512)
+	at androidx.room.testing.MigrationTestHelper.runMigrationsAndValidate(MigrationTestHelper.android.kt:283)
+	at net.programmierecke.radiodroid2.database.MigrationTest.migrateFrom1To2KeepsTheHistory(MigrationTest.java:77)
+
+INSTRUMENTATION_STATUS: stream=
+Error in migrateFrom1To2KeepsTheHistory(net.programmierecke.radiodroid2.database.MigrationTest):
+java.lang.IllegalStateException: Migration didn't properly handle: Unexpected table station_fts
+	at androidx.room.BaseRoomConnectionManager.onMigrate(RoomConnectionManager.kt:212)
+	at androidx.room.testing.SupportSQLiteMigrationTestHelper$SupportTestConnectionManager.access$onMigrate(MigrationTestHelper.android.kt:533)
+	at androidx.room.testing.SupportSQLiteMigrationTestHelper$SupportTestConnectionManager$SupportOpenHelperCallback.onUpgrade(MigrationTestHelper.android.kt:569)
+	at androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper$OpenHelper.onUpgrade(FrameworkSQLiteOpenHelper.android.kt:245)
+	at android.database.sqlite.SQLiteOpenHelper.getDatabaseLocked(SQLiteOpenHelper.java:415)
+	at android.database.sqlite.SQLiteOpenHelper.getWritableDatabase(SQLiteOpenHelper.java:316)
+	at androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper$OpenHelper.getWritableOrReadableDatabase(FrameworkSQLiteOpenHelper.android.kt:224)
+	at androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper$OpenHelper.innerGetDatabase(FrameworkSQLiteOpenHelper.android.kt:180)
+	at androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper$OpenHelper.getSupportDatabase(FrameworkSQLiteOpenHelper.android.kt:141)
+	at androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper.getWritableDatabase(FrameworkSQLiteOpenHelper.android.kt:96)
+	at androidx.room.driver.SupportSQLiteDriver.open(SupportSQLiteDriver.android.kt:26)
+	at androidx.room.driver.SupportSQLiteDriver.open(SupportSQLiteDriver.android.kt:23)
+	at androidx.room.BaseRoomConnectionManager$DriverWrapper.openLocked$lambda$1(RoomConnectionManager.kt:72)
+	at androidx.room.BaseRoomConnectionManager$DriverWrapper$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+	at androidx.room.concurrent.ExclusiveLock.withLock(ExclusiveLock.kt:50)
+	at androidx.room.BaseRoomConnectionManager$DriverWrapper.openLocked(RoomConnectionManager.kt:65)
+	at androidx.room.BaseRoomConnectionManager$DriverWrapper.open(RoomConnectionManager.kt:57)
+	at androidx.room.testing.SupportSQLiteMigrationTestHelper$SupportTestConnectionManager.openConnection(MigrationTestHelper.android.kt:559)
+	at androidx.room.testing.MigrationTestHelperKt.runMigrationsAndValidateCommon(MigrationTestHelper.kt:160)
+	at androidx.room.testing.SupportSQLiteMigrationTestHelper.runMigrationsAndValidate(MigrationTestHelper.android.kt:512)
+	at androidx.room.testing.MigrationTestHelper.runMigrationsAndValidate(MigrationTestHelper.android.kt:283)
+	at net.programmierecke.radiodroid2.database.MigrationTest.migrateFrom1To2KeepsTheHistory(MigrationTest.java:77)
+
+INSTRUMENTATION_STATUS: test=migrateFrom1To2KeepsTheHistory
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.database.MigrationTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=migrateFrom2To3KeepsTheStations
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.database.MigrationTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=migrateFrom2To3KeepsTheStations
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.database.MigrationTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=migrateFrom1To3KeepsTheHistoryAndTheSearchWorks
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.database.MigrationTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stack=java.lang.IllegalStateException: Migration didn't properly handle: Unexpected table station_fts
+	at androidx.room.BaseRoomConnectionManager.onMigrate(RoomConnectionManager.kt:212)
+	at androidx.room.testing.SupportSQLiteMigrationTestHelper$SupportTestConnectionManager.access$onMigrate(MigrationTestHelper.android.kt:533)
+	at androidx.room.testing.SupportSQLiteMigrationTestHelper$SupportTestConnectionManager$SupportOpenHelperCallback.onUpgrade(MigrationTestHelper.android.kt:569)
+	at androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper$OpenHelper.onUpgrade(FrameworkSQLiteOpenHelper.android.kt:245)
+	at android.database.sqlite.SQLiteOpenHelper.getDatabaseLocked(SQLiteOpenHelper.java:415)
+	at android.database.sqlite.SQLiteOpenHelper.getWritableDatabase(SQLiteOpenHelper.java:316)
+	at androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper$OpenHelper.getWritableOrReadableDatabase(FrameworkSQLiteOpenHelper.android.kt:224)
+	at androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper$OpenHelper.innerGetDatabase(FrameworkSQLiteOpenHelper.android.kt:180)
+	at androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper$OpenHelper.getSupportDatabase(FrameworkSQLiteOpenHelper.android.kt:141)
+	at androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper.getWritableDatabase(FrameworkSQLiteOpenHelper.android.kt:96)
+	at androidx.room.driver.SupportSQLiteDriver.open(SupportSQLiteDriver.android.kt:26)
+	at androidx.room.driver.SupportSQLiteDriver.open(SupportSQLiteDriver.android.kt:23)
+	at androidx.room.BaseRoomConnectionManager$DriverWrapper.openLocked$lambda$1(RoomConnectionManager.kt:72)
+	at androidx.room.BaseRoomConnectionManager$DriverWrapper$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+	at androidx.room.concurrent.ExclusiveLock.withLock(ExclusiveLock.kt:50)
+	at androidx.room.BaseRoomConnectionManager$DriverWrapper.openLocked(RoomConnectionManager.kt:65)
+	at androidx.room.BaseRoomConnectionManager$DriverWrapper.open(RoomConnectionManager.kt:57)
+	at androidx.room.testing.SupportSQLiteMigrationTestHelper$SupportTestConnectionManager.openConnection(MigrationTestHelper.android.kt:559)
+	at androidx.room.testing.MigrationTestHelperKt.runMigrationsAndValidateCommon(MigrationTestHelper.kt:160)
+	at androidx.room.testing.SupportSQLiteMigrationTestHelper.runMigrationsAndValidate(MigrationTestHelper.android.kt:512)
+	at androidx.room.testing.MigrationTestHelper.runMigrationsAndValidate(MigrationTestHelper.android.kt:283)
+	at net.programmierecke.radiodroid2.database.MigrationTest.migrateFrom1To3KeepsTheHistoryAndTheSearchWorks(MigrationTest.java:112)
+
+INSTRUMENTATION_STATUS: stream=
+Error in migrateFrom1To3KeepsTheHistoryAndTheSearchWorks(net.programmierecke.radiodroid2.database.MigrationTest):
+java.lang.IllegalStateException: Migration didn't properly handle: Unexpected table station_fts
+	at androidx.room.BaseRoomConnectionManager.onMigrate(RoomConnectionManager.kt:212)
+	at androidx.room.testing.SupportSQLiteMigrationTestHelper$SupportTestConnectionManager.access$onMigrate(MigrationTestHelper.android.kt:533)
+	at androidx.room.testing.SupportSQLiteMigrationTestHelper$SupportTestConnectionManager$SupportOpenHelperCallback.onUpgrade(MigrationTestHelper.android.kt:569)
+	at androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper$OpenHelper.onUpgrade(FrameworkSQLiteOpenHelper.android.kt:245)
+	at android.database.sqlite.SQLiteOpenHelper.getDatabaseLocked(SQLiteOpenHelper.java:415)
+	at android.database.sqlite.SQLiteOpenHelper.getWritableDatabase(SQLiteOpenHelper.java:316)
+	at androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper$OpenHelper.getWritableOrReadableDatabase(FrameworkSQLiteOpenHelper.android.kt:224)
+	at androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper$OpenHelper.innerGetDatabase(FrameworkSQLiteOpenHelper.android.kt:180)
+	at androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper$OpenHelper.getSupportDatabase(FrameworkSQLiteOpenHelper.android.kt:141)
+	at androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper.getWritableDatabase(FrameworkSQLiteOpenHelper.android.kt:96)
+	at androidx.room.driver.SupportSQLiteDriver.open(SupportSQLiteDriver.android.kt:26)
+	at androidx.room.driver.SupportSQLiteDriver.open(SupportSQLiteDriver.android.kt:23)
+	at androidx.room.BaseRoomConnectionManager$DriverWrapper.openLocked$lambda$1(RoomConnectionManager.kt:72)
+	at androidx.room.BaseRoomConnectionManager$DriverWrapper$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+	at androidx.room.concurrent.ExclusiveLock.withLock(ExclusiveLock.kt:50)
+	at androidx.room.BaseRoomConnectionManager$DriverWrapper.openLocked(RoomConnectionManager.kt:65)
+	at androidx.room.BaseRoomConnectionManager$DriverWrapper.open(RoomConnectionManager.kt:57)
+	at androidx.room.testing.SupportSQLiteMigrationTestHelper$SupportTestConnectionManager.openConnection(MigrationTestHelper.android.kt:559)
+	at androidx.room.testing.MigrationTestHelperKt.runMigrationsAndValidateCommon(MigrationTestHelper.kt:160)
+	at androidx.room.testing.SupportSQLiteMigrationTestHelper.runMigrationsAndValidate(MigrationTestHelper.android.kt:512)
+	at androidx.room.testing.MigrationTestHelper.runMigrationsAndValidate(MigrationTestHelper.android.kt:283)
+	at net.programmierecke.radiodroid2.database.MigrationTest.migrateFrom1To3KeepsTheHistoryAndTheSearchWorks(MigrationTest.java:112)
+
+INSTRUMENTATION_STATUS: test=migrateFrom1To3KeepsTheHistoryAndTheSearchWorks
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.database.MigrationTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=migrateFrom3To4KeepsTheStations
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.database.MigrationTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=migrateFrom3To4KeepsTheStations
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.database.StationFtsDatabaseTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+net.programmierecke.radiodroid2.database.StationFtsDatabaseTest:
+INSTRUMENTATION_STATUS: test=aStationIsFoundByTheSearch
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.database.StationFtsDatabaseTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aStationIsFoundByTheSearch
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.database.StationFtsDatabaseTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aFreshDatabaseHasTheFullTextIndex
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.database.StationFtsDatabaseTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aFreshDatabaseHasTheFullTextIndex
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.database.StationFtsDatabaseTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aSearchWithMoreThanOneWordFindsTheStation
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.database.StationFtsDatabaseTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aSearchWithMoreThanOneWordFindsTheStation
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.database.StationFtsDatabaseTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aDatabaseWithoutTheFullTextIndexIsRepairedWhenItIsOpened
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.database.StationFtsDatabaseTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aDatabaseWithoutTheFullTextIndexIsRepairedWhenItIsOpened
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.database.StationFtsDatabaseTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=anUpdatedStationIsFoundByItsNewNameOnly
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.database.StationFtsDatabaseTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<1> but was:<0>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at org.junit.Assert.assertEquals(Assert.java:633)
+	at net.programmierecke.radiodroid2.database.StationFtsDatabaseTest.anUpdatedStationIsFoundByItsNewNameOnly(StationFtsDatabaseTest.java:110)
+
+INSTRUMENTATION_STATUS: stream=
+Error in anUpdatedStationIsFoundByItsNewNameOnly(net.programmierecke.radiodroid2.database.StationFtsDatabaseTest):
+java.lang.AssertionError: expected:<1> but was:<0>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at org.junit.Assert.assertEquals(Assert.java:633)
+	at net.programmierecke.radiodroid2.database.StationFtsDatabaseTest.anUpdatedStationIsFoundByItsNewNameOnly(StationFtsDatabaseTest.java:110)
+
+INSTRUMENTATION_STATUS: test=anUpdatedStationIsFoundByItsNewNameOnly
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.database.StationFtsDatabaseTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aDeletedStationIsNotFoundAnyMore
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.database.StationFtsDatabaseTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<0> but was:<1>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at org.junit.Assert.assertEquals(Assert.java:633)
+	at net.programmierecke.radiodroid2.database.StationFtsDatabaseTest.aDeletedStationIsNotFoundAnyMore(StationFtsDatabaseTest.java:123)
+
+INSTRUMENTATION_STATUS: stream=
+Error in aDeletedStationIsNotFoundAnyMore(net.programmierecke.radiodroid2.database.StationFtsDatabaseTest):
+java.lang.AssertionError: expected:<0> but was:<1>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at org.junit.Assert.assertEquals(Assert.java:633)
+	at net.programmierecke.radiodroid2.database.StationFtsDatabaseTest.aDeletedStationIsNotFoundAnyMore(StationFtsDatabaseTest.java:123)
+
+INSTRUMENTATION_STATUS: test=aDeletedStationIsNotFoundAnyMore
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 2.966
+There were 4 failures:
+1) migrateFrom1To2KeepsTheHistory(net.programmierecke.radiodroid2.database.MigrationTest)
+java.lang.IllegalStateException: Migration didn't properly handle: Unexpected table station_fts
+	at androidx.room.BaseRoomConnectionManager.onMigrate(RoomConnectionManager.kt:212)
+	at androidx.room.testing.SupportSQLiteMigrationTestHelper$SupportTestConnectionManager.access$onMigrate(MigrationTestHelper.android.kt:533)
+	at androidx.room.testing.SupportSQLiteMigrationTestHelper$SupportTestConnectionManager$SupportOpenHelperCallback.onUpgrade(MigrationTestHelper.android.kt:569)
+	at androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper$OpenHelper.onUpgrade(FrameworkSQLiteOpenHelper.android.kt:245)
+	at android.database.sqlite.SQLiteOpenHelper.getDatabaseLocked(SQLiteOpenHelper.java:415)
+	at android.database.sqlite.SQLiteOpenHelper.getWritableDatabase(SQLiteOpenHelper.java:316)
+	at androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper$OpenHelper.getWritableOrReadableDatabase(FrameworkSQLiteOpenHelper.android.kt:224)
+	at androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper$OpenHelper.innerGetDatabase(FrameworkSQLiteOpenHelper.android.kt:180)
+	at androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper$OpenHelper.getSupportDatabase(FrameworkSQLiteOpenHelper.android.kt:141)
+	at androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper.getWritableDatabase(FrameworkSQLiteOpenHelper.android.kt:96)
+	at androidx.room.driver.SupportSQLiteDriver.open(SupportSQLiteDriver.android.kt:26)
+	at androidx.room.driver.SupportSQLiteDriver.open(SupportSQLiteDriver.android.kt:23)
+	at androidx.room.BaseRoomConnectionManager$DriverWrapper.openLocked$lambda$1(RoomConnectionManager.kt:72)
+	at androidx.room.BaseRoomConnectionManager$DriverWrapper$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+	at androidx.room.concurrent.ExclusiveLock.withLock(ExclusiveLock.kt:50)
+	at androidx.room.BaseRoomConnectionManager$DriverWrapper.openLocked(RoomConnectionManager.kt:65)
+	at androidx.room.BaseRoomConnectionManager$DriverWrapper.open(RoomConnectionManager.kt:57)
+	at androidx.room.testing.SupportSQLiteMigrationTestHelper$SupportTestConnectionManager.openConnection(MigrationTestHelper.android.kt:559)
+	at androidx.room.testing.MigrationTestHelperKt.runMigrationsAndValidateCommon(MigrationTestHelper.kt:160)
+	at androidx.room.testing.SupportSQLiteMigrationTestHelper.runMigrationsAndValidate(MigrationTestHelper.android.kt:512)
+	at androidx.room.testing.MigrationTestHelper.runMigrationsAndValidate(MigrationTestHelper.android.kt:283)
+	at net.programmierecke.radiodroid2.database.MigrationTest.migrateFrom1To2KeepsTheHistory(MigrationTest.java:77)
+2) migrateFrom1To3KeepsTheHistoryAndTheSearchWorks(net.programmierecke.radiodroid2.database.MigrationTest)
+java.lang.IllegalStateException: Migration didn't properly handle: Unexpected table station_fts
+	at androidx.room.BaseRoomConnectionManager.onMigrate(RoomConnectionManager.kt:212)
+	at androidx.room.testing.SupportSQLiteMigrationTestHelper$SupportTestConnectionManager.access$onMigrate(MigrationTestHelper.android.kt:533)
+	at androidx.room.testing.SupportSQLiteMigrationTestHelper$SupportTestConnectionManager$SupportOpenHelperCallback.onUpgrade(MigrationTestHelper.android.kt:569)
+	at androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper$OpenHelper.onUpgrade(FrameworkSQLiteOpenHelper.android.kt:245)
+	at android.database.sqlite.SQLiteOpenHelper.getDatabaseLocked(SQLiteOpenHelper.java:415)
+	at android.database.sqlite.SQLiteOpenHelper.getWritableDatabase(SQLiteOpenHelper.java:316)
+	at androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper$OpenHelper.getWritableOrReadableDatabase(FrameworkSQLiteOpenHelper.android.kt:224)
+	at androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper$OpenHelper.innerGetDatabase(FrameworkSQLiteOpenHelper.android.kt:180)
+	at androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper$OpenHelper.getSupportDatabase(FrameworkSQLiteOpenHelper.android.kt:141)
+	at androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper.getWritableDatabase(FrameworkSQLiteOpenHelper.android.kt:96)
+	at androidx.room.driver.SupportSQLiteDriver.open(SupportSQLiteDriver.android.kt:26)
+	at androidx.room.driver.SupportSQLiteDriver.open(SupportSQLiteDriver.android.kt:23)
+	at androidx.room.BaseRoomConnectionManager$DriverWrapper.openLocked$lambda$1(RoomConnectionManager.kt:72)
+	at androidx.room.BaseRoomConnectionManager$DriverWrapper$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+	at androidx.room.concurrent.ExclusiveLock.withLock(ExclusiveLock.kt:50)
+	at androidx.room.BaseRoomConnectionManager$DriverWrapper.openLocked(RoomConnectionManager.kt:65)
+	at androidx.room.BaseRoomConnectionManager$DriverWrapper.open(RoomConnectionManager.kt:57)
+	at androidx.room.testing.SupportSQLiteMigrationTestHelper$SupportTestConnectionManager.openConnection(MigrationTestHelper.android.kt:559)
+	at androidx.room.testing.MigrationTestHelperKt.runMigrationsAndValidateCommon(MigrationTestHelper.kt:160)
+	at androidx.room.testing.SupportSQLiteMigrationTestHelper.runMigrationsAndValidate(MigrationTestHelper.android.kt:512)
+	at androidx.room.testing.MigrationTestHelper.runMigrationsAndValidate(MigrationTestHelper.android.kt:283)
+	at net.programmierecke.radiodroid2.database.MigrationTest.migrateFrom1To3KeepsTheHistoryAndTheSearchWorks(MigrationTest.java:112)
+3) anUpdatedStationIsFoundByItsNewNameOnly(net.programmierecke.radiodroid2.database.StationFtsDatabaseTest)
+java.lang.AssertionError: expected:<1> but was:<0>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at org.junit.Assert.assertEquals(Assert.java:633)
+	at net.programmierecke.radiodroid2.database.StationFtsDatabaseTest.anUpdatedStationIsFoundByItsNewNameOnly(StationFtsDatabaseTest.java:110)
+4) aDeletedStationIsNotFoundAnyMore(net.programmierecke.radiodroid2.database.StationFtsDatabaseTest)
+java.lang.AssertionError: expected:<0> but was:<1>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:647)
+	at org.junit.Assert.assertEquals(Assert.java:633)
+	at net.programmierecke.radiodroid2.database.StationFtsDatabaseTest.aDeletedStationIsNotFoundAnyMore(StationFtsDatabaseTest.java:123)
+
+FAILURES!!!
+Tests run: 15,  Failures: 4
+
+
+INSTRUMENTATION_CODE: -1

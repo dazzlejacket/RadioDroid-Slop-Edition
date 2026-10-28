@@ -1,0 +1,20 @@
+[
+  {
+    "classes": [
+      "java.lang.IllegalStateException"
+    ],
+    "message": " java.lang.<token>: Player is <token> on the wrong thread."
+  },
+  "androidx.media3.exoplayer.ExoPlayerImpl.verifyApplicationThread(ExoPlayerImpl.java:3150)",
+  "androidx.media3.exoplayer.ExoPlayerImpl.setMediaSource(ExoPlayerImpl.java:643)",
+  "net.programmierecke.radiodroid2.players.exoplayer.ExoPlayerWrapper.reopenStream(ExoPlayerWrapper.java:375)",
+  "net.programmierecke.radiodroid2.players.exoplayer.ExoPlayerWrapper$1.onNetworkAvailable(ExoPlayerWrapper.java:179)",
+  "net.programmierecke.radiodroid2.utils.NetworkMonitor$1.onAvailable(NetworkMonitor.java:53)",
+  "android.net.ConnectivityManager$NetworkCallback.onAvailable(ConnectivityManager.java:4205)",
+  "android.net.ConnectivityManager$NetworkCallback.onAvailable(ConnectivityManager.java:4177)",
+  "android.net.ConnectivityManager$CallbackHandler.handleMessage(ConnectivityManager.java:4628)",
+  "android.os.Handler.dispatchMessage(Handler.java:112)",
+  "android.os.Looper.loopOnce(Looper.java:268)",
+  "android.os.Looper.loop(Looper.java:384)",
+  "android.os.HandlerThread.run(HandlerThread.java:103)"
+]

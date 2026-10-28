@@ -1,0 +1,11 @@
+{
+  "pidBefore": "28551",
+  "original": {
+    "wifi_on": "1",
+    "mobile_data": "1"
+  },
+  "disabledEpochMs": 1793157114381,
+  "plannedOfflineMs": 45000,
+  "restoredEpochMs": 1793157159678,
+  "pidAfterRestore": "28551"
+}

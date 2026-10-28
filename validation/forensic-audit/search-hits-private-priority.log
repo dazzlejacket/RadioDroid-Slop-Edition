@@ -1,0 +1,70 @@
+{"text": "", "resource-id": "", "content-desc": "Collapse", "bounds": "[0,117][140,257]", "clickable": "true", "checked": "false"}
+{"text": "Hits 1", "resource-id": "net.programmierecke.radiodroid2:id/search_src_text", "content-desc": "", "bounds": "[300,142][720,232]", "clickable": "true", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/search_close_btn", "content-desc": "Clear query", "bounds": "[720,127][820,247]", "clickable": "true", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/action_set_sleep_timer", "content-desc": "Sleep timer", "bounds": "[840,127][960,247]", "clickable": "true", "checked": "false"}
+{"text": "", "resource-id": "", "content-desc": "Cast. Disconnected", "bounds": "[960,117][1080,257]", "clickable": "true", "checked": "false"}
+{"text": "", "resource-id": "", "content-desc": "Tags", "bounds": "[0,257][124,377]", "clickable": "true", "checked": "false"}
+{"text": "TAGS", "resource-id": "", "content-desc": "", "bounds": "[0,293][82,340]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "", "content-desc": "Countries/Regions", "bounds": "[124,257][578,377]", "clickable": "true", "checked": "false"}
+{"text": "COUNTRIES/REGIONS", "resource-id": "", "content-desc": "", "bounds": "[154,293][548,340]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "", "content-desc": "Languages", "bounds": "[578,257][871,377]", "clickable": "true", "checked": "false"}
+{"text": "LANGUAGES", "resource-id": "", "content-desc": "", "bounds": "[608,293][841,340]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "", "content-desc": "Search", "bounds": "[871,257][1080,377]", "clickable": "false", "checked": "false"}
+{"text": "SEARCH", "resource-id": "", "content-desc": "", "bounds": "[901,293][1050,340]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/recyclerViewStations", "content-desc": "", "bounds": "[0,377][1080,2200]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/trendStatusIcon", "content-desc": "Popularity stable", "bounds": "[0,402][75,477]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/imageViewIcon", "content-desc": "Delete from favorites", "bounds": "[13,402][188,577]", "clickable": "true", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/starredStatusIcon", "content-desc": "Favorite", "bounds": "[150,402][225,477]", "clickable": "false", "checked": "false"}
+{"text": "SiriusXM Hits 1", "resource-id": "net.programmierecke.radiodroid2:id/textViewTitle", "content-desc": "", "bounds": "[238,419][955,466]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/buttonMore", "content-desc": "More", "bounds": "[955,377][1080,602]", "clickable": "true", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/trendStatusIcon", "content-desc": "Popularity stable", "bounds": "[0,630][75,705]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/imageViewIcon", "content-desc": "Add to favorites", "bounds": "[13,630][188,805]", "clickable": "true", "checked": "false"}
+{"text": "Radio: SiriusXM Hits 1", "resource-id": "net.programmierecke.radiodroid2:id/textViewTitle", "content-desc": "", "bounds": "[238,647][955,694]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/buttonMore", "content-desc": "More", "bounds": "[955,605][1080,830]", "clickable": "true", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/trendStatusIcon", "content-desc": "Popularity increasing", "bounds": "[0,858][75,933]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/imageViewIcon", "content-desc": "Add to favorites", "bounds": "[13,858][188,1033]", "clickable": "true", "checked": "false"}
+{"text": "Hits 1 Alg\u00e9rie", "resource-id": "net.programmierecke.radiodroid2:id/textViewTitle", "content-desc": "", "bounds": "[238,875][955,922]", "clickable": "false", "checked": "false"}
+{"text": "256 kbps, Alger, french", "resource-id": "net.programmierecke.radiodroid2:id/textViewShortDescription", "content-desc": "", "bounds": "[238,922][955,969]", "clickable": "false", "checked": "false"}
+{"text": "pop, top40", "resource-id": "net.programmierecke.radiodroid2:id/textViewTags", "content-desc": "", "bounds": "[238,969][955,1016]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/buttonMore", "content-desc": "More", "bounds": "[955,833][1080,1058]", "clickable": "true", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/trendStatusIcon", "content-desc": "Popularity increasing", "bounds": "[0,1086][75,1161]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/imageViewIcon", "content-desc": "Add to favorites", "bounds": "[13,1086][188,1261]", "clickable": "true", "checked": "false"}
+{"text": "Hits 1", "resource-id": "net.programmierecke.radiodroid2:id/textViewTitle", "content-desc": "", "bounds": "[238,1103][955,1150]", "clickable": "false", "checked": "false"}
+{"text": "256 kbps, englsih,french", "resource-id": "net.programmierecke.radiodroid2:id/textViewShortDescription", "content-desc": "", "bounds": "[238,1150][955,1197]", "clickable": "false", "checked": "false"}
+{"text": "club dance, dance, dance top40, electro, electronic, electronic dance music, music non stop, non-commercial, non-stop, non-stop music, noncommercial, pop, pop dance, top 40, top 40 hits, top charts, top hits, top40", "resource-id": "net.programmierecke.radiodroid2:id/textViewTags", "content-desc": "", "bounds": "[238,1197][955,1244]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/buttonMore", "content-desc": "More", "bounds": "[955,1061][1080,1286]", "clickable": "true", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/trendStatusIcon", "content-desc": "Popularity increasing", "bounds": "[0,1314][75,1389]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/imageViewIcon", "content-desc": "Add to favorites", "bounds": "[13,1314][188,1489]", "clickable": "true", "checked": "false"}
+{"text": "Classic Hits 109", "resource-id": "net.programmierecke.radiodroid2:id/textViewTitle", "content-desc": "", "bounds": "[238,1331][955,1378]", "clickable": "false", "checked": "false"}
+{"text": "128 kbps, english", "resource-id": "net.programmierecke.radiodroid2:id/textViewShortDescription", "content-desc": "", "bounds": "[238,1378][955,1425]", "clickable": "false", "checked": "false"}
+{"text": "70s, 80s, 90s, classic hits, disco, pop, rock", "resource-id": "net.programmierecke.radiodroid2:id/textViewTags", "content-desc": "", "bounds": "[238,1425][955,1472]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/buttonMore", "content-desc": "More", "bounds": "[955,1289][1080,1514]", "clickable": "true", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/trendStatusIcon", "content-desc": "Popularity increasing", "bounds": "[0,1542][75,1617]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/imageViewIcon", "content-desc": "Add to favorites", "bounds": "[13,1542][188,1717]", "clickable": "true", "checked": "false"}
+{"text": "Classic Hits 109 - Soft Rock", "resource-id": "net.programmierecke.radiodroid2:id/textViewTitle", "content-desc": "", "bounds": "[238,1559][955,1606]", "clickable": "false", "checked": "false"}
+{"text": "128 kbps", "resource-id": "net.programmierecke.radiodroid2:id/textViewShortDescription", "content-desc": "", "bounds": "[238,1606][955,1653]", "clickable": "false", "checked": "false"}
+{"text": "00s, 10s, 70s, 80s, 90s, easy listening, hits, pop, rock, soft rock", "resource-id": "net.programmierecke.radiodroid2:id/textViewTags", "content-desc": "", "bounds": "[238,1653][955,1700]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/buttonMore", "content-desc": "More", "bounds": "[955,1517][1080,1742]", "clickable": "true", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/trendStatusIcon", "content-desc": "Popularity increasing", "bounds": "[0,1770][75,1845]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/imageViewIcon", "content-desc": "Add to favorites", "bounds": "[13,1770][188,1945]", "clickable": "true", "checked": "false"}
+{"text": "Hits 1", "resource-id": "net.programmierecke.radiodroid2:id/textViewTitle", "content-desc": "", "bounds": "[238,1787][955,1834]", "clickable": "false", "checked": "false"}
+{"text": "256 kbps, France, english,french", "resource-id": "net.programmierecke.radiodroid2:id/textViewShortDescription", "content-desc": "", "bounds": "[238,1834][955,1881]", "clickable": "false", "checked": "false"}
+{"text": "dance, dj, dj sets, djs, edm, electronic, hits, house, top 40, top charts, top hits", "resource-id": "net.programmierecke.radiodroid2:id/textViewTags", "content-desc": "", "bounds": "[238,1881][955,1928]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/buttonMore", "content-desc": "More", "bounds": "[955,1745][1080,1970]", "clickable": "true", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/trendStatusIcon", "content-desc": "Popularity increasing", "bounds": "[0,1998][75,2073]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/imageViewIcon", "content-desc": "Add to favorites", "bounds": "[13,1998][188,2173]", "clickable": "true", "checked": "false"}
+{"text": "181.FM - Classic Hits 181", "resource-id": "net.programmierecke.radiodroid2:id/textViewTitle", "content-desc": "", "bounds": "[238,2015][955,2062]", "clickable": "false", "checked": "false"}
+{"text": "128 kbps, Virginia, english", "resource-id": "net.programmierecke.radiodroid2:id/textViewShortDescription", "content-desc": "", "bounds": "[238,2062][955,2109]", "clickable": "false", "checked": "false"}
+{"text": "classic hits, waynesboro", "resource-id": "net.programmierecke.radiodroid2:id/textViewTags", "content-desc": "", "bounds": "[238,2109][955,2156]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/buttonMore", "content-desc": "More", "bounds": "[955,1973][1080,2198]", "clickable": "true", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/bottom_sheet", "content-desc": "", "bounds": "[0,2060][1080,2200]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/fragment_player_small", "content-desc": "", "bounds": "[0,2060][1080,2200]", "clickable": "false", "checked": "false"}
+{"text": "Radio: Grateful Dead", "resource-id": "net.programmierecke.radiodroid2:id/textViewStationName", "content-desc": "", "bounds": "[120,2110][970,2151]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/buttonPlay", "content-desc": "Pause", "bounds": "[970,2085][1060,2175]", "clickable": "true", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/bottom_navigation", "content-desc": "", "bounds": "[0,2200][1080,2400]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/nav_item_stations", "content-desc": "Stations", "bounds": "[0,2200][240,2340]", "clickable": "false", "checked": "false"}
+{"text": "Stations", "resource-id": "net.programmierecke.radiodroid2:id/navigation_bar_item_large_label_view", "content-desc": "", "bounds": "[56,2283][183,2320]", "clickable": "false", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/nav_item_starred", "content-desc": "Favorites", "bounds": "[240,2200][450,2340]", "clickable": "true", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/nav_item_history", "content-desc": "History", "bounds": "[450,2200][660,2340]", "clickable": "true", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/nav_item_alarm", "content-desc": "Alarm", "bounds": "[660,2200][870,2340]", "clickable": "true", "checked": "false"}
+{"text": "", "resource-id": "net.programmierecke.radiodroid2:id/nav_item_settings", "content-desc": "Settings", "bounds": "[870,2200][1080,2340]", "clickable": "true", "checked": "false"}
