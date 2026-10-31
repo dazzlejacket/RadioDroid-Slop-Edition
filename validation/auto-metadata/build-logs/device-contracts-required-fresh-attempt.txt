@@ -1,0 +1,72 @@
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.station.live.metadata.discovery.MetadataDiscoveryContractTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=
+net.programmierecke.radiodroid2.station.live.metadata.discovery.MetadataDiscoveryContractTest:
+INSTRUMENTATION_STATUS: test=princeApostropheReachesRealAndroidSessionFields
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.station.live.metadata.discovery.MetadataDiscoveryContractTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=princeApostropheReachesRealAndroidSessionFields
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.station.live.metadata.discovery.MetadataDiscoveryContractTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=recentPlayLogDoesNotOfferUnverifiedSongToPanoOrCar
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.station.live.metadata.discovery.MetadataDiscoveryContractTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=recentPlayLogDoesNotOfferUnverifiedSongToPanoOrCar
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.station.live.metadata.discovery.MetadataDiscoveryContractTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=documentedPublicAzuraSourceReturnsFreshExactlyMatchedRecord
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.station.live.metadata.discovery.MetadataDiscoveryContractTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Public source must be fresh and match the registered station
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertNotNull(Assert.java:713)
+	at net.programmierecke.radiodroid2.station.live.metadata.discovery.MetadataDiscoveryContractTest.documentedPublicAzuraSourceReturnsFreshExactlyMatchedRecord(MetadataDiscoveryContractTest.java:58)
+
+INSTRUMENTATION_STATUS: stream=
+Error in documentedPublicAzuraSourceReturnsFreshExactlyMatchedRecord(net.programmierecke.radiodroid2.station.live.metadata.discovery.MetadataDiscoveryContractTest):
+java.lang.AssertionError: Public source must be fresh and match the registered station
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertNotNull(Assert.java:713)
+	at net.programmierecke.radiodroid2.station.live.metadata.discovery.MetadataDiscoveryContractTest.documentedPublicAzuraSourceReturnsFreshExactlyMatchedRecord(MetadataDiscoveryContractTest.java:58)
+
+INSTRUMENTATION_STATUS: test=documentedPublicAzuraSourceReturnsFreshExactlyMatchedRecord
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 15.462
+There was 1 failure:
+1) documentedPublicAzuraSourceReturnsFreshExactlyMatchedRecord(net.programmierecke.radiodroid2.station.live.metadata.discovery.MetadataDiscoveryContractTest)
+java.lang.AssertionError: Public source must be fresh and match the registered station
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertNotNull(Assert.java:713)
+	at net.programmierecke.radiodroid2.station.live.metadata.discovery.MetadataDiscoveryContractTest.documentedPublicAzuraSourceReturnsFreshExactlyMatchedRecord(MetadataDiscoveryContractTest.java:58)
+
+FAILURES!!!
+Tests run: 3,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

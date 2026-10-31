@@ -69,12 +69,14 @@ public final class TrackEventTracker {
             return true;
         }
 
-        if (stamp != 0 && stamp != lastEventStamp) {
+        if (stamp != 0 && lastEventStamp != 0 && stamp != lastEventStamp) {
             // The same song, but the source says that it was started at
             // another time, so the channel plays it a second time.
             lastEventStamp = stamp;
             return true;
         }
+
+        if (lastEventStamp == 0) lastEventStamp = stamp;
 
         // The same song, told again. Nothing new to show.
         return false;

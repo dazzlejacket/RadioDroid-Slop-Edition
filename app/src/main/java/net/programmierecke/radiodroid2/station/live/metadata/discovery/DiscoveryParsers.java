@@ -1,0 +1,58 @@
+package net.programmierecke.radiodroid2.station.live.metadata.discovery;
+
+import java.text.ParsePosition;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+import java.util.TimeZone;
+import okhttp3.HttpUrl;
+
+/** Dispatch only documented response shapes. Parsers never normalize song text. */
+public final class DiscoveryParsers {
+    private DiscoveryParsers() { }
+
+    public static boolean supports(String kind) {
+        return "icecast".equals(kind) || "shoutcast".equals(kind)
+                || "azuracast".equals(kind) || "infomaniak".equals(kind) || "kexp".equals(kind)
+                || "instant-audio".equals(kind);
+    }
+
+    public static DiscoveryTrack parse(String kind, String type, String body, HttpUrl stream,
+                                       String identity, long now) {
+        if (body == null || body.length() > 262144 || type == null) return null;
+        String mime = type.split(";", 2)[0].trim().toLowerCase(Locale.ROOT);
+        try {
+            DiscoveryTrack track;
+            if ("shoutcast".equals(kind)) {
+                if (!mime.equals("text/xml") && !mime.equals("application/xml")) return null;
+                track = ShoutcastStatusParser.parse(body, stream);
+            } else {
+                if (!mime.equals("application/json") && !mime.endsWith("+json")) return null;
+                track = "icecast".equals(kind) ? IcecastStatusParser.parse(body, stream)
+                        : "instant-audio".equals(kind) ? InstantAudioSource.parse(body, identity)
+                        : PlatformStatusParser.parse(kind, body, stream, identity, now);
+            }
+            return track != null && track.fresh(now) ? track : null;
+        } catch (Exception invalidPayload) {
+            return null;
+        }
+    }
+
+    static long timestamp(String text) {
+        for (String format : new String[] {"yyyy-MM-dd'T'HH:mm:ss.SSSXXX",
+                "yyyy-MM-dd'T'HH:mm:ssXXX", "dd/MMM/yyyy:HH:mm:ss Z"}) {
+            SimpleDateFormat parser = new SimpleDateFormat(format, Locale.US);
+            parser.setLenient(false);
+            parser.setTimeZone(TimeZone.getTimeZone("UTC"));
+            ParsePosition pos = new ParsePosition(0);
+            Date result = parser.parse(text, pos);
+            if (result != null && pos.getIndex() == text.length()) return result.getTime();
+        }
+        return 0;
+    }
+
+    static String text(org.json.JSONObject object, String key) {
+        Object value = object.opt(key);
+        return value instanceof String ? (String) value : "";
+    }
+}

@@ -1,0 +1,13 @@
+--------- beginning of main
+10-31 15:11:01.867 27691 27691 I ExoPlayerWrapper: Buffering started. playWhenReady=false
+10-31 15:11:01.870 27691 27691 I ExoPlayerWrapper: Buffering started. playWhenReady=true
+10-31 15:11:01.871 27691 27691 I ExoPlayerWrapper: The stream is opened. url=[URL redacted] hls=true newPlayer=true rewindBuffer=false retryTimeout=10s retryDelay=1000ms
+10-31 15:11:02.447 27691 27691 I ExoPlayerWrapper: Buffering ended after 577 ms. playWhenReady=true
+10-31 15:11:02.468 27691 27691 I PLAY    : MEDIASESSION title=null artist=null album=Melodía Stereo displayTitle=null subtitle=null
+10-31 15:11:21.150 27691 27691 I PLAY    : METADATA_DISCOVERY result=matched-recent
+10-31 15:11:21.160 27691 27691 I PLAY    : DIAG what=metadata album=Melodía Stereo artist=SAXO BELLO confidence=high event=1793473856000 freshness=recent mapping=unmapped raw_artist=SAXO BELLO raw_title=Y Volveré rule=explicit_artist source=discovery title=Y Volveré
+10-31 15:12:03.965 27691 27691 I ExoPlayerWrapper: DIAG what=playback_metrics audio_underruns=0 buffering_events=1 buffering_longest_ms=580 buffering_total_ms=580 bytes=596317 decoder_errors=0 duration_ms=62243 errors=0 extractor_errors=0 first_audio_ms=897 longest_position_jump_ms=0 longest_stall_ms=0 playing_state_ms=61508 position_jumps=0 position_ms=14398 reconnect_successes=0 reconnects=0 recovery_ms=-1 rendered_progress_ms=50014 stalls=0 timestamp_discontinuities=0 transport_errors=0 unexpected_stops=0
+10-31 15:12:03.972 27691 27691 I ExoPlayerWrapper: The playback numbers (running) are in the log.
+10-31 15:12:20.458 27691 27691 I PLAY    : The playback is paused. Reason: USER
+10-31 15:12:20.487 27691 27691 I ExoPlayerWrapper: Pause: the player is stopped and released. The stream has to be opened again when the playback continues.
+10-31 15:12:20.489 27691 27691 I ExoPlayerWrapper: Player is idle. playWhenReady=true

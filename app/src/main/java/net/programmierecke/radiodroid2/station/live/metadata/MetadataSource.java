@@ -47,7 +47,10 @@ public enum MetadataSource {
      * stream of the channel does not report it. The service needs a key that
      * belongs to the user.
      */
-    STELLARTUNER(true);
+    STELLARTUNER(true),
+
+    /** Exactly matched public stream status or a registered station API. */
+    DISCOVERY(true);
 
     private final boolean externalService;
 

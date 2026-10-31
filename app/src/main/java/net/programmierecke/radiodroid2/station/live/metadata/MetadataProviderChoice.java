@@ -18,6 +18,19 @@ public final class MetadataProviderChoice {
     private MetadataProviderChoice() {
     }
 
+    /** Usable audio tags take precedence. A stale external value cannot win selection. */
+    public static boolean preferEmbedded(@Nullable NormalizedTrackMetadata embedded) {
+        return embedded != null && !embedded.getSongTitle().isEmpty()
+                && embedded.getConfidence() != NormalizationConfidence.NONE;
+    }
+
+    @Nullable
+    public static ProviderTrack freshTrack(@Nullable ProviderTrack track, long now) {
+        return track != null && track.isUsable()
+                && MetadataFreshness.classify(track.timestampMillis, now) == TrackFreshness.RECENT
+                ? track : null;
+    }
+
     /**
      * The track that shall be shown.
      *

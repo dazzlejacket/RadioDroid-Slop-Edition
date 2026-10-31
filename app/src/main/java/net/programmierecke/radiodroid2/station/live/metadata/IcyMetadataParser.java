@@ -29,6 +29,27 @@ public final class IcyMetadataParser {
     private IcyMetadataParser() {
     }
 
+    /** Media3 keeps the original ICY bytes. Decode them once using its UTF-8 / Latin-1 convention. */
+    public static Map<String, String> parse(byte[] raw, String decodedTitle) {
+        Map<String, String> result;
+        if (raw == null || raw.length == 0) {
+            result = new HashMap<>();
+        } else {
+            String block;
+            try {
+                block = java.nio.charset.StandardCharsets.UTF_8.newDecoder()
+                        .decode(java.nio.ByteBuffer.wrap(raw)).toString();
+            } catch (java.nio.charset.CharacterCodingException latin1) {
+                block = new String(raw, java.nio.charset.StandardCharsets.ISO_8859_1);
+            }
+            result = parse(block);
+        }
+        if (!result.containsKey(KEY_STREAM_TITLE) && decodedTitle != null) {
+            result.put(KEY_STREAM_TITLE, decodedTitle);
+        }
+        return result;
+    }
+
     /**
      * Parses the metadata block.
      *
@@ -48,7 +69,9 @@ public final class IcyMetadataParser {
             return metadata;
         }
 
-        for (String entry : block.split(";")) {
+        // A semicolon in a song is data; only a following key starts another field.
+        // Apostrophes inside a value (Don't) never close the value on their own.
+        for (String entry : block.split(";(?=\\s*[A-Za-z][A-Za-z0-9_]*\\s*=)")) {
             int separator = entry.indexOf('=');
             if (separator < 1) {
                 continue;
@@ -60,6 +83,7 @@ public final class IcyMetadataParser {
             }
 
             String value = entry.substring(separator + 1).trim();
+            if (value.endsWith(";")) value = value.substring(0, value.length() - 1).trim();
 
             // The values are usually quoted with a single quote.
             if (value.length() >= 2 && value.charAt(0) == '\'' && value.charAt(value.length() - 1) == '\'') {

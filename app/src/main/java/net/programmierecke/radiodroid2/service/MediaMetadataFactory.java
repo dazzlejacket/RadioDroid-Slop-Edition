@@ -35,6 +35,11 @@ public final class MediaMetadataFactory {
      * @param metadata the metadata of the track that is playing
      */
     public static MediaMetadata buildMediaMetadata(@NonNull NormalizedTrackMetadata metadata) {
+        // A recent external play-log record does not establish what a delayed relay is playing.
+        // Keep it in the UI with its freshness label, but do not offer it to scrobblers as heard audio.
+        if (!metadata.mayPublishSongTags()) {
+            return buildMediaMetadata("", "", metadata.getStationName());
+        }
         MediaMetadata.Builder builder = new MediaMetadata.Builder();
 
         String title = metadata.getSongTitle();

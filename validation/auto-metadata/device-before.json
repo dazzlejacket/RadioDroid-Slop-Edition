@@ -1,0 +1,19 @@
+{
+  "tables": {
+    "android_metadata": 1,
+    "track_history": 113,
+    "sqlite_sequence": 2,
+    "stations": 188,
+    "station_folders": 11,
+    "room_master_table": 1,
+    "station_fts": 188,
+    "station_fts_content": 188,
+    "station_fts_segments": 0,
+    "station_fts_segdir": 23,
+    "station_fts_docsize": 188,
+    "station_fts_stat": 1
+  },
+  "station_identity_and_source_digest": "a5765f4296015a6dfb711847dd3bd02bab7434f0e6005d5aa5d5842b162d7085",
+  "station_count": 188,
+  "credential_preference_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+}

@@ -1,0 +1,37 @@
+{
+  "registry_version": 1,
+  "results": [
+    {
+      "id": "kexp",
+      "kind": "kexp",
+      "checked_at": "2026-10-31T18:59:14.608601+00:00",
+      "error": "TimeoutError",
+      "fresh": false
+    },
+    {
+      "id": "azuratest-radio",
+      "kind": "azuracast",
+      "checked_at": "2026-10-31T18:59:24.652355+00:00",
+      "http_status": 200,
+      "content_type": "application/json",
+      "identity_match": true,
+      "elapsed_consistent": true,
+      "source_timestamp": 1793473045,
+      "age_seconds": 119.846,
+      "fresh": true,
+      "audio_timing_verified": false
+    },
+    {
+      "id": "melodia",
+      "kind": "instant-audio",
+      "checked_at": "2026-10-31T18:59:24.845822+00:00",
+      "http_status": 200,
+      "content_type": "application/json",
+      "identity_match": true,
+      "source_timestamp": 1793472943,
+      "age_seconds": 221.965,
+      "fresh": true,
+      "audio_timing_verified": false
+    }
+  ]
+}

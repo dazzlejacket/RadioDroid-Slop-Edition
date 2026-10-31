@@ -1,0 +1,24 @@
+{
+  "tests": 935,
+  "suites": 112,
+  "failures": 0,
+  "errors": 0,
+  "lint_errors": 0,
+  "lint_warnings": 900,
+  "apks": [
+    {
+      "flavour": "free",
+      "path": "app/build/outputs/apk/free/debug/RadioDroid-free-debug-DEV-0.86.912-morckx-3e515033.apk",
+      "bytes": 19526301,
+      "sha256": "fd767e6636eba1d2b0f9cb69f49272fa535eaaf8205e24ccbc85cfebb49be8d0"
+    },
+    {
+      "flavour": "play",
+      "path": "app/build/outputs/apk/play/debug/RadioDroid-play-debug-DEV-0.86.912-morckx-3e515033.apk",
+      "bytes": 21258642,
+      "sha256": "7695e24535cbb3e7e24846ca2883578c5ab6ddd6361ab102a3d0781470dcf4be"
+    }
+  ],
+  "device-prince-sample1.json_captured_at": "2026-10-31T18:53:27.098202+00:00",
+  "device-prince-sample2.json_captured_at": "2026-10-31T18:53:51.054796+00:00"
+}

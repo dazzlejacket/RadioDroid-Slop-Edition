@@ -5,7 +5,7 @@
 **Upstream remote:** `segler-alex/RadioDroid` @ `4325633a` (`upstream`)
 **Lineage:** merge-base `4325633a` — 198 commits ahead of upstream, 0 behind.
 **Licence:** GPL-3.0 (preserved, with upstream attribution).
-**Status date:** 2026-10-27
+**Status date:** 2026-10-31
 **Branch of this phase:** `feature/metadata-pipeline-audit`
 **Commits of the last phases:** `9474485` (phase 9) · `faface0` (phase 10) · `a8be189` (phase 11) · `2b5741f` (phase 12) · `891cfa47` (phase 13) · `ef990555` … `1d51077a` (phase 14) · `e19b2e5c` … `c9aa1eaa` (phase 15) — nothing was pushed
 
@@ -782,3 +782,28 @@ Hardware/API-matrix/release checks not run remain explicitly UNVERIFIED.
 Workspace reports: `validation/forensic-audit/` (outer repository).
 Product logs, sanitized metrics and screenshots: `radiodroid-modern/validation/forensic-audit/`
 from the workspace root. See REGRESSION_RESULTS.md for the PASS/FAIL/UNVERIFIED matrix.
+
+
+## Phase 17 — Automatic metadata discovery, Phase 1 (2026-10-31)
+
+Implemented in the product with exact stream identity, bounded public status/API discovery,
+versioned source registry, cancellation, cache/backoff, timestamp/content validation,
+embedded-tag priority and publication deduplication. The exact measured Melodía endpoint
+was explicitly authorized by the owner. A device-found `type=master.m3u8` format-detection
+bug now selects the existing HLS player, with a plain-Java regression test.
+
+935 JVM tests / 112 suites pass; lint has no Error/Fatal issues (900 warnings); both debug
+APKs build. Three selected non-clearing Android contracts pass. Final Melodía device sample:
+automatic recent tags and 50,014 ms rendered audio progress, zero errors/reconnects/underruns.
+All 188 saved station identity/source/favorite/import tuples retain the same fingerprint.
+Two validation history entries were added (Prince/XM); no new-discovery song was scrobbled
+or added to history. Playback was paused after verification.
+
+**Partial acceptance:** recent discovery records remain audio-timing-unverified and do not
+populate MediaSession song fields, Last.fm or listening history. Variable audio-delay
+calibration, undated SHOUTcast publication, verified Infomaniak mappings, broad coverage,
+and real Android Auto/Pano checks remain open. No universal or synchronized detection claim.
+
+Report: [implementation](METADATA_DISCOVERY_IMPLEMENTATION.md).
+Evidence: [phase results](validation/auto-metadata/RESULTS.md).
+No push/PR; frozen outer product baseline unchanged.

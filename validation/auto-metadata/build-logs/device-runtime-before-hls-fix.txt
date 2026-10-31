@@ -1,0 +1,126 @@
+--------- beginning of main
+10-31 15:02:00.425 25625 25625 I ExoPlayerWrapper: Buffering started. playWhenReady=false
+10-31 15:02:00.430 25625 25625 I ExoPlayerWrapper: Buffering started. playWhenReady=true
+10-31 15:02:00.433 25625 25625 I ExoPlayerWrapper: The stream is opened. url=[URL redacted] hls=false newPlayer=true rewindBuffer=true retryTimeout=10s retryDelay=1000ms
+10-31 15:02:00.652 25625 25943 E ExoPlayerImplInternal: Playback error
+10-31 15:02:00.652 25625 25943 E ExoPlayerImplInternal:   androidx.media3.exoplayer.ExoPlaybackException: Source error
+10-31 15:02:00.652 25625 25943 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleIoException(ExoPlayerImplInternal.java:1021)
+10-31 15:02:00.652 25625 25943 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:997)
+10-31 15:02:00.652 25625 25943 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:108)
+10-31 15:02:00.652 25625 25943 E ExoPlayerImplInternal:       at android.os.Looper.loopOnce(Looper.java:268)
+10-31 15:02:00.652 25625 25943 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:384)
+10-31 15:02:00.652 25625 25943 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:103)
+10-31 15:02:00.652 25625 25943 E ExoPlayerImplInternal:   Caused by: java.io.IOException: The live stream ended. The connection to the station was closed.
+10-31 15:02:00.652 25625 25943 E ExoPlayerImplInternal:       at net.programmierecke.radiodroid2.players.exoplayer.LiveStreamEnd.failure(LiveStreamEnd.java:43)
+10-31 15:02:00.652 25625 25943 E ExoPlayerImplInternal:       at net.programmierecke.radiodroid2.players.exoplayer.RingBufferDataSource.lambda$startReaderThread$0(RingBufferDataSource.java:176)
+10-31 15:02:00.652 25625 25943 E ExoPlayerImplInternal:       at net.programmierecke.radiodroid2.players.exoplayer.RingBufferDataSource.$r8$lambda$LQg8OgbysLOVajWaZ32kUba1iJw(Unknown Source:0)
+10-31 15:02:00.652 25625 25943 E ExoPlayerImplInternal:       at net.programmierecke.radiodroid2.players.exoplayer.RingBufferDataSource$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+10-31 15:02:00.652 25625 25943 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:1012)
+10-31 15:02:00.658 25625 25625 I ExoPlayerWrapper: DIAG what=playback_metrics audio_underruns=0 buffering_events=1 buffering_longest_ms=232 buffering_total_ms=232 bytes=1779 decoder_errors=0 duration_ms=343 errors=1 extractor_errors=0 first_audio_ms=-1 longest_position_jump_ms=0 longest_stall_ms=0 playing_state_ms=0 position_jumps=0 position_ms=-1 reconnect_successes=0 reconnects=0 recovery_ms=-1 rendered_progress_ms=0 stalls=0 timestamp_discontinuities=0 transport_errors=0 unexpected_stops=0
+10-31 15:02:00.659 25625 25625 I ExoPlayerWrapper: The playback numbers (error) are in the log.
+10-31 15:02:00.661 25625 25625 I ExoPlayerWrapper: Player is idle. playWhenReady=true
+10-31 15:02:00.664 25625 25625 I ExoPlayerWrapper: Reconnecting in 1000 ms (attempt 1 of 5).
+10-31 15:02:01.667 25625 25625 I ExoPlayerWrapper: The stream is opened again. url=[URL redacted]
+10-31 15:02:01.670 25625 25625 I ExoPlayerWrapper: Buffering started. playWhenReady=true
+10-31 15:02:01.718 25625 25943 E ExoPlayerImplInternal: Playback error
+10-31 15:02:01.718 25625 25943 E ExoPlayerImplInternal:   androidx.media3.exoplayer.ExoPlaybackException: Source error
+10-31 15:02:01.718 25625 25943 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleIoException(ExoPlayerImplInternal.java:1021)
+10-31 15:02:01.718 25625 25943 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:997)
+10-31 15:02:01.718 25625 25943 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:108)
+10-31 15:02:01.718 25625 25943 E ExoPlayerImplInternal:       at android.os.Looper.loopOnce(Looper.java:268)
+10-31 15:02:01.718 25625 25943 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:384)
+10-31 15:02:01.718 25625 25943 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:103)
+10-31 15:02:01.718 25625 25943 E ExoPlayerImplInternal:   Caused by: java.io.IOException: The live stream ended. The connection to the station was closed.
+10-31 15:02:01.718 25625 25943 E ExoPlayerImplInternal:       at net.programmierecke.radiodroid2.players.exoplayer.LiveStreamEnd.failure(LiveStreamEnd.java:43)
+10-31 15:02:01.718 25625 25943 E ExoPlayerImplInternal:       at net.programmierecke.radiodroid2.players.exoplayer.RingBufferDataSource.lambda$startReaderThread$0(RingBufferDataSource.java:176)
+10-31 15:02:01.718 25625 25943 E ExoPlayerImplInternal:       at net.programmierecke.radiodroid2.players.exoplayer.RingBufferDataSource.$r8$lambda$LQg8OgbysLOVajWaZ32kUba1iJw(Unknown Source:0)
+10-31 15:02:01.718 25625 25943 E ExoPlayerImplInternal:       at net.programmierecke.radiodroid2.players.exoplayer.RingBufferDataSource$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+10-31 15:02:01.718 25625 25943 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:1012)
+10-31 15:02:01.804 25625 25625 I ExoPlayerWrapper: DIAG what=playback_metrics audio_underruns=0 buffering_events=2 buffering_longest_ms=236 buffering_total_ms=368 bytes=3558 decoder_errors=0 duration_ms=1488 errors=2 extractor_errors=0 first_audio_ms=-1 longest_position_jump_ms=0 longest_stall_ms=0 playing_state_ms=0 position_jumps=0 position_ms=-1 reconnect_successes=0 reconnects=1 recovery_ms=-1 rendered_progress_ms=0 stalls=0 timestamp_discontinuities=0 transport_errors=0 unexpected_stops=0
+10-31 15:02:01.806 25625 25625 I ExoPlayerWrapper: The playback numbers (error) are in the log.
+10-31 15:02:01.807 25625 25625 I ExoPlayerWrapper: Player is idle. playWhenReady=true
+10-31 15:02:01.824 25625 25625 I ExoPlayerWrapper: Reconnecting in 2000 ms (attempt 2 of 5).
+10-31 15:02:03.827 25625 25625 I ExoPlayerWrapper: The stream is opened again. url=[URL redacted]
+10-31 15:02:03.844 25625 25625 I ExoPlayerWrapper: Buffering started. playWhenReady=true
+10-31 15:02:03.995 25625 25943 E ExoPlayerImplInternal: Playback error
+10-31 15:02:03.995 25625 25943 E ExoPlayerImplInternal:   androidx.media3.exoplayer.ExoPlaybackException: Source error
+10-31 15:02:03.995 25625 25943 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleIoException(ExoPlayerImplInternal.java:1021)
+10-31 15:02:03.995 25625 25943 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:997)
+10-31 15:02:03.995 25625 25943 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:108)
+10-31 15:02:03.995 25625 25943 E ExoPlayerImplInternal:       at android.os.Looper.loopOnce(Looper.java:268)
+10-31 15:02:03.995 25625 25943 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:384)
+10-31 15:02:03.995 25625 25943 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:103)
+10-31 15:02:03.995 25625 25943 E ExoPlayerImplInternal:   Caused by: java.io.IOException: The live stream ended. The connection to the station was closed.
+10-31 15:02:03.995 25625 25943 E ExoPlayerImplInternal:       at net.programmierecke.radiodroid2.players.exoplayer.LiveStreamEnd.failure(LiveStreamEnd.java:43)
+10-31 15:02:03.995 25625 25943 E ExoPlayerImplInternal:       at net.programmierecke.radiodroid2.players.exoplayer.RingBufferDataSource.lambda$startReaderThread$0(RingBufferDataSource.java:176)
+10-31 15:02:03.995 25625 25943 E ExoPlayerImplInternal:       at net.programmierecke.radiodroid2.players.exoplayer.RingBufferDataSource.$r8$lambda$LQg8OgbysLOVajWaZ32kUba1iJw(Unknown Source:0)
+10-31 15:02:03.995 25625 25943 E ExoPlayerImplInternal:       at net.programmierecke.radiodroid2.players.exoplayer.RingBufferDataSource$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+10-31 15:02:03.995 25625 25943 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:1012)
+10-31 15:02:04.011 25625 25625 I ExoPlayerWrapper: DIAG what=playback_metrics audio_underruns=0 buffering_events=3 buffering_longest_ms=236 buffering_total_ms=534 bytes=5337 decoder_errors=0 duration_ms=3691 errors=3 extractor_errors=0 first_audio_ms=-1 longest_position_jump_ms=0 longest_stall_ms=0 playing_state_ms=0 position_jumps=0 position_ms=0 reconnect_successes=0 reconnects=2 recovery_ms=-1 rendered_progress_ms=0 stalls=0 timestamp_discontinuities=0 transport_errors=0 unexpected_stops=0
+10-31 15:02:04.015 25625 25625 I ExoPlayerWrapper: The playback numbers (error) are in the log.
+10-31 15:02:04.018 25625 25625 I ExoPlayerWrapper: Player is idle. playWhenReady=true
+10-31 15:02:04.024 25625 25625 I ExoPlayerWrapper: Reconnecting in 4000 ms (attempt 3 of 5).
+10-31 15:02:08.030 25625 25625 I ExoPlayerWrapper: The stream is opened again. url=[URL redacted]
+10-31 15:02:08.038 25625 25625 I ExoPlayerWrapper: Buffering started. playWhenReady=true
+10-31 15:02:08.122 25625 25943 E ExoPlayerImplInternal: Playback error
+10-31 15:02:08.122 25625 25943 E ExoPlayerImplInternal:   androidx.media3.exoplayer.ExoPlaybackException: Source error
+10-31 15:02:08.122 25625 25943 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleIoException(ExoPlayerImplInternal.java:1021)
+10-31 15:02:08.122 25625 25943 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:997)
+10-31 15:02:08.122 25625 25943 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:108)
+10-31 15:02:08.122 25625 25943 E ExoPlayerImplInternal:       at android.os.Looper.loopOnce(Looper.java:268)
+10-31 15:02:08.122 25625 25943 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:384)
+10-31 15:02:08.122 25625 25943 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:103)
+10-31 15:02:08.122 25625 25943 E ExoPlayerImplInternal:   Caused by: java.io.IOException: The live stream ended. The connection to the station was closed.
+10-31 15:02:08.122 25625 25943 E ExoPlayerImplInternal:       at net.programmierecke.radiodroid2.players.exoplayer.LiveStreamEnd.failure(LiveStreamEnd.java:43)
+10-31 15:02:08.122 25625 25943 E ExoPlayerImplInternal:       at net.programmierecke.radiodroid2.players.exoplayer.RingBufferDataSource.lambda$startReaderThread$0(RingBufferDataSource.java:176)
+10-31 15:02:08.122 25625 25943 E ExoPlayerImplInternal:       at net.programmierecke.radiodroid2.players.exoplayer.RingBufferDataSource.$r8$lambda$LQg8OgbysLOVajWaZ32kUba1iJw(Unknown Source:0)
+10-31 15:02:08.122 25625 25943 E ExoPlayerImplInternal:       at net.programmierecke.radiodroid2.players.exoplayer.RingBufferDataSource$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+10-31 15:02:08.122 25625 25943 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:1012)
+10-31 15:02:08.134 25625 25625 I ExoPlayerWrapper: DIAG what=playback_metrics audio_underruns=0 buffering_events=4 buffering_longest_ms=236 buffering_total_ms=639 bytes=7116 decoder_errors=0 duration_ms=7816 errors=4 extractor_errors=0 first_audio_ms=-1 longest_position_jump_ms=0 longest_stall_ms=0 playing_state_ms=0 position_jumps=0 position_ms=0 reconnect_successes=0 reconnects=3 recovery_ms=-1 rendered_progress_ms=0 stalls=0 timestamp_discontinuities=0 transport_errors=0 unexpected_stops=0
+10-31 15:02:08.137 25625 25625 I ExoPlayerWrapper: The playback numbers (error) are in the log.
+10-31 15:02:08.139 25625 25625 I ExoPlayerWrapper: Player is idle. playWhenReady=true
+10-31 15:02:08.142 25625 25625 I ExoPlayerWrapper: Reconnecting in 8000 ms (attempt 4 of 5).
+10-31 15:02:16.145 25625 25625 I ExoPlayerWrapper: The stream is opened again. url=[URL redacted]
+10-31 15:02:16.159 25625 25625 I ExoPlayerWrapper: Buffering started. playWhenReady=true
+10-31 15:02:16.227 25625 25943 E ExoPlayerImplInternal: Playback error
+10-31 15:02:16.227 25625 25943 E ExoPlayerImplInternal:   androidx.media3.exoplayer.ExoPlaybackException: Source error
+10-31 15:02:16.227 25625 25943 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleIoException(ExoPlayerImplInternal.java:1021)
+10-31 15:02:16.227 25625 25943 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:997)
+10-31 15:02:16.227 25625 25943 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:108)
+10-31 15:02:16.227 25625 25943 E ExoPlayerImplInternal:       at android.os.Looper.loopOnce(Looper.java:268)
+10-31 15:02:16.227 25625 25943 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:384)
+10-31 15:02:16.227 25625 25943 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:103)
+10-31 15:02:16.227 25625 25943 E ExoPlayerImplInternal:   Caused by: java.io.IOException: The live stream ended. The connection to the station was closed.
+10-31 15:02:16.227 25625 25943 E ExoPlayerImplInternal:       at net.programmierecke.radiodroid2.players.exoplayer.LiveStreamEnd.failure(LiveStreamEnd.java:43)
+10-31 15:02:16.227 25625 25943 E ExoPlayerImplInternal:       at net.programmierecke.radiodroid2.players.exoplayer.RingBufferDataSource.lambda$startReaderThread$0(RingBufferDataSource.java:176)
+10-31 15:02:16.227 25625 25943 E ExoPlayerImplInternal:       at net.programmierecke.radiodroid2.players.exoplayer.RingBufferDataSource.$r8$lambda$LQg8OgbysLOVajWaZ32kUba1iJw(Unknown Source:0)
+10-31 15:02:16.227 25625 25943 E ExoPlayerImplInternal:       at net.programmierecke.radiodroid2.players.exoplayer.RingBufferDataSource$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+10-31 15:02:16.227 25625 25943 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:1012)
+10-31 15:02:16.234 25625 25625 I ExoPlayerWrapper: DIAG what=playback_metrics audio_underruns=0 buffering_events=5 buffering_longest_ms=236 buffering_total_ms=721 bytes=8895 decoder_errors=0 duration_ms=15918 errors=5 extractor_errors=0 first_audio_ms=-1 longest_position_jump_ms=0 longest_stall_ms=0 playing_state_ms=0 position_jumps=0 position_ms=0 reconnect_successes=0 reconnects=4 recovery_ms=-1 rendered_progress_ms=0 stalls=0 timestamp_discontinuities=0 transport_errors=0 unexpected_stops=0
+10-31 15:02:16.237 25625 25625 I ExoPlayerWrapper: The playback numbers (error) are in the log.
+10-31 15:02:16.238 25625 25625 I ExoPlayerWrapper: Player is idle. playWhenReady=true
+10-31 15:02:16.240 25625 25625 W ExoPlayerWrapper: The stream failed and the attempts are used up. Trying again later.
+10-31 15:02:16.242 25625 25625 I ExoPlayerWrapper: Trying again in 60000 ms (attempt 5).
+10-31 15:02:20.025 25625 25625 I PLAY    : METADATA_DISCOVERY result=matched-recent
+10-31 15:02:20.050 25625 25625 I PLAY    : DIAG what=metadata album=Melodía Stereo artist=Icaro confidence=high event=1793473324000 freshness=recent mapping=unmapped raw_artist=Icaro raw_title=COLECCIÓN DE ENCÍAS rule=explicit_artist source=discovery title=COLECCIÓN DE ENCÍAS
+10-31 15:03:16.242 25625 25625 I ExoPlayerWrapper: The stream is opened again. url=[URL redacted]
+10-31 15:03:16.247 25625 25625 I ExoPlayerWrapper: Buffering started. playWhenReady=true
+10-31 15:03:16.293 25625 25943 E ExoPlayerImplInternal: Playback error
+10-31 15:03:16.293 25625 25943 E ExoPlayerImplInternal:   androidx.media3.exoplayer.ExoPlaybackException: Source error
+10-31 15:03:16.293 25625 25943 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleIoException(ExoPlayerImplInternal.java:1021)
+10-31 15:03:16.293 25625 25943 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:997)
+10-31 15:03:16.293 25625 25943 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:108)
+10-31 15:03:16.293 25625 25943 E ExoPlayerImplInternal:       at android.os.Looper.loopOnce(Looper.java:268)
+10-31 15:03:16.293 25625 25943 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:384)
+10-31 15:03:16.293 25625 25943 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:103)
+10-31 15:03:16.293 25625 25943 E ExoPlayerImplInternal:   Caused by: java.io.IOException: The live stream ended. The connection to the station was closed.
+10-31 15:03:16.293 25625 25943 E ExoPlayerImplInternal:       at net.programmierecke.radiodroid2.players.exoplayer.LiveStreamEnd.failure(LiveStreamEnd.java:43)
+10-31 15:03:16.293 25625 25943 E ExoPlayerImplInternal:       at net.programmierecke.radiodroid2.players.exoplayer.RingBufferDataSource.lambda$startReaderThread$0(RingBufferDataSource.java:176)
+10-31 15:03:16.293 25625 25943 E ExoPlayerImplInternal:       at net.programmierecke.radiodroid2.players.exoplayer.RingBufferDataSource.$r8$lambda$LQg8OgbysLOVajWaZ32kUba1iJw(Unknown Source:0)
+10-31 15:03:16.293 25625 25943 E ExoPlayerImplInternal:       at net.programmierecke.radiodroid2.players.exoplayer.RingBufferDataSource$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+10-31 15:03:16.293 25625 25943 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:1012)
+10-31 15:03:16.302 25625 25625 I ExoPlayerWrapper: DIAG what=playback_metrics audio_underruns=0 buffering_events=6 buffering_longest_ms=236 buffering_total_ms=780 bytes=10674 decoder_errors=0 duration_ms=75986 errors=6 extractor_errors=0 first_audio_ms=-1 longest_position_jump_ms=0 longest_stall_ms=0 playing_state_ms=0 position_jumps=0 position_ms=0 reconnect_successes=0 reconnects=5 recovery_ms=-1 rendered_progress_ms=0 stalls=0 timestamp_discontinuities=0 transport_errors=0 unexpected_stops=0
+10-31 15:03:16.305 25625 25625 I ExoPlayerWrapper: The playback numbers (error) are in the log.
+10-31 15:03:16.307 25625 25625 I ExoPlayerWrapper: Player is idle. playWhenReady=true
+10-31 15:03:16.313 25625 25625 W ExoPlayerWrapper: The stream failed and the attempts are used up. Trying again later.
+10-31 15:03:16.315 25625 25625 I ExoPlayerWrapper: Trying again in 120000 ms (attempt 6).

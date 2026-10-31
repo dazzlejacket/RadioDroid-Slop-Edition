@@ -243,6 +243,15 @@ public final class NormalizedTrackMetadata {
         return !songTitle.isEmpty() || !songArtist.isEmpty();
     }
 
+    /** A newly discovered play log is display evidence, not proof of the audio on a delayed relay. */
+    public boolean mayPublishSongTags() {
+        return source != MetadataSource.DISCOVERY || freshness == TrackFreshness.VERIFIED;
+    }
+
+    public boolean shouldRecordEvent(boolean playing) {
+        return playing && mayPublishSongTags() && !songTitle.isEmpty();
+    }
+
     /**
      * The text that is shown as the title: the name of the song, and the name
      * of the station when no song is known.

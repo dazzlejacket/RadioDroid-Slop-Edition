@@ -467,6 +467,18 @@
             android:title="@string/settings_stellartuner_link" />
 
         <androidx.preference.ListPreference
+            android:key="metadata_discovery_mode"
+            android:defaultValue="automatic"
+            android:entries="@array/metadata_discovery_modes"
+            android:entryValues="@array/metadata_discovery_values"
+            android:title="@string/metadata_discovery_title"
+            android:summary="@string/metadata_discovery_summary" />
+        <androidx.preference.EditTextPreference
+            android:key="metadata_discovery_manual_id"
+            android:title="@string/metadata_discovery_manual_title"
+            android:summary="@string/metadata_discovery_manual_summary" />
+
+        <androidx.preference.ListPreference
             android:defaultValue="xmplaylist"
             android:entries="@array/settings_metadata_provider_entries"
             android:entryValues="@array/settings_metadata_provider_values"

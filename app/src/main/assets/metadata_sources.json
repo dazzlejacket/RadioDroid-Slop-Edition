@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "kexp",
+      "kind": "kexp",
+      "identity": "kexp",
+      "endpoint": "https://api.kexp.org/v2/plays/?limit=1",
+      "streams": [
+        "http://live-aacplus-64.kexp.org/kexp64.aac",
+        "https://live-aacplus-64.kexp.org/kexp64.aac"
+      ],
+      "documentation": "https://api.kexp.org/v2/",
+      "note": "Station-owned play log; old and future entries rejected. No station-name matching."
+    },
+    {
+      "id": "azuratest-radio",
+      "kind": "azuracast",
+      "identity": "azuratest_radio",
+      "endpoint": "https://demo.azuracast.com/api/nowplaying/azuratest_radio",
+      "streams": [
+        "https://demo.azuracast.com/listen/azuratest_radio/radio.mp3",
+        "https://demo.azuracast.com/listen/azuratest_radio/mobile.mp3",
+        "https://demo.azuracast.com/hls/azuratest_radio/live.m3u8"
+      ],
+      "documentation": "https://www.azuracast.com/docs/developers/now-playing/",
+      "note": "Exact URLs and shortcode read from public API 2026-10-31; demonstration entry, not an inferred station mapping."
+    },
+    {
+      "id": "melodia",
+      "kind": "instant-audio",
+      "identity": "11/melodia",
+      "endpoint": "https://api.instant.audio/data/playlist/11/melodia",
+      "streams": [
+        "https://r90.letio.com/io/?gs=7000&type=master.m3u8",
+        "https://c60.letio.com/ShoutcastProxy.ashx?ids=7000"
+      ],
+      "documentation": "https://api.instant.audio/data/playlist/11/melodia",
+      "note": "Exact measured endpoint explicitly authorized by the owner 2026-10-31. Public but undocumented; no extrapolated station mappings. Poll no more than once per minute. Unverified audio timing; no song scrobbles."
+    }
+  ]
+}

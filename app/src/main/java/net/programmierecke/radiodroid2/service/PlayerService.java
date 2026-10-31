@@ -89,6 +89,11 @@ import net.programmierecke.radiodroid2.station.live.metadata.MetadataSource;
 import net.programmierecke.radiodroid2.station.live.metadata.NormalizedTrackMetadata;
 import net.programmierecke.radiodroid2.station.live.metadata.ProviderTrack;
 import net.programmierecke.radiodroid2.station.live.metadata.TrackEventTracker;
+import net.programmierecke.radiodroid2.station.live.metadata.MetadataFreshness;
+import net.programmierecke.radiodroid2.station.live.metadata.MetadataUpdateGate;
+import net.programmierecke.radiodroid2.station.live.metadata.discovery.DiscoveryRegistry;
+import net.programmierecke.radiodroid2.station.live.metadata.discovery.DiscoveryTrack;
+import net.programmierecke.radiodroid2.station.live.metadata.discovery.MetadataDiscovery;
 import net.programmierecke.radiodroid2.station.live.metadata.TrackFreshness;
 import net.programmierecke.radiodroid2.station.live.metadata.TrackMetadataNormalizer;
 import net.programmierecke.radiodroid2.station.live.metadata.lastfm.LfmApiClient;
@@ -202,6 +207,33 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
      * Tells the app whether the metadata that just arrived is a new song or
      * the song that it already knows.
      */
+    private MetadataDiscovery metadataDiscovery;
+    private DiscoveryTrack discoveredTrack;
+    private long discoveredAt;
+    private String discoveryState = "";
+    private final MetadataUpdateGate streamInfoGate = new MetadataUpdateGate();
+    private final MetadataUpdateGate sessionMetadataGate = new MetadataUpdateGate();
+    private NormalizedTrackMetadata embeddedMetadata;
+    private Map<String, String> embeddedRawMetadata;
+    private volatile long stationGeneration;
+    private final SharedPreferences.OnSharedPreferenceChangeListener discoveryPreferenceListener =
+            (preferences, key) -> {
+                if (key != null && key.startsWith("metadata_discovery_")) {
+                    handler.post(() -> {
+                        discoveredTrack = null;
+                        refreshDiscovery();
+                        showBestTrack();
+                    });
+                }
+            };
+    private final Runnable discoveryTick = new Runnable() {
+        @Override public void run() {
+            refreshDiscovery();
+            showBestTrack();
+            handler.postDelayed(this, 5000);
+        }
+    };
+
     private final TrackEventTracker trackEventTracker = new TrackEventTracker();
 
     private ShoutcastInfo streamInfo;
@@ -274,21 +306,6 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
 
     // How often the name of the track of a channel is looked up.
     private static final long XM_PLAYLIST_POLL_INTERVAL_MS = 30_000L;
-
-    // How long the track of a channel is still the better value than
-    // the title of the stream.
-    private static final long EXTERNAL_METADATA_FRESH_MS = 2 * XM_PLAYLIST_POLL_INTERVAL_MS;
-
-    /**
-     * How long a track of a service is taken to be the song that plays right
-     * now.
-     *
-     * <p>The service writes the time into every entry, so the age of the
-     * entry says how long ago the song was started. A song of a few minutes
-     * is the song that plays now. An older song is the last known song, and
-     * the app says so instead of claiming that it plays now.</p>
-     */
-    private static final long NOW_PLAYING_MAX_AGE_MS = 6 * 60 * 1000L;
 
     /** The key of the setting that switches the lookup of the track on. */
     private static final String PREF_XMPLAYLIST_ENABLED = XmPlaylistSettings.PREF_ENABLED;
@@ -678,6 +695,44 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
         setupLastFmScrobbler(radioDroidApp);
         setupXmPlaylist(radioDroidApp);
         setupStellarTuner(radioDroidApp);
+        setupDiscovery(radioDroidApp);
+    }
+
+    private void setupDiscovery(RadioDroidApp app) {
+        try (java.io.InputStream input = getAssets().open("metadata_sources.json")) {
+            java.io.ByteArrayOutputStream bytes = new java.io.ByteArrayOutputStream();
+            byte[] buffer = new byte[4096];
+            int length;
+            while ((length = input.read(buffer)) != -1) bytes.write(buffer, 0, length);
+            DiscoveryRegistry registry = new DiscoveryRegistry(new String(bytes.toByteArray(),
+                    java.nio.charset.StandardCharsets.UTF_8));
+            metadataDiscovery = new MetadataDiscovery(app.getHttpClient(), registry, (token, track) ->
+                    handler.post(() -> {
+                        if (!metadataDiscovery.isCurrent(token)) return;
+                        String state = track == null ? "no-fresh-exact-match" : "matched-recent";
+                        if (!state.equals(discoveryState)) {
+                            AppLog.i(TAG, "METADATA_DISCOVERY result=" + state);
+                            discoveryState = state;
+                        }
+                        discoveredTrack = track;
+                        discoveredAt = System.currentTimeMillis();
+                        showBestTrack();
+                    }));
+            sharedPref.registerOnSharedPreferenceChangeListener(discoveryPreferenceListener);
+            handler.post(discoveryTick);
+        } catch (java.io.IOException | org.json.JSONException | IllegalArgumentException invalidRegistry) {
+            AppLog.w(TAG, "Metadata discovery registry unavailable");
+        }
+    }
+
+    private void refreshDiscovery() {
+        if (metadataDiscovery == null) return;
+        DataRadioStation station = currentStation;
+        boolean enabled = station != null && radioPlayer != null && radioPlayer.isPlaying()
+                && !MetadataProviderChoice.preferEmbedded(embeddedMetadata);
+        metadataDiscovery.select(station == null ? null : station.StreamUrl,
+                sharedPref.getString("metadata_discovery_mode", "automatic"),
+                sharedPref.getString("metadata_discovery_manual_id", ""), enabled);
     }
 
     /**
@@ -692,7 +747,10 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
                     @Override
                     public void onNowPlaying(@NonNull XmPlaylistTrack track,
                                              @NonNull XmPlaylistChannel channel) {
-                        handler.post(() -> applyXmPlaylistTrack(track, channel));
+                        long token = stationGeneration;
+                        handler.post(() -> {
+                            if (token == stationGeneration) applyXmPlaylistTrack(track, channel);
+                        });
                     }
 
                     @Override
@@ -757,7 +815,9 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
                 new StellarTunerNowPlaying.Listener() {
                     @Override
                     public void onNowPlaying(@NonNull StellarTunerTrack track) {
+                        long token = stationGeneration;
                         handler.post(() -> {
+                            if (token != stationGeneration) return;
                             stellarTunerTrack = new ProviderTrack(MetadataSource.STELLARTUNER,
                                     track.artist, track.title,
                                     stellarTunerNowPlaying.getTracksUpdated(),
@@ -864,14 +924,32 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
      * track.</p>
      */
     private void showBestTrack() {
-        MetadataProvider preferred = MetadataProviderSettings.getPriority(this);
-        ProviderTrack chosen = MetadataProviderChoice.choose(preferred,
-                MetadataProviderChoice.preferredTrack(preferred, xmPlaylistTrack, stellarTunerTrack),
-                MetadataProviderChoice.otherTrack(preferred, xmPlaylistTrack, stellarTunerTrack));
-        if (chosen == null) {
+        if (MetadataProviderChoice.preferEmbedded(embeddedMetadata)) {
+            acceptMetadata(embeddedMetadata, embeddedRawMetadata);
             return;
         }
-        applyProviderTrack(chosen);
+        long now = System.currentTimeMillis();
+        MetadataProvider preferred = MetadataProviderSettings.getPriority(this);
+        ProviderTrack chosen = MetadataProviderChoice.choose(preferred,
+                MetadataProviderChoice.freshTrack(MetadataProviderChoice.preferredTrack(preferred,
+                        xmPlaylistTrack, stellarTunerTrack), now),
+                MetadataProviderChoice.freshTrack(MetadataProviderChoice.otherTrack(preferred,
+                        xmPlaylistTrack, stellarTunerTrack), now));
+        if (chosen == null && discoveredTrack != null && discoveredTrack.fresh(now)
+                && now - discoveredAt < 60_000) {
+            chosen = discoveredTrack.asProviderTrack();
+        }
+        if (chosen != null) {
+            applyProviderTrack(chosen);
+        } else if (embeddedMetadata != null) {
+            acceptMetadata(embeddedMetadata, embeddedRawMetadata);
+        } else if (currentMetadata != null && currentMetadata.getSource().isExternalService()) {
+            currentMetadata = null;
+            liveInfo = new StreamLiveInfo(null);
+            if (lfmScrobbler != null) lfmScrobbler.reset();
+            sendBroadCast(PLAYER_SERVICE_META_UPDATE);
+            updateNotification();
+        }
     }
 
     /**
@@ -904,51 +982,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
                         .eventStamp(track.timestampMillis)
                         .freshness(freshnessOfTimestamp(track.timestampMillis)));
 
-        NormalizedTrackMetadata previous = this.currentMetadata;
-        boolean isNewEvent = trackEventTracker.isNewEvent(metadata);
-
-        boolean displayChanged = previous == null
-                || !previous.getSongTitle().equals(metadata.getSongTitle())
-                || !previous.getSongArtist().equals(metadata.getSongArtist());
-
-        if (isNewEvent) {
-            // Only a new song is written into the log, so that the log does
-            // not fill up with the same track again and again.
-            logMetadataDecision(MetadataProvider.nameOf(track.source), metadata,
-                    track.timestampMillis);
-        }
-
-        this.liveInfo = StreamLiveInfo.fromNormalized(null, metadata);
-        this.currentMetadata = metadata;
-
-        if (displayChanged) {
-            sendBroadCast(PLAYER_SERVICE_META_UPDATE);
-            updateNotification();
-        }
-
-        if (isNewEvent && lfmScrobbler != null) {
-            // The scrobbler only hears about a song when it really is a new
-            // song. The service tells the same track again and again.
-            lfmScrobbler.onTrackChanged(metadata.getSongArtist(), metadata.getSongTitle(),
-                    System.currentTimeMillis());
-        }
-    }
-
-    /**
-     * How fresh the track of the xmplaylist service is.
-     *
-     * <p>The service writes the time into every entry, so the age of the
-     * entry says how long ago the song was started. A song that was started a
-     * moment ago is very likely the song that plays now. A song that was
-     * started a long time ago is the last known song and not the song that
-     * plays now.</p>
-     *
-     * @param track the track that the service named
-     * @return how sure the app is that the track plays right now
-     */
-    @NonNull
-    private TrackFreshness freshnessOfXmPlaylistTrack(@NonNull XmPlaylistTrack track) {
-        return freshnessOfTimestamp(track.timestampMillis);
+        acceptMetadata(metadata, null);
     }
 
     /**
@@ -964,19 +998,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
      */
     @NonNull
     private TrackFreshness freshnessOfTimestamp(long stamp) {
-        if (stamp <= 0) {
-            return TrackFreshness.UNKNOWN;
-        }
-        long age = System.currentTimeMillis() - stamp;
-        if (age < 0) {
-            // The time of the service is ahead of the time of the phone, so
-            // the track cannot be too old.
-            return TrackFreshness.RECENT;
-        }
-        if (age <= NOW_PLAYING_MAX_AGE_MS) {
-            return TrackFreshness.RECENT;
-        }
-        return TrackFreshness.STALE;
+        return MetadataFreshness.classify(stamp, System.currentTimeMillis());
     }
 
     /**
@@ -1037,6 +1059,10 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
 
         stop();
 
+        handler.removeCallbacks(discoveryTick);
+        handler.removeCallbacks(stellarTunerPollRunnable);
+        sharedPref.unregisterOnSharedPreferenceChangeListener(discoveryPreferenceListener);
+        if (metadataDiscovery != null) metadataDiscovery.close();
         handler.removeCallbacks(lfmTickRunnable);
         handler.removeCallbacks(xmPlaylistPollRunnable);
         if (lfmExecutor != null) {
@@ -1186,11 +1212,23 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
         if (stationChanged) {
             // The song of the station before must not be shown any more. The
             // song of the new station is only shown when it is known.
+            streamInfoGate.reset();
+            stationGeneration++;
+            discoveryState = "";
+            if (metadataDiscovery != null) metadataDiscovery.select(null, "disabled", "", false);
+            embeddedMetadata = null;
+            embeddedRawMetadata = null;
+            discoveredTrack = null;
+            xmPlaylistTrack = null;
+            stellarTunerTrack = null;
+            if (lfmScrobbler != null) lfmScrobbler.reset();
             clearTrackMetadata();
             // The song of the new station is a new song, even when it has the
             // same name as the song of the station before it.
             trackEventTracker.reset();
         }
+
+        refreshDiscovery();
 
         if (xmPlaylistNowPlaying != null) {
             // The setting is read again, so that a change in the settings
@@ -1313,6 +1351,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
         }
 
         radioPlayer.pause();
+        if (metadataDiscovery != null) metadataDiscovery.select(null, "disabled", "", false);
     }
 
     public void next() {
@@ -1363,6 +1402,11 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
             bypassMeteredConnectionWarning = delta < METERED_CONNECTION_WARNING_COOLDOWN && delta > 0;
         }
 
+        if (metadataDiscovery != null) metadataDiscovery.select(null, "disabled", "", false);
+        embeddedMetadata = null;
+        embeddedRawMetadata = null;
+        discoveredTrack = null;
+        currentMetadata = null;
         this.pauseReason = PauseReason.NONE;
         this.lastMeteredConnectionWarningTime = 0;
 
@@ -1809,10 +1853,15 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
                     MediaMetadata metadataModel = MediaMetadataFactory.buildMediaMetadata(
                             metadata != null ? metadata : emptyMetadata());
 
-                    mediaSession.setMetadata(MediaMetadataFactory.toMediaMetadataCompat(
-                            metadataModel, radioIcon.getBitmap()));
+                    boolean sessionChanged = sessionMetadataGate.changed(metadataModel.title,
+                            metadataModel.artist, metadataModel.albumTitle, metadataModel.displayTitle,
+                            metadataModel.subtitle, radioIcon.getBitmap());
+                    if (sessionChanged) {
+                        mediaSession.setMetadata(MediaMetadataFactory.toMediaMetadataCompat(
+                                metadataModel, radioIcon.getBitmap()));
+                    }
 
-                    if (BuildConfig.DEBUG) {
+                    if (sessionChanged && BuildConfig.DEBUG) {
                         AppLog.i(TAG, "MEDIASESSION title=" + metadataModel.title
                                 + " artist=" + metadataModel.artist
                                 + " album=" + metadataModel.albumTitle
@@ -2034,6 +2083,18 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
 
     @Override
     public void foundShoutcastStream(ShoutcastInfo info, boolean isHls) {
+        if (android.os.Looper.myLooper() != handler.getLooper()) {
+            long token = stationGeneration;
+            handler.post(() -> {
+                if (token == stationGeneration) foundShoutcastStream(info, isHls);
+            });
+            return;
+        }
+        Object[] fields = info == null ? new Object[] {null} : new Object[] {
+                info.metadataOffset, info.bitrate, info.audioInfo, info.audioDesc, info.audioGenre,
+                info.audioName, info.audioHomePage, info.serverName, info.serverPublic,
+                info.channels, info.sampleRate};
+        if (!streamInfoGate.changed(isHls, fields)) return;
         this.streamInfo = info;
         this.isHls = isHls;
         if (info != null) {
@@ -2068,48 +2129,50 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
 
     @Override
     public void foundLiveStreamInfo(final StreamLiveInfo liveInfo) {
-        // The title of the station is turned into the name of the song and
-        // the name of the artist once. Everything that shows the track gets
-        // the same values from here.
-        NormalizedTrackMetadata metadata = normalizeMetadata(liveInfo, sourceOfStreamInfo(liveInfo));
-
-        if (hasFreshExternalMetadata()) {
-            // The track of a channel comes from the xmplaylist
-            // service. The stream of such a channel does not report a song, so
-            // the value from the service is the better one and it stays.
-            if (BuildConfig.DEBUG) AppLog.d(TAG, "the track of the channel is known already");
+        if (android.os.Looper.myLooper() != handler.getLooper()) {
+            long token = stationGeneration;
+            handler.post(() -> {
+                if (token == stationGeneration) foundLiveStreamInfo(liveInfo);
+            });
             return;
         }
+        NormalizedTrackMetadata metadata = normalizeMetadata(liveInfo, sourceOfStreamInfo(liveInfo));
+        embeddedMetadata = metadata;
+        embeddedRawMetadata = liveInfo.getRawMetadata();
+        refreshDiscovery();
+        showBestTrack();
+    }
 
-        logMetadataDecision("stream", metadata, 0);
-
-        StreamLiveInfo oldLiveInfo = this.liveInfo;
-        this.liveInfo = StreamLiveInfo.fromNormalized(liveInfo.getRawMetadata(), metadata);
+    /** Single publication path: repeated tags do not trigger artwork, session, history or log work. */
+    private void acceptMetadata(NormalizedTrackMetadata metadata, Map<String, String> raw) {
+        NormalizedTrackMetadata previous = currentMetadata;
+        this.liveInfo = StreamLiveInfo.fromNormalized(raw, metadata);
         this.currentMetadata = metadata;
-
-        if (BuildConfig.DEBUG) {
-            Map<String, String> rawMetadata = liveInfo.getRawMetadata();
-            if (rawMetadata != null) {
-                for (String key : rawMetadata.keySet()) {
-                    AppLog.i(TAG, "INFO:" + key + "=" + rawMetadata.get(key));
-                }
-            }
-        }
-
         // The tags of a stream repeat themselves every few seconds, so the
         // scrobbler only hears about a song when it really is a new song.
-        boolean isNewEvent = trackEventTracker.isNewEvent(metadata);
+        boolean eligibleEvent = metadata.shouldRecordEvent(radioPlayer.getPlayState() == PlayState.Playing);
+        boolean isNewEvent = eligibleEvent && trackEventTracker.isNewEvent(metadata);
 
-        boolean trackChanged = oldLiveInfo == null
-                || !oldLiveInfo.getTrack().equals(metadata.getSongTitle())
-                || !oldLiveInfo.getArtist().equals(metadata.getSongArtist());
+        boolean trackChanged = previous == null
+                || !previous.getSongTitle().equals(metadata.getSongTitle())
+                || !previous.getSongArtist().equals(metadata.getSongArtist())
+                || !previous.getAlbum().equals(metadata.getAlbum())
+                || previous.getSource() != metadata.getSource()
+                || previous.getFreshness() != metadata.getFreshness();
+        if (isNewEvent || trackChanged) logMetadataDecision(metadata.getSource().isExternalService()
+                ? MetadataProvider.nameOf(metadata.getSource()) : "stream", metadata,
+                metadata.getEventStamp());
 
         if (trackChanged) {
+            if (!eligibleEvent) {
+                trackEventTracker.reset();
+                if (lfmScrobbler != null) lfmScrobbler.reset();
+            }
             sendBroadCast(PLAYER_SERVICE_META_UPDATE);
             updateNotification();
         }
 
-        if (isNewEvent) {
+        if (isNewEvent && !metadata.getSongTitle().isEmpty()) {
             // The scrobbler needs to know about every new track, even when
             // the title is the same but the artist changed.
             if (lfmScrobbler != null) {
@@ -2120,8 +2183,12 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
             Calendar calendar = Calendar.getInstance();
             Date currentTime = calendar.getTime();
 
+            final DataRadioStation eventStation = currentStation;
+            if (eventStation == null) return;
             trackHistoryRepository.getLastInsertedHistoryItem((trackHistoryEntry, dao) -> {
-                if (trackHistoryEntry != null && trackHistoryEntry.title.equals(metadata.getSongTitle())) {
+                if (trackHistoryEntry != null && trackHistoryEntry.title.equals(metadata.getSongTitle())
+                        && java.util.Objects.equals(trackHistoryEntry.artist, metadata.getSongArtist())
+                        && java.util.Objects.equals(trackHistoryEntry.stationUuid, metadata.getStationId())) {
                     // Prevent from generating several same entries when rapidly doing pause and resume.
                     trackHistoryEntry.endTime = new Date(0);
                     dao.update(trackHistoryEntry);
@@ -2129,11 +2196,11 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
                     dao.setCurrentPlayingTrackEndTime(currentTime);
 
                     TrackHistoryEntry newTrackHistoryEntry = new TrackHistoryEntry();
-                    newTrackHistoryEntry.stationUuid = currentStation.StationUuid;
+                    newTrackHistoryEntry.stationUuid = eventStation.StationUuid;
                     newTrackHistoryEntry.artist = metadata.getSongArtist();
                     newTrackHistoryEntry.title = metadata.getSongTitle();
                     newTrackHistoryEntry.track = metadata.getSongTitle();
-                    newTrackHistoryEntry.stationIconUrl = currentStation.IconUrl;
+                    newTrackHistoryEntry.stationIconUrl = eventStation.IconUrl;
                     newTrackHistoryEntry.startTime = currentTime;
                     newTrackHistoryEntry.endTime = new Date(0);
 
@@ -2224,22 +2291,4 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
                 .separators(Utils.getMetadataSeparators(itsContext)));
     }
 
-    /**
-     * Whether the track that is known comes from a service outside of the
-     * stream and is still fresh. Such a track is better than the title of the
-     * stream, because the stream of a channel does not report a song.
-     *
-     * <p>The question does not name the service, so that a second service
-     * behind the same rules does not have to change this place.</p>
-     */
-    private boolean hasFreshExternalMetadata() {
-        if (currentMetadata == null) {
-            return false;
-        }
-        if (!currentMetadata.getSource().isExternalService()) {
-            return false;
-        }
-        long age = System.currentTimeMillis() - currentMetadata.getTimestamp();
-        return age < EXTERNAL_METADATA_FRESH_MS;
-    }
 }

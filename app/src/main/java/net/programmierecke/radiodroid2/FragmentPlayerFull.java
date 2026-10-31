@@ -708,6 +708,9 @@ public class FragmentPlayerFull extends Fragment {
             return "";
         }
         MetadataSource source = liveInfo.getSource();
+        if (source == MetadataSource.DISCOVERY) {
+            return getString(R.string.metadata_discovery_recent);
+        }
         if (source == MetadataSource.STELLARTUNER) {
             return metadataText(liveInfo.getFreshness(),
                     R.string.player_info_stellartuner_source,

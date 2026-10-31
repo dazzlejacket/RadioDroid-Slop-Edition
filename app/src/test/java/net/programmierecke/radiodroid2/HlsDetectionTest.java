@@ -68,4 +68,10 @@ class HlsDetectionTest {
         assertFalse(Utils.urlIndicatesHlsStream(null));
         assertFalse(Utils.urlIndicatesHlsStream(""));
     }
+    @org.junit.jupiter.api.Test
+    void letioMasterInQuerySelectsExistingHlsPlayer() {
+        assertTrue(Utils.urlIndicatesHlsStream("https://r90.letio.com/io/?gs=7000&type=master.m3u8"));
+        assertTrue(Utils.urlIndicatesHlsStream("https://r90.letio.com/io/?gs=7000&type=segments.m3u8"));
+        assertFalse(Utils.urlIndicatesHlsStream("https://r90.letio.com/io/?gs=7000&type=master.m3u8.html"));
+    }
 }

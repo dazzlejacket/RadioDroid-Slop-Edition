@@ -75,6 +75,7 @@ public enum MetadataProvider {
      */
     @NonNull
     public static String nameOf(@NonNull MetadataSource source) {
+        if (source == MetadataSource.DISCOVERY) return "discovery";
         return (source == MetadataSource.STELLARTUNER) ? STELLARTUNER.key : XMPLAYLIST.key;
     }
 }

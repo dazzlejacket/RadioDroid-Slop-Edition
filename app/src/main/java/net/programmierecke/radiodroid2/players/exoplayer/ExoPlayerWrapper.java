@@ -47,6 +47,7 @@ import net.programmierecke.radiodroid2.recording.RecordableListener;
 import net.programmierecke.radiodroid2.station.live.ShoutcastInfo;
 import net.programmierecke.radiodroid2.station.live.StreamLiveInfo;
 import net.programmierecke.radiodroid2.station.live.metadata.Id3MetadataParser;
+import net.programmierecke.radiodroid2.station.live.metadata.IcyMetadataParser;
 import net.programmierecke.radiodroid2.utils.NetworkMonitor;
 
 import java.io.IOException;
@@ -652,7 +653,6 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
 
     @Override
     public void onMetadata(@NonNull Metadata metadata) {
-        if (BuildConfig.DEBUG) AppLog.d(TAG, "META: " + metadata);
         final int length = metadata.length();
         if (length > 0) {
             for (int i = 0; i < length; i++) {
@@ -661,11 +661,9 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
                     continue;
                 }
                 if (entry instanceof IcyInfo icyInfo) {
-                    AppLog.d(TAG, "IcyInfo: " + icyInfo);
-                    if (icyInfo.title != null) {
-                        Map<String, String> rawMetadata = new HashMap<>() {{
-                            put(StreamLiveInfo.KEY_STREAM_TITLE, icyInfo.title);
-                        }};
+                    Map<String, String> rawMetadata = IcyMetadataParser.parse(
+                            icyInfo.rawMetadata, icyInfo.title);
+                    if (rawMetadata.containsKey(StreamLiveInfo.KEY_STREAM_TITLE)) {
                         StreamLiveInfo streamLiveInfo = new StreamLiveInfo(rawMetadata,
                                 Utils.getMetadataSeparators(context));
                         onDataSourceStreamLiveInfo(streamLiveInfo);
@@ -674,8 +672,8 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
                     AppLog.d(TAG, "IcyHeaders: " + icyHeaders);
                     onDataSourceShoutcastInfo(new ShoutcastInfo(icyHeaders));
                 } else if (entry instanceof Id3Frame id3Frame) {
-                    AppLog.d(TAG, "id3 metadata: " + id3Frame);
                     onId3Metadata(metadata);
+                    break; // The parser reads all ID3 frames in this metadata batch.
                 }
             }
         }
