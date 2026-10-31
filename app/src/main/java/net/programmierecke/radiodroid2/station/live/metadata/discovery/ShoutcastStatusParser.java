@@ -24,9 +24,11 @@ final class ShoutcastStatusParser {
         if (!root.getTagName().equals("SHOUTCASTSERVER")) return null;
         NodeList streams = root.getElementsByTagName("STREAM");
         Element match = null;
+        String sid = stream.queryParameter("sid");
         for (int i = 0; i < streams.getLength(); i++) {
             Element item = (Element) streams.item(i);
-            if (text(item, "STREAMPATH").equals(stream.encodedPath())) {
+            if (text(item, "STREAMPATH").equals(stream.encodedPath())
+                    && (sid == null || sid.equals(item.getAttribute("id")))) {
                 if (match != null) return null;
                 match = item;
             }

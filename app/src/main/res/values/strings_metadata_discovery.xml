@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="metadata_discovery_verified">Public metadata • matched to this player’s audio tags</string>
+    <string name="metadata_discovery_unknown">Public metadata • source timestamp unknown; audio timing unverified</string>
     <string name="metadata_discovery_title">Song metadata sources</string>
     <string name="metadata_discovery_recent">Public metadata • recent; audio timing unverified</string>
-    <string name="metadata_discovery_summary">Automatic checks public stream status and registered APIs when audio tags are missing. Manual uses the registered source ID below. Disabled keeps embedded tags and existing provider settings.</string>
+    <string name="metadata_discovery_summary">Automatic checks public stream status and APIs, and compares results with available audio tags. Manual uses the registered source ID below. Disabled keeps embedded tags and existing provider settings.</string>
     <string name="metadata_discovery_manual_title">Manual metadata source ID</string>
     <string name="metadata_discovery_manual_summary">Registered source ID (kexp, azuratest-radio, or melodia). The stream must still match exactly; a source cannot be assigned to another station.</string>
     <string-array name="metadata_discovery_modes"><item>Automatic</item><item>Manual</item><item>Disabled</item></string-array>

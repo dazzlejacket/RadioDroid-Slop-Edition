@@ -44,6 +44,7 @@ public final class MetadataDiscovery implements AutoCloseable {
     private final DiscoveryRegistry registry;
     private final Listener listener;
     private final ScheduledExecutorService worker = Executors.newSingleThreadScheduledExecutor();
+    private final UndatedTrackLease undatedLease = new UndatedTrackLease();
     private final Map<String, Source> cache = new LinkedHashMap<>();
     private final Map<String, Long> cooldowns = new LinkedHashMap<>();
     private ScheduledFuture<?> pending;
@@ -101,7 +102,7 @@ public final class MetadataDiscovery implements AutoCloseable {
         boolean exactRegisteredQuery = stream != null && registry.find(stream, "") != null
                 && DiscoverySecurity.allowedUrl(stream.newBuilder().query(null).build());
         if (!enabled || !directNetwork || "disabled".equals(mode)
-                || (!DiscoverySecurity.allowedUrl(stream) && !exactRegisteredQuery)) return;
+                || (!PlatformEndpointResolver.safeStream(stream) && !exactRegisteredQuery)) return;
         long token = generation;
         pending = worker.schedule(() -> poll(token, stream, mode, manualId, 0),
                 initialDelayMillis, TimeUnit.MILLISECONDS);
@@ -135,18 +136,24 @@ public final class MetadataDiscovery implements AutoCloseable {
             }
             if ("manual".equals(mode) && manualId.isEmpty()) return;
             Source registered = entry == null ? null : new Source(entry.endpoint, entry.kind, entry.identity);
-            Source[] candidates = "manual".equals(mode) || stream.encodedQuery() != null
-                    ? new Source[] {registered}
-                    : new Source[] {remembered, registered,
-                    new Source(stream.newBuilder().encodedPath("/status-json.xsl").build(), "icecast", ""),
-                    new Source(stream.newBuilder().encodedPath("/statistics").build(), "shoutcast", ""),
-                    new Source(stream.newBuilder().encodedPath("/api/nowplaying").build(), "azuracast", "")};
-            int requests = 0;
+            java.util.List<Source> candidates = new java.util.ArrayList<>();
+            if ("manual".equals(mode)) {
+                candidates.add(registered);
+            } else {
+                candidates.add(remembered);
+                candidates.add(registered);
+                for (PlatformEndpointResolver.Endpoint endpoint : PlatformEndpointResolver.resolve(stream)) {
+                    candidates.add(new Source(endpoint.url, endpoint.kind, ""));
+                }
+            }
+            int[] requests = {0};
             java.util.Set<String> visited = new java.util.HashSet<>();
             for (Source source : candidates) {
                 if (source == null || !visited.add(source.url.toString())) continue;
-                if (++requests > 4 || System.nanoTime() >= deadline || !isCurrent(token)) break;
-                track = fetch(token, source, stream, deadline);
+                if (requests[0] >= 4 || System.nanoTime() >= deadline || !isCurrent(token)) break;
+                track = fetch(token, source, stream, deadline, requests);
+                if (track != null && !undatedLease.accept(stream + "\n" + source.url,
+                        track, TimeUnit.NANOSECONDS.toMillis(System.nanoTime()))) track = null;
                 if (track != null) {
                     successful = source;
                     break;
@@ -182,9 +189,41 @@ public final class MetadataDiscovery implements AutoCloseable {
         return failures <= 0 ? 30 : Math.min(900, 60L << Math.min(5, failures));
     }
 
-    private DiscoveryTrack fetch(long token, Source source, HttpUrl stream, long deadline) {
-        Call call = client.newCall(new Request.Builder().url(source.url)
-                .header("Accept", source.kind.equals("shoutcast") ? "application/xml,text/xml" : "application/json")
+    private static final class Document {
+        final String type, text;
+        Document(String type, String text) { this.type = type; this.text = text; }
+    }
+
+    private DiscoveryTrack fetch(long token, Source source, HttpUrl stream, long deadline, int[] requests) {
+        Document document = fetchDocument(token, source.url, deadline, requests);
+        if (document == null) return null;
+        long now = System.currentTimeMillis();
+        String kind = source.kind.equals("shoutcast-json") && (document.type.startsWith("text/xml")
+                || document.type.startsWith("application/xml")) ? "shoutcast" : source.kind;
+        DiscoveryTrack track = DiscoveryParsers.parse(kind, document.type, document.text,
+                stream, source.identity, now);
+        if (track != null && kind.equals("shoutcast-json")) {
+            try {
+                org.json.JSONObject bound = ShoutcastJsonParser.match(document.text, stream);
+                HttpUrl historyUrl = source.url.newBuilder().encodedPath("/played")
+                        .query("sid=" + bound.getInt("id") + "&type=json").build();
+                Document history = fetchDocument(token, historyUrl, deadline, requests);
+                if (history != null && history.type.toLowerCase(java.util.Locale.ROOT).startsWith("application/json")) {
+                    track = ShoutcastJsonParser.history(document.text, history.text, stream);
+                    if (track == null || !track.fresh(now)) return null;
+                }
+            } catch (Exception malformedHistory) {
+                return null;
+            }
+        }
+        return track == null ? null : track.withBindingKey(source.kind + "\n" + source.url);
+    }
+
+    private Document fetchDocument(long token, HttpUrl url, long deadline, int[] requests) {
+        if (requests[0] >= 4 || System.nanoTime() >= deadline || !isCurrent(token)) return null;
+        requests[0]++;
+        Call call = client.newCall(new Request.Builder().url(url)
+                .header("Accept", "application/json,application/xml,text/xml")
                 .header("Cache-Control", "no-cache").build());
         call.timeout().timeout(Math.max(1, Math.min(3000,
                 TimeUnit.NANOSECONDS.toMillis(deadline - System.nanoTime()))), TimeUnit.MILLISECONDS);
@@ -205,9 +244,7 @@ public final class MetadataDiscovery implements AutoCloseable {
                 if (data.size() + count > 262144 || !isCurrent(token)) return null;
                 data.write(buffer, 0, count);
             }
-            return DiscoveryParsers.parse(source.kind, type,
-                    new String(data.toByteArray(), StandardCharsets.UTF_8), stream, source.identity,
-                    System.currentTimeMillis());
+            return new Document(type, new String(data.toByteArray(), StandardCharsets.UTF_8));
         } catch (IOException unavailable) {
             return null;
         } finally {

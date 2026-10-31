@@ -1,0 +1,122 @@
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.station.live.metadata.discovery.RealStationCoverageTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+net.programmierecke.radiodroid2.station.live.metadata.discovery.RealStationCoverageTest:
+INSTRUMENTATION_STATUS: test=measureActualCoverageWithoutStationRegistry
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.station.live.metadata.discovery.RealStationCoverageTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.IllegalArgumentException: packageName does not belong to the calling uid; pkg=net.programmierecke.radiodroid2.test, uid=10507 ([net.programmierecke.radiodroid2])
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:3245)
+	at android.os.Parcel.createException(Parcel.java:3225)
+	at android.os.Parcel.readException(Parcel.java:3208)
+	at android.os.Parcel.readException(Parcel.java:3150)
+	at android.media.session.ISessionManager$Stub$Proxy.createSession(ISessionManager.java:665)
+	at android.media.session.MediaSessionManager.createSession(MediaSessionManager.java:150)
+	at android.media.session.MediaSession.<init>(MediaSession.java:206)
+	at android.support.v4.media.session.MediaSessionCompat$MediaSessionImplApi29.createFwkMediaSession(MediaSessionCompat.java:4457)
+	at android.support.v4.media.session.MediaSessionCompat$MediaSessionImplApi21.<init>(MediaSessionCompat.java:3821)
+	at android.support.v4.media.session.MediaSessionCompat$MediaSessionImplApi22.<init>(MediaSessionCompat.java:4405)
+	at android.support.v4.media.session.MediaSessionCompat$MediaSessionImplApi28.<init>(MediaSessionCompat.java:4422)
+	at android.support.v4.media.session.MediaSessionCompat$MediaSessionImplApi29.<init>(MediaSessionCompat.java:4447)
+	at android.support.v4.media.session.MediaSessionCompat.<init>(MediaSessionCompat.java:576)
+	at android.support.v4.media.session.MediaSessionCompat.<init>(MediaSessionCompat.java:539)
+	at android.support.v4.media.session.MediaSessionCompat.<init>(MediaSessionCompat.java:503)
+	at android.support.v4.media.session.MediaSessionCompat.<init>(MediaSessionCompat.java:477)
+	at net.programmierecke.radiodroid2.station.live.metadata.discovery.RealStationCoverageTest.lambda$measureActualCoverageWithoutStationRegistry$2(RealStationCoverageTest.java:77)
+	at net.programmierecke.radiodroid2.station.live.metadata.discovery.RealStationCoverageTest.$r8$lambda$s1Hs5639P3AuRbZ0cKsOKpFT5Oo(Unknown Source:0)
+	at net.programmierecke.radiodroid2.station.live.metadata.discovery.RealStationCoverageTest$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2617)
+	at android.os.Handler.handleCallback(Handler.java:1001)
+	at android.os.Handler.dispatchMessage(Handler.java:105)
+	at android.os.Looper.loopOnce(Looper.java:268)
+	at android.os.Looper.loop(Looper.java:384)
+	at android.app.ActivityThread.main(ActivityThread.java:8921)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:907)
+
+INSTRUMENTATION_STATUS: stream=
+Error in measureActualCoverageWithoutStationRegistry(net.programmierecke.radiodroid2.station.live.metadata.discovery.RealStationCoverageTest):
+java.lang.IllegalArgumentException: packageName does not belong to the calling uid; pkg=net.programmierecke.radiodroid2.test, uid=10507 ([net.programmierecke.radiodroid2])
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:3245)
+	at android.os.Parcel.createException(Parcel.java:3225)
+	at android.os.Parcel.readException(Parcel.java:3208)
+	at android.os.Parcel.readException(Parcel.java:3150)
+	at android.media.session.ISessionManager$Stub$Proxy.createSession(ISessionManager.java:665)
+	at android.media.session.MediaSessionManager.createSession(MediaSessionManager.java:150)
+	at android.media.session.MediaSession.<init>(MediaSession.java:206)
+	at android.support.v4.media.session.MediaSessionCompat$MediaSessionImplApi29.createFwkMediaSession(MediaSessionCompat.java:4457)
+	at android.support.v4.media.session.MediaSessionCompat$MediaSessionImplApi21.<init>(MediaSessionCompat.java:3821)
+	at android.support.v4.media.session.MediaSessionCompat$MediaSessionImplApi22.<init>(MediaSessionCompat.java:4405)
+	at android.support.v4.media.session.MediaSessionCompat$MediaSessionImplApi28.<init>(MediaSessionCompat.java:4422)
+	at android.support.v4.media.session.MediaSessionCompat$MediaSessionImplApi29.<init>(MediaSessionCompat.java:4447)
+	at android.support.v4.media.session.MediaSessionCompat.<init>(MediaSessionCompat.java:576)
+	at android.support.v4.media.session.MediaSessionCompat.<init>(MediaSessionCompat.java:539)
+	at android.support.v4.media.session.MediaSessionCompat.<init>(MediaSessionCompat.java:503)
+	at android.support.v4.media.session.MediaSessionCompat.<init>(MediaSessionCompat.java:477)
+	at net.programmierecke.radiodroid2.station.live.metadata.discovery.RealStationCoverageTest.lambda$measureActualCoverageWithoutStationRegistry$2(RealStationCoverageTest.java:77)
+	at net.programmierecke.radiodroid2.station.live.metadata.discovery.RealStationCoverageTest.$r8$lambda$s1Hs5639P3AuRbZ0cKsOKpFT5Oo(Unknown Source:0)
+	at net.programmierecke.radiodroid2.station.live.metadata.discovery.RealStationCoverageTest$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2617)
+	at android.os.Handler.handleCallback(Handler.java:1001)
+	at android.os.Handler.dispatchMessage(Handler.java:105)
+	at android.os.Looper.loopOnce(Looper.java:268)
+	at android.os.Looper.loop(Looper.java:384)
+	at android.app.ActivityThread.main(ActivityThread.java:8921)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:907)
+
+INSTRUMENTATION_STATUS: test=measureActualCoverageWithoutStationRegistry
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 0.04
+There was 1 failure:
+1) measureActualCoverageWithoutStationRegistry(net.programmierecke.radiodroid2.station.live.metadata.discovery.RealStationCoverageTest)
+java.lang.IllegalArgumentException: packageName does not belong to the calling uid; pkg=net.programmierecke.radiodroid2.test, uid=10507 ([net.programmierecke.radiodroid2])
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:3245)
+	at android.os.Parcel.createException(Parcel.java:3225)
+	at android.os.Parcel.readException(Parcel.java:3208)
+	at android.os.Parcel.readException(Parcel.java:3150)
+	at android.media.session.ISessionManager$Stub$Proxy.createSession(ISessionManager.java:665)
+	at android.media.session.MediaSessionManager.createSession(MediaSessionManager.java:150)
+	at android.media.session.MediaSession.<init>(MediaSession.java:206)
+	at android.support.v4.media.session.MediaSessionCompat$MediaSessionImplApi29.createFwkMediaSession(MediaSessionCompat.java:4457)
+	at android.support.v4.media.session.MediaSessionCompat$MediaSessionImplApi21.<init>(MediaSessionCompat.java:3821)
+	at android.support.v4.media.session.MediaSessionCompat$MediaSessionImplApi22.<init>(MediaSessionCompat.java:4405)
+	at android.support.v4.media.session.MediaSessionCompat$MediaSessionImplApi28.<init>(MediaSessionCompat.java:4422)
+	at android.support.v4.media.session.MediaSessionCompat$MediaSessionImplApi29.<init>(MediaSessionCompat.java:4447)
+	at android.support.v4.media.session.MediaSessionCompat.<init>(MediaSessionCompat.java:576)
+	at android.support.v4.media.session.MediaSessionCompat.<init>(MediaSessionCompat.java:539)
+	at android.support.v4.media.session.MediaSessionCompat.<init>(MediaSessionCompat.java:503)
+	at android.support.v4.media.session.MediaSessionCompat.<init>(MediaSessionCompat.java:477)
+	at net.programmierecke.radiodroid2.station.live.metadata.discovery.RealStationCoverageTest.lambda$measureActualCoverageWithoutStationRegistry$2(RealStationCoverageTest.java:77)
+	at net.programmierecke.radiodroid2.station.live.metadata.discovery.RealStationCoverageTest.$r8$lambda$s1Hs5639P3AuRbZ0cKsOKpFT5Oo(Unknown Source:0)
+	at net.programmierecke.radiodroid2.station.live.metadata.discovery.RealStationCoverageTest$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2617)
+	at android.os.Handler.handleCallback(Handler.java:1001)
+	at android.os.Handler.dispatchMessage(Handler.java:105)
+	at android.os.Looper.loopOnce(Looper.java:268)
+	at android.os.Looper.loop(Looper.java:384)
+	at android.app.ActivityThread.main(ActivityThread.java:8921)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:907)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

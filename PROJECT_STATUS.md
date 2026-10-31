@@ -807,3 +807,16 @@ and real Android Auto/Pano checks remain open. No universal or synchronized dete
 Report: [implementation](METADATA_DISCOVERY_IMPLEMENTATION.md).
 Evidence: [phase results](validation/auto-metadata/RESULTS.md).
 No push/PR; frozen outer product baseline unchanged.
+
+
+## Phase 18 — Generic metadata coverage and audio corroboration (2026-10-31)
+
+Generic AzuraCast/Icecast/SHOUTcast routes now discover sources without new station registry entries. Exact advertised mounts/SIDs are mandatory; unproven proxy-port aliases need three distinct audio transitions. External records can use the existing VERIFIED publication path only when they agree with this player's rendered native song tags. Learned source delays are diagnostic and never predict songs.
+
+Measured on Android 15 with an empty registry: Viqui Radio, ViPS Radio, MansionNET Radio and Arabesk FM supplied matching external fields to real Android controller callbacks, plus one unbranded Caster AutoDJ mount. All nine sampled endpoints rendered audio with zero player errors. Ibero stayed blank; Sillylaird's divergent proxy candidate was withheld. LFM/One FM native ICY worked, but no safe Infomaniak API ID mapping was found. No new external Infomaniak coverage claim.
+
+950 JVM tests / 115 suites pass; lint zero errors (900 warnings); Free/Play debug APKs build. Nine-stream instrumentation and three final non-clearing Android contracts pass. Final installed APK digest matches delivered binary. All 188 saved station tuples, 115 history rows, table counts and credential fingerprint remain unchanged. No live scrobbles, push or PR.
+
+Limits: component integration uses a separate real Android test session; full PlayerService UI selection, Pano app/head unit and long-duration delay calibration remain unverified. Melodía manifests expose no standard programme-date-time clock; its external feed remains timing-unverified.
+
+Report: [coverage expansion](METADATA_COVERAGE_EXPANSION.md). Evidence: [results](validation/metadata-coverage/RESULTS.md).

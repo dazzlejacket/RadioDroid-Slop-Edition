@@ -14,6 +14,8 @@ public interface PlayerWrapper extends Recordable {
     interface PlayListener {
         void onStateChanged(PlayState state);
 
+        default void onAudioPositionAdvancing(long observedAtMillis) { }
+
         void onPlayerWarning(final int messageId);
 
         void onPlayerError(final int messageId);

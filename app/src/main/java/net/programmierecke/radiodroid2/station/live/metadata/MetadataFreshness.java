@@ -12,4 +12,11 @@ public final class MetadataFreshness {
         if (age < -30_000 || age > MAX_AGE_MS) return TrackFreshness.STALE;
         return TrackFreshness.RECENT;
     }
+
+    /** A platform's current-song interval may cover a long song; never replace its event stamp. */
+    public static TrackFreshness classify(long stamp, long now, long currentIntervalDeadline) {
+        if (currentIntervalDeadline <= 0) return classify(stamp, now);
+        return stamp > 0 && stamp <= now + 30_000 && now <= currentIntervalDeadline
+                ? TrackFreshness.RECENT : TrackFreshness.STALE;
+    }
 }

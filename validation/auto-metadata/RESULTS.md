@@ -1,5 +1,7 @@
 # Automatic metadata discovery — Phase 1 results
 
+Historical Phase 1 record. The [coverage expansion](../../METADATA_COVERAGE_EXPANSION.md) supersedes the initial external-publication limitation where rendered audio corroboration succeeds.
+
 Date: 2026-10-31. Full report: [METADATA_DISCOVERY_IMPLEMENTATION.md](../../METADATA_DISCOVERY_IMPLEMENTATION.md).
 
 ## Commands and results

@@ -39,10 +39,12 @@ class DiscoveryParsersTest {
     }
     @Test void wrongHostAndPortCannotMatch() throws Exception {
         assertNull(parse("icecast", status(ice("/live", "A")).replace("radio.example.org", "another.example.org"), ""));
-        assertNull(parse("icecast", status(ice("/live", "A")).replace(":8443", ":8444"), ""));
+        assertTrue(parse("icecast", status(ice("/live", "A")).replace(":8443", ":8444"), "").requiresAudioIdentity);
     }
     @Test void missingTimestampIsNotSongFreshness() throws Exception {
-        assertNull(parse("icecast", status(ice("/live", "A")).replace("31/Oct/2026:12:00:00 +0000", ""), ""));
+        DiscoveryTrack undated = parse("icecast", status(ice("/live", "A")).replace("31/Oct/2026:12:00:00 +0000", ""), "");
+        assertNotNull(undated);
+        assertEquals(0, undated.stamp);
     }
     @Test void responseTypeAndShapeAreRequired() throws Exception {
         for (String type : new String[] {"audio/mpeg", "audio/aacp", "text/html", "text/plain", ""}) {
@@ -92,7 +94,7 @@ class DiscoveryParsersTest {
         String xml = "<SHOUTCASTSERVER><STREAM id='1'><STREAMPATH>/live</STREAMPATH><STREAMSTATUS>1</STREAMSTATUS>"
                 + "<SONGTITLE>Artist - Song</SONGTITLE></STREAM></SHOUTCASTSERVER>";
         assertEquals("Artist - Song", ShoutcastStatusParser.parse(xml, STREAM).title);
-        assertNull(DiscoveryParsers.parse("shoutcast", "text/xml", xml, STREAM, "", NOW));
+        assertEquals(0, DiscoveryParsers.parse("shoutcast", "text/xml", xml, STREAM, "", NOW).stamp);
         assertNull(ShoutcastStatusParser.parse(xml.replace("/live", "/other"), STREAM));
         assertNull(ShoutcastStatusParser.parse("<!DOCTYPE x [<!ENTITY a SYSTEM 'file:///etc/passwd'>]>" + xml, STREAM));
     }

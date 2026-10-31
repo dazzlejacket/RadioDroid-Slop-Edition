@@ -1,0 +1,159 @@
+[
+  {
+    "kind": "azuracast",
+    "stream": "https://www.viquiradio.cat/listen/viquiradio/viquiradio.mp3",
+    "observed_at": "2026-10-31T21:37:59.322153+00:00",
+    "payload": {
+      "station": {
+        "name": "Viqui Ràdio",
+        "shortcode": "viquiradio",
+        "mounts": [
+          {
+            "id": 1,
+            "name": "/viquiradio.mp3 (128kbps MP3)",
+            "url": "https://www.viquiradio.cat/listen/viquiradio/viquiradio.mp3",
+            "bitrate": 128,
+            "format": "mp3",
+            "listeners": {
+              "total": 2,
+              "unique": 2,
+              "current": 2
+            },
+            "path": "/viquiradio.mp3",
+            "is_default": true
+          }
+        ],
+        "hls_url": "https://www.viquiradio.cat/hls/viquiradio/live.m3u8"
+      },
+      "is_online": true,
+      "now_playing": {
+        "played_at": 1793482593,
+        "duration": 207,
+        "elapsed": 91,
+        "song": {
+          "id": "d701f86de812cfa68d3271ec2b293740",
+          "art": "https://www.viquiradio.cat/api/station/viquiradio/art/05e12d64d72757f8baf92ba9-1708270236.jpg",
+          "custom_fields": [],
+          "text": "Aiem - EL PERREO EN CATALÀ ",
+          "artist": "Aiem",
+          "title": "EL PERREO EN CATALÀ ",
+          "album": "",
+          "genre": "",
+          "isrc": "",
+          "lyrics": ""
+        }
+      }
+    }
+  },
+  {
+    "kind": "azuracast",
+    "stream": "https://azuracast.streams.gr/listen/vipsradio/radio.mp3",
+    "observed_at": "2026-10-31T21:37:59.322541+00:00",
+    "payload": {
+      "station": {
+        "name": "vipsradio",
+        "shortcode": "vipsradio",
+        "mounts": [
+          {
+            "id": 87,
+            "name": "/radio.mp3 (320kbps MP3)",
+            "url": "https://azuracast.streams.gr/listen/vipsradio/radio.mp3",
+            "bitrate": 128,
+            "format": "aac",
+            "listeners": {
+              "total": 1,
+              "unique": 1,
+              "current": 1
+            },
+            "path": "/radio.mp3",
+            "is_default": true
+          }
+        ],
+        "hls_url": null
+      },
+      "is_online": true,
+      "now_playing": {
+        "played_at": 1793482650,
+        "duration": 232,
+        "elapsed": 34,
+        "song": {
+          "id": "3c87a366782edee9632b30961ff47cf2",
+          "art": "https://azuracast.streams.gr/api/station/vipsradio/art/877118976a09d24bf8a7fb1e",
+          "custom_fields": [],
+          "text": "gazzara - bossa rouge",
+          "artist": "gazzara",
+          "title": "bossa rouge",
+          "album": "",
+          "genre": "",
+          "isrc": "",
+          "lyrics": ""
+        }
+      }
+    }
+  },
+  {
+    "kind": "azuracast",
+    "stream": "https://radio.inthemansion.com/listen/mansionnet/radio.mp3",
+    "observed_at": "2026-10-31T21:37:59.322986+00:00",
+    "payload": {
+      "station": {
+        "name": "MansionNET Radio",
+        "shortcode": "mansionnet",
+        "mounts": [
+          {
+            "id": 1,
+            "name": "/radio.mp3 (320kbps MP3)",
+            "url": "https://radio.inthemansion.com/listen/mansionnet/radio.mp3",
+            "bitrate": 320,
+            "format": "mp3",
+            "listeners": {
+              "total": 4,
+              "unique": 4,
+              "current": 4
+            },
+            "path": "/radio.mp3",
+            "is_default": true
+          }
+        ],
+        "hls_url": null
+      },
+      "is_online": true,
+      "now_playing": {
+        "played_at": 1793482300,
+        "duration": 432,
+        "elapsed": 381,
+        "song": {
+          "id": "9235af663f0f359c00318578094477d2",
+          "art": "https://radio.inthemansion.com/api/station/mansionnet/art/a7a9b728ae1d88661be98308-1770237672.jpg",
+          "custom_fields": [],
+          "text": "Empire of the Sun - Walking on a Dream - Walking on a Dream (Kascade mix)",
+          "artist": "Empire of the Sun",
+          "title": "Walking on a Dream (Kascade mix)",
+          "album": "Walking on a Dream",
+          "genre": "Synthpop / New Wave",
+          "isrc": "AUEI10800171",
+          "lyrics": ""
+        }
+      }
+    }
+  },
+  {
+    "kind": "icecast",
+    "stream": "http://noasrv.caster.fm:10182/autodj",
+    "observed_at": "2026-10-31T21:32:38.459873+00:00",
+    "payload": {
+      "icestats": {
+        "source": [
+          {
+            "listenurl": "http://noasrv.caster.fm:10182/autodj",
+            "title": "Chaz Bundick Meets The Mattson 2 - A Search",
+            "metadata_updated": "31/Oct/2026:17:32:02 -0400"
+          },
+          {
+            "listenurl": "http://noasrv.caster.fm:10182/live"
+          }
+        ]
+      }
+    }
+  }
+]

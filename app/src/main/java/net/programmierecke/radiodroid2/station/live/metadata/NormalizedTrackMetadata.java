@@ -64,6 +64,30 @@ public final class NormalizedTrackMetadata {
         this.channelNumber = orEmpty(builder.channelNumber);
     }
 
+    private NormalizedTrackMetadata(NormalizedTrackMetadata original, TrackFreshness freshness) {
+        this.stationId = original.stationId;
+        this.stationName = original.stationName;
+        this.rawTitle = original.rawTitle;
+        this.rawArtist = original.rawArtist;
+        this.songTitle = original.songTitle;
+        this.songArtist = original.songArtist;
+        this.album = original.album;
+        this.source = original.source;
+        this.timestamp = original.timestamp;
+        this.ruleId = original.ruleId;
+        this.stationRuleId = original.stationRuleId;
+        this.confidence = original.confidence;
+        this.concertInfo = original.concertInfo;
+        this.eventStamp = original.eventStamp;
+        this.freshness = freshness;
+        this.channelId = original.channelId;
+        this.channelNumber = original.channelNumber;
+    }
+
+    public NormalizedTrackMetadata withFreshness(TrackFreshness freshness) {
+        return new NormalizedTrackMetadata(this, freshness);
+    }
+
     /**
      * The identifier of the station that is playing.
      */

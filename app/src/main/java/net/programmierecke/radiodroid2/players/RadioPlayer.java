@@ -39,6 +39,8 @@ public class RadioPlayer implements PlayerWrapper.PlayListener, Recordable {
     public interface PlayerListener {
         void onStateChanged(final PlayState status, final int audioSessionId);
 
+        default void onAudioPositionAdvancing(long observedAtMillis) { }
+
         void onPlayerWarning(final int messageId);
 
         void onPlayerError(final int messageId);
@@ -393,4 +395,8 @@ public class RadioPlayer implements PlayerWrapper.PlayListener, Recordable {
         lastLiveInfo = liveInfo;
         playerListener.foundLiveStreamInfo(liveInfo);
     }
+    @Override public void onAudioPositionAdvancing(long observedAtMillis) {
+        if (playerListener != null) playerListener.onAudioPositionAdvancing(observedAtMillis);
+    }
+
 }

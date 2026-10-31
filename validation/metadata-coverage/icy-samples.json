@@ -1,0 +1,29 @@
+[
+  {
+    "station": "LFM",
+    "stream": "https://lausannefm.ice.infomaniak.ch/lausannefm-high.mp3",
+    "checked_at": "2026-10-31T21:49:19.125942+00:00",
+    "type": "audio/mpeg",
+    "icy_metaint": 16000,
+    "raw_icy": "StreamTitle='JOHNNY HALLYDAY - LAURA';StreamUrl='';",
+    "has_title": true
+  },
+  {
+    "station": "One FM",
+    "stream": "https://onefm.ice.infomaniak.ch/onefm-high.mp3",
+    "checked_at": "2026-10-31T21:49:19.126533+00:00",
+    "type": "audio/mpeg",
+    "icy_metaint": 16000,
+    "raw_icy": "StreamTitle='KLAAN - CAFE CON RON';StreamUrl='';",
+    "has_title": true
+  },
+  {
+    "station": "Sillylaird Radio",
+    "stream": "https://radio.sillylaird.ca/stream",
+    "checked_at": "2026-10-31T21:49:19.127064+00:00",
+    "type": "audio/mpeg",
+    "icy_metaint": 16000,
+    "raw_icy": "StreamTitle='Derreck Simons - Be My Queen';",
+    "has_title": true
+  }
+]

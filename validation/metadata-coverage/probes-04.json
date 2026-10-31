@@ -1,0 +1,941 @@
+[
+  {
+    "url": "https://www.viquiradio.cat/api/nowplaying/viquiradio",
+    "checked_at": "2026-10-31T21:37:59.322153+00:00",
+    "status": 200,
+    "type": "application/json",
+    "final_url": "https://www.viquiradio.cat/api/nowplaying/viquiradio",
+    "body": {
+      "station": {
+        "id": 1,
+        "name": "Viqui Ràdio",
+        "shortcode": "viquiradio",
+        "description": "La ràdio 100% en català",
+        "frontend": "icecast",
+        "backend": "liquidsoap",
+        "timezone": "Europe/Andorra",
+        "listen_url": "https://www.viquiradio.cat/listen/viquiradio/viquiradio.mp3",
+        "url": "https://www.viquiradio.com",
+        "public_player_url": "https://www.viquiradio.cat/public/viquiradio",
+        "playlist_pls_url": "https://www.viquiradio.cat/public/viquiradio/playlist.pls",
+        "playlist_m3u_url": "https://www.viquiradio.cat/public/viquiradio/playlist.m3u",
+        "is_public": true,
+        "requests_enabled": true,
+        "mounts": [
+          {
+            "id": 1,
+            "name": "/viquiradio.mp3 (128kbps MP3)",
+            "url": "https://www.viquiradio.cat/listen/viquiradio/viquiradio.mp3",
+            "bitrate": 128,
+            "format": "mp3",
+            "listeners": {
+              "total": 2,
+              "unique": 2,
+              "current": 2
+            },
+            "path": "/viquiradio.mp3",
+            "is_default": true
+          }
+        ],
+        "remotes": [],
+        "hls_enabled": true,
+        "hls_is_default": false,
+        "hls_url": "https://www.viquiradio.cat/hls/viquiradio/live.m3u8",
+        "hls_listeners": 0
+      },
+      "listeners": {
+        "total": 2,
+        "unique": 2,
+        "current": 2
+      },
+      "live": {
+        "is_live": false,
+        "streamer_name": "",
+        "broadcast_start": null,
+        "art": null
+      },
+      "now_playing": {
+        "sh_id": 601428,
+        "played_at": 1793482593,
+        "duration": 207,
+        "playlist": "default",
+        "streamer": "",
+        "is_request": false,
+        "song": {
+          "id": "d701f86de812cfa68d3271ec2b293740",
+          "art": "https://www.viquiradio.cat/api/station/viquiradio/art/05e12d64d72757f8baf92ba9-1708270236.jpg",
+          "custom_fields": [],
+          "text": "Aiem - EL PERREO EN CATALÀ ",
+          "artist": "Aiem",
+          "title": "EL PERREO EN CATALÀ ",
+          "album": "",
+          "genre": "",
+          "isrc": "",
+          "lyrics": ""
+        },
+        "elapsed": 91,
+        "remaining": 116
+      },
+      "playing_next": {
+        "cued_at": 1793482394,
+        "played_at": 1793482795,
+        "duration": 182,
+        "playlist": "default",
+        "is_request": false,
+        "song": {
+          "id": "da1d53d5c1543d6ecda322b24a0f9ace",
+          "art": "https://www.viquiradio.cat/api/station/viquiradio/art/8369cbe1b950a05367f66a21-1700916054.jpg",
+          "custom_fields": [],
+          "text": "Xeic feat. Doctor Prats  -  Instant l'ahir ",
+          "artist": "Xeic feat. Doctor Prats ",
+          "title": " Instant l'ahir ",
+          "album": "Delta",
+          "genre": "Ska",
+          "isrc": "",
+          "lyrics": "Quan les matinades s’acompanyen de gelades\net fa veure que a l'estiu ja li ha arribat el seu fi\ntanca els ulls i mira enrere i recorda’t d’aquells vespres\nquan els dos ens abraçàvem a la platja de Garbí (Ràpita)\n\nDansàvem com quan els indis\nimploraven als seus dèus\nemmarcant moments idíl·lics\nguardats al calaix del temps\n\nVam cantar sota els estels amb històries i records\nSentint com la llibertat ens va fer volar a tots dos\nSomnis nus plens de cançons a la vora de la mar\nS’aturaven els rellotges, buscant noves emocions\n\nLluita pel vell somni que avui fa sentir-nos vius\nProtegint-nos submergits, aigua dolça que ens somriu\nRecordant les nostres danses amb rondalles a les places\nPer tornar de nou al vespre de la platja de Garbí (Ràpita)"
+        }
+      },
+      "song_history": [
+        {
+          "sh_id": 601427,
+          "played_at": 1793482399,
+          "duration": 194,
+          "playlist": "default",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "754138a95dcd4cb7ffc625c811a16a36",
+            "art": "https://www.viquiradio.cat/api/station/viquiradio/art/d127edb72260b4e2c760bd30-1708703672.jpg",
+            "custom_fields": [],
+            "text": "La Tour de Carol - Ciutat Bella",
+            "artist": "La Tour de Carol",
+            "title": "Ciutat Bella",
+            "album": "Dualitat",
+            "genre": "",
+            "isrc": "",
+            "lyrics": "Què se n'ha fet de les nostres converses al tard\npassejant pel Raval,\ni esperant la jugada de fer-te un petó just abans de marxar?\nJa no sé mirar cap endavant sense girar la vista al passat.\nObsessionat amb un record que no he esborrat.\n\nDes del lloc més profund del cor\ntrobo pors que em fan ser menys fort.\n\nLa sort d'haver-nos trobat al camí,\nd'haver pogut compartir les llàgrimes que ens van dur fins aquí.\nCamina agafada als meus dits,\nsentim el batec al pit dansant al ritme del teu llit."
+          }
+        },
+        {
+          "sh_id": 601426,
+          "played_at": 1793482395,
+          "duration": 3,
+          "playlist": "Falca Viquiradio",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "dcd8f3203e2f7e3fa55dedbc5fa3fbda",
+            "art": "https://www.viquiradio.cat/api/station/viquiradio/art/627b38c4aeb8dbeaa65d4901",
+            "custom_fields": [],
+            "text": "Viqui Ràdio - jo també escolto ViquiRàdio falca",
+            "artist": "Viqui Ràdio",
+            "title": "jo també escolto ViquiRàdio falca",
+            "album": "",
+            "genre": "",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 601425,
+          "played_at": 1793482174,
+          "duration": 222,
+          "playlist": "default",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "b79f5f43caf053bd9baf3acdbbf4f1db",
+            "art": "https://www.viquiradio.cat/api/station/viquiradio/art/decdea9a7fc11a47d54adadb-1706550020.jpg",
+            "custom_fields": [],
+            "text": "Els Catarres - Souvenirs",
+            "artist": "Els Catarres",
+            "title": "Souvenirs",
+            "album": "Postals",
+            "genre": "Pop &Folk",
+            "isrc": "",
+            "lyrics": "fum d'encens anti-mosquits\nun cementiri a París\nMTV en un apartament a Berlín\ni al matí, llevar-se amb la il·lusió d'un nen petit\n\nnits en àrees de servei\nregateig a Marrakesh\nun concert de La Ruda a Perpinyà\nal desert, dos dies a sobre un camell\n\nah, però sense tu no és res\n\nben fumat per Amsterdam\nKathmandú és ple de fang\nsouvenirs com pàgines d'un vell passaport\nsón d'ahir, avui tornen per trencar-me el cor"
+          }
+        },
+        {
+          "sh_id": 601424,
+          "played_at": 1793482005,
+          "duration": 173,
+          "playlist": "",
+          "streamer": "",
+          "is_request": true,
+          "song": {
+            "id": "d00216980729094354383d665919e6d3",
+            "art": "https://www.viquiradio.cat/api/station/viquiradio/art/c747a19440e7dd8b0c411d92-1793477899.jpg",
+            "custom_fields": [],
+            "text": "regina1.41 - mirant la lluna (1)",
+            "artist": "regina1.41",
+            "title": "mirant la lluna",
+            "album": "",
+            "genre": "",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 601423,
+          "played_at": 1793481735,
+          "duration": 272,
+          "playlist": "default",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "ab944b174c52d23aa65191f126a3493c",
+            "art": "https://www.viquiradio.cat/api/station/viquiradio/art/18651326a0c018310225c4f4-1736195014.jpg",
+            "custom_fields": [],
+            "text": "guillem gisbert - empatia total",
+            "artist": "guillem gisbert",
+            "title": "empatia total",
+            "album": "",
+            "genre": "",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 601422,
+          "played_at": 1793481514,
+          "duration": 230,
+          "playlist": "default",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "64b964359bfde563f12b2cf4e64469de",
+            "art": "https://www.viquiradio.cat/api/station/viquiradio/art/60197b00e6cd03860bd9e702-1715674545.jpg",
+            "custom_fields": [],
+            "text": "Celobert - Lluny",
+            "artist": "Celobert",
+            "title": "Lluny",
+            "album": "",
+            "genre": "",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 601421,
+          "played_at": 1793481489,
+          "duration": 25,
+          "playlist": "Falca Viquiradio",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "0e6340987d517643099da09efdb7f700",
+            "art": "https://www.viquiradio.cat/api/station/viquiradio/art/de779549d46b1fa31ec29b71",
+            "custom_fields": [],
+            "text": " - Escolteu Viqui Ràdio, la ràdio internacional en català",
+            "artist": "",
+            "title": "Escolteu Viqui Ràdio, la ràdio internacional en català",
+            "album": "",
+            "genre": "",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 601420,
+          "played_at": 1793481197,
+          "duration": 304,
+          "playlist": "default",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "cca66aea7cd7f05e8f0000391cf7a5a0",
+            "art": "https://www.viquiradio.cat/api/station/viquiradio/art/d61544cd6559c8930b360037-1775242789.jpg",
+            "custom_fields": [],
+            "text": "Ingersh - Blade Runner-Love Theme-Full version - Blade Runner-Love Theme-Full version",
+            "artist": "Vangelis",
+            "title": "Blade Runner-Cancó d'amor",
+            "album": "Blade Runner-Love Theme-Full version",
+            "genre": "Music",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 601419,
+          "played_at": 1793481068,
+          "duration": 130,
+          "playlist": "default",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "460a29a7c78431838c0a94aa60934c49",
+            "art": "https://www.viquiradio.cat/api/station/viquiradio/art/b0947e85f9d3104e73fd06d9-1738151838.jpg",
+            "custom_fields": [],
+            "text": "Al·lèrgiques al pol·len - Més viva que mai",
+            "artist": "Al·lèrgiques al pol·len",
+            "title": "Més viva que mai",
+            "album": "",
+            "genre": "",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 601418,
+          "played_at": 1793480934,
+          "duration": 134,
+          "playlist": "default",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "0974fc9b5811c0b04a973fb5674f5e7c",
+            "art": "https://www.viquiradio.cat/api/station/viquiradio/art/ddfe5236a48d048624874864-1709817007.jpg",
+            "custom_fields": [],
+            "text": "Lo Pau de Ponts I Politus  - No Volaré",
+            "artist": "Lo Pau de Ponts I Politus ",
+            "title": "No Volaré",
+            "album": "",
+            "genre": "",
+            "isrc": "",
+            "lyrics": ""
+          }
+        }
+      ],
+      "is_online": true,
+      "cache": null
+    }
+  },
+  {
+    "url": "https://azuracast.streams.gr/api/nowplaying/vipsradio",
+    "checked_at": "2026-10-31T21:37:59.322541+00:00",
+    "status": 200,
+    "type": "application/json",
+    "final_url": "https://azuracast.streams.gr/api/nowplaying/vipsradio",
+    "body": {
+      "station": {
+        "id": 4,
+        "name": "vipsradio",
+        "shortcode": "vipsradio",
+        "description": "Web Radio",
+        "frontend": "icecast",
+        "backend": "liquidsoap",
+        "timezone": "Europe/Athens",
+        "listen_url": "https://azuracast.streams.gr/listen/vipsradio/radio.mp3",
+        "url": null,
+        "public_player_url": "https://azuracast.streams.gr/public/vipsradio",
+        "playlist_pls_url": "https://azuracast.streams.gr/public/vipsradio/playlist.pls",
+        "playlist_m3u_url": "https://azuracast.streams.gr/public/vipsradio/playlist.m3u",
+        "is_public": true,
+        "mounts": [
+          {
+            "id": 87,
+            "name": "/radio.mp3 (320kbps MP3)",
+            "url": "https://azuracast.streams.gr/listen/vipsradio/radio.mp3",
+            "bitrate": 128,
+            "format": "aac",
+            "listeners": {
+              "total": 1,
+              "unique": 1,
+              "current": 1
+            },
+            "path": "/radio.mp3",
+            "is_default": true
+          }
+        ],
+        "remotes": [],
+        "hls_enabled": false,
+        "hls_is_default": false,
+        "hls_url": null,
+        "hls_listeners": 0
+      },
+      "listeners": {
+        "total": 1,
+        "unique": 1,
+        "current": 1
+      },
+      "live": {
+        "is_live": false,
+        "streamer_name": "",
+        "broadcast_start": null,
+        "art": null
+      },
+      "now_playing": {
+        "sh_id": 5261871,
+        "played_at": 1793482650,
+        "duration": 232,
+        "playlist": "default",
+        "streamer": "",
+        "is_request": false,
+        "song": {
+          "id": "3c87a366782edee9632b30961ff47cf2",
+          "art": "https://azuracast.streams.gr/api/station/vipsradio/art/877118976a09d24bf8a7fb1e",
+          "custom_fields": [],
+          "text": "gazzara - bossa rouge",
+          "artist": "gazzara",
+          "title": "bossa rouge",
+          "album": "",
+          "genre": "",
+          "isrc": "",
+          "lyrics": ""
+        },
+        "elapsed": 34,
+        "remaining": 198
+      },
+      "playing_next": {
+        "cued_at": 1793482397,
+        "played_at": 1793482872,
+        "duration": 147.19996875,
+        "playlist": "default",
+        "is_request": false,
+        "song": {
+          "id": "9d83bdf6ba5dc92a2003848591688195",
+          "art": "https://azuracast.streams.gr/api/station/vipsradio/art/be7237fdc9b214f3be3cc480",
+          "custom_fields": [],
+          "text": "the prague philharmonic orchestra - burkes law",
+          "artist": "the prague philharmonic orchestra",
+          "title": "burkes law",
+          "album": "",
+          "genre": "",
+          "isrc": "",
+          "lyrics": ""
+        }
+      },
+      "song_history": [
+        {
+          "sh_id": 5261862,
+          "played_at": 1793482408,
+          "duration": 247,
+          "playlist": "Προγραμμα 2",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "e767a8b364be0e57ac166634211db7a0",
+            "art": "https://azuracast.streams.gr/api/station/vipsradio/art/2c5ed5ec3c57ada613585ec8",
+            "custom_fields": [],
+            "text": "Joe Le Blanc - Tram (Original Mix)",
+            "artist": "Joe Le Blanc",
+            "title": "Tram (Original Mix)",
+            "album": "",
+            "genre": "",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 5261856,
+          "played_at": 1793482180,
+          "duration": 228,
+          "playlist": "default",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "02e1d6de01b0bcfa82f8380315ded3f3",
+            "art": "https://azuracast.streams.gr/api/station/vipsradio/art/2de8d697f988e3a7dd509ebf",
+            "custom_fields": [],
+            "text": "gotye and kimbra - somebody that i used to know",
+            "artist": "gotye and kimbra",
+            "title": "somebody that i used to know",
+            "album": "",
+            "genre": "",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 5261848,
+          "played_at": 1793481952,
+          "duration": 234,
+          "playlist": "Προγραμμα 2",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "bf4933b7c6a8dfb8947dcd2f48de7ea2",
+            "art": "https://azuracast.streams.gr/api/station/vipsradio/art/7db561c73cb2ecc15191a63c",
+            "custom_fields": [],
+            "text": "Matteo Brancaleoni - Copacabana",
+            "artist": "Matteo Brancaleoni",
+            "title": "Copacabana",
+            "album": "",
+            "genre": "",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 5261842,
+          "played_at": 1793481745,
+          "duration": 207,
+          "playlist": "Προγραμμα 1",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "bcc01de1200de13df3014ff05d65471a",
+            "art": "https://azuracast.streams.gr/api/station/vipsradio/art/e75f770e6b9907fe10839579",
+            "custom_fields": [],
+            "text": "george katsaros - woman in love",
+            "artist": "george katsaros",
+            "title": "woman in love",
+            "album": "",
+            "genre": "",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 5261837,
+          "played_at": 1793481539,
+          "duration": 212,
+          "playlist": "Προγραμμα 1",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "aaff22a0087fd5922f9b34adbd0a5271",
+            "art": "https://azuracast.streams.gr/api/station/vipsradio/art/886703d10eac1a7be9fe03db",
+            "custom_fields": [],
+            "text": "james butler - dreamer",
+            "artist": "james butler",
+            "title": "dreamer",
+            "album": "",
+            "genre": "",
+            "isrc": "",
+            "lyrics": ""
+          }
+        }
+      ],
+      "is_online": true,
+      "cache": null
+    }
+  },
+  {
+    "url": "https://radio.inthemansion.com/api/nowplaying/mansionnet",
+    "checked_at": "2026-10-31T21:37:59.322986+00:00",
+    "status": 200,
+    "type": "application/json",
+    "final_url": "https://radio.inthemansion.com/api/nowplaying/mansionnet",
+    "body": {
+      "station": {
+        "id": 1,
+        "name": "MansionNET Radio",
+        "shortcode": "mansionnet",
+        "description": "Privacy-first community radio, part of the MansionNET ecosystem - self-hosted services for resilient communities.",
+        "frontend": "icecast",
+        "backend": "liquidsoap",
+        "timezone": "Europe/Belgrade",
+        "listen_url": "https://radio.inthemansion.com/listen/mansionnet/radio.mp3",
+        "url": "https://inthemansion.com",
+        "public_player_url": "https://radio.inthemansion.com/public/mansionnet",
+        "playlist_pls_url": "https://radio.inthemansion.com/public/mansionnet/playlist.pls",
+        "playlist_m3u_url": "https://radio.inthemansion.com/public/mansionnet/playlist.m3u",
+        "is_public": true,
+        "requests_enabled": false,
+        "mounts": [
+          {
+            "id": 1,
+            "name": "/radio.mp3 (320kbps MP3)",
+            "url": "https://radio.inthemansion.com/listen/mansionnet/radio.mp3",
+            "bitrate": 320,
+            "format": "mp3",
+            "listeners": {
+              "total": 4,
+              "unique": 4,
+              "current": 4
+            },
+            "path": "/radio.mp3",
+            "is_default": true
+          }
+        ],
+        "remotes": [],
+        "hls_enabled": false,
+        "hls_is_default": false,
+        "hls_url": null,
+        "hls_listeners": 0
+      },
+      "listeners": {
+        "total": 4,
+        "unique": 4,
+        "current": 4
+      },
+      "live": {
+        "is_live": false,
+        "streamer_name": "",
+        "broadcast_start": null,
+        "art": null
+      },
+      "now_playing": {
+        "sh_id": 95143,
+        "played_at": 1793482300,
+        "duration": 432,
+        "playlist": "Neon Drive",
+        "playlist_chain": null,
+        "playlist_source": "songs",
+        "streamer": "",
+        "is_request": false,
+        "song": {
+          "id": "9235af663f0f359c00318578094477d2",
+          "art": "https://radio.inthemansion.com/api/station/mansionnet/art/a7a9b728ae1d88661be98308-1770237672.jpg",
+          "custom_fields": [],
+          "text": "Empire of the Sun - Walking on a Dream - Walking on a Dream (Kascade mix)",
+          "artist": "Empire of the Sun",
+          "title": "Walking on a Dream (Kascade mix)",
+          "album": "Walking on a Dream",
+          "genre": "Synthpop / New Wave",
+          "isrc": "AUEI10800171",
+          "lyrics": ""
+        },
+        "elapsed": 381,
+        "remaining": 51
+      },
+      "playing_next": {
+        "cued_at": 1793482144,
+        "played_at": 1793482723,
+        "duration": 133.8,
+        "playlist": "Neon Drive",
+        "playlist_chain": null,
+        "playlist_source": "songs",
+        "is_request": false,
+        "song": {
+          "id": "8665508fe50b7e3196a439b539b5f8d8",
+          "art": "https://radio.inthemansion.com/api/station/mansionnet/art/13b20919c8dc2ddaf66f7663-1789887108.jpg",
+          "custom_fields": [],
+          "text": "Daft Punk - Daft Club - Something About Us (Love Theme From Interstella 5555)",
+          "artist": "Daft Punk",
+          "title": "Something About Us (Love Theme From Interstella 5555)",
+          "album": "Daft Club",
+          "genre": "Electronic; House; Club; Progressive House; French House; Hip Hop; Electronica",
+          "isrc": "GBDUW0300007",
+          "lyrics": ""
+        }
+      },
+      "song_history": [
+        {
+          "sh_id": 95142,
+          "played_at": 1793482149,
+          "duration": 155,
+          "playlist": "Neon Drive",
+          "playlist_chain": null,
+          "playlist_source": "songs",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "fcb8671cd3c0e957b66947453a7ac651",
+            "art": "https://radio.inthemansion.com/api/station/mansionnet/art/637183a1c1d13302ad846f8c-1789891376.jpg",
+            "custom_fields": [],
+            "text": "Dynatron - Aeternus - Hyperion Sunrise",
+            "artist": "Dynatron",
+            "title": "Hyperion Sunrise",
+            "album": "Aeternus",
+            "genre": "Electronic; Synthwave; Darksynth",
+            "isrc": "TCACN1603183",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 95141,
+          "played_at": 1793481938,
+          "duration": 215,
+          "playlist": "Neon Drive",
+          "playlist_chain": null,
+          "playlist_source": "songs",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "9e7f15a6ceb463d7b23bfd2826bf5dc3",
+            "art": "https://radio.inthemansion.com/api/station/mansionnet/art/63fca5871824832c78f58e36-1789853478.jpg",
+            "custom_fields": [],
+            "text": "Com Truise - Iteration - Memory",
+            "artist": "Com Truise",
+            "title": "Memory",
+            "album": "Iteration",
+            "genre": "Electronic; Synthwave",
+            "isrc": "US2J71709605",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 95140,
+          "played_at": 1793481671,
+          "duration": 271,
+          "playlist": "Neon Drive",
+          "playlist_chain": null,
+          "playlist_source": "songs",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "b3741aca8bf43cdc29353aa1fc3fda7e",
+            "art": "https://radio.inthemansion.com/api/station/mansionnet/art/4e8348e9602ed7299cca690e-1789862562.jpg",
+            "custom_fields": [],
+            "text": "Lazerhawk - Redline - Overdrive",
+            "artist": "Lazerhawk",
+            "title": "Overdrive",
+            "album": "Redline",
+            "genre": "Synthwave; Electronic",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 95139,
+          "played_at": 1793481375,
+          "duration": 300,
+          "playlist": "Neon Drive",
+          "playlist_chain": null,
+          "playlist_source": "songs",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "3d6adc080c6a95ae6ababbf7cdabda90",
+            "art": "https://radio.inthemansion.com/api/station/mansionnet/art/f18d07d7f32c7e2580b74d17-1789879756.jpg",
+            "custom_fields": [],
+            "text": "Timecop1983 - Night Drive - On the Run",
+            "artist": "Timecop1983",
+            "title": "On the Run",
+            "album": "Night Drive",
+            "genre": "Electronic; Electronica; Experimental; Pop; Synthwave",
+            "isrc": "TCADP1828006; T",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 95138,
+          "played_at": 1793481365,
+          "duration": 14,
+          "playlist": "ID",
+          "playlist_chain": null,
+          "playlist_source": "songs",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "128b6697ec11075134e554b0d6e098bd",
+            "art": "https://radio.inthemansion.com/api/station/mansionnet/art/94f91c7ba9484d19e6041607",
+            "custom_fields": [],
+            "text": "hobby",
+            "artist": "MansionNET Radio",
+            "title": "A lovely hobby",
+            "album": "Station ID",
+            "genre": "ID",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 95137,
+          "played_at": 1793481100,
+          "duration": 270,
+          "playlist": "Neon Drive",
+          "playlist_chain": null,
+          "playlist_source": "songs",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "1982174c1514f1448eed56c1f2ed2472",
+            "art": "https://radio.inthemansion.com/api/station/mansionnet/art/16717e96c00242a635de82f4-1789876768.jpg",
+            "custom_fields": [],
+            "text": "FM-84 - Atlas - Running in the Night",
+            "artist": "FM-84",
+            "title": "Running in the Night",
+            "album": "Atlas",
+            "genre": "Electronic; Pop; Synthwave; Synth-Pop",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 95136,
+          "played_at": 1793480778,
+          "duration": 326,
+          "playlist": "Neon Drive",
+          "playlist_chain": null,
+          "playlist_source": "songs",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "068f859c0b272649dc0a340226e665c8",
+            "art": "https://radio.inthemansion.com/api/station/mansionnet/art/2a97991166229149bd862ea2-1789895051.jpg",
+            "custom_fields": [],
+            "text": "The Midnight - Endless Summer - Sunset",
+            "artist": "The Midnight",
+            "title": "Sunset",
+            "album": "Endless Summer",
+            "genre": "Synthwave; Electronic; Synth-Pop",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 95135,
+          "played_at": 1793480523,
+          "duration": 258,
+          "playlist": "Neon Drive",
+          "playlist_chain": null,
+          "playlist_source": "songs",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "befc22ea40f070669294dcc35ed8b829",
+            "art": "https://radio.inthemansion.com/api/station/mansionnet/art/8f2d245fed1a0564928386df-1789878228.jpg",
+            "custom_fields": [],
+            "text": "Kavinsky - OutRun - Nightcall",
+            "artist": "Kavinsky",
+            "title": "Nightcall",
+            "album": "OutRun",
+            "genre": "Synthwave; Electroclash; Electro House; Electronic; Synth-Pop; French House; French Electro",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 95134,
+          "played_at": 1793480276,
+          "duration": 251,
+          "playlist": "Classic Metal Hard Rock",
+          "playlist_chain": null,
+          "playlist_source": "songs",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "8fc74411518b232bbb5a0baba77100d5",
+            "art": "https://radio.inthemansion.com/api/station/mansionnet/art/731850d3f542731d19a03738-1789864279.jpg",
+            "custom_fields": [],
+            "text": "Scorpions - Love at First Sting - Rock You Like a Hurricane",
+            "artist": "Scorpions",
+            "title": "Rock You Like a Hurricane",
+            "album": "Love at First Sting",
+            "genre": "Hard Rock; Rock; Heavy Metal; Classic Rock; Arena Rock; Glam Metal",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 95133,
+          "played_at": 1793480028,
+          "duration": 252,
+          "playlist": "Classic Metal Hard Rock",
+          "playlist_chain": null,
+          "playlist_source": "songs",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "12093e463caf30eb3d96e2eabbf2ce6b",
+            "art": "https://radio.inthemansion.com/api/station/mansionnet/art/11e9e3743e8ffcc1827bf0f1-1789675587.jpg",
+            "custom_fields": [],
+            "text": "Iron Maiden - Piece of Mind - The Trooper",
+            "artist": "Iron Maiden",
+            "title": "The Trooper",
+            "album": "Piece of Mind",
+            "genre": "Heavy Metal; Metal; Nwobhm",
+            "isrc": "GBAYE9801390; G",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 95132,
+          "played_at": 1793479677,
+          "duration": 354,
+          "playlist": "Classic Metal Hard Rock",
+          "playlist_chain": null,
+          "playlist_source": "songs",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "eb028ed3bcea9d4d17bab216050485ed",
+            "art": "https://radio.inthemansion.com/api/station/mansionnet/art/e108d409ff14287386c5540f-1789896791.jpg",
+            "custom_fields": [],
+            "text": "Dio - A Decade of Dio: 1983-1993 - Holy Diver",
+            "artist": "Dio",
+            "title": "Holy Diver",
+            "album": "A Decade of Dio: 1983-1993",
+            "genre": "Hard Rock; Heavy Metal; Rock",
+            "isrc": "GBF080300551; N",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 95131,
+          "played_at": 1793479661,
+          "duration": 16,
+          "playlist": "ID",
+          "playlist_chain": null,
+          "playlist_source": "songs",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "a952b505eb6923faa63d7c027ff9c25f",
+            "art": "https://radio.inthemansion.com/api/station/mansionnet/art/c12c5729f63235423ae339b4",
+            "custom_fields": [],
+            "text": "terminal legend",
+            "artist": "MansionNET Radio",
+            "title": "Are you a legend?",
+            "album": "Station ID",
+            "genre": "ID",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 95130,
+          "played_at": 1793479409,
+          "duration": 255,
+          "playlist": "Classic Metal Hard Rock",
+          "playlist_chain": null,
+          "playlist_source": "songs",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "467aa7148604dbd67925eadecac77dc4",
+            "art": "https://radio.inthemansion.com/api/station/mansionnet/art/6ac0a2a4eb6e36217b1cef71-1789856848.jpg",
+            "custom_fields": [],
+            "text": "AC/DC - Back in Black - Back in Black",
+            "artist": "AC/DC",
+            "title": "Back in Black",
+            "album": "Back in Black",
+            "genre": "Hard Rock; Rock; Arena Rock; Blues Rock; Heavy Metal; Pop Rock; Classic Rock",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 95129,
+          "played_at": 1793479381,
+          "duration": 32,
+          "playlist": "Classic Metal Hard Rock",
+          "playlist_chain": null,
+          "playlist_source": "songs",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "42588ca6044a254a5d2cd566a5676a78",
+            "art": "https://radio.inthemansion.com/api/station/mansionnet/art/9d14c2c4adb410ff6df23a45",
+            "custom_fields": [],
+            "text": "classic rock intro",
+            "artist": "MansionNET Radio",
+            "title": "Classic Metal Hard Rock - Intro",
+            "album": "MansionNET Radio Announcements",
+            "genre": "Spoken Word",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 95128,
+          "played_at": 1793479018,
+          "duration": 367,
+          "playlist": "Classic Metal Hard Rock",
+          "playlist_chain": null,
+          "playlist_source": "songs",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "18392e1e96dbee3a84c31b0f1c79bf4e",
+            "art": "https://radio.inthemansion.com/api/station/mansionnet/art/c035d6d2934d34588a6cb3a1-1789877229.jpg",
+            "custom_fields": [],
+            "text": "Deep Purple - Machine Head - Highway Star",
+            "artist": "Deep Purple",
+            "title": "Highway Star",
+            "album": "Machine Head",
+            "genre": "Hard Rock; Rock; Heavy Metal; Arena Rock; Classic Rock; Blues Rock; Metal",
+            "isrc": "",
+            "lyrics": ""
+          }
+        }
+      ],
+      "is_online": true,
+      "cache": null
+    }
+  }
+]

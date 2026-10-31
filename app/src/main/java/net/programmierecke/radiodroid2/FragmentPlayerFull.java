@@ -709,7 +709,10 @@ public class FragmentPlayerFull extends Fragment {
         }
         MetadataSource source = liveInfo.getSource();
         if (source == MetadataSource.DISCOVERY) {
-            return getString(R.string.metadata_discovery_recent);
+            return getString(liveInfo.getFreshness() == TrackFreshness.VERIFIED
+                    ? R.string.metadata_discovery_verified
+                    : liveInfo.getFreshness() == TrackFreshness.UNKNOWN
+                    ? R.string.metadata_discovery_unknown : R.string.metadata_discovery_recent);
         }
         if (source == MetadataSource.STELLARTUNER) {
             return metadataText(liveInfo.getFreshness(),

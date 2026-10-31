@@ -14,9 +14,17 @@ final class IcecastStatusParser {
         JSONArray sources = value instanceof JSONArray ? (JSONArray) value : new JSONArray();
         if (value instanceof JSONObject) sources.put(value);
         JSONObject match = null;
+        JSONObject proxyCandidate = null;
+        int proxyCandidates = 0;
         for (int i = 0; i < sources.length(); i++) {
             JSONObject source = sources.getJSONObject(i);
             HttpUrl url = HttpUrl.parse(source.optString("listenurl"));
+            if (url != null && url.host().equals(stream.host())
+                    && url.encodedPath().equals(stream.encodedPath())
+                    && java.util.Objects.equals(url.encodedQuery(), stream.encodedQuery())) {
+                proxyCandidate = source;
+                proxyCandidates++;
+            }
             if (url != null && url.host().equals(stream.host()) && url.port() == stream.port()
                     && url.encodedPath().equals(stream.encodedPath())
                     && java.util.Objects.equals(url.encodedQuery(), stream.encodedQuery())) {
@@ -24,8 +32,12 @@ final class IcecastStatusParser {
                 match = source;
             }
         }
-        if (match == null) return null;
+        boolean requiresAudio = match == null;
+        if (requiresAudio) {
+            if (proxyCandidates != 1) return null;
+            match = proxyCandidate;
+        }
         return new DiscoveryTrack(DiscoveryParsers.text(match, "artist"), DiscoveryParsers.text(match, "title"),
-                DiscoveryParsers.timestamp(match.optString("metadata_updated")));
+                DiscoveryParsers.timestamp(match.optString("metadata_updated")), requiresAudio);
     }
 }

@@ -1,5 +1,7 @@
 # Automatic Song Metadata Discovery — Phase 1
 
+Historical Phase 1 record. The [coverage expansion](METADATA_COVERAGE_EXPANSION.md) supersedes the initial external-publication limitation where rendered audio corroboration succeeds.
+
 Date: 2026-10-31. Product: `radiodroid-modern/`. No push or pull request.
 
 ## Delivered behavior

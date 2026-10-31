@@ -1,0 +1,51 @@
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.station.live.metadata.discovery.MetadataDiscoveryContractTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=
+net.programmierecke.radiodroid2.station.live.metadata.discovery.MetadataDiscoveryContractTest:
+INSTRUMENTATION_STATUS: test=princeApostropheReachesRealAndroidSessionFields
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.station.live.metadata.discovery.MetadataDiscoveryContractTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=princeApostropheReachesRealAndroidSessionFields
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.station.live.metadata.discovery.MetadataDiscoveryContractTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=recentPlayLogDoesNotOfferUnverifiedSongToPanoOrCar
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.station.live.metadata.discovery.MetadataDiscoveryContractTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=recentPlayLogDoesNotOfferUnverifiedSongToPanoOrCar
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.station.live.metadata.discovery.MetadataDiscoveryContractTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=documentedPublicAzuraSourceCompletesWithFreshMatchOrSafeAbsence
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.station.live.metadata.discovery.MetadataDiscoveryContractTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=documentedPublicAzuraSourceCompletesWithFreshMatchOrSafeAbsence
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 15.561
+
+OK (3 tests)
+
+
+INSTRUMENTATION_CODE: -1

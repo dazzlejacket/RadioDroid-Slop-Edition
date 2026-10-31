@@ -1,0 +1,23 @@
+{
+  "jvm_suites": 115,
+  "jvm_tests": 950,
+  "jvm_failures": 0,
+  "jvm_errors": 0,
+  "lint_errors": 0,
+  "lint_warnings": 900,
+  "apks": [
+    {
+      "flavor": "free",
+      "path": "C:\\Users\\grego\\Documents\\Codex Projects\\RadioDroid\\radiodroid-modern\\app\\build\\outputs\\apk\\free\\debug\\RadioDroid-free-debug-DEV-0.86.912-morckx-2780ac43.apk",
+      "sha256": "0dbc99448cd09644d7abaa91ac34c20eb1e7eb2a7b0950506a7ade5c5f67ae9e",
+      "bytes": 19535945
+    },
+    {
+      "flavor": "play",
+      "path": "C:\\Users\\grego\\Documents\\Codex Projects\\RadioDroid\\radiodroid-modern\\app\\build\\outputs\\apk\\play\\debug\\RadioDroid-play-debug-DEV-0.86.912-morckx-2780ac43.apk",
+      "sha256": "f21bfd448f72608ff43da41244264e0bac1387e0a7add62831804568b973d637",
+      "bytes": 21268338
+    }
+  ],
+  "device_data_fingerprints_equal": true
+}

@@ -1,0 +1,50 @@
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.station.live.metadata.discovery.RealStationCoverageTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+net.programmierecke.radiodroid2.station.live.metadata.discovery.RealStationCoverageTest:
+INSTRUMENTATION_STATUS: test=measureActualCoverageWithoutStationRegistry
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stream={"station":"Viqui Radio","family":"azuracast","stream":"https:\/\/www.viquiradio.cat\/listen\/viquiradio\/viquiradio.mp3","played_position_ms":20264,"audio_started":true,"player_errors":0,"native_title":"Mos agrada el postureo","native_artist":"Lo Pau de Ponts","external_candidate_received":true,"external_title":"Mos agrada el postureo","external_artist":"Lo Pau de Ponts","external_audio_corroborated_and_session_published":false,"stable_delay_ms":-1}
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream={"station":"ViPS Radio","family":"azuracast","stream":"https:\/\/azuracast.streams.gr\/listen\/vipsradio\/radio.mp3","played_position_ms":16458,"audio_started":true,"player_errors":0,"native_title":"night and day","native_artist":"steve lawrence","external_candidate_received":true,"external_title":"night and day","external_artist":"steve lawrence","external_audio_corroborated_and_session_published":false,"stable_delay_ms":-1}
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream={"station":"MansionNET Radio","family":"azuracast","stream":"https:\/\/radio.inthemansion.com\/listen\/mansionnet\/radio.mp3","played_position_ms":20278,"audio_started":true,"player_errors":0,"native_title":"What Else Is There?","native_artist":"Röyksopp","external_candidate_received":true,"external_title":"What Else Is There?","external_artist":"Röyksopp","external_audio_corroborated_and_session_published":false,"stable_delay_ms":-1}
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream={"station":"Sillylaird Radio","family":"icecast","stream":"https:\/\/radio.sillylaird.ca\/stream","played_position_ms":21046,"audio_started":true,"player_errors":0,"native_title":"Take Me Take Me","native_artist":"Alexis","external_candidate_received":true,"external_title":"Alexis - Take Me Take Me","external_artist":"","external_audio_corroborated_and_session_published":false,"stable_delay_ms":-1}
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream={"station":"Arabesk FM","family":"shoutcast","stream":"http:\/\/yayin.arabeskfm.biz:8042\/stream","played_position_ms":21283,"audio_started":true,"player_errors":0,"native_title":"Gunesimsin","native_artist":"Orhan Gencebay","external_candidate_received":true,"external_title":"Orhan Gencebay - Gunesimsin","external_artist":"","external_audio_corroborated_and_session_published":false,"stable_delay_ms":-1}
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream={"station":"LFM","family":"infomaniak","stream":"https:\/\/lausannefm.ice.infomaniak.ch\/lausannefm-high.mp3","played_position_ms":20293,"audio_started":true,"player_errors":0,"native_title":"ESCROC","native_artist":"MARINE","external_candidate_received":false,"external_title":"","external_artist":"","external_audio_corroborated_and_session_published":false,"stable_delay_ms":-1}
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream={"station":"One FM","family":"infomaniak","stream":"https:\/\/onefm.ice.infomaniak.ch\/onefm-high.mp3","played_position_ms":20134,"audio_started":true,"player_errors":0,"native_title":"CAFE CON RON","native_artist":"KLAAN","external_candidate_received":false,"external_title":"","external_artist":"","external_audio_corroborated_and_session_published":false,"stable_delay_ms":-1}
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream={"station":"Ibero 90.9 (negative own mount)","family":"icecast","stream":"http:\/\/noasrv.caster.fm:10182\/live","played_position_ms":21642,"audio_started":true,"player_errors":0,"native_title":"","native_artist":"","external_candidate_received":false,"external_title":"","external_artist":"","external_audio_corroborated_and_session_published":false,"stable_delay_ms":-1}
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream={"station":"Caster shared-host AutoDJ (unnamed mount)","family":"icecast","stream":"https:\/\/noasrv.caster.fm:10182\/autodj","played_position_ms":20792,"audio_started":true,"player_errors":0,"native_title":"Magpie Eyes","native_artist":"Saint Etienne","external_candidate_received":true,"external_title":"Saint Etienne - Magpie Eyes","external_artist":"","external_audio_corroborated_and_session_published":false,"stable_delay_ms":-1}
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=net.programmierecke.radiodroid2.station.live.metadata.discovery.RealStationCoverageTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=measureActualCoverageWithoutStationRegistry
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 199.489
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1

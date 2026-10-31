@@ -117,6 +117,7 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
     private long bufferingStartedAt;
 
     private Handler playerThreadHandler;
+    private long lastObservedAudioPosition = -1;
 
     private Context context;
     private MediaSource audioSource;
@@ -193,6 +194,7 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
 
         this.context = context;
         this.streamUrl = streamUrl;
+        lastObservedAudioPosition = -1;
 
         boolean newPlayer = false;
 
@@ -912,7 +914,12 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
             return;
         }
 
-        metrics.onPositionSample(System.currentTimeMillis(), player.getCurrentPosition(), player.isPlaying());
+        long position = player.getCurrentPosition();
+        if (player.isPlaying() && lastObservedAudioPosition >= 0 && position > lastObservedAudioPosition) {
+            stateListener.onAudioPositionAdvancing(System.currentTimeMillis());
+        }
+        lastObservedAudioPosition = position;
+        metrics.onPositionSample(System.currentTimeMillis(), position, player.isPlaying());
 
         // Only a player that believes it is playing can stall. A buffering
         // player is waiting for data, which is not a stall - unless it waits
@@ -1316,6 +1323,7 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
             // playing".
             // Media3's callback argument is a wall-clock timestamp, not media position.
             metrics.onAudioAdvancing(System.currentTimeMillis(), player == null ? 0 : player.getCurrentPosition());
+            stateListener.onAudioPositionAdvancing(System.currentTimeMillis());
         }
 
         @Override

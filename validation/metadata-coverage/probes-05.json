@@ -1,0 +1,60 @@
+[
+  {
+    "url": "http://c34.radioboss.fm:8577/status-json.xsl",
+    "checked_at": "2026-10-31T21:40:31.840743+00:00",
+    "error": "<urlopen error timed out>"
+  },
+  {
+    "url": "https://icecast.radiofrance.fr/status-json.xsl",
+    "checked_at": "2026-10-31T21:40:31.841205+00:00",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "url": "https://streamer.radio.co/something",
+    "checked_at": "2026-10-31T21:40:31.841805+00:00",
+    "error": "HTTP Error 404: Not Available"
+  },
+  {
+    "url": "https://radio.sillylaird.ca:443/status-json.xsl",
+    "checked_at": "2026-10-31T21:40:31.842375+00:00",
+    "status": 200,
+    "type": "application/json",
+    "final_url": "https://radio.sillylaird.ca:443/status-json.xsl",
+    "body": {
+      "icestats": {
+        "admin": "admin@sillylaird.ca",
+        "host": "radio.sillylaird.ca",
+        "location": "Earth",
+        "server_id": "Icecast 2.4.4",
+        "server_start": "Tue, 27 Oct 2026 08:00:38 +0000",
+        "server_start_iso8601": "2026-10-27T08:00:38+0000",
+        "source": {
+          "audio_info": "bitrate=128;channels=2;samplerate=44100",
+          "channels": 2,
+          "genre": "various",
+          "listener_peak": 1,
+          "listeners": 0,
+          "listenurl": "http://radio.sillylaird.ca:8000/stream",
+          "samplerate": 44100,
+          "server_description": "auto-dj",
+          "server_name": "radio.sillylaird.ca",
+          "server_type": "audio/mpeg",
+          "stream_start": "Tue, 27 Oct 2026 08:03:05 +0000",
+          "stream_start_iso8601": "2026-10-27T08:03:05+0000",
+          "title": "Manuel - Hysteria",
+          "dummy": null
+        }
+      }
+    }
+  },
+  {
+    "url": "https://radio.luftmensch.net/status-json.xsl",
+    "checked_at": "2026-10-31T21:40:32.110940+00:00",
+    "error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+  },
+  {
+    "url": "https://stream.radioparadise.com/status-json.xsl",
+    "checked_at": "2026-10-31T21:40:32.153437+00:00",
+    "error": "HTTP Error 404: Not Available"
+  }
+]

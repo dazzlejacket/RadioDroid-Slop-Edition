@@ -30,7 +30,11 @@ final class PlatformStatusParser {
             long elapsed = playing.getLong("elapsed");
             if (elapsed < 0 || Math.abs(now - stamp - elapsed * 1000L) > 30_000) return null;
             JSONObject song = playing.getJSONObject("song");
-            return new DiscoveryTrack(DiscoveryParsers.text(song, "artist"), DiscoveryParsers.text(song, "title"), stamp);
+            long duration = playing.optLong("duration", 0);
+            if (duration < 0 || duration > 1800 || (duration > 0 && elapsed > duration + 30)) return null;
+            long deadline = duration == 0 ? 0 : Math.min(now + 60_000, stamp + duration * 1000L);
+            return new DiscoveryTrack(DiscoveryParsers.text(song, "artist"),
+                    DiscoveryParsers.text(song, "title"), stamp, false, deadline);
         }
         if (identity.isEmpty()) return null;
         if (kind.equals("kexp") && identity.equals("kexp")) {
@@ -58,6 +62,7 @@ final class PlatformStatusParser {
 
     private static boolean exactMount(JSONObject station, HttpUrl stream) {
         JSONArray mounts = station.optJSONArray("mounts");
+        if (stream.equals(HttpUrl.parse(station.optString("hls_url")))) return true;
         if (mounts == null) return false;
         for (int i = 0; i < mounts.length(); i++) {
             JSONObject mount = mounts.optJSONObject(i);

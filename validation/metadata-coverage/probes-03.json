@@ -1,0 +1,85 @@
+[
+  {
+    "url": "https://c34.radioboss.fm:8577/status-json.xsl",
+    "checked_at": "2026-10-31T21:37:27.524427+00:00",
+    "error": "<urlopen error timed out>"
+  },
+  {
+    "url": "https://cn.radioboss.fm:8000/status-json.xsl",
+    "checked_at": "2026-10-31T21:37:27.525135+00:00",
+    "error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+  },
+  {
+    "url": "https://onefm.ice.infomaniak.ch/onefm-high.mp3",
+    "checked_at": "2026-10-31T21:37:27.525399+00:00",
+    "status": 200,
+    "type": "audio/mpeg",
+    "final_url": "https://onefm.ice.infomaniak.ch/onefm-high.mp3"
+  },
+  {
+    "url": "https://starseedradio.org:8000/status-json.xsl",
+    "checked_at": "2026-10-31T21:37:27.525968+00:00",
+    "status": 200,
+    "type": "application/json",
+    "final_url": "https://starseedradio.org:8000/status-json.xsl",
+    "body": {
+      "icestats": {
+        "admin": "icemaster@localhost",
+        "banned_IPs": 0,
+        "build": 20240213100508,
+        "host": "starseedradio.org",
+        "location": "AzuraCast",
+        "outgoing_kbitrate": 0,
+        "server_id": "Icecast 2.4.0-kh22",
+        "server_start": "24/Sep/2026:21:43:49 -0400",
+        "stream_kbytes_read": 223397617,
+        "stream_kbytes_sent": 16187595,
+        "source": [
+          {
+            "audio_info": "channels=2;samplerate=44100;bitrate=256",
+            "bitrate": 256,
+            "connected": 1588545,
+            "genre": "Hard Rock, Metal, EDM, R&B",
+            "incoming_bitrate": 260544,
+            "listener_peak": 11,
+            "listeners": 0,
+            "listenurl": "https://starseedradio.org/listen/starseedradio/radio.aac",
+            "metadata_updated": "31/Oct/2026:17:32:27 -0400",
+            "outgoing_kbitrate": 0,
+            "queue_size": 75871,
+            "server_description": "Welcome to STARSEED RADIO! ...w/ your host DJ Jesse, with LIVE shows in clubs and venues in IMVU and VRChat.",
+            "server_name": "STARSEED RADIO",
+            "server_type": "audio/aac",
+            "server_url": "https://www.starseedentertainment.net/starseed-radio",
+            "stream_start": "13/Oct/2026:08:21:41 -0400",
+            "title": "Monday Madness Birthday Beach Blast! Now playing:  - JLS MP3 M 8WITNESS INTRO SFX 082321",
+            "total_mbytes_sent": 10025,
+            "yp_currently_playing": "Monday Madness Birthday Beach Blast! Now playing:  - JLS MP3 M 8WITNESS INTRO SFX 082321"
+          },
+          {
+            "connected": 1588545,
+            "genre": "Hard Rock, Metal, EDM, R&B",
+            "incoming_bitrate": 328976,
+            "listener_peak": 1,
+            "listeners": 0,
+            "listenurl": "https://starseedradio.org/listen/starseedradio/radio.opus",
+            "outgoing_kbitrate": 0,
+            "queue_size": 71539,
+            "server_description": "Welcome to STARSEED RADIO! ...w/ your host DJ Jesse, with LIVE shows in clubs and venues in IMVU and VRChat.",
+            "server_name": "STARSEED RADIO",
+            "server_type": "application/ogg",
+            "server_url": "https://www.starseedentertainment.net/starseed-radio",
+            "stream_start": "13/Oct/2026:08:21:42 -0400",
+            "total_mbytes_sent": 0,
+            "dummy": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "url": "https://starseedradio.org:8000/api/nowplaying",
+    "checked_at": "2026-10-31T21:37:27.624896+00:00",
+    "error": "HTTP Error 404: File Not Found"
+  }
+]

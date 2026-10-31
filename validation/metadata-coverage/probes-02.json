@@ -1,0 +1,399 @@
+[
+  {
+    "url": "https://lausannefm.ice.infomaniak.ch/status-json.xsl",
+    "checked_at": "2026-10-31T21:34:52.158504+00:00",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://lausannefm.ice.infomaniak.ch/lausannefm-high.mp3",
+    "checked_at": "2026-10-31T21:34:52.159319+00:00",
+    "status": 200,
+    "type": "audio/mpeg",
+    "final_url": "https://lausannefm.ice.infomaniak.ch/lausannefm-high.mp3"
+  },
+  {
+    "url": "https://starseedradio.org/api/nowplaying/starseedradio",
+    "checked_at": "2026-10-31T21:34:52.159524+00:00",
+    "status": 200,
+    "type": "application/json",
+    "final_url": "https://starseedradio.org/api/nowplaying/starseedradio",
+    "body": {
+      "station": {
+        "id": 1,
+        "name": "STARSEED RADIO",
+        "shortcode": "starseedradio",
+        "description": "Welcome to STARSEED RADIO! ...w/ your host DJ Jesse, with LIVE shows in clubs and venues in IMVU and VRChat.",
+        "frontend": "icecast",
+        "backend": "liquidsoap",
+        "timezone": "America/New_York",
+        "listen_url": "https://starseedradio.org:8000/radio.aac",
+        "url": "https://www.starseedentertainment.net/starseed-radio",
+        "public_player_url": "https://starseedradio.org/public/starseedradio",
+        "playlist_pls_url": "https://starseedradio.org/public/starseedradio/playlist.pls",
+        "playlist_m3u_url": "https://starseedradio.org/public/starseedradio/playlist.m3u",
+        "is_public": true,
+        "mounts": [
+          {
+            "id": 1,
+            "name": "Ogg OPUS - 320 kbps",
+            "url": "https://starseedradio.org:8000/radio.opus",
+            "bitrate": 320,
+            "format": "opus",
+            "listeners": {
+              "total": 0,
+              "unique": 0,
+              "current": 0
+            },
+            "path": "/radio.opus",
+            "is_default": false
+          },
+          {
+            "id": 2,
+            "name": "AAC+ V2 - 256 kbps",
+            "url": "https://starseedradio.org:8000/radio.aac",
+            "bitrate": 256,
+            "format": "aac",
+            "listeners": {
+              "total": 0,
+              "unique": 0,
+              "current": 0
+            },
+            "path": "/radio.aac",
+            "is_default": true
+          }
+        ],
+        "remotes": [],
+        "hls_enabled": false,
+        "hls_is_default": false,
+        "hls_url": null,
+        "hls_listeners": 0
+      },
+      "listeners": {
+        "total": 0,
+        "unique": 0,
+        "current": 0
+      },
+      "live": {
+        "is_live": false,
+        "streamer_name": "",
+        "broadcast_start": null,
+        "art": null
+      },
+      "now_playing": {
+        "sh_id": 685469,
+        "played_at": 1793482352,
+        "duration": 0,
+        "playlist": "",
+        "streamer": "",
+        "is_request": false,
+        "song": {
+          "id": "2553bc06f368da16bf202d1357c18f19",
+          "text": "Monday Madness Birthday Beach Blast! Now playing: - JLS MP3 M 8WITNESS INTRO SFX 082321",
+          "artist": "Monday Madness Birthday Beach Blast! Now playing:",
+          "title": "JLS MP3 M 8WITNESS INTRO SFX 082321",
+          "album": "",
+          "genre": "",
+          "isrc": "",
+          "lyrics": "",
+          "art": "https://starseedradio.org/static/uploads/starseedradio/album_art.1777162193.jpg",
+          "custom_fields": {
+            "radio_station": null
+          }
+        },
+        "elapsed": 144,
+        "remaining": 0
+      },
+      "playing_next": {
+        "cued_at": 1793482070,
+        "played_at": 1793482487,
+        "duration": 175,
+        "playlist": "April-21-2025",
+        "is_request": false,
+        "song": {
+          "id": "780a40fcc36a2f7f8b431cb7fbdb20a9",
+          "text": " - jesse li starseed stream 20250421-200126-2025-04-21-p2",
+          "artist": "",
+          "title": "jesse li starseed stream 20250421-200126-2025-04-21-p2",
+          "album": "",
+          "genre": "",
+          "isrc": "",
+          "lyrics": "",
+          "art": "https://starseedradio.org/api/station/starseedradio/art/921698e6af9813c65ffe7cce",
+          "custom_fields": {
+            "radio_station": null
+          }
+        }
+      },
+      "song_history": [
+        {
+          "sh_id": 685468,
+          "played_at": 1793482076,
+          "duration": 276,
+          "playlist": "",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "072357ab973854477606581be3764ff1",
+            "text": "Monday Madness Birthday Beach Blast! Now playing: Kix - Same Jane",
+            "artist": "Monday Madness Birthday Beach Blast! Now playing: Kix",
+            "title": "Same Jane",
+            "album": "",
+            "genre": "",
+            "isrc": "",
+            "lyrics": "",
+            "art": "https://starseedradio.org/static/uploads/starseedradio/album_art.1777162193.jpg",
+            "custom_fields": {
+              "radio_station": null
+            }
+          }
+        },
+        {
+          "sh_id": 685467,
+          "played_at": 1793482076,
+          "duration": 74,
+          "playlist": "April-21-2025",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "3ca44e27a05460ba9c0d1d49d89bd095",
+            "text": " - jesse li starseed stream 20250421-200126-2025-04-21-p1",
+            "artist": "",
+            "title": "jesse li starseed stream 20250421-200126-2025-04-21-p1",
+            "album": "",
+            "genre": "",
+            "isrc": "",
+            "lyrics": "",
+            "art": "https://starseedradio.org/api/station/starseedradio/art/25e1b797bef3e1e6afa9d3ef",
+            "custom_fields": {
+              "radio_station": null
+            }
+          }
+        },
+        {
+          "sh_id": 685465,
+          "played_at": 1793481830,
+          "duration": 246,
+          "playlist": "",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "9b71898c186e4955d428f56b80220d5c",
+            "text": "Monday Madness Birthday Beach Blast! Now playing: Tygers Of Pan Tang - One of a Kind",
+            "artist": "Monday Madness Birthday Beach Blast! Now playing: Tygers Of Pan Tang",
+            "title": "One of a Kind",
+            "album": "",
+            "genre": "",
+            "isrc": "",
+            "lyrics": "",
+            "art": "https://starseedradio.org/static/uploads/starseedradio/album_art.1777162193.jpg",
+            "custom_fields": {
+              "radio_station": null
+            }
+          }
+        },
+        {
+          "sh_id": 685461,
+          "played_at": 1793481436,
+          "duration": 394,
+          "playlist": "",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "1a3766a61317500b52d103c029aa1ae6",
+            "text": "Monday Madness Birthday Beach Blast! Now playing: Ray Volpe - SEE YOU DROP",
+            "artist": "Monday Madness Birthday Beach Blast! Now playing: Ray Volpe",
+            "title": "SEE YOU DROP",
+            "album": "",
+            "genre": "",
+            "isrc": "",
+            "lyrics": "",
+            "art": "https://starseedradio.org/static/uploads/starseedradio/album_art.1777162193.jpg",
+            "custom_fields": {
+              "radio_station": null
+            }
+          }
+        },
+        {
+          "sh_id": 685460,
+          "played_at": 1793481292,
+          "duration": 144,
+          "playlist": "",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "b809752cf381034b60ad81c81fe55bc5",
+            "text": "Monday Madness Birthday Beach Blast! Now playing: The Elegant Gypsy - Monte Carlo Club - Dec 8th 2012",
+            "artist": "Monday Madness Birthday Beach Blast! Now playing: The Elegant Gypsy",
+            "title": "Monte Carlo Club - Dec 8th 2012",
+            "album": "",
+            "genre": "",
+            "isrc": "",
+            "lyrics": "",
+            "art": "https://starseedradio.org/static/uploads/starseedradio/album_art.1777162193.jpg",
+            "custom_fields": {
+              "radio_station": null
+            }
+          }
+        }
+      ],
+      "is_online": true,
+      "cache": null
+    }
+  },
+  {
+    "url": "https://noasrv.caster.fm:10182/autodj",
+    "checked_at": "2026-10-31T21:34:52.159937+00:00",
+    "status": 200,
+    "type": "audio/mpeg",
+    "final_url": "https://noasrv.caster.fm:10182/autodj"
+  },
+  {
+    "url": "http://yayin.arabeskfm.biz:8042/played?sid=1&type=json",
+    "checked_at": "2026-10-31T21:34:52.448510+00:00",
+    "status": 200,
+    "type": "application/json",
+    "final_url": "http://yayin.arabeskfm.biz:8042/played?sid=1&type=json",
+    "body": [
+      {
+        "playedat": 1793482486,
+        "title": "Huseyin Altin Seneler",
+        "metadata": {
+          "tit2": "Huseyin Altin Seneler"
+        }
+      },
+      {
+        "playedat": 1793482226,
+        "title": "Huseyin Tatli - Canim",
+        "metadata": {
+          "tit2": "Huseyin Tatli - Canim"
+        }
+      },
+      {
+        "playedat": 1793481836,
+        "title": "Taner Olgun - Sen Olsan Aglamanmi",
+        "metadata": {
+          "tit2": "Taner Olgun - Sen Olsan Aglamanmi"
+        }
+      },
+      {
+        "playedat": 1793481628,
+        "title": "Uygar Doganay - Hasret",
+        "metadata": {
+          "tit2": "Uygar Doganay - Hasret"
+        }
+      },
+      {
+        "playedat": 1793481396,
+        "title": "Gullu - Gulum Var",
+        "metadata": {
+          "tit2": "Gullu - Gulum Var"
+        }
+      },
+      {
+        "playedat": 1793481100,
+        "title": "Sinan Ozen - Yaranamadim",
+        "metadata": {
+          "tit2": "Sinan Ozen - Yaranamadim"
+        }
+      },
+      {
+        "playedat": 1793480810,
+        "title": "Yildirim Caner - Dayi 2",
+        "metadata": {
+          "tit2": "Yildirim Caner - Dayi 2"
+        }
+      },
+      {
+        "playedat": 1793480567,
+        "title": "Turku - Iki Kursun",
+        "metadata": {
+          "tit2": "Turku - Iki Kursun"
+        }
+      },
+      {
+        "playedat": 1793480330,
+        "title": "Cengiz Kurtoglu - Nefesimsin",
+        "metadata": {
+          "tit2": "Cengiz Kurtoglu - Nefesimsin"
+        }
+      },
+      {
+        "playedat": 1793480006,
+        "title": "Serkan Kaya - Ne Yazar",
+        "metadata": {
+          "tit2": "Serkan Kaya - Ne Yazar"
+        }
+      },
+      {
+        "playedat": 1793479781,
+        "title": "Muslum Gurses - Cekemem Seni",
+        "metadata": {
+          "tit2": "Muslum Gurses - Cekemem Seni"
+        }
+      },
+      {
+        "playedat": 1793479501,
+        "title": "Umit Yasar - Hasret Ruzgarlari",
+        "metadata": {
+          "tit2": "Umit Yasar - Hasret Ruzgarlari"
+        }
+      },
+      {
+        "playedat": 1793479207,
+        "title": "Engin Nursani - Gulom",
+        "metadata": {
+          "tit2": "Engin Nursani - Gulom"
+        }
+      },
+      {
+        "playedat": 1793478924,
+        "title": "Sinan Zorbey - Gucum Kalmadi",
+        "metadata": {
+          "tit2": "Sinan Zorbey - Gucum Kalmadi"
+        }
+      },
+      {
+        "playedat": 1793478664,
+        "title": "Ferdi Tayfur - Nem Anadam Dogma",
+        "metadata": {
+          "tit2": "Ferdi Tayfur - Nem Anadam Dogma"
+        }
+      },
+      {
+        "playedat": 1793478448,
+        "title": "Huseyin Altin - Bitirim",
+        "metadata": {
+          "tit2": "Huseyin Altin - Bitirim"
+        }
+      },
+      {
+        "playedat": 1793478316,
+        "title": "Mahsun Kirmizigul - Bu Sevda Bitmez",
+        "metadata": {
+          "tit2": "Mahsun Kirmizigul - Bu Sevda Bitmez"
+        }
+      },
+      {
+        "playedat": 1793478051,
+        "title": "Omer Danis - Serefsiz",
+        "metadata": {
+          "tit2": "Omer Danis - Serefsiz"
+        }
+      },
+      {
+        "playedat": 1793477772,
+        "title": "Ibrahim Tatlises - Kara zindan",
+        "metadata": {
+          "tit2": "Ibrahim Tatlises - Kara zindan"
+        }
+      },
+      {
+        "playedat": 1793477481,
+        "title": "Ferdi Ozbegen - Bir Teselli Ver",
+        "metadata": {
+          "tit2": "Ferdi Ozbegen - Bir Teselli Ver"
+        }
+      }
+    ]
+  }
+]

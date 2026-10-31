@@ -14,7 +14,7 @@ public final class DiscoveryParsers {
     public static boolean supports(String kind) {
         return "icecast".equals(kind) || "shoutcast".equals(kind)
                 || "azuracast".equals(kind) || "infomaniak".equals(kind) || "kexp".equals(kind)
-                || "instant-audio".equals(kind);
+                || "instant-audio".equals(kind) || "shoutcast-json".equals(kind);
     }
 
     public static DiscoveryTrack parse(String kind, String type, String body, HttpUrl stream,
@@ -28,7 +28,8 @@ public final class DiscoveryParsers {
                 track = ShoutcastStatusParser.parse(body, stream);
             } else {
                 if (!mime.equals("application/json") && !mime.endsWith("+json")) return null;
-                track = "icecast".equals(kind) ? IcecastStatusParser.parse(body, stream)
+                track = "shoutcast-json".equals(kind) ? ShoutcastJsonParser.status(body, stream)
+                        : "icecast".equals(kind) ? IcecastStatusParser.parse(body, stream)
                         : "instant-audio".equals(kind) ? InstantAudioSource.parse(body, identity)
                         : PlatformStatusParser.parse(kind, body, stream, identity, now);
             }

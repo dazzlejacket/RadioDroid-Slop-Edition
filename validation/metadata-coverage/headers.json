@@ -1,0 +1,57 @@
+[
+  {
+    "url": "https://rouge-fm.ice.infomaniak.ch/rouge-fm-128.mp3",
+    "error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+  },
+  {
+    "url": "https://lfm.ice.infomaniak.ch/lfm-high.mp3",
+    "error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+  },
+  {
+    "url": "https://radioswisspop.ice.infomaniak.ch/radioswisspop-high.mp3",
+    "error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+  },
+  {
+    "url": "http://yayin.arabeskfm.biz:8042/stream",
+    "final_url": "http://yayin.arabeskfm.biz:8042/stream",
+    "headers": {
+      "icy-notice1": "<BR>This stream requires <a href=\"http://www.winamp.com\">Winamp</a><BR>",
+      "icy-notice2": "Shoutcast DNAS/posix(linux x64) v2.6.0.753<BR>",
+      "Accept-Ranges": "none",
+      "Access-Control-Allow-Origin": "*",
+      "Cache-Control": "no-cache,no-store,must-revalidate,max-age=0",
+      "Connection": "close",
+      "icy-name": "ARABESK FM",
+      "icy-genre": "ARABESK",
+      "icy-br": "64",
+      "icy-sr": "22050",
+      "icy-url": "https://www.arabeskfm.biz",
+      "icy-pub": "1",
+      "content-type": "audio/aacp",
+      "icy-metaint": "16384",
+      "X-Clacks-Overhead": "GNU Terry Pratchett"
+    }
+  },
+  {
+    "url": "https://radio.sillylaird.ca/stream",
+    "final_url": "https://radio.sillylaird.ca/stream",
+    "headers": {
+      "Server": "nginx",
+      "Date": "Sat, 31 Oct 2026 21:34:06 GMT",
+      "Content-Type": "audio/mpeg",
+      "Transfer-Encoding": "chunked",
+      "Connection": "close",
+      "Cache-Control": "no-cache, no-store",
+      "Expires": "Mon, 26 Jul 1997 05:00:00 GMT",
+      "Pragma": "no-cache",
+      "Access-Control-Allow-Origin": "*",
+      "icy-br": "128",
+      "ice-audio-info": "bitrate=128;channels=2;samplerate=44100",
+      "icy-description": "auto-dj",
+      "icy-name": "radio.sillylaird.ca",
+      "icy-pub": "0",
+      "icy-metaint": "16000",
+      "X-Accel-Buffering": "no"
+    }
+  }
+]

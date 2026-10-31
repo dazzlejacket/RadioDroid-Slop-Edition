@@ -91,6 +91,7 @@ import net.programmierecke.radiodroid2.station.live.metadata.ProviderTrack;
 import net.programmierecke.radiodroid2.station.live.metadata.TrackEventTracker;
 import net.programmierecke.radiodroid2.station.live.metadata.MetadataFreshness;
 import net.programmierecke.radiodroid2.station.live.metadata.MetadataUpdateGate;
+import net.programmierecke.radiodroid2.station.live.metadata.ExternalTimingVerifier;
 import net.programmierecke.radiodroid2.station.live.metadata.discovery.DiscoveryRegistry;
 import net.programmierecke.radiodroid2.station.live.metadata.discovery.DiscoveryTrack;
 import net.programmierecke.radiodroid2.station.live.metadata.discovery.MetadataDiscovery;
@@ -209,6 +210,8 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
      */
     private MetadataDiscovery metadataDiscovery;
     private DiscoveryTrack discoveredTrack;
+    private final ExternalTimingVerifier externalTiming = new ExternalTimingVerifier();
+    private long audioProgressAt;
     private long discoveredAt;
     private String discoveryState = "";
     private final MetadataUpdateGate streamInfoGate = new MetadataUpdateGate();
@@ -343,6 +346,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
 
         public void SeekBackward(long ms) throws RemoteException {
             if (radioPlayer != null) {
+                externalTiming.reset();
                 radioPlayer.seekBackward(ms);
                 refreshRewindControlsSoon();
             }
@@ -709,7 +713,8 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
             metadataDiscovery = new MetadataDiscovery(app.getHttpClient(), registry, (token, track) ->
                     handler.post(() -> {
                         if (!metadataDiscovery.isCurrent(token)) return;
-                        String state = track == null ? "no-fresh-exact-match" : "matched-recent";
+                        String state = track == null ? "no-fresh-exact-match" : track.requiresAudioIdentity
+                                ? "candidate-needs-audio-identity" : track.stamp == 0 ? "matched-undated" : "matched-recent";
                         if (!state.equals(discoveryState)) {
                             AppLog.i(TAG, "METADATA_DISCOVERY result=" + state);
                             discoveryState = state;
@@ -728,8 +733,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
     private void refreshDiscovery() {
         if (metadataDiscovery == null) return;
         DataRadioStation station = currentStation;
-        boolean enabled = station != null && radioPlayer != null && radioPlayer.isPlaying()
-                && !MetadataProviderChoice.preferEmbedded(embeddedMetadata);
+        boolean enabled = station != null && radioPlayer != null && radioPlayer.isPlaying() && !radioPlayer.isBehindLive();
         metadataDiscovery.select(station == null ? null : station.StreamUrl,
                 sharedPref.getString("metadata_discovery_mode", "automatic"),
                 sharedPref.getString("metadata_discovery_manual_id", ""), enabled);
@@ -925,6 +929,15 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
      */
     private void showBestTrack() {
         if (MetadataProviderChoice.preferEmbedded(embeddedMetadata)) {
+            if (discoveredTrack != null && discoveredTrack.fresh(System.currentTimeMillis())
+                    && System.currentTimeMillis() - discoveredAt < 60_000) {
+                NormalizedTrackMetadata external = normalizeProviderTrack(discoveredTrack.asProviderTrack());
+                if (audioTimingActive() && externalTiming.verify(external, System.currentTimeMillis(), discoveredTrack.bindingKey)
+                        && (!discoveredTrack.requiresAudioIdentity || externalTiming.proxyIdentityCorroborated())) {
+                    acceptMetadata(external.withFreshness(TrackFreshness.VERIFIED), null);
+                    return;
+                }
+            }
             acceptMetadata(embeddedMetadata, embeddedRawMetadata);
             return;
         }
@@ -935,7 +948,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
                         xmPlaylistTrack, stellarTunerTrack), now),
                 MetadataProviderChoice.freshTrack(MetadataProviderChoice.otherTrack(preferred,
                         xmPlaylistTrack, stellarTunerTrack), now));
-        if (chosen == null && discoveredTrack != null && discoveredTrack.fresh(now)
+        if (chosen == null && discoveredTrack != null && !discoveredTrack.requiresAudioIdentity && discoveredTrack.fresh(now)
                 && now - discoveredAt < 60_000) {
             chosen = discoveredTrack.asProviderTrack();
         }
@@ -966,8 +979,18 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
      * @param track the track that the service named.
      */
     private void applyProviderTrack(@NonNull ProviderTrack track) {
+        NormalizedTrackMetadata metadata = normalizeProviderTrack(track);
+        if (track.source == MetadataSource.DISCOVERY && discoveredTrack != null && audioTimingActive()
+                && externalTiming.verify(metadata, System.currentTimeMillis(), discoveredTrack.bindingKey)
+                && (!discoveredTrack.requiresAudioIdentity || externalTiming.proxyIdentityCorroborated())) {
+            metadata = metadata.withFreshness(TrackFreshness.VERIFIED);
+        }
+        acceptMetadata(metadata, null);
+    }
+
+    private NormalizedTrackMetadata normalizeProviderTrack(ProviderTrack track) {
         DataRadioStation station = currentStation;
-        NormalizedTrackMetadata metadata = TrackMetadataNormalizer.normalize(
+        return TrackMetadataNormalizer.normalize(
                 new NormalizedTrackMetadata.Builder()
                         .stationId(station == null ? "" : station.StationUuid)
                         .stationName(station == null ? "" : station.Name)
@@ -980,9 +1003,10 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
                         .xmPlaylistChannelId(track.channelId)
                         .channelNumber(track.channelNumber)
                         .eventStamp(track.timestampMillis)
-                        .freshness(freshnessOfTimestamp(track.timestampMillis)));
+                        .freshness(track.source == MetadataSource.DISCOVERY && discoveredTrack != null
+                                ? discoveredTrack.freshnessAt(System.currentTimeMillis())
+                                : freshnessOfTimestamp(track.timestampMillis)));
 
-        acceptMetadata(metadata, null);
     }
 
     /**
@@ -1213,6 +1237,8 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
             // The song of the station before must not be shown any more. The
             // song of the new station is only shown when it is known.
             streamInfoGate.reset();
+            externalTiming.reset();
+            audioProgressAt = 0;
             stationGeneration++;
             discoveryState = "";
             if (metadataDiscovery != null) metadataDiscovery.select(null, "disabled", "", false);
@@ -1350,6 +1376,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
             releaseAudioFocus();
         }
 
+        externalTiming.reset();
         radioPlayer.pause();
         if (metadataDiscovery != null) metadataDiscovery.select(null, "disabled", "", false);
     }
@@ -1403,6 +1430,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
         }
 
         if (metadataDiscovery != null) metadataDiscovery.select(null, "disabled", "", false);
+        externalTiming.reset();
         embeddedMetadata = null;
         embeddedRawMetadata = null;
         discoveredTrack = null;
@@ -1994,6 +2022,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
             @Override
             public void run() {
                 lastErrorFromPlayer = -1;
+                if (state != PlayState.Playing) { externalTiming.reset(); audioProgressAt = 0; }
 
                 // The scrobbling counts only the time that the player really
                 // played, so it has to know about every state.
@@ -2127,6 +2156,24 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
         }
     }
 
+    private boolean audioTimingActive() {
+        return radioPlayer != null && ExternalTimingVerifier.audioTimingActive(
+                radioPlayer.getPlayState() == PlayState.Playing, radioPlayer.isBehindLive(),
+                audioProgressAt, System.currentTimeMillis());
+    }
+
+    @Override public void onAudioPositionAdvancing(long observedAtMillis) {
+        long token = stationGeneration;
+        handler.post(() -> {
+            if (token != stationGeneration) return;
+            audioProgressAt = observedAtMillis;
+            if (audioTimingActive() && embeddedMetadata != null
+                    && ExternalTimingVerifier.pendingTagIsRecent(embeddedMetadata.getTimestamp(), System.currentTimeMillis())) {
+                externalTiming.observeAudio(embeddedMetadata, System.currentTimeMillis());
+            }
+        });
+    }
+
     @Override
     public void foundLiveStreamInfo(final StreamLiveInfo liveInfo) {
         if (android.os.Looper.myLooper() != handler.getLooper()) {
@@ -2137,6 +2184,11 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
             return;
         }
         NormalizedTrackMetadata metadata = normalizeMetadata(liveInfo, sourceOfStreamInfo(liveInfo));
+        if (audioTimingActive()) {
+            externalTiming.observeAudio(metadata, System.currentTimeMillis());
+        } else {
+            externalTiming.reset();
+        }
         embeddedMetadata = metadata;
         embeddedRawMetadata = liveInfo.getRawMetadata();
         refreshDiscovery();
