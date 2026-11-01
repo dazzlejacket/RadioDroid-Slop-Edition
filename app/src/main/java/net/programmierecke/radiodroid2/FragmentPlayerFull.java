@@ -52,6 +52,7 @@ import net.programmierecke.radiodroid2.history.TrackHistoryEntry;
 import net.programmierecke.radiodroid2.history.TrackHistoryRepository;
 import net.programmierecke.radiodroid2.history.TrackHistoryViewModel;
 import net.programmierecke.radiodroid2.lyrics.LyricsSheet;
+import net.programmierecke.radiodroid2.players.PlayState;
 import net.programmierecke.radiodroid2.recording.Recordable;
 import net.programmierecke.radiodroid2.recording.RecordingsAdapter;
 import net.programmierecke.radiodroid2.recording.RecordingsManager;
@@ -133,6 +134,8 @@ public class FragmentPlayerFull extends Fragment {
     private ArtAndInfoPagerAdapter artAndInfoPagerAdapter;
 
     private TextView textViewGeneralInfo;
+    private TextView textViewGeneralInfoArtist;
+    private TextView textViewStreamStatus;
     private TextView textViewTimePlayed;
     private TextView textViewNetworkUsageInfo;
     private TextView textViewTimeCached;
@@ -253,6 +256,8 @@ public class FragmentPlayerFull extends Fragment {
         });
 
         textViewGeneralInfo = view.findViewById(R.id.textViewGeneralInfo);
+        textViewGeneralInfoArtist = view.findViewById(R.id.textViewGeneralInfoArtist);
+        textViewStreamStatus = view.findViewById(R.id.textViewStreamStatus);
         textViewTimePlayed = view.findViewById(R.id.textViewTimePlayed);
         textViewNetworkUsageInfo = view.findViewById(R.id.textViewNetworkUsageInfo);
         textViewTimeCached = view.findViewById(R.id.textViewTimeCached);
@@ -765,6 +770,43 @@ public class FragmentPlayerFull extends Fragment {
         }
     }
 
+    /**
+     * Shows the state of the stream.
+     *
+     * <p>The user has to see that the app is opening the stream and that the
+     * stream does not play yet. Without that line a silent screen looks
+     * broken, and the user does not know whether to wait or to try
+     * something else.</p>
+     */
+    private void updateStreamStatus() {
+        if (textViewStreamStatus == null) {
+            return;
+        }
+
+        final String text;
+        switch (PlayerServiceUtil.getPlayerState()) {
+            case Playing:
+                text = getString(R.string.player_status_playing);
+                break;
+            case PrePlaying:
+                text = getString(R.string.player_status_buffering);
+                break;
+            case Paused:
+                text = getString(R.string.player_status_paused);
+                break;
+            default:
+                text = "";
+                break;
+        }
+
+        if (TextUtils.isEmpty(text)) {
+            textViewStreamStatus.setVisibility(View.GONE);
+        } else {
+            textViewStreamStatus.setText(text);
+            textViewStreamStatus.setVisibility(View.VISIBLE);
+        }
+    }
+
     private void fullUpdate() {
         if (!isAdded() || getContext() == null) {
             return;
@@ -783,13 +825,23 @@ public class FragmentPlayerFull extends Fragment {
             String songArtist = liveInfo.getArtist();
 
             if (!TextUtils.isEmpty(songTitle)) {
-                textViewGeneralInfo.setText(songArtist.isEmpty()
-                        ? songTitle
-                        : songTitle + " - " + songArtist);
+                textViewGeneralInfo.setText(songTitle);
             } else if (!TextUtils.isEmpty(songArtist)) {
                 textViewGeneralInfo.setText(songArtist);
             } else {
+                // Nothing is known about the song, so the station is the
+                // strongest line of the player.
                 textViewGeneralInfo.setText(station.Name);
+            }
+
+            // The artist has its own line, so that the user sees what plays
+            // and who plays it.
+            if (!TextUtils.isEmpty(songTitle) && !TextUtils.isEmpty(songArtist)) {
+                textViewGeneralInfoArtist.setText(songArtist);
+                textViewGeneralInfoArtist.setVisibility(View.VISIBLE);
+            } else {
+                textViewGeneralInfoArtist.setText("");
+                textViewGeneralInfoArtist.setVisibility(View.GONE);
             }
 
             Drawable flag = CountryFlagsLoader.getInstance().getFlag(requireContext(), station.CountryCode);
@@ -826,6 +878,7 @@ public class FragmentPlayerFull extends Fragment {
         updatePlaybackButtons(PlayerServiceUtil.isPlaying(), PlayerServiceUtil.isRecording());
         updateFavouriteButton();
         updateLyricsButton();
+        updateStreamStatus();
 
         timedUpdateTask.run();
 
@@ -1232,6 +1285,10 @@ public class FragmentPlayerFull extends Fragment {
             
             // Update play/pause button state to ensure it stays in sync
             fragmentPlayerFull.updatePlaybackButtons(PlayerServiceUtil.isPlaying(), PlayerServiceUtil.isRecording());
+
+            // The state of the stream can change while the player is open, so
+            // the line that shows it is refreshed with the rest.
+            fragmentPlayerFull.updateStreamStatus();
         }
     }
 

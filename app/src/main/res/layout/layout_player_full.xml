@@ -54,6 +54,12 @@
             <!--app:layout_constraintStart_toStartOf="parent"-->
             <!--app:layout_constraintTop_toBottomOf="@+id/textViewCurrentPlaying" />-->
 
+            <!--
+              The name of the song is the strongest line of the player, the
+              name of the artist is the second one and the state of the
+              stream is the third one. The lines have their own place, so
+              that the user sees what plays and who plays it.
+            -->
             <TextView
                 android:id="@+id/textViewGeneralInfo"
                 android:layout_width="match_parent"
@@ -63,16 +69,62 @@
                 android:layout_marginEnd="8dp"
                 android:layout_marginRight="8dp"
                 android:gravity="center_horizontal"
-                android:maxHeight="72sp"
+                android:maxLines="2"
                 android:minHeight="36sp"
                 android:textAlignment="center"
-                android:autoSizeMaxTextSize="30sp"
-                android:autoSizeMinTextSize="14sp"
-                android:autoSizeTextType="uniform"
+                android:textColor="?android:attr/textColorPrimary"
+                android:textSize="24sp"
+                android:textStyle="bold"
                 app:layout_constraintEnd_toStartOf="@+id/buttonLyrics"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                tools:text="Info" />
+                tools:text="The name of the song that plays now" />
+
+            <TextView
+                android:id="@+id/textViewGeneralInfoArtist"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginLeft="8dp"
+                android:layout_marginEnd="8dp"
+                android:layout_marginRight="8dp"
+                android:ellipsize="end"
+                android:gravity="center_horizontal"
+                android:maxLines="1"
+                android:textAlignment="center"
+                android:textColor="?attr/secondaryTextColor"
+                android:textSize="16sp"
+                android:visibility="gone"
+                app:layout_constraintEnd_toStartOf="@+id/buttonLyrics"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/textViewGeneralInfo"
+                tools:text="The name of the artist" />
+
+            <!--
+              The state of the stream. It is shown when the app is trying to
+              open the stream or when the stream does not play, otherwise a
+              silent screen looks broken.
+            -->
+            <TextView
+                android:id="@+id/textViewStreamStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginLeft="8dp"
+                android:layout_marginEnd="8dp"
+                android:layout_marginRight="8dp"
+                android:layout_marginBottom="8dp"
+                android:ellipsize="end"
+                android:gravity="center_horizontal"
+                android:maxLines="1"
+                android:textAlignment="center"
+                android:textColor="?attr/colorAccent"
+                android:textSize="13sp"
+                android:visibility="gone"
+                app:layout_constraintEnd_toStartOf="@+id/buttonLyrics"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/textViewGeneralInfoArtist"
+                tools:text="Buffering…" />
 
             <!-- Shows the lyrics of the track that is playing. It is only
                  visible when the station reported a track title. -->
@@ -101,7 +153,7 @@
                 android:background="?attr/colorPlayerBackground"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/textViewGeneralInfo"
+                app:layout_constraintTop_toBottomOf="@id/textViewStreamStatus"
                 app:tabGravity="fill"
                 app:tabIndicatorColor="?attr/colorTabUnderline"
                 app:tabMode="scrollable"

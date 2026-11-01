@@ -25,6 +25,7 @@ import net.programmierecke.radiodroid2.interfaces.IAdapterRefreshable;
 import net.programmierecke.radiodroid2.station.StationActions;
 import net.programmierecke.radiodroid2.station.StationsFilter;
 import net.programmierecke.radiodroid2.station.SavedStationLoader;
+import net.programmierecke.radiodroid2.utils.ListStateHelper;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -37,6 +38,7 @@ public class FragmentHistory extends Fragment implements IAdapterRefreshable, ja
     private RecyclerView rvStations;
     private SwipeRefreshLayout swipeRefreshLayout;
     private AsyncTask task = null;
+    private ListStateHelper listState;
 
     private HistoryManager historyManager;
 
@@ -58,6 +60,25 @@ public class FragmentHistory extends Fragment implements IAdapterRefreshable, ja
 
         if( adapter != null )
             adapter.updateList(null, historyManager.listStations);
+
+        updateListState();
+    }
+
+    /**
+     * Shows that the list of the history is empty, when it is empty.
+     *
+     * <p>An empty list without a word looks like a broken screen, so the user
+     * is told what to do to get a station into the list.</p>
+     */
+    private void updateListState() {
+        if (listState == null) {
+            return;
+        }
+        if (historyManager.listStations.isEmpty()) {
+            listState.showEmpty(getString(R.string.history_empty));
+        } else {
+            listState.showList();
+        }
     }
 
     @Override
@@ -109,6 +130,7 @@ public class FragmentHistory extends Fragment implements IAdapterRefreshable, ja
         llm.setOrientation(LinearLayoutManager.VERTICAL);
 
         rvStations = view.findViewById(R.id.recyclerViewStations);
+        listState = new ListStateHelper(view);
         rvStations.setAdapter(adapter);
         rvStations.setLayoutManager(llm);
         DividerItemDecoration dividerItemDecoration = new DividerItemDecoration(rvStations.getContext(),

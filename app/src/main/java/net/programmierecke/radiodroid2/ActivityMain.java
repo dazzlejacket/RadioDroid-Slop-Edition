@@ -26,6 +26,7 @@ import android.view.KeyEvent;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowInsets;
 import android.view.inputmethod.InputMethodManager;
@@ -91,6 +92,7 @@ import net.programmierecke.radiodroid2.station.DataRadioStation;
 import net.programmierecke.radiodroid2.station.StationActions;
 import net.programmierecke.radiodroid2.station.StationsFilter;
 import net.programmierecke.radiodroid2.utils.EdgeToEdgeHelper;
+import net.programmierecke.radiodroid2.utils.MiniPlayerLayout;
 import net.programmierecke.radiodroid2.utils.NotificationPermissionHelper;
 
 import java.io.File;
@@ -157,6 +159,16 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
     private FragmentPlayerSmall smallPlayerFragment;
     private FragmentPlayerFull fullPlayerFragment;
     private SharedPreferences sharedPref;
+
+    /**
+     * The height of the row of the mini player, in pixels.
+     *
+     * <p>The row grows with the font of the system, so the height is measured
+     * and not taken from a constant. The sheet and the room that the content
+     * of the screen leaves for the row use this number, so that the row can
+     * neither be cut off nor be hidden behind the navigation bar.</p>
+     */
+    private int miniPlayerHeightPx = 0;
 
     private int selectedMenuItem;
 
@@ -380,6 +392,15 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
             @Override
             public void onToggle() {
                 toggleBottomSheetState();
+            }
+        });
+
+        // The row of the mini player tells the activity how high it is. The
+        // sheet and the room that the content leaves use the same number.
+        smallPlayerFragment.setHeightListener(heightPx -> {
+            if (heightPx != miniPlayerHeightPx) {
+                miniPlayerHeightPx = heightPx;
+                updateMiniPlayerLayout();
             }
         });
         fullPlayerFragment.setTouchInterceptListener(new FragmentPlayerFull.TouchInterceptListener() {
@@ -901,6 +922,10 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
             appBarLayout.setExpanded(false);
         }
 
+        // The mini player is only shown when there is a station. The service
+        // was just started, so the station may have arrived in the meantime.
+        updateMiniPlayerLayout();
+
         // The button of the drawer is on every screen - it is restored here,
         // because a fragment may have removed it in the meantime.
         showDrawerButton();
@@ -1236,7 +1261,56 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         if (playerBottomSheet.getState() == BottomSheetBehavior.STATE_EXPANDED) {
             playerBottomSheet.setState(BottomSheetBehavior.STATE_COLLAPSED);
         } else {
+            // Without a station the full player has nothing to show, and the
+            // sheet is pushed out of the screen anyway.
+            if (Utils.getCurrentOrLastStation(this) == null) {
+                return;
+            }
             playerBottomSheet.setState(BottomSheetBehavior.STATE_EXPANDED);
+        }
+    }
+
+    /**
+     * Applies the room that the mini player takes.
+     *
+     * <p>The row of the mini player is only shown when there is a station. A
+     * row without a station shows an empty bar above the navigation bar, and
+     * the list of the stations ends above a strip that has nothing to show.
+     * The decision is taken in {@link MiniPlayerLayout}, so that the sheet and
+     * the room that the content of the screen leaves cannot disagree.</p>
+     */
+    private void updateMiniPlayerLayout() {
+        if (playerBottomSheet == null) {
+            return;
+        }
+
+        final boolean hasStation = Utils.getCurrentOrLastStation(this) != null;
+        final int minimumHeightPx = getResources().getDimensionPixelSize(R.dimen.mini_player_height);
+
+        final MiniPlayerLayout.Layout layout =
+                MiniPlayerLayout.compute(hasStation, minimumHeightPx, miniPlayerHeightPx);
+
+        // The sheet shows the row as far as the peek height reaches. The row
+        // is at the top of the sheet, so a row that is higher than the peek
+        // height would be cut off at the bottom.
+        playerBottomSheet.setPeekHeight(layout.peekHeight);
+
+        // The content of the screen has to leave the room that the row takes,
+        // otherwise the last item of the list is hidden behind the row.
+        final View content = findViewById(R.id.containerView);
+        if (content != null) {
+            final ViewGroup.MarginLayoutParams params =
+                    (ViewGroup.MarginLayoutParams) content.getLayoutParams();
+            if (params != null && params.bottomMargin != layout.reservedHeight) {
+                params.bottomMargin = layout.reservedHeight;
+                content.setLayoutParams(params);
+            }
+        }
+
+        // Without a station there is nothing to show in the full player.
+        if (!layout.visible
+                && playerBottomSheet.getState() != BottomSheetBehavior.STATE_COLLAPSED) {
+            playerBottomSheet.setState(BottomSheetBehavior.STATE_COLLAPSED);
         }
     }
 
@@ -1426,6 +1500,10 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
                             AppLog.e(TAG, String.format("broadcastReceiver unexpected PlayerType '%s'", playerType));
                     }
                 } else if (intent.getAction().equals(PlayerService.PLAYER_SERVICE_STATE_CHANGE)) {
+                    // A station started or stopped, so the mini player has to
+                    // appear or to disappear.
+                    updateMiniPlayerLayout();
+
                     if (PlayerServiceUtil.isPlaying()) {
                         if (meteredConnectionAlertDialog != null) {
                             meteredConnectionAlertDialog.cancel();

@@ -34,6 +34,7 @@ import net.programmierecke.radiodroid2.interfaces.IAdapterRefreshable;
 import net.programmierecke.radiodroid2.station.StationActions;
 import net.programmierecke.radiodroid2.station.StationsFilter;
 import net.programmierecke.radiodroid2.station.SavedStationLoader;
+import net.programmierecke.radiodroid2.utils.ListStateHelper;
 
 import java.lang.reflect.Array;
 import java.util.ArrayList;
@@ -51,6 +52,7 @@ public class FragmentStarred extends Fragment implements IAdapterRefreshable, Ob
     private RecyclerView rvStations;
     private SwipeRefreshLayout swipeRefreshLayout;
     private AsyncTask task = null;
+    private ListStateHelper listState;
 
     private FavouriteManager favouriteManager;
 
@@ -67,6 +69,24 @@ public class FragmentStarred extends Fragment implements IAdapterRefreshable, Ob
         if (BuildConfig.DEBUG) AppLog.d(TAG, "stations count:" + favouriteManager.listStations.size());
 
         adapter.updateList(this, favouriteManager.listStations);
+        updateListState();
+    }
+
+    /**
+     * Shows that the list of the favourites is empty, when it is empty.
+     *
+     * <p>An empty list without a word looks like a broken screen, so the user
+     * is told what to do to get a station into the list.</p>
+     */
+    private void updateListState() {
+        if (listState == null) {
+            return;
+        }
+        if (favouriteManager.listStations.isEmpty()) {
+            listState.showEmpty(getString(R.string.favorites_empty));
+        } else {
+            listState.showList();
+        }
     }
 
     @Override
@@ -80,6 +100,7 @@ public class FragmentStarred extends Fragment implements IAdapterRefreshable, Ob
         // Inflate the layout for this fragment
         View view = inflater.inflate(R.layout.fragment_stations, container, false);
         rvStations = view.findViewById(R.id.recyclerViewStations);
+        listState = new ListStateHelper(view);
 
         ItemAdapterStation adapter;
         SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(getContext());

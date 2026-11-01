@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      The states of a list of stations: the spinner while the list is read and
+      the text that says that there is nothing to show.
+    -->
+    <string name="list_loading">Loading the stations...</string>
+
+    <!-- The favourites of the user are empty. -->
+    <string name="favorites_empty">No station is a favourite yet. Open a station and mark it as a favourite, and it shows up here.</string>
+
+    <!-- Nothing has been played yet. -->
+    <string name="history_empty">Nothing has been played yet. The stations that you play show up here.</string>
+</resources>

@@ -108,16 +108,13 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
 
     private void refreshToplevelIcons() {
         findPreference("shareapp_package").setSummary(getPreferenceManager().getSharedPreferences().getString("shareapp_package", ""));
+        findPreference("pref_category_playback").setIcon(Utils.IconicsIcon(getContext(), CommunityMaterial.Icon2.cmd_play));
+        findPreference("pref_category_metadata").setIcon(Utils.IconicsIcon(getContext(), GoogleMaterial.Icon.gmd_music_note));
+        findPreference("pref_category_imports").setIcon(Utils.IconicsIcon(getContext(), GoogleMaterial.Icon.gmd_import_export));
+        findPreference("pref_category_recording_rewind").setIcon(Utils.IconicsIcon(getContext(), CommunityMaterial.Icon2.cmd_record_rec));
+        findPreference("pref_category_android_auto").setIcon(Utils.IconicsIcon(getContext(), CommunityMaterial.Icon.cmd_car));
         findPreference("pref_category_ui").setIcon(Utils.IconicsIcon(getContext(), CommunityMaterial.Icon2.cmd_monitor));
-        findPreference("pref_category_startup").setIcon(Utils.IconicsIcon(getContext(), GoogleMaterial.Icon.gmd_flight_takeoff));
-        findPreference("pref_category_interaction").setIcon(Utils.IconicsIcon(getContext(), CommunityMaterial.Icon.cmd_gesture_tap));
-        findPreference("pref_category_player").setIcon(Utils.IconicsIcon(getContext(), CommunityMaterial.Icon2.cmd_play));
-        findPreference("pref_category_alarm").setIcon(Utils.IconicsIcon(getContext(), CommunityMaterial.Icon.cmd_clock_outline));
-        findPreference("pref_category_connectivity").setIcon(Utils.IconicsIcon(getContext(), GoogleMaterial.Icon.gmd_import_export));
-        findPreference("pref_category_recordings").setIcon(Utils.IconicsIcon(getContext(), CommunityMaterial.Icon2.cmd_record_rec));
-        findPreference("pref_category_mpd").setIcon(Utils.IconicsIcon(getContext(), CommunityMaterial.Icon2.cmd_speaker_wireless));
-        findPreference("pref_category_other").setIcon(Utils.IconicsIcon(getContext(), CommunityMaterial.Icon2.cmd_information_outline));
-        findPreference("pref_category_diagnostics").setIcon(Utils.IconicsIcon(getContext(), CommunityMaterial.Icon2.cmd_ladybug));
+        findPreference("pref_category_advanced").setIcon(Utils.IconicsIcon(getContext(), CommunityMaterial.Icon2.cmd_information_outline));
     }
 
     private void refreshToolbar() {
@@ -146,7 +143,7 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
             SearchConfiguration config = searchPreference.getSearchConfiguration();
             config.setActivity((AppCompatActivity) getActivity());
             config.index(R.xml.preferences);
-        } else if (s.equals("pref_category_player")) {
+        } else if (s.equals("pref_category_playback")) {
             // The in-app equalizer talks to the equalizer of the platform
             // directly, so it works even on the devices that ship no system
             // audio effect panel.
@@ -181,88 +178,9 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
                     }
                 });
             }
-        } else if (s.equals("pref_category_backup")) {
-            findPreference("settings_webdav_test").setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
-                @Override
-                public boolean onPreferenceClick(Preference preference) {
-                    runWebDavTask(new WebDavTask() {
-                        @Override
-                        public String run(WebDavBackupManager manager) throws WebDavException {
-                            manager.checkConnection();
-                            return getString(R.string.settings_webdav_test_ok);
-                        }
-                    });
-                    return true;
-                }
-            });
-
-            findPreference("settings_webdav_backup_now").setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
-                @Override
-                public boolean onPreferenceClick(Preference preference) {
-                    runWebDavTask(new WebDavTask() {
-                        @Override
-                        public String run(WebDavBackupManager manager) throws WebDavException {
-                            RadioDroidApp app = (RadioDroidApp) requireActivity().getApplication();
-                            int stations = manager.backupFavorites(app.getFavouriteManager());
-                            manager.backupSettings();
-                            return getString(R.string.settings_webdav_backup_ok)
-                                    + " (" + stations + ")";
-                        }
-                    });
-                    return true;
-                }
-            });
-
-            findPreference("settings_webdav_restore_now").setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
-                @Override
-                public boolean onPreferenceClick(Preference preference) {
-                    runWebDavTask(new WebDavTask() {
-                        @Override
-                        public String run(WebDavBackupManager manager) throws WebDavException {
-                            RadioDroidApp app = (RadioDroidApp) requireActivity().getApplication();
-                            int stations = manager.restoreFavorites(app.getFavouriteManager());
-                            return getString(R.string.settings_webdav_restore_ok, stations);
-                        }
-                    });
-                    return true;
-                }
-            });
-        } else if (s.equals("pref_category_lastfm")) {
+        } else if (s.equals("pref_category_metadata")) {
             setupLastFmPreferences();
-        } else if (s.equals("pref_category_connectivity")) {
-            //final ListPreference servers = (ListPreference) findPreference("radiobrowser_server");
-            //updateDnsList(servers);
 
-            findPreference("settings_proxy").setOnPreferenceClickListener(new OnPreferenceClickListener() {
-                @Override
-                public boolean onPreferenceClick(Preference preference) {
-                    ProxySettingsDialog proxySettingsDialog = new ProxySettingsDialog();
-                    proxySettingsDialog.setCancelable(true);
-                    proxySettingsDialog.show(getFragmentManager(), "");
-                    return false;
-                }
-            });
-
-            // Hide Radio Browser server check preference on API <= 24
-            if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.N) {
-                findPreference("settings_check_radio_browser_server").setVisible(false);
-            }
-
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.JELLY_BEAN) {
-                findPreference("settings_retry_timeout").setVisible(false);
-                findPreference("settings_retry_delay").setVisible(false);
-                findPreference("settings_retry_max_delay").setVisible(false);
-            }
-        } else if (s.equals("pref_category_mpd")) {
-            findPreference("mpd_servers_viewer").setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
-                @Override
-                public boolean onPreferenceClick(Preference preference) {
-                    RadioDroidApp radioDroidApp = (RadioDroidApp) requireActivity().getApplication();
-                    Utils.showMpdServersDialog(radioDroidApp, requireActivity().getSupportFragmentManager(), null);
-                    return false;
-                }
-            });
-        } else if (s.equals("pref_category_other")) {
             // The key of the Last.fm API is free, but it belongs to an
             // application and not to the user, so RadioDroid cannot ship one.
             // The page that creates it is one tap away.
@@ -309,7 +227,84 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
             if (providerPriority != null) {
                 providerPriority.setSummary(R.string.settings_metadata_provider_priority_desc);
             }
+        } else if (s.equals("pref_category_imports")) {
+            findPreference("settings_webdav_test").setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
+                @Override
+                public boolean onPreferenceClick(Preference preference) {
+                    runWebDavTask(new WebDavTask() {
+                        @Override
+                        public String run(WebDavBackupManager manager) throws WebDavException {
+                            manager.checkConnection();
+                            return getString(R.string.settings_webdav_test_ok);
+                        }
+                    });
+                    return true;
+                }
+            });
 
+            findPreference("settings_webdav_backup_now").setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
+                @Override
+                public boolean onPreferenceClick(Preference preference) {
+                    runWebDavTask(new WebDavTask() {
+                        @Override
+                        public String run(WebDavBackupManager manager) throws WebDavException {
+                            RadioDroidApp app = (RadioDroidApp) requireActivity().getApplication();
+                            int stations = manager.backupFavorites(app.getFavouriteManager());
+                            manager.backupSettings();
+                            return getString(R.string.settings_webdav_backup_ok)
+                                    + " (" + stations + ")";
+                        }
+                    });
+                    return true;
+                }
+            });
+
+            findPreference("settings_webdav_restore_now").setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
+                @Override
+                public boolean onPreferenceClick(Preference preference) {
+                    runWebDavTask(new WebDavTask() {
+                        @Override
+                        public String run(WebDavBackupManager manager) throws WebDavException {
+                            RadioDroidApp app = (RadioDroidApp) requireActivity().getApplication();
+                            int stations = manager.restoreFavorites(app.getFavouriteManager());
+                            return getString(R.string.settings_webdav_restore_ok, stations);
+                        }
+                    });
+                    return true;
+                }
+            });
+
+            findPreference("mpd_servers_viewer").setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
+                @Override
+                public boolean onPreferenceClick(Preference preference) {
+                    RadioDroidApp radioDroidApp = (RadioDroidApp) requireActivity().getApplication();
+                    Utils.showMpdServersDialog(radioDroidApp, requireActivity().getSupportFragmentManager(), null);
+                    return false;
+                }
+            });
+        } else if (s.equals("pref_category_android_auto")) {
+            // The car browses the stations through the phone, so the proxy of
+            // the phone is also the proxy of the car.
+            findPreference("settings_proxy").setOnPreferenceClickListener(new OnPreferenceClickListener() {
+                @Override
+                public boolean onPreferenceClick(Preference preference) {
+                    ProxySettingsDialog proxySettingsDialog = new ProxySettingsDialog();
+                    proxySettingsDialog.setCancelable(true);
+                    proxySettingsDialog.show(getFragmentManager(), "");
+                    return false;
+                }
+            });
+
+            // Hide Radio Browser server check preference on API <= 24
+            if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.N) {
+                findPreference("settings_check_radio_browser_server").setVisible(false);
+            }
+        } else if (s.equals("pref_category_ui")) {
+          if (isRunningOnTV()) {
+              // findPreference("theme_name").setVisible(false);
+              findPreference("bottom_navigation").setVisible(false);
+          }
+        } else if (s.equals("pref_category_advanced")) {
             findPreference("show_statistics").setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
                 @Override
                 public boolean onPreferenceClick(Preference preference) {
@@ -348,14 +343,16 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
                     updatePreference.setVisible(false);
                 }
             }
-        } else if (s.equals("pref_category_ui")) {
-          if (isRunningOnTV()) {
-              // findPreference("theme_name").setVisible(false);
-              findPreference("bottom_navigation").setVisible(false);
-          }
-        } else if (s.equals("pref_category_diagnostics")) {
+
             setupDiagnosticsPreferences();
+
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.JELLY_BEAN) {
+                findPreference("settings_retry_timeout").setVisible(false);
+                findPreference("settings_retry_delay").setVisible(false);
+                findPreference("settings_retry_max_delay").setVisible(false);
+            }
         }
+
 
         Preference batPref = getPreferenceScreen().findPreference(getString(R.string.key_ignore_battery_optimization));
         if (batPref != null) {

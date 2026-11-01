@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/station_foreground"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -11,11 +12,17 @@
             android:id="@+id/layoutMain"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minHeight="90dp">
+            android:minHeight="@dimen/regular_style_item_minimum_height"
+            android:orientation="horizontal">
 
+        <!--
+          The picture of the station. The container is as wide as the picture
+          and the space around it, so that the text of the row always starts
+          at the same place.
+        -->
         <FrameLayout
                 android:id="@+id/frameLayout"
-                android:layout_width="90dp"
+                android:layout_width="@dimen/regular_style_icon_container_width"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
                 android:background="@android:color/transparent"
@@ -23,24 +30,21 @@
 
             <ImageView
                     android:id="@+id/imageViewIcon"
-                    android:layout_width="70dp"
-                    android:layout_height="70dp"
+                    android:layout_width="@dimen/regular_style_icon_width"
+                    android:layout_height="@dimen/regular_style_icon_height"
                     android:layout_gravity="center|start"
-                    android:layout_marginEnd="20dp"
-                    android:layout_marginLeft="5dp"
-                    android:layout_marginRight="20dp"
-                    android:layout_marginStart="5dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginLeft="8dp"
                     android:contentDescription="@null"
                     android:scaleType="fitCenter" />
 
             <ImageView
                 android:id="@+id/transparentCircle"
-                android:layout_width="70dp"
-                android:layout_height="70dp"
-                android:layout_marginStart="5dp"
-                android:layout_marginLeft="5dp"
-                android:layout_marginEnd="20dp"
-                android:layout_marginRight="20dp"
+                android:layout_width="@dimen/regular_style_icon_width"
+                android:layout_height="@dimen/regular_style_icon_height"
+                android:layout_gravity="center|start"
+                android:layout_marginStart="8dp"
+                android:layout_marginLeft="8dp"
                 android:contentDescription="@null"
                 android:visibility="gone"
                 app:srcCompat="@drawable/ic_transparent_circle"
@@ -48,22 +52,26 @@
 
             <ImageView
                 android:id="@+id/trendStatusIcon"
-                android:layout_width="30dp"
-                android:layout_height="30dp"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
                 android:layout_gravity="top|start"
                 android:scaleType="fitCenter"
                 app:srcCompat="@drawable/ic_trending_flat_black_24dp" />
 
             <ImageView
                     android:id="@+id/starredStatusIcon"
-                    android:layout_width="30dp"
-                    android:layout_height="30dp"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
                     android:layout_gravity="top|end"
                     android:scaleType="fitCenter"
                     app:srcCompat="@drawable/ic_star_transparent_with_border_24dp" />
 
         </FrameLayout>
 
+        <!--
+          The name of the station is the strongest line of the row, the line
+          below it describes the station and the last line holds its tags.
+        -->
         <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -82,7 +90,8 @@
                     android:ellipsize="end"
                     android:lines="1"
                     android:scrollbars="none"
-                    android:textAppearance="@style/TextAppearance.AppCompat.Body2" />
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
 
             <TextView
                     android:id="@+id/textViewShortDescription"
@@ -92,7 +101,8 @@
                     android:ellipsize="end"
                     android:lines="1"
                     android:scrollbars="none"
-                    android:textAppearance="@style/TextAppearance.AppCompat.Body1" />
+                    android:textColor="?attr/secondaryTextColor"
+                    android:textSize="13sp" />
 
             <TextView
                     android:id="@+id/textViewTags"
@@ -102,19 +112,21 @@
                     android:lines="1"
                     android:scrollbars="none"
                     android:textColor="?attr/secondaryTextColor"
-                    android:textAppearance="@style/TextAppearance.AppCompat.Body1" />
+                    android:textSize="12sp" />
 
         </LinearLayout>
 
+        <!--
+          The button is 48 dp wide, so that it can be hit with a finger.
+        -->
         <ImageButton
                 android:id="@+id/buttonMore"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:layout_gravity="center"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_gravity="center_vertical"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/image_button_more"
-                android:minWidth="50dp"
-                android:padding="5dp"
+                android:padding="12dp"
                 app:tint="?attr/iconsInItemBackgroundColor"
                 app:srcCompat="@drawable/ic_expand_more_white_24dp" />
     </LinearLayout>

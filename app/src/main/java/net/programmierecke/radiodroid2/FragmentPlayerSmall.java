@@ -41,13 +41,33 @@ public class FragmentPlayerSmall extends Fragment {
         void onToggle();
     }
 
+    /**
+     * Reports the height that the row of the mini player needs.
+     *
+     * <p>The row grows with the font of the system, and the bottom sheet shows
+     * the row only as far as the peek height of the sheet reaches. The
+     * activity owns the sheet, so the row hands its height over to it.</p>
+     */
+    public interface HeightListener {
+        void onMiniPlayerHeightChanged(int heightPx);
+    }
+
     private MPDClient mpdClient;
 
     private BroadcastReceiver updateUIReceiver;
 
     private Callback callback;
 
+    private HeightListener heightListener;
+
     private Role role = Role.PLAYER;
+
+    /**
+     * The height of the row, in pixels. It is the height that the row needs,
+     * not the height that the sheet shows: the sheet is only as high as the
+     * part of the row that is visible.
+     */
+    private int rowHeightPx = 0;
 
     private TextView textViewStationName;
     private TextView textViewLiveInfo;
@@ -74,6 +94,11 @@ public class FragmentPlayerSmall extends Fragment {
         // up at the top of the screen. The system bars are kept off it - but
         // only when it really is the header. See applyMiniPlayerInsets().
         applyMiniPlayerInsets(view);
+
+        // The row grows with the font of the system. The sheet has to know how
+        // high the row is, otherwise the row is cut off at the bottom.
+        view.addOnLayoutChangeListener((v, left, top, right, bottom,
+                oldLeft, oldTop, oldRight, oldBottom) -> reportRowHeight());
 
         RadioDroidApp radioDroidApp = (RadioDroidApp) requireActivity().getApplication();
         mpdClient = radioDroidApp.getMpdClient();
@@ -196,6 +221,35 @@ public class FragmentPlayerSmall extends Fragment {
         this.callback = callback;
     }
 
+    public void setHeightListener(HeightListener heightListener) {
+        this.heightListener = heightListener;
+        reportRowHeight();
+    }
+
+    /**
+     * Tells the activity how high the row of the mini player is.
+     *
+     * <p>Only the collapsed row is measured. The row of the header of the full
+     * player has the height of the status bar as its padding, and that height
+     * is of no use for the collapsed sheet.</p>
+     */
+    private void reportRowHeight() {
+        if (role != Role.PLAYER || heightListener == null) {
+            return;
+        }
+
+        View view = getView();
+        if (view == null) {
+            return;
+        }
+
+        int height = view.getHeight();
+        if (height > 0 && height != rowHeightPx) {
+            rowHeightPx = height;
+            heightListener.onMiniPlayerHeightChanged(height);
+        }
+    }
+
     public void setRole(Role role) {
         this.role = role;
         // The padding of the mini player depends on the role: the collapsed
@@ -203,6 +257,13 @@ public class FragmentPlayerSmall extends Fragment {
         // The row has to be padded again whenever the role changes.
         if (getView() != null) {
             applyMiniPlayerInsets(getView());
+        }
+        // The padding of the header makes the row higher, so the height of
+        // the collapsed row has to be measured again when the row becomes the
+        // collapsed row again.
+        View view = getView();
+        if (view != null) {
+            view.post(this::reportRowHeight);
         }
         fullUpdate();
     }
@@ -358,6 +419,20 @@ public class FragmentPlayerSmall extends Fragment {
         }
 
         textViewLiveInfoBig.setText(stationName);
+
+        // The row is one thing for the screen reader: which station it is,
+        // what the station plays and the fact that a tap opens the full
+        // player.
+        View rootView = getView();
+        if (rootView != null) {
+            if (TextUtils.isEmpty(songText)) {
+                rootView.setContentDescription(getString(
+                        R.string.mini_player_content_description_station, stationName));
+            } else {
+                rootView.setContentDescription(getString(
+                        R.string.mini_player_content_description_with_song, stationName, songText));
+            }
+        }
 
         if (!Utils.shouldLoadIcons(getContext())) {
             imageViewIcon.setVisibility(View.GONE);

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      The row of the mini player is one thing for the screen reader: which
+      station it is, what the station plays and the fact that a tap opens the
+      full player.
+    -->
+    <string name="mini_player_content_description_station">%1$s. Open the player.</string>
+    <string name="mini_player_content_description_with_song">%1$s. %2$s. Open the player.</string>
+
+    <!--
+      The state of the stream, shown under the name of the song. The user has
+      to see that the app is opening the stream, otherwise a silent screen
+      looks broken.
+    -->
+    <string name="player_status_playing">Playing</string>
+    <string name="player_status_buffering">Buffering…</string>
+    <string name="player_status_paused">Paused</string>
+</resources>

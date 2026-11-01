@@ -1,9 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+      The density of the rows of a list of stations. The "comfortable" density
+      shows the picture of the station and the line that describes it, the
+      "compact" density only shows the picture and the name. The numbers are
+      used by the layout of the row and by the adapter, so that the two
+      cannot disagree.
+    -->
     <dimen name="compact_style_icon_height">40dp</dimen>
     <dimen name="compact_style_icon_width">40dp</dimen>
-    <dimen name="compact_style_icon_container_width">50dp</dimen>
-    <dimen name="compact_style_item_minimum_height">60dp</dimen>
-    <dimen name="regular_style_icon_container_width">90dp</dimen>
+    <dimen name="compact_style_icon_container_width">56dp</dimen>
+    <dimen name="compact_style_item_minimum_height">56dp</dimen>
+    <dimen name="regular_style_icon_width">56dp</dimen>
+    <dimen name="regular_style_icon_height">56dp</dimen>
+    <dimen name="regular_style_icon_container_width">72dp</dimen>
+    <dimen name="regular_style_item_minimum_height">72dp</dimen>
     <dimen name="equalizer_padding">16dp</dimen>
+
+    <!--
+      The height of the row of the mini player. The one number is used by the
+      sheet, by the layout of the row and by the room that the content leaves
+      for the row, so that the three cannot disagree.
+    -->
+    <dimen name="mini_player_height">56dp</dimen>
+    <!-- The size of the picture of the station in the row of the mini player. -->
+    <dimen name="mini_player_artwork_size">44dp</dimen>
 </resources>

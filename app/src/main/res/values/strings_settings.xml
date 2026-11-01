@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      The titles of the seven sections of the settings. The sections follow
+      the way the user thinks about the app: what plays, what the app knows
+      about the song, where the stations come from, what is recorded, what
+      the car sees, how the app looks and everything else.
+    -->
+    <string name="settings_playback">Playback</string>
+    <string name="settings_metadata">Metadata</string>
+    <string name="settings_imports_stations">Imports &amp; Stations</string>
+    <string name="settings_recording_rewind">Recording &amp; Rewind</string>
+    <string name="settings_android_auto">Android Auto</string>
+    <string name="settings_advanced">Advanced</string>
+</resources>

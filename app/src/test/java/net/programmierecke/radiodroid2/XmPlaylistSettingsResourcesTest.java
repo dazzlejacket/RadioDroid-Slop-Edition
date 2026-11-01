@@ -23,8 +23,8 @@ import org.junit.jupiter.api.Test;
  * used: the app does not belong to it, and the name is not needed to find
  * the service.</p>
  *
- * <p>The setting stands in the group "Other" and not in a group of its own, so
- * that the settings of the app are not full of groups that hold a single
+ * <p>The setting stands in the group "Metadata" and not in a group of its own,
+ * so that the settings of the app are not full of groups that hold a single
  * switch.</p>
  */
 class XmPlaylistSettingsResourcesTest {
@@ -33,21 +33,21 @@ class XmPlaylistSettingsResourcesTest {
     private static final String KEY = "xmplaylist_enabled";
 
     /** The group of the settings in which the setting stands. */
-    private static final String GROUP = "pref_category_other";
+    private static final String GROUP = "pref_category_metadata";
 
     @Test
-    @DisplayName("The setting of the lookup stands in the group Other")
-    void theSettingStandsInTheGroupOther() {
+    @DisplayName("The setting of the lookup stands in the group Metadata")
+    void theSettingStandsInTheGroupMetadata() {
         final String content = read(preferencesFile());
         final int group = content.indexOf("android:key=\"" + GROUP + "\"");
-        assertTrue(group > 0, "the group Other was not found in the settings");
+        assertTrue(group > 0, "the group Metadata was not found in the settings");
 
         final int end = content.indexOf("</PreferenceScreen>", group);
         final String inside = content.substring(group, end < 0 ? content.length() : end);
 
         assertTrue(inside.contains("android:key=\"" + KEY + "\""),
                 "The setting of the lookup of the track does not stand in the group "
-                        + "Other. It is hard to find a setting that has a group of "
+                        + "Metadata. It is hard to find a setting that has a group of "
                         + "its own with a single switch in it.");
     }
 

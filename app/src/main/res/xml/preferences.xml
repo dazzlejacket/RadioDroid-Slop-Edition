@@ -1,4 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    The settings of RadioDroid, in seven sections.
+
+    The sections are the way the user thinks about the app: what plays, what
+    the app knows about the song, where the stations come from, what is
+    recorded, what the car sees, how the app looks and everything else.
+
+    Every key of every setting is the same as it was before. The keys are
+    stored in the preferences of the user, so a new key would reset a
+    setting, and a renamed key would do the same. Only the order and the
+    grouping of the settings changed.
+-->
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     android:title="@string/nav_item_settings"
     android:key="pref_toplevel"
@@ -6,41 +18,54 @@
 
     <com.bytehamster.lib.preferencesearch.SearchPreference android:key="searchPreference" />
 
-  <PreferenceScreen android:title="@string/settings_appearance"
+    <!--
+      What plays: how the stream is opened, what happens when the phone
+      rings, what the app does when it starts and when the alarm rings.
+    -->
+    <PreferenceScreen android:title="@string/settings_playback"
         search:ignore="true"
-        android:key="pref_category_ui">
+        android:key="pref_category_playback">
 
-        <androidx.preference.ListPreference
-            android:defaultValue="system"
-            android:entries="@array/theme_entries"
-            android:entryValues="@array/theme_values"
-            android:key="theme_name"
-            android:title="@string/settings_theme_selection_title"
-            search:summary=""
-            android:summary="%s"/>
+        <CheckBoxPreference
+            android:disableDependentsState="true"
+            android:key="play_external"
+            android:summaryOff="@string/settings_play_external_desc_off"
+            android:summaryOn="@string/settings_play_external_desc_on"
+            android:title="@string/settings_play_external" />
 
         <CheckBoxPreference
             android:defaultValue="false"
-            android:key="circular_icons"
-            android:title="@string/settings_circular_icons" />
-
-        <CheckBoxPreference
-            android:defaultValue="false"
-            android:key="compact_style"
-            android:summaryOff="@string/settings_compact_style_desc_off"
-            android:summaryOn="@string/settings_compact_style_desc_on"
-            android:title="@string/settings_compact_style" />
+            android:key="warn_no_wifi"
+            android:summaryOff="@string/settings_warn_no_wifi_off"
+            android:summaryOn="@string/settings_warn_no_wifi_on"
+            android:title="@string/settings_warn_no_wifi" />
 
         <CheckBoxPreference
             android:defaultValue="true"
-            android:key="bottom_navigation"
-            android:title="@string/settings_bottom_navigation" />
+            android:key="pause_when_noisy"
+            android:title="@string/settings_pause_when_noisy" />
 
-    </PreferenceScreen>
+        <CheckBoxPreference
+            android:defaultValue="false"
+            android:key="auto_resume_on_wired_headset_connection"
+            android:summaryOff="@string/settings_auto_resume_do_not_resume"
+            android:summaryOn="@string/settings_auto_resume_on_wired_headset_connected_on"
+            android:title="@string/settings_auto_resume_on_wired_headset_connected" />
 
-    <PreferenceScreen android:title="@string/settings_startup_behaviour"
-        search:ignore="true"
-        android:key="pref_category_startup">
+        <CheckBoxPreference
+            android:defaultValue="false"
+            android:key="auto_resume_on_bluetooth_a2dp_connection"
+            android:summaryOff="@string/settings_auto_resume_do_not_resume"
+            android:summaryOn="@string/settings_auto_resume_on_bluetooth_a2dp_connected_on"
+            android:title="@string/settings_auto_resume_on_bluetooth_a2dp_connected" />
+
+        <Preference
+            android:key="equalizer"
+            android:title="@string/settings_equalizer" />
+
+        <Preference
+            android:key="equalizer_system"
+            android:title="@string/settings_equalizer_system" />
 
         <androidx.preference.ListPreference
             android:defaultValue="@string/startup_show_history"
@@ -76,134 +101,37 @@
             search:summary=""
             android:title="@string/settings_auto_off_sleep_timer" />
 
-    </PreferenceScreen>
-
-    <PreferenceScreen android:title="@string/settings_interaction"
-        search:ignore="true"
-        android:key="pref_category_interaction">
-
-        <CheckBoxPreference
-            android:defaultValue="true"
-            android:key="load_icons"
-            android:summaryOff="@string/settings_load_icons_off"
-            android:summaryOn="@string/settings_load_icons_on"
-            android:title="@string/settings_load_icons" />
-
-        <CheckBoxPreference
-            android:defaultValue="true"
-            android:dependency="load_icons"
-            android:key="icon_click_toggles_favorite"
-            android:summaryOff="@string/settings_icon_click_toggles_favorite_off"
-            android:summaryOn="@string/settings_icon_click_toggles_favorite_on"
-            android:title="@string/settings_icon_click_toggles_favorite" />
-
-        <!--
-            A station must never become a favourite of the user without the
-            user asking for it. The key is a new one, so that the value that
-            the old default wrote into the preferences of an installation is
-            not read any more.
-        -->
-        <CheckBoxPreference
-            android:defaultValue="false"
-            android:key="auto_favourite_station"
-            android:summaryOff="@string/settings_auto_favorite_off"
-            android:summaryOn="@string/settings_auto_favorite_on"
-            android:title="@string/settings_auto_favorite" />
-
-        <CheckBoxPreference
-            android:defaultValue="false"
-            android:key="show_broken"
-            android:summaryOff="@string/settings_show_broken_off"
-            android:summaryOn="@string/settings_show_broken_on"
-            android:title="@string/settings_show_broken" />
-
-        <CheckBoxPreference
-            android:defaultValue="true"
-            android:key="click_trend_icon_visible"
-            android:summaryOff="@string/settings_click_trend_icon_visible_off"
-            android:summaryOn="@string/settings_click_trend_icon_visible_on"
-            android:title="@string/settings_click_trend_icon_visible" />
-
-        <CheckBoxPreference
-            android:defaultValue="false"
-            android:key="single_use_tags"
-            android:summaryOff="@string/settings_single_use_tags_desc_off"
-            android:summaryOn="@string/settings_single_use_tags_desc_on"
-            android:title="@string/settings_single_use_tags" />
-
-    </PreferenceScreen>
-
-    <PreferenceScreen android:title="@string/settings_play"
-        search:ignore="true"
-        android:key="pref_category_player">
-
         <CheckBoxPreference
             android:disableDependentsState="true"
-            android:key="play_external"
-            android:summaryOff="@string/settings_play_external_desc_off"
-            android:summaryOn="@string/settings_play_external_desc_on"
-            android:title="@string/settings_play_external" />
-
-        <CheckBoxPreference
-            android:defaultValue="false"
-            android:key="warn_no_wifi"
-            android:summaryOff="@string/settings_warn_no_wifi_off"
-            android:summaryOn="@string/settings_warn_no_wifi_on"
-            android:title="@string/settings_warn_no_wifi" />
-
-        <CheckBoxPreference
-            android:defaultValue="true"
-            android:key="pause_when_noisy"
-            android:title="@string/settings_pause_when_noisy" />
-
-        <CheckBoxPreference
-            android:defaultValue="false"
-            android:key="auto_resume_on_wired_headset_connection"
-            android:summaryOff="@string/settings_auto_resume_do_not_resume"
-            android:summaryOn="@string/settings_auto_resume_on_wired_headset_connected_on"
-            android:title="@string/settings_auto_resume_on_wired_headset_connected" />
-
-        <CheckBoxPreference
-            android:defaultValue="false"
-            android:key="auto_resume_on_bluetooth_a2dp_connection"
-            android:summaryOff="@string/settings_auto_resume_do_not_resume"
-            android:summaryOn="@string/settings_auto_resume_on_bluetooth_a2dp_connected_on"
-            android:title="@string/settings_auto_resume_on_bluetooth_a2dp_connected" />
-
-        <CheckBoxPreference
-            android:defaultValue="true"
-            android:disableDependentsState="false"
-            android:key="enable_rewind"
-            android:summaryOff="@string/settings_enable_rewind_off"
-            android:summaryOn="@string/settings_enable_rewind_on"
-            android:title="@string/settings_enable_rewind" />
-
-        <CheckBoxPreference
-            android:defaultValue="false"
-            android:dependency="enable_rewind"
-            android:key="show_rewind_in_mini_player"
-            android:summaryOff="@string/settings_rewind_in_mini_player_off"
-            android:summaryOn="@string/settings_rewind_in_mini_player_on"
-            android:title="@string/settings_rewind_in_mini_player" />
+            android:key="alarm_external"
+            android:summaryOff="@string/settings_alarm_external_desc_off"
+            android:summaryOn="@string/settings_alarm_external_desc_on"
+            android:title="@string/settings_alarm_external" />
 
         <Preference
-            android:key="equalizer"
-            android:title="@string/settings_equalizer" />
+            android:enabled="false"
+            android:key="shareapp_package"
+            android:title="@string/settings_alarm_audio_player" />
 
-        <Preference
-            android:key="equalizer_system"
-            android:title="@string/settings_equalizer_system" />
+        <androidx.preference.ListPreference
+            android:defaultValue="10"
+            android:dependency="alarm_external"
+            android:entries="@array/timeout_minutes"
+            android:entryValues="@array/timeout_minutes_values"
+            android:key="alarm_timeout"
+            android:summary="@string/settings_alarm_sleep_timer_desc"
+            search:summary=""
+            android:title="@string/settings_alarm_sleep_timer" />
 
-        <androidx.preference.EditTextPreference
-            android:defaultValue="@string/settings_metadata_separators_default"
-            android:key="settings_metadata_separators"
-            android:summary="@string/settings_metadata_separators_desc"
-            android:title="@string/settings_metadata_separators" />
     </PreferenceScreen>
 
-    <PreferenceScreen android:title="@string/settings_lyrics"
+    <!--
+      What the app knows about the song that plays: the words of the song,
+      the name of the artist and the service that looked the name up.
+    -->
+    <PreferenceScreen android:title="@string/settings_metadata"
         search:ignore="true"
-        android:key="pref_category_lyrics">
+        android:key="pref_category_metadata">
 
         <CheckBoxPreference
             android:defaultValue="false"
@@ -219,11 +147,12 @@
             android:summary="%s"
             search:summary=""
             android:title="@string/settings_lyrics_provider" />
-    </PreferenceScreen>
 
-    <PreferenceScreen android:title="@string/settings_lastfm"
-        search:ignore="true"
-        android:key="pref_category_lastfm">
+        <androidx.preference.EditTextPreference
+            android:defaultValue="@string/settings_metadata_separators_default"
+            android:key="settings_metadata_separators"
+            android:summary="@string/settings_metadata_separators_desc"
+            android:title="@string/settings_metadata_separators" />
 
         <CheckBoxPreference
             android:defaultValue="false"
@@ -253,18 +182,121 @@
 
         <androidx.preference.EditTextPreference
             android:key="last_fm_api_key"
-            android:summary="@string/settings_lastfm_scrobble_api_key_summary"
-            android:title="@string/settings_lastfm_scrobble_api_key" />
+            android:title="@string/settings_lastfm_scrobble_api_key"
+            android:summary="@string/settings_lastfm_scrobble_api_key_summary" />
+
+        <!--
+          The key of the Last.fm API belongs to an application and not to the
+          user, so RadioDroid cannot ship one. The page that creates it is one
+          tap away.
+        -->
+        <Preference
+            android:key="lastfm_api_key_help"
+            android:summary="@string/settings_lastfm_api_key_help_summary"
+            android:title="@string/settings_lastfm_api_key_help" />
 
         <androidx.preference.EditTextPreference
             android:key="lastfm_api_secret"
-            android:summary="@string/settings_lastfm_api_secret_summary"
-            android:title="@string/settings_lastfm_api_secret" />
+            android:title="@string/settings_lastfm_api_secret"
+            android:summary="@string/settings_lastfm_api_secret_summary" />
+
+        <androidx.preference.SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="xmplaylist_enabled"
+            android:summary="@string/settings_xmplaylist_enabled_summary"
+            android:title="@string/settings_xmplaylist_enabled" />
+
+        <!-- The second service of the name of the track. The key of that
+             service belongs to the user, so the app has no key of its own and
+             asks the service only when the user has entered one. -->
+        <androidx.preference.SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="stellartuner_enabled"
+            android:summary="@string/settings_stellartuner_enabled_summary"
+            android:title="@string/settings_stellartuner_enabled" />
+
+        <androidx.preference.EditTextPreference
+            android:key="stellartuner_api_key"
+            android:title="@string/settings_stellartuner_api_key"
+            android:summary="@string/settings_stellartuner_api_key_desc" />
+
+        <!-- The page of the service, where the key is got and where the terms
+             of the service stand. The terms ask for a link to the service. -->
+        <Preference
+            android:key="stellartuner_api_key_help"
+            android:summary="@string/settings_stellartuner_link_desc"
+            android:title="@string/settings_stellartuner_link" />
+
+        <androidx.preference.ListPreference
+            android:key="metadata_discovery_mode"
+            android:defaultValue="automatic"
+            android:entries="@array/metadata_discovery_modes"
+            android:entryValues="@array/metadata_discovery_values"
+            android:title="@string/metadata_discovery_title"
+            android:summary="@string/metadata_discovery_summary" />
+
+        <androidx.preference.EditTextPreference
+            android:key="metadata_discovery_manual_id"
+            android:title="@string/metadata_discovery_manual_title"
+            android:summary="@string/metadata_discovery_manual_summary" />
+
+        <androidx.preference.ListPreference
+            android:defaultValue="xmplaylist"
+            android:entries="@array/settings_metadata_provider_entries"
+            android:entryValues="@array/settings_metadata_provider_values"
+            android:key="metadata_provider_priority"
+            android:summary="@string/settings_metadata_provider_priority_desc"
+            android:title="@string/settings_metadata_provider_priority" />
+
     </PreferenceScreen>
 
-    <PreferenceScreen android:title="@string/settings_webdav"
+    <!--
+      Where the stations come from and what is shown of them: the pictures,
+      the lists of the radio browser and the backup of the favourites.
+    -->
+    <PreferenceScreen android:title="@string/settings_imports_stations"
         search:ignore="true"
-        android:key="pref_category_backup">
+        android:key="pref_category_imports">
+
+        <CheckBoxPreference
+            android:defaultValue="true"
+            android:key="load_icons"
+            android:summaryOff="@string/settings_load_icons_off"
+            android:summaryOn="@string/settings_load_icons_on"
+            android:title="@string/settings_load_icons" />
+
+        <CheckBoxPreference
+            android:defaultValue="true"
+            android:dependency="load_icons"
+            android:key="icon_click_toggles_favorite"
+            android:summaryOff="@string/settings_icon_click_toggles_favorite_off"
+            android:summaryOn="@string/settings_icon_click_toggles_favorite_on"
+            android:title="@string/settings_icon_click_toggles_favorite" />
+
+        <CheckBoxPreference
+            android:defaultValue="false"
+            android:key="show_broken"
+            android:summaryOff="@string/settings_show_broken_off"
+            android:summaryOn="@string/settings_show_broken_on"
+            android:title="@string/settings_show_broken" />
+
+        <CheckBoxPreference
+            android:defaultValue="true"
+            android:key="click_trend_icon_visible"
+            android:summaryOff="@string/settings_click_trend_icon_visible_off"
+            android:summaryOn="@string/settings_click_trend_icon_visible_on"
+            android:title="@string/settings_click_trend_icon_visible" />
+
+        <CheckBoxPreference
+            android:defaultValue="false"
+            android:key="single_use_tags"
+            android:summaryOff="@string/settings_single_use_tags_desc_off"
+            android:summaryOn="@string/settings_single_use_tags_desc_on"
+            android:title="@string/settings_single_use_tags" />
+
+        <Preference
+            android:key="mpd_servers_viewer"
+            android:title="@string/settings_view_mpd_servers" />
 
         <CheckBoxPreference
             android:defaultValue="false"
@@ -314,39 +346,16 @@
             android:dependency="settings_webdav_enabled"
             android:key="settings_webdav_restore_now"
             android:title="@string/settings_webdav_restore_now" />
-    </PreferenceScreen>
-
-    <PreferenceScreen android:title="@string/settings_alarm"
-        search:ignore="true"
-        android:key="pref_category_alarm">
-
-        <CheckBoxPreference
-            android:disableDependentsState="true"
-            android:key="alarm_external"
-            android:summaryOff="@string/settings_alarm_external_desc_off"
-            android:summaryOn="@string/settings_alarm_external_desc_on"
-            android:title="@string/settings_alarm_external" />
-
-        <Preference
-            android:enabled="false"
-            android:key="shareapp_package"
-            android:title="@string/settings_alarm_audio_player" />
-
-        <androidx.preference.ListPreference
-            android:defaultValue="10"
-            android:dependency="alarm_external"
-            android:entries="@array/timeout_minutes"
-            android:entryValues="@array/timeout_minutes_values"
-            android:key="alarm_timeout"
-            android:summary="@string/settings_alarm_sleep_timer_desc"
-            search:summary=""
-            android:title="@string/settings_alarm_sleep_timer" />
 
     </PreferenceScreen>
 
-    <PreferenceScreen android:title="@string/settings_recordings"
+    <!--
+      What is recorded and how far back the user can go.
+    -->
+    <PreferenceScreen android:title="@string/settings_recording_rewind"
         search:ignore="true"
-        android:key="pref_category_recordings">
+        android:key="pref_category_recording_rewind">
+
         <androidx.preference.ListPreference
             android:defaultValue="@string/settings_record_name_formatting_default"
             android:entries="@array/settings_record_name_formatting_list_display"
@@ -361,20 +370,102 @@
             android:key="settings_prerecord_seconds"
             android:summary="@string/settings_prerecord_seconds_summary"
             android:title="@string/settings_prerecord_seconds" />
+
+        <CheckBoxPreference
+            android:defaultValue="true"
+            android:disableDependentsState="false"
+            android:key="enable_rewind"
+            android:summaryOff="@string/settings_enable_rewind_off"
+            android:summaryOn="@string/settings_enable_rewind_on"
+            android:title="@string/settings_enable_rewind" />
+
+        <CheckBoxPreference
+            android:defaultValue="false"
+            android:dependency="enable_rewind"
+            android:key="show_rewind_in_mini_player"
+            android:summaryOff="@string/settings_rewind_in_mini_player_off"
+            android:summaryOn="@string/settings_rewind_in_mini_player_on"
+            android:title="@string/settings_rewind_in_mini_player" />
+
     </PreferenceScreen>
 
-    <PreferenceScreen android:title="@string/settings_mpd"
+    <!--
+      What the car sees. The car browses the stations through the phone, so it
+      uses the network of the phone and the lists of the radio browser. The
+      favourites of the user are the main list of the car.
+    -->
+    <PreferenceScreen android:title="@string/settings_android_auto"
         search:ignore="true"
-        android:key="pref_category_mpd">
+        android:key="pref_category_android_auto">
+
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="settings_check_radio_browser_server"
+            android:defaultValue="true"
+            android:title="@string/settings_check_radio_browser_server"
+            android:summaryOn="@string/settings_check_radio_browser_server_desc_on"
+            android:summaryOff="@string/settings_check_radio_browser_server_desc_off" />
+
         <Preference
-            android:key="mpd_servers_viewer"
-            android:title="@string/settings_view_mpd_servers" />
+            android:key="settings_proxy"
+            android:title="@string/settings_proxy" />
+
+        <!--
+            A station must never become a favourite of the user without the
+            user asking for it. The key is a new one, so that the value that
+            the old default wrote into the preferences of an installation is
+            not read any more.
+        -->
+        <CheckBoxPreference
+            android:defaultValue="false"
+            android:key="auto_favourite_station"
+            android:summaryOff="@string/settings_auto_favorite_off"
+            android:summaryOn="@string/settings_auto_favorite_on"
+            android:title="@string/settings_auto_favorite" />
+
     </PreferenceScreen>
 
-    <PreferenceScreen
+    <!--
+      How the app looks.
+    -->
+    <PreferenceScreen android:title="@string/settings_appearance"
         search:ignore="true"
-        android:key="pref_category_connectivity"
-        android:title="@string/settings_connectivity">
+        android:key="pref_category_ui">
+
+        <androidx.preference.ListPreference
+            android:defaultValue="system"
+            android:entries="@array/theme_entries"
+            android:entryValues="@array/theme_values"
+            android:key="theme_name"
+            android:title="@string/settings_theme_selection_title"
+            search:summary=""
+            android:summary="%s"/>
+
+        <CheckBoxPreference
+            android:defaultValue="false"
+            android:key="circular_icons"
+            android:title="@string/settings_circular_icons" />
+
+        <CheckBoxPreference
+            android:defaultValue="false"
+            android:key="compact_style"
+            android:summaryOff="@string/settings_compact_style_desc_off"
+            android:summaryOn="@string/settings_compact_style_desc_on"
+            android:title="@string/settings_compact_style" />
+
+        <CheckBoxPreference
+            android:defaultValue="true"
+            android:key="bottom_navigation"
+            android:title="@string/settings_bottom_navigation" />
+
+    </PreferenceScreen>
+
+    <!--
+      Everything that the user rarely needs: the times of the network, the
+      update of the app, the log and the information about the app.
+    -->
+    <PreferenceScreen android:title="@string/settings_advanced"
+        search:ignore="true"
+        android:key="pref_category_advanced">
 
         <net.programmierecke.radiodroid2.views.IntEditTextPreference
             android:defaultValue="5"
@@ -383,6 +474,7 @@
             android:summary="@string/settings_seconds_format"
             search:summary=""
             android:title="@string/settings_connect_timeout" />
+
         <net.programmierecke.radiodroid2.views.IntEditTextPreference
             android:defaultValue="10"
             android:key="stream_read_timeout"
@@ -390,6 +482,7 @@
             android:summary="@string/settings_seconds_format"
             search:summary=""
             android:title="@string/settings_read_timeout" />
+
         <net.programmierecke.radiodroid2.views.IntEditTextPreference
             android:defaultValue="10"
             android:key="settings_retry_timeout"
@@ -397,6 +490,7 @@
             android:summary="@string/settings_seconds_format"
             search:summary=""
             android:title="@string/settings_retry_timeout" />
+
         <net.programmierecke.radiodroid2.views.IntEditTextPreference
             android:defaultValue="1000"
             android:key="settings_retry_delay"
@@ -404,6 +498,7 @@
             android:summary="@string/settings_milliseconds_format"
             search:summary=""
             android:title="@string/settings_retry_delay" />
+
         <net.programmierecke.radiodroid2.views.IntEditTextPreference
             android:defaultValue="30000"
             android:key="settings_retry_max_delay"
@@ -411,6 +506,7 @@
             android:summary="@string/settings_milliseconds_format"
             search:summary=""
             android:title="@string/settings_retry_max_delay" />
+
         <net.programmierecke.radiodroid2.views.IntEditTextPreference
             android:defaultValue="60"
             android:key="settings_resume_within"
@@ -418,83 +514,6 @@
             android:summary="@string/settings_seconds_format"
             search:summary=""
             android:title="@string/settings_resume_timeout" />
-        <SwitchPreferenceCompat
-            android:key="settings_check_radio_browser_server"
-            android:defaultValue="true"
-            android:title="@string/settings_check_radio_browser_server"
-            android:summaryOn="@string/settings_check_radio_browser_server_desc_on"
-            android:summaryOff="@string/settings_check_radio_browser_server_desc_off" />
-        <Preference
-            android:key="settings_proxy"
-            android:title="@string/settings_proxy" />
-    </PreferenceScreen>
-
-    <PreferenceScreen android:title="@string/settings_other"
-        search:ignore="true"
-        android:key="pref_category_other">
-
-        <!--
-            The setting is here, in the settings of the app, so that it can be
-            found. The same switch stands on the screen of the import, where
-            the channels come from. Both of them write into the same
-            preference, so that there is only one decision.
-        -->
-        <androidx.preference.SwitchPreferenceCompat
-            android:defaultValue="true"
-            android:key="xmplaylist_enabled"
-            android:summary="@string/settings_xmplaylist_enabled_summary"
-            android:title="@string/settings_xmplaylist_enabled" />
-
-        <!-- The second service of the name of the track. The key of that
-             service belongs to the user, so the app has no key of its own and
-             asks the service only when the user has entered one. -->
-        <androidx.preference.SwitchPreferenceCompat
-            android:defaultValue="false"
-            android:key="stellartuner_enabled"
-            android:summary="@string/settings_stellartuner_enabled_summary"
-            android:title="@string/settings_stellartuner_enabled" />
-
-        <androidx.preference.EditTextPreference
-            android:key="stellartuner_api_key"
-            android:title="@string/settings_stellartuner_api_key"
-            android:summary="@string/settings_stellartuner_api_key_desc" />
-
-        <!-- The page of the service, where the key is got and where the terms
-             of the service stand. The terms ask for a link to the service. -->
-        <Preference
-            android:key="stellartuner_api_key_help"
-            android:summary="@string/settings_stellartuner_link_desc"
-            android:title="@string/settings_stellartuner_link" />
-
-        <androidx.preference.ListPreference
-            android:key="metadata_discovery_mode"
-            android:defaultValue="automatic"
-            android:entries="@array/metadata_discovery_modes"
-            android:entryValues="@array/metadata_discovery_values"
-            android:title="@string/metadata_discovery_title"
-            android:summary="@string/metadata_discovery_summary" />
-        <androidx.preference.EditTextPreference
-            android:key="metadata_discovery_manual_id"
-            android:title="@string/metadata_discovery_manual_title"
-            android:summary="@string/metadata_discovery_manual_summary" />
-
-        <androidx.preference.ListPreference
-            android:defaultValue="xmplaylist"
-            android:entries="@array/settings_metadata_provider_entries"
-            android:entryValues="@array/settings_metadata_provider_values"
-            android:key="metadata_provider_priority"
-            android:summary="@string/settings_metadata_provider_priority_desc"
-            android:title="@string/settings_metadata_provider_priority" />
-
-        <androidx.preference.EditTextPreference
-            android:key="last_fm_api_key"
-            android:title="@string/settings_lastfm_api_key"
-            android:summary="@string/settings_lastfm_api_key_desc"/>
-
-        <Preference
-            android:key="lastfm_api_key_help"
-            android:summary="@string/settings_lastfm_api_key_help_summary"
-            android:title="@string/settings_lastfm_api_key_help" />
 
         <Preference
             android:defaultValue="false"
@@ -519,12 +538,6 @@
         <Preference
             android:key="show_about"
             android:title="@string/settings_about" />
-
-    </PreferenceScreen>
-
-    <PreferenceScreen android:title="@string/settings_diagnostics"
-        search:ignore="true"
-        android:key="pref_category_diagnostics">
 
         <Preference
             android:key="show_log"

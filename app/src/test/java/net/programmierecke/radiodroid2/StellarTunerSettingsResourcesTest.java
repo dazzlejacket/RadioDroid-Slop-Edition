@@ -24,24 +24,24 @@ class StellarTunerSettingsResourcesTest {
     private static final String KEY_PRIORITY = "metadata_provider_priority";
 
     /** The group of the settings in which the settings stand. */
-    private static final String GROUP = "pref_category_other";
+    private static final String GROUP = "pref_category_metadata";
 
     @Test
-    @DisplayName("The settings of the second service stand in the group Other")
-    void theSettingsStandInTheGroupOther() {
+    @DisplayName("The settings of the second service stand in the group Metadata")
+    void theSettingsStandInTheGroupMetadata() {
         final String content = read(preferencesFile());
         final int group = content.indexOf("android:key=\"" + GROUP + "\"");
-        assertTrue(group > 0, "the group Other was not found in the settings");
+        assertTrue(group > 0, "the group Metadata was not found in the settings");
 
         final int end = content.indexOf("</PreferenceScreen>", group);
         final String inside = content.substring(group, end < 0 ? content.length() : end);
 
         assertTrue(inside.contains("android:key=\"" + KEY_ENABLED + "\""),
-                "The switch of the second service does not stand in the group Other.");
+                "The switch of the second service does not stand in the group Metadata.");
         assertTrue(inside.contains("android:key=\"" + KEY_API + "\""),
-                "The key of the second service does not stand in the group Other.");
+                "The key of the second service does not stand in the group Metadata.");
         assertTrue(inside.contains("android:key=\"" + KEY_PRIORITY + "\""),
-                "The choice of the service does not stand in the group Other.");
+                "The choice of the service does not stand in the group Metadata.");
     }
 
     @Test

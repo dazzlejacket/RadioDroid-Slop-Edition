@@ -12,6 +12,7 @@ import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.content.pm.ShortcutInfo;
 import android.content.pm.ShortcutManager;
+import android.content.res.Resources;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
@@ -147,6 +148,13 @@ public class ItemAdapterStation
             stubDetails = itemView.findViewById(R.id.stubDetails);
 
             itemView.setOnClickListener(this);
+
+            // A long press opens the actions of the station, so that the
+            // actions can be reached without hunting for the small button.
+            itemView.setOnLongClickListener(v -> {
+                toggleExpanded(this);
+                return true;
+            });
         }
 
         @Override
@@ -269,6 +277,15 @@ public class ItemAdapterStation
 
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getContext().getApplicationContext());
         boolean useCircularIcons = Utils.useCircularIcons(getContext());
+
+        // The density of the row does not depend on the picture: a row without
+        // a picture can be as compact as a row with one.
+        if (prefs.getBoolean("compact_style", false)) {
+            setupCompactStyle(holder);
+        } else {
+            setupRegularStyle(holder);
+        }
+
         if (station.DeletedOnServer){
             // set to red
             holder.itemView.setBackgroundColor(MaterialColors.getColor(holder.itemView,
@@ -291,9 +308,6 @@ public class ItemAdapterStation
             } else {
                 holder.imageViewIcon.setImageDrawable(stationImagePlaceholder);
             }
-
-            if (prefs.getBoolean("compact_style", false))
-                setupCompactStyle(holder);
 
             if (prefs.getBoolean("icon_click_toggles_favorite", true)) {
 
@@ -323,18 +337,7 @@ public class ItemAdapterStation
         holder.buttonMore.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                // Notify prev item change
-                if (expandedPosition != -1) {
-                    notifyItemChanged(expandedPosition);
-                }
-
-                int position = holder.getAdapterPosition();
-                expandedPosition = isExpanded ? -1 : position;
-
-                // Notify current item changed
-                if (expandedPosition != -1) {
-                    notifyItemChanged(expandedPosition);
-                }
+                toggleExpanded(holder);
             }
         });
 
@@ -555,15 +558,96 @@ public class ItemAdapterStation
     }
 
     private void setupCompactStyle(final StationViewHolder holder) {
-        holder.layoutMain.setMinimumHeight((int) getContext().getResources().getDimension(R.dimen.compact_style_item_minimum_height));
-        holder.frameLayout.getLayoutParams().width = (int) getContext().getResources().getDimension(R.dimen.compact_style_icon_container_width);
-        holder.imageViewIcon.getLayoutParams().width = (int) getContext().getResources().getDimension(R.dimen.compact_style_icon_width);
+        setRowDensity(holder,
+                R.dimen.compact_style_item_minimum_height,
+                R.dimen.compact_style_icon_container_width,
+                R.dimen.compact_style_icon_width,
+                R.dimen.compact_style_icon_height);
 
         holder.textViewShortDescription.setVisibility(View.GONE);
-        if (holder.transparentImageView.getVisibility() == View.VISIBLE) {
-            holder.transparentImageView.getLayoutParams().height = (int) getContext().getResources().getDimension(R.dimen.compact_style_icon_height);
-            holder.transparentImageView.getLayoutParams().width = (int) getContext().getResources().getDimension(R.dimen.compact_style_icon_width);
-            holder.imageViewIcon.getLayoutParams().height = (int) getContext().getResources().getDimension(R.dimen.compact_style_icon_height);
+    }
+
+    /**
+     * Makes the row of a station comfortable: the picture of the station, the
+     * line that describes it and its tags are shown.
+     *
+     * <p>The row of the list is drawn again and again, and a row that was
+     * compact before can be comfortable now, so the numbers are set every
+     * time and not only when the row is compact.</p>
+     *
+     * @param holder the row of the station
+     */
+    private void setupRegularStyle(final StationViewHolder holder) {
+        setRowDensity(holder,
+                R.dimen.regular_style_item_minimum_height,
+                R.dimen.regular_style_icon_container_width,
+                R.dimen.regular_style_icon_width,
+                R.dimen.regular_style_icon_height);
+
+        holder.textViewShortDescription.setVisibility(View.VISIBLE);
+    }
+
+    /**
+     * Sets the size of the parts of a row of a station.
+     *
+     * <p>The numbers come from the resources, so that the row of the layout
+     * and the row of the adapter cannot disagree.</p>
+     *
+     * @param holder           the row of the station
+     * @param minimumHeightId  the smallest height of the row
+     * @param containerWidthId the width of the space that holds the picture
+     * @param iconWidthId      the width of the picture
+     * @param iconHeightId     the height of the picture
+     */
+    private void setRowDensity(@NonNull final StationViewHolder holder,
+                               int minimumHeightId,
+                               int containerWidthId,
+                               int iconWidthId,
+                               int iconHeightId) {
+        final Resources resources = getContext().getResources();
+
+        holder.layoutMain.setMinimumHeight(resources.getDimensionPixelSize(minimumHeightId));
+
+        ViewGroup.LayoutParams containerParams = holder.frameLayout.getLayoutParams();
+        containerParams.width = resources.getDimensionPixelSize(containerWidthId);
+        holder.frameLayout.setLayoutParams(containerParams);
+
+        ViewGroup.LayoutParams iconParams = holder.imageViewIcon.getLayoutParams();
+        iconParams.width = resources.getDimensionPixelSize(iconWidthId);
+        iconParams.height = resources.getDimensionPixelSize(iconHeightId);
+        holder.imageViewIcon.setLayoutParams(iconParams);
+
+        ViewGroup.LayoutParams circleParams = holder.transparentImageView.getLayoutParams();
+        circleParams.width = resources.getDimensionPixelSize(iconWidthId);
+        circleParams.height = resources.getDimensionPixelSize(iconHeightId);
+        holder.transparentImageView.setLayoutParams(circleParams);
+    }
+
+    /**
+     * Opens the actions of a station, or closes them when they are open.
+     *
+     * <p>The actions of the station are in the row itself, so that they are
+     * reached without a menu that hides them. The row that was open before is
+     * closed, so that only one row is open at a time.</p>
+     *
+     * @param holder the row of the station
+     */
+    private void toggleExpanded(@NonNull final StationViewHolder holder) {
+        final int position = holder.getAdapterPosition();
+        if (position == RecyclerView.NO_POSITION) {
+            return;
+        }
+
+        // Notify prev item change
+        if (expandedPosition != -1) {
+            notifyItemChanged(expandedPosition);
+        }
+
+        expandedPosition = expandedPosition == position ? -1 : position;
+
+        // Notify current item changed
+        if (expandedPosition != -1) {
+            notifyItemChanged(expandedPosition);
         }
     }
 
