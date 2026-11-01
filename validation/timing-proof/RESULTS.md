@@ -654,8 +654,11 @@ BUILD SUCCESSFUL
 |---|---|
 | unit tests | **980** in **119** suites, 0 failures, 0 errors, 0 skipped |
 | lint | **0 errors**, 900 warnings, 1 hint |
-| `RadioDroid-free-debug-DEV-0.86.912-morckx-ef600b8a.apk` | 19 546 321 B |
-| `RadioDroid-play-debug-DEV-0.86.912-morckx-ef600b8a.apk` | 21 278 718 B |
+| `RadioDroid-free-debug-DEV-0.86.912-morckx-f846e737.apk` | 17 400 221 B · SHA-256 `F32073E11E61951085F2A4396F8686E6175A72521B55B45981D76FA29B89EFB5` |
+| `RadioDroid-play-debug-DEV-0.86.912-morckx-f846e737.apk` | 18 802 613 B · SHA-256 `C901503D83115E9220E0A67319A3B5FE48E9DB72091E3A7566DA6D8BC7A9DC49` |
+
+The build above is the one of the **committed** state of the phase
+(`f846e737`); the log is `build-gate.log`.
 
 The tests of this phase:
 
@@ -678,7 +681,7 @@ $env:ANDROID_HOME = 'C:\Users\grego\.pipecast-tools\android-sdk'
     ':app:lintFreeDebug' ':app:assembleFreeDebug' ':app:assemblePlayDebug' '--console=plain'
 
 # the device
-& $adb install -r -d 'radiodroid-modern\app\build\outputs\apk\free\debug\RadioDroid-free-debug-DEV-0.86.912-morckx-ef600b8a.apk'
+& $adb install -r -d 'radiodroid-modern\app\build\outputs\apk\free\debug\RadioDroid-free-debug-DEV-0.86.912-morckx-f846e737.apk'
 python scripts\watch-proof.py 'Recovery Unavailable' 1800 device-proof-vintage.json
 & $adb logcat -d -v time --pid=(& $adb shell pidof net.programmierecke.radiodroid2) |
     Select-String 'PLAY DIAG|named a song'

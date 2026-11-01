@@ -14,18 +14,20 @@ Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradl
 > Task :app:compileFreeDebugAidl UP-TO-DATE
 > Task :app:dataBindingMergeDependencyArtifactsFreeDebug UP-TO-DATE
 > Task :app:generateFreeDebugResValues
-> Task :app:generateFreeDebugResources UP-TO-DATE
+> Task :app:generateFreeDebugResources
 > Task :app:generateFreeDebugBuildConfig UP-TO-DATE
 > Task :app:packageFreeDebugResources
-> Task :app:processFreeDebugNavigationResources UP-TO-DATE
+> Task :app:processFreeDebugNavigationResources
 > Task :app:javaPreCompileFreeDebug UP-TO-DATE
 > Task :app:checkFreeDebugAarMetadata UP-TO-DATE
-> Task :app:mapFreeDebugSourceSetPaths UP-TO-DATE
+> Task :app:mapFreeDebugSourceSetPaths
 > Task :app:compileFreeDebugNavigationResources UP-TO-DATE
-> Task :app:createFreeDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:createFreeDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksFreeDebug UP-TO-DATE
-> Task :app:processFreeDebugMainManifest UP-TO-DATE
-> Task :app:processFreeDebugManifest UP-TO-DATE
+> Task :app:parseFreeDebugLocalResources
+> Task :app:processFreeDebugMainManifest
+> Task :app:generateFreeDebugRFile UP-TO-DATE
+> Task :app:processFreeDebugManifest
 > Task :app:processFreeDebugManifestForPackage UP-TO-DATE
 > Task :app:preFreeDebugUnitTestBuild UP-TO-DATE
 > Task :app:javaPreCompileFreeDebugUnitTest UP-TO-DATE
@@ -52,14 +54,12 @@ Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradl
 > Task :app:compilePlayDebugAidl UP-TO-DATE
 > Task :app:dataBindingMergeDependencyArtifactsPlayDebug UP-TO-DATE
 > Task :app:generatePlayDebugResValues
-> Task :app:generatePlayDebugResources UP-TO-DATE
-> Task :app:parseFreeDebugLocalResources
-> Task :app:generateFreeDebugRFile UP-TO-DATE
+> Task :app:generatePlayDebugResources
 > Task :app:generatePlayDebugBuildConfig UP-TO-DATE
 > Task :app:mergeFreeDebugResources
 > Task :app:packagePlayDebugResources
 > Task :app:dataBindingGenBaseClassesFreeDebug UP-TO-DATE
-> Task :app:processPlayDebugNavigationResources UP-TO-DATE
+> Task :app:processPlayDebugNavigationResources
 > Task :app:javaPreCompilePlayDebug UP-TO-DATE
 > Task :app:generatePlayDebugAssets UP-TO-DATE
 > Task :app:mergePlayDebugAssets UP-TO-DATE
@@ -70,31 +70,50 @@ Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradl
 > Task :app:compileFreeDebugKotlin
 > Task :app:mergeExtDexPlayDebug UP-TO-DATE
 > Task :app:parsePlayDebugLocalResources
+> Task :app:processFreeDebugResources
 
 > Task :app:compileFreeDebugJavaWithJavac
-gradlew.bat : Note: C:\Users\grego\Documents\Codex 
-Projects\RadioDroid\radiodroid-modern\app\src\main\java\net\programmierecke\radiodroid2\service\PlayerService.java 
-uses or overrides a deprecated API.
-At line:6 char:1
-+ & "$root\radiodroid-modern\gradlew.bat" -p "$root\radiodroid-modern"  ...
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (Note: C:\Users\...deprecated API.:String) [], RemoteException
+gradlew.bat : Note: Some input files use or override a deprecated API.
+At line:1 char:270
++ ... 'Continue'; & "$root\radiodroid-modern\gradlew.bat" -p "$root\radiodr ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Note: Some inpu...deprecated API.:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
  
 Note: Recompile with -Xlint:deprecation for details.
 
 > Task :app:processFreeDebugJavaRes UP-TO-DATE
+> Task :app:mergePlayDebugResources
 > Task :app:generateFreeDebugLintReportModel
 > Task :app:mergeFreeDebugJavaResource UP-TO-DATE
+> Task :app:bundleFreeDebugClassesToCompileJar
+> Task :app:bundleFreeDebugClassesToRuntimeJar
+> Task :app:dexBuilderFreeDebug
+> Task :app:compileFreeDebugUnitTestKotlin UP-TO-DATE
+> Task :app:compileFreeDebugUnitTestJavaWithJavac UP-TO-DATE
+> Task :app:processFreeDebugUnitTestJavaRes UP-TO-DATE
+> Task :app:testFreeDebugUnitTest
+> Task :app:generateFreeDebugAndroidTestLintModel
+> Task :app:generateFreeDebugUnitTestLintModel
+> Task :app:dataBindingGenBaseClassesPlayDebug UP-TO-DATE
 > Task :app:generatePlayDebugRFile UP-TO-DATE
+> Task :app:mergeProjectDexFreeDebug
 > Task :app:mergeLibDexPlayDebug UP-TO-DATE
 > Task :app:checkPlayDebugAarMetadata UP-TO-DATE
-> Task :app:mapPlayDebugSourceSetPaths UP-TO-DATE
+> Task :app:mapPlayDebugSourceSetPaths
 > Task :app:compilePlayDebugNavigationResources UP-TO-DATE
-> Task :app:createPlayDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:createPlayDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksPlayDebug UP-TO-DATE
 > Task :app:processPlayDebugMainManifest UP-TO-DATE
-> Task :app:processPlayDebugManifest UP-TO-DATE
+> Task :app:compilePlayDebugKotlin
+> Task :app:processPlayDebugManifest
+
+> Task :app:compilePlayDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:processPlayDebugJavaRes UP-TO-DATE
+> Task :app:mergePlayDebugJavaResource UP-TO-DATE
 > Task :app:processPlayDebugManifestForPackage UP-TO-DATE
 > Task :app:mergePlayDebugJniLibFolders UP-TO-DATE
 > Task :app:mergePlayDebugNativeLibs NO-SOURCE
@@ -102,41 +121,15 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:validateSigningPlayDebug UP-TO-DATE
 > Task :app:writePlayDebugAppMetadata UP-TO-DATE
 > Task :app:writePlayDebugSigningConfigVersions UP-TO-DATE
-> Task :app:processFreeDebugResources
-> Task :app:dexBuilderFreeDebug
-> Task :app:bundleFreeDebugClassesToRuntimeJar
-> Task :app:bundleFreeDebugClassesToCompileJar
-> Task :app:mergeProjectDexFreeDebug
-> Task :app:generateFreeDebugAndroidTestLintModel
-> Task :app:compileFreeDebugUnitTestKotlin
-> Task :app:generateFreeDebugUnitTestLintModel
-> Task :app:mergePlayDebugResources
-> Task :app:compileFreeDebugUnitTestJavaWithJavac
-> Task :app:processFreeDebugUnitTestJavaRes UP-TO-DATE
-> Task :app:testFreeDebugUnitTest
-> Task :app:dataBindingGenBaseClassesPlayDebug UP-TO-DATE
 > Task :app:packageFreeDebug
-> Task :app:createFreeDebugApkListingFileRedirect UP-TO-DATE
+> Task :app:createFreeDebugApkListingFileRedirect
 > Task :app:assembleFreeDebug
-> Task :app:compilePlayDebugKotlin
-
-> Task :app:compilePlayDebugJavaWithJavac
-
-> Task :app:processPlayDebugJavaRes UP-TO-DATE
-> Task :app:mergePlayDebugJavaResource UP-TO-DATE
-Note: C:\Users\grego\Documents\Codex 
-Projects\RadioDroid\radiodroid-modern\app\src\main\java\net\programmierecke\radiodroid2\service\PlayerService.java 
-uses or overrides a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-> Task :app:processPlayDebugResources
-> Task :app:dexBuilderPlayDebug
 > Task :app:lintAnalyzeFreeDebugAndroidTest
-> Task :app:mergeProjectDexPlayDebug
-> Task :app:packagePlayDebug
-> Task :app:createPlayDebugApkListingFileRedirect UP-TO-DATE
-> Task :app:assemblePlayDebug
+> Task :app:processPlayDebugResources
 > Task :app:lintAnalyzeFreeDebug
 > Task :app:lintAnalyzeFreeDebugUnitTest
+> Task :app:dexBuilderPlayDebug
+> Task :app:mergeProjectDexPlayDebug
 
 > Task :app:lintReportFreeDebug
 Wrote HTML report to file:///C:/Users/grego/Documents/Codex%20Projects/RadioDroid/radiodroid-modern/app/build/reports/lint-results-freeDebug.html
@@ -165,7 +158,8 @@ reported via com.android.tools.lint.checks.TypographyDetector.)
 	at com.android.tools.lint.LintCliClient.mergeOnly(LintCliClient.kt:286)
 	at com.android.tools.lint.Main.run(Main.java:1788)
 	at com.android.tools.lint.Main.run(Main.java:287)
-	at jdk.internal.reflect.GeneratedMethodAccessor2519.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
 	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
 	at com.android.build.gradle.internal.lint.AndroidLintWorkAction.invokeLintMainRunMethod(AndroidLintWorkAction.kt:103)
@@ -241,7 +235,8 @@ reported via com.android.tools.lint.checks.TypographyDetector.)
 	at com.android.tools.lint.LintCliClient.mergeOnly(LintCliClient.kt:286)
 	at com.android.tools.lint.Main.run(Main.java:1788)
 	at com.android.tools.lint.Main.run(Main.java:287)
-	at jdk.internal.reflect.GeneratedMethodAccessor2519.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
 	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
 	at com.android.build.gradle.internal.lint.AndroidLintWorkAction.invokeLintMainRunMethod(AndroidLintWorkAction.kt:103)
@@ -295,6 +290,9 @@ va:168)
 Wrote SARIF report to file:///C:/Users/grego/Documents/Codex%20Projects/RadioDroid/radiodroid-modern/app/build/reports/lint-results-freeDebug.sarif
 
 > Task :app:lintFreeDebug
+> Task :app:packagePlayDebug
+> Task :app:createPlayDebugApkListingFileRedirect
+> Task :app:assemblePlayDebug
 
 [Incubating] Problems report is available at: file:///C:/Users/grego/Documents/Codex%20Projects/RadioDroid/radiodroid-modern/build/reports/problems/problems-report.html
 
@@ -304,6 +302,6 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 28s
-97 actionable tasks: 34 executed, 63 up-to-date
+BUILD SUCCESSFUL in 34s
+97 actionable tasks: 45 executed, 52 up-to-date
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.7.1/userguide/configuration_cache_enabling.html
