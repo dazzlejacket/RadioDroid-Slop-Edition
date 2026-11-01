@@ -5,9 +5,9 @@
 **Upstream remote:** `segler-alex/RadioDroid` @ `4325633a` (`upstream`)
 **Lineage:** merge-base `4325633a` — 198 commits ahead of upstream, 0 behind.
 **Licence:** GPL-3.0 (preserved, with upstream attribution).
-**Status date:** 2026-10-31
+**Status date:** 2026-11-01
 **Branch of this phase:** `feature/metadata-pipeline-audit`
-**Commits of the last phases:** `9474485` (phase 9) · `faface0` (phase 10) · `a8be189` (phase 11) · `2b5741f` (phase 12) · `891cfa47` (phase 13) · `ef990555` … `1d51077a` (phase 14) · `e19b2e5c` … `c9aa1eaa` (phase 15) — nothing was pushed
+**Commits of the last phases:** `9474485` (phase 9) · `faface0` (phase 10) · `a8be189` (phase 11) · `2b5741f` (phase 12) · `891cfa47` (phase 13) · `ef990555` … `1d51077a` (phase 14) · `e19b2e5c` … `c9aa1eaa` (phase 15) · `e08e4239` (phase 20) · `5efe5c47` (phase 21) — nothing was pushed
 
 This file mirrors the phase tracker of `validation/radiodroid-audit/ROADMAP.md`
 §5. Every claim below is backed by an entry in
