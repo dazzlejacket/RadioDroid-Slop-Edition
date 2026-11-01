@@ -28,6 +28,10 @@ import java.util.Map;
  * it keeps its folder, its order, the time it was added and its history. A
  * station that raises an error does not stop the import, it is counted and
  * the next station is tried.</p>
+ *
+ * <p>The user can stop an import that runs. The import stops at the border of
+ * a station, so that no write is cut in half, and the stations that were
+ * written before stay in the database.</p>
  */
 public class StationImporter {
 
@@ -36,6 +40,14 @@ public class StationImporter {
     private final StationRepository repository;
     private final FolderManager folderManager;
 
+    /**
+     * True when the user wants the import to stop.
+     *
+     * <p>The flag is read by the thread that writes the stations and written
+     * by the thread of the screen, so it has to be volatile.</p>
+     */
+    private volatile boolean cancelled;
+
     public StationImporter(@NonNull Context context) {
         this(new StationRepository(context), new FolderManager(context));
     }
@@ -43,6 +55,22 @@ public class StationImporter {
     StationImporter(@NonNull StationRepository repository, @NonNull FolderManager folderManager) {
         this.repository = repository;
         this.folderManager = folderManager;
+    }
+
+    /**
+     * Stops the import that runs at the moment.
+     *
+     * <p>The import stops before the next station is written. The stations
+     * that were written before stay in the database, so that the work that
+     * was done is not lost.</p>
+     */
+    public void cancel() {
+        cancelled = true;
+    }
+
+    /** Whether the import was stopped by the user. */
+    public boolean isCancelled() {
+        return cancelled;
     }
 
     /**
@@ -56,9 +84,32 @@ public class StationImporter {
     @NonNull
     public ImportSummary importStations(@NonNull List<ImportStation> stations,
                                         @NonNull ImportSource source, int parsed) {
+        return importStations(stations, source, parsed, null);
+    }
+
+    /**
+     * Writes the stations of a playlist into the local database.
+     *
+     * <p>The listener is told about every station that the import has
+     * finished with, so that the screen can show how far the import has
+     * come.</p>
+     *
+     * @param stations the stations that the user picked.
+     * @param source   the source the stations came from.
+     * @param parsed   the number of stations that the source gave.
+     * @param listener the one that wants to know how far the import has come,
+     *                 may be null.
+     * @return what the import did.
+     */
+    @NonNull
+    public ImportSummary importStations(@NonNull List<ImportStation> stations,
+                                        @NonNull ImportSource source, int parsed,
+                                        @Nullable ImportProgress.Listener listener) {
         ImportSummary.Builder summary = new ImportSummary.Builder();
         summary.parsed(parsed).selected(stations.size())
                 .operationId(ImportSummary.newOperationId());
+
+        ImportProgress progress = new ImportProgress(stations.size(), listener);
 
         String folderId = null;
         // The order of the stations is counted for every folder on its own,
@@ -71,6 +122,13 @@ public class StationImporter {
         }
 
         for (ImportStation station : stations) {
+            // The import stops at the border of a station, so that no write
+            // is cut in half. The stations that were written before stay in
+            // the database.
+            if (cancelled) {
+                summary.cancelled();
+                break;
+            }
             try {
                 station.ensureUuid();
 
@@ -137,10 +195,14 @@ public class StationImporter {
                 }
             } catch (Exception e) {
                 // One station that fails does not stop the whole import.
+                // The reason of the error is kept, so that the user can see
+                // why the station was left out. The message of the error can
+                // carry a secret, so it goes through the redactor first.
                 AppLog.e(TAG, "The station '" + station.getDisplayName()
                         + "' could not be imported: " + e);
-                summary.failed();
+                summary.failed(station.getDisplayName(), ImportFailureReason.of(e));
             }
+            progress.stationDone();
         }
 
         return summary.build();
@@ -277,7 +339,8 @@ public class StationImporter {
         }
         return new ImportDecision.Existing(entity.name, entity.streamUrl, entity.iconUrl,
                 entity.group, entity.tags, entity.language, entity.codec, entity.bitrate,
-                entity.hls, entity.xmPlaylistChannelId, entity.xtreamStreamId, entity.xmPlaylistChannelNumber);
+                entity.hls, entity.xmPlaylistChannelId, entity.xtreamStreamId, entity.xmPlaylistChannelNumber,
+                entity.country);
     }
 
     /**

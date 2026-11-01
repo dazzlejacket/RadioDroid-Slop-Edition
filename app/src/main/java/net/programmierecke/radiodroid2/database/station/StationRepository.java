@@ -185,6 +185,45 @@ public class StationRepository {
     }
 
     /**
+     * Puts a station of the user into the local database.
+     *
+     * <p>A station that the user added by hand is a favourite of the user. It
+     * is not an imported station: it came from no playlist and from no
+     * account, so it has no place in the tree of the imported playlists.</p>
+     *
+     * <p>A station that is already in the database is never replaced, so that
+     * it keeps its folder, its order, the time it was added and its history.
+     * Only the flag of the favourite is set, so that the search and the list
+     * of the car find the station.</p>
+     *
+     * <p>The station is looked for by its identity and by its stream. A
+     * station that came from a playlist has another identity than a station
+     * that the user added by hand, but it is the same station, and the app
+     * holds one station and not two.</p>
+     *
+     * @return true when the station is in the database now.
+     */
+    public boolean insertManual(@NonNull StationEntity station) {
+        StationEntity existing = database.stationDao().findByUuid(station.stationUuid);
+        if (existing == null) {
+            existing = database.stationDao().findByNormalizedUrl(
+                    DataRadioStation.normalizeStreamUrl(station.streamUrl));
+        }
+        if (existing != null) {
+            database.stationDao().setFavourite(existing.stationUuid);
+            updateSearchIndexByUuid(existing.stationUuid);
+            return true;
+        }
+        long id = database.stationDao().insertIfAbsent(station);
+        if (id > 0) {
+            station.id = id;
+            updateSearchIndex(station);
+            return true;
+        }
+        return false;
+    }
+
+    /**
      * Marks a station that is already in the database as an imported one.
      *
      * <p>A station that the database already knew was never written with the
@@ -208,28 +247,62 @@ public class StationRepository {
      * flag, the folder, the order and the history of the station stay as they
      * are.</p>
      *
+     * <p>A word that the playlist does not have is not written over the word
+     * that the database holds. A playlist that knows nothing about the logo,
+     * the country, the language, the genres or the codec of a station must
+     * not wipe out the words that the radio browser gave - the station would
+     * lose its picture and its description at every import.</p>
+     *
      * @return true when the station was changed.
      */
     public boolean updateImported(@NonNull StationEntity station) {
+        StationEntity current = database.stationDao().findByUuid(station.stationUuid);
+
+        String name = station.name;
+        String iconUrl = station.iconUrl;
+        String country = station.country;
+        String countryCode = station.countryCode;
+        String state = station.state;
+        String tags = station.tags;
+        String language = station.language;
+        String codec = station.codec;
+        String group = station.group;
+        int bitrate = station.bitrate;
+
+        if (current != null) {
+            name = keepWhenEmpty(name, current.name);
+            iconUrl = keepWhenEmpty(iconUrl, current.iconUrl);
+            country = keepWhenEmpty(country, current.country);
+            countryCode = keepWhenEmpty(countryCode, current.countryCode);
+            state = keepWhenEmpty(state, current.state);
+            tags = keepWhenEmpty(tags, current.tags);
+            language = keepWhenEmpty(language, current.language);
+            codec = keepWhenEmpty(codec, current.codec);
+            group = keepWhenEmpty(group, current.group);
+            if (bitrate <= 0) {
+                bitrate = current.bitrate;
+            }
+        }
+
         int changed = database.stationDao().updateImportedContent(
                 station.stationUuid,
-                station.name,
+                name,
                 station.streamUrl,
                 station.homePageUrl,
-                station.iconUrl,
-                station.country,
-                station.countryCode,
-                station.state,
-                station.tags,
-                station.language,
-                station.codec,
-                station.bitrate,
+                iconUrl,
+                country,
+                countryCode,
+                state,
+                tags,
+                language,
+                codec,
+                bitrate,
                 station.working,
                 station.hls,
                 station.latitude,
                 station.longitude,
                 station.hasGeoInfo,
-                station.group,
+                group,
                 station.xmPlaylistChannelId,
                 station.xtreamStreamId,
                 station.xmPlaylistChannelNumber);
@@ -238,6 +311,24 @@ public class StationRepository {
         }
         updateSearchIndexByUuid(station.stationUuid);
         return true;
+    }
+
+    /**
+     * The word that stays in the database when the playlist brings none.
+     *
+     * <p>The rule is plain and without Android, so that it can be checked in
+     * a unit test.</p>
+     *
+     * @param incoming the word of the playlist.
+     * @param current  the word of the database.
+     * @return the word that is written.
+     */
+    @NonNull
+    public static String keepWhenEmpty(@Nullable String incoming, @Nullable String current) {
+        if (incoming != null && !incoming.trim().isEmpty()) {
+            return incoming;
+        }
+        return current == null ? "" : current;
     }
 
     /** The station with that uuid, or {@code null} when there is none. */

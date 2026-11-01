@@ -471,11 +471,29 @@ public class DataRadioStation implements Parcelable {
 		if (streamUrl == null) {
 			return "";
 		}
-		String key = streamUrl.trim().toLowerCase(Locale.US);
+		String key = normalizeStreamUrl(streamUrl);
 		if (key.isEmpty()) {
 			return "";
 		}
 		return UUID.nameUUIDFromBytes(("radiodroid-import:" + key).getBytes()).toString();
+	}
+
+	/**
+	 * The form of an address that does not depend on the spaces and on the
+	 * case of the address.
+	 *
+	 * <p>The identity of a station is its stream. The app therefore writes
+	 * the address in the same way every time, so that the same station is
+	 * found under every spelling of its address.</p>
+	 *
+	 * @param streamUrl the address of the stream.
+	 * @return the address in the form that the app compares.
+	 */
+	public static String normalizeStreamUrl(@Nullable String streamUrl) {
+		if (streamUrl == null) {
+			return "";
+		}
+		return streamUrl.trim().toLowerCase(Locale.US);
 	}
 
 	public void copyPropertiesFrom(DataRadioStation station) {

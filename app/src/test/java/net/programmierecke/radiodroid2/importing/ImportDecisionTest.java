@@ -94,9 +94,35 @@ class ImportDecisionTest {
     }
 
     @Test
+    void aStationWithANewCountryIsChanged() {
+        // The country that the radio browser gave must reach the station of
+        // the database, even when nothing else of the station changed.
+        ImportStation station = station("Sirius One", "http://example.com/one");
+        ImportDecision.Existing existing = existingOf(station);
+
+        station.country = "Germany";
+
+        ImportDecision decision = ImportDecision.decide(station, existing);
+
+        assertEquals(ImportDecision.Outcome.UPDATED, decision.outcome);
+    }
+
+    @Test
+    void aStationWithoutACountryKeepsTheCountryOfTheDatabase() {
+        ImportStation station = station("Sirius One", "http://example.com/one");
+        ImportDecision.Existing existing = new ImportDecision.Existing(
+                station.getDisplayName(), station.streamUrl, station.logoUrl, station.group,
+                station.tags, station.language, station.codec, station.bitrate, station.hls,
+                station.xmPlaylistChannelId, station.xtreamStreamId, null, "Germany");
+
+        ImportDecision decision = ImportDecision.decide(station, existing);
+
+        assertEquals(ImportDecision.Outcome.UNCHANGED, decision.outcome);
+    }
+
+    @Test
     void aStationWithoutAnAddressIsSkipped() {
         ImportStation station = station("Nothing", "");
-
         ImportDecision decision = ImportDecision.decide(station, null);
 
         assertEquals(ImportDecision.Outcome.SKIPPED, decision.outcome);

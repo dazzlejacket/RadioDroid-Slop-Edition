@@ -27,7 +27,6 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.preference.PreferenceManager;
 
-import com.google.gson.Gson;
 import com.mikepenz.iconics.IconicsColor;
 import com.mikepenz.iconics.IconicsDrawable;
 import com.mikepenz.iconics.IconicsSize;
@@ -58,6 +57,7 @@ import java.net.Proxy;
 import java.nio.charset.StandardCharsets;
 import java.security.KeyStore;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Date;
 import javax.net.ssl.HostnameVerifier;
 import javax.net.ssl.SSLContext;
@@ -81,10 +81,8 @@ import okhttp3.Authenticator;
 import okhttp3.ConnectionSpec;
 import okhttp3.Credentials;
 import okhttp3.HttpUrl;
-import okhttp3.MediaType;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
-import okhttp3.RequestBody;
 import okhttp3.Response;
 import okhttp3.Route;
 import okhttp3.TlsVersion;
@@ -191,8 +189,13 @@ public class Utils {
 
     private static String downloadFeed(OkHttpClient httpClient, Context ctx, String theURI, boolean forceUpdate, Map<String, String> dictParams) {
         AppLog.i("DOWN", "Url=" + theURI);
+        // The cache is kept under the address of the request together with
+        // its parameters. Two requests for the same address with different
+        // parameters - a different filter for example - are two different
+        // answers and may not share one file.
+        String cacheKey = cacheKeyOf(theURI, dictParams);
         if (!forceUpdate) {
-            String cache = getCacheFile(ctx, theURI);
+            String cache = getCacheFile(ctx, cacheKey);
             if (cache != null) {
                 return cache;
             }
@@ -204,14 +207,14 @@ public class Utils {
             Request.Builder requestBuilder = new Request.Builder().url(url);
 
             if (dictParams != null) {
-                MediaType jsonMediaType = MediaType.parse("application/json; charset=utf-8");
-
-                Gson gson = new Gson();
-                String json = gson.toJson(dictParams);
-
-                okhttp3.RequestBody requestBody = RequestBody.create(jsonMediaType, json);
-
-                requestBuilder.post(requestBody);
+                // The radio browser reads the parameters of a POST from the
+                // form of the body, not from a JSON document. A JSON body is
+                // silently ignored: the answer is then the unfiltered
+                // default page of the directory, or an empty list for the
+                // endpoints that answer with a list of rows. The parameters
+                // are sent as a form, which every endpoint of the directory
+                // understands.
+                requestBuilder.post(formBody(dictParams));
             } else {
                 requestBuilder.get();
             }
@@ -226,7 +229,7 @@ public class Utils {
                 return null;
             }
 
-            writeFileCache(ctx, theURI, responseStr);
+            writeFileCache(ctx, cacheKey, responseStr);
             if (BuildConfig.DEBUG) {
                 AppLog.d("UTIL", "wrote cache file for:" + theURI);
             }
@@ -236,6 +239,60 @@ public class Utils {
         }
 
         return null;
+    }
+
+    /**
+     * The name under which the answer of a request is kept in the cache.
+     *
+     * <p>The parameters of the request are part of the name, because the
+     * answers of two requests with different parameters are two different
+     * answers. The parameters are held by a number, because the name of the
+     * file of the cache may only hold a few plain characters and two
+     * different sets of parameters must never end up in the same file.</p>
+     *
+     * @param theURI     the address of the request.
+     * @param dictParams the parameters of the request, may be null.
+     * @return the name of the file of the cache.
+     */
+    @NonNull
+    private static String cacheKeyOf(@NonNull String theURI, @Nullable Map<String, String> dictParams) {
+        if (dictParams == null || dictParams.isEmpty()) {
+            return theURI;
+        }
+        // The order of the parameters must not change the name, otherwise the
+        // same request would be cached under several names.
+        List<String> names = new ArrayList<>(dictParams.keySet());
+        Collections.sort(names);
+        StringBuilder plain = new StringBuilder();
+        for (String name : names) {
+            String value = dictParams.get(name);
+            plain.append(name).append('=').append(value == null ? "" : value).append('\n');
+        }
+        long hash = plain.toString().hashCode() & 0xffffffffL;
+        return theURI + "#" + Long.toHexString(hash);
+    }
+
+    /**
+     * Builds the body of a request to the radio browser.
+     *
+     * <p>The directory reads the parameters of a POST from the form of the
+     * body. A body in JSON is read as an empty form, so the request would
+     * answer with the unfiltered default page of the directory instead of the
+     * rows that were asked for.</p>
+     *
+     * @param dictParams the parameters of the request.
+     * @return the body of the request.
+     */
+    @NonNull
+    private static okhttp3.RequestBody formBody(@NonNull Map<String, String> dictParams) {
+        okhttp3.FormBody.Builder builder = new okhttp3.FormBody.Builder();
+        for (Map.Entry<String, String> entry : dictParams.entrySet()) {
+            if (entry.getKey() == null || entry.getValue() == null) {
+                continue;
+            }
+            builder.add(entry.getKey(), entry.getValue());
+        }
+        return builder.build();
     }
 
     public static String downloadFeedRelative(OkHttpClient httpClient, Context ctx, String theRelativeUri, boolean forceUpdate, Map<String, String> dictParams) {
@@ -270,6 +327,48 @@ public class Utils {
         }
 
         return null;
+    }
+
+    /**
+     * Asks the radio browser for the stations whose name holds a word.
+     *
+     * <p>The directory has no search by the address of the page of a
+     * station, so the word of the name of the station is the only way to
+     * find a station by the address of its page.</p>
+     *
+     * @param httpClient the client of the app.
+     * @param ctx        the context of the app.
+     * @param name       the word of the name of the station.
+     * @param limit      how many stations are asked for at most.
+     * @return the stations of the directory, or null when the directory could
+     *         not be reached.
+     */
+    public static List<DataRadioStation> getStationsByName(OkHttpClient httpClient, Context ctx, String name, int limit) {
+        if (name == null || name.trim().isEmpty()) {
+            return new ArrayList<>();
+        }
+        HashMap<String, String> p = new HashMap<>();
+        // The word goes into the body of the request as it is written. The
+        // body writes it out in the form of the web, so a word that holds a
+        // space arrives at the directory as a space and not as a plus.
+        p.put("name", name.trim());
+        p.put("limit", String.valueOf(limit));
+        p.put("order", "clickcount");
+        p.put("reverse", "true");
+        // The search by a word of the name is used and not the search by the
+        // whole name: the name of a host gives words, and the station may be
+        // named by only some of them.
+        String result = Utils.downloadFeedRelative(httpClient, ctx, "json/stations/search", true, p);
+        if (result == null) {
+            return null;
+        }
+        try {
+            List<DataRadioStation> list = DataRadioStation.DecodeJson(result);
+            return list == null ? new ArrayList<>() : list;
+        } catch (Exception e) {
+            AppLog.e("UTIL", "getStationsByName() " + e);
+            return new ArrayList<>();
+        }
     }
 
     public static String getRealStationLink(OkHttpClient httpClient, Context ctx, String stationId) {
@@ -327,25 +426,87 @@ public class Utils {
         return null;
     }
 
-    public static List<DataRadioStation> getStationsByUuid(OkHttpClient httpClient, Context ctx, Iterable<String> listUUids) {
-        String uuids = TextUtils.join(",", listUUids);
-        AppLog.d("UTIL", "Search by uuid for items");
-        HashMap<String, String> p = new HashMap<String, String>();
-        p.put("uuids", uuids);
-        String result = Utils.downloadFeedRelative(httpClient, ctx, "json/stations/byuuid", true, p);
-        if (result != null) {
-            try {
-                List<DataRadioStation> list = DataRadioStation.DecodeJson(result);
-                if (list != null) {
-                    return list;
-                }else{
-                    AppLog.e("UTIL", "stations by uuid was null");
-                }
-            } catch (Exception e) {
-                AppLog.e("UTIL", "getStationsByUuid() " + e);
+    /**
+     * The number of stations that are asked for in one request.
+     *
+     * <p>The directory answers a long list of identifiers, but a request
+     * with a very long body is refused by some of the servers. The list is
+     * therefore asked for in parts.</p>
+     */
+    private static final int UUID_BATCH_SIZE = 100;
+
+    /**
+     * Asks the radio browser for the stations of a list of identifiers.
+     *
+     * <p>The answer of the directory is the proof that a station is still
+     * known. A part of the list that could not be asked for would leave the
+     * stations of that part unproven, so the whole answer is given up rather
+     * than letting the stations look as if they had been removed from the
+     * directory.</p>
+     *
+     * @param httpClient the client of the app.
+     * @param ctx        the context of the app.
+     * @param listUuids  the identifiers of the stations.
+     * @return the stations of the directory, or null when the directory could
+     *         not answer for every identifier.
+     */
+    public static List<DataRadioStation> getStationsByUuid(OkHttpClient httpClient, Context ctx, Iterable<String> listUuids) {
+        List<String> wanted = new ArrayList<>();
+        for (String uuid : listUuids) {
+            if (uuid != null && !uuid.isEmpty()) {
+                wanted.add(uuid);
             }
         }
-        return null;
+        if (wanted.isEmpty()) {
+            return new ArrayList<>();
+        }
+
+        List<DataRadioStation> found = new ArrayList<>();
+        for (int start = 0; start < wanted.size(); start += UUID_BATCH_SIZE) {
+            List<String> batch = wanted.subList(start, Math.min(start + UUID_BATCH_SIZE, wanted.size()));
+            List<DataRadioStation> part = askForStationsByUuid(httpClient, ctx, batch);
+            if (part == null) {
+                // The answer is not complete, so it proves nothing.
+                AppLog.w("UTIL", "The directory did not answer for every station of the list");
+                return null;
+            }
+            if (part.isEmpty()) {
+                // An empty answer for a list that was not empty means that the
+                // server did not read the request. It does not mean that the
+                // stations were removed from the directory, so nothing is
+                // proven and the answer is given up.
+                AppLog.w("UTIL", "The directory answered an empty list for a list of stations");
+                return null;
+            }
+            found.addAll(part);
+        }
+        return found;
+    }
+
+    /**
+     * Asks the radio browser for one part of a list of stations.
+     *
+     * @return the stations, or null when the directory could not answer.
+     */
+    private static List<DataRadioStation> askForStationsByUuid(OkHttpClient httpClient, Context ctx, List<String> uuids) {
+        AppLog.d("UTIL", "Search by uuid for items");
+        HashMap<String, String> p = new HashMap<String, String>();
+        p.put("uuids", TextUtils.join(",", uuids));
+        String result = Utils.downloadFeedRelative(httpClient, ctx, "json/stations/byuuid", true, p);
+        if (result == null) {
+            return null;
+        }
+        try {
+            List<DataRadioStation> list = DataRadioStation.DecodeJson(result);
+            if (list == null) {
+                AppLog.e("UTIL", "stations by uuid was null");
+                return null;
+            }
+            return list;
+        } catch (Exception e) {
+            AppLog.e("UTIL", "getStationsByUuid() " + e);
+            return null;
+        }
     }
 
     public static @Nullable

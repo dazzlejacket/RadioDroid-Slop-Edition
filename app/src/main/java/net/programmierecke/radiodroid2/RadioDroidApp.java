@@ -142,9 +142,32 @@ public class RadioDroidApp extends Application {
                 .connectTimeout(10, TimeUnit.SECONDS)
                 .writeTimeout(10, TimeUnit.SECONDS)
                 .readTimeout(10, TimeUnit.SECONDS)
-                .addInterceptor(new UserAgentInterceptor("RadioDroid2/" + BuildConfig.VERSION_NAME));
+                .addInterceptor(new UserAgentInterceptor(userAgent()));
 
         httpClient = builder.build();
+    }
+
+    /**
+     * The name that the app tells the servers of the internet.
+     *
+     * <p>The name is the name that the app has: "RadioDroid" is the name in
+     * the resources of the app, in its README and in the name of its
+     * package. The name of the package has to stay as it is, so that the
+     * installations of the users can be updated in place, but the name in the
+     * header does not have to carry the old "2".</p>
+     *
+     * <p>The name matters more than it looks. Some servers of streams keep a
+     * list of the clients they do not serve, and the name of the older
+     * RadioDroid is on that list: those servers closed the connection of
+     * every question of the app, so that a station of the internet could not
+     * be added and could not be read at all. The player was not affected,
+     * because it does not speak with the client of the app.</p>
+     *
+     * @return the name of the app for the servers of the internet.
+     */
+    @NonNull
+    public static String userAgent() {
+        return "RadioDroid/" + BuildConfig.VERSION_NAME;
     }
 
     public FallbackStationsManager getFallbackStationsManager() {
@@ -223,7 +246,7 @@ public class RadioDroidApp extends Application {
 
     private OkHttpClient newHttpClientForGlide() {
         OkHttpClient.Builder builder = new OkHttpClient.Builder()
-                .addInterceptor(new UserAgentInterceptor("RadioDroid2/" + BuildConfig.VERSION_NAME));
+                .addInterceptor(new UserAgentInterceptor(userAgent()));
 
         if (testsInterceptor != null) {
             builder.addInterceptor(testsInterceptor);

@@ -75,6 +75,8 @@ import net.programmierecke.radiodroid2.station.FragmentFolders;
 import net.programmierecke.radiodroid2.station.FragmentImported;
 import net.programmierecke.radiodroid2.station.FragmentNearMe;
 import net.programmierecke.radiodroid2.station.FragmentSearch;
+import net.programmierecke.radiodroid2.station.add.FragmentAddStation;
+import net.programmierecke.radiodroid2.station.add.SharedUrl;
 import net.programmierecke.radiodroid2.cast.CastAwareActivity;
 import net.programmierecke.radiodroid2.interfaces.IFragmentSearchable;
 import net.programmierecke.radiodroid2.players.PlayState;
@@ -157,6 +159,12 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
     private SharedPreferences sharedPref;
 
     private int selectedMenuItem;
+
+    /**
+     * The address that another app shared with RadioDroid. It is put into the
+     * field of the screen that adds a station, when that screen is opened.
+     */
+    private String pendingSharedUrl;
 
     private boolean instanceStateWasSaved;
 
@@ -458,6 +466,65 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
 
         setupBackPressedCallback();
         setupStartUpFragment();
+
+        // An address that was shared by another app opens the screen that
+        // adds a station, with the address already written down. The screen
+        // is not opened again after a turn of the device, because the screen
+        // itself is kept by the system in that case.
+        if (!instanceStateWasSaved) {
+            handleSharedAddress(getIntent());
+        }
+    }
+
+    /**
+     * Opens the screen that adds a station, when another app shared an
+     * address with RadioDroid.
+     *
+     * <p>Two ways of sharing are understood: the text of the address itself
+     * and the address of the page. Everything else is left alone, so that
+     * RadioDroid does not open itself for things that have nothing to do
+     * with the radio.</p>
+     *
+     * @param intent the intent that was sent to the app, may be null.
+     */
+    private void handleSharedAddress(Intent intent) {
+        if (intent == null) {
+            return;
+        }
+        String url = null;
+        String action = intent.getAction();
+        if (Intent.ACTION_SEND.equals(action)) {
+            url = SharedUrl.fromText(intent.getStringExtra(Intent.EXTRA_TEXT));
+        } else if (Intent.ACTION_VIEW.equals(action)) {
+            Uri data = intent.getData();
+            if (data != null && SharedUrl.isWebAddress(data.toString())) {
+                url = data.toString();
+            }
+        }
+        if (url == null) {
+            return;
+        }
+        AppLog.d(TAG, "an address was shared with the app");
+        openAddStationScreen(url);
+    }
+
+    /**
+     * Opens the screen that adds a station.
+     *
+     * @param url the address that is put into the field, may be null.
+     */
+    private void openAddStationScreen(String url) {
+        pendingSharedUrl = url;
+
+        // The screen is a destination of the drawer, also when the bottom
+        // navigation is used, because the bottom navigation has no room for
+        // it. The drawer is therefore the only place to look for the entry.
+        MenuItem item = mNavigationView.getMenu().findItem(R.id.nav_item_add_station);
+        if (item == null) {
+            pendingSharedUrl = null;
+            return;
+        }
+        onNavigationItemSelected(item);
     }
 
     @Override
@@ -489,6 +556,12 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
             f = new FragmentAlarm();
         } else if (selectedMenuItem == R.id.nav_item_import) {
             f = new FragmentImport();
+        } else if (selectedMenuItem == R.id.nav_item_add_station) {
+            // An address that was shared by another app is put into the
+            // field of the screen, so that the user only has to press the
+            // button.
+            f = FragmentAddStation.forUrl(pendingSharedUrl);
+            pendingSharedUrl = null;
         } else if (selectedMenuItem == R.id.nav_item_imported) {
             f = new FragmentImported();
         } else if (selectedMenuItem == R.id.nav_item_near_me) {
@@ -658,6 +731,10 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
+
+        // Another app can share an address with RadioDroid while the app is
+        // already open.
+        handleSharedAddress(intent);
     }
 
     /**
@@ -935,6 +1012,8 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
             myToolbar.setTitle(R.string.nav_item_alarm);
         } else if (selectedMenuItem == R.id.nav_item_import) {
             myToolbar.setTitle(R.string.nav_item_import);
+        } else if (selectedMenuItem == R.id.nav_item_add_station) {
+            myToolbar.setTitle(R.string.add_station_title);
         } else if (selectedMenuItem == R.id.nav_item_imported) {
             myToolbar.setTitle(R.string.imported_title);
         } else if (selectedMenuItem == R.id.nav_item_near_me) {
@@ -1709,6 +1788,8 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
                 return R.id.nav_item_alarm;
             } else if (currentFragment instanceof FragmentImport) {
                 return R.id.nav_item_import;
+            } else if (currentFragment instanceof FragmentAddStation) {
+                return R.id.nav_item_add_station;
             } else if (currentFragment instanceof FragmentImported) {
                 return R.id.nav_item_imported;
             } else if (currentFragment instanceof FragmentNearMe) {

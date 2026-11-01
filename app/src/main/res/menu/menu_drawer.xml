@@ -22,6 +22,11 @@
             android:title="@string/nav_item_alarm" />
 
         <item
+            android:id="@+id/nav_item_add_station"
+            android:icon="@drawable/ic_add_24dp"
+            android:title="@string/nav_item_add_station" />
+
+        <item
             android:id="@+id/nav_item_import"
             android:icon="@drawable/ic_load_playlist_24dp"
             android:title="@string/nav_item_import" />

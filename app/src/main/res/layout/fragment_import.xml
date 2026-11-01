@@ -52,6 +52,15 @@
             android:layout_marginTop="4dp"
             android:text="@string/import_source_top_categories" />
 
+        <Button
+            android:id="@+id/importButtonRefresh"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:enabled="false"
+            android:text="@string/import_refresh" />
+
         <androidx.appcompat.widget.SwitchCompat
             android:id="@+id/importXmPlaylist"
             android:layout_width="match_parent"
@@ -74,6 +83,27 @@
             android:imeOptions="actionSearch"
             android:inputType="text"
             android:maxLines="1" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:text="@string/import_category_label"
+                android:textAppearance="?attr/textAppearanceBody1" />
+
+            <Spinner
+                android:id="@+id/importCategory"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
+        </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -111,12 +141,28 @@
             android:enabled="false"
             android:text="@string/import_start" />
 
+        <Button
+            android:id="@+id/importButtonCancel"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/import_cancel"
+            android:visibility="gone" />
+
         <ProgressBar
             android:id="@+id/importProgress"
             style="?android:attr/progressBarStyleHorizontal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:indeterminate="true"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/importProgressText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="?attr/textAppearanceCaption"
             android:visibility="gone" />
     </LinearLayout>
 

@@ -10,4 +10,35 @@
     <string name="import_xtream_network">Could not reach the Xtream server. Check the connection and server address.</string>
     <string name="import_xtream_http">The Xtream server returned HTTP %1$d.</string>
     <string name="import_xtream_response">The server returned an unsupported Xtream response.</string>
+
+    <!-- The categories of the preview. -->
+    <string name="import_category_label">Category</string>
+    <string name="import_category_all">All categories</string>
+    <string name="import_selection_category">%1$d of %2$d stations of this category are picked, %3$d of all stations are picked</string>
+    <string name="import_selection_filtered">%1$d of %2$d stations that are shown are picked, %3$d of all stations are picked</string>
+
+    <!-- The playlist that was read the last time. -->
+    <string name="import_refresh">Read the last playlist again</string>
+    <string name="import_found_format">%1$d stations were found, the format is %2$s</string>
+
+    <!-- The progress of the import and the button that stops it. -->
+    <string name="import_progress_text">%1$d of %2$d stations are done</string>
+    <string name="import_cancel">Stop the import</string>
+    <string name="import_cancelled">The import was stopped. %1$d stations were written.</string>
+
+    <!-- The stations that could not be imported. -->
+    <string name="import_failures_title">Stations that could not be imported</string>
+    <string name="import_failure_line">%1$s - %2$s</string>
+    <string name="import_failures_more">and %1$d more</string>
+
+    <!-- The errors of the sources. Every text names the source that failed. -->
+    <string name="import_error_file_reason">The playlist file could not be read: %1$s</string>
+    <string name="import_error_url_reason">The playlist could not be read from the address: %1$s</string>
+    <string name="import_error_url_http">The playlist could not be read from the address. The server returned HTTP %1$d.</string>
+    <string name="import_error_url_empty">The playlist could not be read from the address. The server sent no content.</string>
+    <string name="import_error_xtream_account">The Xtream server did not accept the address or the account.</string>
+
+    <!-- The words that the radio browser gave for the stations of the list. -->
+    <string name="import_enriched">%1$d stations got their country, their genres and their logo from the radio browser</string>
+    <string name="import_duplicates">%1$d stations are in the list twice and were not picked</string>
 </resources>

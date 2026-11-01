@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The texts of the screen that adds a station.
+
+    The steps of the search for a stream are named here, so that the user
+    sees what the app is doing while it looks for the sound of the station.
+-->
+<resources>
+    <string name="add_station_title">Add station</string>
+    <string name="nav_item_add_station">Add station</string>
+    <string name="add_station_url_hint">Address of the stream or of the station</string>
+    <string name="add_station_name_hint">Name of the station (optional)</string>
+    <string name="add_station_button">Add the station</string>
+    <string name="add_station_placeholder">example.org/stream</string>
+
+    <!-- The steps of the search for a stream. -->
+    <string name="add_station_step_checking_url">Checking the address…</string>
+    <string name="add_station_step_finding_station">Finding the station…</string>
+    <string name="add_station_step_testing_streams">Testing the streams…</string>
+    <string name="add_station_step_ready">The station is ready.</string>
+    <string name="add_station_step_failed">No station was found.</string>
+
+    <!-- The results of the search. -->
+    <string name="add_station_added">%1$s was added.</string>
+    <string name="add_station_already_there">%1$s is already in the app.</string>
+    <string name="add_station_error_no_address">Write the address of the stream or of the station.</string>
+    <string name="add_station_error_no_stream">No stream was found at this address. Try the address of the stream itself.</string>
+    <string name="add_station_error_tls">The station refused the connection. Its page may be open to the people of the country only.</string>
+    <string name="add_station_error_network">The address could not be reached. Check the connection.</string>
+    <string name="add_station_choose_title">Which stream do you mean?</string>
+    <string name="add_station_choose_message">More than one stream was found. Pick the one you want.</string>
+    <string name="add_station_candidate_from_page">found on the page of the station</string>
+    <string name="add_station_candidate_from_script">found in a script of the station</string>
+    <string name="add_station_candidate_from_panel">found in the list of the server</string>
+    <string name="add_station_candidate_from_embed">found in the player of another site</string>
+    <string name="add_station_candidate_from_directory">known by the radio browser</string>
+</resources>

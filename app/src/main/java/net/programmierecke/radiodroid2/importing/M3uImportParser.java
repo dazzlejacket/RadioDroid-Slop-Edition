@@ -197,6 +197,19 @@ public final class M3uImportParser {
             if (duration > 0) {
                 station.bitrate = 0;
             }
+            if (!station.isUsable()) {
+                // A line that is not an address of a stream is not a station.
+                // The other readers of a playlist leave such lines out as
+                // well, so that the preview shows the stations and not the
+                // words of the file.
+                attributes = new LinkedHashMap<>();
+                title = "";
+                group = "";
+                userAgent = "";
+                radioBrowserUuid = "";
+                entryStarted = false;
+                continue;
+            }
             station.ensureUuid();
             stations.add(station);
             lastStation = station;

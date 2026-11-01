@@ -116,6 +116,21 @@ public final class ImportSource {
     }
 
     /**
+     * Whether the radio browser is asked about the stations of this source.
+     *
+     * <p>A playlist that comes from a file or from the web knows a station
+     * often only by its name and by its address, and the radio browser knows
+     * much more about it. The channels of an Xtream account and the
+     * categories of the radio browser come from the radio browser itself, so
+     * it is not asked about them again.</p>
+     *
+     * @return true when the radio browser is asked about the stations.
+     */
+    public boolean needsEnrichment() {
+        return key.startsWith("file:") || key.startsWith("url:");
+    }
+
+    /**
      * The id of the folder that holds the stations of the source.
      *
      * <p>The id is built from the key of the source, so that the same
