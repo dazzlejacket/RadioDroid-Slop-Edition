@@ -48,12 +48,18 @@ $env:ANDROID_SDK_ROOT = $env:ANDROID_HOME
 
 Result: **BUILD SUCCESSFUL**.
 
-The packages that came out of it:
+The packages that came out of it. The name of a package carries the commit it
+was built from, so it shows the commit of the phase (`55b2fe60`):
 
-| Package | File |
-|---|---|
-| free (debug) | `app/build/outputs/apk/free/debug/RadioDroid-free-debug-DEV-0.86.912-morckx-e08e4239.apk` |
-| play (debug) | `app/build/outputs/apk/play/debug/RadioDroid-play-debug-DEV-0.86.912-morckx-e08e4239.apk` |
+| Package | File | Size | SHA-256 |
+|---|---|---|---|
+| free (debug) | `app/build/outputs/apk/free/debug/RadioDroid-free-debug-DEV-0.86.912-morckx-55b2fe60.apk` | 17 510 383 B | `542B7B2B11BFD3E838CB7F82CADC75E4B316FBF638AD62085C221D07994B8C40` |
+| play (debug) | `app/build/outputs/apk/play/debug/RadioDroid-play-debug-DEV-0.86.912-morckx-55b2fe60.apk` | 18 913 209 B | `5219F38F78DE91333FB7276BDB3AFC21BFB438415761A20309DDABCFD64D3DDA` |
+
+The build above is the one of the **committed** state of the phase. The
+package of the `free` flavour was installed on the phone and the walk of the
+screens was run again on it: the steps *direct*, *homepage*, *m3u* and
+*one* ended with **0 steps failed**.
 
 ## 3. The tests
 
