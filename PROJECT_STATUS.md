@@ -631,22 +631,26 @@ These are **not** claimed as done anywhere in this repository.
   (`BrowserItemFactory`, `RadioDroidBrowser`), and the Android Auto track of
   the workspace (`validation/android-auto-optimization/`) is a separate
   research track.
-* **The app bar of the list ends up under the status bar when the list is
-  scrolled.** The title is then drawn over the clock and the button of the
-  drawer cannot be tapped. The defect is older than Phase 11 — the code that
+* **The app bar of the list ended up under the status bar when the list was
+  scrolled.** The title was then drawn over the clock and the button of the
+  drawer could not be tapped. The defect was older than Phase 11 — the code that
   applies the insets (`utils/EdgeToEdgeHelper.java`) was not touched by the
   phases 9, 10 or 11. It was reported and deliberately not repaired, because
   it is not the layout of the full player
-  (`validation/phase11-final-verification/RESULTS.md` § 4.5). It is worth a
-  phase of its own.
-* **The mini player of the app is covered by the bar of the navigation of the
-  app.** Only the upper part of the mini player can be seen in the portrait
-  mode. The defect is older than Phase 12 — the picture of Phase 11
+  (`validation/phase11-final-verification/RESULTS.md` § 4.5). **It was repaired
+  by Phase 22** (the flags `scroll|enterAlways` are gone) **and verified on a
+  device in Phase 23**: `app_bar_layout` stands at `[0,0][1080,257]` before,
+  during and after the list is scrolled.
+* **The mini player of the app was covered by the bar of the navigation of the
+  app.** Only the upper part of the mini player could be seen in the portrait
+  mode. The defect was older than Phase 12 — the picture of Phase 11
   (`validation/phase11-final-verification/screens-dark/player_small.png`) shows
   the same — and it was reported, not repaired, because the sheet of the player
   has to end above the bar of the navigation of the app and that is a change of
   the layout of the app
-  (`validation/phase12-report-fixes/RESULTS.md` § 4).
+  (`validation/phase12-report-fixes/RESULTS.md` § 4). **It was repaired by
+  Phase 22 and verified on a device in Phase 23**: the row of the player ends
+  at 2200 and the navigation bar starts at 2200.
 * **The stations of the report of the user (the "akl" stations) were not on the
   device of the check.** The cause of the white mini player was found in the
   code — the crop of the logo that came in with the change from Picasso to
@@ -708,10 +712,9 @@ These are **not** claimed as done anywhere in this repository.
 
 ## Next steps
 
-1. **Repair the app bar of the list** — it ends up under the status bar when
-   the list is scrolled, so the title is drawn over the clock and the button
-   of the drawer cannot be tapped. The defect is older than Phase 11 and was
-   reported, not repaired
+1. ~~**Repair the app bar of the list**~~ — **done in Phase 22 and verified on
+   a device in Phase 23**: `app_bar_layout` stands at `[0,0][1080,257]` while
+   the list is scrolled
    ([`validation/phase11-final-verification/RESULTS.md`](validation/phase11-final-verification/RESULTS.md)
    § 4.5).
 2. **Look at the mini player of the stations of the report of the user** on
@@ -892,3 +895,119 @@ The phase was built and checked: **1244 unit tests in 147 classes, 0 failures, 3
 Limits: **Android Auto** was not checked on a car head unit (the tree of the car reads the same folders from the same database, and this phase did not touch that code); a **tablet** was not measured, the device is a phone; the **metadata of a station that sends machine text** is shown as it was sent — the decision whether a text is the name of a song belongs to the normalisation of the metadata, which was delivered in phase 14 and was not changed by this one. No push and no pull request.
 
 Report: [the modernization of the interface](UI_UX_MODERNIZATION.md). Evidence: [results](validation/ui-ux-modernization/RESULTS.md).
+
+---
+
+## Phase 23 — The integration of the phases (2026-11-01) ✅
+
+The work of several agents stood on several branches, and the task was to
+deliver **one** RadioDroid that carries all of it — the automatic metadata of
+Phase 17, the generalized discovery of Phase 20 with Ibero 90.9 and the fix of
+its time, the Add Station and the modern import of Phase 21, and the
+modernized interface of Phase 22 — without losing anybody's work.
+
+**The audit of the repositories answered the question before a single file was
+touched.** The commits `5efe5c47` (Phase 21), `54fdae56` and `d39a2fa4`
+(Phase 22) and `e08e4239` (Phase 20) were **already ancestors of the tip** of
+the branch `feature/metadata-pipeline-audit`, in one straight line:
+
+```
+d39a2fa4  Phase 22 — the tracker
+54fdae56  Phase 22 — the bar that stays, the row that works
+22d0253e  the packages of the committed state in the evidence
+55b2fe60  the build of the committed state of the phase
+5efe5c47  Phase 21 — Add station, and an import that reads every playlist
+e08e4239  Phase 20 — the generalized metadata discovery for every station
+```
+
+Every other branch of the repository was **strictly behind** that tip (13, 43,
+51 and 56 commits behind), so no branch held work that the tip was missing.
+The working tree was clean: there was no uncommitted work to preserve, and
+**nothing was reset, cleaned, discarded, overwritten or cherry-picked**.
+
+**No product code was changed by this phase.** The integration was already in
+the history; the phase proved it, and the product repository is still exactly
+at `d39a2fa4` with an empty `git status`.
+
+The overlaps that had to be checked were the *semantic* ones — a loss does not
+have to be a conflict of the merge to be a loss:
+
+| File | Phase 20 / Phase 21 | Phase 22 | Both in the final file? |
+|---|---|---|---|
+| `FragmentPlayerFull.java` | the hint of a song that was found but not heard (`:715-724`) | the song, the artist and the state of the stream, each on a line of its own (`:137-138`, `:259-260`, `:782-806`, `:840-844`) | **yes** |
+| `ActivityMain.java` | the entry of the drawer and the shared address (`:79`, `:179`, `:538`, `:580`, `:584`, `:1040`, `:1869`) | the app bar and the row of the mini player (`:95`, `:403`, `:927`, `:1282-1310`, `:1505`) | **yes** |
+| `res/xml/preferences.xml` | — | thirteen groups became seven | **no key of a setting lost**; only the twelve old keys of the groups were replaced by the seven new ones, and `last_fm_api_key`, which stood twice, stands now once |
+
+There is **no conflict marker** anywhere in `app/src`.
+
+The build was made from nothing — `clean` first, a separate daemon, every task
+executed again:
+
+```
+BUILD SUCCESSFUL in 1m 47s
+98 actionable tasks: 98 executed
+```
+
+**1244 tests in 147 suites — 0 failures, 0 errors, 3 skipped.** These are the
+tests of the *combined* tree, run in one go; the counts of the separate phases
+are not used as a proof here. Every one of the 146 test classes that exists on
+disk has a result file, so no test of any phase was silently skipped. Lint:
+**921 issues, 0 errors**, under `abortOnError true`. Both debug packages were
+built (free and play).
+
+On a phone (moto g power 5G, Android 15) the free package was installed
+**over** the app that was already there, with the same `versionCode` and the
+same name of the package, so the installations of the users are updated in
+place. The data of the user was fingerprinted before and after the install and
+is **identical** — 2287 stations, 30 favourites, 2270 imported, 249 rows of the
+history, the same digests of the stations, of the history and of the
+preferences — and `firstInstallTime` stayed at the 25th of October. **No
+uninstall, no clear-data, no writing into the database of the phone, no push
+and no pull request.**
+
+The walks on the phone:
+
+| Walk | Result |
+|---|---|
+| Phase 21 — Add Station and the modern import | **19 of 19 steps** |
+| Phase 22 — the interface, light theme | **0 checks failed** |
+| Phase 22 — the interface, dark theme | **0 checks failed** |
+| The full player, the notification, the media session | **0 checks failed** |
+| Ibero 90.9 | **0 checks failed** |
+| The playback with the screen off | **PASS** |
+
+The Ibero 90.9 station was added through the screen of the app and played, and
+the app found the list of the station by itself:
+
+```
+METADATA_DISCOVERY result=matched-recent
+METADATA_DISCOVERY source=third-party proof=third-party-name start=2026-11-01 08:28:43
+```
+
+The request was made at **08:31:13** and the reading is stamped **08:28:43**,
+so the age of the song is positive — the fix of the time of Ibero holds. The
+proof of the identity is the **name** of the station, because the list of
+Ibero follows the `/autodj` mount and not the `/live` mount that the app
+plays.
+
+One step of the Phase 21 walk failed in the first run (*"the entry of the
+drawer was not found"*) and passed when it was run on its own: the cold start
+of the app with 2300 stations in the database was too fast for the walk, not a
+defect of the app. Three further failures of the supplementary walk were
+faults of the walk and were checked against the phone before they were called
+failures — the media session **does** carry the title and the artist, the
+favourites are a **grid of 39 covers** and not a list of names, and the 145
+"errors" came from the helper that reads the screen, not from RadioDroid: the
+log of the app alone holds **no** fatal exception and **no** error of the
+player.
+
+Limits: the coverage of the discovery of the metadata is still small (most
+stations have no source the app can reach); the endpoint of Melodía is 10 min
+17 s ahead of the audio; **Android Auto** was not checked on a car head unit;
+the engine of the playback was **not** rewritten; the MediaSession class was
+not migrated to Media3's `MediaSession`; AsyncTask was not removed; the
+Last.fm scrobbling and the StellarTunerLog lookup need a key of the user; no
+CI runner and no Play-signed release build. No push and no pull request.
+
+Report: [the audit of the integrated release](../INTEGRATED_RELEASE_AUDIT.md).
+Evidence: [the results of the integration](../validation/integration/RESULTS.md).
