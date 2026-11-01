@@ -9,8 +9,8 @@ proved it on a phone.
 | | |
 |---|---|
 | the branch | `feature/metadata-pipeline-audit` |
-| the HEAD of the branch | `9004ee6e50712bd0f2bd15d9ba73e8c69eb171eb` (the tracker and the evidence of this phase — **no code**) |
-| the commit of the code | `d39a2fa4c9452c9e505b40db36016e4f00e778fa` |
+| the commit of the code | `d39a2fa4c9452c9e505b40db36016e4f00e778fa` — the commit the package was built from |
+| the commits after it | the tracker of the product and the evidence of this phase — **no code** (`git log --oneline d39a2fa4..HEAD`) |
 | the package that was on the phone | `RadioDroid-free-debug-DEV-0.86.912-morckx-d39a2fa4.apk` |
 
 The commits of the phases are **ancestors** of that tip, in one straight line:

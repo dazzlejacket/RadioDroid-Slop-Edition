@@ -920,8 +920,8 @@ d39a2fa4  Phase 22 — the tracker
 e08e4239  Phase 20 — the generalized metadata discovery for every station
 ```
 
-Every other branch of the repository was **strictly behind** that tip (14, 44,
-52, 57 and 59 commits behind), so no branch held work that the tip was
+Every other branch of the repository was **strictly behind** that commit (13,
+43, 51, 56 and 58 commits behind it), so no branch held work that it was
 missing.
 The working tree was clean: there was no uncommitted work to preserve, and
 **nothing was reset, cleaned, discarded, overwritten or cherry-picked**.
