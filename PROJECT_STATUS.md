@@ -920,14 +920,16 @@ d39a2fa4  Phase 22 — the tracker
 e08e4239  Phase 20 — the generalized metadata discovery for every station
 ```
 
-Every other branch of the repository was **strictly behind** that tip (13, 43,
-51 and 56 commits behind), so no branch held work that the tip was missing.
+Every other branch of the repository was **strictly behind** that tip (14, 44,
+52, 57 and 59 commits behind), so no branch held work that the tip was
+missing.
 The working tree was clean: there was no uncommitted work to preserve, and
 **nothing was reset, cleaned, discarded, overwritten or cherry-picked**.
 
 **No product code was changed by this phase.** The integration was already in
-the history; the phase proved it, and the product repository is still exactly
-at `d39a2fa4` with an empty `git status`.
+the history; the phase proved it, and the code of the product is still exactly
+at `d39a2fa4` — the only commit after it is this tracker and the evidence of
+the phase.
 
 The overlaps that had to be checked were the *semantic* ones — a loss does not
 have to be a conflict of the merge to be a loss:
