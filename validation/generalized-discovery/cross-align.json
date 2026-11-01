@@ -1,0 +1,515 @@
+{
+  "capture": "ibero-live-20261101T031123Z.mp3",
+  "started_epoch": 1793501782.5,
+  "level_db": -16.654573440551758,
+  "floor_db": -35.166419982910156,
+  "gaps": [
+    {
+      "start_ms": 4940,
+      "end_ms": 23680,
+      "at_ms": 14310,
+      "length_ms": 18740
+    },
+    {
+      "start_ms": 149440,
+      "end_ms": 152980,
+      "at_ms": 151210,
+      "length_ms": 3540
+    },
+    {
+      "start_ms": 214560,
+      "end_ms": 216800,
+      "at_ms": 215680,
+      "length_ms": 2240
+    },
+    {
+      "start_ms": 218800,
+      "end_ms": 219200,
+      "at_ms": 219000,
+      "length_ms": 400
+    },
+    {
+      "start_ms": 221180,
+      "end_ms": 222500,
+      "at_ms": 221840,
+      "length_ms": 1320
+    },
+    {
+      "start_ms": 232340,
+      "end_ms": 232640,
+      "at_ms": 232480,
+      "length_ms": 300
+    },
+    {
+      "start_ms": 234840,
+      "end_ms": 235040,
+      "at_ms": 234940,
+      "length_ms": 200
+    },
+    {
+      "start_ms": 240380,
+      "end_ms": 240580,
+      "at_ms": 240480,
+      "length_ms": 200
+    },
+    {
+      "start_ms": 262580,
+      "end_ms": 263300,
+      "at_ms": 262940,
+      "length_ms": 720
+    },
+    {
+      "start_ms": 265200,
+      "end_ms": 265620,
+      "at_ms": 265400,
+      "length_ms": 420
+    },
+    {
+      "start_ms": 273160,
+      "end_ms": 274560,
+      "at_ms": 273860,
+      "length_ms": 1400
+    },
+    {
+      "start_ms": 280160,
+      "end_ms": 280400,
+      "at_ms": 280280,
+      "length_ms": 240
+    },
+    {
+      "start_ms": 291120,
+      "end_ms": 291320,
+      "at_ms": 291220,
+      "length_ms": 200
+    },
+    {
+      "start_ms": 292900,
+      "end_ms": 293120,
+      "at_ms": 293000,
+      "length_ms": 220
+    },
+    {
+      "start_ms": 299560,
+      "end_ms": 300200,
+      "at_ms": 299880,
+      "length_ms": 640
+    },
+    {
+      "start_ms": 309160,
+      "end_ms": 310780,
+      "at_ms": 309970,
+      "length_ms": 1620
+    },
+    {
+      "start_ms": 314940,
+      "end_ms": 315580,
+      "at_ms": 315260,
+      "length_ms": 640
+    },
+    {
+      "start_ms": 319260,
+      "end_ms": 322120,
+      "at_ms": 320690,
+      "length_ms": 2860
+    },
+    {
+      "start_ms": 324360,
+      "end_ms": 324760,
+      "at_ms": 324560,
+      "length_ms": 400
+    },
+    {
+      "start_ms": 326520,
+      "end_ms": 326860,
+      "at_ms": 326680,
+      "length_ms": 340
+    },
+    {
+      "start_ms": 329380,
+      "end_ms": 330300,
+      "at_ms": 329840,
+      "length_ms": 920
+    },
+    {
+      "start_ms": 338880,
+      "end_ms": 340800,
+      "at_ms": 339840,
+      "length_ms": 1920
+    },
+    {
+      "start_ms": 343740,
+      "end_ms": 346420,
+      "at_ms": 345080,
+      "length_ms": 2680
+    },
+    {
+      "start_ms": 348180,
+      "end_ms": 355000,
+      "at_ms": 351590,
+      "length_ms": 6820
+    },
+    {
+      "start_ms": 356500,
+      "end_ms": 360640,
+      "at_ms": 358570,
+      "length_ms": 4140
+    },
+    {
+      "start_ms": 362660,
+      "end_ms": 363080,
+      "at_ms": 362860,
+      "length_ms": 420
+    },
+    {
+      "start_ms": 365020,
+      "end_ms": 367140,
+      "at_ms": 366080,
+      "length_ms": 2120
+    },
+    {
+      "start_ms": 371440,
+      "end_ms": 377160,
+      "at_ms": 374300,
+      "length_ms": 5720
+    },
+    {
+      "start_ms": 378780,
+      "end_ms": 387680,
+      "at_ms": 383230,
+      "length_ms": 8900
+    },
+    {
+      "start_ms": 389320,
+      "end_ms": 390800,
+      "at_ms": 390060,
+      "length_ms": 1480
+    },
+    {
+      "start_ms": 395620,
+      "end_ms": 397020,
+      "at_ms": 396320,
+      "length_ms": 1400
+    },
+    {
+      "start_ms": 401020,
+      "end_ms": 405140,
+      "at_ms": 403080,
+      "length_ms": 4120
+    },
+    {
+      "start_ms": 412680,
+      "end_ms": 412880,
+      "at_ms": 412780,
+      "length_ms": 200
+    },
+    {
+      "start_ms": 430460,
+      "end_ms": 430740,
+      "at_ms": 430600,
+      "length_ms": 280
+    },
+    {
+      "start_ms": 437420,
+      "end_ms": 437720,
+      "at_ms": 437560,
+      "length_ms": 300
+    },
+    {
+      "start_ms": 440580,
+      "end_ms": 440780,
+      "at_ms": 440680,
+      "length_ms": 200
+    },
+    {
+      "start_ms": 445180,
+      "end_ms": 445420,
+      "at_ms": 445300,
+      "length_ms": 240
+    },
+    {
+      "start_ms": 451400,
+      "end_ms": 453200,
+      "at_ms": 452300,
+      "length_ms": 1800
+    },
+    {
+      "start_ms": 654200,
+      "end_ms": 654480,
+      "at_ms": 654340,
+      "length_ms": 280
+    },
+    {
+      "start_ms": 663360,
+      "end_ms": 663920,
+      "at_ms": 663640,
+      "length_ms": 560
+    },
+    {
+      "start_ms": 666240,
+      "end_ms": 668860,
+      "at_ms": 667550,
+      "length_ms": 2620
+    },
+    {
+      "start_ms": 674620,
+      "end_ms": 674860,
+      "at_ms": 674740,
+      "length_ms": 240
+    },
+    {
+      "start_ms": 688240,
+      "end_ms": 690020,
+      "at_ms": 689130,
+      "length_ms": 1780
+    },
+    {
+      "start_ms": 691740,
+      "end_ms": 691940,
+      "at_ms": 691840,
+      "length_ms": 200
+    },
+    {
+      "start_ms": 713460,
+      "end_ms": 713680,
+      "at_ms": 713560,
+      "length_ms": 220
+    },
+    {
+      "start_ms": 845580,
+      "end_ms": 845780,
+      "at_ms": 845680,
+      "length_ms": 200
+    },
+    {
+      "start_ms": 848420,
+      "end_ms": 848740,
+      "at_ms": 848580,
+      "length_ms": 320
+    },
+    {
+      "start_ms": 851400,
+      "end_ms": 852820,
+      "at_ms": 852110,
+      "length_ms": 1420
+    },
+    {
+      "start_ms": 856680,
+      "end_ms": 856940,
+      "at_ms": 856800,
+      "length_ms": 260
+    },
+    {
+      "start_ms": 859640,
+      "end_ms": 859920,
+      "at_ms": 859780,
+      "length_ms": 280
+    },
+    {
+      "start_ms": 861520,
+      "end_ms": 862180,
+      "at_ms": 861850,
+      "length_ms": 660
+    },
+    {
+      "start_ms": 866740,
+      "end_ms": 867660,
+      "at_ms": 867200,
+      "length_ms": 920
+    },
+    {
+      "start_ms": 869220,
+      "end_ms": 869500,
+      "at_ms": 869360,
+      "length_ms": 280
+    },
+    {
+      "start_ms": 871460,
+      "end_ms": 871760,
+      "at_ms": 871600,
+      "length_ms": 300
+    },
+    {
+      "start_ms": 876500,
+      "end_ms": 876700,
+      "at_ms": 876600,
+      "length_ms": 200
+    },
+    {
+      "start_ms": 878260,
+      "end_ms": 878960,
+      "at_ms": 878610,
+      "length_ms": 700
+    }
+  ],
+  "changes": [
+    {
+      "offset_ms": 1500,
+      "song": "BLACKSTAR",
+      "artist": "GENESIS OWUZU, THE DRUMS",
+      "raw": "11/01/2026 02:56:24",
+      "ambiguity_s": 3698.797
+    },
+    {
+      "offset_ms": 7500,
+      "song": "MY NUMBER",
+      "artist": "FOALS",
+      "raw": "11/01/2026 01:56:30",
+      "ambiguity_s": 3704.797
+    },
+    {
+      "offset_ms": 19500,
+      "song": "LA CUMBIA DEL EXORCISTA",
+      "artist": "PEQUENOS STARS",
+      "raw": "10/31/2026 17:56:42",
+      "ambiguity_s": 3716.797
+    },
+    {
+      "offset_ms": 44500,
+      "song": "NEEDLE TRADE OFF",
+      "artist": "G?GGS",
+      "raw": "10/31/2026 20:57:07",
+      "ambiguity_s": 3741.797
+    },
+    {
+      "offset_ms": 57500,
+      "song": "NI CHICHA NI LIMONADA",
+      "artist": "LOS IMPARCIALES",
+      "raw": "10/31/2026 18:57:20",
+      "ambiguity_s": 3754.797
+    },
+    {
+      "offset_ms": 77500,
+      "song": "WORK IT",
+      "artist": "SOULWAX REMIX MARIE DAVIDSON, SOULWAX",
+      "raw": "10/31/2026 16:57:40",
+      "ambiguity_s": 3774.797
+    },
+    {
+      "offset_ms": 109500,
+      "song": "FLOATING PARADE",
+      "artist": "MICHAEL KIWANUKA",
+      "raw": "11/01/2026 00:58:12",
+      "ambiguity_s": 3806.797
+    },
+    {
+      "offset_ms": 153500,
+      "song": "CATS CRADLE!",
+      "artist": "SAYA GRAY",
+      "raw": "11/01/2026 02:58:56",
+      "ambiguity_s": 3850.797
+    },
+    {
+      "offset_ms": 178500,
+      "song": "NOTHING TASTES AS GOOD AS IT FEELS",
+      "artist": "LAMBRINI GIRLS",
+      "raw": "10/31/2026 20:59:21",
+      "ambiguity_s": 3875.797
+    },
+    {
+      "offset_ms": 268500,
+      "song": "LET X = X",
+      "artist": "LAURIE ANDERSON",
+      "raw": "11/01/2026 01:00:51",
+      "ambiguity_s": 3965.797
+    },
+    {
+      "offset_ms": 304500,
+      "song": "BACK TO BLACK",
+      "artist": "AMY WINEHOUSE",
+      "raw": "10/31/2026 19:01:27",
+      "ambiguity_s": 4001.797
+    },
+    {
+      "offset_ms": 318500,
+      "song": "VENUS",
+      "artist": "AIR",
+      "raw": "10/31/2026 20:01:41",
+      "ambiguity_s": 4015.797
+    },
+    {
+      "offset_ms": 382500,
+      "song": "DEFAULT",
+      "artist": "ATOMS FOR PEACE",
+      "raw": "11/01/2026 02:02:45",
+      "ambiguity_s": 4079.797
+    },
+    {
+      "offset_ms": 504500,
+      "song": "APERTURE",
+      "artist": "HARRY STYLES",
+      "raw": "11/01/2026 01:04:47",
+      "ambiguity_s": 4198.203
+    },
+    {
+      "offset_ms": 554500,
+      "song": "COME TO ME NOW",
+      "artist": "KEVIN MORBY",
+      "raw": "10/31/2026 20:05:37",
+      "ambiguity_s": 4148.203
+    },
+    {
+      "offset_ms": 690500,
+      "song": "FELT MOUNTAIN",
+      "artist": "GOLDFRAPP",
+      "raw": "11/01/2026 02:07:53",
+      "ambiguity_s": 4012.203
+    },
+    {
+      "offset_ms": 809500,
+      "song": "KIDS",
+      "artist": "MGMT",
+      "raw": "11/01/2026 01:09:52",
+      "ambiguity_s": 3893.203
+    },
+    {
+      "offset_ms": 837500,
+      "song": "GOD",
+      "artist": "JOHN LENNON",
+      "raw": "10/31/2026 20:10:20",
+      "ambiguity_s": 3865.203
+    },
+    {
+      "offset_ms": 873500,
+      "song": "SHADOWPLAY",
+      "artist": "JOY DIVISION",
+      "raw": "10/31/2026 22:10:56",
+      "ambiguity_s": 3829.203
+    }
+  ],
+  "best": {
+    "offset_ms": 41300,
+    "matched": 7,
+    "spread": 1140,
+    "total": 19,
+    "pairs": [
+      [
+        109500,
+        410
+      ],
+      [
+        178500,
+        800
+      ],
+      [
+        268500,
+        170
+      ],
+      [
+        304500,
+        720
+      ],
+      [
+        318500,
+        1230
+      ],
+      [
+        809500,
+        1310
+      ],
+      [
+        837500,
+        190
+      ]
+    ]
+  }
+}

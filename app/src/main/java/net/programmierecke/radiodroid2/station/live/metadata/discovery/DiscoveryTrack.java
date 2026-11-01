@@ -20,11 +20,22 @@ public final class DiscoveryTrack {
      */
     public static final long CURRENT_SONG_LEASE_MS = 10 * 60 * 1000L;
 
+    /**
+     * How long a track that was found may be shown as the song that plays now.
+     */
+    public static final long MAX_AGE_MILLIS = 60_000L;
+
     public final String artist, title;
     public final long stamp;
     public final boolean requiresAudioIdentity;
     private final long currentIntervalDeadline;
     public final String bindingKey;
+    /** The kind of the place that named the track. */
+    public final MetadataSourceTier tier;
+    /** The proof that the place belongs to the station. */
+    public final MetadataIdentityProof proof;
+    /** The moment at which the song started, 0 when the source named none. */
+    public final long songStartMillis;
 
     public DiscoveryTrack(String artist, String title, long stamp) {
         this(artist, title, stamp, false);
@@ -36,21 +47,68 @@ public final class DiscoveryTrack {
 
     public DiscoveryTrack(String artist, String title, long stamp, boolean requiresAudioIdentity,
                           long currentIntervalDeadline) {
-        this(artist, title, stamp, requiresAudioIdentity, currentIntervalDeadline, "");
+        this(artist, title, stamp, requiresAudioIdentity, currentIntervalDeadline, "",
+                MetadataSourceTier.PLATFORM, MetadataIdentityProof.PLATFORM_MOUNT, 0);
     }
 
     private DiscoveryTrack(String artist, String title, long stamp, boolean requiresAudioIdentity,
-                           long currentIntervalDeadline, String bindingKey) {
+                           long currentIntervalDeadline, String bindingKey,
+                           MetadataSourceTier tier, MetadataIdentityProof proof, long songStartMillis) {
         this.artist = artist.trim();
         this.title = title.trim();
         this.stamp = stamp;
         this.requiresAudioIdentity = requiresAudioIdentity;
         this.currentIntervalDeadline = currentIntervalDeadline;
         this.bindingKey = bindingKey;
+        this.tier = tier;
+        this.proof = proof;
+        this.songStartMillis = songStartMillis;
+    }
+
+    /**
+     * The same track with the proof of the place that named it.
+     *
+     * @param tier            the kind of the place
+     * @param proof           the proof that the place belongs to the station
+     * @param songStartMillis the moment at which the song started, 0 when unknown
+     * @return a new track.
+     */
+    public DiscoveryTrack withSource(MetadataSourceTier tier, MetadataIdentityProof proof,
+                                     long songStartMillis) {
+        return new DiscoveryTrack(artist, title, stamp, requiresAudioIdentity, currentIntervalDeadline,
+                bindingKey, tier, proof, songStartMillis);
     }
 
     public DiscoveryTrack withBindingKey(String bindingKey) {
-        return new DiscoveryTrack(artist, title, stamp, requiresAudioIdentity, currentIntervalDeadline, bindingKey);
+        return new DiscoveryTrack(artist, title, stamp, requiresAudioIdentity, currentIntervalDeadline,
+                bindingKey, tier, proof, songStartMillis);
+    }
+
+    /**
+     * Whether the place that named the track may say that it plays now.
+     *
+     * @return true when the track may be shown as the song that plays now.
+     */
+    public boolean mayClaimNowPlaying() {
+        return proof.mayClaimNowPlaying();
+    }
+
+    /**
+     * Whether the track may be shown as the song that plays now.
+     *
+     * <p>A source that may not say that a song plays now, a track that has
+     * to be heard in the audio first, a track that is not fresh any more and
+     * a track that was found too long ago may not be shown as the song that
+     * plays now. A source outside of the station may follow another channel
+     * of the same station, and its name of a track is only a hint.</p>
+     *
+     * @param now     the moment of the check
+     * @param foundAt the moment at which the track was found
+     * @return true when the track may be shown as the song that plays now.
+     */
+    public boolean mayBeShownAsNowPlaying(long now, long foundAt) {
+        return mayClaimNowPlaying() && !requiresAudioIdentity && fresh(now)
+                && now - foundAt <= MAX_AGE_MILLIS;
     }
 
     public boolean fresh(long now) {

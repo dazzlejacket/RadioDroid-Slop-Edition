@@ -1,0 +1,133 @@
+# Ibero 90.9 (http://noasrv.caster.fm:10182/live)
+   http://noasrv.caster.fm:10182/status-json.xsl
+   http://noasrv.caster.fm:10182/statistics?json=1
+   http://noasrv.caster.fm:10182/api/nowplaying
+   https://noasrv.caster.fm/api/nowplaying
+   https://ibero909.fm/
+   https://ibero909.fm/playlist/
+   https://ibero909.fm/playlist/#breadcrumb
+   https://ibero909.fm/wp-admin/admin-ajax.php?action=get_radio_playlist
+# Ibero 90.9.1 (http://noasrv.caster.fm:10182/stream)
+   http://noasrv.caster.fm:10182/status-json.xsl
+   http://noasrv.caster.fm:10182/statistics?json=1
+   http://noasrv.caster.fm:10182/api/nowplaying
+   https://noasrv.caster.fm/api/nowplaying
+   https://ibero909.fm/playlist-9091
+   https://myradioenvivo.mx/sitemap.xml
+   https://myradioenvivo.mx/ibero-90-9/listas
+# Melodia Stereo (https://r90.letio.com/io/?gs=7000&type=master.m3u8)
+   https://api.instant.audio/data/playlist/11/melodia
+# Melodia Stereo 93.5 (https://server6.globalhostla.com:9266/stream)
+   https://server6.globalhostla.com:9266/status-json.xsl
+   https://server6.globalhostla.com:9266/statistics?json=1
+   https://server6.globalhostla.com:9266/api/nowplaying
+   https://server6.globalhostla.com/api/nowplaying
+   https://circuitomelodiastereo.com/
+   https://circuitomelodiastereo.com/circuito-melodia/
+   https://circuitomelodiastereo.com/wp-json/
+   https://circuitomelodiastereo.com/wp-admin/admin-ajax.php
+   https://myradioenvivo.mx/sitemap.xml
+# KEXP (https://kexp.streamguys1.com/kexp160.aac)
+   https://kexp.streamguys1.com/status-json.xsl
+   https://kexp.streamguys1.com/statistics?json=1
+   https://kexp.streamguys1.com/api/nowplaying
+   https://www.kexp.org/
+   https://myradioenvivo.mx/sitemap.xml
+# Radio Paradise (http://stream.radioparadise.com/aac-320)
+   http://stream.radioparadise.com/status-json.xsl
+   http://stream.radioparadise.com/statistics?json=1
+   http://stream.radioparadise.com/api/nowplaying
+   https://stream.radioparadise.com/api/nowplaying
+   https://radioparadise.com/
+   https://myradioenvivo.mx/sitemap.xml
+# SomaFM Groove Salad (https://ice1.somafm.com/groovesalad-128-mp3)
+   https://ice1.somafm.com/status-json.xsl
+   https://ice1.somafm.com/statistics?json=1
+   https://ice1.somafm.com/api/nowplaying
+   https://somafm.com/groovesalad/
+   https://somafm.com/playlist/
+   https://somafm.com/playlist/index.html
+   https://somafm.com/playlist/charts.html
+   https://somafm.com/playlist/tracking.html
+   https://somafm.com/groovesalad/songhistory.html
+   https://somafm.com/groovesalad/toptracks.html
+# Radio Swiss Jazz (http://stream.srg-ssr.ch/m/rsj/mp3_128)
+   http://stream.srg-ssr.ch/status-json.xsl
+   http://stream.srg-ssr.ch/statistics?json=1
+   http://stream.srg-ssr.ch/api/nowplaying
+   https://stream.srg-ssr.ch/api/nowplaying
+   https://www.radioswissjazz.ch/
+   https://myradioenvivo.mx/sitemap.xml
+# Radio Nova (https://novazz.ice.infomaniak.ch/novazz-128.mp3)
+   https://novazz.ice.infomaniak.ch/status-json.xsl
+   https://novazz.ice.infomaniak.ch/statistics?json=1
+   https://novazz.ice.infomaniak.ch/api/nowplaying
+   https://www.nova.fr/
+   https://myradioenvivo.mx/sitemap.xml
+# Jazz Radio (https://jazzradio.ice.infomaniak.ch/jazzradio-high.mp3)
+   https://jazzradio.ice.infomaniak.ch/status-json.xsl
+   https://jazzradio.ice.infomaniak.ch/statistics?json=1
+   https://jazzradio.ice.infomaniak.ch/api/nowplaying
+   https://www.jazzradio.fr/
+   https://www.jazzradio.fr/radio/history
+   https://www.jazzradio.fr/radio/history?zone_id=45
+   https://www.jazzradio.fr/radio/history?zone_id=46
+   https://www.jazzradio.fr/radio/history?zone_id=47
+   https://www.jazzradio.fr/radio/history?zone_id=49
+   https://myradioenvivo.mx/sitemap.xml
+# FIP (http://icecast.radiofrance.fr/fip-hifi.aac)
+   http://icecast.radiofrance.fr/status-json.xsl
+   http://icecast.radiofrance.fr/statistics?json=1
+   http://icecast.radiofrance.fr/api/nowplaying
+   https://icecast.radiofrance.fr/api/nowplaying
+   https://www.fip.fr/
+   https://myradioenvivo.mx/sitemap.xml
+# Antenne Bayern (http://mp3channels.webradio.antenne.de/antenne)
+   http://mp3channels.webradio.antenne.de/status-json.xsl
+   http://mp3channels.webradio.antenne.de/statistics?json=1
+   http://mp3channels.webradio.antenne.de/api/nowplaying
+   https://mp3channels.webradio.antenne.de/api/nowplaying
+   https://www.antenne.de/programm/empfang/antenne-bayern-hoeren-internet
+   https://myradioenvivo.mx/sitemap.xml
+# Flux FM (https://fluxfm.streamabc.net/flx-fluxfmberlin-mp3-128-5859)
+   https://fluxfm.streamabc.net/status-json.xsl
+   https://fluxfm.streamabc.net/statistics?json=1
+   https://fluxfm.streamabc.net/api/nowplaying
+   https://www.fluxfm.de/
+   https://myradioenvivo.mx/sitemap.xml
+# Radio Caprice Retrowave (http://79.120.39.202:9125/)
+   http://79.120.39.202:9125/status-json.xsl
+   http://79.120.39.202:9125/statistics?json=1
+   http://79.120.39.202:9125/api/nowplaying
+   http://radcap.ru/
+   https://myradioenvivo.mx/sitemap.xml
+# Viqui Radio (https://www.viquiradio.cat/listen/viquiradio/viquiradio.mp3)
+   https://www.viquiradio.cat/api/nowplaying/viquiradio
+# NTS Radio 1 (http://stream-relay-geo.ntslive.net/stream)
+   http://stream-relay-geo.ntslive.net/status-json.xsl
+   http://stream-relay-geo.ntslive.net/statistics?json=1
+   http://stream-relay-geo.ntslive.net/api/nowplaying
+   https://stream-relay-geo.ntslive.net/api/nowplaying
+   https://www.nts.live/
+   https://www.nts.live/shows/black-classical-history-of-spiritual-jazz
+   https://www.nts.live/shows/black-classical-history-of-spiritual-jazz/episodes/black-classical-23rd-january-2019
+   https://www.nts.live/shows/black-classical-history-of-spiritual-jazz/episodes/black-classical-25th-november-2018
+   https://www.nts.live/shows/black-classical-history-of-spiritual-jazz/episodes/tales-from-the-mothership-5th-november-2018
+   https://www.nts.live/shows/black-classical-history-of-spiritual-jazz/episodes/black-classical-tales-from-the-mothership-strata-records-30th-october-2018
+   https://www.nts.live/api/mixtapes/poolside
+   https://www.nts.live/api/mixtapes/slow-focus
+   https://www.nts.live/api/mixtapes/100-percent-hip-hop
+   https://myradioenvivo.mx/sitemap.xml
+# KCRW (https://streams.kcrw.com/kcrw_mp3)
+   https://streams.kcrw.com/status-json.xsl
+   https://streams.kcrw.com/statistics?json=1
+   https://streams.kcrw.com/api/nowplaying
+   https://www.kcrw.com/
+   https://myradioenvivo.mx/sitemap.xml
+# Triple J (https://mediaserviceslive.akamaized.net/hls/live/2038308/triplej.m3u8)
+   https://mediaserviceslive.akamaized.net/api/nowplaying/live
+   https://mediaserviceslive.akamaized.net/status-json.xsl
+   https://mediaserviceslive.akamaized.net/statistics?json=1
+   https://mediaserviceslive.akamaized.net/api/nowplaying
+   https://www.abc.net.au/triplej/
+   https://myradioenvivo.mx/sitemap.xml

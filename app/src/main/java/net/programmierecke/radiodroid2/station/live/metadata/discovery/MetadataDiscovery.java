@@ -1,18 +1,23 @@
 package net.programmierecke.radiodroid2.station.live.metadata.discovery;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.net.InetAddress;
 import java.net.Proxy;
-import java.net.UnknownHostException;
 import java.nio.charset.StandardCharsets;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
+
+import net.programmierecke.radiodroid2.http.MetadataHttpClient;
+
 import okhttp3.Call;
 import okhttp3.Dns;
 import okhttp3.HttpUrl;
@@ -27,26 +32,15 @@ public final class MetadataDiscovery implements AutoCloseable {
         void onResult(long generation, DiscoveryTrack track);
     }
 
-    private static final class Source {
-        final HttpUrl url;
-        final String kind, identity;
-        final long cachedAt;
-
-        Source(HttpUrl url, String kind, String identity) {
-            this.url = url;
-            this.kind = kind;
-            this.identity = identity;
-            cachedAt = System.currentTimeMillis();
-        }
-    }
-
     private final OkHttpClient client;
     private final DiscoveryRegistry registry;
+    private final SourceBindingStore bindings;
     private final Listener listener;
     private final ScheduledExecutorService worker = Executors.newSingleThreadScheduledExecutor();
     private final UndatedTrackLease undatedLease = new UndatedTrackLease();
-    private final Map<String, Source> cache = new LinkedHashMap<>();
     private final Map<String, Long> cooldowns = new LinkedHashMap<>();
+    /** The place that was proven for a stream in this run of the app. */
+    private final Map<String, SourceCandidate> cache = new LinkedHashMap<>();
     private ScheduledFuture<?> pending;
     private Call active;
     private long generation;
@@ -54,122 +48,118 @@ public final class MetadataDiscovery implements AutoCloseable {
     private boolean closed;
     private final long initialDelayMillis;
     private final boolean directNetwork;
+    private StationFacts facts = new StationFacts(null, null, "");
+    private String mode = "disabled";
+    private String manualId = "";
 
     public MetadataDiscovery(OkHttpClient shared, DiscoveryRegistry registry, Listener listener) {
-        this(shared, registry, listener, 15_000);
+        this(shared, registry, null, listener, 15_000);
+    }
+
+    public MetadataDiscovery(OkHttpClient shared, DiscoveryRegistry registry,
+                             @Nullable SourceBindingStore bindings, Listener listener) {
+        this(shared, registry, bindings, listener, 15_000);
     }
 
     MetadataDiscovery(OkHttpClient shared, DiscoveryRegistry registry, Listener listener,
+                      long initialDelayMillis) {
+        this(shared, registry, null, listener, initialDelayMillis);
+    }
+
+    MetadataDiscovery(OkHttpClient shared, DiscoveryRegistry registry,
+                      @Nullable SourceBindingStore bindings, Listener listener,
                       long initialDelayMillis) {
         this.initialDelayMillis = initialDelayMillis;
         // Do not bypass a user's configured proxy. Remote DNS cannot enforce our private-host guard.
         this.directNetwork = shared.proxy() == null || shared.proxy().type() == Proxy.Type.DIRECT;
         this.registry = registry;
+        this.bindings = bindings;
         this.listener = listener;
-        // A separate pool forces the guarded DNS lookup even if playback already connected to a LAN IP.
-        // Redirects and proxies cannot bypass address validation. No playback credentials/cookies are copied.
-        OkHttpClient.Builder builder = shared.newBuilder()
-                .connectionPool(new okhttp3.ConnectionPool())
-                .proxy(Proxy.NO_PROXY)
-                .cookieJar(okhttp3.CookieJar.NO_COOKIES)
-                .authenticator(okhttp3.Authenticator.NONE)
-                .proxyAuthenticator(okhttp3.Authenticator.NONE)
-                .followRedirects(false).followSslRedirects(false).retryOnConnectionFailure(false)
-                .connectTimeout(3, TimeUnit.SECONDS).readTimeout(3, TimeUnit.SECONDS)
-                .callTimeout(3, TimeUnit.SECONDS)
-                .dns(host -> {
-                    List<InetAddress> addresses = Dns.SYSTEM.lookup(host);
-                    for (InetAddress address : addresses) {
-                        if (!DiscoverySecurity.publicAddress(address)) {
-                            throw new UnknownHostException("Non-public metadata destination");
-                        }
-                    }
-                    return addresses;
-                });
-        client = builder.build();
+        // The client of the lookup has its own guards: no address of a
+        // private network, no cookie, no redirect, and a trust that can read
+        // a site whose server does not send the whole chain of its
+        // certificate.
+        client = MetadataHttpClient.build(shared);
     }
 
     /** Called on playback/config changes. Cancellation and generation change are immediate. */
-    public synchronized void select(String streamUrl, String mode, String manualId, boolean enabled) {
-        String next = enabled ? mode + "\n" + manualId + "\n" + streamUrl : "";
+    public synchronized void select(@Nullable String streamUrl, String mode, String manualId, boolean enabled) {
+        selectStation(new StationFacts(streamUrl == null ? null : HttpUrl.parse(streamUrl), null, ""),
+                mode, manualId, enabled);
+    }
+
+    /**
+     * Called on playback/config changes, with everything that is known about
+     * the station.
+     *
+     * @param facts    the stream, the site and the name of the station
+     * @param mode     "automatic", "manual" or "disabled"
+     * @param manualId the place that the user named, may be empty
+     * @param enabled  whether the lookup may run at all
+     */
+    public synchronized void selectStation(@NonNull StationFacts facts, String mode, String manualId,
+                                           boolean enabled) {
+        String next = enabled ? mode + "\n" + manualId + "\n" + facts.streamUrl + "\n"
+                + facts.homePageUrl + "\n" + facts.name : "";
         if (closed || next.equals(selection)) return;
         selection = next;
         generation++;
         if (pending != null) pending.cancel(true);
         if (active != null) active.cancel();
         active = null;
-        HttpUrl stream = streamUrl == null ? null : HttpUrl.parse(streamUrl);
+        this.facts = facts;
+        this.mode = mode;
+        this.manualId = manualId == null ? "" : manualId;
+        HttpUrl stream = facts.streamUrl;
         boolean exactRegisteredQuery = stream != null && registry.find(stream, "") != null
                 && DiscoverySecurity.allowedUrl(stream.newBuilder().query(null).build());
         if (!enabled || !directNetwork || "disabled".equals(mode)
                 || (!PlatformEndpointResolver.safeStream(stream) && !exactRegisteredQuery)) return;
         long token = generation;
-        pending = worker.schedule(() -> poll(token, stream, mode, manualId, 0),
-                initialDelayMillis, TimeUnit.MILLISECONDS);
+        pending = worker.schedule(() -> poll(token, 0), initialDelayMillis, TimeUnit.MILLISECONDS);
     }
 
     public synchronized boolean isCurrent(long token) {
         return !closed && token == generation;
     }
 
-    private void poll(long token, HttpUrl stream, String mode, String manualId, int failures) {
+    private void poll(long token, int failures) {
         if (!isCurrent(token)) return;
-        String cooldownKey = mode + "\n" + manualId + "\n" + stream;
+        String cooldownKey = mode + "\n" + manualId + "\n" + facts.streamUrl;
         Long retryAt = cooldowns.get(cooldownKey);
         if (retryAt != null && retryAt > System.currentTimeMillis()) {
             synchronized (this) {
-                if (isCurrent(token)) pending = worker.schedule(
-                        () -> poll(token, stream, mode, manualId, failures),
+                if (isCurrent(token)) pending = worker.schedule(() -> poll(token, failures),
                         retryAt - System.currentTimeMillis(), TimeUnit.MILLISECONDS);
             }
             return;
         }
-        long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(10);
+        long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(30);
         DiscoveryTrack track = null;
-        Source successful = null;
+        SourceCandidate winner = null;
         try {
-            DiscoveryRegistry.Entry entry = registry.find(stream, "manual".equals(mode) ? manualId : "");
-            Source remembered = cache.get(stream.toString());
-            if (remembered != null && System.currentTimeMillis() - remembered.cachedAt > 12 * 3600_000L) {
-                cache.remove(stream.toString());
-                remembered = null;
+            SourceCandidate remembered = rememberedBinding();
+            final long[] requests = {0};
+            MetadataSourceResolver.Fetcher fetcher = url -> fetch(token, url, deadline, requests);
+            MetadataSourceResolver.Resolution resolution = MetadataSourceResolver.resolve(
+                    facts, registry, "manual".equals(mode) ? manualId : "", remembered, fetcher,
+                    System.currentTimeMillis());
+            track = resolution.track;
+            winner = resolution.winner;
+            if (track != null && !undatedLease.accept(facts.streamUrl + "\n" + track.bindingKey,
+                    track, TimeUnit.NANOSECONDS.toMillis(System.nanoTime()))) {
+                track = null;
             }
-            if ("manual".equals(mode) && manualId.isEmpty()) return;
-            Source registered = entry == null ? null : new Source(entry.endpoint, entry.kind, entry.identity);
-            java.util.List<Source> candidates = new java.util.ArrayList<>();
-            if ("manual".equals(mode)) {
-                candidates.add(registered);
-            } else {
-                candidates.add(remembered);
-                candidates.add(registered);
-                for (PlatformEndpointResolver.Endpoint endpoint : PlatformEndpointResolver.resolve(stream)) {
-                    candidates.add(new Source(endpoint.url, endpoint.kind, ""));
-                }
-            }
-            int[] requests = {0};
-            java.util.Set<String> visited = new java.util.HashSet<>();
-            for (Source source : candidates) {
-                if (source == null || !visited.add(source.url.toString())) continue;
-                if (requests[0] >= 4 || System.nanoTime() >= deadline || !isCurrent(token)) break;
-                track = fetch(token, source, stream, deadline, requests);
-                if (track != null && !undatedLease.accept(stream + "\n" + source.url,
-                        track, TimeUnit.NANOSECONDS.toMillis(System.nanoTime()))) track = null;
-                if (track != null) {
-                    successful = source;
-                    break;
-                }
+            if (track != null && winner != null) {
+                remember(winner, track);
             }
         } catch (RuntimeException invalidSource) {
             // A source can fail independently of playback.
         }
         if (!isCurrent(token)) return;
-        if (successful != null) {
-            if (cache.size() >= 64) cache.remove(cache.keySet().iterator().next());
-            cache.put(stream.toString(), successful);
-        }
         listener.onResult(token, track);
         int nextFailures = track == null ? Math.min(failures + 1, 5) : 0;
-        long delay = track != null && successful.kind.equals("instant-audio")
+        long delay = track != null && winner != null && winner.kind.equals("instant-audio")
                 ? 60 : pollDelaySeconds(nextFailures);
         if (track == null) {
             if (cooldowns.size() >= 64) cooldowns.remove(cooldowns.keySet().iterator().next());
@@ -179,8 +169,7 @@ public final class MetadataDiscovery implements AutoCloseable {
         }
         synchronized (this) {
             if (isCurrent(token)) {
-                pending = worker.schedule(() -> poll(token, stream, mode, manualId, nextFailures),
-                        delay, TimeUnit.SECONDS);
+                pending = worker.schedule(() -> poll(token, nextFailures), delay, TimeUnit.SECONDS);
             }
         }
     }
@@ -189,43 +178,57 @@ public final class MetadataDiscovery implements AutoCloseable {
         return failures <= 0 ? 30 : Math.min(900, 60L << Math.min(5, failures));
     }
 
-    private static final class Document {
-        final String type, text;
-        Document(String type, String text) { this.type = type; this.text = text; }
-    }
-
-    private DiscoveryTrack fetch(long token, Source source, HttpUrl stream, long deadline, int[] requests) {
-        Document document = fetchDocument(token, source.url, deadline, requests);
-        if (document == null) return null;
-        long now = System.currentTimeMillis();
-        String kind = source.kind.equals("shoutcast-json") && (document.type.startsWith("text/xml")
-                || document.type.startsWith("application/xml")) ? "shoutcast" : source.kind;
-        DiscoveryTrack track = DiscoveryParsers.parse(kind, document.type, document.text,
-                stream, source.identity, now);
-        if (track != null && kind.equals("shoutcast-json")) {
-            try {
-                org.json.JSONObject bound = ShoutcastJsonParser.match(document.text, stream);
-                HttpUrl historyUrl = source.url.newBuilder().encodedPath("/played")
-                        .query("sid=" + bound.getInt("id") + "&type=json").build();
-                Document history = fetchDocument(token, historyUrl, deadline, requests);
-                if (history != null && history.type.toLowerCase(java.util.Locale.ROOT).startsWith("application/json")) {
-                    track = ShoutcastJsonParser.history(document.text, history.text, stream);
-                    if (track == null || !track.fresh(now)) return null;
-                }
-            } catch (Exception malformedHistory) {
-                return null;
-            }
+    /**
+     * The place that was proven for this stream before.
+     */
+    @Nullable
+    private SourceCandidate rememberedBinding() {
+        if (facts.streamUrl == null) {
+            return null;
         }
-        return track == null ? null : track.withBindingKey(source.kind + "\n" + source.url);
+        String key = facts.streamUrl.toString();
+        SourceCandidate inMemory = cache.get(key);
+        if (inMemory != null) {
+            return inMemory;
+        }
+        if (bindings == null) {
+            return null;
+        }
+        SourceBinding binding = bindings.find(facts.streamUrl, System.currentTimeMillis());
+        return binding == null ? null : binding.toCandidate();
     }
 
-    private Document fetchDocument(long token, HttpUrl url, long deadline, int[] requests) {
-        if (requests[0] >= 4 || System.nanoTime() >= deadline || !isCurrent(token)) return null;
+    /**
+     * Keeps the place that was proven, so that the search does not have to
+     * walk the site of the station again.
+     */
+    private void remember(SourceCandidate winner, DiscoveryTrack track) {
+        if (facts.streamUrl == null) {
+            return;
+        }
+        String key = facts.streamUrl.toString();
+        if (cache.size() >= 64) cache.remove(cache.keySet().iterator().next());
+        cache.put(key, winner);
+        if (bindings == null) {
+            return;
+        }
+        bindings.save(new SourceBinding(facts.streamUrl.toString(), winner.url.toString(),
+                winner.kind, winner.tier, winner.proof, System.currentTimeMillis()));
+    }
+
+    @Nullable
+    private MetadataSourceResolver.SourceDocument fetch(long token, HttpUrl url, long deadline, long[] requests) {
+        if (requests[0] >= MetadataSourceResolver.MAX_DOCUMENTS + 4 || System.nanoTime() >= deadline
+                || !isCurrent(token)) return null;
+        if (!DiscoverySecurity.allowedUrl(url.newBuilder().query(null).build())
+                && !DiscoverySecurity.allowedUrl(url)) {
+            return null;
+        }
         requests[0]++;
         Call call = client.newCall(new Request.Builder().url(url)
-                .header("Accept", "application/json,application/xml,text/xml")
+                .header("Accept", "application/json,application/xml,text/xml,text/html")
                 .header("Cache-Control", "no-cache").build());
-        call.timeout().timeout(Math.max(1, Math.min(3000,
+        call.timeout().timeout(Math.max(1, Math.min(12000,
                 TimeUnit.NANOSECONDS.toMillis(deadline - System.nanoTime()))), TimeUnit.MILLISECONDS);
         synchronized (this) {
             if (!isCurrent(token)) return null;
@@ -235,8 +238,10 @@ public final class MetadataDiscovery implements AutoCloseable {
             ResponseBody body = response.body();
             if (!response.isSuccessful() || body == null || body.contentLength() > 262144) return null;
             String type = response.header("Content-Type", "");
-            if (!type.startsWith("application/json") && !type.startsWith("application/xml")
-                    && !type.startsWith("text/xml")) return null;
+            String mime = type.split(";", 2)[0].trim().toLowerCase(Locale.ROOT);
+            if (!mime.startsWith("application/json") && !mime.startsWith("application/xml")
+                    && !mime.startsWith("text/xml") && !mime.startsWith("text/html")
+                    && !mime.endsWith("+json")) return null;
             ByteArrayOutputStream data = new ByteArrayOutputStream();
             byte[] buffer = new byte[4096];
             int count;
@@ -244,7 +249,8 @@ public final class MetadataDiscovery implements AutoCloseable {
                 if (data.size() + count > 262144 || !isCurrent(token)) return null;
                 data.write(buffer, 0, count);
             }
-            return new Document(type, new String(data.toByteArray(), StandardCharsets.UTF_8));
+            return new MetadataSourceResolver.SourceDocument(url, type,
+                    new String(data.toByteArray(), StandardCharsets.UTF_8));
         } catch (IOException unavailable) {
             return null;
         } finally {

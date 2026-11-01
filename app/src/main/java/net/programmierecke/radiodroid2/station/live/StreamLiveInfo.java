@@ -186,6 +186,55 @@ public class StreamLiveInfo implements Parcelable {
         return rawMetadata;
     }
 
+    /**
+     * Keeps a track that was found, but that may not say that it plays now.
+     *
+     * <p>A service outside of the station may follow another channel of the
+     * same station, and a list of a station may be older than the song that
+     * plays now. Both are kept apart from the song that plays now, so that
+     * the app can show them without claiming them.</p>
+     *
+     * @param artist the artist of the hint
+     * @param title  the name of the song of the hint
+     * @param reason why the hint may not say that the song plays now
+     */
+    public void withHint(@Nullable String artist, @Nullable String title, @Nullable String reason) {
+        this.hintArtist = artist == null ? "" : artist;
+        this.hintTitle = title == null ? "" : title;
+        this.hintReason = reason == null ? "" : reason;
+    }
+
+    /**
+     * The name of the song of the hint.
+     */
+    public @NonNull
+    String getHintTitle() {
+        return hintTitle;
+    }
+
+    /**
+     * The artist of the song of the hint.
+     */
+    public @NonNull
+    String getHintArtist() {
+        return hintArtist;
+    }
+
+    /**
+     * Why the hint may not say that the song plays now.
+     */
+    public @NonNull
+    String getHintReason() {
+        return hintReason;
+    }
+
+    /**
+     * Whether a hint is known.
+     */
+    public boolean hasHint() {
+        return !hintTitle.isEmpty() || !hintArtist.isEmpty();
+    }
+
     private String title = "";
     private String artist = "";
     private String track = "";
@@ -195,6 +244,9 @@ public class StreamLiveInfo implements Parcelable {
     private TrackFreshness freshness = TrackFreshness.UNKNOWN;
     private long eventStamp;
     private Map<String, String> rawMetadata;
+    private String hintTitle = "";
+    private String hintArtist = "";
+    private String hintReason = "";
 
     protected StreamLiveInfo(Parcel in) {
         title = in.readString();
@@ -206,6 +258,9 @@ public class StreamLiveInfo implements Parcelable {
         source = MetadataSource.values()[in.readInt()];
         freshness = TrackFreshness.values()[in.readInt()];
         eventStamp = in.readLong();
+        hintTitle = in.readString();
+        hintArtist = in.readString();
+        hintReason = in.readString();
     }
 
     public static final Creator<StreamLiveInfo> CREATOR = new Creator<StreamLiveInfo>() {
@@ -236,5 +291,8 @@ public class StreamLiveInfo implements Parcelable {
         parcel.writeInt(source.ordinal());
         parcel.writeInt(freshness.ordinal());
         parcel.writeLong(eventStamp);
+        parcel.writeString(hintTitle);
+        parcel.writeString(hintArtist);
+        parcel.writeString(hintReason);
     }
 }

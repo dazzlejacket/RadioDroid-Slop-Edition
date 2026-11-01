@@ -1,0 +1,130 @@
+[
+  {
+    "observed": "2026-11-01 05:03:58",
+    "rows": 10,
+    "newest": 1793509362,
+    "ageSeconds": 76,
+    "cacheControl": "max-age=120, s-maxage=120, stale-while-revalidate=604800, stale-if-error=604800",
+    "cfCacheStatus": "HIT"
+  },
+  {
+    "observed": "2026-11-01 05:04:18",
+    "rows": 10,
+    "newest": 1793509362,
+    "ageSeconds": 96,
+    "cacheControl": "max-age=120, s-maxage=120, stale-while-revalidate=604800, stale-if-error=604800",
+    "cfCacheStatus": "HIT"
+  },
+  {
+    "observed": "2026-11-01 05:04:38",
+    "rows": 10,
+    "newest": 1793509362,
+    "ageSeconds": 116,
+    "cacheControl": "max-age=120, s-maxage=120, stale-while-revalidate=604800, stale-if-error=604800",
+    "cfCacheStatus": "HIT"
+  },
+  {
+    "observed": "2026-11-01 05:04:59",
+    "rows": 10,
+    "newest": 1793509362,
+    "ageSeconds": 137,
+    "cacheControl": "max-age=120, s-maxage=120, stale-while-revalidate=604800, stale-if-error=604800",
+    "cfCacheStatus": "HIT"
+  },
+  {
+    "observed": "2026-11-01 05:05:19",
+    "rows": 10,
+    "newest": 1793509362,
+    "ageSeconds": 157,
+    "cacheControl": "max-age=120, s-maxage=120, stale-while-revalidate=604800, stale-if-error=604800",
+    "cfCacheStatus": "HIT"
+  },
+  {
+    "observed": "2026-11-01 05:05:39",
+    "rows": 10,
+    "newest": 1793509362,
+    "ageSeconds": 177,
+    "cacheControl": "max-age=120, s-maxage=120, stale-while-revalidate=604800, stale-if-error=604800",
+    "cfCacheStatus": "EXPIRED"
+  },
+  {
+    "observed": "2026-11-01 05:05:59",
+    "rows": 10,
+    "newest": 1793509362,
+    "ageSeconds": 197,
+    "cacheControl": "max-age=120, s-maxage=120, stale-while-revalidate=604800, stale-if-error=604800",
+    "cfCacheStatus": "HIT"
+  },
+  {
+    "observed": "2026-11-01 05:06:19",
+    "rows": 10,
+    "newest": 1793509362,
+    "ageSeconds": 217,
+    "cacheControl": "max-age=120, s-maxage=120, stale-while-revalidate=604800, stale-if-error=604800",
+    "cfCacheStatus": "HIT"
+  },
+  {
+    "observed": "2026-11-01 05:06:39",
+    "rows": 10,
+    "newest": 1793509362,
+    "ageSeconds": 237,
+    "cacheControl": "max-age=120, s-maxage=120, stale-while-revalidate=604800, stale-if-error=604800",
+    "cfCacheStatus": "HIT"
+  },
+  {
+    "observed": "2026-11-01 05:06:59",
+    "rows": 10,
+    "newest": 1793509362,
+    "ageSeconds": 257,
+    "cacheControl": "max-age=120, s-maxage=120, stale-while-revalidate=604800, stale-if-error=604800",
+    "cfCacheStatus": "HIT"
+  },
+  {
+    "observed": "2026-11-01 05:07:19",
+    "rows": 10,
+    "newest": 1793509362,
+    "ageSeconds": 277,
+    "cacheControl": "max-age=120, s-maxage=120, stale-while-revalidate=604800, stale-if-error=604800",
+    "cfCacheStatus": "HIT"
+  },
+  {
+    "observed": "2026-11-01 05:07:39",
+    "rows": 10,
+    "newest": 1793509593,
+    "ageSeconds": 66,
+    "cacheControl": "max-age=120, s-maxage=120, stale-while-revalidate=604800, stale-if-error=604800",
+    "cfCacheStatus": "EXPIRED"
+  },
+  {
+    "observed": "2026-11-01 05:07:59",
+    "rows": 10,
+    "newest": 1793509593,
+    "ageSeconds": 86,
+    "cacheControl": "max-age=120, s-maxage=120, stale-while-revalidate=604800, stale-if-error=604800",
+    "cfCacheStatus": "HIT"
+  },
+  {
+    "observed": "2026-11-01 05:08:19",
+    "rows": 10,
+    "newest": 1793509593,
+    "ageSeconds": 106,
+    "cacheControl": "max-age=120, s-maxage=120, stale-while-revalidate=604800, stale-if-error=604800",
+    "cfCacheStatus": "HIT"
+  },
+  {
+    "observed": "2026-11-01 05:08:39",
+    "rows": 10,
+    "newest": 1793509593,
+    "ageSeconds": 126,
+    "cacheControl": "max-age=120, s-maxage=120, stale-while-revalidate=604800, stale-if-error=604800",
+    "cfCacheStatus": "HIT"
+  },
+  {
+    "observed": "2026-11-01 05:08:59",
+    "rows": 10,
+    "newest": 1793509593,
+    "ageSeconds": 146,
+    "cacheControl": "max-age=120, s-maxage=120, stale-while-revalidate=604800, stale-if-error=604800",
+    "cfCacheStatus": "HIT"
+  }
+]

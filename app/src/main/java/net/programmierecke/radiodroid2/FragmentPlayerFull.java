@@ -707,6 +707,19 @@ public class FragmentPlayerFull extends Fragment {
         if (liveInfo == null) {
             return "";
         }
+        if (liveInfo.hasHint()) {
+            // A track that was found, but that may not say that a song plays
+            // now: a source outside of the station, or a list that is older
+            // than the song that plays now. The hint is shown apart from the
+            // song that plays now.
+            String name = liveInfo.getHintArtist().isEmpty()
+                    ? liveInfo.getHintTitle()
+                    : liveInfo.getHintArtist() + " - " + liveInfo.getHintTitle();
+            if ("third-party".equals(liveInfo.getHintReason())) {
+                return getString(R.string.metadata_discovery_hint, name);
+            }
+            return getString(R.string.metadata_discovery_outdated, name);
+        }
         MetadataSource source = liveInfo.getSource();
         if (source == MetadataSource.DISCOVERY) {
             return getString(liveInfo.getFreshness() == TrackFreshness.VERIFIED

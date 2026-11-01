@@ -1,0 +1,858 @@
+{
+  "Ibero 90.9": [
+    {
+      "name": "IBERO 90.9 (CDMX) - 90.9 FM - XHUIA-FM - Universidad Iberoamericana - Ciudad de México",
+      "url": "http://noasrv.caster.fm:10182/live",
+      "homepage": "https://ibero909.fm/",
+      "codec": "MP3",
+      "country": "Mexico"
+    },
+    {
+      "name": "XHUIA-FM Ibero 90.9.1 (90.9 MHz FM, Ciudad de México) Universidad Iberoamericana",
+      "url": "http://noasrv.caster.fm:10182/live",
+      "homepage": "https://ibero909.fm/playlist-9091",
+      "codec": "MP3",
+      "country": "Mexico"
+    }
+  ],
+  "Melodia Stereo": [
+    {
+      "name": "Melodía Stereo",
+      "url": "https://r90.letio.com/io/?gs=7000&type=master.m3u8",
+      "homepage": "https://emisorascolombianas.online/melodia/",
+      "codec": "UNKNOWN",
+      "country": "Colombia"
+    },
+    {
+      "name": "Melodia Stereo 93.5 FM",
+      "url": "https://server6.globalhostla.com:9266/stream",
+      "homepage": "https://circuitomelodiastereo.com/",
+      "codec": "AAC+",
+      "country": "Bolivarian Republic Of Venezuela"
+    }
+  ],
+  "KEXP": [
+    {
+      "name": "KEXP",
+      "url": "https://kexp.streamguys1.com/kexp160.aac?listenerid=f4bcb5c771d830fbdd4195088a946ea6&awparams=companionAds%3Atrue",
+      "homepage": "https://www.kexp.org/",
+      "codec": "AAC",
+      "country": "The United States Of America"
+    },
+    {
+      "name": "KEXP 90.3 Seattle, WA",
+      "url": "http://live-mp3-128.kexp.org/kexp128.mp3",
+      "homepage": "http://www.kexp.org/",
+      "codec": "MP3",
+      "country": "The United States Of America"
+    },
+    {
+      "name": "KEXP 90.3 Seattle, WA (AAC 160K)",
+      "url": "https://kexp.streamguys1.com/kexp160.aac",
+      "homepage": "https://www.kexp.org/",
+      "codec": "AAC+",
+      "country": "The United States Of America"
+    },
+    {
+      "name": "KEXP 90.3 FM Seattle",
+      "url": "https://kexp-mp3-128.streamguys1.com/kexp128.mp3",
+      "homepage": "https://www.kexp.org/",
+      "codec": "MP3",
+      "country": "The United States Of America"
+    },
+    {
+      "name": "KEXP 90.3 FM Seattle",
+      "url": "https://kexp.streamguys1.com/kexp160.aac",
+      "homepage": "https://www.kexp.org/",
+      "codec": "AAC",
+      "country": "The United States Of America"
+    },
+    {
+      "name": "KEXP 90.3",
+      "url": "http://live-aacplus-64.kexp.org/kexp64.aac",
+      "homepage": "https://www.kexp.org/",
+      "codec": "AAC+",
+      "country": "The United States Of America"
+    },
+    {
+      "name": "KEXP 90.3 FM Seattle, WA",
+      "url": "http://live-mp3-128.kexp.org/kexp128.mp3",
+      "homepage": "https://www.kexp.org/",
+      "codec": "MP3",
+      "country": "The United States Of America"
+    },
+    {
+      "name": "KEXP: The greatest radio station in the galaxy",
+      "url": "https://kexp.streamguys1.com/kexp160.aac",
+      "homepage": "https://kexp.org/",
+      "codec": "AAC",
+      "country": "The United States Of America"
+    }
+  ],
+  "Radio Paradise": [
+    {
+      "name": "Radio Paradise Main Mix (EU) 320k AAC",
+      "url": "http://stream-uk1.radioparadise.com/aac-320",
+      "homepage": "https://radioparadise.com/",
+      "codec": "AAC",
+      "country": "The United States Of America"
+    },
+    {
+      "name": "Radio Paradise Rock Mix 320k AAC",
+      "url": "http://stream.radioparadise.com/rock-320",
+      "homepage": "https://radioparadise.com/",
+      "codec": "AAC",
+      "country": "The United States Of America"
+    },
+    {
+      "name": "Radio Paradise Mellow Mix 320k AAC",
+      "url": "http://stream.radioparadise.com/mellow-320",
+      "homepage": "https://radioparadise.com/",
+      "codec": "AAC",
+      "country": "The United States Of America"
+    },
+    {
+      "name": "Radio Paradise World/Etc Mix 320k AAC",
+      "url": "https://stream.radioparadise.com/world-etc-320",
+      "homepage": "https://radioparadise.com/",
+      "codec": "AAC",
+      "country": "The United States Of America"
+    },
+    {
+      "name": "Radio Paradise Main Mix 128 AAC",
+      "url": "http://stream.radioparadise.com/aac-128",
+      "homepage": "https://radioparadise.com/",
+      "codec": "AAC",
+      "country": "The United States Of America"
+    },
+    {
+      "name": "Radio Paradise Rock Mix FLAC",
+      "url": "https://stream.radioparadise.com/rock-flac",
+      "homepage": "https://radioparadise.com/",
+      "codec": "OGG",
+      "country": "The United States Of America"
+    },
+    {
+      "name": "Radio Paradise Mellow Mix FLAC",
+      "url": "https://stream.radioparadise.com/mellow-flac",
+      "homepage": "https://radioparadise.com/",
+      "codec": "OGG",
+      "country": "The United States Of America"
+    },
+    {
+      "name": "Radio Paradise Main Mix FLAC",
+      "url": "https://stream.radioparadise.com/flac",
+      "homepage": "https://radioparadise.com/",
+      "codec": "OGG",
+      "country": "The United States Of America"
+    }
+  ],
+  "SomaFM": [
+    {
+      "name": "SomaFM Groove Salad (128k MP3)",
+      "url": "https://somafm.com/groovesalad.pls",
+      "homepage": "https://somafm.com/groovesalad/",
+      "codec": "MP3",
+      "country": "The United States Of America"
+    },
+    {
+      "name": "SomaFM Secret Agent (128k MP3)",
+      "url": "https://somafm.com/secretagent.pls",
+      "homepage": "https://somafm.com/secretagent/",
+      "codec": "MP3",
+      "country": "The United States Of America"
+    },
+    {
+      "name": "SomaFM Indie Pop Rocks! (128k AAC)",
+      "url": "https://somafm.com/indiepop130.pls",
+      "homepage": "https://somafm.com/indiepop/",
+      "codec": "AAC",
+      "country": "The United States Of America"
+    },
+    {
+      "name": "SomaFM Heavyweight Reggae (256k MP3)",
+      "url": "https://somafm.com/reggae256.pls",
+      "homepage": "https://somafm.com/reggae/",
+      "codec": "MP3",
+      "country": "The United States Of America"
+    },
+    {
+      "name": "SomaFM Underground 80s (128k MP3)",
+      "url": "https://somafm.com/u80s.pls",
+      "homepage": "https://somafm.com/u80s/",
+      "codec": "MP3",
+      "country": "The United States Of America"
+    },
+    {
+      "name": "SomaFM Space Station Soma (128k AAC)",
+      "url": "https://somafm.com/spacestation130.pls",
+      "homepage": "https://somafm.com/spacestation/",
+      "codec": "AAC",
+      "country": "The United States Of America"
+    },
+    {
+      "name": "SomaFM Left Coast 70s (320k MP3)",
+      "url": "https://somafm.com/seventies320.pls",
+      "homepage": "https://somafm.com/seventies/",
+      "codec": "MP3",
+      "country": "The United States Of America"
+    },
+    {
+      "name": "SomaFM Drone Zone (128k MP3)",
+      "url": "https://somafm.com/dronezone.pls",
+      "homepage": "https://somafm.com/dronezone/",
+      "codec": "MP3",
+      "country": "The United States Of America"
+    }
+  ],
+  "Radio Swiss Jazz": [
+    {
+      "name": "Radio Swiss Jazz",
+      "url": "http://stream.srg-ssr.ch/m/rsj/mp3_128",
+      "homepage": "http://www.radioswissjazz.ch/",
+      "codec": "MP3",
+      "country": "Switzerland"
+    },
+    {
+      "name": "Radio Swiss Jazz (AAC 192)",
+      "url": "https://stream.srg-ssr.ch/srgssr/rsj/aac/192",
+      "homepage": "https://www.radioswissjazz.ch/de",
+      "codec": "AAC",
+      "country": "Switzerland"
+    },
+    {
+      "name": "Radio Swiss Jazz",
+      "url": "http://stream.srg-ssr.ch/m/rsj/aacp_96",
+      "homepage": "http://www.radioswissjazz.ch/",
+      "codec": "AAC",
+      "country": "Switzerland"
+    },
+    {
+      "name": "Radio Swiss Jazz",
+      "url": "http://stream.srg-ssr.ch/m/rsj/mp3_128",
+      "homepage": "https://www.radioswissjazz.ch/en",
+      "codec": "MP3",
+      "country": "Switzerland"
+    },
+    {
+      "name": "Radio Swiss Jazz",
+      "url": "https://stream.srg-ssr.ch/rsj/aacp_96.m3u",
+      "homepage": "https://www.radioswissjazz.ch/it",
+      "codec": "AAC",
+      "country": "Switzerland"
+    },
+    {
+      "name": "Radio Swiss Jazz",
+      "url": "https://stream.srg-ssr.ch/rsj/aacp_96.m3u",
+      "homepage": "https://www.radioswissjazz.ch/",
+      "codec": "AAC",
+      "country": "Switzerland"
+    },
+    {
+      "name": "Radio Swiss Jazz",
+      "url": "http://www.radioswissjazz.ch/live/aacp32.m3u",
+      "homepage": "http://www.radioswissjazz.ch/",
+      "codec": "AAC",
+      "country": "Switzerland"
+    },
+    {
+      "name": "Radio Swiss Jazz",
+      "url": "http://stream.srg-ssr.ch/m/rsj/aacp_32",
+      "homepage": "https://www.radioswissjazz.ch/de/",
+      "codec": "AAC",
+      "country": "Switzerland"
+    }
+  ],
+  "Radio Nova": [
+    {
+      "name": "Radio Nova",
+      "url": "http://novazz.ice.infomaniak.ch/novazz-128.mp3",
+      "homepage": "http://www.nova.fr/radionova/radio-nova",
+      "codec": "MP3",
+      "country": "France"
+    },
+    {
+      "name": "RADIO NOVA",
+      "url": "https://novazz.ice.infomaniak.ch/novazz-128.mp3",
+      "homepage": "https://www.nova.fr/",
+      "codec": "MP3",
+      "country": "France"
+    },
+    {
+      "name": "Radio Nova",
+      "url": "https://stream-redirect.bauermedia.fi/radionova/radionova_64.aac?aw_0_1st.bauer_loggedin=false&aw_0_1st.playerid=BMUK_tunein",
+      "homepage": "https://radioplay.fi/radio-nova",
+      "codec": "AAC",
+      "country": "Finland"
+    },
+    {
+      "name": "Radio Nova France",
+      "url": "https://novazz.ice.infomaniak.ch/novazz-128.mp3",
+      "homepage": "https://www.nova.fr/",
+      "codec": "MP3",
+      "country": "France"
+    },
+    {
+      "name": "Rádio Nova Era",
+      "url": "http://centova.radio.com.pt:9478/",
+      "homepage": "http://www.radionovaera.pt/",
+      "codec": "MP3",
+      "country": "Portugal"
+    },
+    {
+      "name": "Rádio Nova Paradiso 89.5 FM",
+      "url": "https://27583.live.streamtheworld.com/NOVABRASIL_RIOAAC.aac?1771933348412",
+      "homepage": "https://novaparadiso.com/",
+      "codec": "AAC+",
+      "country": "Brazil"
+    },
+    {
+      "name": "Radio Nova 100",
+      "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/RADIONOVA.mp3",
+      "homepage": "https://www.nova.ie/",
+      "codec": "MP3",
+      "country": "Ireland"
+    },
+    {
+      "name": "Rádio Nova Paradiso Rio",
+      "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/NOVABRASIL_RIOAAC.aac",
+      "homepage": "https://novaparadiso.com/",
+      "codec": "AAC+",
+      "country": "Brazil"
+    }
+  ],
+  "FIP": [
+    {
+      "name": "FIP",
+      "url": "http://icecast.radiofrance.fr/fip-hifi.aac",
+      "homepage": "https://www.fip.fr/",
+      "codec": "AAC",
+      "country": "France"
+    },
+    {
+      "name": "FIP (hifi + metadata)",
+      "url": "http://radio-metadata.fr:8000/fip",
+      "homepage": "https://www.radiofrance.fr/fip",
+      "codec": "AAC",
+      "country": "France"
+    },
+    {
+      "name": "FIP (no pub)",
+      "url": "https://stream.radiofrance.fr/fip/fip_hifi.m3u8",
+      "homepage": "https://www.radiofrance.fr/fip",
+      "codec": "UNKNOWN",
+      "country": "France"
+    },
+    {
+      "name": "FIP Jazz",
+      "url": "http://icecast.radiofrance.fr/fipjazz-hifi.aac",
+      "homepage": "https://www.fip.fr/jazz/webradio",
+      "codec": "AAC",
+      "country": "France"
+    },
+    {
+      "name": "FIP Reggae",
+      "url": "http://icecast.radiofrance.fr/fipreggae-hifi.aac",
+      "homepage": "https://www.fip.fr/reggae/webradio",
+      "codec": "AAC",
+      "country": "France"
+    },
+    {
+      "name": "FIP",
+      "url": "https://stream.radiofrance.fr/fip/fip.m3u8",
+      "homepage": "https://www.radiofrance.fr/fip",
+      "codec": "AAC",
+      "country": "France"
+    },
+    {
+      "name": "Fip Cultes",
+      "url": "https://stream.radiofrance.fr/fipcultes/fipcultes_hifi.m3u8",
+      "homepage": "https://www.radiofrance.fr/fip/radio-cultes",
+      "codec": "UNKNOWN",
+      "country": "France"
+    },
+    {
+      "name": "FIP Rock",
+      "url": "http://icecast.radiofrance.fr/fiprock-hifi.aac",
+      "homepage": "https://www.fip.fr/rock/webradio",
+      "codec": "AAC",
+      "country": "France"
+    }
+  ],
+  "Jazz Radio": [
+    {
+      "name": "Jazz Radio Blues",
+      "url": "http://jazzblues.ice.infomaniak.ch/jazzblues-high.mp3",
+      "homepage": "http://www.jazzradio.fr/radio/webradio/3/blues",
+      "codec": "MP3",
+      "country": "France"
+    },
+    {
+      "name": "Jazz Radio",
+      "url": "http://jazzradio.ice.infomaniak.ch/jazzradio-high.mp3",
+      "homepage": "http://www.jazzradio.fr/",
+      "codec": "MP3",
+      "country": "France"
+    },
+    {
+      "name": "Jazz Radio Classic Jazz",
+      "url": "http://jazz-wr01.ice.infomaniak.ch/jazz-wr01-128.mp3",
+      "homepage": "http://www.jazzradio.fr/radio/webradio/7/classic-jazz",
+      "codec": "MP3",
+      "country": "France"
+    },
+    {
+      "name": "Jazz Radio Funk",
+      "url": "http://jazz-wr06.ice.infomaniak.ch/jazz-wr06-128.mp3",
+      "homepage": "http://www.jazzradio.fr/radio/webradio/12/funk",
+      "codec": "MP3",
+      "country": "France"
+    },
+    {
+      "name": "1.FM - Bay Smooth Jazz Radio",
+      "url": "http://strm112.1.fm/smoothjazz_mobile_mp3",
+      "homepage": "http://www.1.fm/",
+      "codec": "MP3",
+      "country": "Switzerland"
+    },
+    {
+      "name": "Jazz Radio Soul",
+      "url": "http://jazz-wr10.ice.infomaniak.ch/jazz-wr10-128.mp3",
+      "homepage": "http://www.jazzradio.fr/radio/webradio/13/soul",
+      "codec": "MP3",
+      "country": "France"
+    },
+    {
+      "name": "Acid Jazz Radio",
+      "url": "http://stream.laut.fm/acidjazz",
+      "homepage": "http://www.acid-jazz-radio.de/",
+      "codec": "MP3",
+      "country": "Germany"
+    },
+    {
+      "name": "Musica Jazz Radio",
+      "url": "http://ice03.fluidstream.net/mjr.aac",
+      "homepage": "https://www.musicajazz.it/",
+      "codec": "AAC",
+      "country": "Italy"
+    }
+  ],
+  "Antenne Bayern": [
+    {
+      "name": "Antenne Bayern",
+      "url": "http://mp3channels.webradio.antenne.de/antenne",
+      "homepage": "http://www.antenne.de/programm/empfang/antenne-bayern-hoeren-internet",
+      "codec": "MP3",
+      "country": "Germany"
+    },
+    {
+      "name": "Antenne Bayern - Classic Rock Live (MP3)",
+      "url": "http://mp3channels.webradio.antenne.de/classic-rock-live",
+      "homepage": "http://www.antenne.de/programm/empfang/antenne-bayern-hoeren-internet",
+      "codec": "MP3",
+      "country": "Germany"
+    },
+    {
+      "name": "Antenne Bayern - Chillout",
+      "url": "http://mp3channels.webradio.antenne.de/chillout",
+      "homepage": "http://www.antenne.de/programm/empfang/antenne-bayern-hoeren-internet",
+      "codec": "MP3",
+      "country": "Germany"
+    },
+    {
+      "name": "Antenne Bayern",
+      "url": "https://stream.antenne.de/antenne/stream/mp3",
+      "homepage": "https://www.antenne.de/programm/empfang/webradio",
+      "codec": "MP3",
+      "country": "Germany"
+    },
+    {
+      "name": "Antenne Bayern - Top 40",
+      "url": "http://mp3channels.webradio.antenne.de/top-40",
+      "homepage": "http://www.antenne.de/programm/empfang/antenne-bayern-hoeren-internet",
+      "codec": "MP3",
+      "country": "Germany"
+    },
+    {
+      "name": "Antenne Bayern",
+      "url": "http://mp3channels.webradio.antenne.de/antenne",
+      "homepage": "http://mp3channels.webradio.antenne.de/antenne",
+      "codec": "MP3",
+      "country": "Germany"
+    },
+    {
+      "name": "Antenne Bayern - 90er",
+      "url": "http://mp3channels.webradio.antenne.de/90er-hits",
+      "homepage": "http://www.antenne.de/programm/empfang/antenne-bayern-hoeren-internet",
+      "codec": "MP3",
+      "country": "Germany"
+    },
+    {
+      "name": "Antenne Bayern - Oldies but Goldies",
+      "url": "http://mp3channels.webradio.antenne.de/oldies-but-goldies",
+      "homepage": "http://www.antenne.de/programm/empfang/antenne-bayern-hoeren-internet",
+      "codec": "MP3",
+      "country": "Germany"
+    }
+  ],
+  "Radio 538": [
+    {
+      "name": "Radio 538",
+      "url": "http://playerservices.streamtheworld.com/api/livestream-redirect/RADIO538.mp3",
+      "homepage": "https://www.538.nl/",
+      "codec": "MP3",
+      "country": "The Netherlands"
+    },
+    {
+      "name": "Radio 538",
+      "url": "http://playerservices.streamtheworld.com/api/livestream-redirect/RADIO538AAC.aac",
+      "homepage": "",
+      "codec": "AAC+",
+      "country": ""
+    },
+    {
+      "name": "Radio 538 Party",
+      "url": "http://playerservices.streamtheworld.com/m3u/TLPSTR16.m3u",
+      "homepage": "https://www.538.nl/",
+      "codec": "MP3",
+      "country": "The Netherlands"
+    },
+    {
+      "name": "Radio 538 Verrückte Stunde",
+      "url": "http://playerservices.streamtheworld.com/m3u/TLPSTR21.m3u",
+      "homepage": "https://www.538.nl/",
+      "codec": "MP3",
+      "country": "The Netherlands"
+    },
+    {
+      "name": "Radio 538 Nonstop",
+      "url": "http://playerservices.streamtheworld.com/m3u/TLPSTR09.m3u",
+      "homepage": "https://www.538.nl/",
+      "codec": "MP3",
+      "country": "The Netherlands"
+    },
+    {
+      "name": "Radio 538 Ibiza",
+      "url": "http://playerservices.streamtheworld.com/m3u/TLPSTR19.m3u",
+      "homepage": "https://www.538.nl/",
+      "codec": "MP3",
+      "country": "The Netherlands"
+    },
+    {
+      "name": "Radio 538 Hitzone",
+      "url": "http://playerservices.streamtheworld.com/api/livestream-redirect/TLPSTR11.mp3",
+      "homepage": "https://www.538.nl/",
+      "codec": "MP3",
+      "country": "The Netherlands"
+    },
+    {
+      "name": "Radio 538 Nonstop",
+      "url": "http://playerservices.streamtheworld.com/api/livestream-redirect/TLPSTR09.mp3",
+      "homepage": "https://www.538.nl/",
+      "codec": "MP3",
+      "country": "The Netherlands"
+    }
+  ],
+  "Flux FM": [
+    {
+      "name": "FLUX FM ChillHop – Chill Beats and LoFi HipHop",
+      "url": "http://streams.fluxfm.de/Chillhop/mp3-320",
+      "homepage": "https://www.fluxfm.de/radio-livestream/#",
+      "codec": "MP3",
+      "country": ""
+    },
+    {
+      "name": "FLUX FM Yoga Sounds",
+      "url": "http://streams.fluxfm.de/yogasounds/mp3-320",
+      "homepage": "https://www.fluxfm.de/radio-livestream/#",
+      "codec": "MP3",
+      "country": ""
+    },
+    {
+      "name": "Flux FM",
+      "url": "https://fluxfm.streamabc.net/flx-fluxfmberlin-mp3-128-5859035?sABC=69n71170%230%23759014699s404754o2p8p1q4q62r578p%23nhqvb&aw_0_1st.playerid=audio&amsparams=playerid:audio;skey:1772556656",
+      "homepage": "https://www.fluxfm.de/",
+      "codec": "MP3",
+      "country": "Germany"
+    },
+    {
+      "name": "FLUX FM XJAZZ",
+      "url": "http://streams.fluxfm.de/xjazz/mp3-320",
+      "homepage": "https://www.fluxfm.de/radio-livestream/#",
+      "codec": "MP3",
+      "country": ""
+    },
+    {
+      "name": "Flux FM 90er",
+      "url": "https://channels.fluxfm.de/90s/stream.mp3",
+      "homepage": "https://www.fluxfm.de/",
+      "codec": "MP3",
+      "country": "Germany"
+    },
+    {
+      "name": "FLUX FM Dub Radio [128 kbps]",
+      "url": "http://streams.fluxfm.de/dubradio/mp3-128/streams.fluxfm.de/",
+      "homepage": "https://www.fluxfm.de/",
+      "codec": "MP3",
+      "country": "Germany"
+    },
+    {
+      "name": "FLUX FM-Techno Underground",
+      "url": "http://streams.fluxfm.de/technoug/mp3-320",
+      "homepage": "https://www.fluxfm.de/",
+      "codec": "MP3",
+      "country": ""
+    },
+    {
+      "name": "FLUX FM MetalFM",
+      "url": "http://streams.fluxfm.de/metalfm/mp3-320",
+      "homepage": "https://www.fluxfm.de/radio-livestream/#",
+      "codec": "MP3",
+      "country": ""
+    }
+  ],
+  "Radio France Inter": [
+    {
+      "name": "Radio France Internationale",
+      "url": "http://live02.rfi.fr/rfimonde-64.mp3",
+      "homepage": "https://www.rfi.fr/fr/direct-monde",
+      "codec": "MP3",
+      "country": "France"
+    }
+  ],
+  "NTS Radio": [
+    {
+      "name": "NTS Radio 1",
+      "url": "http://stream-relay-geo.ntslive.net/stream",
+      "homepage": "http://www.nts.live/",
+      "codec": "MP3",
+      "country": "The United Kingdom Of Great Britain And Northern Ireland"
+    },
+    {
+      "name": "NTS Radio 2",
+      "url": "http://stream-relay-geo.ntslive.net/stream2",
+      "homepage": "http://www.nts.live/",
+      "codec": "MP3",
+      "country": "The United Kingdom Of Great Britain And Northern Ireland"
+    },
+    {
+      "name": "NTS Radio Channel 1",
+      "url": "https://stream-relay-geo.ntslive.net/stream",
+      "homepage": "https://www.nts.live/schedule",
+      "codec": "MP3",
+      "country": ""
+    },
+    {
+      "name": "Hartford Bible Students Radio",
+      "url": "https://streamer.radio.co/se1aece429/listen",
+      "homepage": "https://www.bibletruthkeys.com/",
+      "codec": "MP3",
+      "country": "The United States Of America"
+    },
+    {
+      "name": "Klassic Joints Radio",
+      "url": "http://hemnos.cdnstream.com/1674_128",
+      "homepage": "http://www.classicjoints.net/",
+      "codec": "MP3",
+      "country": "The United States Of America"
+    },
+    {
+      "name": "SpiritPlants Radio",
+      "url": "https://s6.yesstreaming.net:2199/tunein/rick1.pls",
+      "homepage": "https://www.spiritplantsradio.com/",
+      "codec": "MP3",
+      "country": "The United States Of America"
+    },
+    {
+      "name": "Peaceful Currents Radio",
+      "url": "http://cast1.torontocast.com:2660/stream",
+      "homepage": "https://peacefulcurrentsradio.com/",
+      "codec": "AAC",
+      "country": "Canada"
+    },
+    {
+      "name": "NTS Radio Sheet Music",
+      "url": "https://stream-mixtape-geo.ntslive.net/mixtape35",
+      "homepage": "https://www.nts.live/infinite-mixtapes/sheet-music",
+      "codec": "MP3",
+      "country": "The United Kingdom Of Great Britain And Northern Ireland"
+    }
+  ],
+  "Resident Advisor": [],
+  "KCRW": [
+    {
+      "name": "KCRW 88.9 FM - Live",
+      "url": "https://streams.kcrw.com/kcrw_mp3?aw_0_1st.playerid=radio-browser.info",
+      "homepage": "https://www.kcrw.com/",
+      "codec": "MP3",
+      "country": "The United States Of America"
+    },
+    {
+      "name": "KCRW ECLECTIC 24",
+      "url": "https://streams.kcrw.com/e24_mp3",
+      "homepage": "https://www.kcrw.com/music/shows/eclectic24",
+      "codec": "MP3",
+      "country": "The United States Of America"
+    },
+    {
+      "name": "KCRW Live 89.9 FM (AAC)",
+      "url": "https://streams.kcrw.com/kcrw_aac",
+      "homepage": "https://www.kcrw.com/",
+      "codec": "AAC",
+      "country": "The United States Of America"
+    },
+    {
+      "name": "KCRW News 24 (AAC)",
+      "url": "https://streams.kcrw.com/news24_aac",
+      "homepage": "https://www.kcrw.com/",
+      "codec": "AAC",
+      "country": "The United States Of America"
+    },
+    {
+      "name": "KCRW Eclectic 24 (AAC)",
+      "url": "https://streams.kcrw.com/e24_aac",
+      "homepage": "https://www.kcrw.com/music/shows/eclectic24",
+      "codec": "AAC",
+      "country": "The United States Of America"
+    },
+    {
+      "name": "KCRW NEWS24",
+      "url": "http://media.kcrw.com/live/kcrwnews.pls",
+      "homepage": "https://www.kcrw.com/news",
+      "codec": "MP3",
+      "country": "The United States Of America"
+    },
+    {
+      "name": "KCRW ECLECTIC 24 - High",
+      "url": "https://media.kcrw.com/pls/kcrwmusic.pls",
+      "homepage": "https://www.kcrw.com/music/shows/eclectic24",
+      "codec": "MP3",
+      "country": "The United States Of America"
+    },
+    {
+      "name": "KCRW Danse 24",
+      "url": "https://streams.kcrw.com/10466_256.aac/playlist.m3u8",
+      "homepage": "https://www.kcrw.com/",
+      "codec": "AAC",
+      "country": "The United States Of America"
+    }
+  ],
+  "Triple J": [
+    {
+      "name": "Triple J",
+      "url": "http://www.abc.net.au/res/streaming/audio/aac/triplej.pls",
+      "homepage": "http://www.abc.net.au/triplej/",
+      "codec": "AAC+",
+      "country": "Australia"
+    },
+    {
+      "name": "triple j (NSW)",
+      "url": "https://mediaserviceslive.akamaized.net/hls/live/2038308/triplejnsw/master.m3u8",
+      "homepage": "https://triplej.net.au/",
+      "codec": "AAC",
+      "country": "Australia"
+    },
+    {
+      "name": "ABC Triple J Queensland 20220701",
+      "url": "https://mediaserviceslive.akamaized.net/hls/live/2038347/triplejqld/masterhq.m3u8",
+      "homepage": "https://www.abc.net.au/triplej/",
+      "codec": "AAC",
+      "country": "Australia"
+    },
+    {
+      "name": "Triple j Hottest",
+      "url": "https://mediaserviceslive.akamaized.net/hls/live/2100183/triplejhottest/masterhq.m3u8",
+      "homepage": "https://www.abc.net.au/triplejhottest",
+      "codec": "AAC",
+      "country": "Australia"
+    },
+    {
+      "name": "ABC triple j (NSW)",
+      "url": "https://streaming.abc-cdn.net.au/audio/hls/triplejnsw.m3u8?source=web",
+      "homepage": "https://www.abc.net.au/triplej/",
+      "codec": "AAC",
+      "country": "Australia"
+    },
+    {
+      "name": "ABC triple j (QLD)",
+      "url": "https://streaming.abc-cdn.net.au/audio/hls/triplejqld.m3u8?source=web",
+      "homepage": "https://www.abc.net.au/triplej/",
+      "codec": "AAC",
+      "country": "Australia"
+    },
+    {
+      "name": "ABC triple j Unearthed",
+      "url": "https://streaming.abc-cdn.net.au/audio/hls/triplejunearthed.m3u8?source=web",
+      "homepage": "https://www.triplejunearthed.com/",
+      "codec": "AAC",
+      "country": "Australia"
+    },
+    {
+      "name": "ABC triple j (SA)",
+      "url": "https://streaming.abc-cdn.net.au/audio/hls/triplejsa.m3u8?source=web",
+      "homepage": "https://www.abc.net.au/triplej/",
+      "codec": "AAC",
+      "country": "Australia"
+    }
+  ],
+  "Radio Caprice": [
+    {
+      "name": "Radio Caprice - Classical Baroque",
+      "url": "http://79.111.14.76:8002/baroque",
+      "homepage": "http://radcap.ru/baroque.html",
+      "codec": "AAC+",
+      "country": "The Russian Federation"
+    },
+    {
+      "name": "Radio Caprice - Retrowave",
+      "url": "http://79.120.39.202:9125/",
+      "homepage": "http://radcap.ru/",
+      "codec": "AAC+",
+      "country": "The Russian Federation"
+    },
+    {
+      "name": "Louisiana/Swamp/New Orleans Blues - Radio Caprice",
+      "url": "http://213.141.131.10:8004/louisianablues",
+      "homepage": "http://radcap.ru/louisianablues.html",
+      "codec": "AAC+",
+      "country": ""
+    },
+    {
+      "name": "Radio Caprice - Dub Techno [2]",
+      "url": "http://79.120.39.202:8000/dubtechno",
+      "homepage": "http://radcap.ru/dubtech.html",
+      "codec": "AAC+",
+      "country": "The Russian Federation"
+    },
+    {
+      "name": "Radio Caprice - Jazz Fusion",
+      "url": "http://79.111.119.111:9009/;",
+      "homepage": "http://radcap.ru/fusion.html",
+      "codec": "AAC+",
+      "country": "The Russian Federation"
+    },
+    {
+      "name": "Radio Caprice - Cyberpunk",
+      "url": "http://79.120.12.130:8004/cyberpunk",
+      "homepage": "http://www.radcap.ru/cyberpunk.html",
+      "codec": "AAC+",
+      "country": "The Russian Federation"
+    },
+    {
+      "name": "Radio Caprice - Classical Piano",
+      "url": "http://79.120.39.202:9069/;",
+      "homepage": "http://radcap.ru/classicalpiano.html",
+      "codec": "AAC+",
+      "country": "The Russian Federation"
+    },
+    {
+      "name": "Radio Caprice - Acoustic Guitar",
+      "url": "http://79.120.39.202:8000/acousticguitar.m3u",
+      "homepage": "http://radcap.ru/",
+      "codec": "AAC+",
+      "country": "The Russian Federation"
+    }
+  ],
+  "Radio Erl": [],
+  "Funkhaus Salz": []
+}

@@ -95,6 +95,9 @@ import net.programmierecke.radiodroid2.station.live.metadata.ExternalTimingVerif
 import net.programmierecke.radiodroid2.station.live.metadata.discovery.DiscoveryRegistry;
 import net.programmierecke.radiodroid2.station.live.metadata.discovery.DiscoveryTrack;
 import net.programmierecke.radiodroid2.station.live.metadata.discovery.MetadataDiscovery;
+import net.programmierecke.radiodroid2.station.live.metadata.discovery.SourceBindingStore;
+import net.programmierecke.radiodroid2.station.live.metadata.discovery.SourceTimeResolver;
+import net.programmierecke.radiodroid2.station.live.metadata.discovery.StationFacts;
 import net.programmierecke.radiodroid2.station.live.metadata.TrackFreshness;
 import net.programmierecke.radiodroid2.station.live.metadata.TrackMetadataNormalizer;
 import net.programmierecke.radiodroid2.station.live.metadata.lastfm.LfmApiClient;
@@ -210,6 +213,16 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
      */
     private MetadataDiscovery metadataDiscovery;
     private DiscoveryTrack discoveredTrack;
+    /**
+     * A track that was found, but that may not say that it plays now.
+     *
+     * <p>A service outside of the station may follow another channel of the
+     * same station, so its name of a track is only a hint. The hint is kept
+     * and shown in the app, but it never becomes the song that plays now,
+     * and it never reaches the notification, the media session or the
+     * scrobbler.</p>
+     */
+    private DiscoveryTrack discoveryHintTrack;
     private final ExternalTimingVerifier externalTiming = new ExternalTimingVerifier();
     /**
      * The proof that let the song that was published last be called verified.
@@ -718,7 +731,8 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
             while ((length = input.read(buffer)) != -1) bytes.write(buffer, 0, length);
             DiscoveryRegistry registry = new DiscoveryRegistry(new String(bytes.toByteArray(),
                     java.nio.charset.StandardCharsets.UTF_8));
-            metadataDiscovery = new MetadataDiscovery(app.getHttpClient(), registry, (token, track) ->
+            metadataDiscovery = new MetadataDiscovery(app.getHttpClient(), registry,
+                    new SourceBindingStore(app), (token, track) ->
                     handler.post(() -> {
                         if (!metadataDiscovery.isCurrent(token)) return;
                         String state = track == null ? "no-fresh-exact-match" : track.requiresAudioIdentity
@@ -729,10 +743,14 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
                         }
                         discoveredTrack = track;
                         discoveredAt = System.currentTimeMillis();
+                        updateDiscoveryHint(track);
                         if (track != null) {
                             NormalizedTrackMetadata platformSong = normalizeProviderTrack(track.asProviderTrack());
                             externalTiming.observePlatformSong(platformSong.getSongArtist(),
                                     platformSong.getSongTitle(), track.stamp, System.currentTimeMillis());
+                            AppLog.i(TAG, "METADATA_DISCOVERY source=" + track.tier.getShortName()
+                                    + " proof=" + track.proof.getShortName()
+                                    + " start=" + SourceTimeResolver.describe(track.songStartMillis));
                         }
                         showBestTrack();
                     }));
@@ -747,7 +765,11 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
         if (metadataDiscovery == null) return;
         DataRadioStation station = currentStation;
         boolean enabled = station != null && radioPlayer != null && radioPlayer.isPlaying() && !radioPlayer.isBehindLive();
-        metadataDiscovery.select(station == null ? null : station.StreamUrl,
+        StationFacts facts = new StationFacts(
+                station == null || station.StreamUrl == null ? null : okhttp3.HttpUrl.parse(station.StreamUrl),
+                station == null || station.HomePageUrl == null ? null : okhttp3.HttpUrl.parse(station.HomePageUrl),
+                station == null ? "" : station.Name);
+        metadataDiscovery.selectStation(facts,
                 sharedPref.getString("metadata_discovery_mode", "automatic"),
                 sharedPref.getString("metadata_discovery_manual_id", ""), enabled);
     }
@@ -933,6 +955,56 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
     }
 
     /**
+ * Keeps the hint of a track that may not say that a song plays now.
+ *
+ * <p>A service outside of the station may follow another channel of the
+ * same station, and a list of a station may be older than the song that
+ * plays now. Both are shown in the app as a hint, and neither of them
+ * becomes the song that plays now, and neither of them reaches the
+ * notification, the media session or the scrobbler.</p>
+ *
+ * @param track the track that was found, may be null.
+ */
+private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
+        DiscoveryTrack hint = null;
+        String reason = "";
+        if (track != null) {
+            if (!track.mayClaimNowPlaying()) {
+                hint = track;
+                reason = "third-party";
+            } else if (!track.fresh(System.currentTimeMillis())) {
+                hint = track;
+                reason = "outdated";
+            }
+        }
+        boolean changed = (hint == null) != (discoveryHintTrack == null)
+                || (hint != null && discoveryHintTrack != null
+                && (!hint.title.equals(discoveryHintTrack.title)
+                || !hint.artist.equals(discoveryHintTrack.artist)));
+        discoveryHintTrack = hint;
+        if (!changed) {
+            return;
+        }
+        applyHintToLiveInfo();
+        sendBroadCast(PLAYER_SERVICE_META_UPDATE);
+    }
+
+    /**
+     * Puts the hint into the information that the app shows.
+     */
+private void applyHintToLiveInfo() {
+        if (liveInfo == null) {
+            return;
+        }
+        if (discoveryHintTrack == null) {
+            liveInfo.withHint(null, null, null);
+        } else {
+            liveInfo.withHint(discoveryHintTrack.artist, discoveryHintTrack.title,
+                    discoveryHintTrack.mayClaimNowPlaying() ? "outdated" : "third-party");
+        }
+    }
+
+    /**
      * Shows the track of the service that the user put first.
      *
      * <p>The other service is only a way out: when the first one has nothing
@@ -966,8 +1038,8 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
                         xmPlaylistTrack, stellarTunerTrack), now),
                 MetadataProviderChoice.freshTrack(MetadataProviderChoice.otherTrack(preferred,
                         xmPlaylistTrack, stellarTunerTrack), now));
-        if (chosen == null && discoveredTrack != null && !discoveredTrack.requiresAudioIdentity && discoveredTrack.fresh(now)
-                && now - discoveredAt < 60_000) {
+        if (chosen == null && discoveredTrack != null
+                && discoveredTrack.mayBeShownAsNowPlaying(now, discoveredAt)) {
             chosen = discoveredTrack.asProviderTrack();
         }
         if (chosen != null) {
@@ -1913,6 +1985,13 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
                 // is not mixed into the song, and the artist is not shown
                 // twice.
                 NormalizedTrackMetadata metadata = currentMetadata;
+                // The notification shows the same song as the media session.
+                // A name that was looked up and not heard in the audio is
+                // not shown as the song that plays now, because it may
+                // belong to another channel of the same station.
+                if (metadata != null && !metadata.mayPublishSongTags()) {
+                    metadata = null;
+                }
                 final String title = metadata != null ? metadata.getDisplayTitle() : "";
                 final String subtitle = metadata != null ? metadata.getDisplaySubtitle() : "";
 
@@ -2287,6 +2366,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
     private void acceptMetadata(NormalizedTrackMetadata metadata, Map<String, String> raw) {
         NormalizedTrackMetadata previous = currentMetadata;
         this.liveInfo = StreamLiveInfo.fromNormalized(raw, metadata);
+        applyHintToLiveInfo();
         this.currentMetadata = metadata;
         // The tags of a stream repeat themselves every few seconds, so the
         // scrobbler only hears about a song when it really is a new song.
