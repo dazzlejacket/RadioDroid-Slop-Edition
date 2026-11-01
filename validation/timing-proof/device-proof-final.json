@@ -1,0 +1,652 @@
+{
+  "station": "Recovery Unavailable",
+  "seconds": 900,
+  "started": 1793496938.0182815,
+  "timeline": [
+    {
+      "at": 1793496938.111,
+      "at_clock": "21:35:38",
+      "session": [
+        "metadata: size=8, description=Kru?ppelschlag ? Paralyzed [Austria - Garage Rock/Punk/Psychobilly] (1990) The debut, this Punkrock band around the late artist Just Merit was produced by Memphis avant-garde Rockabilly icon Tav Falco who transformed them for this one 7\"-single into some kind of raw hardcore version of the Cramps., null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 21:35:23.323 I/PLAY    ( 9844): DIAG what=metadata album=Recovery Unavailable artist=this Punkrock band around the late artist Just Merit was produced by Memphis avant-garde Rockabilly icon Tav Falco who transformed them for this one 7\"-single into some kind of raw hardcore version of the Cramps. confidence=high event=- freshness=verified mapping=id:test-recovery-unavailable proof=none raw_artist= raw_title=Kru?ppelschlag ? Paralyzed [Austria - Garage Rock/Punk/Psychobilly] (1990) The debut by this Punkrock band around the late artist Just Merit was produced by Memphis avant-garde Rockabilly icon Tav Falco who transformed them for this one 7\"-single into some kind of raw hardcore version of the Cramps. rule=by_artist source=stream title=Kru?ppelschlag ? Paralyzed [Austria - Garage Rock/Punk/Psychobilly] (1990) The debut",
+        "10-31 21:35:23.346 I/PLAY    ( 9844): The stream named a song. corroborated=0 title=Kru?ppelschlag ? Paralyzed [Austria - Garage Rock/Punk/Psychobilly] (1990) The debut",
+        "10-31 21:35:24.473 I/PLAY    ( 9844): DIAG what=metadata album=Recovery Unavailable artist=this Punkrock band around the late artist Just Merit was produced by Memphis avant-garde Rockabilly icon Tav Falco who transformed them for this one 7\"-single into some kind of raw hardcore version of the Cramps. confidence=high event=- freshness=verified mapping=id:test-recovery-unavailable proof=none raw_artist= raw_title=Kru?ppelschlag ? Paralyzed [Austria - Garage Rock/Punk/Psychobilly] (1990) The debut by this Punkrock band around the late artist Just Merit was produced by Memphis avant-garde Rockabilly icon Tav Falco who transformed them for this one 7\"-single into some kind of raw hardcore version of the Cramps. rule=by_artist source=stream title=Kru?ppelschlag ? Paralyzed [Austria - Garage Rock/Punk/Psychobilly] (1990) The debut"
+      ]
+    },
+    {
+      "at": 1793496953.426,
+      "at_clock": "21:35:53",
+      "session": [
+        "metadata: size=8, description=Kru?ppelschlag ? Paralyzed [Austria - Garage Rock/Punk/Psychobilly] (1990) The debut, this Punkrock band around the late artist Just Merit was produced by Memphis avant-garde Rockabilly icon Tav Falco who transformed them for this one 7\"-single into some kind of raw hardcore version of the Cramps., null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 21:35:38.482 I/PLAY    ( 9844): METADATA_DISCOVERY result=matched-undated",
+        "10-31 21:35:38.507 I/PLAY    ( 9844): DIAG what=metadata album=Recovery Unavailable artist=this Punkrock band around the late artist Just Merit was produced by Memphis avant-garde Rockabilly icon Tav Falco who transformed them for this one 7\"-single into some kind of raw hardcore version of the Cramps. confidence=high event=- freshness=verified mapping=unmapped proof=native_tag raw_artist= raw_title=Kru?ppelschlag ? Paralyzed [Austria - Garage Rock/Punk/Psychobilly] (1990) The debut by this Punkrock band around the late artist Just Merit was produced by Memphis avant-garde Rockabilly icon Tav Falco who transformed them for this one 7\"-single into some kind of raw hardcore version of the Cramps. rule=by_artist source=discovery title=Kru?ppelschlag ? Paralyzed [Austria - Garage Rock/Punk/Psychobilly] (1990) The debut",
+        "10-31 21:35:44.526 I/PLAY    ( 9844): DIAG what=metadata album=Recovery Unavailable artist=this Punkrock band around the late artist Just Merit was produced by Memphis avant-garde Rockabilly icon Tav Falco who transformed them for this one 7\"-single into some kind of raw hardcore version of the Cramps. confidence=high event=- freshness=verified mapping=id:test-recovery-unavailable proof=none raw_artist= raw_title=Kru?ppelschlag ? Paralyzed [Austria - Garage Rock/Punk/Psychobilly] (1990) The debut by this Punkrock band around the late artist Just Merit was produced by Memphis avant-garde Rockabilly icon Tav Falco who transformed them for this one 7\"-single into some kind of raw hardcore version of the Cramps. rule=by_artist source=stream title=Kru?ppelschlag ? Paralyzed [Austria - Garage Rock/Punk/Psychobilly] (1990) The debut",
+        "10-31 21:35:45.472 I/PLAY    ( 9844): DIAG what=metadata album=Recovery Unavailable artist=this Punkrock band around the late artist Just Merit was produced by Memphis avant-garde Rockabilly icon Tav Falco who transformed them for this one 7\"-single into some kind of raw hardcore version of the Cramps. confidence=high event=- freshness=verified mapping=unmapped proof=native_tag raw_artist= raw_title=Kru?ppelschlag ? Paralyzed [Austria - Garage Rock/Punk/Psychobilly] (1990) The debut by this Punkrock band around the late artist Just Merit was produced by Memphis avant-garde Rockabilly icon Tav Falco who transformed them for this one 7\"-single into some kind of raw hardcore version of the Cramps. rule=by_artist source=discovery title=Kru?ppelschlag ? Paralyzed [Austria - Garage Rock/Punk/Psychobilly] (1990) The debut"
+      ]
+    },
+    {
+      "at": 1793496968.722,
+      "at_clock": "21:36:08",
+      "session": [
+        "metadata: size=8, description=Kru?ppelschlag ? Paralyzed [Austria - Garage Rock/Punk/Psychobilly] (1990) The debut, this Punkrock band around the late artist Just Merit was produced by Memphis avant-garde Rockabilly icon Tav Falco who transformed them for this one 7\"-single into some kind of raw hardcore version of the Cramps., null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 21:36:04.615 I/PLAY    ( 9844): DIAG what=metadata album=Recovery Unavailable artist=this Punkrock band around the late artist Just Merit was produced by Memphis avant-garde Rockabilly icon Tav Falco who transformed them for this one 7\"-single into some kind of raw hardcore version of the Cramps. confidence=high event=- freshness=verified mapping=id:test-recovery-unavailable proof=none raw_artist= raw_title=Kru?ppelschlag ? Paralyzed [Austria - Garage Rock/Punk/Psychobilly] (1990) The debut by this Punkrock band around the late artist Just Merit was produced by Memphis avant-garde Rockabilly icon Tav Falco who transformed them for this one 7\"-single into some kind of raw hardcore version of the Cramps. rule=by_artist source=stream title=Kru?ppelschlag ? Paralyzed [Austria - Garage Rock/Punk/Psychobilly] (1990) The debut"
+      ]
+    },
+    {
+      "at": 1793496984.076,
+      "at_clock": "21:36:24",
+      "session": [
+        "metadata: size=8, description=Tyke - Paranoid [UK, Lounge, Rock, Metal] (1977): Punky, propulsive and passionate cover of the Black Sabbath classic, this super-tight English lounge band. The whole album is brilliant. They even make a rock and roll medley sound cool! : ), null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 21:36:15.493 I/PLAY    ( 9844): DIAG what=metadata album=Recovery Unavailable artist=this Punkrock band around the late artist Just Merit was produced by Memphis avant-garde Rockabilly icon Tav Falco who transformed them for this one 7\"-single into some kind of raw hardcore version of the Cramps. confidence=high event=- freshness=verified mapping=unmapped proof=native_tag raw_artist= raw_title=Kru?ppelschlag ? Paralyzed [Austria - Garage Rock/Punk/Psychobilly] (1990) The debut by this Punkrock band around the late artist Just Merit was produced by Memphis avant-garde Rockabilly icon Tav Falco who transformed them for this one 7\"-single into some kind of raw hardcore version of the Cramps. rule=by_artist source=discovery title=Kru?ppelschlag ? Paralyzed [Austria - Garage Rock/Punk/Psychobilly] (1990) The debut",
+        "10-31 21:36:21.487 I/PLAY    ( 9844): DIAG what=metadata album=Recovery Unavailable artist=this super-tight English lounge band. The whole album is brilliant. They even make a rock and roll medley sound cool! : ) confidence=high event=- freshness=verified mapping=id:test-recovery-unavailable proof=none raw_artist= raw_title=Tyke - Paranoid [UK, Lounge, Rock, Metal] (1977): Punky, propulsive and passionate cover of the Black Sabbath classic by this super-tight English lounge band. The whole album is brilliant. They even make a rock and roll medley sound cool! : ) rule=by_artist source=stream title=Tyke - Paranoid [UK, Lounge, Rock, Metal] (1977): Punky, propulsive and passionate cover of the Black Sabbath classic",
+        "10-31 21:36:21.520 I/PLAY    ( 9844): The stream named a song. corroborated=0 title=Tyke - Paranoid [UK, Lounge, Rock, Metal] (1977): Punky, propulsive and passionate cover of the Black Sabbath classic"
+      ]
+    },
+    {
+      "at": 1793496999.445,
+      "at_clock": "21:36:39",
+      "session": [
+        "metadata: size=8, description=Tyke - Paranoid [UK, Lounge, Rock, Metal] (1977): Punky, propulsive and passionate cover of the Black Sabbath classic, this super-tight English lounge band. The whole album is brilliant. They even make a rock and roll medley sound cool! : ), null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 21:36:38.807 I/PLAY    ( 9844): DIAG what=metadata album=Recovery Unavailable artist=this super-tight English lounge band. The whole album is brilliant. They even make a rock and roll medley sound cool! : ) confidence=high event=- freshness=verified mapping=unmapped proof=native_tag raw_artist= raw_title=Tyke - Paranoid [UK, Lounge, Rock, Metal] (1977): Punky, propulsive and passionate cover of the Black Sabbath classic by this super-tight English lounge band. The whole album is brilliant. They even make a rock and roll medley sound cool! : ) rule=by_artist source=discovery title=Tyke - Paranoid [UK, Lounge, Rock, Metal] (1977): Punky, propulsive and passionate cover of the Black Sabbath classic"
+      ]
+    },
+    {
+      "at": 1793497014.797,
+      "at_clock": "21:36:54",
+      "session": [
+        "metadata: size=8, description=Tyke - Paranoid [UK, Lounge, Rock, Metal] (1977): Punky, propulsive and passionate cover of the Black Sabbath classic, this super-tight English lounge band. The whole album is brilliant. They even make a rock and roll medley sound cool! : ), null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 21:36:39.732 I/PLAY    ( 9844): DIAG what=metadata album=Recovery Unavailable artist=this super-tight English lounge band. The whole album is brilliant. They even make a rock and roll medley sound cool! : ) confidence=high event=- freshness=verified mapping=id:test-recovery-unavailable proof=none raw_artist= raw_title=Tyke - Paranoid [UK, Lounge, Rock, Metal] (1977): Punky, propulsive and passionate cover of the Black Sabbath classic by this super-tight English lounge band. The whole album is brilliant. They even make a rock and roll medley sound cool! : ) rule=by_artist source=stream title=Tyke - Paranoid [UK, Lounge, Rock, Metal] (1977): Punky, propulsive and passionate cover of the Black Sabbath classic",
+        "10-31 21:36:45.481 I/PLAY    ( 9844): DIAG what=metadata album=Recovery Unavailable artist=this super-tight English lounge band. The whole album is brilliant. They even make a rock and roll medley sound cool! : ) confidence=high event=- freshness=verified mapping=unmapped proof=native_tag raw_artist= raw_title=Tyke - Paranoid [UK, Lounge, Rock, Metal] (1977): Punky, propulsive and passionate cover of the Black Sabbath classic by this super-tight English lounge band. The whole album is brilliant. They even make a rock and roll medley sound cool! : ) rule=by_artist source=discovery title=Tyke - Paranoid [UK, Lounge, Rock, Metal] (1977): Punky, propulsive and passionate cover of the Black Sabbath classic",
+        "10-31 21:36:45.504 I/PLAY    ( 9844): The stream named a song. corroborated=1 title=Tyke - Paranoid [UK, Lounge, Rock, Metal] (1977): Punky, propulsive and passionate cover of the Black Sabbath classic"
+      ]
+    },
+    {
+      "at": 1793497030.151,
+      "at_clock": "21:37:10",
+      "session": [
+        "metadata: size=8, description=Tyke - Paranoid [UK, Lounge, Rock, Metal] (1977): Punky, propulsive and passionate cover of the Black Sabbath classic, this super-tight English lounge band. The whole album is brilliant. They even make a rock and roll medley sound cool! : ), null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 21:37:04.836 I/PLAY    ( 9844): DIAG what=metadata album=Recovery Unavailable artist=this super-tight English lounge band. The whole album is brilliant. They even make a rock and roll medley sound cool! : ) confidence=high event=- freshness=verified mapping=id:test-recovery-unavailable proof=none raw_artist= raw_title=Tyke - Paranoid [UK, Lounge, Rock, Metal] (1977): Punky, propulsive and passionate cover of the Black Sabbath classic by this super-tight English lounge band. The whole album is brilliant. They even make a rock and roll medley sound cool! : ) rule=by_artist source=stream title=Tyke - Paranoid [UK, Lounge, Rock, Metal] (1977): Punky, propulsive and passionate cover of the Black Sabbath classic"
+      ]
+    },
+    {
+      "at": 1793497045.458,
+      "at_clock": "21:37:25",
+      "session": [
+        "metadata: size=8, description=Tyke - Paranoid [UK, Lounge, Rock, Metal] (1977): Punky, propulsive and passionate cover of the Black Sabbath classic, this super-tight English lounge band. The whole album is brilliant. They even make a rock and roll medley sound cool! : ), null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 21:37:15.487 I/PLAY    ( 9844): DIAG what=metadata album=Recovery Unavailable artist=this super-tight English lounge band. The whole album is brilliant. They even make a rock and roll medley sound cool! : ) confidence=high event=- freshness=verified mapping=unmapped proof=native_tag raw_artist= raw_title=Tyke - Paranoid [UK, Lounge, Rock, Metal] (1977): Punky, propulsive and passionate cover of the Black Sabbath classic by this super-tight English lounge band. The whole album is brilliant. They even make a rock and roll medley sound cool! : ) rule=by_artist source=discovery title=Tyke - Paranoid [UK, Lounge, Rock, Metal] (1977): Punky, propulsive and passionate cover of the Black Sabbath classic"
+      ]
+    },
+    {
+      "at": 1793497060.767,
+      "at_clock": "21:37:40",
+      "session": [
+        "metadata: size=8, description=Tyke - Paranoid [UK, Lounge, Rock, Metal] (1977): Punky, propulsive and passionate cover of the Black Sabbath classic, this super-tight English lounge band. The whole album is brilliant. They even make a rock and roll medley sound cool! : ), null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 21:37:34.948 I/PLAY    ( 9844): DIAG what=metadata album=Recovery Unavailable artist=this super-tight English lounge band. The whole album is brilliant. They even make a rock and roll medley sound cool! : ) confidence=high event=- freshness=verified mapping=id:test-recovery-unavailable proof=none raw_artist= raw_title=Tyke - Paranoid [UK, Lounge, Rock, Metal] (1977): Punky, propulsive and passionate cover of the Black Sabbath classic by this super-tight English lounge band. The whole album is brilliant. They even make a rock and roll medley sound cool! : ) rule=by_artist source=stream title=Tyke - Paranoid [UK, Lounge, Rock, Metal] (1977): Punky, propulsive and passionate cover of the Black Sabbath classic"
+      ]
+    },
+    {
+      "at": 1793497076.112,
+      "at_clock": "21:37:56",
+      "session": [
+        "metadata: size=8, description=Tyke - Paranoid [UK, Lounge, Rock, Metal] (1977): Punky, propulsive and passionate cover of the Black Sabbath classic, this super-tight English lounge band. The whole album is brilliant. They even make a rock and roll medley sound cool! : ), null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 21:37:45.483 I/PLAY    ( 9844): DIAG what=metadata album=Recovery Unavailable artist=this super-tight English lounge band. The whole album is brilliant. They even make a rock and roll medley sound cool! : ) confidence=high event=- freshness=verified mapping=unmapped proof=native_tag raw_artist= raw_title=Tyke - Paranoid [UK, Lounge, Rock, Metal] (1977): Punky, propulsive and passionate cover of the Black Sabbath classic by this super-tight English lounge band. The whole album is brilliant. They even make a rock and roll medley sound cool! : ) rule=by_artist source=discovery title=Tyke - Paranoid [UK, Lounge, Rock, Metal] (1977): Punky, propulsive and passionate cover of the Black Sabbath classic"
+      ]
+    },
+    {
+      "at": 1793497091.454,
+      "at_clock": "21:38:11",
+      "session": [
+        "metadata: size=8, description=Tyke - Paranoid [UK, Lounge, Rock, Metal] (1977): Punky, propulsive and passionate cover of the Black Sabbath classic, this super-tight English lounge band. The whole album is brilliant. They even make a rock and roll medley sound cool! : ), null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 21:38:05.052 I/PLAY    ( 9844): DIAG what=metadata album=Recovery Unavailable artist=this super-tight English lounge band. The whole album is brilliant. They even make a rock and roll medley sound cool! : ) confidence=high event=- freshness=verified mapping=id:test-recovery-unavailable proof=none raw_artist= raw_title=Tyke - Paranoid [UK, Lounge, Rock, Metal] (1977): Punky, propulsive and passionate cover of the Black Sabbath classic by this super-tight English lounge band. The whole album is brilliant. They even make a rock and roll medley sound cool! : ) rule=by_artist source=stream title=Tyke - Paranoid [UK, Lounge, Rock, Metal] (1977): Punky, propulsive and passionate cover of the Black Sabbath classic"
+      ]
+    },
+    {
+      "at": 1793497106.769,
+      "at_clock": "21:38:26",
+      "session": [
+        "metadata: size=8, description=Tyke - Paranoid [UK, Lounge, Rock, Metal] (1977): Punky, propulsive and passionate cover of the Black Sabbath classic, this super-tight English lounge band. The whole album is brilliant. They even make a rock and roll medley sound cool! : ), null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 21:38:15.491 I/PLAY    ( 9844): DIAG what=metadata album=Recovery Unavailable artist=this super-tight English lounge band. The whole album is brilliant. They even make a rock and roll medley sound cool! : ) confidence=high event=- freshness=verified mapping=unmapped proof=native_tag raw_artist= raw_title=Tyke - Paranoid [UK, Lounge, Rock, Metal] (1977): Punky, propulsive and passionate cover of the Black Sabbath classic by this super-tight English lounge band. The whole album is brilliant. They even make a rock and roll medley sound cool! : ) rule=by_artist source=discovery title=Tyke - Paranoid [UK, Lounge, Rock, Metal] (1977): Punky, propulsive and passionate cover of the Black Sabbath classic"
+      ]
+    },
+    {
+      "at": 1793497122.154,
+      "at_clock": "21:38:42",
+      "session": [
+        "metadata: size=8, description=Tyke - Paranoid [UK, Lounge, Rock, Metal] (1977): Punky, propulsive and passionate cover of the Black Sabbath classic, this super-tight English lounge band. The whole album is brilliant. They even make a rock and roll medley sound cool! : ), null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 21:38:35.163 I/PLAY    ( 9844): DIAG what=metadata album=Recovery Unavailable artist=this super-tight English lounge band. The whole album is brilliant. They even make a rock and roll medley sound cool! : ) confidence=high event=- freshness=verified mapping=id:test-recovery-unavailable proof=none raw_artist= raw_title=Tyke - Paranoid [UK, Lounge, Rock, Metal] (1977): Punky, propulsive and passionate cover of the Black Sabbath classic by this super-tight English lounge band. The whole album is brilliant. They even make a rock and roll medley sound cool! : ) rule=by_artist source=stream title=Tyke - Paranoid [UK, Lounge, Rock, Metal] (1977): Punky, propulsive and passionate cover of the Black Sabbath classic"
+      ]
+    },
+    {
+      "at": 1793497137.518,
+      "at_clock": "21:38:57",
+      "session": [
+        "metadata: size=8, description=Vision [France, Synth-Punk] (1983), Lust Sacrifice, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 21:38:45.477 I/PLAY    ( 9844): DIAG what=metadata album=Recovery Unavailable artist=this super-tight English lounge band. The whole album is brilliant. They even make a rock and roll medley sound cool! : ) confidence=high event=- freshness=verified mapping=unmapped proof=native_tag raw_artist= raw_title=Tyke - Paranoid [UK, Lounge, Rock, Metal] (1977): Punky, propulsive and passionate cover of the Black Sabbath classic by this super-tight English lounge band. The whole album is brilliant. They even make a rock and roll medley sound cool! : ) rule=by_artist source=discovery title=Tyke - Paranoid [UK, Lounge, Rock, Metal] (1977): Punky, propulsive and passionate cover of the Black Sabbath classic",
+        "10-31 21:38:55.474 I/PLAY    ( 9844): DIAG what=metadata album=Recovery Unavailable artist=Lust Sacrifice confidence=medium event=- freshness=verified mapping=id:test-recovery-unavailable proof=none raw_artist= raw_title=Lust Sacrifice - Vision [France, Synth-Punk] (1983) rule=artist_track_separator source=stream title=Vision [France, Synth-Punk] (1983)",
+        "10-31 21:38:55.495 I/PLAY    ( 9844): The stream named a song. corroborated=1 title=Vision [France, Synth-Punk] (1983)"
+      ]
+    },
+    {
+      "at": 1793497152.843,
+      "at_clock": "21:39:12",
+      "session": [
+        "metadata: size=8, description=Vision [France, Synth-Punk] (1983), Lust Sacrifice, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 21:39:09.472 I/PLAY    ( 9844): DIAG what=metadata album=Recovery Unavailable artist=Lust Sacrifice confidence=medium event=- freshness=verified mapping=unmapped proof=native_tag raw_artist= raw_title=Lust Sacrifice - Vision [France, Synth-Punk] (1983) rule=artist_track_separator source=discovery title=Vision [France, Synth-Punk] (1983)"
+      ]
+    },
+    {
+      "at": 1793497168.194,
+      "at_clock": "21:39:28",
+      "session": [
+        "metadata: size=8, description=Vision [France, Synth-Punk] (1983), Lust Sacrifice, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 21:39:15.481 I/PLAY    ( 9844): The stream named a song. corroborated=2 title=Vision [France, Synth-Punk] (1983)"
+      ]
+    },
+    {
+      "at": 1793497183.655,
+      "at_clock": "21:39:43",
+      "session": [
+        "metadata: size=8, description=Vision [France, Synth-Punk] (1983), Lust Sacrifice, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793497199.027,
+      "at_clock": "21:39:59",
+      "session": [
+        "metadata: size=8, description=Vision [France, Synth-Punk] (1983), Lust Sacrifice, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793497214.369,
+      "at_clock": "21:40:14",
+      "session": [
+        "metadata: size=8, description=Vision [France, Synth-Punk] (1983), Lust Sacrifice, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793497229.699,
+      "at_clock": "21:40:29",
+      "session": [
+        "metadata: size=8, description=Vision [France, Synth-Punk] (1983), Lust Sacrifice, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793497245.04,
+      "at_clock": "21:40:45",
+      "session": [
+        "metadata: size=8, description=Vision [France, Synth-Punk] (1983), Lust Sacrifice, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793497260.355,
+      "at_clock": "21:41:00",
+      "session": [
+        "metadata: size=8, description=Vision [France, Synth-Punk] (1983), Lust Sacrifice, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793497275.728,
+      "at_clock": "21:41:15",
+      "session": [
+        "metadata: size=8, description=Vision [France, Synth-Punk] (1983), Lust Sacrifice, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793497291.063,
+      "at_clock": "21:41:31",
+      "session": [
+        "metadata: size=8, description=Coat [New Zealand, post-punk] (1981), The Pin Group, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793497306.383,
+      "at_clock": "21:41:46",
+      "session": [
+        "metadata: size=8, description=Coat [New Zealand, post-punk] (1981), The Pin Group, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 21:41:40.151 I/PLAY    ( 9844): DIAG what=metadata album=Recovery Unavailable artist=The Pin Group confidence=medium event=- freshness=verified mapping=unmapped proof=announcement raw_artist= raw_title=The Pin Group - Coat [New Zealand, post-punk] (1981) rule=artist_track_separator source=discovery title=Coat [New Zealand, post-punk] (1981)",
+        "10-31 21:41:45.488 I/PLAY    ( 9844): The stream named a song. corroborated=3 title=Coat [New Zealand, post-punk] (1981)"
+      ]
+    },
+    {
+      "at": 1793497321.693,
+      "at_clock": "21:42:01",
+      "session": [
+        "metadata: size=8, description=Coat [New Zealand, post-punk] (1981), The Pin Group, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793497337.01,
+      "at_clock": "21:42:17",
+      "session": [
+        "metadata: size=8, description=Coat [New Zealand, post-punk] (1981), The Pin Group, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793497352.349,
+      "at_clock": "21:42:32",
+      "session": [
+        "metadata: size=8, description=Coat [New Zealand, post-punk] (1981), The Pin Group, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793497367.743,
+      "at_clock": "21:42:47",
+      "session": [
+        "metadata: size=8, description=Coat [New Zealand, post-punk] (1981), The Pin Group, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793497383.09,
+      "at_clock": "21:43:03",
+      "session": [
+        "metadata: size=8, description=Coat [New Zealand, post-punk] (1981), The Pin Group, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793497398.429,
+      "at_clock": "21:43:18",
+      "session": [
+        "metadata: size=8, description=Coat [New Zealand, post-punk] (1981), The Pin Group, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793497413.853,
+      "at_clock": "21:43:33",
+      "session": [
+        "metadata: size=8, description=Coat [New Zealand, post-punk] (1981), The Pin Group, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793497429.203,
+      "at_clock": "21:43:49",
+      "session": [
+        "metadata: size=8, description=Coat [New Zealand, post-punk] (1981), The Pin Group, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793497444.556,
+      "at_clock": "21:44:04",
+      "session": [
+        "metadata: size=8, description=Coat [New Zealand, post-punk] (1981), The Pin Group, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793497460.058,
+      "at_clock": "21:44:20",
+      "session": [
+        "metadata: size=8, description=Coat [New Zealand, post-punk] (1981), The Pin Group, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793497475.722,
+      "at_clock": "21:44:35",
+      "session": [
+        "metadata: size=8, description=Coat [New Zealand, post-punk] (1981), The Pin Group, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793497491.212,
+      "at_clock": "21:44:51",
+      "session": [
+        "metadata: size=8, description=Coat [New Zealand, post-punk] (1981), The Pin Group, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793497506.554,
+      "at_clock": "21:45:06",
+      "session": [
+        "metadata: size=8, description=Coat [New Zealand, post-punk] (1981), The Pin Group, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793497521.893,
+      "at_clock": "21:45:21",
+      "session": [
+        "metadata: size=8, description=Coat [New Zealand, post-punk] (1981), The Pin Group, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793497537.248,
+      "at_clock": "21:45:37",
+      "session": [
+        "metadata: size=8, description=Coat [New Zealand, post-punk] (1981), The Pin Group, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793497552.596,
+      "at_clock": "21:45:52",
+      "session": [
+        "metadata: size=8, description=Coat [New Zealand, post-punk] (1981), The Pin Group, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793497567.936,
+      "at_clock": "21:46:07",
+      "session": [
+        "metadata: size=8, description=Ideas In Disguise [Hollywood, CA, USA; Power Pop / Punk](1982) from Ltd.ed. EP on Half-Eaten Records ., Vicious Fish, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793497583.273,
+      "at_clock": "21:46:23",
+      "session": [
+        "metadata: size=8, description=Ideas In Disguise [Hollywood, CA, USA; Power Pop / Punk](1982) from Ltd.ed. EP on Half-Eaten Records ., Vicious Fish, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 21:46:11.335 I/PLAY    ( 9844): DIAG what=metadata album=Recovery Unavailable artist=Vicious Fish confidence=medium event=- freshness=verified mapping=unmapped proof=native_tag raw_artist= raw_title=Vicious Fish - Ideas In Disguise [Hollywood, CA, USA; Power Pop / Punk](1982) from Ltd.ed. EP on Half-Eaten Records . rule=artist_track_separator source=discovery title=Ideas In Disguise [Hollywood, CA, USA; Power Pop / Punk](1982) from Ltd.ed. EP on Half-Eaten Records .",
+        "10-31 21:46:15.487 I/PLAY    ( 9844): The stream named a song. corroborated=4 title=Ideas In Disguise [Hollywood, CA, USA; Power Pop / Punk](1982) from Ltd.ed. EP on Half-Eaten Records ."
+      ]
+    },
+    {
+      "at": 1793497598.607,
+      "at_clock": "21:46:38",
+      "session": [
+        "metadata: size=8, description=Ideas In Disguise [Hollywood, CA, USA; Power Pop / Punk](1982) from Ltd.ed. EP on Half-Eaten Records ., Vicious Fish, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793497613.945,
+      "at_clock": "21:46:53",
+      "session": [
+        "metadata: size=8, description=Ideas In Disguise [Hollywood, CA, USA; Power Pop / Punk](1982) from Ltd.ed. EP on Half-Eaten Records ., Vicious Fish, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793497629.345,
+      "at_clock": "21:47:09",
+      "session": [
+        "metadata: size=8, description=Ideas In Disguise [Hollywood, CA, USA; Power Pop / Punk](1982) from Ltd.ed. EP on Half-Eaten Records ., Vicious Fish, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793497644.68,
+      "at_clock": "21:47:24",
+      "session": [
+        "metadata: size=8, description=Ideas In Disguise [Hollywood, CA, USA; Power Pop / Punk](1982) from Ltd.ed. EP on Half-Eaten Records ., Vicious Fish, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793497660.009,
+      "at_clock": "21:47:40",
+      "session": [
+        "metadata: size=8, description=Ideas In Disguise [Hollywood, CA, USA; Power Pop / Punk](1982) from Ltd.ed. EP on Half-Eaten Records ., Vicious Fish, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793497675.345,
+      "at_clock": "21:47:55",
+      "session": [
+        "metadata: size=8, description=Ideas In Disguise [Hollywood, CA, USA; Power Pop / Punk](1982) from Ltd.ed. EP on Half-Eaten Records ., Vicious Fish, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793497690.694,
+      "at_clock": "21:48:10",
+      "session": [
+        "metadata: size=8, description=Ideas In Disguise [Hollywood, CA, USA; Power Pop / Punk](1982) from Ltd.ed. EP on Half-Eaten Records ., Vicious Fish, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793497706.031,
+      "at_clock": "21:48:26",
+      "session": [
+        "metadata: size=8, description=Ideas In Disguise [Hollywood, CA, USA; Power Pop / Punk](1982) from Ltd.ed. EP on Half-Eaten Records ., Vicious Fish, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793497721.376,
+      "at_clock": "21:48:41",
+      "session": [
+        "metadata: size=8, description=Ideas In Disguise [Hollywood, CA, USA; Power Pop / Punk](1982) from Ltd.ed. EP on Half-Eaten Records ., Vicious Fish, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793497736.717,
+      "at_clock": "21:48:56",
+      "session": [
+        "metadata: size=8, description=Ideas In Disguise [Hollywood, CA, USA; Power Pop / Punk](1982) from Ltd.ed. EP on Half-Eaten Records ., Vicious Fish, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793497752.071,
+      "at_clock": "21:49:12",
+      "session": [
+        "metadata: size=8, description=Ideas In Disguise [Hollywood, CA, USA; Power Pop / Punk](1982) from Ltd.ed. EP on Half-Eaten Records ., Vicious Fish, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793497767.414,
+      "at_clock": "21:49:27",
+      "session": [
+        "metadata: size=8, description=Ideas In Disguise [Hollywood, CA, USA; Power Pop / Punk](1982) from Ltd.ed. EP on Half-Eaten Records ., Vicious Fish, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793497782.775,
+      "at_clock": "21:49:42",
+      "session": [
+        "metadata: size=8, description=The Best Thing (UK 1979, Post-Punk), Grow Up, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 21:49:39.489 I/PLAY    ( 9844): The stream named a song. corroborated=4 title=The Best Thing (UK 1979, Post-Punk)",
+        "10-31 21:49:39.494 I/PLAY    ( 9844): DIAG what=metadata album=Recovery Unavailable artist=Grow Up confidence=medium event=- freshness=verified mapping=id:test-recovery-unavailable proof=none raw_artist= raw_title=Grow Up - The Best Thing (UK 1979, Post-Punk) rule=artist_track_separator source=stream title=The Best Thing (UK 1979, Post-Punk)"
+      ]
+    },
+    {
+      "at": 1793497798.099,
+      "at_clock": "21:49:58",
+      "session": [
+        "metadata: size=8, description=The Best Thing (UK 1979, Post-Punk), Grow Up, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 21:49:42.272 I/PLAY    ( 9844): DIAG what=metadata album=Recovery Unavailable artist=Grow Up confidence=medium event=- freshness=verified mapping=unmapped proof=native_tag raw_artist= raw_title=Grow Up - The Best Thing (UK 1979, Post-Punk) rule=artist_track_separator source=discovery title=The Best Thing (UK 1979, Post-Punk)",
+        "10-31 21:49:45.471 I/PLAY    ( 9844): The stream named a song. corroborated=5 title=The Best Thing (UK 1979, Post-Punk)"
+      ]
+    },
+    {
+      "at": 1793497813.443,
+      "at_clock": "21:50:13",
+      "session": [
+        "metadata: size=8, description=The Best Thing (UK 1979, Post-Punk), Grow Up, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793497828.775,
+      "at_clock": "21:50:28",
+      "session": [
+        "metadata: size=8, description=The Best Thing (UK 1979, Post-Punk), Grow Up, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    }
+  ]
+}

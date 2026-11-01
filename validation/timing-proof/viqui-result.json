@@ -1,0 +1,20 @@
+[
+  {
+    "url": "https://www.viquiradio.cat/listen/viquiradio/viquiradio.mp3",
+    "captured_seconds": 100.3,
+    "bytes": 1654226,
+    "icy_metaint": "16000",
+    "icy_name": "Viqui RÃ dio",
+    "icy_description": "La rÃ dio 100% en catalÃ",
+    "server": "nginx",
+    "content_type": "audio/mpeg",
+    "titles": [
+      {
+        "at": 0.683,
+        "at_epoch": 1793488936.914,
+        "title": "Alkox - El meu crit"
+      }
+    ],
+    "audio_file": "viqui-20261031T232356Z.mp3"
+  }
+]

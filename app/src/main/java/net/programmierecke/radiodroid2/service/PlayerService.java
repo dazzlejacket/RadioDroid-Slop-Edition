@@ -211,6 +211,14 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
     private MetadataDiscovery metadataDiscovery;
     private DiscoveryTrack discoveredTrack;
     private final ExternalTimingVerifier externalTiming = new ExternalTimingVerifier();
+    /**
+     * The proof that let the song that was published last be called verified.
+     *
+     * <p>It goes into the log, so that a reader can tell whether a song was
+     * shown because the stream itself named it or because the timing of the
+     * station proved it.</p>
+     */
+    private ExternalTimingVerifier.Proof lastProof = ExternalTimingVerifier.Proof.NONE;
     private long audioProgressAt;
     private long discoveredAt;
     private String discoveryState = "";
@@ -721,6 +729,11 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
                         }
                         discoveredTrack = track;
                         discoveredAt = System.currentTimeMillis();
+                        if (track != null) {
+                            NormalizedTrackMetadata platformSong = normalizeProviderTrack(track.asProviderTrack());
+                            externalTiming.observePlatformSong(platformSong.getSongArtist(),
+                                    platformSong.getSongTitle(), track.stamp, System.currentTimeMillis());
+                        }
                         showBestTrack();
                     }));
             sharedPref.registerOnSharedPreferenceChangeListener(discoveryPreferenceListener);
@@ -932,12 +945,17 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
             if (discoveredTrack != null && discoveredTrack.fresh(System.currentTimeMillis())
                     && System.currentTimeMillis() - discoveredAt < 60_000) {
                 NormalizedTrackMetadata external = normalizeProviderTrack(discoveredTrack.asProviderTrack());
-                if (audioTimingActive() && externalTiming.verify(external, System.currentTimeMillis(), discoveredTrack.bindingKey)
-                        && (!discoveredTrack.requiresAudioIdentity || externalTiming.proxyIdentityCorroborated())) {
-                    acceptMetadata(external.withFreshness(TrackFreshness.VERIFIED), null);
-                    return;
+                if (audioTimingActive()) {
+                    ExternalTimingVerifier.Proof proof = externalSongProof(external, System.currentTimeMillis(),
+                            discoveredTrack);
+                    if (proof != ExternalTimingVerifier.Proof.NONE) {
+                        lastProof = proof;
+                        acceptMetadata(external.withFreshness(TrackFreshness.VERIFIED), null);
+                        return;
+                    }
                 }
             }
+            lastProof = ExternalTimingVerifier.Proof.NONE;
             acceptMetadata(embeddedMetadata, embeddedRawMetadata);
             return;
         }
@@ -955,6 +973,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
         if (chosen != null) {
             applyProviderTrack(chosen);
         } else if (embeddedMetadata != null) {
+            lastProof = ExternalTimingVerifier.Proof.NONE;
             acceptMetadata(embeddedMetadata, embeddedRawMetadata);
         } else if (currentMetadata != null && currentMetadata.getSource().isExternalService()) {
             currentMetadata = null;
@@ -980,12 +999,44 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
      */
     private void applyProviderTrack(@NonNull ProviderTrack track) {
         NormalizedTrackMetadata metadata = normalizeProviderTrack(track);
-        if (track.source == MetadataSource.DISCOVERY && discoveredTrack != null && audioTimingActive()
-                && externalTiming.verify(metadata, System.currentTimeMillis(), discoveredTrack.bindingKey)
-                && (!discoveredTrack.requiresAudioIdentity || externalTiming.proxyIdentityCorroborated())) {
-            metadata = metadata.withFreshness(TrackFreshness.VERIFIED);
+        lastProof = ExternalTimingVerifier.Proof.NONE;
+        if (track.source == MetadataSource.DISCOVERY && discoveredTrack != null && audioTimingActive()) {
+            ExternalTimingVerifier.Proof proof = externalSongProof(metadata, System.currentTimeMillis(), discoveredTrack);
+            if (proof != ExternalTimingVerifier.Proof.NONE) {
+                lastProof = proof;
+                metadata = metadata.withFreshness(TrackFreshness.VERIFIED);
+            }
         }
         acceptMetadata(metadata, null);
+    }
+
+    /**
+     * Which proof says that the song of an outside service is the song that
+     * plays now.
+     *
+     * <p>There are three proofs. The first one needs the tags of the stream:
+     * the service has to name exactly the artist and the title that the audio
+     * of this player is showing. The second one needs no tag at the moment of
+     * the question: the stream announces its songs from time to time, and
+     * every announcement says at which place in the audio the song changed. If
+     * the service names the song that the stream announced last, and the two
+     * have agreed at two song changes of the station before, the service is
+     * in step with the audio. The third one needs a service that gives the
+     * time the song started: the measured delay of the station puts that time
+     * on the place in the audio where the stream announced a song.</p>
+     *
+     * @param external the song of the outside service
+     * @param now      the moment the question is asked
+     * @param track    what the discovery found
+     * @return the proof that holds, {@code NONE} when none holds
+     */
+    @NonNull
+    private ExternalTimingVerifier.Proof externalSongProof(@NonNull NormalizedTrackMetadata external, long now,
+                                                           @NonNull DiscoveryTrack track) {
+        if (!external.hasSong()) {
+            return ExternalTimingVerifier.Proof.NONE;
+        }
+        return externalTiming.proof(external, now, track.bindingKey, track.stamp, track.requiresAudioIdentity);
     }
 
     private NormalizedTrackMetadata normalizeProviderTrack(ProviderTrack track) {
@@ -1052,6 +1103,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
         values.put("album", metadata.getAlbum());
         values.put("mapping", metadata.getMappingStatus());
         values.put("event", eventStamp > 0 ? Long.toString(eventStamp) : "-");
+        values.put("proof", lastProof.name().toLowerCase(Locale.ROOT));
         Diagnostics.summary(TAG, "metadata", values);
     }
 
@@ -1237,7 +1289,9 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
             // The song of the station before must not be shown any more. The
             // song of the new station is only shown when it is known.
             streamInfoGate.reset();
-            externalTiming.reset();
+            externalTiming.beginStation(station == null ? "" : station.StationUuid,
+                    System.currentTimeMillis());
+            lastProof = ExternalTimingVerifier.Proof.NONE;
             audioProgressAt = 0;
             stationGeneration++;
             discoveryState = "";
@@ -2171,6 +2225,40 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
                     && ExternalTimingVerifier.pendingTagIsRecent(embeddedMetadata.getTimestamp(), System.currentTimeMillis())) {
                 externalTiming.observeAudio(embeddedMetadata, System.currentTimeMillis());
             }
+        });
+    }
+
+    /**
+     * The stream named a song at this place in the audio.
+     *
+     * <p>The name and the place are the evidence of the audio that an outside
+     * service can be lined up with. The name is normalised the same way as
+     * every other name of a song, so that the two sides of the comparison
+     * speak the same language.</p>
+     */
+    @Override public void onStreamSongAnnounced(String rawTitle, long positionMillis) {
+        long token = stationGeneration;
+        handler.post(() -> {
+            if (token != stationGeneration) return;
+            DataRadioStation station = currentStation;
+            NormalizedTrackMetadata song = TrackMetadataNormalizer.normalize(
+                    new NormalizedTrackMetadata.Builder()
+                            .stationId(station == null ? "" : station.StationUuid)
+                            .stationName(station == null ? "" : station.Name)
+                            .rawTitle(rawTitle)
+                            .rawArtist("")
+                            .album(station == null ? "" : station.Name)
+                            .source(MetadataSource.STREAM)
+                            .timestamp(System.currentTimeMillis())
+                            .separators(Utils.getMetadataSeparators(itsContext)));
+            if (!song.hasSong()) {
+                return;
+            }
+            externalTiming.observeAnnouncement(song.getSongArtist(), song.getSongTitle(),
+                    positionMillis, System.currentTimeMillis());
+            AppLog.i(TAG, "The stream named a song. corroborated=" + externalTiming.corroborations()
+                    + " title=" + song.getDisplayTitle());
+            showBestTrack();
         });
     }
 

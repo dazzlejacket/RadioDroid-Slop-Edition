@@ -1,0 +1,1052 @@
+[
+  {
+    "url": "https://api.radiometadata.io/api/v1/stations/by_stream_url?stream_url=http%3A%2F%2Fyayin.arabeskfm.biz%3A8042%2Fstream",
+    "checked_at": "2026-10-31T23:18:18.840141+00:00",
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "label": "arabesk:radiometadata"
+  },
+  {
+    "url": "https://api.radiometadata.io/api/v1/stations/by_stream_url?stream_url=http%3A%2F%2Fyayin.arabeskfm.biz%3A8042%2Fstream&hide_disliked=true",
+    "checked_at": "2026-10-31T23:18:18.840357+00:00",
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "label": "arabesk:radiometadata-dl"
+  },
+  {
+    "url": "https://api.radiometadata.io/api/v1/stations/by_stream_url?stream_url=https%3A%2F%2Fnoasrv.caster.fm%3A10182%2Fautodj",
+    "checked_at": "2026-10-31T23:18:18.840587+00:00",
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "label": "caster-autodj:radiometadata"
+  },
+  {
+    "url": "https://api.radiometadata.io/api/v1/stations/by_stream_url?stream_url=https%3A%2F%2Fnoasrv.caster.fm%3A10182%2Fautodj&hide_disliked=true",
+    "checked_at": "2026-10-31T23:18:18.840816+00:00",
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "label": "caster-autodj:radiometadata-dl"
+  },
+  {
+    "url": "https://api.radiometadata.io/api/v1/stations/by_stream_url?stream_url=https%3A%2F%2Fradio.freakquency.de%2Fapi%2Fnowplaying",
+    "checked_at": "2026-10-31T23:18:18.842345+00:00",
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "label": "freakquency:radiometadata"
+  },
+  {
+    "url": "https://api.radiometadata.io/api/v1/stations/by_stream_url?stream_url=https%3A%2F%2Fradio.freakquency.de%2Fapi%2Fnowplaying&hide_disliked=true",
+    "checked_at": "2026-10-31T23:18:18.842561+00:00",
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "label": "freakquency:radiometadata-dl"
+  },
+  {
+    "url": "https://api.radiometadata.io/api/v1/stations/by_stream_url?stream_url=http%3A%2F%2Fnoasrv.caster.fm%3A10182%2Flive",
+    "checked_at": "2026-10-31T23:18:18.841472+00:00",
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "label": "ibero:radiometadata"
+  },
+  {
+    "url": "https://api.radiometadata.io/api/v1/stations/by_stream_url?stream_url=http%3A%2F%2Fnoasrv.caster.fm%3A10182%2Flive&hide_disliked=true",
+    "checked_at": "2026-10-31T23:18:18.841689+00:00",
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "label": "ibero:radiometadata-dl"
+  },
+  {
+    "url": "https://radio.inthemansion.com/api/nowplaying/mansionnet",
+    "checked_at": "2026-10-31T23:18:18.839558+00:00",
+    "status": 200,
+    "type": "application/json",
+    "final_url": "https://radio.inthemansion.com/api/nowplaying/mansionnet",
+    "body": {
+      "station": {
+        "id": 1,
+        "name": "MansionNET Radio",
+        "shortcode": "mansionnet",
+        "description": "Privacy-first community radio, part of the MansionNET ecosystem - self-hosted services for resilient communities.",
+        "frontend": "icecast",
+        "backend": "liquidsoap",
+        "timezone": "Europe/Belgrade",
+        "listen_url": "https://radio.inthemansion.com/listen/mansionnet/radio.mp3",
+        "url": "https://inthemansion.com",
+        "public_player_url": "https://radio.inthemansion.com/public/mansionnet",
+        "playlist_pls_url": "https://radio.inthemansion.com/public/mansionnet/playlist.pls",
+        "playlist_m3u_url": "https://radio.inthemansion.com/public/mansionnet/playlist.m3u",
+        "is_public": true,
+        "requests_enabled": false,
+        "mounts": [
+          {
+            "id": 1,
+            "name": "/radio.mp3 (320kbps MP3)",
+            "url": "https://radio.inthemansion.com/listen/mansionnet/radio.mp3",
+            "bitrate": 320,
+            "format": "mp3",
+            "listeners": {
+              "total": 4,
+              "unique": 4,
+              "current": 4
+            },
+            "path": "/radio.mp3",
+            "is_default": true
+          }
+        ],
+        "remotes": [],
+        "hls_enabled": false,
+        "hls_is_default": false,
+        "hls_url": null,
+        "hls_listeners": 0
+      },
+      "listeners": {
+        "total": 4,
+        "unique": 4,
+        "current": 4
+      },
+      "live": {
+        "is_live": false,
+        "streamer_name": "",
+        "broadcast_start": null,
+        "art": null
+      },
+      "now_playing": {
+        "sh_id": 95168,
+        "played_at": 1793488513,
+        "duration": 245,
+        "playlist": "Cyber Transmission",
+        "playlist_chain": null,
+        "playlist_source": "songs",
+        "streamer": "",
+        "is_request": false,
+        "song": {
+          "id": "06a9fec6fafb8893e6fee95761e005b4",
+          "art": "https://radio.inthemansion.com/api/station/mansionnet/art/8ae4dc8237d1896af1dc8d79-1789893865.jpg",
+          "custom_fields": [],
+          "text": "Noisia - Split the Atom - Machine Gun",
+          "artist": "Noisia",
+          "title": "Machine Gun",
+          "album": "Split the Atom",
+          "genre": "Drum And Bass; Breakbeat; Dubstep; Electro House; Idm; Neurofunk",
+          "isrc": "",
+          "lyrics": ""
+        },
+        "elapsed": 190,
+        "remaining": 55
+      },
+      "playing_next": {
+        "cued_at": 1793488142,
+        "played_at": 1793488749,
+        "duration": 356.36,
+        "playlist": "Cyber Transmission",
+        "playlist_chain": null,
+        "playlist_source": "songs",
+        "is_request": false,
+        "song": {
+          "id": "c05d463a8f58d8ca6b4a40b9aa7aaa02",
+          "art": "https://radio.inthemansion.com/api/station/mansionnet/art/49a6d58a9f3f01229d5b31ca-1789903435.jpg",
+          "custom_fields": [],
+          "text": "Netsky - Netsky - Iron Heart",
+          "artist": "Netsky",
+          "title": "Iron Heart",
+          "album": "Netsky",
+          "genre": "Electronic",
+          "isrc": "GBCJY1016702",
+          "lyrics": ""
+        }
+      },
+      "song_history": [
+        {
+          "sh_id": 95167,
+          "played_at": 1793488152,
+          "duration": 365,
+          "playlist": "Cyber Transmission",
+          "playlist_chain": null,
+          "playlist_source": "songs",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "ae42a3e76b19afc0d79df8cb36ff7f61",
+            "art": "https://radio.inthemansion.com/api/station/mansionnet/art/06304fdf838c529858faf6f4-1789866686.jpg",
+            "custom_fields": [],
+            "text": "Fatboy Slim - On the Floor at the Boutique - The Rockafeller Skank",
+            "artist": "Fatboy Slim",
+            "title": "The Rockafeller Skank",
+            "album": "On the Floor at the Boutique",
+            "genre": "Breakbeat; Big Beat; Electronic; Electronica; Disco; Acid House; Hip Hop",
+            "isrc": "GBBMQ9800076",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 95166,
+          "played_at": 1793488138,
+          "duration": 14,
+          "playlist": "ID",
+          "playlist_chain": null,
+          "playlist_source": "songs",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "f90f211700b6afeaafe2f8016ddfad3d",
+            "art": "https://radio.inthemansion.com/api/station/mansionnet/art/ffe2883b23c652778e3d1e6f",
+            "custom_fields": [],
+            "text": "genres",
+            "artist": "MansionNET Radio",
+            "title": "All the genres",
+            "album": "Station ID",
+            "genre": "ID",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 95165,
+          "played_at": 1793487778,
+          "duration": 364,
+          "playlist": "Cyber Transmission",
+          "playlist_chain": null,
+          "playlist_source": "songs",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "ff4086a2d007bcb712673665ecf6f356",
+            "art": "https://radio.inthemansion.com/api/station/mansionnet/art/4ce49d4b7c0624c201a3453c-1789866380.jpg",
+            "custom_fields": [],
+            "text": "The Chemical Brothers - Hey Boy Hey Girl - Hey Boy Hey Girl (extended version)",
+            "artist": "The Chemical Brothers",
+            "title": "Hey Boy Hey Girl (extended version)",
+            "album": "Hey Boy Hey Girl",
+            "genre": "House, Techno, Big Beat",
+            "isrc": "GBAAA9900325; G",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 95164,
+          "played_at": 1793487499,
+          "duration": 283,
+          "playlist": "Neon Drive",
+          "playlist_chain": null,
+          "playlist_source": "songs",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "44e66ab261bdc3e98fd31dfa6079183c",
+            "art": "https://radio.inthemansion.com/api/station/mansionnet/art/18b69533b2943fbc8f433cf9-1789888280.jpg",
+            "custom_fields": [],
+            "text": "Tycho - Awake - Awake",
+            "artist": "Tycho",
+            "title": "Awake",
+            "album": "Awake",
+            "genre": "Downtempo; Electronic; Ambient; Experimental; Idm; Rock",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 95163,
+          "played_at": 1793487265,
+          "duration": 238,
+          "playlist": "Neon Drive",
+          "playlist_chain": null,
+          "playlist_source": "songs",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "524c40c8a4f697d89cef7925ad14cd0a",
+            "art": "https://radio.inthemansion.com/api/station/mansionnet/art/d0cdc19caf5f5bf8b53db08b-1789905519.jpg",
+            "custom_fields": [],
+            "text": "RÜFÜS DU SOL - Solace - No Place",
+            "artist": "RÜFÜS DU SOL",
+            "title": "No Place",
+            "album": "Solace",
+            "genre": "Alternative Dance; Downtempo; Electronic; Indietronica; Pop",
+            "isrc": "USRE11800221",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 95162,
+          "played_at": 1793487032,
+          "duration": 237,
+          "playlist": "Neon Drive",
+          "playlist_chain": null,
+          "playlist_source": "songs",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "a225c6485fcd7db4355dbf39cbbbbaec",
+            "art": "https://radio.inthemansion.com/api/station/mansionnet/art/f9d78ae0468d22fdb16ee5ec-1789878468.jpg",
+            "custom_fields": [],
+            "text": "Tame Impala - The Slow Rush - Borderline",
+            "artist": "Tame Impala",
+            "title": "Borderline",
+            "album": "The Slow Rush",
+            "genre": "Rock; Neo-Psychedelia; Psychedelic Rock; Pop; Synth-Pop; Nu Disco; Psychedelic Pop",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 95161,
+          "played_at": 1793486803,
+          "duration": 232,
+          "playlist": "Neon Drive",
+          "playlist_chain": null,
+          "playlist_source": "songs",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "dc8cafd58332b0939656ecf10483d212",
+            "art": "https://radio.inthemansion.com/api/station/mansionnet/art/6ed400232cfef5e224b0e7d8-1789889300.jpg",
+            "custom_fields": [],
+            "text": "Carpenter Brut - Leather Teeth - Leather Teeth",
+            "artist": "Carpenter Brut",
+            "title": "Leather Teeth",
+            "album": "Leather Teeth",
+            "genre": "Synthwave; Electronic; Electro; Darksynth",
+            "isrc": "FR9W11728338",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 95160,
+          "played_at": 1793486724,
+          "duration": 83,
+          "playlist": "Neon Drive",
+          "playlist_chain": null,
+          "playlist_source": "songs",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "b71d06631b617975d2d96bc9ac78e903",
+            "art": "https://radio.inthemansion.com/api/station/mansionnet/art/6aefd077091fed905dcb541b-1789888636.jpg",
+            "custom_fields": [],
+            "text": "Power Glove - 2043 - Heat Seeker",
+            "artist": "Power Glove",
+            "title": "Heat Seeker",
+            "album": "2043",
+            "genre": "Electronic; Electronica; Synthwave; Cyberpunk",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 95159,
+          "played_at": 1793486709,
+          "duration": 15,
+          "playlist": "ID",
+          "playlist_chain": null,
+          "playlist_source": "songs",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "3e590841cd3266b33f7f615408ad9844",
+            "art": "https://radio.inthemansion.com/api/station/mansionnet/art/66150cd327ed01a59ed07680",
+            "custom_fields": [],
+            "text": "your life",
+            "artist": "MansionNET Radio",
+            "title": "This is your life now...",
+            "album": "Station ID",
+            "genre": "ID",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 95158,
+          "played_at": 1793486452,
+          "duration": 261,
+          "playlist": "Neon Drive",
+          "playlist_chain": null,
+          "playlist_source": "songs",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "3eed95c2c0eec1e12bd43e3cb1ac09e3",
+            "art": "https://radio.inthemansion.com/api/station/mansionnet/art/e954edc3a460b215d1e98218-1789896144.jpg",
+            "custom_fields": [],
+            "text": "Moby - Always Centered at Night - We're Going Wrong",
+            "artist": "Moby",
+            "title": "We're Going Wrong",
+            "album": "Always Centered at Night",
+            "genre": "Pop",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 95157,
+          "played_at": 1793486367,
+          "duration": 89,
+          "playlist": "Ad Block",
+          "playlist_chain": null,
+          "playlist_source": "songs",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "d40d456c0330d6e9a1e1f1ca9e8e12fd",
+            "art": "https://radio.inthemansion.com/api/station/mansionnet/art/d5c9c00ab509a94c82ecfbd9",
+            "custom_fields": [],
+            "text": "conspiracy ad",
+            "artist": "MansionNET Radio",
+            "title": "Conspiracy",
+            "album": "Station Jingles",
+            "genre": "",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 95156,
+          "played_at": 1793485730,
+          "duration": 637,
+          "playlist": "Neon Drive",
+          "playlist_chain": null,
+          "playlist_source": "songs",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "d7779a0b833642544cb5c6d30556fbc9",
+            "art": "https://radio.inthemansion.com/api/station/mansionnet/art/4ada0eed3a179fa137d203e9-1789904855.jpg",
+            "custom_fields": [],
+            "text": "deadmau5 - for lack of a better name - Strobe",
+            "artist": "deadmau5",
+            "title": "Strobe",
+            "album": "for lack of a better name",
+            "genre": "Progressive House; House; Electro; Tech House; Electronic; Electro House; Techno",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 95155,
+          "played_at": 1793485158,
+          "duration": 571,
+          "playlist": "Neon Drive",
+          "playlist_chain": null,
+          "playlist_source": "songs",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "d2447696f2afca39a9f2177c58ecf4e2",
+            "art": "https://radio.inthemansion.com/api/station/mansionnet/art/b9ae7809af57705ec1645a66-1789878742.jpg",
+            "custom_fields": [],
+            "text": "Underworld - Beaucoup Fish - Shudder / King of Snake",
+            "artist": "Underworld",
+            "title": "Shudder / King of Snake",
+            "album": "Beaucoup Fish",
+            "genre": "Techno; Electronic; Ambient; Tech House; House",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 95154,
+          "played_at": 1793484952,
+          "duration": 210,
+          "playlist": "Neon Drive",
+          "playlist_chain": null,
+          "playlist_source": "songs",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "638744914d078509a9fd75aa2816e98a",
+            "art": "https://radio.inthemansion.com/api/station/mansionnet/art/de332686ae24e2129324025f-1770270084.jpg",
+            "custom_fields": [],
+            "text": "Disclosure - Latch - Latch (Radio Edit)",
+            "artist": "Disclosure",
+            "title": "Latch (Radio Edit)",
+            "album": "Latch",
+            "genre": "Electronic; Uk Garage",
+            "isrc": "GBUM71406324",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 95153,
+          "played_at": 1793484693,
+          "duration": 262,
+          "playlist": "Neon Drive",
+          "playlist_chain": null,
+          "playlist_source": "songs",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "942bfcd3eb1e2c2bdcd1a63f71f5c440",
+            "art": "https://radio.inthemansion.com/api/station/mansionnet/art/2e22c5bce66f9f94f14dc70b-1789858335.jpg",
+            "custom_fields": [],
+            "text": "Flume - Skin - Say It",
+            "artist": "Flume",
+            "title": "Say It",
+            "album": "Skin",
+            "genre": "Alternative R&B; Glitch Pop; Future Bass; Glitch Hop; Electronic; Wonky; Trap Edm",
+            "isrc": "AUFF01600799; A",
+            "lyrics": ""
+          }
+        }
+      ],
+      "is_online": true,
+      "cache": null
+    },
+    "label": "mansionnet:azura"
+  },
+  {
+    "url": "https://api.radiometadata.io/api/v1/stations/by_stream_url?stream_url=https%3A%2F%2Fradio.inthemansion.com%2Flisten%2Fmansionnet%2Fradio.mp3",
+    "checked_at": "2026-10-31T23:18:18.839678+00:00",
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "label": "mansionnet:radiometadata"
+  },
+  {
+    "url": "https://api.radiometadata.io/api/v1/stations/by_stream_url?stream_url=https%3A%2F%2Fradio.inthemansion.com%2Flisten%2Fmansionnet%2Fradio.mp3&hide_disliked=true",
+    "checked_at": "2026-10-31T23:18:18.839915+00:00",
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "label": "mansionnet:radiometadata-dl"
+  },
+  {
+    "url": "https://api.radiometadata.io/api/v1/stations/by_stream_url?stream_url=https%3A%2F%2Fradio.ponyvillefm.com%2Fapi%2Fnowplaying",
+    "checked_at": "2026-10-31T23:18:18.841899+00:00",
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "label": "ponyville:radiometadata"
+  },
+  {
+    "url": "https://api.radiometadata.io/api/v1/stations/by_stream_url?stream_url=https%3A%2F%2Fradio.ponyvillefm.com%2Fapi%2Fnowplaying&hide_disliked=true",
+    "checked_at": "2026-10-31T23:18:18.842120+00:00",
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "label": "ponyville:radiometadata-dl"
+  },
+  {
+    "url": "https://api.radiometadata.io/api/v1/stations/by_stream_url?stream_url=https%3A%2F%2Fradio.sillylaird.ca%2Fstream",
+    "checked_at": "2026-10-31T23:18:18.841035+00:00",
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "label": "sillylaird:radiometadata"
+  },
+  {
+    "url": "https://api.radiometadata.io/api/v1/stations/by_stream_url?stream_url=https%3A%2F%2Fradio.sillylaird.ca%2Fstream&hide_disliked=true",
+    "checked_at": "2026-10-31T23:18:18.841257+00:00",
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "label": "sillylaird:radiometadata-dl"
+  },
+  {
+    "url": "https://azuracast.streams.gr/api/nowplaying/vipsradio",
+    "checked_at": "2026-10-31T23:18:18.792159+00:00",
+    "status": 200,
+    "type": "application/json",
+    "final_url": "https://azuracast.streams.gr/api/nowplaying/vipsradio",
+    "body": {
+      "station": {
+        "id": 4,
+        "name": "vipsradio",
+        "shortcode": "vipsradio",
+        "description": "Web Radio",
+        "frontend": "icecast",
+        "backend": "liquidsoap",
+        "timezone": "Europe/Athens",
+        "listen_url": "https://azuracast.streams.gr/listen/vipsradio/radio.mp3",
+        "url": null,
+        "public_player_url": "https://azuracast.streams.gr/public/vipsradio",
+        "playlist_pls_url": "https://azuracast.streams.gr/public/vipsradio/playlist.pls",
+        "playlist_m3u_url": "https://azuracast.streams.gr/public/vipsradio/playlist.m3u",
+        "is_public": true,
+        "mounts": [
+          {
+            "id": 87,
+            "name": "/radio.mp3 (320kbps MP3)",
+            "url": "https://azuracast.streams.gr/listen/vipsradio/radio.mp3",
+            "bitrate": 128,
+            "format": "aac",
+            "listeners": {
+              "total": 1,
+              "unique": 1,
+              "current": 1
+            },
+            "path": "/radio.mp3",
+            "is_default": true
+          }
+        ],
+        "remotes": [],
+        "hls_enabled": false,
+        "hls_is_default": false,
+        "hls_url": null,
+        "hls_listeners": 0
+      },
+      "listeners": {
+        "total": 1,
+        "unique": 1,
+        "current": 1
+      },
+      "live": {
+        "is_live": false,
+        "streamer_name": "",
+        "broadcast_start": null,
+        "art": null
+      },
+      "now_playing": {
+        "sh_id": 5262050,
+        "played_at": 1793488676,
+        "duration": 168,
+        "playlist": "Προγραμμα 1",
+        "streamer": "",
+        "is_request": false,
+        "song": {
+          "id": "aaf728297b4da98bdc0f41fe5be37b26",
+          "art": "https://azuracast.streams.gr/api/station/vipsradio/art/0b32fe93dca3c33cdadf6891",
+          "custom_fields": [],
+          "text": "flavia dantas - brigas nunca mais",
+          "artist": "flavia dantas",
+          "title": "brigas nunca mais",
+          "album": "",
+          "genre": "",
+          "isrc": "",
+          "lyrics": ""
+        },
+        "elapsed": 27,
+        "remaining": 141
+      },
+      "playing_next": {
+        "cued_at": 1793488516,
+        "played_at": 1793488833,
+        "duration": 251.1150625,
+        "playlist": "Προγραμμα 2",
+        "is_request": false,
+        "song": {
+          "id": "83873d9fd7493593f73d3c8112ef566a",
+          "art": "https://azuracast.streams.gr/api/station/vipsradio/art/a0d1f01838b9193fba2b20e8",
+          "custom_fields": [],
+          "text": "Milva - Uomini Addosso",
+          "artist": "Milva",
+          "title": "Uomini Addosso",
+          "album": "",
+          "genre": "",
+          "isrc": "",
+          "lyrics": ""
+        }
+      },
+      "song_history": [
+        {
+          "sh_id": 5262042,
+          "played_at": 1793488521,
+          "duration": 160,
+          "playlist": "default",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "f61ac2b17e579caa2a6a7f566d18c28a",
+            "art": "https://azuracast.streams.gr/api/station/vipsradio/art/f162e65c2fa792d603667fe3-1730584664.jpg",
+            "custom_fields": [],
+            "text": "Lou Rawls - Nobody But Me",
+            "artist": "Lou Rawls",
+            "title": "Nobody But Me",
+            "album": "",
+            "genre": "Lounge",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 5262036,
+          "played_at": 1793488313,
+          "duration": 214,
+          "playlist": "Προγραμμα 2",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "5c542ecbe9597bf04bd6163badbb2b37",
+            "art": "https://azuracast.streams.gr/api/station/vipsradio/art/80503b5ed1f67403c0d6a206",
+            "custom_fields": [],
+            "text": "Eve st. jones - i feel it coming",
+            "artist": "Eve st. jones",
+            "title": "i feel it coming",
+            "album": "",
+            "genre": "",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 5262030,
+          "played_at": 1793488099,
+          "duration": 220,
+          "playlist": "default",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "09f490a4800a20a66e4fc9f0e6a56908",
+            "art": "https://azuracast.streams.gr/api/station/vipsradio/art/9762a3e3e477e01d38ef55c9",
+            "custom_fields": [],
+            "text": "Mo Horizons - Sunset In El Palmar",
+            "artist": "Mo Horizons",
+            "title": "Sunset In El Palmar",
+            "album": "",
+            "genre": "",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 5262026,
+          "played_at": 1793487935,
+          "duration": 169,
+          "playlist": "default",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "5585c566781081ba2cdb32798466bdd9",
+            "art": "https://azuracast.streams.gr/api/station/vipsradio/art/f98656a76115516c1f5b4e4e",
+            "custom_fields": [],
+            "text": "dionne warwick - walk on by",
+            "artist": "dionne warwick",
+            "title": "walk on by",
+            "album": "",
+            "genre": "",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 5262021,
+          "played_at": 1793487742,
+          "duration": 199,
+          "playlist": "default",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "ebc8f3f38868bd04a62c99e8850fad7c",
+            "art": "https://azuracast.streams.gr/api/station/vipsradio/art/b6504d78c7d440dca08f8e0c",
+            "custom_fields": [],
+            "text": "vicky leandros - when bouzouki played",
+            "artist": "vicky leandros",
+            "title": "when bouzouki played",
+            "album": "",
+            "genre": "",
+            "isrc": "",
+            "lyrics": ""
+          }
+        }
+      ],
+      "is_online": true,
+      "cache": null
+    },
+    "label": "vips:azura"
+  },
+  {
+    "url": "https://api.radiometadata.io/api/v1/stations/by_stream_url?stream_url=https%3A%2F%2Fazuracast.streams.gr%2Flisten%2Fvipsradio%2Fradio.mp3",
+    "checked_at": "2026-10-31T23:18:18.839146+00:00",
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "label": "vips:radiometadata"
+  },
+  {
+    "url": "https://api.radiometadata.io/api/v1/stations/by_stream_url?stream_url=https%3A%2F%2Fazuracast.streams.gr%2Flisten%2Fvipsradio%2Fradio.mp3&hide_disliked=true",
+    "checked_at": "2026-10-31T23:18:18.839357+00:00",
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "label": "vips:radiometadata-dl"
+  },
+  {
+    "url": "https://www.viquiradio.cat/api/nowplaying/viquiradio",
+    "checked_at": "2026-10-31T23:18:18.790612+00:00",
+    "status": 200,
+    "type": "application/json",
+    "final_url": "https://www.viquiradio.cat/api/nowplaying/viquiradio",
+    "body": {
+      "station": {
+        "id": 1,
+        "name": "Viqui Ràdio",
+        "shortcode": "viquiradio",
+        "description": "La ràdio 100% en català",
+        "frontend": "icecast",
+        "backend": "liquidsoap",
+        "timezone": "Europe/Andorra",
+        "listen_url": "https://www.viquiradio.cat/listen/viquiradio/viquiradio.mp3",
+        "url": "https://www.viquiradio.com",
+        "public_player_url": "https://www.viquiradio.cat/public/viquiradio",
+        "playlist_pls_url": "https://www.viquiradio.cat/public/viquiradio/playlist.pls",
+        "playlist_m3u_url": "https://www.viquiradio.cat/public/viquiradio/playlist.m3u",
+        "is_public": true,
+        "requests_enabled": true,
+        "mounts": [
+          {
+            "id": 1,
+            "name": "/viquiradio.mp3 (128kbps MP3)",
+            "url": "https://www.viquiradio.cat/listen/viquiradio/viquiradio.mp3",
+            "bitrate": 128,
+            "format": "mp3",
+            "listeners": {
+              "total": 3,
+              "unique": 3,
+              "current": 3
+            },
+            "path": "/viquiradio.mp3",
+            "is_default": true
+          }
+        ],
+        "remotes": [],
+        "hls_enabled": true,
+        "hls_is_default": false,
+        "hls_url": "https://www.viquiradio.cat/hls/viquiradio/live.m3u8",
+        "hls_listeners": 0
+      },
+      "listeners": {
+        "total": 3,
+        "unique": 3,
+        "current": 3
+      },
+      "live": {
+        "is_live": false,
+        "streamer_name": "",
+        "broadcast_start": null,
+        "art": null
+      },
+      "now_playing": {
+        "sh_id": 601466,
+        "played_at": 1793488569,
+        "duration": 240,
+        "playlist": "default",
+        "streamer": "",
+        "is_request": false,
+        "song": {
+          "id": "ca570732e618bfd7e21194fb2d08cf79",
+          "art": "https://www.viquiradio.cat/api/station/viquiradio/art/5a3e68697f8a93e1952e6e0f-1696926511.jpg",
+          "custom_fields": [],
+          "text": "Companyia elèctrica dharma - Petita festa",
+          "artist": "Companyia elèctrica dharma",
+          "title": "Petita festa",
+          "album": "Cançons arraconades",
+          "genre": "",
+          "isrc": "",
+          "lyrics": "Jo soc un pallasso i tu ets una nena\nViure al teu costat és una verbena\nAquesta és una història romàntica i tèbia\nLa lluna a la nit i el teu cos que crema.\n\nEts com un volcà, soc un huracà\nQuina festa\nEts com un volcà, soc un huracà\nQuina festa\n\nCos de gerani a les ungles vermelles\nÉs cosa d'un estiu o d'una nit encesa\nCames humides ens cremen al llit\nQuan vulguis coet només has de fer un crit.\n\nEts com un volcà, soc un huracà\nQuina festa\nEts com un volcà, soc un huracà\nQuina festa"
+        },
+        "elapsed": 134,
+        "remaining": 106
+      },
+      "playing_next": {
+        "cued_at": 1793488329,
+        "played_at": 1793488804,
+        "duration": 7.8240366412214,
+        "playlist": "Falca Viquiradio",
+        "is_request": false,
+        "song": {
+          "id": "2ab5694203fd0ce595e10446950617e1",
+          "art": "https://www.viquiradio.cat/api/station/viquiradio/art/53fc370dd584d8aaf2a05728",
+          "custom_fields": [],
+          "text": "Viqui Ràdio - Aprèn català amb Viqui Ràdio ",
+          "artist": "Viqui Ràdio",
+          "title": "Aprèn català amb Viqui Ràdio ",
+          "album": "",
+          "genre": "Falca",
+          "isrc": "",
+          "lyrics": ""
+        }
+      },
+      "song_history": [
+        {
+          "sh_id": 601465,
+          "played_at": 1793488334,
+          "duration": 272,
+          "playlist": "default",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "93e563de7c9e039e4755cfe0b6a37683",
+            "art": "https://www.viquiradio.cat/api/station/viquiradio/art/5b898930b683904ecb8da4da-1697222583.jpg",
+            "custom_fields": [],
+            "text": "Gemma Humet - Podries ",
+            "artist": "Gemma Humet",
+            "title": "Podries ",
+            "album": "Encara",
+            "genre": "",
+            "isrc": "",
+            "lyrics": "Si haguessis nascut\nen una altra terra,\npodries ser blanc,\npodries ser negre...\nUn altre país\nfóra casa teva,\ni diries \"sí\";\nen un altra llengua.\n\nT'hauries criat\nd'una altra manera\nmés bona, potser\npotser més dolenta.\nTindries més sort\no potser més pega...\nTindries amics\ni jocs d'una altra mena;\n\nDuries vestits\nde sac o de seda,\nsabates de pell\no tosca espardenya,\no aniries nu\nperdut per la selva.\n\nPodries llegir\ncontes i poemes,\no no tenir llibres\nni saber de lletra.\nPodries menjar\ncoses llamineres\no només crostons\nsecs de pa negre.\n\nPer tot això pensa\nque importa tenir\nles mans ben obertes\ni ajudar qui ve\nfugint de la guerra,\nfugint del dolor\ni de la pobresa.\n\nSi tu fossis nat\na la seva terra,\nla tristesa d'ell\npodria ser teva."
+          }
+        },
+        {
+          "sh_id": 601464,
+          "played_at": 1793488139,
+          "duration": 196,
+          "playlist": "default",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "30ac09ed9272610969f50c10bd97db98",
+            "art": "https://www.viquiradio.cat/api/station/viquiradio/art/5e0e8c78f7b50ac0c7dbfb4e-1711634116.jpg",
+            "custom_fields": [],
+            "text": "Gertrudis  - Ara volo alt",
+            "artist": "Gertrudis ",
+            "title": "Ara volo alt",
+            "album": "Ara volo alt",
+            "genre": "",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 601463,
+          "played_at": 1793488037,
+          "duration": 105,
+          "playlist": "default",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "01ff335fdbd4f4869974434aff1c3124",
+            "art": "https://www.viquiradio.cat/api/station/viquiradio/art/2784379fa6191c61533fd11d",
+            "custom_fields": [],
+            "text": "Maria Coma - Dormint",
+            "artist": "Maria Coma",
+            "title": "Dormint",
+            "album": "Linòleum",
+            "genre": "Other",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 601462,
+          "played_at": 1793488032,
+          "duration": 5,
+          "playlist": "Falca Viquiradio",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "7600436e18c48fb7c433b7dfe317df11",
+            "art": "https://www.viquiradio.cat/api/station/viquiradio/art/b968de5be58d4ee3306fa868",
+            "custom_fields": [],
+            "text": "Viqui Ràdio - Viqui Ràdio",
+            "artist": "Viqui Ràdio",
+            "title": "Viqui Ràdio",
+            "album": "",
+            "genre": "Falca",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 601461,
+          "played_at": 1793487934,
+          "duration": 97,
+          "playlist": "default",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "f0f23ce23fd430d417bfbe73ae3c8b16",
+            "art": "https://www.viquiradio.cat/api/station/viquiradio/art/c4ea51a73be3e8862cf180ee-1748961682.jpg",
+            "custom_fields": [],
+            "text": "Cançons infantils - Sant Antoni i Sant Maurici",
+            "artist": "Cançons infantils",
+            "title": "Sant Antoni i Sant Maurici",
+            "album": "",
+            "genre": "",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 601460,
+          "played_at": 1793487829,
+          "duration": 106,
+          "playlist": "default",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "2ab4bb5f95188a97ed6e685585b0acee",
+            "art": "https://www.viquiradio.cat/api/station/viquiradio/art/ace784fea9d64bae3d811793-1703931759.jpg",
+            "custom_fields": [],
+            "text": "The Tyets - El Ratolí",
+            "artist": "The Tyets",
+            "title": "El Ratolí",
+            "album": "Animalari Urbà",
+            "genre": "Trap & Reguetton",
+            "isrc": "",
+            "lyrics": "El Ratolí\n\nUn ratolí molt tronera\nQue la rondava de nit\nImagineu-vos si n'era\nQue no hi havia manera\nQue es fiques al llit\n\n(Estrofa 1)\nFins que una rata pinyada\nQue era rondaire com ell\nVa venir que una vegada\nLi va dir ben preocupada\nQue hi deixaria la pell\n\n(Refrany)\nEi, ei, ei, ei\nQue hi deixaria la pell\nEi, ei, ei, ei\nQue hi deixaria la pell\n\n(Estrofa 2)\nI ell me li va contestar\nPots anar dient de mi\nSi tu t'envàs a dormir\nQuan es comença a fer clar\n\n(Refrany)\nEi, ei, ei, ei\nQue hi deixaria la pell\nEi, ei, ei, ei\nQue hi deixaria la pell\n\n(Pont)\nI la rata pinyada\nVa tornar a la nit\nI va veure que el ratolí\nAmb els ulls tancats dormia\n\n(Refrany)\nEi, ei, ei, ei\nQue hi deixaria la pell\nEi, ei, ei, ei\nQue hi deixaria la pell\n\n(Estrofa 3)\nI la rata pinyada\nVa dir: \"Aquest ratolí\nÉs més tronera que jo\nI es queda al llit\"\n\n(Refrany)\nEi, ei, ei, ei\nQue hi deixaria la pell\nEi, ei, ei, ei\nQue hi deixaria la pell\n\n(Outro)\nI la rata pinyada\nTambé va a dormir\nAmb els ulls tancats\nI els roncs sonats"
+          }
+        },
+        {
+          "sh_id": 601459,
+          "played_at": 1793487653,
+          "duration": 194,
+          "playlist": "default",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "8bace41e4025938494e42a51df0ac06d",
+            "art": "https://www.viquiradio.cat/api/station/viquiradio/art/1ef29a5f2bad5d48c1c16f7b-1770113505.jpg",
+            "custom_fields": [],
+            "text": "cabells mullats - vennus (videoclip oficial)",
+            "artist": "Ven'nus",
+            "title": "Cabells Mullats",
+            "album": "",
+            "genre": "",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 601458,
+          "played_at": 1793487647,
+          "duration": 8,
+          "playlist": "Falca Viquiradio",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "36e866a641dcf1d6b59b9412f3446fda",
+            "art": "https://www.viquiradio.cat/api/station/viquiradio/art/a958fdcd509ff1055acafa2a",
+            "custom_fields": [],
+            "text": " - Adolescents i nosaltres escoltem viqui ràdio",
+            "artist": "",
+            "title": "Adolescents i nosaltres escoltem viqui ràdio",
+            "album": "",
+            "genre": "",
+            "isrc": "",
+            "lyrics": ""
+          }
+        },
+        {
+          "sh_id": 601457,
+          "played_at": 1793487614,
+          "duration": 330,
+          "playlist": "default",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "527d29601861a49138a14d716de923e6",
+            "art": "https://www.viquiradio.cat/api/station/viquiradio/art/8eba0119265fc7fbc266de98-1696923527.jpg",
+            "custom_fields": [],
+            "text": "Suasi - Dies infinitament feliços",
+            "artist": "Suasi",
+            "title": "Dies infinitament feliços",
+            "album": "Dies infinitament feliços",
+            "genre": "Pop",
+            "isrc": "",
+            "lyrics": "Avui s'ha aixecat amb es peu canviat.\nMira es calendari, veu que es dimarts 13.\nEs cotxo se li ha espenyat,\nanirà a fer feina en bicicleta.\n\nA s'alçada de Pere Garau,\nha vist que creuava un moix negre.\nI un llamp és el senyal que sa pluja just començarà.\nSap que se banyarà,\nperò és feliç.\n\nVa xiulant mentre arriba al seu despatx.\nNo se treu des cap una melodia.\nÉs una de Supertramp, “La seva història d'amor ja s'ha acabat”.\nSap que arribarà tard, avui té un dia llarg,\nperò és feliç.\n\nSon d'aquets dies infinitament feliços.\n\nLi ha caigut sa sal just sortir des bar,\nquan li passa canta i el seu mal espanta.\nDu tres miralls trencats,\ndimarts 13 plou i es cotxo espenyat.\n\nSap que arribarà tard,\navui te una dia lleig.\n\nSon d'aquets dies infinitament.\nSon d'aquets dies,\nfeliços.\n\nSon d'aquets dies infinitament.\nSon d'aquets dies infinitament feliços.\n\nAvui s'ha aixecat amb es peu canviat.\nMira es calendari, veu que es dimarts 13."
+          }
+        },
+        {
+          "sh_id": 601455,
+          "played_at": 1793487316,
+          "duration": 330,
+          "playlist": "default",
+          "streamer": "",
+          "is_request": false,
+          "song": {
+            "id": "527d29601861a49138a14d716de923e6",
+            "art": "https://www.viquiradio.cat/api/station/viquiradio/art/8eba0119265fc7fbc266de98-1696923527.jpg",
+            "custom_fields": [],
+            "text": "Suasi - Dies infinitament feliços",
+            "artist": "Suasi",
+            "title": "Dies infinitament feliços",
+            "album": "Dies infinitament feliços",
+            "genre": "Pop",
+            "isrc": "",
+            "lyrics": "Avui s'ha aixecat amb es peu canviat.\nMira es calendari, veu que es dimarts 13.\nEs cotxo se li ha espenyat,\nanirà a fer feina en bicicleta.\n\nA s'alçada de Pere Garau,\nha vist que creuava un moix negre.\nI un llamp és el senyal que sa pluja just començarà.\nSap que se banyarà,\nperò és feliç.\n\nVa xiulant mentre arriba al seu despatx.\nNo se treu des cap una melodia.\nÉs una de Supertramp, “La seva història d'amor ja s'ha acabat”.\nSap que arribarà tard, avui té un dia llarg,\nperò és feliç.\n\nSon d'aquets dies infinitament feliços.\n\nLi ha caigut sa sal just sortir des bar,\nquan li passa canta i el seu mal espanta.\nDu tres miralls trencats,\ndimarts 13 plou i es cotxo espenyat.\n\nSap que arribarà tard,\navui te una dia lleig.\n\nSon d'aquets dies infinitament.\nSon d'aquets dies,\nfeliços.\n\nSon d'aquets dies infinitament.\nSon d'aquets dies infinitament feliços.\n\nAvui s'ha aixecat amb es peu canviat.\nMira es calendari, veu que es dimarts 13."
+          }
+        }
+      ],
+      "is_online": true,
+      "cache": null
+    },
+    "label": "viqui:azura"
+  },
+  {
+    "url": "https://api.radiometadata.io/api/v1/stations/by_stream_url?stream_url=https%3A%2F%2Fwww.viquiradio.cat%2Flisten%2Fviquiradio%2Fviquiradio.mp3",
+    "checked_at": "2026-10-31T23:18:18.791150+00:00",
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "label": "viqui:radiometadata"
+  },
+  {
+    "url": "https://api.radiometadata.io/api/v1/stations/by_stream_url?stream_url=https%3A%2F%2Fwww.viquiradio.cat%2Flisten%2Fviquiradio%2Fviquiradio.mp3&hide_disliked=true",
+    "checked_at": "2026-10-31T23:18:18.791718+00:00",
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>",
+    "label": "viqui:radiometadata-dl"
+  }
+]

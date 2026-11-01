@@ -1,0 +1,21 @@
+[
+  {
+    "url": "https://noasrv.caster.fm:10182/live",
+    "captured_seconds": 90.12,
+    "bytes": 1488000,
+    "metaint": 16000,
+    "icy_name": "no name",
+    "icy_description": "",
+    "server": "Icecast 2.4.0-kh9",
+    "content_type": "audio/mpeg",
+    "titles": [
+      {
+        "at": 13.699,
+        "at_epoch": 1793488875.101,
+        "title": "",
+        "raw": "2f¬(\u001e6\b8"
+      }
+    ],
+    "audio_file": "casterlive-20261031T232231Z.mp3"
+  }
+]

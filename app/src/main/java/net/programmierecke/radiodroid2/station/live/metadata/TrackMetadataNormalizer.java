@@ -173,8 +173,12 @@ public final class TrackMetadataNormalizer {
             this.input = input;
             this.stationId = orEmpty(input.getStationId());
             this.stationName = orEmpty(input.getStationName());
-            this.rawTitle = orEmpty(input.getRawTitle());
-            this.rawArtist = orEmpty(input.getRawArtist());
+            // A service may write the name in quotes, in entities or in the
+            // wrong encoding. The name is read back here, so that the text of
+            // the stream and the text of a service can be compared and so
+            // that the user reads a name and not the way it was written.
+            this.rawTitle = SongIdentity.clean(orEmpty(input.getRawTitle()));
+            this.rawArtist = SongIdentity.clean(orEmpty(input.getRawArtist()));
             this.album = orEmpty(input.getAlbum());
             this.source = input.getSource();
             this.timestamp = input.getTimestamp();

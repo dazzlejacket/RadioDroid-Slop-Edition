@@ -1,0 +1,105 @@
+[
+  {
+    "url": "https://radio.vintageobscura.net/stream",
+    "captured_seconds": 312.55,
+    "bytes": 2561912,
+    "icy_metaint": "16000",
+    "icy_name": "Vintage Obscura Radio",
+    "icy_description": "Nearly 70,000 music-obsessed researchers scour the internet daily to uncover nearly forgotten music of every genre at reddit.com/r/vintageobscura All tracks are older than 25 years, and have fewer than 30k views on YouTube, Vintage Obscura Radio  plays the best of the tracks posted on the reddit sub.",
+    "server": "Icecast 2.4.4",
+    "content_type": "audio/mpeg",
+    "titles": [
+      {
+        "at": 0.258,
+        "at_epoch": 1793489237.51,
+        "title": ""
+      },
+      {
+        "at": 20.208,
+        "at_epoch": 1793489257.46,
+        "title": ""
+      },
+      {
+        "at": 50.424,
+        "at_epoch": 1793489287.676,
+        "title": ""
+      },
+      {
+        "at": 80.112,
+        "at_epoch": 1793489317.364,
+        "title": ""
+      },
+      {
+        "at": 104.183,
+        "at_epoch": 1793489341.435,
+        "title": "Kenny &amp; The Fiends - House on Haunted Hill [Surf rock"
+      },
+      {
+        "at": 110.328,
+        "at_epoch": 1793489347.58,
+        "title": ""
+      },
+      {
+        "at": 140.016,
+        "at_epoch": 1793489377.268,
+        "title": ""
+      },
+      {
+        "at": 170.232,
+        "at_epoch": 1793489407.484,
+        "title": ""
+      },
+      {
+        "at": 196.345,
+        "at_epoch": 1793489433.597,
+        "title": "Q4U - Creeps [Iceland, Punk] (1981)"
+      },
+      {
+        "at": 196.345,
+        "at_epoch": 1793489433.597,
+        "title": "Q4U - Creeps [Iceland, Punk] (1981)"
+      },
+      {
+        "at": 200.425,
+        "at_epoch": 1793489437.677,
+        "title": ""
+      },
+      {
+        "at": 200.425,
+        "at_epoch": 1793489437.677,
+        "title": ""
+      },
+      {
+        "at": 230.136,
+        "at_epoch": 1793489467.388,
+        "title": ""
+      },
+      {
+        "at": 230.137,
+        "at_epoch": 1793489467.389,
+        "title": ""
+      },
+      {
+        "at": 260.329,
+        "at_epoch": 1793489497.581,
+        "title": ""
+      },
+      {
+        "at": 260.329,
+        "at_epoch": 1793489497.581,
+        "title": ""
+      },
+      {
+        "at": 290.041,
+        "at_epoch": 1793489527.293,
+        "title": ""
+      },
+      {
+        "at": 290.041,
+        "at_epoch": 1793489527.293,
+        "title": ""
+      }
+    ],
+    "audio_file": "vintageobscura-20261031T233229Z.mp3"
+  }
+]

@@ -1,0 +1,4405 @@
+{
+  "stream": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+  "platform_kind": "icecast",
+  "platform": "http://uksouth.streaming.broadcast.radio:10520/status-json.xsl",
+  "started_epoch": 1793493189.776,
+  "started_iso": "2026-11-01T00:33:09.775774+00:00",
+  "captured_seconds": 600.12,
+  "bytes": 9846412,
+  "headers": {
+    "content-type": "audio/mpeg",
+    "date": "Sun, 01 Nov 2026 00:33:09 GMT",
+    "icy-description": "My Stream Description",
+    "icy-genre": "various",
+    "icy-name": "Street Sounds Radio",
+    "icy-pub": "0",
+    "server": "Icecast 2.4.0-kh15-ac1",
+    "cache-control": "no-cache, no-store",
+    "expires": "Mon, 26 Jul 1997 05:00:00 GMT",
+    "connection": "Close",
+    "access-control-allow-origin": "*",
+    "access-control-allow-headers": "Origin, Accept, X-Requested-With, Content-Type, Icy-MetaData",
+    "access-control-allow-methods": "GET, OPTIONS, SOURCE, PUT, HEAD, STATS",
+    "icy-metaint": "16000"
+  },
+  "inband_titles": [
+    {
+      "at": 0.07,
+      "epoch": 1793493189.846,
+      "title": "Teena Marie - Behind The Groove"
+    },
+    {
+      "at": 327.799,
+      "epoch": 1793493517.575,
+      "title": "Evelyn \"Champagne\" King - Shame"
+    },
+    {
+      "at": 329.922,
+      "epoch": 1793493519.698,
+      "title": "Evelyn \"Champagne\" King - Shame"
+    }
+  ],
+  "platform_changes": [
+    {
+      "epoch": 1793493189.577,
+      "title": "Teena Marie - Behind The Groove",
+      "clean": "teena marie - behind the groove",
+      "exact_start": 0,
+      "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd"
+    },
+    {
+      "epoch": 1793493518.955,
+      "title": "Evelyn \"Champagne\" King - Shame",
+      "clean": "evelyn \"champagne\" king - shame",
+      "exact_start": 0,
+      "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd"
+    }
+  ],
+  "matched_pairs": [
+    {
+      "stream_epoch": 1793493189.846,
+      "platform_epoch": 1793493189.577,
+      "difference_s": 0.269,
+      "title": "Teena Marie - Behind The Groove"
+    },
+    {
+      "stream_epoch": 1793493517.575,
+      "platform_epoch": 1793493518.955,
+      "difference_s": -1.38,
+      "title": "Evelyn \"Champagne\" King - Shame"
+    },
+    {
+      "stream_epoch": 1793493519.698,
+      "platform_epoch": 1793493518.955,
+      "difference_s": 0.743,
+      "title": "Evelyn \"Champagne\" King - Shame"
+    }
+  ],
+  "platform_polls": [
+    {
+      "epoch": 1793493189.577,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493192.781,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493195.975,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493199.155,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493202.334,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493205.515,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493208.708,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493211.9,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493215.081,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493218.272,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493221.467,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493224.648,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493227.832,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493231.026,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493234.219,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493237.423,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493240.61,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493243.791,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493247.011,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493250.202,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493253.395,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493256.58,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493259.771,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493262.953,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493266.142,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493269.326,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493272.756,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493275.936,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493279.12,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493282.314,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493285.508,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493288.701,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493291.889,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493295.085,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493298.274,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493301.478,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493304.669,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493307.855,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493311.044,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493314.238,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493317.439,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493320.635,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493323.828,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493326.998,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493330.192,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493333.381,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493336.565,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493339.761,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493342.953,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493346.137,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493349.35,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493352.542,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493355.725,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493358.935,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493362.131,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493365.35,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493368.535,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493371.73,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493374.946,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493378.149,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493381.35,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493384.541,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493387.721,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493390.901,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493394.312,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493397.512,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493400.701,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493403.884,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493407.082,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493410.271,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493413.498,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493416.691,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493419.891,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493423.085,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493426.285,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493429.481,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493432.676,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493435.871,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493439.068,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493442.26,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493445.437,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493448.627,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493451.815,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493455.008,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493458.192,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493461.372,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493464.561,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493467.754,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493470.951,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493474.134,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493477.328,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493480.524,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493483.71,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493486.906,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493490.12,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493493.3,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493496.49,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493499.676,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493502.865,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493506.06,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493509.255,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493512.438,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493515.774,
+      "entries": [
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Teena Marie - Behind The Groove",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:32:54 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493518.955,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:36 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493522.14,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493525.336,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493528.524,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493531.723,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493534.917,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493538.105,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493541.29,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493544.479,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493547.681,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493550.88,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493554.069,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493557.253,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493560.461,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493563.658,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493566.84,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493570.033,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493573.218,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493576.408,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493579.602,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493582.797,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493585.984,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493589.178,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493592.38,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493595.581,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493598.758,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493601.953,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493605.14,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493608.334,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493611.527,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493614.73,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493617.924,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493621.113,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493624.31,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493627.496,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493630.68,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493633.882,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493637.31,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493640.504,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493643.702,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493646.91,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493650.097,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493653.281,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493656.481,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493659.663,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493662.858,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493666.04,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493669.231,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493672.424,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493675.622,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493678.82,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493682.015,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493685.21,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493688.397,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493691.579,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493694.775,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493697.976,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493701.158,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493704.355,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493707.542,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493710.735,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493713.936,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493717.132,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493720.329,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493723.556,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493726.75,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493729.934,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493733.13,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493736.323,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493739.518,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493742.72,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493745.917,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493749.101,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493752.297,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493755.496,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493758.825,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493762.024,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493765.22,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493768.408,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493771.595,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493774.783,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493777.977,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493781.154,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493784.338,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    },
+    {
+      "epoch": 1793493787.534,
+      "entries": [
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:52 +0000"
+        },
+        {
+          "title": "",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsd_backup",
+          "updated": "",
+          "started": ""
+        },
+        {
+          "title": "Evelyn \"Champagne\" King - Shame",
+          "listenurl": "http://uksouth.streaming.broadcast.radio:10520/streetsdaac",
+          "updated": "01/Nov/2026:00:38:38 +0000",
+          "started": "29/Oct/2026:21:03:51 +0000"
+        }
+      ]
+    }
+  ],
+  "audio_file": "listen-street-sounds-20261101T004309Z.mp3"
+}

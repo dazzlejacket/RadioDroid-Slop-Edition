@@ -16,6 +16,19 @@ public interface PlayerWrapper extends Recordable {
 
         default void onAudioPositionAdvancing(long observedAtMillis) { }
 
+        /**
+         * The stream named a song at this place in the audio.
+         *
+         * <p>The place is the position of the player when the name arrived.
+         * It is the evidence of the audio that does not come from an outside
+         * service, and it is what shows that an outside service is in step
+         * with the audio of this station.</p>
+         *
+         * @param rawTitle       the song as the stream named it
+         * @param positionMillis the place of the name in the audio
+         */
+        default void onStreamSongAnnounced(String rawTitle, long positionMillis) { }
+
         void onPlayerWarning(final int messageId);
 
         void onPlayerError(final int messageId);

@@ -1,0 +1,295 @@
+{
+  "seconds": 300,
+  "results": [
+    {
+      "elp": "20261031193356",
+      "score": 0.2052,
+      "proxy_second": -90.5,
+      "wall_clock_of_that_place": 1793493949.8767934,
+      "elp_as_utc": 1793475236.0,
+      "wall_minus_elp_as_utc": 18713.88,
+      "seconds_of_audio_behind_the_wall_clock": 18713.88
+    },
+    {
+      "elp": "20261031193406",
+      "score": 0.2071,
+      "proxy_second": -89.0,
+      "wall_clock_of_that_place": 1793493949.8767934,
+      "elp_as_utc": 1793475246.0,
+      "wall_minus_elp_as_utc": 18703.88,
+      "seconds_of_audio_behind_the_wall_clock": 18703.88
+    },
+    {
+      "elp": "20261031193416",
+      "score": 0.2052,
+      "proxy_second": -89.0,
+      "wall_clock_of_that_place": 1793493949.8767934,
+      "elp_as_utc": 1793475256.0,
+      "wall_minus_elp_as_utc": 18693.88,
+      "seconds_of_audio_behind_the_wall_clock": 18693.88
+    },
+    {
+      "elp": "20261031193426",
+      "score": 0.2057,
+      "proxy_second": -89.9,
+      "wall_clock_of_that_place": 1793493949.8767934,
+      "elp_as_utc": 1793475266.0,
+      "wall_minus_elp_as_utc": 18683.88,
+      "seconds_of_audio_behind_the_wall_clock": 18683.88
+    },
+    {
+      "elp": "20261031193436",
+      "score": 0.2061,
+      "proxy_second": -89.3,
+      "wall_clock_of_that_place": 1793493949.8767934,
+      "elp_as_utc": 1793475276.0,
+      "wall_minus_elp_as_utc": 18673.88,
+      "seconds_of_audio_behind_the_wall_clock": 18673.88
+    },
+    {
+      "elp": "20261031193446",
+      "score": 0.2015,
+      "proxy_second": -88.9,
+      "wall_clock_of_that_place": 1793493949.8767934,
+      "elp_as_utc": 1793475286.0,
+      "wall_minus_elp_as_utc": 18663.88,
+      "seconds_of_audio_behind_the_wall_clock": 18663.88
+    },
+    {
+      "elp": "20261031193456",
+      "score": 0.2046,
+      "proxy_second": -89.4,
+      "wall_clock_of_that_place": 1793493949.8767934,
+      "elp_as_utc": 1793475296.0,
+      "wall_minus_elp_as_utc": 18653.88,
+      "seconds_of_audio_behind_the_wall_clock": 18653.88
+    },
+    {
+      "elp": "20261031193506",
+      "score": 0.2026,
+      "proxy_second": -56.9,
+      "wall_clock_of_that_place": 1793493949.8767934,
+      "elp_as_utc": 1793475306.0,
+      "wall_minus_elp_as_utc": 18643.88,
+      "seconds_of_audio_behind_the_wall_clock": 18643.88
+    },
+    {
+      "elp": "20261031193516",
+      "score": 0.205,
+      "proxy_second": -89.8,
+      "wall_clock_of_that_place": 1793493949.8767934,
+      "elp_as_utc": 1793475316.0,
+      "wall_minus_elp_as_utc": 18633.88,
+      "seconds_of_audio_behind_the_wall_clock": 18633.88
+    },
+    {
+      "elp": "20261031193526",
+      "score": 0.2073,
+      "proxy_second": -89.5,
+      "wall_clock_of_that_place": 1793493949.8767934,
+      "elp_as_utc": 1793475326.0,
+      "wall_minus_elp_as_utc": 18623.88,
+      "seconds_of_audio_behind_the_wall_clock": 18623.88
+    },
+    {
+      "elp": "20261031193536",
+      "score": 0.2049,
+      "proxy_second": -90.5,
+      "wall_clock_of_that_place": 1793493949.8767934,
+      "elp_as_utc": 1793475336.0,
+      "wall_minus_elp_as_utc": 18613.88,
+      "seconds_of_audio_behind_the_wall_clock": 18613.88
+    },
+    {
+      "elp": "20261031193546",
+      "score": 0.2014,
+      "proxy_second": -89.9,
+      "wall_clock_of_that_place": 1793493949.8767934,
+      "elp_as_utc": 1793475346.0,
+      "wall_minus_elp_as_utc": 18603.88,
+      "seconds_of_audio_behind_the_wall_clock": 18603.88
+    },
+    {
+      "elp": "20261031193556",
+      "score": 0.1721,
+      "proxy_second": -89.3,
+      "wall_clock_of_that_place": 1793493949.8767934,
+      "elp_as_utc": 1793475356.0,
+      "wall_minus_elp_as_utc": 18593.88,
+      "seconds_of_audio_behind_the_wall_clock": 18593.88
+    },
+    {
+      "elp": "20261031193606",
+      "score": 0.1703,
+      "proxy_second": -89.8,
+      "wall_clock_of_that_place": 1793493949.8767934,
+      "elp_as_utc": 1793475366.0,
+      "wall_minus_elp_as_utc": 18583.88,
+      "seconds_of_audio_behind_the_wall_clock": 18583.88
+    },
+    {
+      "elp": "20261031193616",
+      "score": 0.1859,
+      "proxy_second": -87.9,
+      "wall_clock_of_that_place": 1793493949.8767934,
+      "elp_as_utc": 1793475376.0,
+      "wall_minus_elp_as_utc": 18573.88,
+      "seconds_of_audio_behind_the_wall_clock": 18573.88
+    },
+    {
+      "elp": "20261031193626",
+      "score": 0.1908,
+      "proxy_second": -54.5,
+      "wall_clock_of_that_place": 1793493949.8767934,
+      "elp_as_utc": 1793475386.0,
+      "wall_minus_elp_as_utc": 18563.88,
+      "seconds_of_audio_behind_the_wall_clock": 18563.88
+    },
+    {
+      "elp": "20261031193636",
+      "score": 0.1961,
+      "proxy_second": -54.0,
+      "wall_clock_of_that_place": 1793493949.8767934,
+      "elp_as_utc": 1793475396.0,
+      "wall_minus_elp_as_utc": 18553.88,
+      "seconds_of_audio_behind_the_wall_clock": 18553.88
+    },
+    {
+      "elp": "20261031193646",
+      "score": 0.1918,
+      "proxy_second": -51.8,
+      "wall_clock_of_that_place": 1793493949.8767934,
+      "elp_as_utc": 1793475406.0,
+      "wall_minus_elp_as_utc": 18543.88,
+      "seconds_of_audio_behind_the_wall_clock": 18543.88
+    },
+    {
+      "elp": "20261031193706",
+      "score": 0.1907,
+      "proxy_second": -90.1,
+      "wall_clock_of_that_place": 1793493949.8767934,
+      "elp_as_utc": 1793475426.0,
+      "wall_minus_elp_as_utc": 18523.88,
+      "seconds_of_audio_behind_the_wall_clock": 18523.88
+    },
+    {
+      "elp": "20261031193716",
+      "score": 0.1897,
+      "proxy_second": -90.3,
+      "wall_clock_of_that_place": 1793493949.8767934,
+      "elp_as_utc": 1793475436.0,
+      "wall_minus_elp_as_utc": 18513.88,
+      "seconds_of_audio_behind_the_wall_clock": 18513.88
+    },
+    {
+      "elp": "20261031193726",
+      "score": 0.1953,
+      "proxy_second": -88.9,
+      "wall_clock_of_that_place": 1793493949.8767934,
+      "elp_as_utc": 1793475446.0,
+      "wall_minus_elp_as_utc": 18503.88,
+      "seconds_of_audio_behind_the_wall_clock": 18503.88
+    },
+    {
+      "elp": "20261031193736",
+      "score": 0.1945,
+      "proxy_second": -89.6,
+      "wall_clock_of_that_place": 1793493949.8767934,
+      "elp_as_utc": 1793475456.0,
+      "wall_minus_elp_as_utc": 18493.88,
+      "seconds_of_audio_behind_the_wall_clock": 18493.88
+    },
+    {
+      "elp": "20261031193746",
+      "score": 0.2064,
+      "proxy_second": -137.1,
+      "wall_clock_of_that_place": 1793493949.8767934,
+      "elp_as_utc": 1793475466.0,
+      "wall_minus_elp_as_utc": 18483.88,
+      "seconds_of_audio_behind_the_wall_clock": 18483.88
+    },
+    {
+      "elp": "20261031193756",
+      "score": 0.2006,
+      "proxy_second": -89.5,
+      "wall_clock_of_that_place": 1793493949.8767934,
+      "elp_as_utc": 1793475476.0,
+      "wall_minus_elp_as_utc": 18473.88,
+      "seconds_of_audio_behind_the_wall_clock": 18473.88
+    },
+    {
+      "elp": "20261031193806",
+      "score": 0.2016,
+      "proxy_second": -117.2,
+      "wall_clock_of_that_place": 1793493949.8767934,
+      "elp_as_utc": 1793475486.0,
+      "wall_minus_elp_as_utc": 18463.88,
+      "seconds_of_audio_behind_the_wall_clock": 18463.88
+    },
+    {
+      "elp": "20261031193816",
+      "score": 0.2056,
+      "proxy_second": -89.2,
+      "wall_clock_of_that_place": 1793493949.8767934,
+      "elp_as_utc": 1793475496.0,
+      "wall_minus_elp_as_utc": 18453.88,
+      "seconds_of_audio_behind_the_wall_clock": 18453.88
+    },
+    {
+      "elp": "20261031193826",
+      "score": 0.2013,
+      "proxy_second": -89.0,
+      "wall_clock_of_that_place": 1793493949.8767934,
+      "elp_as_utc": 1793475506.0,
+      "wall_minus_elp_as_utc": 18443.88,
+      "seconds_of_audio_behind_the_wall_clock": 18443.88
+    },
+    {
+      "elp": "20261031193836",
+      "score": 0.2147,
+      "proxy_second": -89.3,
+      "wall_clock_of_that_place": 1793493949.8767934,
+      "elp_as_utc": 1793475516.0,
+      "wall_minus_elp_as_utc": 18433.88,
+      "seconds_of_audio_behind_the_wall_clock": 18433.88
+    },
+    {
+      "elp": "20261031193846",
+      "score": 0.203,
+      "proxy_second": -57.7,
+      "wall_clock_of_that_place": 1793493949.8767934,
+      "elp_as_utc": 1793475526.0,
+      "wall_minus_elp_as_utc": 18423.88,
+      "seconds_of_audio_behind_the_wall_clock": 18423.88
+    },
+    {
+      "elp": "20261031193856",
+      "score": 0.2042,
+      "proxy_second": -58.4,
+      "wall_clock_of_that_place": 1793493949.8767934,
+      "elp_as_utc": 1793475536.0,
+      "wall_minus_elp_as_utc": 18413.88,
+      "seconds_of_audio_behind_the_wall_clock": 18413.88
+    },
+    {
+      "elp": "20261031193906",
+      "score": 0.2115,
+      "proxy_second": -56.3,
+      "wall_clock_of_that_place": 1793493949.8767934,
+      "elp_as_utc": 1793475546.0,
+      "wall_minus_elp_as_utc": 18403.88,
+      "seconds_of_audio_behind_the_wall_clock": 18403.88
+    },
+    {
+      "elp": "20261031193916",
+      "score": 0.209,
+      "proxy_second": -53.8,
+      "wall_clock_of_that_place": 1793493949.8767934,
+      "elp_as_utc": 1793475556.0,
+      "wall_minus_elp_as_utc": 18393.88,
+      "seconds_of_audio_behind_the_wall_clock": 18393.88
+    }
+  ],
+  "errors": [],
+  "segments": 33
+}

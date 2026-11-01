@@ -1,0 +1,1151 @@
+{
+  "stream": "https://streaming.hotmixradio.com/hotmix-cocktail-groove-en-mp3?provider=radiobrowser",
+  "platform": "https://streaming.hotmixradio.com/status-json.xsl",
+  "started_epoch": 1793489586.204,
+  "started_iso": "2026-10-31T23:33:06.204097+00:00",
+  "captured_seconds": 0.09,
+  "bytes": 57972,
+  "headers": {
+    "server": "nginx",
+    "date": "Sat, 31 Oct 2026 23:33:05 GMT",
+    "content-type": "audio/mpeg",
+    "content-length": "57972",
+    "last-modified": "Mon, 08 Dec 2025 13:05:07 GMT",
+    "connection": "close",
+    "etag": "\"6936cd03-e274\"",
+    "accept-ranges": "bytes"
+  },
+  "inband_titles": [],
+  "platform_polls": [
+    {
+      "epoch": 1793489585.288,
+      "iso": "2026-10-31T23:33:05.288094+00:00",
+      "sources": [
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-2000-en-mp3",
+          "title": "USHER - Caught Up || 6347 || S || d82e57b9-078b-4acf-b04b-0bb8e2ce610e",
+          "metadata_updated": "01/Nov/2026:00:31:29 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-2000-en-pre",
+          "title": "USHER - Caught Up || 6347 || S || d82e57b9-078b-4acf-b04b-0bb8e2ce610e",
+          "metadata_updated": "01/Nov/2026:00:31:29 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-2000-fr-mp3",
+          "title": "RIHANNA - Pon De Replay || 6666 || S || 96fb929d-cf31-4f66-9416-e6ee0422484b",
+          "metadata_updated": "01/Nov/2026:00:30:10 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-2000-fr-pre",
+          "title": "RIHANNA - Pon De Replay || 6666 || S || 96fb929d-cf31-4f66-9416-e6ee0422484b",
+          "metadata_updated": "01/Nov/2026:00:30:10 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-2010-en-mp3",
+          "title": "KESHA - TiK ToK || 5899 || S || d8393d86-add1-4293-bb3d-685d2b96b4a2",
+          "metadata_updated": "01/Nov/2026:00:31:24 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-2010-en-pre",
+          "title": "KESHA - TiK ToK || 5899 || S || d8393d86-add1-4293-bb3d-685d2b96b4a2",
+          "metadata_updated": "01/Nov/2026:00:31:24 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-80-en-mp3",
+          "title": "PHIL COLLINS - Groovy Kind Of Love || 18893 || S || 65a95c1a-80be-44ce-af08-4c7bd1bc20f3",
+          "metadata_updated": "01/Nov/2026:00:31:41 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-80-en-pre",
+          "title": "PHIL COLLINS - Groovy Kind Of Love || 18893 || S || 65a95c1a-80be-44ce-af08-4c7bd1bc20f3",
+          "metadata_updated": "01/Nov/2026:00:31:41 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-80-fr-mp3",
+          "title": "PHIL COLLINS - One More Night || 3411 || S || f7d93d36-edcf-4a8e-bd07-2493e1a3b8c6",
+          "metadata_updated": "01/Nov/2026:00:29:21 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-80-fr-pre",
+          "title": "PHIL COLLINS - One More Night || 3411 || S || f7d93d36-edcf-4a8e-bd07-2493e1a3b8c6",
+          "metadata_updated": "01/Nov/2026:00:29:21 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-90-en-mp3",
+          "title": "EIFFEL 65 - Blue || 6198 || S || 3821267e-2faa-4c02-ab8f-f4ccc2c87253",
+          "metadata_updated": "01/Nov/2026:00:31:40 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-90-en-pre",
+          "title": "EIFFEL 65 - Blue || 6198 || S || 3821267e-2faa-4c02-ab8f-f4ccc2c87253",
+          "metadata_updated": "01/Nov/2026:00:31:40 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-90-fr-mp3",
+          "title": "TLC - No Scrubs || 7729 || S || fabdbb45-281a-4ec1-932d-8276b2f38bc6",
+          "metadata_updated": "01/Nov/2026:00:30:25 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-90-fr-pre",
+          "title": "TLC - No Scrubs || 7729 || S || fabdbb45-281a-4ec1-932d-8276b2f38bc6",
+          "metadata_updated": "01/Nov/2026:00:30:26 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-acoustic-en-mp3",
+          "title": "MARINO CALLE - Unsent Notes ||  || S || b885427c-e6c1-401d-9961-fcdb23c41cde",
+          "metadata_updated": "01/Nov/2026:00:30:47 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-acoustic-en-pre",
+          "title": "MARINO CALLE - Unsent Notes ||  || S || b885427c-e6c1-401d-9961-fcdb23c41cde",
+          "metadata_updated": "01/Nov/2026:00:30:47 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-afro-en-mp3",
+          "title": "MINZ - Nasty ||  || S || cda560c3-6402-455a-9d45-8fd9fd82bfdc",
+          "metadata_updated": "01/Nov/2026:00:32:13 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-afro-en-pre",
+          "title": "MINZ - Nasty ||  || S || cda560c3-6402-455a-9d45-8fd9fd82bfdc",
+          "metadata_updated": "01/Nov/2026:00:32:13 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-baby-fr-mp3",
+          "title": "ALEXIS FFRENCH - Walk With Us (For Black Lives Matter) || 35845 || S || d7ba697a-dd08-46b4-9c4a-7180416dcd65",
+          "metadata_updated": "01/Nov/2026:00:32:14 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-baby-fr-pre",
+          "title": "ALEXIS FFRENCH - Walk With Us (For Black Lives Matter) || 35845 || S || d7ba697a-dd08-46b4-9c4a-7180416dcd65",
+          "metadata_updated": "01/Nov/2026:00:32:14 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-balear-vibes-en-mp3",
+          "title": "MERGE OF EQUALS - Mina ||  || S || 1b93794f-70f2-469a-a9ab-42396af582d5",
+          "metadata_updated": "01/Nov/2026:00:30:42 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-balear-vibes-en-pre",
+          "title": "MERGE OF EQUALS - Mina ||  || S || 1b93794f-70f2-469a-a9ab-42396af582d5",
+          "metadata_updated": "01/Nov/2026:00:30:42 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-bbq-en-mp3",
+          "title": "LADY GAGA - Rain On Me (Feat Ariana Grande) || 32260 || S || 1f8b1fb2-1e59-4b0f-8bd8-4945a0291524",
+          "metadata_updated": "01/Nov/2026:00:32:54 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-bbq-en-pre",
+          "title": "LADY GAGA - Rain On Me (Feat Ariana Grande) || 32260 || S || 1f8b1fb2-1e59-4b0f-8bd8-4945a0291524",
+          "metadata_updated": "01/Nov/2026:00:32:54 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-blues-en-mp3",
+          "title": "WILLIAM CLARKE - Gambling For My Bread ||  || S || 1e605bab-0ec9-4d11-9e0c-62b62a385e81",
+          "metadata_updated": "01/Nov/2026:00:33:04 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-blues-en-pre",
+          "title": "WILLIAM CLARKE - Gambling For My Bread ||  || S || 1e605bab-0ec9-4d11-9e0c-62b62a385e81",
+          "metadata_updated": "01/Nov/2026:00:33:04 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-china-en-mp3",
+          "title": "JIA PENG FANG - Suiren (A Water Lily) - From  Faraway... ||  || S || 43051ac0-6c4e-4315-952a-9b29c5da8cb4",
+          "metadata_updated": "01/Nov/2026:00:29:57 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-china-en-pre",
+          "title": "JIA PENG FANG - Suiren (A Water Lily) - From  Faraway... ||  || S || 43051ac0-6c4e-4315-952a-9b29c5da8cb4",
+          "metadata_updated": "01/Nov/2026:00:29:57 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-christmas-en-mp3",
+          "title": " Pub",
+          "metadata_updated": "01/Nov/2026:00:33:00 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-christmas-en-pre",
+          "title": " Pub",
+          "metadata_updated": "01/Nov/2026:00:33:00 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-classic-house-en-mp3",
+          "title": "THE SHAPESHIFTERS - Lola's Theme - Radio Edit ||  || S || 6403c17f-9285-4692-94ac-cf1af6e60308",
+          "metadata_updated": "01/Nov/2026:00:32:14 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-classic-house-en-pre",
+          "title": "THE SHAPESHIFTERS - Lola's Theme - Radio Edit ||  || S || 6403c17f-9285-4692-94ac-cf1af6e60308",
+          "metadata_updated": "01/Nov/2026:00:32:15 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-classic-rap-en-mp3",
+          "title": "RUN–D.M.C. - Rock Box ||  || S || f6944466-dbe3-4a0d-aaac-94964bb468fc",
+          "metadata_updated": "01/Nov/2026:00:28:21 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-classic-rap-en-pre",
+          "title": "RUN–D.M.C. - Rock Box ||  || S || f6944466-dbe3-4a0d-aaac-94964bb468fc",
+          "metadata_updated": "01/Nov/2026:00:28:21 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-classic-rock-en-mp3",
+          "title": "ALICE COOPER - No More Mr. Nice Guy ||  || S || e2412889-41b5-42d3-bd44-09b1d687d176",
+          "metadata_updated": "01/Nov/2026:00:32:09 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-classic-rock-en-pre",
+          "title": "ALICE COOPER - No More Mr. Nice Guy ||  || S || e2412889-41b5-42d3-bd44-09b1d687d176",
+          "metadata_updated": "01/Nov/2026:00:32:09 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-classic-soul-en-mp3",
+          "title": "MARVIN GAYE - Sexual Healing || 3268 || S || 542a8a22-bd0a-4d79-aa5f-6a69c575a3f2",
+          "metadata_updated": "01/Nov/2026:00:32:32 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-classic-soul-en-pre",
+          "title": "MARVIN GAYE - Sexual Healing || 3268 || S || 542a8a22-bd0a-4d79-aa5f-6a69c575a3f2",
+          "metadata_updated": "01/Nov/2026:00:32:33 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-classical-en-mp3",
+          "title": "GEORGES BIZET - Carmen Suite No.2 Danse bohème (London Symphony Orchestra, Sir Neville Marriner) || 31766 || S || 366a6e0d-d4a1-422b-a606-1c3e0c4ab02c",
+          "metadata_updated": "01/Nov/2026:00:32:10 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-classical-en-pre",
+          "title": "GEORGES BIZET - Carmen Suite No.2 Danse bohème (London Symphony Orchestra, Sir Neville Marriner) || 31766 || S || 366a6e0d-d4a1-422b-a606-1c3e0c4ab02c",
+          "metadata_updated": "01/Nov/2026:00:32:10 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-cocktail-groove-en-mp3",
+          "title": "KHRUANGBIN - B-Side ||  || S || bbe937aa-c986-4f78-829a-bbc9fcc7867d",
+          "metadata_updated": "01/Nov/2026:00:32:11 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-cocktail-groove-en-pre",
+          "title": "KHRUANGBIN - B-Side ||  || S || bbe937aa-c986-4f78-829a-bbc9fcc7867d",
+          "metadata_updated": "01/Nov/2026:00:32:11 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-cocktail-jazz-en-mp3",
+          "title": "STEF DAVIDSE, MATTISOU - Soleil - Mattisou Remix ||  || S || ec50260a-0850-471a-9e0d-1a5b9ff38605",
+          "metadata_updated": "01/Nov/2026:00:32:30 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-cocktail-jazz-en-pre",
+          "title": "STEF DAVIDSE, MATTISOU - Soleil - Mattisou Remix ||  || S || ec50260a-0850-471a-9e0d-1a5b9ff38605",
+          "metadata_updated": "01/Nov/2026:00:32:30 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-cocktail-trendy-en-mp3",
+          "title": "THE BLAZE - Territory ||  || S || 3fdb7b99-3ef7-4d71-9546-7515563a1c05",
+          "metadata_updated": "01/Nov/2026:00:29:04 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-cocktail-trendy-en-pre",
+          "title": "THE BLAZE - Territory ||  || S || 3fdb7b99-3ef7-4d71-9546-7515563a1c05",
+          "metadata_updated": "01/Nov/2026:00:29:04 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-country-hits-en-mp3",
+          "title": "RODNEY ATKINS - Take A Back Road ||  || S || 1b88e5d9-e992-4a9e-959c-f77c61d50b59",
+          "metadata_updated": "01/Nov/2026:00:30:29 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-country-hits-en-pre",
+          "title": "RODNEY ATKINS - Take A Back Road ||  || S || 1b88e5d9-e992-4a9e-959c-f77c61d50b59",
+          "metadata_updated": "01/Nov/2026:00:30:30 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-dance-en-mp3",
+          "title": "DON DIABLO - 1 Heure De Mix || 21720 || S || 6404ef1b-15d8-40da-913c-f9d302d6d508",
+          "metadata_updated": "01/Nov/2026:00:02:14 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-dance-en-pre",
+          "title": "DON DIABLO - 1 Heure De Mix || 21720 || S || 6404ef1b-15d8-40da-913c-f9d302d6d508",
+          "metadata_updated": "01/Nov/2026:00:02:14 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-dance-fr-mp3",
+          "title": "DON DIABLO - 1 Heure De Mix || 21720 || S || 6404ef1b-15d8-40da-913c-f9d302d6d508",
+          "metadata_updated": "01/Nov/2026:00:02:24 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-dance-fr-pre",
+          "title": "DON DIABLO - 1 Heure De Mix || 21720 || S || 6404ef1b-15d8-40da-913c-f9d302d6d508",
+          "metadata_updated": "01/Nov/2026:00:02:24 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-deep-en-mp3",
+          "title": "RUFUS DU SOL - All I've Got (Gorje Hewek and Izhevski Remix) ||  || S || 4894a7e5-8841-4dd3-883e-dcafec994532",
+          "metadata_updated": "01/Nov/2026:00:30:00 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-deep-en-pre",
+          "title": "RUFUS DU SOL - All I've Got (Gorje Hewek and Izhevski Remix) ||  || S || 4894a7e5-8841-4dd3-883e-dcafec994532",
+          "metadata_updated": "01/Nov/2026:00:30:00 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-dinner-groove-en-mp3",
+          "title": "CRAZY P - Heartbreaker ||  || S || f83474b5-2be5-43d9-a5a5-70b4ea06759e",
+          "metadata_updated": "01/Nov/2026:00:30:56 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-dinner-groove-en-pre",
+          "title": "CRAZY P - Heartbreaker ||  || S || f83474b5-2be5-43d9-a5a5-70b4ea06759e",
+          "metadata_updated": "01/Nov/2026:00:30:57 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-dinner-lounge-en-mp3",
+          "title": "JOE BEARD &  ISAAC WADDINGTON &  MATHILDA HOMER - Enjoy The Ride ||  || S || e40b6caf-c7bc-434d-bb13-0891b6537b83",
+          "metadata_updated": "01/Nov/2026:00:30:31 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-dinner-lounge-en-pre",
+          "title": "JOE BEARD &  ISAAC WADDINGTON &  MATHILDA HOMER - Enjoy The Ride ||  || S || e40b6caf-c7bc-434d-bb13-0891b6537b83",
+          "metadata_updated": "01/Nov/2026:00:30:31 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-disco-fever-en-mp3",
+          "title": "THELMA HOUSTON - Don’t Leave Me This Way || 4313 || S || 37ab0fb2-ade7-41b5-9f52-59bbf61dd0a3",
+          "metadata_updated": "01/Nov/2026:00:32:09 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-disco-fever-en-pre",
+          "title": "THELMA HOUSTON - Don’t Leave Me This Way || 4313 || S || 37ab0fb2-ade7-41b5-9f52-59bbf61dd0a3",
+          "metadata_updated": "01/Nov/2026:00:32:09 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-disco-funk-en-mp3",
+          "title": "EARTH, WIND AND FIRE - Got to Get You Into My Life || 25518 || S || 82e4cc06-a1f2-486b-ba99-59096e4eec70",
+          "metadata_updated": "01/Nov/2026:00:30:39 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-disco-funk-en-pre",
+          "title": "EARTH, WIND AND FIRE - Got to Get You Into My Life || 25518 || S || 82e4cc06-a1f2-486b-ba99-59096e4eec70",
+          "metadata_updated": "01/Nov/2026:00:30:39 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-electro-dance-en-mp3",
+          "title": "OLIVER HELDENS & KRYDER & THE YOUNG PUNX - AEIOU ||  || S || 31b18159-b6e1-4a25-aa5a-35734e8e507b",
+          "metadata_updated": "01/Nov/2026:00:32:27 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-electro-dance-en-pre",
+          "title": "OLIVER HELDENS & KRYDER & THE YOUNG PUNX - AEIOU ||  || S || 31b18159-b6e1-4a25-aa5a-35734e8e507b",
+          "metadata_updated": "01/Nov/2026:00:32:27 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-focus-en-mp3",
+          "title": "JONNY NASH - October Song ||  || S || d35ed74c-f8f9-4a8f-9109-49e8e87989ab",
+          "metadata_updated": "01/Nov/2026:00:30:29 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-focus-en-pre",
+          "title": "JONNY NASH - October Song ||  || S || d35ed74c-f8f9-4a8f-9109-49e8e87989ab",
+          "metadata_updated": "01/Nov/2026:00:30:29 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-frenchy-fr-mp3",
+          "title": "ORIA &  CLAUDIO CAPEO - Place Massena ||  || S || 4b25e2b5-dcf2-47c1-b7cc-2c610c6b299a",
+          "metadata_updated": "01/Nov/2026:00:32:28 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-frenchy-fr-pre",
+          "title": "ORIA &  CLAUDIO CAPEO - Place Massena ||  || S || 4b25e2b5-dcf2-47c1-b7cc-2c610c6b299a",
+          "metadata_updated": "01/Nov/2026:00:32:28 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-funk-en-mp3",
+          "title": "SISTER SLEDGE - He's The Greatest Dancer || 3552 || S || 624d3c5d-7d3e-436e-a287-15a095f78396",
+          "metadata_updated": "01/Nov/2026:00:31:07 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-funk-en-pre",
+          "title": "SISTER SLEDGE - He's The Greatest Dancer || 3552 || S || 624d3c5d-7d3e-436e-a287-15a095f78396",
+          "metadata_updated": "01/Nov/2026:00:31:07 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-gaming-en-mp3",
+          "title": "Now Playing info goes here",
+          "metadata_updated": "30/Oct/2026:12:46:03 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-gaming-en-pre",
+          "title": "Now Playing info goes here",
+          "metadata_updated": "30/Oct/2026:12:46:03 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-gold-en-mp3",
+          "title": "ELTON JOHN - Sorry Seems To Be The Hardest Word || 17028 || S || 1be8095c-8602-42d5-96af-3b5dae9c88ed",
+          "metadata_updated": "01/Nov/2026:00:31:23 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-gold-en-pre",
+          "title": "ELTON JOHN - Sorry Seems To Be The Hardest Word || 17028 || S || 1be8095c-8602-42d5-96af-3b5dae9c88ed",
+          "metadata_updated": "01/Nov/2026:00:31:23 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-gold-fr-mp3",
+          "title": "SANTANA - Evil Ways || 16977 || S || fc7f6e1f-c537-4427-ba76-f498b5104a0e",
+          "metadata_updated": "01/Nov/2026:00:32:36 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-gold-fr-pre",
+          "title": "SANTANA - Evil Ways || 16977 || S || fc7f6e1f-c537-4427-ba76-f498b5104a0e",
+          "metadata_updated": "01/Nov/2026:00:32:35 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-greece-en-mp3",
+          "title": "YIANNA TERZI - Pes Mou Ti Na Kano ||  || S || dfa4dff9-fd74-474a-88e6-b1a62cb2e67f",
+          "metadata_updated": "01/Nov/2026:00:31:34 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-greece-en-pre",
+          "title": "YIANNA TERZI - Pes Mou Ti Na Kano ||  || S || dfa4dff9-fd74-474a-88e6-b1a62cb2e67f",
+          "metadata_updated": "01/Nov/2026:00:31:34 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-happy-en-mp3",
+          "title": "ELLA HENDERSON - Ghost ||  || S || bd990e5d-941c-4372-80a5-3e46ff63bc1d",
+          "metadata_updated": "01/Nov/2026:00:31:55 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-happy-en-pre",
+          "title": "ELLA HENDERSON - Ghost ||  || S || bd990e5d-941c-4372-80a5-3e46ff63bc1d",
+          "metadata_updated": "01/Nov/2026:00:31:55 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-hard-rock-en-mp3",
+          "title": "HOLLYWOOD UNDEAD - California Dreaming || 23396 || S || 3b9f7bd7-e0ec-4cf3-b8f1-f925685f4a66",
+          "metadata_updated": "01/Nov/2026:00:31:44 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-hard-rock-en-pre",
+          "title": "HOLLYWOOD UNDEAD - California Dreaming || 23396 || S || 3b9f7bd7-e0ec-4cf3-b8f1-f925685f4a66",
+          "metadata_updated": "01/Nov/2026:00:31:43 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-hiphop-en-mp3",
+          "title": "EMINEM - Sing For The Moment || 1185 || S || 9625af5f-80e2-435a-921c-1af4aa70d4a1",
+          "metadata_updated": "01/Nov/2026:00:32:23 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-hiphop-en-pre",
+          "title": "EMINEM - Sing For The Moment || 1185 || S || 9625af5f-80e2-435a-921c-1af4aa70d4a1",
+          "metadata_updated": "01/Nov/2026:00:32:23 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-hiphop-fr-mp3",
+          "title": "ROD WAVE & 21 SAVAGE - Turks & Caicos (Feat. 21 Savage) ||  || S || d296f0ed-9853-4424-8237-06d3a93d7b60",
+          "metadata_updated": "01/Nov/2026:00:30:31 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-hiphop-fr-pre",
+          "title": "ROD WAVE & 21 SAVAGE - Turks & Caicos (Feat. 21 Savage) ||  || S || d296f0ed-9853-4424-8237-06d3a93d7b60",
+          "metadata_updated": "01/Nov/2026:00:30:31 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-hiphop-us-en-mp3",
+          "title": "ICE SPICE - Gimmie A Light ||  || S || c51a0fcf-e9dc-42f8-a1b5-3784e89ada35",
+          "metadata_updated": "01/Nov/2026:00:32:53 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-hiphop-us-en-pre",
+          "title": "ICE SPICE - Gimmie A Light ||  || S || c51a0fcf-e9dc-42f8-a1b5-3784e89ada35",
+          "metadata_updated": "01/Nov/2026:00:32:53 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-hits-en-mp3",
+          "title": "ZOE WEES - Rise Again ||  || S || 1e6ab894-1e73-4f75-bfd3-a9a81c03fa1d",
+          "metadata_updated": "01/Nov/2026:00:30:36 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-hits-en-pre",
+          "title": "ZOE WEES - Rise Again ||  || S || 1e6ab894-1e73-4f75-bfd3-a9a81c03fa1d",
+          "metadata_updated": "01/Nov/2026:00:30:36 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-hits-fr-mp3",
+          "title": "ZOE WEES - Rise Again ||  || S || 1e6ab894-1e73-4f75-bfd3-a9a81c03fa1d",
+          "metadata_updated": "01/Nov/2026:00:31:13 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-hits-fr-pre",
+          "title": "ZOE WEES - Rise Again ||  || S || 1e6ab894-1e73-4f75-bfd3-a9a81c03fa1d",
+          "metadata_updated": "01/Nov/2026:00:31:13 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-india-en-mp3",
+          "title": "HARRDY SANDHU - Naah ||  || S || cf813587-bb04-43f1-8d61-38200e2f19fd",
+          "metadata_updated": "01/Nov/2026:00:32:29 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-india-en-pre",
+          "title": "HARRDY SANDHU - Naah ||  || S || cf813587-bb04-43f1-8d61-38200e2f19fd",
+          "metadata_updated": "01/Nov/2026:00:32:30 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-indie-en-mp3",
+          "title": "HOZIER - Take Me To Church || 18082 || S || 7587a53c-2875-4fd1-bb0a-3a245346f3f9",
+          "metadata_updated": "01/Nov/2026:00:31:09 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-indie-en-pre",
+          "title": "HOZIER - Take Me To Church || 18082 || S || 7587a53c-2875-4fd1-bb0a-3a245346f3f9",
+          "metadata_updated": "01/Nov/2026:00:31:08 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-italia-en-mp3",
+          "title": "PAPIK - Che Sara ||  || S || 69822a31-e186-45c6-af19-4302d5f1409e",
+          "metadata_updated": "01/Nov/2026:00:30:18 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-italia-en-pre",
+          "title": "PAPIK - Che Sara ||  || S || 69822a31-e186-45c6-af19-4302d5f1409e",
+          "metadata_updated": "01/Nov/2026:00:30:18 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-japan-en-mp3",
+          "title": "JOE HISAISHI - The Rain (Kikujiro) ||  || S || 46ab1bd9-0712-44d3-9355-06667d23acde",
+          "metadata_updated": "01/Nov/2026:00:30:51 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-japan-en-pre",
+          "title": "JOE HISAISHI - The Rain (Kikujiro) ||  || S || 46ab1bd9-0712-44d3-9355-06667d23acde",
+          "metadata_updated": "01/Nov/2026:00:30:51 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-jazz-en-mp3",
+          "title": "DEAN MARTIN - Mean To Me ||  || S || 86eab9d0-e9d9-4b3b-af0c-4047249248c3",
+          "metadata_updated": "01/Nov/2026:00:31:17 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-jazz-en-pre",
+          "title": "DEAN MARTIN - Mean To Me ||  || S || 86eab9d0-e9d9-4b3b-af0c-4047249248c3",
+          "metadata_updated": "01/Nov/2026:00:31:16 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-k-pop-en-mp3",
+          "title": "LE SSERAFIM, NILE RODGERS - UNFORGIVEN (Feat. Nile Rodgers) ||  || S || 6d565d1a-01b3-4427-b56d-252d74cfa48b",
+          "metadata_updated": "01/Nov/2026:00:31:28 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-k-pop-en-pre",
+          "title": "LE SSERAFIM, NILE RODGERS - UNFORGIVEN (Feat. Nile Rodgers) ||  || S || 6d565d1a-01b3-4427-b56d-252d74cfa48b",
+          "metadata_updated": "01/Nov/2026:00:31:28 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-latino-en-mp3",
+          "title": "MYKE TOWERS & BAD BUNNY - ADIVINO ||  || S || 505649b6-92d7-47c1-9605-c9df9d2904a5",
+          "metadata_updated": "01/Nov/2026:00:29:54 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-latino-en-pre",
+          "title": "MYKE TOWERS & BAD BUNNY - ADIVINO ||  || S || 505649b6-92d7-47c1-9605-c9df9d2904a5",
+          "metadata_updated": "01/Nov/2026:00:29:54 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-lofi-en-mp3",
+          "title": "JES NIL - Reassuring Drops ||  || S || 0742f77f-5f5e-4de8-9e65-be12d0f6fde7",
+          "metadata_updated": "01/Nov/2026:00:32:20 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-lofi-en-pre",
+          "title": "JES NIL - Reassuring Drops ||  || S || 0742f77f-5f5e-4de8-9e65-be12d0f6fde7",
+          "metadata_updated": "01/Nov/2026:00:32:20 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-lounge-en-mp3",
+          "title": "KAREN SOUZA - Do You Really Want To Hurt Me ||  || S || 06576242-0726-4932-ab71-92b3c164985f",
+          "metadata_updated": "01/Nov/2026:00:30:47 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-lounge-en-pre",
+          "title": "KAREN SOUZA - Do You Really Want To Hurt Me ||  || S || 06576242-0726-4932-ab71-92b3c164985f",
+          "metadata_updated": "01/Nov/2026:00:30:47 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-love-en-mp3",
+          "title": "JASON MRAZ - Lucky (Feat. Colbie Caillat) || 1311 || S || e82de204-b412-48e0-b43d-2fd4c5faf96b",
+          "metadata_updated": "01/Nov/2026:00:30:47 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-love-en-pre",
+          "title": "JASON MRAZ - Lucky (Feat. Colbie Caillat) || 1311 || S || e82de204-b412-48e0-b43d-2fd4c5faf96b",
+          "metadata_updated": "01/Nov/2026:00:30:46 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-love-fr-mp3",
+          "title": "MATT SIMONS - Catch And Release (Deepend Remix) || 20481 || S || b34f6dd5-1dc5-48f8-9807-c3f9cd7e9d61",
+          "metadata_updated": "01/Nov/2026:00:29:45 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-love-fr-pre",
+          "title": "MATT SIMONS - Catch And Release (Deepend Remix) || 20481 || S || b34f6dd5-1dc5-48f8-9807-c3f9cd7e9d61",
+          "metadata_updated": "01/Nov/2026:00:29:45 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-medina-en-mp3",
+          "title": "NABIL BALY OTHMANI - Edunia Tagh ||  || S || 3f76e5d6-7fbb-4d08-b551-f61e25a32b62",
+          "metadata_updated": "01/Nov/2026:00:28:54 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-medina-en-pre",
+          "title": "NABIL BALY OTHMANI - Edunia Tagh ||  || S || 3f76e5d6-7fbb-4d08-b551-f61e25a32b62",
+          "metadata_updated": "01/Nov/2026:00:28:53 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-metal-en-mp3",
+          "title": "SKID ROW - Youth Gone Wild || 21080 || S || 45a92835-f4b0-4afd-b85f-cf90457a8b89",
+          "metadata_updated": "01/Nov/2026:00:31:02 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-metal-en-pre",
+          "title": "SKID ROW - Youth Gone Wild || 21080 || S || 45a92835-f4b0-4afd-b85f-cf90457a8b89",
+          "metadata_updated": "01/Nov/2026:00:31:01 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-motown-en-mp3",
+          "title": "DAVID RUFFIN - Everlasting Love ||  || S || c5e310eb-d279-4ad7-80e0-34ea42036eb4",
+          "metadata_updated": "01/Nov/2026:00:32:29 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-motown-en-pre",
+          "title": "DAVID RUFFIN - Everlasting Love ||  || S || c5e310eb-d279-4ad7-80e0-34ea42036eb4",
+          "metadata_updated": "01/Nov/2026:00:32:29 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-movies-en-mp3",
+          "title": "KOUSTO - Possible ||  || S || 76afda15-b5cb-4fdf-ab1e-077b948314b5",
+          "metadata_updated": "01/Nov/2026:00:30:49 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-movies-en-pre",
+          "title": "KOUSTO - Possible ||  || S || 76afda15-b5cb-4fdf-ab1e-077b948314b5",
+          "metadata_updated": "01/Nov/2026:00:30:49 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-new-en-mp3",
+          "title": "NORIYO IKEDA - Dream In The Street ||  || S || 0769280e-b13c-48f7-b6d7-e836b5d4cf25",
+          "metadata_updated": "01/Nov/2026:00:28:58 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-new-en-pre",
+          "title": "NORIYO IKEDA - Dream In The Street ||  || S || 0769280e-b13c-48f7-b6d7-e836b5d4cf25",
+          "metadata_updated": "01/Nov/2026:00:28:58 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-new-fr-mp3",
+          "title": "HIROSHI SATO - IT ISN't EASY ||  || S || ac7f8225-ca03-499b-941e-ee1ab436b51f",
+          "metadata_updated": "01/Nov/2026:00:30:26 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-new-fr-pre",
+          "title": "HIROSHI SATO - IT ISN't EASY ||  || S || ac7f8225-ca03-499b-941e-ee1ab436b51f",
+          "metadata_updated": "01/Nov/2026:00:30:26 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-nu_disco-en-mp3",
+          "title": "TSEBA & CAVI - It's Love ||  || S || b645bba9-5255-470c-aea8-0b346a875928",
+          "metadata_updated": "01/Nov/2026:00:32:06 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-nu_disco-en-pre",
+          "title": "TSEBA & CAVI - It's Love ||  || S || b645bba9-5255-470c-aea8-0b346a875928",
+          "metadata_updated": "01/Nov/2026:00:32:05 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-ocean-en-mp3",
+          "title": "MARTIN SOLVEIG & GTA - Intoxicated || 18951 || S || cc94b323-289b-4e01-839c-a06e9b3faced",
+          "metadata_updated": "01/Nov/2026:00:30:44 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-ocean-en-pre",
+          "title": "MARTIN SOLVEIG & GTA - Intoxicated || 18951 || S || cc94b323-289b-4e01-839c-a06e9b3faced",
+          "metadata_updated": "01/Nov/2026:00:30:43 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-on-the-road-en-mp3",
+          "title": "CHAPPELL ROAN - Pink Pony Club ||  || S || a6a4f6d1-448c-4b9d-beac-7206e33b6e72",
+          "metadata_updated": "01/Nov/2026:00:30:28 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-on-the-road-en-pre",
+          "title": "CHAPPELL ROAN - Pink Pony Club ||  || S || a6a4f6d1-448c-4b9d-beac-7206e33b6e72",
+          "metadata_updated": "01/Nov/2026:00:30:27 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-party-dance-en-mp3",
+          "title": "MARTIN SOLVEIG & GTA - Intoxicated || 18951 || S || cc94b323-289b-4e01-839c-a06e9b3faced",
+          "metadata_updated": "01/Nov/2026:00:30:43 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-party-dance-en-pre",
+          "title": "MARTIN SOLVEIG & GTA - Intoxicated || 18951 || S || cc94b323-289b-4e01-839c-a06e9b3faced",
+          "metadata_updated": "01/Nov/2026:00:30:43 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-party-en-mp3",
+          "title": "TEXAS - Summer Son || 2552 || S || bb160c6d-bfdd-4f78-b0e4-5b646b129dbd",
+          "metadata_updated": "01/Nov/2026:00:32:30 +0100",
+          "stream_start": "30/Oct/2026:12:46:04 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-party-en-pre",
+          "title": "TEXAS - Summer Son || 2552 || S || bb160c6d-bfdd-4f78-b0e4-5b646b129dbd",
+          "metadata_updated": "01/Nov/2026:00:32:29 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-party-fr-mp3",
+          "title": "EURYTHMICS - Sweet Dreams || 2160 || S || b73cd515-a1d8-488b-ba79-96ff01a9926b",
+          "metadata_updated": "01/Nov/2026:00:29:05 +0100",
+          "stream_start": "30/Oct/2026:12:46:04 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-party-fr-pre",
+          "title": "EURYTHMICS - Sweet Dreams || 2160 || S || b73cd515-a1d8-488b-ba79-96ff01a9926b",
+          "metadata_updated": "01/Nov/2026:00:29:05 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-piano-bar-en-mp3",
+          "title": "HERBIE HANCOCK - Cantaloupe Island || 9555 || S || 306faacd-6f55-4733-8cdf-124878674ad6",
+          "metadata_updated": "01/Nov/2026:00:31:31 +0100",
+          "stream_start": "30/Oct/2026:12:46:04 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-piano-bar-en-pre",
+          "title": "Now Playing info goes here",
+          "metadata_updated": "30/Oct/2026:12:46:04 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-platinium-en-mp3",
+          "title": "WOMACK AND WOMACK - Teardrops || 3753 || S || 7fe1946a-fc34-4e4c-a071-b55292870b8f",
+          "metadata_updated": "01/Nov/2026:00:31:19 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-platinium-en-pre",
+          "title": "WOMACK AND WOMACK - Teardrops || 3753 || S || 7fe1946a-fc34-4e4c-a071-b55292870b8f",
+          "metadata_updated": "01/Nov/2026:00:31:19 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-platinium-fr-mp3",
+          "title": "SUZANNE VEGA - Tom's Diner (Feat. DNA) || 3607 || S || 31c2b85b-a391-4975-b671-c4488e128702",
+          "metadata_updated": "01/Nov/2026:00:33:04 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-platinium-fr-pre",
+          "title": "SUZANNE VEGA - Tom's Diner (Feat. DNA) || 3607 || S || 31c2b85b-a391-4975-b671-c4488e128702",
+          "metadata_updated": "01/Nov/2026:00:33:04 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-pop-rock-en-mp3",
+          "title": "SUPERGRASS - Alright || 2533 || S || 407cf96a-ffba-4818-8a77-a9339316f79a",
+          "metadata_updated": "01/Nov/2026:00:31:16 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-pop-rock-en-pre",
+          "title": "SUPERGRASS - Alright || 2533 || S || 407cf96a-ffba-4818-8a77-a9339316f79a",
+          "metadata_updated": "01/Nov/2026:00:31:15 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-pop-rock-fr-mp3",
+          "title": "EIFFEL - Cascade ||  || S || 49b7c5b3-2092-49c0-8ace-d74611a9b008",
+          "metadata_updated": "01/Nov/2026:00:30:27 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-pop-rock-fr-pre",
+          "title": "EIFFEL - Cascade ||  || S || 49b7c5b3-2092-49c0-8ace-d74611a9b008",
+          "metadata_updated": "01/Nov/2026:00:30:27 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-rap-fr-mp3",
+          "title": "ALONZO - Normal (Feat Jul) || 19656 || S || 530606a0-b994-4a76-bc08-0310c135fdfb",
+          "metadata_updated": "01/Nov/2026:00:29:40 +0100",
+          "stream_start": "30/Oct/2026:12:46:04 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-rap-fr-pre",
+          "title": "ALONZO - Normal (Feat Jul) || 19656 || S || 530606a0-b994-4a76-bc08-0310c135fdfb",
+          "metadata_updated": "01/Nov/2026:00:29:40 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-reggae-en-mp3",
+          "title": "GREGORY ISAACS - Night Nurse ||  || S || 32d007d0-3073-45a9-97e9-3764d9647e6b",
+          "metadata_updated": "01/Nov/2026:00:32:05 +0100",
+          "stream_start": "30/Oct/2026:12:46:04 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-reggae-en-pre",
+          "title": "GREGORY ISAACS - Night Nurse ||  || S || 32d007d0-3073-45a9-97e9-3764d9647e6b",
+          "metadata_updated": "01/Nov/2026:00:32:06 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-rnb-en-mp3",
+          "title": "CASSIE - Me And U || 1068 || S || 2abed30c-e192-4949-8305-97b4bbc0800b",
+          "metadata_updated": "01/Nov/2026:00:31:18 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-rnb-en-pre",
+          "title": "CASSIE - Me And U || 1068 || S || 2abed30c-e192-4949-8305-97b4bbc0800b",
+          "metadata_updated": "01/Nov/2026:00:31:18 +0100",
+          "stream_start": "30/Oct/2026:12:46:04 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-rock-en-mp3",
+          "title": "ART D'ECCO - Scheele's Green ||  || S || 034eab5c-3538-4d68-84b8-346af8f2ba34",
+          "metadata_updated": "01/Nov/2026:00:32:41 +0100",
+          "stream_start": "30/Oct/2026:12:46:04 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-rock-en-pre",
+          "title": "ART D'ECCO - Scheele's Green ||  || S || 034eab5c-3538-4d68-84b8-346af8f2ba34",
+          "metadata_updated": "01/Nov/2026:00:32:41 +0100",
+          "stream_start": "30/Oct/2026:12:46:04 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-rooftop-vibes-en-mp3",
+          "title": "KOUSTO - Possible ||  || S || 76afda15-b5cb-4fdf-ab1e-077b948314b5",
+          "metadata_updated": "01/Nov/2026:00:30:49 +0100",
+          "stream_start": "30/Oct/2026:12:46:04 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-rooftop-vibes-en-pre",
+          "title": "KOUSTO - Possible ||  || S || 76afda15-b5cb-4fdf-ab1e-077b948314b5",
+          "metadata_updated": "01/Nov/2026:00:30:50 +0100",
+          "stream_start": "30/Oct/2026:12:46:03 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-salsa-en-mp3",
+          "title": "ADOLESCENT'S ORQUESTA - Virgen || 30760 || S || c5f24bb3-03d6-4ff3-ae3b-f182d253bb13",
+          "metadata_updated": "01/Nov/2026:00:31:17 +0100",
+          "stream_start": "30/Oct/2026:12:46:04 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-salsa-en-pre",
+          "title": "ADOLESCENT'S ORQUESTA - Virgen || 30760 || S || c5f24bb3-03d6-4ff3-ae3b-f182d253bb13",
+          "metadata_updated": "01/Nov/2026:00:31:17 +0100",
+          "stream_start": "30/Oct/2026:12:46:04 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-slow-morning-en-mp3",
+          "title": "LUKE CHIANG & JESSE BARRERA - Deserve This ||  || S || 26745805-0f7e-4272-bddf-fbfd58ad30b2",
+          "metadata_updated": "01/Nov/2026:00:32:15 +0100",
+          "stream_start": "30/Oct/2026:12:46:04 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-slow-morning-en-pre",
+          "title": "LUKE CHIANG & JESSE BARRERA - Deserve This ||  || S || 26745805-0f7e-4272-bddf-fbfd58ad30b2",
+          "metadata_updated": "01/Nov/2026:00:32:15 +0100",
+          "stream_start": "30/Oct/2026:12:46:04 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-spain-en-mp3",
+          "title": "CAMARON DE LA ISLA - Rosa Maria - Tangos ||  || S || c621509e-2902-4c46-b229-9a142cfc9b63",
+          "metadata_updated": "01/Nov/2026:00:32:56 +0100",
+          "stream_start": "30/Oct/2026:12:46:04 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-spain-en-pre",
+          "title": "CAMARON DE LA ISLA - Rosa Maria - Tangos ||  || S || c621509e-2902-4c46-b229-9a142cfc9b63",
+          "metadata_updated": "01/Nov/2026:00:32:55 +0100",
+          "stream_start": "30/Oct/2026:12:46:04 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-sport-hits-en-mp3",
+          "title": "JAMIE WOON - Sharpness || 33043 || S || fed71359-feee-43a8-8de9-2dbfd8f3f81c",
+          "metadata_updated": "01/Nov/2026:00:31:26 +0100",
+          "stream_start": "30/Oct/2026:12:46:04 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-sport-hits-en-pre",
+          "title": "JAMIE WOON - Sharpness || 33043 || S || fed71359-feee-43a8-8de9-2dbfd8f3f81c",
+          "metadata_updated": "01/Nov/2026:00:31:26 +0100",
+          "stream_start": "30/Oct/2026:12:46:04 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-sport-plus-en-mp3",
+          "title": "JENNIFER PAIGE - Crush || 3913 || S || 38514413-e878-47fe-876c-2964514bf63a",
+          "metadata_updated": "01/Nov/2026:00:30:39 +0100",
+          "stream_start": "30/Oct/2026:12:46:04 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-sport-plus-en-pre",
+          "title": "JENNIFER PAIGE - Crush || 3913 || S || 38514413-e878-47fe-876c-2964514bf63a",
+          "metadata_updated": "01/Nov/2026:00:30:39 +0100",
+          "stream_start": "30/Oct/2026:12:46:04 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-sunny-en-mp3",
+          "title": "PHARRELL WILLIAMS - Come Get It Bae ||  || S || 7d40bfbc-5902-408b-8744-e3a19bd934ca",
+          "metadata_updated": "01/Nov/2026:00:32:22 +0100",
+          "stream_start": "30/Oct/2026:12:46:04 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-sunny-en-pre",
+          "title": "PHARRELL WILLIAMS - Come Get It Bae ||  || S || 7d40bfbc-5902-408b-8744-e3a19bd934ca",
+          "metadata_updated": "01/Nov/2026:00:32:22 +0100",
+          "stream_start": "30/Oct/2026:12:46:04 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-tictoc-en-mp3",
+          "title": "Now Playing info goes here",
+          "metadata_updated": "30/Oct/2026:12:46:04 +0100",
+          "stream_start": "30/Oct/2026:12:46:04 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-tictoc-en-pre",
+          "title": "Now Playing info goes here",
+          "metadata_updated": "30/Oct/2026:12:46:04 +0100",
+          "stream_start": "30/Oct/2026:12:46:04 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-zen-en-mp3",
+          "title": "PURE DAY ACADEMY - Zen Meditation ||  || S || 21ef513e-7d8f-44a3-b260-656b91c89836",
+          "metadata_updated": "01/Nov/2026:00:28:45 +0100",
+          "stream_start": "30/Oct/2026:12:46:04 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmix-zen-en-pre",
+          "title": "PURE DAY ACADEMY - Zen Meditation ||  || S || 21ef513e-7d8f-44a3-b260-656b91c89836",
+          "metadata_updated": "01/Nov/2026:00:28:45 +0100",
+          "stream_start": "30/Oct/2026:12:46:04 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmixpro-best-of-pre",
+          "title": "Hotmix Instore - Best Of",
+          "metadata_updated": "30/Oct/2026:12:46:04 +0100",
+          "stream_start": "30/Oct/2026:12:46:04 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmixpro-cocktail-and-dinner-pre",
+          "title": "Hotmix Instore - Cocktail And Dinner",
+          "metadata_updated": "30/Oct/2026:12:46:04 +0100",
+          "stream_start": "30/Oct/2026:12:46:04 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmixpro-cool-and-calm-pre",
+          "title": "Hotmix Instore - Cool And Calm",
+          "metadata_updated": "30/Oct/2026:12:46:04 +0100",
+          "stream_start": "30/Oct/2026:12:46:04 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmixpro-cozy-coffee-shop-pre",
+          "title": "Hotmix Instore - Cozzy Coffee Shop",
+          "metadata_updated": "30/Oct/2026:12:46:04 +0100",
+          "stream_start": "30/Oct/2026:12:46:04 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmixpro-demo-miele-pre",
+          "title": "Now Playing info goes here",
+          "metadata_updated": "30/Oct/2026:12:46:04 +0100",
+          "stream_start": "30/Oct/2026:12:46:04 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmixpro-gentle-luxury-pre",
+          "title": "Hotmix Instore - Gentle Luxury",
+          "metadata_updated": "30/Oct/2026:12:46:04 +0100",
+          "stream_start": "30/Oct/2026:12:46:04 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmixpro-just-lounge-pre",
+          "title": "Hotmix Instore - Just Lounge",
+          "metadata_updated": "30/Oct/2026:12:46:04 +0100",
+          "stream_start": "30/Oct/2026:12:46:04 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmixpro-on-the-rocks-pre",
+          "title": "Hotmix Instore - On the Rocks",
+          "metadata_updated": "31/Oct/2026:19:07:35 +0100",
+          "stream_start": "31/Oct/2026:19:07:35 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmixpro-seasons-mp3",
+          "title": "Hotmix Instore - Season",
+          "metadata_updated": "30/Oct/2026:12:46:04 +0100",
+          "stream_start": "30/Oct/2026:12:46:04 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmixpro-seasons-pre",
+          "title": "Hotmix Instore - Season",
+          "metadata_updated": "30/Oct/2026:12:46:04 +0100",
+          "stream_start": "30/Oct/2026:12:46:04 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmixpro-shopping-vibes-pre",
+          "title": "Hotmix Instore - Shopping Vibes",
+          "metadata_updated": "30/Oct/2026:12:46:04 +0100",
+          "stream_start": "30/Oct/2026:12:46:04 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmixpro-spa-garden-pre",
+          "title": "Hotmix Instore - Spa Garden",
+          "metadata_updated": "30/Oct/2026:12:46:04 +0100",
+          "stream_start": "30/Oct/2026:12:46:04 +0100"
+        },
+        {
+          "listenurl": "http://streaming.hotmixradio.com:8080/hotmixpro-workout-pre",
+          "title": "Hotmix Instore - Workout",
+          "metadata_updated": "30/Oct/2026:12:46:04 +0100",
+          "stream_start": "30/Oct/2026:12:46:04 +0100"
+        }
+      ],
+      "title": "USHER - Caught Up || 6347 || S || d82e57b9-078b-4acf-b04b-0bb8e2ce610e"
+    }
+  ],
+  "audio_file": "exp-hotmix-20261031T233306Z.mp3"
+}

@@ -1,0 +1,97 @@
+{
+  "stream": "https://ice2.somafm.com/groovesalad-128-mp3",
+  "platform_kind": "somafm",
+  "platform": "https://somafm.com/songs/groovesalad.json",
+  "started_epoch": 1793494390.973,
+  "started_iso": "2026-11-01T00:53:10.972930+00:00",
+  "captured_seconds": 0.01,
+  "bytes": 0,
+  "headers": {},
+  "inband_titles": [],
+  "platform_changes": [
+    {
+      "epoch": 1793494390.635,
+      "title": "Zero Cult - Monolife",
+      "clean": "zero cult - monolife",
+      "exact_start": 1793494118,
+      "listenurl": ""
+    }
+  ],
+  "matched_pairs": [],
+  "platform_polls": [
+    {
+      "epoch": 1793494390.635,
+      "entries": [
+        {
+          "title": "Zero Cult - Monolife",
+          "exact_start": 1793494118
+        },
+        {
+          "title": "Steve Cobby - Jenkem",
+          "exact_start": 1793493820
+        },
+        {
+          "title": "Thomas Lemmer - I Like It",
+          "exact_start": 1793493491
+        },
+        {
+          "title": "Sine - Between Seasons",
+          "exact_start": 1793493170
+        },
+        {
+          "title": "Gold Lounge - Birds",
+          "exact_start": 1793492857
+        },
+        {
+          "title": "Pulsate - Reunion VIP",
+          "exact_start": 1793492531
+        },
+        {
+          "title": "Klangstein - Nightflight",
+          "exact_start": 1793492149
+        },
+        {
+          "title": "Potlatch - Wonder",
+          "exact_start": 1793491835
+        },
+        {
+          "title": "Jens Buchert - Indiaka",
+          "exact_start": 1793491563
+        },
+        {
+          "title": "State Azure - Immaculate Sky",
+          "exact_start": 1793491339
+        },
+        {
+          "title": "Smooth Genestar - Downtempo Gangstas and Time Thieves",
+          "exact_start": 1793490880
+        },
+        {
+          "title": "Alex Cortiz - Do Birds Smoke Pot",
+          "exact_start": 1793490546
+        },
+        {
+          "title": "Baby Mammoth - Spike's Lament",
+          "exact_start": 1793490065
+        },
+        {
+          "title": "SINE - Caught In Time",
+          "exact_start": 1793489814
+        },
+        {
+          "title": "Marc Minot - Sensual but Lethal",
+          "exact_start": 1793489603
+        },
+        {
+          "title": "Nacho Sotomayor - In Music",
+          "exact_start": 1793489308
+        },
+        {
+          "title": "Love Spirals Downwards - Cosmos",
+          "exact_start": 1793488925
+        }
+      ]
+    }
+  ],
+  "audio_file": "listen-somafm-20261101T005310Z.mp3"
+}

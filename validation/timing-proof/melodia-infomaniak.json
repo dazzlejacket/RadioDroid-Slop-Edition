@@ -1,0 +1,175 @@
+{
+  "melodia_feed": {
+    "url": "https://api.instant.audio/data/playlist/11/melodia",
+    "at": 1793491160.5360518,
+    "status": 200,
+    "type": "application/json",
+    "icy_metaint": "",
+    "icy_name": "",
+    "server": "cloudflare",
+    "body": "{\"success\":true,\"result\":[{\"track_artist\":\"Pedro \\\"Periquin\\\" Castro\",\"track_title\":\"Nuestro Juramento (instrumental piano version)\",\"track_image\":\"\",\"track_played\":1793491045},{\"track_artist\":\"Franck Pourcel\",\"track_title\":\"Copacabana - Alternate Mix\",\"track_image\":\"\",\"track_played\":1793490845},{\"track_artist\":\"Crystal Blu\",\"track_title\":\"Love of Hosea\",\"track_image\":\"\",\"track_played\":1793490363},{\"track_artist\":\"Luis Conny\",\"track_title\":\"El Amor \\/ Niña \\/ o Me Quieres o Me Dejas \\/ Cuidado Amor \\/ Un Canto a Galicia - Popurri de Julio Iglesias\",\"track_image\":\"\",\"track_played\":1793490273},{\"track_artist\":\"Jaime Llano González\",\"track_title\":\"Uno\",\"track_image\":\"\",\"track_played\":1793489942},{\"track_artist\":\"Sax Top Band\",\"track_title\":\"Gavilan O Paloma\",\"track_image\":\"\",\"track_played\":1793489701},{\"track_artist\":\"Black & White Orchestra\",\"track_title\":\"Sabor Latino\",\"track_image\":\"\",\"track_played\":1793489561},{\"track_artist\":\"HUGO CASTELLANOS\",\"track_title\":\"- Saxo Salsero - Talento de TV\",\"track_image\":\"\",\"track_played\":1793489260},{\"track_artist\":\"Richard Clayderman\",\"track_title\":\"Ping pong sous les arbres\",\"track_image\":\"https:\\/\\/coverart.instant.audio\\/images\\/releases\\/c7\\/605a14ee552ae2934e0d8e9ce68f19f001020f.jpg\",\"track_played\":1793489079},{\"track_artist\":\"Bebu Silvetti\",\"track_title\":\"Lluvia de Primavera\",\"track_image\":\"https:\\/\\/coverart.instant.audio\\/images\\/releases\\/cb\\/faa3dd06b4469fd2c763b7af22a818328c0046.jpg\",\"track_played\":1793489059}]}"
+  },
+  "melodia_feed_parsed": {
+    "success": true,
+    "result": [
+      {
+        "track_artist": "Pedro \"Periquin\" Castro",
+        "track_title": "Nuestro Juramento (instrumental piano version)",
+        "track_image": "",
+        "track_played": 1793491045
+      },
+      {
+        "track_artist": "Franck Pourcel",
+        "track_title": "Copacabana - Alternate Mix",
+        "track_image": "",
+        "track_played": 1793490845
+      },
+      {
+        "track_artist": "Crystal Blu",
+        "track_title": "Love of Hosea",
+        "track_image": "",
+        "track_played": 1793490363
+      },
+      {
+        "track_artist": "Luis Conny",
+        "track_title": "El Amor / Niña / o Me Quieres o Me Dejas / Cuidado Amor / Un Canto a Galicia - Popurri de Julio Iglesias",
+        "track_image": "",
+        "track_played": 1793490273
+      },
+      {
+        "track_artist": "Jaime Llano González",
+        "track_title": "Uno",
+        "track_image": "",
+        "track_played": 1793489942
+      },
+      {
+        "track_artist": "Sax Top Band",
+        "track_title": "Gavilan O Paloma",
+        "track_image": "",
+        "track_played": 1793489701
+      },
+      {
+        "track_artist": "Black & White Orchestra",
+        "track_title": "Sabor Latino",
+        "track_image": "",
+        "track_played": 1793489561
+      },
+      {
+        "track_artist": "HUGO CASTELLANOS",
+        "track_title": "- Saxo Salsero - Talento de TV",
+        "track_image": "",
+        "track_played": 1793489260
+      },
+      {
+        "track_artist": "Richard Clayderman",
+        "track_title": "Ping pong sous les arbres",
+        "track_image": "https://coverart.instant.audio/images/releases/c7/605a14ee552ae2934e0d8e9ce68f19f001020f.jpg",
+        "track_played": 1793489079
+      },
+      {
+        "track_artist": "Bebu Silvetti",
+        "track_title": "Lluvia de Primavera",
+        "track_image": "https://coverart.instant.audio/images/releases/cb/faa3dd06b4469fd2c763b7af22a818328c0046.jpg",
+        "track_played": 1793489059
+      }
+    ]
+  },
+  "melodia_master": {
+    "url": "https://r90.letio.com/io/?gs=7000&type=master.m3u8",
+    "at": 1793491160.6690538,
+    "status": 200,
+    "type": "application/x-mpegurl",
+    "icy_metaint": "",
+    "icy_name": "",
+    "server": "openresty",
+    "body": "#EXTM3U\r\n#EXT-X-STREAM-INF:PROGRAM-ID=1,BANDWIDTH=146000\r\nhttps://r50.letio.com/io/?gs=7000&idCDN=50&try=0&type=segments.m3u8\r\n#EXT-X-STREAM-INF:PROGRAM-ID=1,BANDWIDTH=146000\r\nhttps://r60.letio.com/io/?gs=7000&idCDN=60&try=0&type=segments.m3u8\r\n#EXT-X-STREAM-INF:PROGRAM-ID=1,BANDWIDTH=146000\r\nhttps://r90.letio.com/io/?gs=7000&idCDN=90&try=0&type=segments.m3u8\r\n#EXT-X-STREAM-INF:PROGRAM-ID=1,BANDWIDTH=146000\r\nhttps://r50.letio.com/io/?gs=7000&idCDN=50&try=1&type=segments.m3u8\r\n#EXT-X-STREAM-INF:PROGRAM-ID=1,BANDWIDTH=146000\r\nhttps://r60.letio.com/io/?gs=7000&idCDN=60&try=1&type=segments.m3u8\r\n#EXT-X-STREAM-INF:PROGRAM-ID=1,BANDWIDTH=146000\r\nhttps://r90.letio.com/io/?gs=7000&idCDN=90&try=1&type=segments.m3u8\r\n#EXT-X-STREAM-INF:PROGRAM-ID=1,BANDWIDTH=146000\r\nhttps://r50.letio.com/io/?gs=7000&idCDN=50&try=2&type=segments.m3u8\r\n#EXT-X-STREAM-INF:PROGRAM-ID=1,BANDWIDTH=146000\r\nhttps://r60.letio.com/io/?gs=7000&idCDN=60&try=2&type=segments.m3u8\r\n#EXT-X-STREAM-INF:PROGRAM-ID=1,BANDWIDTH=146000\r\nhttps://r90.letio.com/io/?gs=7000&idCDN=90&try=2&type=segments.m3u8\r\n#EXT-X-STREAM-INF:PROGRAM-ID=1,BANDWIDTH=146000\r\nhttps://r50.letio.com/io/?gs=7000&idCDN=50&try=3&type=segments.m3u8\r\n#EXT-X-STREAM-INF:PROGRAM-ID=1,BANDWIDTH=146000\r\nhttps://r60.letio.com/io/?gs=7000&idCDN=60&try=3&type=segments.m3u8\r\n#EXT-X-STREAM-INF:PROGRAM-ID=1,BANDWIDTH=146000\r\nhttps://r90.letio.com/io/?gs=7000&idCDN=90&try=3&type=segments.m3u8\r\n#EXT-X-STREAM-INF:PROGRAM-ID=1,BANDWIDTH=146000\r\nhttps://r50.letio.com/io/?gs=7000&idCDN=50&try=4&type=segments.m3u8\r\n#EXT-X-STREAM-INF:PROGRAM-ID=1,BANDWIDTH=146000\r\nhttps://r60.letio.com/io/?gs=7000&idCDN=60&try=4&type=segments.m3u8\r\n#EXT-X-STREAM-INF:PROGRAM-ID=1,BANDWIDTH=146000\r\nhttps://r90.letio.com/io/?gs=7000&idCDN=90&try=4&type=segments.m3u8\r\n"
+  },
+  "melodia_media": {
+    "url": "https://r50.letio.com/io/?gs=7000&idCDN=50&try=0&type=segments.m3u8",
+    "at": 1793491160.8593612,
+    "status": 200,
+    "type": "application/x-mpegurl",
+    "icy_metaint": "",
+    "icy_name": "",
+    "server": "openresty",
+    "body": "#EXTM3U\r\n#EXT-X-VERSION:3\r\n#EXT-X-TARGETDURATION:11\r\n#EXT-X-MEDIA-SEQUENCE:876327\r\n#EXTINF:10,032,\r\nhttps://c50.letio.com/cdn/?gs=7000&elp=20261031184726&s1=60&s2=0&pm=live&type=.ts\r\n#EXTINF:9,985,\r\nhttps://c50.letio.com/cdn/?gs=7000&elp=20261031184736&s1=60&s2=0&pm=live&type=.ts\r\n#EXTINF:9,985,\r\nhttps://c50.letio.com/cdn/?gs=7000&elp=20261031184746&s1=60&s2=0&pm=live&type=.ts\r\n#EXTINF:10,032,\r\nhttps://c50.letio.com/cdn/?gs=7000&elp=20261031184756&s1=60&s2=0&pm=live&type=.ts\r\n"
+  },
+  "melodia_proxy_headers": {
+    "url": "https://c60.letio.com/ShoutcastProxy.ashx?ids=7000",
+    "at": 1793491160.960796,
+    "status": 200,
+    "type": "audio/aacp",
+    "icy_metaint": "",
+    "icy_name": "This is my server name",
+    "server": "Microsoft-IIS/10.0"
+  },
+  "melodia_proxy_titles": {
+    "headers": {
+      "cache-control": "no-cache, no-store",
+      "pragma": "no-cache",
+      "content-type": "audio/aacp",
+      "server": "Microsoft-IIS/10.0",
+      "x-accel-buffering": "no",
+      "content-disposition": "inline; filename=\"stream-7000.aac\"",
+      "icy-br": "24",
+      "icy-genre": "Rock",
+      "icy-name": "This is my server name",
+      "icy-notice1": "<BR>This stream requires <a href=\"http://www.winamp.com/\">Winamp</a><BR>",
+      "icy-notice2": "SHOUTcast Distributed Network Audio Server/win32 v1.9.8<BR>",
+      "icy-pub": "0",
+      "icy-url": "http://www.oddsock.org",
+      "x-aspnet-version": "4.0.30319",
+      "x-powered-by": "ASP.NET",
+      "access-control-allow-origin": "*",
+      "access-control-allow-credentials": "false",
+      "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+      "access-control-allow-headers": "Range, Content-Type, Authorization",
+      "allowkeepalive": "true",
+      "date": "Sun, 01 Nov 2026 00:00:40 GMT",
+      "connection": "close"
+    },
+    "titles": []
+  },
+  "infomaniak": [
+    {
+      "url": "https://metadata.infomaniak.com/api/radio/1/metadata",
+      "at": 1793491392.3053875,
+      "status": 200,
+      "type": "application/json",
+      "icy_metaint": "",
+      "icy_name": "",
+      "server": "",
+      "body": "{\"status\":\"success\",\"data\":[{\"duration\":198,\"date\":1793453995,\"microtime\":1793453995.626784,\"title\":\"TEDDY SWIMS - MR KNOW IT ALL\",\"cover\":null},{\"duration\":242,\"date\":1793454194,\"microtime\":1793454194.218419,\"title\":\"CEE LO GREEN - F**K YOU\",\"cover\":null},{\"duration\":163,\"date\":1793454437,\"microtime\":1793454437.158358,\"title\":\"STRESS & ZIAN - HOW TO HEAL\",\"cover\":null},{\"duration\":170,\"date\":1793454600,\"microtime\":1793454600.979107,\"title\":\"KAVINSKY & ANGELE & PHOENIX - NIGHTCALL\",\"cover\":null},{\"duration\":205,\"date\":1793454771,\"microtime\":1793454771.604437,\"title\":\"KATSEYE - GABRIELA\",\"cover\":null},{\"duration\":246,\"date\":1793454976,\"microtime\":1793454976.980025,\"title\":\"COLDPLAY - EVERY TEARDROP IS A WATERFALL\",\"cover\":null},{\"duration\":220,\"date\":1793455223,\"microtime\":1793455223.527624,\"title\":\"OFENBACH & STARSAILOR - FOUR TO THE FLOOR\",\"cover\":null},{\"duration\":162,\"date\":1793455443,\"microtime\":1793455443.688463,\"title\":\"LUIS FONSI & DEMI LOVATO - ECHAME LA CULPA\",\"cover\":null},{\"duration\":166,\"date\":1793455606,\"microtime\":1793455606.311077,\"title\":\"ALEX WARREN - PASSENGER\",\"cover\":null},{\"duration\":201,\"date\":1793455772,\"microtime\":1793455772.941653,\"title\":\"IMANY - DON'T BE SO SHY (Filatov & Karas Remix)\",\"cover\":null},{\"duration\":234,\"date\":1793455974,\"microtime\":1793455974.320498,\"title\":\"TAYLOR SWIFT - OPALITE\",\"cover\":null},{\"duration\":190,\"date\":1793456208,\"microtime\":1793456208.870798,\"title\":\"FLO RIDA - RIGHT ROUND\",\"cover\":null},{\"duration\":169,\"date\":1793456399,\"microtime\":1793456399.465533,\"title\":\"SIENNA SPIRO - GREAT EXPECTATION\",\"cover\":null},{\"duration\":224,\"date\":1793456568,\"microtime\":1793456568.881945,\"title\":\"LOST FREQUENCIES feat. JANIECK DEVY - REALITY\",\"cover\":null},{\"duration\":189,\"date\":1793456793,\"microtime\":1793456793.060335,\"title\":\"NA\\u00cfKA - ONE TRACK MIND\",\"cover\":null},{\"duration\":214,\"date\":1793456982,\"microtime\":1793456982.437928,\"title\":\"DERMOT KENNEDY - KISS ME\",\"cover\":null},{\"duration\":197,\"date\":1793457197,\"microtime\":1793457197.010539,\"title\":\"TOVE LO & STROMAE - DES FLEURS\",\"cover\":null},{\"duration\":369,\"date\":1793457394,\"microtime\":1793457394.392588,\"title\":\"JANET JACKSON - ALL FOR YOU\",\"cover\":null},{\"duration\":208,\"date\":1793457763,\"microtime\":1793457763.587543,\"title\":\"KYGO & KHALID & GRYFFIN - SAVE MY LOVE\",\"cover\":null},{\"duration\":218,\"date\":1793457971,\"microtime\":1793457971.762556,\"title\":\"JUSTIN NOZUKA - HEARTLESS\",\"cover\":null},{\"duration\":199,\"date\":1793458190,\"microtime\":1793458190.328632,\"title\":\"RAYE - WHERE IS MY HUSBAND ?\",\"cover\":null},{\"duration\":252,\"date\":1793458390,\"microtime\":1793458390.121599,\"title\":\"ONE REPUBLIC - COUNTING STARS\",\"cover\":null},{\"duration\":192,\"date\":1793458642,\"microtime\":1793458642.236443,\"title\":\"STRESS & LINDA ELYS - YOU\",\"cover\":null},{\"duration\":158,\"date\":1793458834,\"microtime\":1793458834.435047,\"title\":\"KATSEYE - ANIMAL\",\"cover\":null},{\"duration\":214,\"date\":1793458993,\"microtime\":1793458993.062108,\"title\":\"DAVID GUETTA - LOVE, DON'T LET ME GO\",\"cover\":null},{\"duration\":194,\"date\":1793459207,\"microtime\":1793459207.626086,\"title\":\"ARIANA GRANDE - HATE THAT I MADE YOU LOVE ME\",\"cover\":null},{\"duration\":306,\"date\":1793459402,\"microtime\":1793459402.212316,\"title\":\"MAROON 5 - DON'T WANNA KNOW\",\"cover\":null},{\"duration\":181,\"date\":1793459709,\"microtime\":1793459709.072492,\"title\":\"BEBE REXHA - NEW RELIGION\",\"cover\":null},{\"duration\":196,\"date\":1793459890,\"microtime\":1793459890.476374,\"title\":\"ROSALIA & RAUW ALEJANDRO - BESO\",\"cover\":null},{\"duration\":213,\"date\":1793460087,\"microtime\":1793460087.456355,\"title\":\"SOMBR - MY BODY ISN'T READY\",\"cover\":null},{\"duration\":270,\"date\":1793460300,\"microtime\":1793460300.817926,\"title\":\"KELLY CLARKSON - WHAT DOESN'T KILL YOU (STRONGER)\",\"cover\":null},{\"duration\":163,\"date\":1793460571,\"microtime\":1793460571.704118,\"title\":\"BRUNO MARS - ON MY SOUL\",\"cover\":null},{\"duration\":170,\"date\":1793460735,\"microtime\":1793460735.528724,\"title\":\"SIA - GIMME LOVE\",\"cover\":null},{\"duration\":182,\"date\":1793460906,\"microtime\":1793460906.145112,\"title\":\"MARTIN GARRIX & ED SHEERAN - REPEAT IT\",\"cover\":null},{\"duration\":307,\"date\":1793461089,\"microtime\":1793461089.144075,\"title\":\"LILY ALLEN - SMILE\",\"cover\":null},{\"duration\":114,\"date\":1793461396,\"microtime\":1793461396.796651,\"title\":\"DJ GOJA & JASON DERULO & MELODY - MI CHICO\",\"cover\":null},{\"duration\":140,\"date\":1793461511,\"microtime\":1793461511.472918,\"title\":\"MANESKIN - SUPERMODEL\",\"cover\":null},{\"duration\":146,\"date\":1793461651,\"microtime\":1793461651.724667,\"title\":\"ALEX WARREN - FEVER DREAM\",\"cover\":null},{\"duration\":194,\"date\":1793461798,\"microtime\":1793461798.366833,\"title\":\"BOB SINCLAR - SOUND OF FREEDOM\",\"cover\":null},{\"duration\":423,\"date\":1793461992,\"microtime\":1793461992.960443,\"title\":\"BASTIAN BAKER - STORIES UNTOLD\",\"cover\":null},{\"duration\":190,\"date\":1793462416,\"microtime\":1793462416.900903,\"title\":\"TEDDY SWIMS - MR KNOW IT ALL\",\"cover\":null},{\"duration\":168,\"date\":1793462607,\"microtime\":1793462607.497463,\"title\":\"KYGO & ZAK ABEL & NILE - FOR LIFE\",\"cover\":null},{\"duration\":205,\"date\":1793462775,\"microtime\":1793462775.72347,\"title\":\"BRUNO MARS - I JUST MIGHT\",\"cover\":null},{\"duration\":229,\"date\":1793462981,\"microtime\":1793462981.097627,\"title\":\"KEANE - EVERYBODY'S CHANGING\",\"cover\":null},{\"duration\":209,\"date\":1793463210,\"microtime\":1793463210.449967,\"title\":\"OLIVIA RODRIGO - DROP DEAD\",\"cover\":null},{\"duration\":175,\"date\":1793463419,\"microtime\":1793463419.82661,\"title\":\"KATO - TURN THE LIGHTS OFF\",\"cover\":null},{\"duration\":139,\"date\":1793463595,\"microtime\":1793463595.634971,\"title\":\"ADELA - AIN'T IN LA\",\"cover\":null},{\"duration\":245,\"date\":1793463735,\"microtime\":1793463735.479025,\"title\":\"CHAPPELL ROAN - GOOD LUCK, BABE !\",\"cover\":null},{\"duration\":214,\"date\":1793463980,\"microtime\":1793463980.818779,\"title\":\"OFENBACH & STARSAILOR - FOUR TO THE FLOOR\",\"cover\":null},{\"duration\":194,\"date\":1793464195,\"microtime\":1793464195.780572,\"title\":\"ZARA LARSSON - LUSH LIFE\",\"cover\":null},{\"duration\":171,\"date\":1793464390,\"microtime\":1793464390.37195,\"title\":\"TEMPER CITY - SELF AWARE\",\"cover\":null},{\"duration\":349,\"date\":1793464562,\"microtime\":1793464562.175025,\"title\":\"NELLY FURTADO & TIMBALAND - PROMISCUOUS\",\"cover\":null},{\"duration\":162,\"date\":1793464911,\"microtime\":1793464911.802284,\"title\":\"ALEX WARREN - PASSENGER\",\"cover\":null},{\"duration\":178,\"date\":1793465074,\"microtime\":1793465074.417939,\"title\":\"AVA MAX - SWEET BUT PSYCHO\",\"cover\":null},{\"duration\":229,\"date\":1793465253,\"microtime\":1793465253.020566,\"title\":\"SHAKIRA - DA\\u00cf DA\\u00cf\",\"cover\":null},{\"duration\":145,\"date\":1793465482,\"microtime\":1793465482.382029,\"title\":\"IMAGINE DRAGONS - WRECKED\",\"cover\":null},{\"duration\":387,\"date\":1793465627,\"microtime\":1793465627.822857,\"title\":\"BEN BREDER - FEEL ME NOW\",\"cover\":null},{\"duration\":188,\"date\":1793466015,\"microtime\":1793466015.418194,\"title\":\"TOVE LO & STROMAE - DES FLEURS\",\"cover\":null},{\"duration\":196,\"date\":1793466203,\"microtime\":1793466203.617152,\"title\":\"JUSTIN TIMBERLAKE - MIRRORS\",\"cover\":null},{\"duration\":167,\"date\":1793466399,\"microtime\":1793466399.796822,\"title\":\"STRESS & ZIAN - HOW TO HEAL\",\"cover\":null},{\"duration\":333,\"date\":1793466567,\"microtime\":1793466567.619605,\"title\":\"SEPTEMBER - CRY FOR YOU\",\"cover\":null},{\"duration\":185,\"date\":1793466900,\"microtime\":1793466900.844672,\"title\":\"ED SHEERAN - CAMERA\",\"cover\":null},{\"duration\":208,\"date\":1793467086,\"microtime\":1793467086.242505,\"title\":\"NAUGHTY BOY & SAM SMITH - LA LA LA\",\"cover\":null},{\"duration\":139,\"date\":1793467294,\"microtime\":1793467294.412429,\"title\":\"FREYA SKYE - SILENT TREATMENT\",\"cover\":null},{\"duration\":192,\"date\":1793467434,\"microtime\":1793467434.259389,\"title\":\"BENSON BOONE - SLOW IT DOWN\",\"cover\":null},{\"duration\":231,\"date\":1793467626,\"microtime\":1793467626.447308,\"title\":\"FARRUKO & GREEICY & STEVE AOKI - YAPAQUE\",\"cover\":null},{\"duration\":221,\"date\":1793467858,\"microtime\":1793467858.190493,\"title\":\"KYGO - HIGHER LOVE\",\"cover\":null},{\"duration\":150,\"date\":1793468079,\"microtime\":1793468079.543696,\"title\":\"KATSEYE - ANIMAL\",\"cover\":null},{\"duration\":391,\"date\":1793468230,\"microtime\":1793468230.184727,\"title\":\"CHARLIE PUTH - HOW LONG\",\"cover\":null},{\"duration\":197,\"date\":1793468622,\"microtime\":1793468622.171705,\"title\":\"ARIANA GRANDE - HATE THAT I MADE YOU LOVE ME\",\"cover\":null},{\"duration\":205,\"date\":1793468819,\"microtime\":1793468819.56338,\"title\":\"TEDDY SWIMS - THE DOOR\",\"cover\":null},{\"duration\":170,\"date\":1793469024,\"microtime\":1793469024.940114,\"title\":\"ANOTR & 54 ULTRA - TALK TO YOU\",\"cover\":null},{\"duration\":245,\"date\":1793469195,\"microtime\":1793469195.558275,\"title\":\"MARIO - LET ME LOVE YOU\",\"cover\":null},{\"duration\":294,\"date\":1793469440,\"microtime\":1793469440.896937,\"title\":\"CHARLOTTE CARDIN - MEMORIES\",\"cover\":null},{\"duration\":195,\"date\":1793469735,\"microtime\":1793469735.761171,\"title\":\"NICKY JAM - HASTA EL AMANECER\",\"cover\":null},{\"duration\":222,\"date\":1793469931,\"microtime\":1793469931.55748,\"title\":\"LADY GAGA - ABRACADABRA\",\"cover\":null},{\"duration\":288,\"date\":1793470154,\"microtime\":1793470154.108255,\"title\":\"DEORRO & CHRIS BROWN - Five More Hours\",\"cover\":null},{\"duration\":185,\"date\":1793470442,\"microtime\":1793470442.198694,\"title\":\"LOCO ESCRITO - PENSATITI\",\"cover\":null},{\"duration\":483,\"date\":1793470627,\"microtime\":1793470627.593696,\"title\":\"DADDY YANKEE - BZRP MUSIC SESSIONS Vol. 066\",\"cover\":null},{\"duration\":178,\"date\":1793471111,\"microtime\":1793471111.487195,\"title\":\"ALICE DEEJAY - BETTER OFF ALONE\",\"cover\":null},{\"duration\":167,\"date\":1793471290,\"microtime\":1793471290.089797,\"title\":\"MAJOR LAZER & DJ SNAKE - LEAN ON\",\"cover\":null},{\"duration\":157,\"date\":1793471457,\"microtime\":1793471457.109081,\"title\":\"DAVID GUETTA & BONNIE TYLER - TOGETHER\",\"cover\":null},{\"duration\":350,\"date\":1793471614,\"microtime\":1793471614.145453,\"title\":\"SHAKIRA - RABIOSA\",\"cover\":null},{\"duration\":193,\"date\":1793471964,\"microtime\":1793471964.966511,\"title\":\"MARTIN GARRIX & ED SHEERAN - REPEAT IT\",\"cover\":null},{\"duration\":577,\"date\":1793472158,\"microtime\":1793472158.347021,\"title\":\"RIHANNA - BITCH BETTER HAVE MY MONEY\",\"cover\":null},{\"duration\":177,\"date\":1793472735,\"microtime\":1793472735.719596,\"title\":\"TAYLOR SWIFT - THE FATE OF OPHELIA (REMIX)\",\"cover\":null},{\"duration\":210,\"date\":1793472913,\"microtime\":1793472913.131731,\"title\":\"DON OMAR - DANZA KUDURO\",\"cover\":null},{\"duration\":498,\"date\":1793473123,\"microtime\":1793473123.696174,\"title\":\"HUNTR\\/X - GOLDEN\",\"cover\":null},{\"duration\":190,\"date\":1793473622,\"microtime\":1793473622.341217,\"title\":\"BEYONCE - SINGLE LADIES\",\"cover\":null},{\"duration\":220,\"date\":1793473812,\"microtime\":1793473812.93755,\"title\":\"OFENBACH & STARSAILOR - FOUR TO THE FLOOR\",\"cover\":null},{\"duration\":490,\"date\":1793474033,\"microtime\":1793474033.094655,\"title\":\"MICHAEL JACKSON - THRILLER (Steve Aoki Midnight Hour Remix)\",\"cover\":null},{\"duration\":134,\"date\":1793474523,\"microtime\":1793474523.779197,\"title\":\"DJ GOJA & JASON DERULO & MELODY - MI CHICO\",\"cover\":null},{\"duration\":194,\"date\":1793474658,\"microtime\":1793474658.435121,\"title\":\"ALEXANDRA STAN - MR.SAXOBEAT\",\"cover\":null},{\"duration\":182,\"date\":1793474853,\"microtime\":1793474853.024188,\"title\":\"BAD BUNNY - NUEVAYoL\",\"cover\":null},{\"duration\":454,\"date\":1793475035,\"microtime\":1793475035.635171,\"title\":\"KYGO & KHALID & GRYFFIN - SAVE MY LOVE\",\"cover\":null},{\"duration\":191,\"date\":1793475490,\"microtime\":1793475490.340525,\"title\":\"KAROL G - SI ANTES TE HUBIERA CONOCIDO\",\"cover\":null},{\"duration\":148,\"date\":1793475682,\"microtime\":1793475682.134272,\"title\":\"HUGEL & ULTRA NATE - MOVIN' TO THE SUN\",\"cover\":null},{\"duration\":451,\"date\":1793475830,\"microtime\":1793475830.385386,\"title\":\"NICKY JAM & J BALVIN - X (EQUIS)\",\"cover\":null},{\"duration\":197,\"date\":1793476282,\"microtime\":1793476282.295487,\"title\":\"BOB SINCLAR - ROCK THIS PARTY\",\"cover\":null},{\"duration\":0,\"date\":1793476479,\"microtime\":1793476479.668396,\"title\":\"KLAAN - CAFE CON RON\",\"cover\":null}]}"
+    },
+    {
+      "url": "https://metadata.infomaniak.com/",
+      "at": 1793491393.1989346,
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "url": "https://metadata.infomaniak.com/api/",
+      "at": 1793491393.8806753,
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "url": "https://metadata.infomaniak.com/api/radio/",
+      "at": 1793491394.5624163,
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "url": "https://metadata.infomaniak.com/api/stations",
+      "at": 1793491395.2312913,
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "url": "https://radio.infomaniak.com/api/stations",
+      "at": 1793491395.9014218,
+      "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>"
+    },
+    {
+      "url": "https://api.infomaniak.com/radio/1/metadata",
+      "at": 1793491396.0043228,
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    }
+  ]
+}

@@ -37,7 +37,12 @@ final class IcecastStatusParser {
             if (proxyCandidates != 1) return null;
             match = proxyCandidate;
         }
+        long stamp = DiscoveryParsers.timestamp(match.optString("metadata_updated"));
+        // The platform says when the song started. The song may be longer than
+        // the age a record may have, so the record of the current song stays
+        // usable for the length of a long song.
+        long deadline = stamp > 0 ? stamp + DiscoveryTrack.CURRENT_SONG_LEASE_MS : 0;
         return new DiscoveryTrack(DiscoveryParsers.text(match, "artist"), DiscoveryParsers.text(match, "title"),
-                DiscoveryParsers.timestamp(match.optString("metadata_updated")), requiresAudio);
+                stamp, requiresAudio, deadline);
     }
 }

@@ -1,0 +1,828 @@
+{
+  "station": "Recovery Unavailable",
+  "seconds": 1200,
+  "started": 1793498339.5444062,
+  "timeline": [
+    {
+      "at": 1793498339.686,
+      "at_clock": "21:58:59",
+      "session": [
+        "metadata: size=8, description=Ex Nihilo, Lokan, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 21:58:44.740 I/PLAY    (13060): DIAG what=metadata album=Recovery Unavailable artist=Lokan confidence=medium event=- freshness=verified mapping=id:test-recovery-unavailable proof=none raw_artist= raw_title=Lokan - Ex Nihilo rule=artist_track_separator source=stream title=Ex Nihilo",
+        "10-31 21:58:44.757 I/PLAY    (13060): The stream named a song. corroborated=0 title=Ex Nihilo",
+        "10-31 21:58:45.996 I/PLAY    (13060): DIAG what=metadata album=Recovery Unavailable artist=Lokan confidence=medium event=- freshness=verified mapping=id:test-recovery-unavailable proof=none raw_artist= raw_title=Lokan - Ex Nihilo rule=artist_track_separator source=stream title=Ex Nihilo"
+      ]
+    },
+    {
+      "at": 1793498355.021,
+      "at_clock": "21:59:15",
+      "session": [
+        "metadata: size=8, description=Ex Nihilo, Lokan, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 21:58:59.947 I/PLAY    (13060): METADATA_DISCOVERY result=matched-recent",
+        "10-31 21:58:59.970 I/PLAY    (13060): DIAG what=metadata album=Recovery Unavailable artist=Lokan confidence=high event=1793498272000 freshness=verified mapping=unmapped proof=native_tag raw_artist=Lokan raw_title=Ex Nihilo rule=explicit_artist source=discovery title=Ex Nihilo",
+        "10-31 21:59:06.023 I/PLAY    (13060): DIAG what=metadata album=Recovery Unavailable artist=Lokan confidence=medium event=- freshness=verified mapping=id:test-recovery-unavailable proof=none raw_artist= raw_title=Lokan - Ex Nihilo rule=artist_track_separator source=stream title=Ex Nihilo"
+      ]
+    },
+    {
+      "at": 1793498370.376,
+      "at_clock": "21:59:30",
+      "session": [
+        "metadata: size=8, description=Ex Nihilo, Lokan, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793498385.711,
+      "at_clock": "21:59:45",
+      "session": [
+        "metadata: size=8, description=Ex Nihilo, Lokan, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793498401.014,
+      "at_clock": "22:00:01",
+      "session": [
+        "metadata: size=8, description=Ex Nihilo, Lokan, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793498416.3,
+      "at_clock": "22:00:16",
+      "session": [
+        "metadata: size=8, description=Ex Nihilo, Lokan, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793498431.639,
+      "at_clock": "22:00:31",
+      "session": [
+        "metadata: size=8, description=Ex Nihilo, Lokan, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 22:00:30.404 I/PLAY    (13060): METADATA_DISCOVERY result=no-fresh-exact-match"
+      ]
+    },
+    {
+      "at": 1793498446.988,
+      "at_clock": "22:00:46",
+      "session": [
+        "metadata: size=8, description=Ex Nihilo, Lokan, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793498462.337,
+      "at_clock": "22:01:02",
+      "session": [
+        "metadata: size=8, description=Ex Nihilo, Lokan, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793498477.708,
+      "at_clock": "22:01:17",
+      "session": [
+        "metadata: size=8, description=Ex Nihilo, Lokan, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793498493.055,
+      "at_clock": "22:01:33",
+      "session": [
+        "metadata: size=8, description=Ex Nihilo, Lokan, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793498508.402,
+      "at_clock": "22:01:48",
+      "session": [
+        "metadata: size=4, description=Recovery Unavailable, null, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 22:01:36.927 I/PLAY    (13060): DIAG what=metadata album=Recovery Unavailable artist= confidence=none event=- freshness=verified mapping=id:test-recovery-unavailable proof=none raw_artist= raw_title= rule=empty source=stream title="
+      ]
+    },
+    {
+      "at": 1793498523.728,
+      "at_clock": "22:02:03",
+      "session": [
+        "metadata: size=4, description=Recovery Unavailable, null, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793498539.099,
+      "at_clock": "22:02:19",
+      "session": [
+        "metadata: size=8, description=Glitter Trap, Superplastic, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 22:02:05.352 I/PLAY    (13060): DIAG what=metadata album=Recovery Unavailable artist=Superplastic confidence=medium event=- freshness=verified mapping=id:test-recovery-unavailable proof=none raw_artist= raw_title=Superplastic - Glitter Trap rule=artist_track_separator source=stream title=Glitter Trap",
+        "10-31 22:02:05.392 I/PLAY    (13060): The stream named a song. corroborated=0 title=Glitter Trap"
+      ]
+    },
+    {
+      "at": 1793498554.439,
+      "at_clock": "22:02:34",
+      "session": [
+        "metadata: size=8, description=Glitter Trap, Superplastic, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 22:02:30.551 I/PLAY    (13060): METADATA_DISCOVERY result=matched-recent"
+      ]
+    },
+    {
+      "at": 1793498569.824,
+      "at_clock": "22:02:49",
+      "session": [
+        "metadata: size=8, description=Glitter Trap, Superplastic, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793498585.125,
+      "at_clock": "22:03:05",
+      "session": [
+        "metadata: size=8, description=Glitter Trap, Superplastic, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793498600.521,
+      "at_clock": "22:03:20",
+      "session": [
+        "metadata: size=8, description=Glitter Trap, Superplastic, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793498615.907,
+      "at_clock": "22:03:35",
+      "session": [
+        "metadata: size=8, description=Glitter Trap, Superplastic, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793498631.295,
+      "at_clock": "22:03:51",
+      "session": [
+        "metadata: size=8, description=Glitter Trap, Superplastic, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793498646.63,
+      "at_clock": "22:04:06",
+      "session": [
+        "metadata: size=8, description=Glitter Trap, Superplastic, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793498661.961,
+      "at_clock": "22:04:21",
+      "session": [
+        "metadata: size=8, description=Glitter Trap, Superplastic, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793498677.309,
+      "at_clock": "22:04:37",
+      "session": [
+        "metadata: size=8, description=Glitter Trap, Superplastic, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793498692.683,
+      "at_clock": "22:04:52",
+      "session": [
+        "metadata: size=8, description=Glitter Trap, Superplastic, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793498708.014,
+      "at_clock": "22:05:08",
+      "session": [
+        "metadata: size=8, description=Glitter Trap, Superplastic, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793498723.372,
+      "at_clock": "22:05:23",
+      "session": [
+        "metadata: size=8, description=Glitter Trap, Superplastic, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793498738.711,
+      "at_clock": "22:05:38",
+      "session": [
+        "metadata: size=8, description=Glitter Trap, Superplastic, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793498754.044,
+      "at_clock": "22:05:54",
+      "session": [
+        "metadata: size=8, description=Glitter Trap, Superplastic, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793498769.438,
+      "at_clock": "22:06:09",
+      "session": [
+        "metadata: size=8, description=Glitter Trap, Superplastic, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793498784.835,
+      "at_clock": "22:06:24",
+      "session": [
+        "metadata: size=8, description=Glitter Trap, Superplastic, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793498800.173,
+      "at_clock": "22:06:40",
+      "session": [
+        "metadata: size=8, description=Glitter Trap, Superplastic, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793498815.528,
+      "at_clock": "22:06:55",
+      "session": [
+        "metadata: size=8, description=Glitter Trap, Superplastic, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793498830.867,
+      "at_clock": "22:07:10",
+      "session": [
+        "metadata: size=8, description=Flipside, Avionics, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 22:06:58.337 I/PLAY    (13060): DIAG what=metadata album=Recovery Unavailable artist=Avionics confidence=medium event=- freshness=verified mapping=id:test-recovery-unavailable proof=none raw_artist= raw_title=Avionics - Flipside rule=artist_track_separator source=stream title=Flipside",
+        "10-31 22:06:58.367 I/PLAY    (13060): The stream named a song. corroborated=1 title=Flipside",
+        "10-31 22:07:01.740 I/PLAY    (13060): DIAG what=metadata album=Recovery Unavailable artist=Avionics confidence=high event=1793498814000 freshness=verified mapping=unmapped proof=native_tag raw_artist=Avionics raw_title=Flipside rule=explicit_artist source=discovery title=Flipside"
+      ]
+    },
+    {
+      "at": 1793498846.201,
+      "at_clock": "22:07:26",
+      "session": [
+        "metadata: size=8, description=Flipside, Avionics, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793498861.521,
+      "at_clock": "22:07:41",
+      "session": [
+        "metadata: size=8, description=Flipside, Avionics, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793498876.884,
+      "at_clock": "22:07:56",
+      "session": [
+        "metadata: size=8, description=Flipside, Avionics, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793498892.235,
+      "at_clock": "22:08:12",
+      "session": [
+        "metadata: size=8, description=Flipside, Avionics, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793498907.582,
+      "at_clock": "22:08:27",
+      "session": [
+        "metadata: size=8, description=Flipside, Avionics, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793498923.02,
+      "at_clock": "22:08:43",
+      "session": [
+        "metadata: size=8, description=Flipside, Avionics, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793498938.368,
+      "at_clock": "22:08:58",
+      "session": [
+        "metadata: size=8, description=Flipside, Avionics, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793498953.721,
+      "at_clock": "22:09:13",
+      "session": [
+        "metadata: size=8, description=Flipside, Avionics, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793498969.067,
+      "at_clock": "22:09:29",
+      "session": [
+        "metadata: size=8, description=Flipside, Avionics, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793498984.45,
+      "at_clock": "22:09:44",
+      "session": [
+        "metadata: size=8, description=Flipside, Avionics, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793498999.808,
+      "at_clock": "22:09:59",
+      "session": [
+        "metadata: size=8, description=Flipside, Avionics, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793499015.159,
+      "at_clock": "22:10:15",
+      "session": [
+        "metadata: size=8, description=Flipside, Avionics, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793499030.513,
+      "at_clock": "22:10:30",
+      "session": [
+        "metadata: size=8, description=Flipside, Avionics, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793499045.853,
+      "at_clock": "22:10:45",
+      "session": [
+        "metadata: size=8, description=Arcade Blaster - Blurred, Radiokid Records, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 22:10:42.247 I/PLAY    (13060): DIAG what=metadata album=Recovery Unavailable artist=Avionics confidence=medium event=- freshness=verified mapping=id:test-recovery-unavailable proof=none raw_artist= raw_title=Avionics - Flipside rule=artist_track_separator source=stream title=Flipside",
+        "10-31 22:10:44.345 I/PLAY    (13060): DIAG what=metadata album=Recovery Unavailable artist=Radiokid Records confidence=medium event=- freshness=verified mapping=id:test-recovery-unavailable proof=none raw_artist= raw_title=Radiokid Records - Arcade Blaster - Blurred rule=artist_track_separator source=stream title=Arcade Blaster - Blurred",
+        "10-31 22:10:44.380 I/PLAY    (13060): The stream named a song. corroborated=2 title=Arcade Blaster - Blurred"
+      ]
+    },
+    {
+      "at": 1793499061.245,
+      "at_clock": "22:11:01",
+      "session": [
+        "metadata: size=8, description=Arcade Blaster - Blurred, Radiokid Records, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793499076.541,
+      "at_clock": "22:11:16",
+      "session": [
+        "metadata: size=8, description=Arcade Blaster - Blurred, Radiokid Records, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 22:11:02.728 I/PLAY    (13060): DIAG what=metadata album=Recovery Unavailable artist=Radiokid Records confidence=high event=1793499039000 freshness=verified mapping=unmapped proof=native_tag raw_artist=Radiokid Records raw_title=Arcade Blaster - Blurred rule=explicit_artist source=discovery title=Arcade Blaster - Blurred"
+      ]
+    },
+    {
+      "at": 1793499091.897,
+      "at_clock": "22:11:31",
+      "session": [
+        "metadata: size=8, description=Arcade Blaster - Blurred, Radiokid Records, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793499107.248,
+      "at_clock": "22:11:47",
+      "session": [
+        "metadata: size=8, description=Arcade Blaster - Blurred, Radiokid Records, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793499122.581,
+      "at_clock": "22:12:02",
+      "session": [
+        "metadata: size=8, description=Arcade Blaster - Blurred, Radiokid Records, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793499137.926,
+      "at_clock": "22:12:17",
+      "session": [
+        "metadata: size=8, description=Arcade Blaster - Blurred, Radiokid Records, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793499153.295,
+      "at_clock": "22:12:33",
+      "session": [
+        "metadata: size=8, description=Arcade Blaster - Blurred, Radiokid Records, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793499168.638,
+      "at_clock": "22:12:48",
+      "session": [
+        "metadata: size=8, description=Arcade Blaster - Blurred, Radiokid Records, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793499183.961,
+      "at_clock": "22:13:03",
+      "session": [
+        "metadata: size=8, description=Arcade Blaster - Blurred, Radiokid Records, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793499199.299,
+      "at_clock": "22:13:19",
+      "session": [
+        "metadata: size=8, description=Arcade Blaster - Blurred, Radiokid Records, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793499214.641,
+      "at_clock": "22:13:34",
+      "session": [
+        "metadata: size=8, description=Arcade Blaster - Blurred, Radiokid Records, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793499229.962,
+      "at_clock": "22:13:49",
+      "session": [
+        "metadata: size=8, description=Arcade Blaster - Blurred, Radiokid Records, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793499245.315,
+      "at_clock": "22:14:05",
+      "session": [
+        "metadata: size=8, description=Arcade Blaster - Blurred, Radiokid Records, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793499260.658,
+      "at_clock": "22:14:20",
+      "session": [
+        "metadata: size=8, description=Arcade Blaster - Blurred, Radiokid Records, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793499276.012,
+      "at_clock": "22:14:36",
+      "session": [
+        "metadata: size=8, description=Arcade Blaster - Blurred, Radiokid Records, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793499291.363,
+      "at_clock": "22:14:51",
+      "session": [
+        "metadata: size=8, description=Arcade Blaster - Blurred, Radiokid Records, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793499306.735,
+      "at_clock": "22:15:06",
+      "session": [
+        "metadata: size=8, description=Arcade Blaster - Blurred, Radiokid Records, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793499322.091,
+      "at_clock": "22:15:22",
+      "session": [
+        "metadata: size=8, description=Arcade Blaster - Blurred, Radiokid Records, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793499337.436,
+      "at_clock": "22:15:37",
+      "session": [
+        "metadata: size=8, description=Arcade Blaster - Blurred, Radiokid Records, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793499352.788,
+      "at_clock": "22:15:52",
+      "session": [
+        "metadata: size=8, description=Arcade Blaster - Blurred, Radiokid Records, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793499368.166,
+      "at_clock": "22:16:08",
+      "session": [
+        "metadata: size=8, description=Arcade Blaster - Blurred, Radiokid Records, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793499383.511,
+      "at_clock": "22:16:23",
+      "session": [
+        "metadata: size=8, description=Press Start, Jack Slicer, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 22:16:17.961 I/PLAY    (13060): DIAG what=metadata album=Recovery Unavailable artist=Radiokid Records confidence=medium event=- freshness=verified mapping=id:test-recovery-unavailable proof=none raw_artist= raw_title=Radiokid Records - Arcade Blaster - Blurred rule=artist_track_separator source=stream title=Arcade Blaster - Blurred",
+        "10-31 22:16:19.340 I/PLAY    (13060): DIAG what=metadata album=Recovery Unavailable artist=Jack Slicer confidence=medium event=- freshness=verified mapping=id:test-recovery-unavailable proof=none raw_artist= raw_title=Jack Slicer - Press Start rule=artist_track_separator source=stream title=Press Start",
+        "10-31 22:16:19.375 I/PLAY    (13060): The stream named a song. corroborated=3 title=Press Start"
+      ]
+    },
+    {
+      "at": 1793499398.912,
+      "at_clock": "22:16:38",
+      "session": [
+        "metadata: size=8, description=Press Start, Jack Slicer, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793499414.231,
+      "at_clock": "22:16:54",
+      "session": [
+        "metadata: size=8, description=Press Start, Jack Slicer, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793499429.578,
+      "at_clock": "22:17:09",
+      "session": [
+        "metadata: size=8, description=Press Start, Jack Slicer, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793499444.927,
+      "at_clock": "22:17:24",
+      "session": [
+        "metadata: size=8, description=Press Start, Jack Slicer, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793499460.351,
+      "at_clock": "22:17:40",
+      "session": [
+        "metadata: size=8, description=Press Start, Jack Slicer, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793499475.716,
+      "at_clock": "22:17:55",
+      "session": [
+        "metadata: size=8, description=Press Start, Jack Slicer, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793499491.103,
+      "at_clock": "22:18:11",
+      "session": [
+        "metadata: size=8, description=Press Start, Jack Slicer, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793499506.451,
+      "at_clock": "22:18:26",
+      "session": [
+        "metadata: size=8, description=Press Start, Jack Slicer, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793499521.796,
+      "at_clock": "22:18:41",
+      "session": [
+        "metadata: size=8, description=Press Start, Jack Slicer, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793499537.148,
+      "at_clock": "22:18:57",
+      "session": [
+        "metadata: size=8, description=Press Start, Jack Slicer, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    }
+  ]
+}

@@ -1,0 +1,2344 @@
+[
+  {
+    "name": "SomaFM Groove Salad (128k MP3)",
+    "country": "The United States Of America",
+    "tags": "ambient,chillout,downtempo,groove,lounge,sleep",
+    "url": "https://ice2.somafm.com/groovesalad-128-mp3",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "",
+      "content_type": "",
+      "titles": [],
+      "bytes": 0
+    },
+    "platform": {
+      "host": "ice2.somafm.com",
+      "path": "/groovesalad-128-mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "FUNKY RADIO - Only Funk Music (60's 70's)",
+    "country": "The United States Of America",
+    "tags": "60s,70s,70s disco,80s,black,black music,disco,funk,funky,motown,music,oldies,p-funk,r&b,r'n'b,rare groove,rnb,soul,usa",
+    "url": "https://funkyradio.streamingmedia.it/play.mp3",
+    "codec": "MP3",
+    "bitrate": 320,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "FUNKY RADIO",
+      "server": "Caddy",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Cameo - She"
+      ],
+      "bytes": 411063
+    },
+    "platform": {
+      "host": "funkyradio.streamingmedia.it",
+      "path": "/play.mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "1.FM - Ambient Psychill",
+    "country": "Switzerland",
+    "tags": "downtempo,psychedelic chillout grooves,slow trance",
+    "url": "http://strm112.1.fm/ambientpsy_mobile_mp3",
+    "codec": "MP3",
+    "bitrate": 256,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "1.FM Ambient Psychill",
+      "server": "DAS",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Pandecki - Psychill _ Slow Trance _ Psychedelic _ Chillgressive _ Pandecki _ ORGANIC FESTIVAL 11-15.07.2024"
+      ],
+      "bytes": 400196
+    },
+    "platform": {
+      "host": "strm112.1.fm",
+      "path": "/ambientpsy_mobile_mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Soma FM Groove Salad 320K AAC HLS",
+    "country": "The United States Of America",
+    "tags": "groove,hls,somafm",
+    "url": "https://hls.somafm.com/hls/groovesalad/320k/program.m3u8",
+    "codec": "MP4",
+    "bitrate": 320000,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "nginx",
+      "content_type": "application/vnd.apple.mpegurl",
+      "titles": [],
+      "bytes": 975
+    },
+    "platform": {
+      "host": "hls.somafm.com",
+      "path": "/hls/groovesalad/320k/program.m3u8",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "_Funky Corner Radio (USA)",
+    "country": "The United States Of America",
+    "tags": "70s,70s disco,80s,black,black music,disco,funk,funky,motown,music,musica,oldies,p-funk,philadelphia,r&b,r'n'b,rare groove,rnb,soul,the sound of philadelphia",
+    "url": "https://ais-sa2.cdnstream1.com/2447_192.mp3",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "1024",
+      "icy_name": "Funky Corner Radio",
+      "server": "DAS",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Clay Hammond - Streets Will Love You"
+      ],
+      "bytes": 410638
+    },
+    "platform": {
+      "host": "ais-sa2.cdnstream1.com",
+      "path": "/2447_192.mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "SomaFM Groove Salad (128k AAC)",
+    "country": "The United States Of America",
+    "tags": "ambient,chillout,downtempo,groove,lounge,sleep",
+    "url": "https://ice5.somafm.com/groovesalad-128-aac",
+    "codec": "AAC",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "",
+      "content_type": "",
+      "titles": [],
+      "bytes": 0
+    },
+    "platform": {
+      "host": "ice5.somafm.com",
+      "path": "/groovesalad-128-aac",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Yumi Co. Radio",
+    "country": "France",
+    "tags": "anime groove,animegroove,city pop,citypop,future funk,futurefunk,japan,japanese,nu disco,nudisco,synthwave,vaporwave",
+    "url": "https://yumicoradio.net/stream",
+    "codec": "MP3",
+    "bitrate": 256,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Yumi Co. Radio",
+      "server": "cloudflare",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Rollergirl! - Eve (Feat. Harris Cole)"
+      ],
+      "bytes": 400826
+    },
+    "platform": {
+      "host": "yumicoradio.net",
+      "path": "/stream",
+      "platform": "icecast",
+      "title": "Eve (Feat. Harris Cole)",
+      "stamp": "01/Nov/2026:00:23:38 +0100",
+      "mount": "http://s1.yumicoradio.net:8000/stream"
+    }
+  },
+  {
+    "name": "SomaFM Groove Salad (HLS FLAC)",
+    "country": "The United States Of America",
+    "tags": "ambient,chillout,downtempo,groove,lounge,sleep",
+    "url": "https://hls.somafm.com/hls/groovesalad/FLAC/program.m3u8",
+    "codec": "MP4",
+    "bitrate": 0,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "nginx",
+      "content_type": "application/vnd.apple.mpegurl",
+      "titles": [],
+      "bytes": 975
+    },
+    "platform": {
+      "host": "hls.somafm.com",
+      "path": "/hls/groovesalad/FLAC/program.m3u8",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "London Soul Radio",
+    "country": "The United Kingdom Of Great Britain And Northern Ireland",
+    "tags": "boogie woogie,disco,funk,gospel,groove,jazz,rare groove,rnb,slow jams,slow jamz,smooth jazz,soul,soulful house",
+    "url": "http://londonsoulradio.out.airtime.pro:8000/londonsoulradio_a",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "London Soul Radio, The Soul Of London",
+      "server": "Icecast 2.4.0-kh15",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Unknown"
+      ],
+      "bytes": 160600
+    },
+    "platform": {
+      "host": "londonsoulradio.out.airtime.pro:8000",
+      "path": "/londonsoulradio_a",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "GENERATION SOUL DISCO FUNK RADIO",
+    "country": "France",
+    "tags": "acid jazz,disco,funk,groove,neo soul,new jack swing,nu disco,nu funk,smooth jazz,soul",
+    "url": "https://gestream.fr/g-radio-hd.mp3",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "GOODLIFE",
+      "server": "nginx",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "BOBBY M - How Do You Feel Tonight (Featuring JEAN CARN) - 1982 "
+      ],
+      "bytes": 206605
+    },
+    "platform": {
+      "host": "gestream.fr",
+      "path": "/g-radio-hd.mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Soma FM Groove Salad 320K AAC HLS Surround",
+    "country": "The United States Of America",
+    "tags": "groove",
+    "url": "https://hls.somafm.com/hls//gs-surround/program.m3u8",
+    "codec": "AAC",
+    "bitrate": 326,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "nginx",
+      "content_type": "application/vnd.apple.mpegurl",
+      "titles": [],
+      "bytes": 650
+    },
+    "platform": {
+      "host": "hls.somafm.com",
+      "path": "/hls//gs-surround/program.m3u8",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "_Funky Corner Radio (Spain)",
+    "country": "Spain",
+    "tags": "70s,70s disco,80s,black,black music,disco,funk,funky,motown,music,musica,oldies,p-funk,philadelphia,r&b,r'n'b,rare groove,rnb,soul,the sound of philadelphia",
+    "url": "https://ais-sa2.cdnstream1.com/2447_96.aac",
+    "codec": "AAC+",
+    "bitrate": 96,
+    "stream": {
+      "metaint": "1024",
+      "icy_name": "Funky Corner Radio",
+      "server": "DAS",
+      "content_type": "audio/aacp",
+      "titles": [
+        "Clay Hammond - Streets Will Love You"
+      ],
+      "bytes": 402026
+    },
+    "platform": {
+      "host": "ais-sa2.cdnstream1.com",
+      "path": "/2447_96.aac",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "FIP Groove",
+    "country": "France",
+    "tags": "aac,groove,public radio,radio france",
+    "url": "http://icecast.radiofrance.fr/fipgroove-hifi.aac",
+    "codec": "AAC",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "",
+      "icy_name": "fipgroove-hifi.aac",
+      "server": "nginx",
+      "content_type": "audio/aac",
+      "titles": [],
+      "bytes": 224972
+    },
+    "platform": {
+      "host": "icecast.radiofrance.fr",
+      "path": "/fipgroove-hifi.aac",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Radio ACID - Everything Chill.",
+    "country": "The United States Of America",
+    "tags": "chill,chillhop,electronic,funk,g-funk,grooves,hip hop,old school hip-hop,old-school,reggae,socal,west coast",
+    "url": "https://stream.radioacid.com/stream",
+    "codec": "MP3",
+    "bitrate": 256,
+    "stream": {
+      "metaint": "16384",
+      "icy_name": "Radio ACID - Everything Chill.",
+      "server": "rocketstreamingserver",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Bob Marley & The Wailers - Could You Be Loved"
+      ],
+      "bytes": 274429
+    },
+    "platform": {
+      "host": "stream.radioacid.com",
+      "path": "/stream",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Groove FM",
+    "country": "Finland",
+    "tags": "blues,funk,groove,jazz,soul",
+    "url": "https://aud-stream-groove.nm-elemental.nelonenmedia.fi/playlist.m3u8",
+    "codec": "AAC",
+    "bitrate": 262,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "AmazonS3",
+      "content_type": "application/vnd.apple.mpegurl",
+      "titles": [],
+      "bytes": 777
+    },
+    "platform": {
+      "host": "aud-stream-groove.nm-elemental.nelonenmedia.fi",
+      "path": "/playlist.m3u8",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "SWISS GROOVE",
+    "country": "Switzerland",
+    "tags": "funk,jazz,latin,lounge,nu grooves,soul,world",
+    "url": "https://relay2.swissgroove.ch/;",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "8192",
+      "icy_name": "The worldÃ¢ÂÂs #1 for jazz, funk, soul, world, latin, lounge & nu grooves",
+      "server": "",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Beverley Brown - Best Friend"
+      ],
+      "bytes": 352894
+    },
+    "platform": {
+      "host": "relay2.swissgroove.ch",
+      "path": "/;",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Kabana Rooftop Marrakech",
+    "country": "Morocco",
+    "tags": "arabic grooves,disco,electronic,house,live music",
+    "url": "https://stream.vibe-stream.com/kabana-rooftop-marrakech.mp3",
+    "codec": "MP3",
+    "bitrate": 0,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "",
+      "server": "cloudflare",
+      "content_type": "audio/mpeg",
+      "titles": [
+        ""
+      ],
+      "bytes": 153608
+    },
+    "platform": {
+      "host": "stream.vibe-stream.com",
+      "path": "/kabana-rooftop-marrakech.mp3",
+      "platform": "icecast",
+      "title": "",
+      "stamp": "",
+      "mount": "http://localhost:8000/kabana-rooftop-marrakech.mp3"
+    }
+  },
+  {
+    "name": "FUNKY RADIO - Only Funk Music (60's & 70's)",
+    "country": "The United States Of America",
+    "tags": "60s,70s,70s disco,80s,black,black music,disco,funk,funky,motown,music,oldies,p-funk,r&b,r'n'b,rare groove,rnb,soul,usa",
+    "url": "https://funkyradio.streamingmedia.it/audio.aac",
+    "codec": "AAC+",
+    "bitrate": 133,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "FUNKY RADIO",
+      "server": "Caddy",
+      "content_type": "audio/aacp",
+      "titles": [
+        "Cameo - She"
+      ],
+      "bytes": 409945
+    },
+    "platform": {
+      "host": "funkyradio.streamingmedia.it",
+      "path": "/audio.aac",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "897",
+    "country": "Slovakia",
+    "tags": "club,club dance,club dance electronic house trance,dance,dance classics,deep house,funky,funky house,future house,groove,jackin house,nu disco,progressive house,soulful house,trance,vocal house",
+    "url": "https://c34.radioboss.fm:8106/stream",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "error": "SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)"
+    },
+    "platform": {
+      "host": "c34.radioboss.fm:8106",
+      "path": "/stream",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "FIP Groove (metadata)",
+    "country": "France",
+    "tags": "groove,radio france",
+    "url": "http://radio-metadata.fr:8000/fipgroove",
+    "codec": "AAC",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "fipgroove-hifi.aac",
+      "server": "Icecast 2.4.4",
+      "content_type": "audio/aac",
+      "titles": [
+        "Billie Holiday - I",
+        "Billie Holiday - I"
+      ],
+      "bytes": 218993
+    },
+    "platform": {
+      "host": "radio-metadata.fr:8000",
+      "path": "/fipgroove",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Jazzy Groove",
+    "country": "Hungary",
+    "tags": "groove,smooth jazz",
+    "url": "https://radio.musorok.org/listen/jazzygroove/jazzygroove.mp3",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Jazzy Groove",
+      "server": "nginx",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Andy G & Tobiak - Sexy Samba"
+      ],
+      "bytes": 204607
+    },
+    "platform": {
+      "host": "radio.musorok.org",
+      "path": "/listen/jazzygroove/jazzygroove.mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "FMV FIT Radio Urban",
+    "country": "Romania",
+    "tags": "cafe,chillout,coffeehouse,downtempo,groove,relax,smooth jazz,urban lounge jazz",
+    "url": "https://radio.webicdp.com/listen/fmvfitradiourban/radio.mp3",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "FMV FIT Urban",
+      "server": "nginx",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "FMV FIT Radio - Coffee before goodbye"
+      ],
+      "bytes": 199685
+    },
+    "platform": {
+      "host": "radio.webicdp.com",
+      "path": "/listen/fmvfitradiourban/radio.mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Radio Capital Funky Town",
+    "country": "Italy",
+    "tags": "disco funk,funk,funky,groove,rare groove",
+    "url": "https://4c4b867c89244861ac216426883d1ad0.msvdn.net/radiocapitalfunkytown/radiocapitalfunkytown/master_ma.m3u8",
+    "codec": "AAC+",
+    "bitrate": 122,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "MainStreaming Delivery Edge",
+      "content_type": "application/vnd.apple.mpegurl",
+      "titles": [],
+      "bytes": 597
+    },
+    "platform": {
+      "host": "4c4b867c89244861ac216426883d1ad0.msvdn.net",
+      "path": "/radiocapitalfunkytown/radiocapitalfunkytown/master_ma.m3u8",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Pool FM",
+    "country": "Brazil",
+    "tags": "1970s,1980s,70s,70s dance,70s disco,80s,80s dance,80s disco,dance,funk,pool beach bar,poolside,rare groove",
+    "url": "https://radios.poolwebwork.com.br/8010/stream",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Pool FM",
+      "server": "SonicPanel",
+      "content_type": "audio/mpeg",
+      "titles": [
+        ""
+      ],
+      "bytes": 409600
+    },
+    "platform": {
+      "host": "radios.poolwebwork.com.br",
+      "path": "/8010/stream",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "MixStream Radio - Disco",
+    "country": "The Netherlands",
+    "tags": "24/7,70s,80s,dance classics,disco,funk,groove,mixstream,netherlands,non-stop music,online radio,party",
+    "url": "https://radio.mixstream.nl/disco.mp3",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "MixStream Radio - Disco",
+      "server": "openresty",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "The Jones Girls - Nights Over Egypt"
+      ],
+      "bytes": 202212
+    },
+    "platform": {
+      "host": "radio.mixstream.nl",
+      "path": "/disco.mp3",
+      "platform": "icecast",
+      "title": "The Jones Girls - Nights Over Egypt",
+      "stamp": "",
+      "mount": "http://radio.mixstream.nl:8000/disco.mp3"
+    }
+  },
+  {
+    "name": "Jazz Radio Groov'Up",
+    "country": "France",
+    "tags": "groove,jazz",
+    "url": "http://jazz-wr13.ice.infomaniak.ch/jazz-wr13-128.mp3",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "JZR GROOV' UP RADIO by DJ MASTER PHIL",
+      "server": "IcecastSC 1.5.7",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "07 Piste 02.mp3 - 07 Piste 02.mp3"
+      ],
+      "bytes": 218275
+    },
+    "platform": {
+      "host": "jazz-wr13.ice.infomaniak.ch",
+      "path": "/jazz-wr13-128.mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Yumi Co. Radio",
+    "country": "France",
+    "tags": "anime groove,animegroove,city pop,citypop,future funk,futurefunk,japan,japanese,nu disco,nudisco,synthwave,vaporwave",
+    "url": "https://yumicoradio.net/stream",
+    "codec": "MP3",
+    "bitrate": 256,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Yumi Co. Radio",
+      "server": "cloudflare",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Rollergirl! - Eve (Feat. Harris Cole)"
+      ],
+      "bytes": 400277
+    },
+    "platform": {
+      "host": "yumicoradio.net",
+      "path": "/stream",
+      "platform": "icecast",
+      "title": "Eve (Feat. Harris Cole)",
+      "stamp": "01/Nov/2026:00:23:38 +0100",
+      "mount": "http://s1.yumicoradio.net:8000/stream"
+    }
+  },
+  {
+    "name": "SomaFM Groove Salad (64k AAC)",
+    "country": "The United States Of America",
+    "tags": "ambient,chillout,downtempo,groove,lounge,sleep",
+    "url": "https://ice5.somafm.com/groovesalad-64-aac",
+    "codec": "AAC",
+    "bitrate": 64,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "",
+      "content_type": "",
+      "titles": [],
+      "bytes": 0
+    },
+    "platform": {
+      "host": "ice5.somafm.com",
+      "path": "/groovesalad-64-aac",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "COMALA Radio",
+    "country": "France",
+    "tags": "afro,brasil,disco,funk,global,groove,hiphop,house,jazz,oriental,soul",
+    "url": "http://www.radioking.com/play/supag",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "cloudflare",
+      "content_type": "text/html",
+      "titles": [],
+      "bytes": 1177
+    },
+    "platform": {
+      "host": "www.radioking.com",
+      "path": "/play/supag",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Vintage Obscura Radio",
+    "country": "The United States Of America",
+    "tags": "obscure,rare groove,vintage music,vinyl",
+    "url": "https://radio.vintageobscura.net/stream",
+    "codec": "MP3",
+    "bitrate": 64,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Vintage Obscura Radio",
+      "server": "Icecast 2.4.4",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "",
+        ""
+      ],
+      "bytes": 114714
+    },
+    "platform": {
+      "host": "radio.vintageobscura.net",
+      "path": "/stream",
+      "platform": "icecast",
+      "title": "'Collection D\\'Arnell-Andrea - À L\\'Aurore Assassiné [France, Darkwave, Post-Punk] (1989)'",
+      "stamp": "",
+      "mount": "http://radio.vintageobscura.net:443/stream"
+    }
+  },
+  {
+    "name": "Radio Caprice ACID / CLUB / GROOVE JAZZ",
+    "country": "The Russian Federation",
+    "tags": "acid jazz,club,groove",
+    "url": "http://79.111.14.76:8000/acidjazz",
+    "codec": "AAC+",
+    "bitrate": 320,
+    "stream": {
+      "metaint": "8192",
+      "icy_name": "",
+      "server": "Icecast 2.4.0-kh4",
+      "content_type": "audio/aacp",
+      "titles": [
+        "Jamiroquai - Black Devil Car"
+      ],
+      "bytes": 299740
+    },
+    "platform": {
+      "host": "79.111.14.76:8000",
+      "path": "/acidjazz",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Funky Ass Tunes",
+    "country": "Ireland",
+    "tags": "funk,lounge,rare groove,soul",
+    "url": "https://ams1.reliastream.com/proxy/john12/stream",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Cunningham Stream",
+      "server": "cc-web/1.6.3",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Hed Kandi - Sparks - Royksopp [4sp]"
+      ],
+      "bytes": 155877
+    },
+    "platform": {
+      "host": "ams1.reliastream.com",
+      "path": "/proxy/john12/stream",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Jazz Radio Groove",
+    "country": "France",
+    "tags": "groove,jazz",
+    "url": "http://jazz-wr08.ice.infomaniak.ch/jazz-wr08-128.mp3",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "JZR GROOVE",
+      "server": "IcecastSC 1.5.7",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Get ready - LADY"
+      ],
+      "bytes": 220460
+    },
+    "platform": {
+      "host": "jazz-wr08.ice.infomaniak.ch",
+      "path": "/jazz-wr08-128.mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Groove FM",
+    "country": "Finland",
+    "tags": "groove,jazz,soul",
+    "url": "https://aud-stream-groove.nm-elemental.nelonenmedia.fi/playlist.m3u8",
+    "codec": "AAC",
+    "bitrate": 262,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "AmazonS3",
+      "content_type": "application/vnd.apple.mpegurl",
+      "titles": [],
+      "bytes": 777
+    },
+    "platform": {
+      "host": "aud-stream-groove.nm-elemental.nelonenmedia.fi",
+      "path": "/playlist.m3u8",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Rundfunkautist",
+    "country": "Germany",
+    "tags": "00s,2000er,2000s,2010er,2010s,2020er,2020s,80er,80s,90er,90s,adult contemporary,alternative,ambient,antenne merseburg,authentic,authentic pop,bordergender beats,broadcastmirror,charts,chillout,classic rock,data privacy,deep cuts,digital sovereignty,diversity,diy,downtempo,drod,eclectic,electronic,experimental,free radio,glitch,independent,indie,linkskonservativ,linux chill,lo-fi,melodic rock,neurodivergent vibes,new wave,nicht-kommerzielles lokalradio,non-commercial,non-mainstream,open source soul,ostdeutschland,pop,pop gems,post-punk,rare grooves,raw,resilience,resistance,retro,rock,sachsen-anhalt,signal & noise,social critique,subculture,synthpop,system critical,trauma recovery,underground,unfiltered",
+    "url": "https://rundfunkautist.stream.laut.fm/rundfunkautist?t302=2026-10-27_21-28-32&uuid=978dfe60-e3f0-08dc-dcee-b00ab76afd62",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Rundfunkautist",
+      "server": "lautcast/2.23.0",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Molina - Hey Kids"
+      ],
+      "bytes": 336696
+    },
+    "platform": {
+      "host": "rundfunkautist.stream.laut.fm",
+      "path": "/rundfunkautist",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "FIP autour du groove",
+    "country": "France",
+    "tags": "groove,jazz,lounge",
+    "url": "http://direct.fipradio.fr/live/fip-webradio3.mp3",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "",
+      "content_type": "text/html",
+      "titles": [],
+      "bytes": 359
+    },
+    "platform": {
+      "host": "direct.fipradio.fr",
+      "path": "/live/fip-webradio3.mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Hotmix Cocktail Groove",
+    "country": "France",
+    "tags": "groove",
+    "url": "https://streaming.hotmixradio.com/hotmix-cocktail-groove-en-mp3?provider=radiobrowser",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "nginx",
+      "content_type": "text/html",
+      "titles": [],
+      "bytes": 281
+    },
+    "platform": {
+      "host": "streaming.hotmixradio.com",
+      "path": "/hotmix-cocktail-groove-en-mp3",
+      "platform": "icecast",
+      "title": "RASMUS FABER - Do My Best (Feat. Renae Rain) ||  || S || b8199e41-fdc9-42c3-b7eb-302bb0162ad7",
+      "stamp": "01/Nov/2026:00:21:03 +0100",
+      "mount": "http://streaming.hotmixradio.com:8080/hotmix-cocktail-groove-en-mp3"
+    }
+  },
+  {
+    "name": "Hotmix Dinner Groove",
+    "country": "France",
+    "tags": "cocktail groove,groove",
+    "url": "https://streaming.hotmixradio.com/hotmix-dinner-groove-en-mp3?provider=radiobrowser",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "nginx",
+      "content_type": "text/html",
+      "titles": [],
+      "bytes": 281
+    },
+    "platform": {
+      "host": "streaming.hotmixradio.com",
+      "path": "/hotmix-dinner-groove-en-mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "RUA FM",
+    "country": "Portugal",
+    "tags": "electric,groove,pop,rock",
+    "url": "https://centova.radio.com.pt/proxy/037?mp=/stream",
+    "codec": "MP3",
+    "bitrate": 0,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "roli",
+      "server": "cc-web/1.6.3",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Unknown - Unknown"
+      ],
+      "bytes": 158511
+    },
+    "platform": {
+      "host": "centova.radio.com.pt",
+      "path": "/proxy/037",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Yumi Co. Radio",
+    "country": "France",
+    "tags": "anime groove,animegroove,city pop,citypop,future funk,futurefunk,japan,japanese,nu disco,nudisco,synthwave,vaporwave",
+    "url": "https://yumicoradio.net/stream_aac64",
+    "codec": "AAC",
+    "bitrate": 64,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Yumi Co. Radio",
+      "server": "cloudflare",
+      "content_type": "audio/aac",
+      "titles": [
+        "Rollergirl! - Eve (Feat. Harris Cole)"
+      ],
+      "bytes": 311506
+    },
+    "platform": {
+      "host": "yumicoradio.net",
+      "path": "/stream_aac64",
+      "platform": "icecast",
+      "title": "Eve (Feat. Harris Cole)",
+      "stamp": "01/Nov/2026:00:23:38 +0100",
+      "mount": "http://s1.yumicoradio.net:8000/stream_aac64"
+    }
+  },
+  {
+    "name": "FIP Groove",
+    "country": "France",
+    "tags": "groove,music",
+    "url": "https://stream.radiofrance.fr/fipgroove/fipgroove.m3u8",
+    "codec": "AAC",
+    "bitrate": 107,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "",
+      "content_type": "application/vnd.apple.mpegurl",
+      "titles": [],
+      "bytes": 969
+    },
+    "platform": {
+      "host": "stream.radiofrance.fr",
+      "path": "/fipgroove/fipgroove.m3u8",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "SomaFM Groove Salad (16k AAC)",
+    "country": "The United States Of America",
+    "tags": "ambient,chillout,downtempo,groove,lounge,sleep",
+    "url": "https://ice6.somafm.com/groovesalad-16-aac",
+    "codec": "AAC",
+    "bitrate": 16,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "",
+      "content_type": "",
+      "titles": [],
+      "bytes": 0
+    },
+    "platform": {
+      "host": "ice6.somafm.com",
+      "path": "/groovesalad-16-aac",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Street Sounds Radio",
+    "country": "The United Kingdom Of Great Britain And Northern Ireland",
+    "tags": "dance,disco,electro,funk,hip hop,house,jazz funk,oldskool,r'n'b,rare groove,reggae,soul",
+    "url": "https://streaming.broadcastradio.com:10525/streetsd",
+    "codec": "MP3",
+    "bitrate": 0,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Street Sounds Radio",
+      "server": "Icecast 2.4.0-kh15-ac1",
+      "content_type": "audio/mpeg",
+      "titles": [
+        ""
+      ],
+      "bytes": 341612
+    },
+    "platform": {
+      "host": "streaming.broadcastradio.com:10525",
+      "path": "/streetsd",
+      "platform": "icecast",
+      "title": "Street Sounds Radio - Dave Pinney with Dance Grooves",
+      "stamp": "31/Oct/2026:23:00:03 +0000",
+      "mount": "http://uksouth.streaming.broadcast.radio:10520/streetsd"
+    }
+  },
+  {
+    "name": "Chaos Radio",
+    "country": "France",
+    "tags": "electronic,folk,groove,music,pop,progressive rock,psychedelic,rock",
+    "url": "http://5.135.177.61:8000/;stream/1",
+    "codec": "MP3",
+    "bitrate": 320,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Chaos Radio",
+      "server": "Icecast 2.4.3",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Grand Island - Put Out All the Lights"
+      ],
+      "bytes": 299055
+    },
+    "platform": {
+      "host": "5.135.177.61:8000",
+      "path": "/;stream/1",
+      "platform": "icecast",
+      "title": "Grand Island - Put Out All the Lights",
+      "stamp": "",
+      "mount": "http://localhost:8000/;stream/1"
+    }
+  },
+  {
+    "name": "SomaFM Groove Salad (256k MP3)",
+    "country": "The United States Of America",
+    "tags": "ambient,chillout,downtempo,groove,lounge,sleep",
+    "url": "https://ice5.somafm.com/groovesalad-256-mp3",
+    "codec": "MP3",
+    "bitrate": 256,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "",
+      "content_type": "",
+      "titles": [],
+      "bytes": 0
+    },
+    "platform": {
+      "host": "ice5.somafm.com",
+      "path": "/groovesalad-256-mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "RTL 102.5 - Groove",
+    "country": "Italy",
+    "tags": "dance,funk,groove,hip hop,r&b,soul",
+    "url": "https://streamingv2.shoutcast.com/rtl-1025-broandsis",
+    "codec": "MP3",
+    "bitrate": 256,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "",
+      "content_type": "",
+      "titles": [],
+      "bytes": 0
+    },
+    "platform": {
+      "host": "streamingv2.shoutcast.com",
+      "path": "/rtl-1025-broandsis",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Groove Cabane",
+    "country": "France",
+    "tags": "disco,electro house,funk,groove",
+    "url": "https://listen.radioking.com/radio/314264/stream/361499",
+    "codec": "MP3",
+    "bitrate": 320,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "GROOVE CABANE",
+      "server": "",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "",
+        "Jamie Lewis Feat. Michelle Weeks - Be thankful (Main Mix)"
+      ],
+      "bytes": 353772
+    },
+    "platform": {
+      "host": "listen.radioking.com",
+      "path": "/radio/314264/stream/361499",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "📻 Reccord Groove/Tribal",
+    "country": "France",
+    "tags": "groove,tribal",
+    "url": "https://radiorecord.hostingradio.ru/groovetribal96.aacp",
+    "codec": "AAC",
+    "bitrate": 0,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Record Groove/Tribal",
+      "server": "Icecast 2.4.0-kh10",
+      "content_type": "audio/aac",
+      "titles": [
+        "Online - Radio"
+      ],
+      "bytes": 131844
+    },
+    "platform": {
+      "host": "radiorecord.hostingradio.ru",
+      "path": "/groovetribal96.aacp",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "La Patate Douce",
+    "country": "France",
+    "tags": "afro soul,disco funk,groove,house",
+    "url": "http://listen.radioking.com/radio/285742/stream/331753",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "La Patate Douce Radio",
+      "server": "",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Sister Sledge - Thinking of You"
+      ],
+      "bytes": 224583
+    },
+    "platform": {
+      "host": "listen.radioking.com",
+      "path": "/radio/285742/stream/331753",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "MoyChay",
+    "country": "The Russian Federation",
+    "tags": "ambient,chillstep,easy listening,electronic,ethnic,groove,minimal wave,psychill,relax",
+    "url": "https://r.moychay.ru/radio.m3u8",
+    "codec": "UNKNOWN",
+    "bitrate": 0,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "nginx/1.22.1",
+      "content_type": "application/vnd.apple.mpegurl",
+      "titles": [],
+      "bytes": 535
+    },
+    "platform": {
+      "host": "r.moychay.ru",
+      "path": "/radio.m3u8",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "laut.fm DJR",
+    "country": "Germany",
+    "tags": "afrolatine lebensfreude,balkanbeats,electro swing,house,jazz,pop,rare grooves",
+    "url": "https://stream.laut.fm/djr",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "openresty/1.29.2.3",
+      "content_type": "text/html",
+      "titles": [],
+      "bytes": 424
+    },
+    "platform": {
+      "host": "stream.laut.fm",
+      "path": "/djr",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Metal Zone Radio",
+    "country": "Brazil",
+    "tags": "black metal,death metal,groove metal,heavy metal,heavy-metal,melodic metal,metal,power metal,symphonic metal,trash metal",
+    "url": "https://srv8.ipstm.net:32224/stream",
+    "codec": "AAC+",
+    "bitrate": 128,
+    "stream": {
+      "error": "ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it"
+    },
+    "platform": {
+      "host": "srv8.ipstm.net:32224",
+      "path": "/stream",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "SomaFM Groove Salad (256k MP3)",
+    "country": "The United States Of America",
+    "tags": "ambient,chillout,downtempo,groove,lounge,sleep",
+    "url": "https://ice6.somafm.com/groovesalad-256-mp3",
+    "codec": "MP3",
+    "bitrate": 256,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "",
+      "content_type": "",
+      "titles": [],
+      "bytes": 0
+    },
+    "platform": {
+      "host": "ice6.somafm.com",
+      "path": "/groovesalad-256-mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "FunkURadio",
+    "country": "The United Kingdom Of Great Britain And Northern Ireland",
+    "tags": "70s,80s,disco,funk,jazz,rare groove,soul",
+    "url": "https://furfmcou.radioca.st/stream",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "FURFM1",
+      "server": "cc-web/1.6.3",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Unknown - Tony Wrighteys Halloween Special 96k"
+      ],
+      "bytes": 163840
+    },
+    "platform": {
+      "host": "furfmcou.radioca.st",
+      "path": "/stream",
+      "platform": "icecast",
+      "title": "",
+      "stamp": "",
+      "mount": "http://centauri.shoutca.st:9049/stream"
+    }
+  },
+  {
+    "name": "RadCap - Groove Metal",
+    "country": "The Russian Federation",
+    "tags": "groove metal,metal,radio caprice",
+    "url": "http://79.120.39.202:8004/groovemetal",
+    "codec": "AAC+",
+    "bitrate": 320,
+    "stream": {
+      "metaint": "8192",
+      "icy_name": "",
+      "server": "Icecast 2.4.4",
+      "content_type": "audio/aacp",
+      "titles": [
+        "Endogenic - Provoked"
+      ],
+      "bytes": 298681
+    },
+    "platform": {
+      "host": "79.120.39.202:8004",
+      "path": "/groovemetal",
+      "platform": "icecast",
+      "title": "Endogenic - Provoked",
+      "stamp": "",
+      "mount": "http://79.120.39.202:8004/groovemetal"
+    }
+  },
+  {
+    "name": "Soul Groove Radio",
+    "country": "The United Kingdom Of Great Britain And Northern Ireland",
+    "tags": "groove,soul",
+    "url": "http://stream6.hippynet.co.uk:8023/automation",
+    "codec": "MP3",
+    "bitrate": 320,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "/automation",
+      "server": "Icecast 2.4.4",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Welcome to Soul Grrove Radio The Home of Beat Frequency with Patrick Brogan Saturdays 4pm - 6pm Join the fun on the SGR Facebook page and www.soulgrooveradio.co.uk - "
+      ],
+      "bytes": 300148
+    },
+    "platform": {
+      "host": "stream6.hippynet.co.uk:8023",
+      "path": "/automation",
+      "platform": "icecast",
+      "title": "Welcome to Soul Grrove Radio The Home of Beat Frequency with Patrick Brogan Saturdays 4pm - 6pm Join the fun on the SGR Facebook page and www.soulgrooveradio.co.uk - ",
+      "stamp": "",
+      "mount": "http://stream6.hippynet.co.uk:8023/automation"
+    }
+  },
+  {
+    "name": "Funky Ass Tunes",
+    "country": "Ireland",
+    "tags": "funk,lounge,rare groove,soul",
+    "url": "https://ams1.reliastream.com/proxy/john12/stream",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Cunningham Stream",
+      "server": "cc-web/1.6.3",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Hed Kandi - Sparks - Royksopp [4sp]"
+      ],
+      "bytes": 155877
+    },
+    "platform": {
+      "host": "ams1.reliastream.com",
+      "path": "/proxy/john12/stream",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Jazz Loft Radio",
+    "country": "Germany",
+    "tags": "groove,jazz,lounge",
+    "url": "http://jazzloft.stream.laut.fm/jazzloft",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Jazzloft",
+      "server": "lautcast/2.23.0",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Avishai Cohen - Leolam",
+        "Incognito - Mindin"
+      ],
+      "bytes": 333928
+    },
+    "platform": {
+      "host": "jazzloft.stream.laut.fm",
+      "path": "/jazzloft",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "SOULPOWERfm",
+    "country": "Germany",
+    "tags": "funk,groove,soul",
+    "url": "http://91.143.83.37:12000/",
+    "codec": "MP3",
+    "bitrate": 160,
+    "stream": {
+      "metaint": "32768",
+      "icy_name": "SOULPOWERfm - Die SoulBasis in Deutschland",
+      "server": "",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "BOBBY WOMACK - ONLY SURVIVOR (2)"
+      ],
+      "bytes": 375981
+    },
+    "platform": {
+      "host": "91.143.83.37:12000",
+      "path": "/",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "frisk radio groove northeast",
+    "country": "The United Kingdom Of Great Britain And Northern Ireland",
+    "tags": "groove",
+    "url": "https://www.friskradio.com:8443/stream21",
+    "codec": "AAC",
+    "bitrate": 0,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "",
+      "server": "nginx/1.24.0 (Ubuntu)",
+      "content_type": "audio/aac",
+      "titles": [
+        ""
+      ],
+      "bytes": 115467
+    },
+    "platform": {
+      "host": "www.friskradio.com:8443",
+      "path": "/stream21",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Nicecream.fm Green",
+    "country": "Romania",
+    "tags": "laidback grooves with a slice of panda funk",
+    "url": "https://play.nicecream.fm/green.aac",
+    "codec": "AAC",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "nicecream.fm GREEN",
+      "server": "Icecast 2.4.4",
+      "content_type": "audio/aac",
+      "titles": [
+        "A Tribe Called Quest - Whateva Will Be (feat. Consequence)"
+      ],
+      "bytes": 157336
+    },
+    "platform": {
+      "host": "play.nicecream.fm",
+      "path": "/green.aac",
+      "platform": "icecast",
+      "title": "A Tribe Called Quest - Whateva Will Be (feat. Consequence)",
+      "stamp": "",
+      "mount": "http://play.nicecream.fm:8000/green.aac"
+    }
+  },
+  {
+    "name": "RADIO PSR Pop Dance",
+    "country": "Germany",
+    "tags": "alle farben,club,dance,dance-pop,dancefloor,disco,dj,edm,electro,felix jaehn,groove,pop,pop-dance,remix,rhythm,robin schulz",
+    "url": "https://regiocast.streamabc.net/regc-psr2000er1212201-mp3-192-6313640?sABC=6nr03587%230%23nq59s62359o2nr38nsp8150610pq18p9%23fgernzf.enqvbcfe.qr&aw_0_1st.playerid=streams.radiopsr.de&amsparams=playerid:streams.radiopsr.de;skey:1793078663",
+    "codec": "MP3",
+    "bitrate": 0,
+    "stream": {
+      "metaint": "8192",
+      "icy_name": "RADIO PSR 2000er",
+      "server": "QuantumCast Streamer (Version v1.30.9 SHA:71054a870f7cb63002fb8dcb52f3e45b59a3b876 26.10.06 19:48:30)",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "RADIO PSR 2000er"
+      ],
+      "bytes": 410725
+    },
+    "platform": {
+      "host": "regiocast.streamabc.net",
+      "path": "/regc-psr2000er1212201-mp3-192-6313640",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Bloop London Radio (channel 4) - MUSIC ONLY THEMED STREAM.  NATURAL HIGH. DRENCHED IN GROOVES, AN ORGANIC JOURNEY OF BEATS DEDICATED TO MOVING YOUR ASS.",
+    "country": "The United Kingdom Of Great Britain And Northern Ireland",
+    "tags": "electronic,grooves",
+    "url": "https://radio.canstream.co.uk:8058/live.mp3",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "bloop's Broadcast",
+      "server": "Icecast",
+      "content_type": "audio/mpeg",
+      "titles": [
+        " - "
+      ],
+      "bytes": 156724
+    },
+    "platform": {
+      "host": "radio.canstream.co.uk:8058",
+      "path": "/live.mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "GRooVe back Radio",
+    "country": "Italy",
+    "tags": "groove",
+    "url": "https://onair7.xdevel.com/proxy/xautocloud_hktn_2456?mp=/;stream/;",
+    "codec": "MP3",
+    "bitrate": 320,
+    "stream": {
+      "metaint": "8192",
+      "icy_name": "GRooVE back Radio",
+      "server": "cc-web/1.6.3",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Barry White - Let Me Live My Life Lovin"
+      ],
+      "bytes": 402107
+    },
+    "platform": {
+      "host": "onair7.xdevel.com",
+      "path": "/proxy/xautocloud_hktn_2456",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Radio Art - Workout Grooves",
+    "country": "Greece",
+    "tags": "grooves,lounge,music",
+    "url": "http://air.radioart.com/fUp_tempo_grooves.mp3",
+    "codec": "MP3",
+    "bitrate": 96,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "RadioArt - Up Tempo Grooves",
+      "server": "Icecast 2.4.4",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Montgomery Gentry - Something to Be Proud Of"
+      ],
+      "bytes": 137793
+    },
+    "platform": {
+      "host": "air.radioart.com",
+      "path": "/fUp_tempo_grooves.mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "JazzRadio.fr Groove",
+    "country": "France",
+    "tags": "groove,soul",
+    "url": "https://jazz-wr08.ice.infomaniak.ch/jazz-wr08-128.mp3",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "JZR GROOVE",
+      "server": "IcecastSC 1.5.7",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Get ready - LADY"
+      ],
+      "bytes": 208125
+    },
+    "platform": {
+      "host": "jazz-wr08.ice.infomaniak.ch",
+      "path": "/jazz-wr08-128.mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "GROOVE RADIO",
+    "country": "",
+    "tags": "groove",
+    "url": "https://streams.radio.co/s14193ab17/listen",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Groove Radio",
+      "server": "streams-kansas2.radio.co",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Ajna (BE) & abrahamblue - You Make Me Fall In Love"
+      ],
+      "bytes": 200032
+    },
+    "platform": {
+      "host": "streams.radio.co",
+      "path": "/s14193ab17/listen",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "SUN Hip Hop",
+    "country": "France",
+    "tags": "groove,hip hop,jazz,r&b,rap",
+    "url": "https://diffusion.lafrap.fr/sun-hip-hop.mp3",
+    "codec": "MP3",
+    "bitrate": 160,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "SUN Hip-Hop",
+      "server": "Icecast 2.4.4",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "C"
+      ],
+      "bytes": 400511
+    },
+    "platform": {
+      "host": "diffusion.lafrap.fr",
+      "path": "/sun-hip-hop.mp3",
+      "platform": "icecast",
+      "title": "C'était quoi ce morceau ? Rendez-vous sur LeSonUnique.com",
+      "stamp": "",
+      "mount": "http://diffusion.lafrap.fr:8000/sun-hip-hop.mp3"
+    }
+  },
+  {
+    "name": "XJAZZ! - Movin' Grooves",
+    "country": "Germany",
+    "tags": "groove jazz,jazz",
+    "url": "https://xjazz.api.radiosphere.io/channels/supreme-movin-jazz/stream.mp3",
+    "codec": "MP3",
+    "bitrate": 0,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "cloudflare",
+      "content_type": "",
+      "titles": [],
+      "bytes": 1017
+    },
+    "platform": {
+      "host": "xjazz.api.radiosphere.io",
+      "path": "/channels/supreme-movin-jazz/stream.mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "N10.AS",
+    "country": "Canada",
+    "tags": "ambient,blues,classical,country,dance,disco,dub,electronic,experimental,groove,heavy metal,hiphop,house,indie,jazz,lifestyle,other,pop,post-punk,psychedelic,rap,reggae,rnb,rock,soul,special broadcast,talk,techno,world",
+    "url": "https://n10as.radiocult.fm/stream",
+    "codec": "MP3",
+    "bitrate": 320,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "n10.as",
+      "server": "Icecast",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "2026-10-31-Calico Radio"
+      ],
+      "bytes": 299835
+    },
+    "platform": {
+      "host": "n10as.radiocult.fm",
+      "path": "/stream",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Groove FM",
+    "country": "The United Kingdom Of Great Britain And Northern Ireland",
+    "tags": "70s,80s,dance,disco,funk,groove,oldies,soul",
+    "url": "https://groovefm.uk/listen/groove_fm/radio.mp3",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Groove FM",
+      "server": "nginx",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Steve Aoki feat. Waka Flocka Flame - Rage the Night Away (Club Edit)"
+      ],
+      "bytes": 205278
+    },
+    "platform": {
+      "host": "groovefm.uk",
+      "path": "/listen/groove_fm/radio.mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "MixStream Radio - Soul",
+    "country": "The Netherlands",
+    "tags": "24/7,funk,groove,mixstream,motown,music,netherlands,nonstop,online radio,rnb,smooth soul,soul,soul classics",
+    "url": "https://radio.mixstream.nl/soul.mp3",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "MixStream Radio - Soul & Funk",
+      "server": "openresty",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Bob Corritore - Baby Please Don"
+      ],
+      "bytes": 199430
+    },
+    "platform": {
+      "host": "radio.mixstream.nl",
+      "path": "/soul.mp3",
+      "platform": "icecast",
+      "title": "Bob Corritore - Baby Please Don't Go",
+      "stamp": "",
+      "mount": "http://radio.mixstream.nl:8000/soul.mp3"
+    }
+  },
+  {
+    "name": "Panacea Radio",
+    "country": "The United Kingdom Of Great Britain And Northern Ireland",
+    "tags": "funk,groove,soul",
+    "url": "https://stream-15.aiir.com/kqwcuxfxcwhtv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJrcXdjdXhmeGN3aHR2IiwiaG9zdCI6InN0cmVhbS0xNS5haWlyLmNvbSIsInJ0dGwiOjUsImp0aSI6IjVkMTNteVlIU0FXNE5STXpWNEdZeFEiLCJpYXQiOjE3Njg2MDczMzksImV4cCI6MTc2ODYwNzM5OX0.IvvTX4vVuMyuvTvxJQTRNTahLXGSgOeVK3c4JGax0ds",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "",
+      "content_type": "",
+      "titles": [],
+      "bytes": 145
+    },
+    "platform": {
+      "host": "stream-15.aiir.com",
+      "path": "/kqwcuxfxcwhtv",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Meiji Grooves Radio",
+    "country": "The United States Of America",
+    "tags": "breaks,funk,grooves,meiji,samples,soul",
+    "url": "https://radio.meiji.industries/grooves",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Meiji Sampler - Originals",
+      "server": "nginx/1.24.0 (Ubuntu)",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Ferkat Al Ard - Na"
+      ],
+      "bytes": 156094
+    },
+    "platform": {
+      "host": "radio.meiji.industries",
+      "path": "/grooves",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Vintage Obscura",
+    "country": "The United States Of America",
+    "tags": "obscure,rare groove,vintage music,vinyl",
+    "url": "https://radio.vintageobscura.net/stream",
+    "codec": "MP3",
+    "bitrate": 64,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Vintage Obscura Radio",
+      "server": "Icecast 2.4.4",
+      "content_type": "audio/mpeg",
+      "titles": [
+        ""
+      ],
+      "bytes": 110401
+    },
+    "platform": {
+      "host": "radio.vintageobscura.net",
+      "path": "/stream",
+      "platform": "icecast",
+      "title": "'Collection D\\'Arnell-Andrea - À L\\'Aurore Assassiné [France, Darkwave, Post-Punk] (1989)'",
+      "stamp": "",
+      "mount": "http://radio.vintageobscura.net:443/stream"
+    }
+  },
+  {
+    "name": "NREW Radio",
+    "country": "The United Kingdom Of Great Britain And Northern Ireland",
+    "tags": "ambient groove,background,chill,downtempo,focus,instrumental,lounge,study,work music",
+    "url": "http://s5.radio.co/s9a982dd0d/listen",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "NREW",
+      "server": "s5-hillsboro.radio.co",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "NREW - DF- T0011 - Right Where I Am"
+      ],
+      "bytes": 207320
+    },
+    "platform": {
+      "host": "s5.radio.co",
+      "path": "/s9a982dd0d/listen",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "HED KANDI CLUB",
+    "country": "The United States Of America",
+    "tags": "disco funk,funky house,groove,house,jazzy house,nu disco,tech house",
+    "url": "https://stream.zeno.fm/tfvcrmds7k8uv",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "",
+      "content_type": "",
+      "titles": [],
+      "bytes": 482
+    },
+    "platform": {
+      "host": "stream.zeno.fm",
+      "path": "/tfvcrmds7k8uv",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Blackstreet Radio",
+    "country": "Spain",
+    "tags": "disco,funk soul,groove",
+    "url": "https://listen.antonioesteve.es/listen/blackstreet_radio/live128.aac",
+    "codec": "AAC",
+    "bitrate": 0,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Blackstreet Radio",
+      "server": "cloudflare",
+      "content_type": "audio/aac",
+      "titles": [
+        "Roberto De Carlo feat. Colin Corvez - You are the one for me (Original Mix)"
+      ],
+      "bytes": 154771
+    },
+    "platform": {
+      "host": "listen.antonioesteve.es",
+      "path": "/listen/blackstreet_radio/live128.aac",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "iLive Radio",
+    "country": "Canada",
+    "tags": "boogie,funk,neo soul,r&b,rare groove,soul",
+    "url": "https://streaming.radio.co/s735df8c1c/listen",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "iLive Radio Toronto",
+      "server": "streaming-montreal.radio.co",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Maddslinky, Omar - Special (Atjazz Love Soul Remix)"
+      ],
+      "bytes": 205059
+    },
+    "platform": {
+      "host": "streaming.radio.co",
+      "path": "/s735df8c1c/listen",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Meiji Grooves Radio",
+    "country": "The United States Of America",
+    "tags": "breaks,funk,grooves,meiji,samples,soul",
+    "url": "https://radio.meiji.industries/grooves",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Meiji Sampler - Originals",
+      "server": "nginx/1.24.0 (Ubuntu)",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Ferkat Al Ard - Na"
+      ],
+      "bytes": 156094
+    },
+    "platform": {
+      "host": "radio.meiji.industries",
+      "path": "/grooves",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "1.FM - Funky Express",
+    "country": "Switzerland",
+    "tags": "funk,groove,r&b,soul",
+    "url": "http://strm112.1.fm/funkyexpress_mobile_mp3",
+    "codec": "MP3",
+    "bitrate": 256,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "1.FM Funky Express Radio",
+      "server": "DAS",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Zapp & Roger - I Heard It Through the Grapevine"
+      ],
+      "bytes": 407590
+    },
+    "platform": {
+      "host": "strm112.1.fm",
+      "path": "/funkyexpress_mobile_mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Prose FM",
+    "country": "France",
+    "tags": "groove,no ads",
+    "url": "https://play.radioking.io/prose",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "cloudflare",
+      "content_type": "text/html; charset=utf-8",
+      "titles": [],
+      "bytes": 732
+    },
+    "platform": {
+      "host": "play.radioking.io",
+      "path": "/prose",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Art Of Music",
+    "country": "Italy",
+    "tags": "disco,funk,house,nu-jazz,rare groove,soul,soulful",
+    "url": "http://sr6.inmystream.info:8024/stream",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "8192",
+      "icy_name": "ART OF MUSIC â¢ Web Radio",
+      "server": "",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Lenny Fontana - KPR Radio Show #294"
+      ],
+      "bytes": 363323
+    },
+    "platform": {
+      "host": "sr6.inmystream.info:8024",
+      "path": "/stream",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Groove Revival Radio",
+    "country": "Sweden",
+    "tags": "disco,funk,groove,soul",
+    "url": "https://mml2.prostream.se/listen/groove_revival_radio/radio.mp3",
+    "codec": "MP3",
+    "bitrate": 0,
+    "stream": {
+      "error": "TimeoutError: timed out"
+    },
+    "platform": {
+      "host": "mml2.prostream.se",
+      "path": "/listen/groove_revival_radio/radio.mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Radio Nova Vintage",
+    "country": "France",
+    "tags": "1980s,1990s,80s,90s,groove,oldies,rare groove,vintage,vintage music",
+    "url": "http://nova-vnt.ice.infomaniak.ch/nova-vnt-128.mp3",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "/nova-vnt-128",
+      "server": "AIS9 Streaming Server 9.2.1",
+      "content_type": "audio/mpeg",
+      "titles": [
+        ""
+      ],
+      "bytes": 244140
+    },
+    "platform": {
+      "host": "nova-vnt.ice.infomaniak.ch",
+      "path": "/nova-vnt-128.mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Yammat FM Soul Sayer",
+    "country": "Croatia",
+    "tags": "groove,r'n'b,soul",
+    "url": "https://stream.yammat.fm/listen/soul_sayer/radio.mp3",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Soul Sayer",
+      "server": "nginx",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Tomi Lumiere/Kavi - Trapped (feat. KAVI)"
+      ],
+      "bytes": 209969
+    },
+    "platform": {
+      "host": "stream.yammat.fm",
+      "path": "/listen/soul_sayer/radio.mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "LTBR FM",
+    "country": "The United Kingdom Of Great Britain And Northern Ireland",
+    "tags": "amapiano,classic rock,dub reggae,rare groove,reggae",
+    "url": "https://stream.ltbr.fm/live",
+    "codec": "MP3",
+    "bitrate": 0,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "London Tower Block Radio",
+      "server": "Icecast 2.4.4",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Coldharbour Lane - Brixton Hill At Dawn"
+      ],
+      "bytes": 222264
+    },
+    "platform": {
+      "host": "stream.ltbr.fm",
+      "path": "/live",
+      "platform": "icecast",
+      "title": "Coldharbour Lane - Brixton Hill At Dawn",
+      "stamp": "",
+      "mount": "http://stream.ltbr.fm:8000/live"
+    }
+  },
+  {
+    "name": "bigFM Groove Night",
+    "country": "Germany",
+    "tags": "2000er,90er,club,groove,hip-hop,rnb,soul,urban",
+    "url": "https://stream.bigfm.de/groovenight/mp3-128/radio-browser",
+    "codec": "MP3",
+    "bitrate": 0,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "Caddy",
+      "content_type": "audio/mpeg",
+      "titles": [],
+      "bytes": 529
+    },
+    "platform": {
+      "host": "stream.bigfm.de",
+      "path": "/groovenight/mp3-128/radio-browser",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "GX Radio",
+    "country": "Argentina",
+    "tags": "00s,1980's,2000s,80s,adult contemporary,adult hits,argentina,chillout,chillout+lounge,classic rock,club dance,dance music,electronic,eurodance,groove,old school,old school dance,oldies,pop,pop dance,pop music,pop rock,progressive rock,retro,retro hits,retro music,rock,rock argentino,rock en español,rock en español e inglés,soft adult contemporary,soft pop,spanish,synthpop,vintage music",
+    "url": "https://streaming01.radiosenlinea.com.ar:10961/stream",
+    "codec": "AAC+",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "SonicPanel",
+      "content_type": "",
+      "titles": [],
+      "bytes": 236
+    },
+    "platform": {
+      "host": "streaming01.radiosenlinea.com.ar:10961",
+      "path": "/stream",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "NOVA CLASSICS",
+    "country": "France",
+    "tags": "rare groove,world music",
+    "url": "http://nova-vnt.ice.infomaniak.ch/nova-vnt-256.aac",
+    "codec": "AAC",
+    "bitrate": 256,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "/nova-vnt-256",
+      "server": "AIS9 Streaming Server 9.2.1",
+      "content_type": "audio/aac",
+      "titles": [],
+      "bytes": 415351
+    },
+    "platform": {
+      "host": "nova-vnt.ice.infomaniak.ch",
+      "path": "/nova-vnt-256.aac",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Sun Radio Bar",
+    "country": "France",
+    "tags": "deep,groove,nu disco",
+    "url": "https://radio2.vip-radios.fm:18065/stream-128kmp3-BarSoulside",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Sun Radio - Bar (Bar - Soulside Radio)",
+      "server": "nginx/1.18.0",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Viktor Drzewiecki / Miqro & Milkwish - Viktor Drzewiecki - Massive ( Miqro & Milkwish Remix )"
+      ],
+      "bytes": 350551
+    },
+    "platform": {
+      "host": "radio2.vip-radios.fm:18065",
+      "path": "/stream-128kmp3-BarSoulside",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "XJAZZ! - Movin' Grooves",
+    "country": "Germany",
+    "tags": "groove jazz,jazz",
+    "url": "https://xjazz.api.radiosphere.io/channels/supreme-movin-jazz/stream.mp3",
+    "codec": "MP3",
+    "bitrate": 0,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "cloudflare",
+      "content_type": "",
+      "titles": [],
+      "bytes": 1019
+    },
+    "platform": {
+      "host": "xjazz.api.radiosphere.io",
+      "path": "/channels/supreme-movin-jazz/stream.mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "laut.fm - Shamanic Tunes",
+    "country": "",
+    "tags": "alternative,chillout,doom metal,groove,hard rock,psychedelic,rock,stoner rock,trip-hop",
+    "url": "http://stream.laut.fm/shamanic_tunes",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "openresty/1.29.2.3",
+      "content_type": "text/html",
+      "titles": [],
+      "bytes": 444
+    },
+    "platform": {
+      "host": "stream.laut.fm",
+      "path": "/shamanic_tunes",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "London Tower Block Radio",
+    "country": "The United Kingdom Of Great Britain And Northern Ireland",
+    "tags": "amapiano,classic rock,dub reggae,rare groove,reggae",
+    "url": "https://stream.ltbr.fm/live",
+    "codec": "MP3",
+    "bitrate": 0,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "London Tower Block Radio",
+      "server": "Icecast 2.4.4",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Coldharbour Lane - Brixton Hill At Dawn"
+      ],
+      "bytes": 220864
+    },
+    "platform": {
+      "host": "stream.ltbr.fm",
+      "path": "/live",
+      "platform": "icecast",
+      "title": "Coldharbour Lane - Brixton Hill At Dawn",
+      "stamp": "",
+      "mount": "http://stream.ltbr.fm:8000/live"
+    }
+  },
+  {
+    "name": "Black Corvette",
+    "country": "France",
+    "tags": "groove jazz,neo soul… 100%vocal,r&b soul",
+    "url": "https://radio2.vip-radios.fm:18084/stream-mp3-BlackCorvette",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Black Corvette",
+      "server": "nginx/1.18.0",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Tom Misch (ft. De La Soul) - I Wish"
+      ],
+      "bytes": 159025
+    },
+    "platform": {
+      "host": "radio2.vip-radios.fm:18084",
+      "path": "/stream-mp3-BlackCorvette",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "LeMixx Radio",
+    "country": "Switzerland",
+    "tags": "commercial-free,disco,funk,funky,groove,no ads,rare groove,rnb,soul,soulful",
+    "url": "http://maxxima.mine.nu/lemixx",
+    "codec": "MP3",
+    "bitrate": 320,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "LeMiXX",
+      "server": "nginx",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Burrell - Calling (1988)"
+      ],
+      "bytes": 303437
+    },
+    "platform": {
+      "host": "maxxima.mine.nu",
+      "path": "/lemixx",
+      "platform": "icecast",
+      "title": "Burrell - Calling (1988)",
+      "stamp": "31/Oct/2026:23:22:44 +0000",
+      "mount": "http://ns3203253.ip-141-95-33.eu:8000/lemixx"
+    }
+  }
+]

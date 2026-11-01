@@ -1,0 +1,6 @@
+# The raw captures of the audio are large and are not needed to read the
+# results: the JSON files of the same runs hold the numbers.
+*.mp3
+*.ts
+# The classes of the Media3 archive, extracted only to look at the API.
+aarchk/

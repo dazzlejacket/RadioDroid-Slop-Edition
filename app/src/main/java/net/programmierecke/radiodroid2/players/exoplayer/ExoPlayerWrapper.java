@@ -119,6 +119,9 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
     private Handler playerThreadHandler;
     private long lastObservedAudioPosition = -1;
 
+    /** The song the stream named last, empty when the stream named none. */
+    private String lastAnnouncedTitle = "";
+
     private Context context;
     private MediaSource audioSource;
     private RadioDataSourceFactory radioDataSourceFactory;
@@ -195,6 +198,7 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
         this.context = context;
         this.streamUrl = streamUrl;
         lastObservedAudioPosition = -1;
+        lastAnnouncedTitle = "";
 
         boolean newPlayer = false;
 
@@ -669,6 +673,7 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
                         StreamLiveInfo streamLiveInfo = new StreamLiveInfo(rawMetadata,
                                 Utils.getMetadataSeparators(context));
                         onDataSourceStreamLiveInfo(streamLiveInfo);
+                        announceStreamSong(rawMetadata.get(StreamLiveInfo.KEY_STREAM_TITLE));
                     }
                 } else if (entry instanceof IcyHeaders icyHeaders) {
                     AppLog.d(TAG, "IcyHeaders: " + icyHeaders);
@@ -679,6 +684,33 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
                 }
             }
         }
+    }
+
+    /**
+     * Reports the song that the stream itself named.
+     *
+     * <p>A station that names its songs in the stream does it for a moment
+     * and then is quiet again. The name and the place of the name in the
+     * audio are what show that an outside service is in step with this
+     * station, so both are reported. A name that did not change is not
+     * reported again.</p>
+     */
+    private void announceStreamSong(String rawTitle) {
+        if (rawTitle == null) {
+            return;
+        }
+        String title = rawTitle.trim();
+        if (title.isEmpty()) {
+            // The stream went quiet again. The song it named last is still
+            // the song that plays, so the name is remembered.
+            return;
+        }
+        if (title.equals(lastAnnouncedTitle)) {
+            return;
+        }
+        lastAnnouncedTitle = title;
+        long position = player == null ? 0 : player.getCurrentPosition();
+        stateListener.onStreamSongAnnounced(title, position);
     }
 
     /**

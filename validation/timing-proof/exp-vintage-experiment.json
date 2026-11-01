@@ -1,0 +1,2687 @@
+{
+  "stream": "https://radio.vintageobscura.net/stream",
+  "platform": "https://radio.vintageobscura.net/status-json.xsl",
+  "started_epoch": 1793489585.634,
+  "started_iso": "2026-10-31T23:33:05.633618+00:00",
+  "captured_seconds": 600.08,
+  "bytes": 4866751,
+  "headers": {
+    "server": "Icecast 2.4.4",
+    "connection": "Close",
+    "date": "Sat, 31 Oct 2026 23:33:05 GMT",
+    "content-type": "audio/mpeg",
+    "cache-control": "no-cache, no-store",
+    "expires": "Mon, 26 Jul 1997 05:00:00 GMT",
+    "pragma": "no-cache",
+    "access-control-allow-origin": "*",
+    "x-robots-tag": "noindex, nofollow",
+    "icy-br": "64",
+    "ice-audio-info": "bitrate=64;channels=2;samplerate=48000",
+    "icy-description": "Nearly 70,000 music-obsessed researchers scour the internet daily to uncover nearly forgotten music of every genre at reddit.com/r/vintageobscura All tracks are older than 25 years, and have fewer than 30k views on YouTube, Vintage Obscura Radio  plays the best of the tracks posted on the reddit sub.",
+    "icy-genre": "Vintage, 60s, 70s, 80s, 90s, Funk, Soul, New Wave, Punk, Post-Punk, Library, Reggae, Cumbia, Easy Listening, Lounge Music, World Music, Oldies, Obscure, Eclectic, Rock, Psych, Psychedelic, Surf, Jazz, Jazz-Funk, City Pop, Rock, Electronica",
+    "icy-name": "Vintage Obscura Radio",
+    "icy-pub": "1",
+    "icy-url": "https://vintageobscura.net/",
+    "icy-metaint": "16000"
+  },
+  "inband_titles": [
+    {
+      "at": 0.048,
+      "epoch": 1793489585.682,
+      "title": "Trubadurzy - Uśmiechajcie się dziewczęta [Poland, Psych Pop] (1969)"
+    },
+    {
+      "at": 2.067,
+      "epoch": 1793489587.701,
+      "title": ""
+    },
+    {
+      "at": 31.755,
+      "epoch": 1793489617.389,
+      "title": ""
+    },
+    {
+      "at": 61.972,
+      "epoch": 1793489647.606,
+      "title": ""
+    },
+    {
+      "at": 92.189,
+      "epoch": 1793489677.823,
+      "title": ""
+    },
+    {
+      "at": 103.948,
+      "epoch": 1793489689.582,
+      "title": "Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]"
+    },
+    {
+      "at": 121.876,
+      "epoch": 1793489707.509,
+      "title": ""
+    },
+    {
+      "at": 152.093,
+      "epoch": 1793489737.727,
+      "title": ""
+    },
+    {
+      "at": 181.781,
+      "epoch": 1793489767.415,
+      "title": ""
+    },
+    {
+      "at": 211.997,
+      "epoch": 1793489797.631,
+      "title": ""
+    },
+    {
+      "at": 242.187,
+      "epoch": 1793489827.821,
+      "title": ""
+    },
+    {
+      "at": 271.901,
+      "epoch": 1793489857.535,
+      "title": ""
+    },
+    {
+      "at": 302.092,
+      "epoch": 1793489887.726,
+      "title": ""
+    },
+    {
+      "at": 331.803,
+      "epoch": 1793489917.437,
+      "title": ""
+    },
+    {
+      "at": 337.949,
+      "epoch": 1793489923.582,
+      "title": "Kamuran Akkor - İkimiz Bir Fidanız [Turkey, Groovy Funk/Soul/Psych] (1975)"
+    },
+    {
+      "at": 361.997,
+      "epoch": 1793489947.63,
+      "title": ""
+    },
+    {
+      "at": 391.71,
+      "epoch": 1793489977.344,
+      "title": ""
+    },
+    {
+      "at": 421.901,
+      "epoch": 1793490007.534,
+      "title": ""
+    },
+    {
+      "at": 452.123,
+      "epoch": 1793490037.756,
+      "title": ""
+    },
+    {
+      "at": 481.806,
+      "epoch": 1793490067.44,
+      "title": ""
+    },
+    {
+      "at": 512.022,
+      "epoch": 1793490097.655,
+      "title": ""
+    },
+    {
+      "at": 541.71,
+      "epoch": 1793490127.343,
+      "title": ""
+    },
+    {
+      "at": 547.853,
+      "epoch": 1793490133.487,
+      "title": "Captain Groovy And His Bubblegum Army - Captain Groovy And His Bubblegum Army [US, Psychedelic Bubblegum] (1968)"
+    },
+    {
+      "at": 571.925,
+      "epoch": 1793490157.559,
+      "title": ""
+    }
+  ],
+  "platform_polls": [
+    {
+      "epoch": 1793489585.056,
+      "iso": "2026-10-31T23:33:05.055794+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "Trubadurzy - UÅmiechajcie siÄ dziewczÄta [Poland, Psych Pop] (1969)",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "Trubadurzy - UÅmiechajcie siÄ dziewczÄta [Poland, Psych Pop] (1969)"
+    },
+    {
+      "epoch": 1793489588.171,
+      "iso": "2026-10-31T23:33:08.171174+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'"
+    },
+    {
+      "epoch": 1793489591.318,
+      "iso": "2026-10-31T23:33:11.318301+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'"
+    },
+    {
+      "epoch": 1793489594.413,
+      "iso": "2026-10-31T23:33:14.412598+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'"
+    },
+    {
+      "epoch": 1793489597.494,
+      "iso": "2026-10-31T23:33:17.493865+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'"
+    },
+    {
+      "epoch": 1793489600.572,
+      "iso": "2026-10-31T23:33:20.572394+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'"
+    },
+    {
+      "epoch": 1793489603.659,
+      "iso": "2026-10-31T23:33:23.659441+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'"
+    },
+    {
+      "epoch": 1793489606.732,
+      "iso": "2026-10-31T23:33:26.732064+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'"
+    },
+    {
+      "epoch": 1793489609.818,
+      "iso": "2026-10-31T23:33:29.818410+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'"
+    },
+    {
+      "epoch": 1793489612.902,
+      "iso": "2026-10-31T23:33:32.902308+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'"
+    },
+    {
+      "epoch": 1793489615.985,
+      "iso": "2026-10-31T23:33:35.985235+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'"
+    },
+    {
+      "epoch": 1793489619.092,
+      "iso": "2026-10-31T23:33:39.092001+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'"
+    },
+    {
+      "epoch": 1793489622.169,
+      "iso": "2026-10-31T23:33:42.169303+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'"
+    },
+    {
+      "epoch": 1793489625.258,
+      "iso": "2026-10-31T23:33:45.257783+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'"
+    },
+    {
+      "epoch": 1793489628.34,
+      "iso": "2026-10-31T23:33:48.339633+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'"
+    },
+    {
+      "epoch": 1793489631.465,
+      "iso": "2026-10-31T23:33:51.465500+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'"
+    },
+    {
+      "epoch": 1793489634.552,
+      "iso": "2026-10-31T23:33:54.552408+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'"
+    },
+    {
+      "epoch": 1793489637.637,
+      "iso": "2026-10-31T23:33:57.637003+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'"
+    },
+    {
+      "epoch": 1793489640.709,
+      "iso": "2026-10-31T23:34:00.708905+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'"
+    },
+    {
+      "epoch": 1793489643.796,
+      "iso": "2026-10-31T23:34:03.795548+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'"
+    },
+    {
+      "epoch": 1793489646.868,
+      "iso": "2026-10-31T23:34:06.867880+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'"
+    },
+    {
+      "epoch": 1793489649.957,
+      "iso": "2026-10-31T23:34:09.956618+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'"
+    },
+    {
+      "epoch": 1793489653.034,
+      "iso": "2026-10-31T23:34:13.034125+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'"
+    },
+    {
+      "epoch": 1793489656.123,
+      "iso": "2026-10-31T23:34:16.122790+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'"
+    },
+    {
+      "epoch": 1793489659.215,
+      "iso": "2026-10-31T23:34:19.214773+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'"
+    },
+    {
+      "epoch": 1793489662.291,
+      "iso": "2026-10-31T23:34:22.291085+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'"
+    },
+    {
+      "epoch": 1793489665.362,
+      "iso": "2026-10-31T23:34:25.361971+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'"
+    },
+    {
+      "epoch": 1793489668.439,
+      "iso": "2026-10-31T23:34:28.439471+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'"
+    },
+    {
+      "epoch": 1793489671.509,
+      "iso": "2026-10-31T23:34:31.509441+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'"
+    },
+    {
+      "epoch": 1793489674.6,
+      "iso": "2026-10-31T23:34:34.599950+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'"
+    },
+    {
+      "epoch": 1793489677.729,
+      "iso": "2026-10-31T23:34:37.729248+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'"
+    },
+    {
+      "epoch": 1793489680.8,
+      "iso": "2026-10-31T23:34:40.799716+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'"
+    },
+    {
+      "epoch": 1793489683.889,
+      "iso": "2026-10-31T23:34:43.889066+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'"
+    },
+    {
+      "epoch": 1793489686.957,
+      "iso": "2026-10-31T23:34:46.956632+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Trubadurzy - U&#347;miechajcie si&#281; dziewcz&#281;ta [Poland, Psych Pop] (1969)'"
+    },
+    {
+      "epoch": 1793489690.028,
+      "iso": "2026-10-31T23:34:50.028172+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]"
+    },
+    {
+      "epoch": 1793489693.113,
+      "iso": "2026-10-31T23:34:53.113274+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]"
+    },
+    {
+      "epoch": 1793489696.2,
+      "iso": "2026-10-31T23:34:56.199563+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]"
+    },
+    {
+      "epoch": 1793489699.277,
+      "iso": "2026-10-31T23:34:59.277396+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]"
+    },
+    {
+      "epoch": 1793489702.356,
+      "iso": "2026-10-31T23:35:02.356244+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]"
+    },
+    {
+      "epoch": 1793489705.442,
+      "iso": "2026-10-31T23:35:05.442448+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]"
+    },
+    {
+      "epoch": 1793489708.534,
+      "iso": "2026-10-31T23:35:08.533825+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489711.611,
+      "iso": "2026-10-31T23:35:11.611140+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489714.695,
+      "iso": "2026-10-31T23:35:14.694529+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489717.78,
+      "iso": "2026-10-31T23:35:17.780279+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489720.851,
+      "iso": "2026-10-31T23:35:20.851395+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489723.959,
+      "iso": "2026-10-31T23:35:23.958647+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489727.059,
+      "iso": "2026-10-31T23:35:27.058854+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489730.151,
+      "iso": "2026-10-31T23:35:30.150626+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489733.248,
+      "iso": "2026-10-31T23:35:33.247651+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489736.34,
+      "iso": "2026-10-31T23:35:36.340227+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489739.411,
+      "iso": "2026-10-31T23:35:39.411267+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489742.507,
+      "iso": "2026-10-31T23:35:42.506916+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489745.594,
+      "iso": "2026-10-31T23:35:45.594301+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489748.713,
+      "iso": "2026-10-31T23:35:48.713166+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489751.821,
+      "iso": "2026-10-31T23:35:51.820860+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489754.889,
+      "iso": "2026-10-31T23:35:54.888526+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489757.96,
+      "iso": "2026-10-31T23:35:57.959726+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489761.054,
+      "iso": "2026-10-31T23:36:01.054106+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489764.232,
+      "iso": "2026-10-31T23:36:04.231768+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489767.41,
+      "iso": "2026-10-31T23:36:07.409962+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489770.498,
+      "iso": "2026-10-31T23:36:10.498113+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489773.586,
+      "iso": "2026-10-31T23:36:13.586460+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489776.689,
+      "iso": "2026-10-31T23:36:16.689511+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489779.779,
+      "iso": "2026-10-31T23:36:19.779376+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489782.87,
+      "iso": "2026-10-31T23:36:22.869940+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489785.961,
+      "iso": "2026-10-31T23:36:25.961370+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489789.04,
+      "iso": "2026-10-31T23:36:29.040267+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489792.118,
+      "iso": "2026-10-31T23:36:32.118104+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489795.197,
+      "iso": "2026-10-31T23:36:35.196898+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489798.279,
+      "iso": "2026-10-31T23:36:38.278633+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489801.354,
+      "iso": "2026-10-31T23:36:41.354027+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489804.456,
+      "iso": "2026-10-31T23:36:44.456510+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489807.544,
+      "iso": "2026-10-31T23:36:47.544371+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489810.623,
+      "iso": "2026-10-31T23:36:50.623080+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489813.729,
+      "iso": "2026-10-31T23:36:53.728700+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489816.817,
+      "iso": "2026-10-31T23:36:56.816595+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489819.947,
+      "iso": "2026-10-31T23:36:59.947249+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489823.037,
+      "iso": "2026-10-31T23:37:03.037035+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489826.12,
+      "iso": "2026-10-31T23:37:06.120235+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489829.2,
+      "iso": "2026-10-31T23:37:09.200379+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489832.284,
+      "iso": "2026-10-31T23:37:12.283973+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489835.369,
+      "iso": "2026-10-31T23:37:15.369247+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489838.446,
+      "iso": "2026-10-31T23:37:18.446196+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489841.545,
+      "iso": "2026-10-31T23:37:21.544587+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489844.631,
+      "iso": "2026-10-31T23:37:24.631405+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489847.725,
+      "iso": "2026-10-31T23:37:27.724644+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489850.797,
+      "iso": "2026-10-31T23:37:30.797449+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489853.888,
+      "iso": "2026-10-31T23:37:33.887738+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489856.974,
+      "iso": "2026-10-31T23:37:36.973645+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489860.057,
+      "iso": "2026-10-31T23:37:40.056687+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489863.164,
+      "iso": "2026-10-31T23:37:43.163814+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489866.265,
+      "iso": "2026-10-31T23:37:46.265514+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489869.34,
+      "iso": "2026-10-31T23:37:49.339868+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489872.41,
+      "iso": "2026-10-31T23:37:52.409645+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489875.494,
+      "iso": "2026-10-31T23:37:55.494369+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489878.586,
+      "iso": "2026-10-31T23:37:58.585944+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489881.656,
+      "iso": "2026-10-31T23:38:01.656453+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489884.759,
+      "iso": "2026-10-31T23:38:04.759373+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489887.838,
+      "iso": "2026-10-31T23:38:07.837915+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489890.928,
+      "iso": "2026-10-31T23:38:10.927951+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489894.03,
+      "iso": "2026-10-31T23:38:14.029753+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489897.132,
+      "iso": "2026-10-31T23:38:17.131766+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489900.222,
+      "iso": "2026-10-31T23:38:20.221975+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489903.324,
+      "iso": "2026-10-31T23:38:23.324404+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489906.426,
+      "iso": "2026-10-31T23:38:26.426325+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489909.528,
+      "iso": "2026-10-31T23:38:29.527719+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489912.602,
+      "iso": "2026-10-31T23:38:32.602312+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489915.683,
+      "iso": "2026-10-31T23:38:35.682747+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489918.754,
+      "iso": "2026-10-31T23:38:38.754344+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489921.843,
+      "iso": "2026-10-31T23:38:41.843232+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Greylock Mansion - Catafalque [Tucson, AZ, USA ; Heavy Psychedelic Rock] (1969) [Halloween: 01/31]'"
+    },
+    {
+      "epoch": 1793489924.927,
+      "iso": "2026-10-31T23:38:44.926932+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "Kamuran Akkor - Ä°kimiz Bir FidanÄ±z [Turkey, Groovy Funk/Soul/Psych] (1975)",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "Kamuran Akkor - Ä°kimiz Bir FidanÄ±z [Turkey, Groovy Funk/Soul/Psych] (1975)"
+    },
+    {
+      "epoch": 1793489928.012,
+      "iso": "2026-10-31T23:38:48.011536+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "Kamuran Akkor - Ä°kimiz Bir FidanÄ±z [Turkey, Groovy Funk/Soul/Psych] (1975)",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "Kamuran Akkor - Ä°kimiz Bir FidanÄ±z [Turkey, Groovy Funk/Soul/Psych] (1975)"
+    },
+    {
+      "epoch": 1793489931.102,
+      "iso": "2026-10-31T23:38:51.101852+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "Kamuran Akkor - Ä°kimiz Bir FidanÄ±z [Turkey, Groovy Funk/Soul/Psych] (1975)",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "Kamuran Akkor - Ä°kimiz Bir FidanÄ±z [Turkey, Groovy Funk/Soul/Psych] (1975)"
+    },
+    {
+      "epoch": 1793489934.178,
+      "iso": "2026-10-31T23:38:54.178298+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "Kamuran Akkor - Ä°kimiz Bir FidanÄ±z [Turkey, Groovy Funk/Soul/Psych] (1975)",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "Kamuran Akkor - Ä°kimiz Bir FidanÄ±z [Turkey, Groovy Funk/Soul/Psych] (1975)"
+    },
+    {
+      "epoch": 1793489937.283,
+      "iso": "2026-10-31T23:38:57.283300+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "Kamuran Akkor - Ä°kimiz Bir FidanÄ±z [Turkey, Groovy Funk/Soul/Psych] (1975)",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "Kamuran Akkor - Ä°kimiz Bir FidanÄ±z [Turkey, Groovy Funk/Soul/Psych] (1975)"
+    },
+    {
+      "epoch": 1793489940.36,
+      "iso": "2026-10-31T23:39:00.359788+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "Kamuran Akkor - Ä°kimiz Bir FidanÄ±z [Turkey, Groovy Funk/Soul/Psych] (1975)",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "Kamuran Akkor - Ä°kimiz Bir FidanÄ±z [Turkey, Groovy Funk/Soul/Psych] (1975)"
+    },
+    {
+      "epoch": 1793489943.443,
+      "iso": "2026-10-31T23:39:03.443186+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "Kamuran Akkor - Ä°kimiz Bir FidanÄ±z [Turkey, Groovy Funk/Soul/Psych] (1975)",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "Kamuran Akkor - Ä°kimiz Bir FidanÄ±z [Turkey, Groovy Funk/Soul/Psych] (1975)"
+    },
+    {
+      "epoch": 1793489946.517,
+      "iso": "2026-10-31T23:39:06.516972+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "Kamuran Akkor - Ä°kimiz Bir FidanÄ±z [Turkey, Groovy Funk/Soul/Psych] (1975)",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "Kamuran Akkor - Ä°kimiz Bir FidanÄ±z [Turkey, Groovy Funk/Soul/Psych] (1975)"
+    },
+    {
+      "epoch": 1793489949.601,
+      "iso": "2026-10-31T23:39:09.601250+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793489952.707,
+      "iso": "2026-10-31T23:39:12.707110+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793489955.816,
+      "iso": "2026-10-31T23:39:15.815994+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793489958.901,
+      "iso": "2026-10-31T23:39:18.901187+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793489961.982,
+      "iso": "2026-10-31T23:39:21.982250+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793489965.058,
+      "iso": "2026-10-31T23:39:25.057989+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793489968.14,
+      "iso": "2026-10-31T23:39:28.140142+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793489971.235,
+      "iso": "2026-10-31T23:39:31.235362+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793489974.327,
+      "iso": "2026-10-31T23:39:34.326836+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793489977.418,
+      "iso": "2026-10-31T23:39:37.418254+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793489980.52,
+      "iso": "2026-10-31T23:39:40.519883+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793489983.585,
+      "iso": "2026-10-31T23:39:43.585025+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793489986.662,
+      "iso": "2026-10-31T23:39:46.661806+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793489989.744,
+      "iso": "2026-10-31T23:39:49.744216+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793489992.825,
+      "iso": "2026-10-31T23:39:52.824591+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793489995.936,
+      "iso": "2026-10-31T23:39:55.936060+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793489999.05,
+      "iso": "2026-10-31T23:39:59.050011+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490002.129,
+      "iso": "2026-10-31T23:40:02.129120+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490005.221,
+      "iso": "2026-10-31T23:40:05.221164+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490008.327,
+      "iso": "2026-10-31T23:40:08.327155+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490011.409,
+      "iso": "2026-10-31T23:40:11.408802+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490014.485,
+      "iso": "2026-10-31T23:40:14.485304+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490017.56,
+      "iso": "2026-10-31T23:40:17.559559+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490020.662,
+      "iso": "2026-10-31T23:40:20.661656+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490023.742,
+      "iso": "2026-10-31T23:40:23.741976+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490026.858,
+      "iso": "2026-10-31T23:40:26.857711+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490029.959,
+      "iso": "2026-10-31T23:40:29.958988+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490033.065,
+      "iso": "2026-10-31T23:40:33.065319+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490036.134,
+      "iso": "2026-10-31T23:40:36.134238+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490039.211,
+      "iso": "2026-10-31T23:40:39.211049+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490042.321,
+      "iso": "2026-10-31T23:40:42.320618+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490045.401,
+      "iso": "2026-10-31T23:40:45.401479+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490048.506,
+      "iso": "2026-10-31T23:40:48.505728+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490051.604,
+      "iso": "2026-10-31T23:40:51.604401+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490054.68,
+      "iso": "2026-10-31T23:40:54.679682+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490057.76,
+      "iso": "2026-10-31T23:40:57.759938+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490060.839,
+      "iso": "2026-10-31T23:41:00.839027+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490063.921,
+      "iso": "2026-10-31T23:41:03.921188+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490067.009,
+      "iso": "2026-10-31T23:41:07.009095+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490070.089,
+      "iso": "2026-10-31T23:41:10.089361+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490073.161,
+      "iso": "2026-10-31T23:41:13.161499+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490076.245,
+      "iso": "2026-10-31T23:41:16.245264+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490079.335,
+      "iso": "2026-10-31T23:41:19.335392+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490082.432,
+      "iso": "2026-10-31T23:41:22.432143+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490085.54,
+      "iso": "2026-10-31T23:41:25.539571+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490088.622,
+      "iso": "2026-10-31T23:41:28.622274+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490091.69,
+      "iso": "2026-10-31T23:41:31.690265+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490094.812,
+      "iso": "2026-10-31T23:41:34.811759+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490097.898,
+      "iso": "2026-10-31T23:41:37.897601+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490100.968,
+      "iso": "2026-10-31T23:41:40.968373+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490104.056,
+      "iso": "2026-10-31T23:41:44.056492+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490107.153,
+      "iso": "2026-10-31T23:41:47.153298+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490110.255,
+      "iso": "2026-10-31T23:41:50.254725+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490113.392,
+      "iso": "2026-10-31T23:41:53.391892+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490116.47,
+      "iso": "2026-10-31T23:41:56.469529+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490119.613,
+      "iso": "2026-10-31T23:41:59.612559+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490122.694,
+      "iso": "2026-10-31T23:42:02.693969+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490125.777,
+      "iso": "2026-10-31T23:42:05.776886+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490128.859,
+      "iso": "2026-10-31T23:42:08.858996+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490131.94,
+      "iso": "2026-10-31T23:42:11.939717+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Kamuran Akkor - &#304;kimiz Bir Fidan&#305;z [Turkey, Groovy Funk/Soul/Psych] (1975)'"
+    },
+    {
+      "epoch": 1793490135.027,
+      "iso": "2026-10-31T23:42:15.027372+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "Captain Groovy And His Bubblegum Army - Captain Groovy And His Bubblegum Army [US, Psychedelic Bubblegum] (1968)",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "Captain Groovy And His Bubblegum Army - Captain Groovy And His Bubblegum Army [US, Psychedelic Bubblegum] (1968)"
+    },
+    {
+      "epoch": 1793490138.114,
+      "iso": "2026-10-31T23:42:18.114167+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "Captain Groovy And His Bubblegum Army - Captain Groovy And His Bubblegum Army [US, Psychedelic Bubblegum] (1968)",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "Captain Groovy And His Bubblegum Army - Captain Groovy And His Bubblegum Army [US, Psychedelic Bubblegum] (1968)"
+    },
+    {
+      "epoch": 1793490141.204,
+      "iso": "2026-10-31T23:42:21.203849+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "Captain Groovy And His Bubblegum Army - Captain Groovy And His Bubblegum Army [US, Psychedelic Bubblegum] (1968)",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "Captain Groovy And His Bubblegum Army - Captain Groovy And His Bubblegum Army [US, Psychedelic Bubblegum] (1968)"
+    },
+    {
+      "epoch": 1793490144.279,
+      "iso": "2026-10-31T23:42:24.279390+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "Captain Groovy And His Bubblegum Army - Captain Groovy And His Bubblegum Army [US, Psychedelic Bubblegum] (1968)",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "Captain Groovy And His Bubblegum Army - Captain Groovy And His Bubblegum Army [US, Psychedelic Bubblegum] (1968)"
+    },
+    {
+      "epoch": 1793490147.357,
+      "iso": "2026-10-31T23:42:27.356878+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "Captain Groovy And His Bubblegum Army - Captain Groovy And His Bubblegum Army [US, Psychedelic Bubblegum] (1968)",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "Captain Groovy And His Bubblegum Army - Captain Groovy And His Bubblegum Army [US, Psychedelic Bubblegum] (1968)"
+    },
+    {
+      "epoch": 1793490150.448,
+      "iso": "2026-10-31T23:42:30.448146+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "Captain Groovy And His Bubblegum Army - Captain Groovy And His Bubblegum Army [US, Psychedelic Bubblegum] (1968)",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "Captain Groovy And His Bubblegum Army - Captain Groovy And His Bubblegum Army [US, Psychedelic Bubblegum] (1968)"
+    },
+    {
+      "epoch": 1793490153.546,
+      "iso": "2026-10-31T23:42:33.545753+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "Captain Groovy And His Bubblegum Army - Captain Groovy And His Bubblegum Army [US, Psychedelic Bubblegum] (1968)",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "Captain Groovy And His Bubblegum Army - Captain Groovy And His Bubblegum Army [US, Psychedelic Bubblegum] (1968)"
+    },
+    {
+      "epoch": 1793490156.63,
+      "iso": "2026-10-31T23:42:36.629781+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "Captain Groovy And His Bubblegum Army - Captain Groovy And His Bubblegum Army [US, Psychedelic Bubblegum] (1968)",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "Captain Groovy And His Bubblegum Army - Captain Groovy And His Bubblegum Army [US, Psychedelic Bubblegum] (1968)"
+    },
+    {
+      "epoch": 1793490159.693,
+      "iso": "2026-10-31T23:42:39.692950+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Captain Groovy And His Bubblegum Army - Captain Groovy And His Bubblegum Army [US, Psychedelic Bubblegum] (1968)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Captain Groovy And His Bubblegum Army - Captain Groovy And His Bubblegum Army [US, Psychedelic Bubblegum] (1968)'"
+    },
+    {
+      "epoch": 1793490162.776,
+      "iso": "2026-10-31T23:42:42.775794+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Captain Groovy And His Bubblegum Army - Captain Groovy And His Bubblegum Army [US, Psychedelic Bubblegum] (1968)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Captain Groovy And His Bubblegum Army - Captain Groovy And His Bubblegum Army [US, Psychedelic Bubblegum] (1968)'"
+    },
+    {
+      "epoch": 1793490165.851,
+      "iso": "2026-10-31T23:42:45.850556+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Captain Groovy And His Bubblegum Army - Captain Groovy And His Bubblegum Army [US, Psychedelic Bubblegum] (1968)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Captain Groovy And His Bubblegum Army - Captain Groovy And His Bubblegum Army [US, Psychedelic Bubblegum] (1968)'"
+    },
+    {
+      "epoch": 1793490168.925,
+      "iso": "2026-10-31T23:42:48.925491+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Captain Groovy And His Bubblegum Army - Captain Groovy And His Bubblegum Army [US, Psychedelic Bubblegum] (1968)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Captain Groovy And His Bubblegum Army - Captain Groovy And His Bubblegum Army [US, Psychedelic Bubblegum] (1968)'"
+    },
+    {
+      "epoch": 1793490172.001,
+      "iso": "2026-10-31T23:42:52.001012+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Captain Groovy And His Bubblegum Army - Captain Groovy And His Bubblegum Army [US, Psychedelic Bubblegum] (1968)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Captain Groovy And His Bubblegum Army - Captain Groovy And His Bubblegum Army [US, Psychedelic Bubblegum] (1968)'"
+    },
+    {
+      "epoch": 1793490175.077,
+      "iso": "2026-10-31T23:42:55.076962+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Captain Groovy And His Bubblegum Army - Captain Groovy And His Bubblegum Army [US, Psychedelic Bubblegum] (1968)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Captain Groovy And His Bubblegum Army - Captain Groovy And His Bubblegum Army [US, Psychedelic Bubblegum] (1968)'"
+    },
+    {
+      "epoch": 1793490178.177,
+      "iso": "2026-10-31T23:42:58.176736+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Captain Groovy And His Bubblegum Army - Captain Groovy And His Bubblegum Army [US, Psychedelic Bubblegum] (1968)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Captain Groovy And His Bubblegum Army - Captain Groovy And His Bubblegum Army [US, Psychedelic Bubblegum] (1968)'"
+    },
+    {
+      "epoch": 1793490181.258,
+      "iso": "2026-10-31T23:43:01.257851+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Captain Groovy And His Bubblegum Army - Captain Groovy And His Bubblegum Army [US, Psychedelic Bubblegum] (1968)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Captain Groovy And His Bubblegum Army - Captain Groovy And His Bubblegum Army [US, Psychedelic Bubblegum] (1968)'"
+    },
+    {
+      "epoch": 1793490184.326,
+      "iso": "2026-10-31T23:43:04.326486+00:00",
+      "sources": [
+        {
+          "listenurl": "http://radio.vintageobscura.net:443/stream",
+          "title": "'Captain Groovy And His Bubblegum Army - Captain Groovy And His Bubblegum Army [US, Psychedelic Bubblegum] (1968)'",
+          "metadata_updated": "",
+          "stream_start": "Sun, 27 Sep 2026 22:33:59 +0000"
+        }
+      ],
+      "title": "'Captain Groovy And His Bubblegum Army - Captain Groovy And His Bubblegum Army [US, Psychedelic Bubblegum] (1968)'"
+    }
+  ],
+  "audio_file": "exp-vintage-20261031T234305Z.mp3"
+}

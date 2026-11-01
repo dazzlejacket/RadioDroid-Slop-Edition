@@ -41,6 +41,9 @@ public class RadioPlayer implements PlayerWrapper.PlayListener, Recordable {
 
         default void onAudioPositionAdvancing(long observedAtMillis) { }
 
+        /** The stream named a song at this place in the audio. */
+        default void onStreamSongAnnounced(String rawTitle, long positionMillis) { }
+
         void onPlayerWarning(final int messageId);
 
         void onPlayerError(final int messageId);
@@ -397,6 +400,10 @@ public class RadioPlayer implements PlayerWrapper.PlayListener, Recordable {
     }
     @Override public void onAudioPositionAdvancing(long observedAtMillis) {
         if (playerListener != null) playerListener.onAudioPositionAdvancing(observedAtMillis);
+    }
+
+    @Override public void onStreamSongAnnounced(String rawTitle, long positionMillis) {
+        if (playerListener != null) playerListener.onStreamSongAnnounced(rawTitle, positionMillis);
     }
 
 }

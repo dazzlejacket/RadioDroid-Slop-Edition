@@ -1,0 +1,3653 @@
+[
+  {
+    "name": "Dance Wave!",
+    "country": "Hungary",
+    "tags": "club dance electronic house trance",
+    "url": "https://dancewave.online/dance.mp3",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "cloudflare",
+      "content_type": "text/html; charset=UTF-8",
+      "titles": [],
+      "bytes": 818
+    },
+    "platform": {
+      "host": "dancewave.online",
+      "path": "/dance.mp3",
+      "platform": "icecast",
+      "title": "All about Dance from 2000 till today!",
+      "stamp": "",
+      "mount": "http://stream1.dancewave.online:8080/dance.mp3"
+    }
+  },
+  {
+    "name": "# TOP 100 CLUB CHARTS - DANCE & DJ MIX RADIO - 24 HOURS NON-STOP MUSIC @ TikTok Hits, Ibiza House, Sunset Lounge, Melodic Music, EDM, Deep House, Dance Music, Techno & Hypertechno, Rave Charts, Top 40 Charts, Latin, Reggaeton Music, Moombahton, Urban Hits, HipHop, Party & Clubbing Radio, Trending Chartmusic, R&B, Urban, Mixtape - & LIVE DJ SET ",
+    "country": "Germany",
+    "tags": "#,#charts,#club,#djmix,#mashup,#radio,#top100,00s,90s,beachclub,charts,chill house,chillout,chillout+lounge,club,club dance,club dance electronic house trance,club house,clubbing,dance house club  electronic techhouse,deejay,deep house,deep music,dj,dj mixes,dj remix,dj sets,edm,electro,electro techno,electronic,funky house,future house,hardstyle/handsup/edm,hip hop,hip-hop,hiphop,house,hypertechno,ibiza,latin,latin music,latin pop,lounge music,mashup,melodic house,minimal,minimal techno,moombahton,pop,progressive house,r&b,r&b/urban,rap hiphop rnb,rave,reggaeton,remixed,remixes,singlecharts,soulful house,sundowner,sunset,tech house,techno,top 40,top100,vocal deep",
+    "url": "https://breakz-2012-high.rautemusik.fm/?ref=radiobrowser-top100-clubcharts",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "nginx/1.22.1",
+      "content_type": "text/html; charset=UTF-8",
+      "titles": [],
+      "bytes": 722
+    },
+    "platform": {
+      "host": "breakz-2012-high.rautemusik.fm",
+      "path": "/",
+      "platform": "icecast",
+      "title": "",
+      "stamp": "",
+      "mount": "http://audio128.pop-radio.de"
+    }
+  },
+  {
+    "name": "Intense Radio - We love Dance 256K",
+    "country": "The Netherlands",
+    "tags": "clubhouse,dance,electronic,house,melodic,techno,trance",
+    "url": "https://secure.live-streams.nl/main",
+    "codec": "MP3",
+    "bitrate": 256,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Intense Radio - We love Dance 256K",
+      "server": "nginx",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Mason - Exceeder (Umek & Mike Vale Remix)"
+      ],
+      "bytes": 400441
+    },
+    "platform": {
+      "host": "secure.live-streams.nl",
+      "path": "/main",
+      "platform": "icecast",
+      "title": "Mason - Exceeder (Umek & Mike Vale Remix)",
+      "stamp": "",
+      "mount": "http://intenseradio.live-streams.nl:8000/main"
+    }
+  },
+  {
+    "name": "EuroDance 90 radio",
+    "country": "France",
+    "tags": "dancefloor,electronic dance music,eurodance,pop dance,pop music",
+    "url": "https://stream-eurodance90.fr/radio/8000/128.mp3?1627933323",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Eurodance 90 - eurodance90.fr",
+      "server": "nginx",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "X-Pression - There Is A Light (King Size Mix)"
+      ],
+      "bytes": 158968
+    },
+    "platform": {
+      "host": "stream-eurodance90.fr",
+      "path": "/radio/8000/128.mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "BBC Radio 6 Music",
+    "country": "The United Kingdom Of Great Britain And Northern Ireland",
+    "tags": "alternative,blues,dance,eclectic,electronic,experimental,funk,grime,hip hop,house,indie,jazz,metal,pop,punk,r&b,reggae,rock,ska,soul,techno,world",
+    "url": "http://as-hls-ww-live.akamaized.net/pool_81827798/live/ww/bbc_6music/bbc_6music.isml/bbc_6music-audio%3d320000.norewind.m3u8",
+    "codec": "UNKNOWN",
+    "bitrate": 0,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "c3",
+      "content_type": "application/vnd.apple.mpegurl",
+      "titles": [],
+      "bytes": 1777
+    },
+    "platform": {
+      "host": "as-hls-ww-live.akamaized.net",
+      "path": "/pool_81827798/live/ww/bbc_6music/bbc_6music.isml/bbc_6music-audio%3d320000.norewind.m3u8",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "FM4 | ORF | HQ",
+    "country": "Austria",
+    "tags": "orf,alternative mainstream,electronic,pop,rock,public radio",
+    "url": "https://orf-live.ors-shoutcast.at/fm4-q2a",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "",
+      "server": "nginx",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "FM4 Digital Konfusion | Mixshow mit DJ Joe-Joe und Gästen"
+      ],
+      "bytes": 403902
+    },
+    "platform": {
+      "host": "orf-live.ors-shoutcast.at",
+      "path": "/fm4-q2a",
+      "platform": "icecast",
+      "title": "FM4 Digital Konfusion | Mixshow mit DJ Joe-Joe und Gästen",
+      "stamp": "31/Oct/2026:23:25:36 +0000",
+      "mount": "http://ors-sn05.ors-shoutcast.at:8000/fm4-q2a"
+    }
+  },
+  {
+    "name": " #100 BEST IBIZA DEEP HOUSE",
+    "country": "Canada",
+    "tags": "chill,chill house,chillout,chillout+lounge,club dance,club house,community radio,dance,deep,deep house,electronic,fm,high quality audio,hits,house,music,news,public radio,radio,soulful house",
+    "url": "https://stream.zeno.fm/lwv6zqgtv1dtv",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "",
+      "content_type": "",
+      "titles": [],
+      "bytes": 482
+    },
+    "platform": {
+      "host": "stream.zeno.fm",
+      "path": "/lwv6zqgtv1dtv",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Radio Ibiza",
+    "country": "Italy",
+    "tags": "dance,electronica,napoli",
+    "url": "http://wma08.fluidstream.net:5010/;stream.aac",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "Apache/2.4.6 (CentOS)",
+      "content_type": "text/html; charset=iso-8859-1",
+      "titles": [],
+      "bytes": 489
+    },
+    "platform": {
+      "host": "wma08.fluidstream.net:5010",
+      "path": "/;stream.aac",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "# TOP 100 DJ CHARTS - DJ REMIX & CHARTS RADIO @ TikTok Charts, Electronic Music, EDM, House, Deep House, Dance Music, Techno & Hypertechno, Top40, Latin Charts, Reggaeton, Urban, HipHop, Club & Party Radio - & LIVE DJ SETS ",
+    "country": "Germany",
+    "tags": "#90s,#charts,2000s,2010s,bass house,beachclub,charts,chillout,club,club dance electronic house trance,clubbing,dance music,dance top40,dancehall,deejay,deep house,deep techno,dj,dj mixes,dj remix,dj sets,edm,edm radioshows,electro house,electro techno,electronic dance music,funky house,hotel,house,house techno,house/soulful/deep house,houseparty,hypertechno,latin music,live dj,live music,liveset,lounge,mainstream,mainstream music,mainstream urban,mashup,minimal techno,música urbana,partymix,pop,progressive house,radio,radioshow,reggaeton,remix,remixed,rnb,singlecharts,soulful,soulful house,sundowner,techno,technology,top 40 hits,top charts,top hits,top100,urban",
+    "url": "https://breakz-high.rautemusik.fm/?ref=radiobrowser-top100-djcharts",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "nginx/1.22.1",
+      "content_type": "text/html; charset=UTF-8",
+      "titles": [],
+      "bytes": 720
+    },
+    "platform": {
+      "host": "breakz-high.rautemusik.fm",
+      "path": "/",
+      "platform": "icecast",
+      "title": "",
+      "stamp": "",
+      "mount": "http://audio128.pop-radio.de"
+    }
+  },
+  {
+    "name": "Frisky",
+    "country": "The United States Of America",
+    "tags": "electronic,frisky,new york city,progressive",
+    "url": "http://stream2.friskyradio.com/frisky_mp3_hi",
+    "codec": "MP3",
+    "bitrate": 96,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "FRISKY",
+      "server": "nginx/1.18.0 (Ubuntu)",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Christian Monique - FRISKY | SEVENTEEN - ChristianMonique | FRISKY.fm for track titles and to stream this mix"
+      ],
+      "bytes": 408299
+    },
+    "platform": {
+      "host": "stream2.friskyradio.com",
+      "path": "/frisky_mp3_hi",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Los 40 Dance",
+    "country": "Spain",
+    "tags": "dance,dance music,edm,electro,electronic,house",
+    "url": "http://playerservices.streamtheworld.com/api/livestream-redirect/LOS40_DANCE_SC",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "",
+      "content_type": "",
+      "titles": [],
+      "bytes": 344
+    },
+    "platform": {
+      "host": "playerservices.streamtheworld.com",
+      "path": "/api/livestream-redirect/LOS40_DANCE_SC",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Ibiza Global Radio",
+    "country": "Spain",
+    "tags": "dance,electronic,house",
+    "url": "http://ibizaglobalradio.streaming-pro.com:8024/",
+    "codec": "MP3",
+    "bitrate": 0,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "SimpleHTTP/0.6 Python/3.11.2",
+      "content_type": "text/plain",
+      "titles": [],
+      "bytes": 316
+    },
+    "platform": {
+      "host": "ibizaglobalradio.streaming-pro.com:8024",
+      "path": "/",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Sunshine Live - Techno",
+    "country": "Germany",
+    "tags": "dance,electronic,minimal,techno",
+    "url": "http://stream.sunshine-live.de/techno/mp3-192/stream.sunshine-live.de/",
+    "codec": "MP3",
+    "bitrate": 0,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "Caddy",
+      "content_type": "audio/mpeg",
+      "titles": [],
+      "bytes": 511
+    },
+    "platform": {
+      "host": "stream.sunshine-live.de",
+      "path": "/techno/mp3-192/stream.sunshine-live.de/",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Sunshine Live",
+    "country": "Germany",
+    "tags": "electronic,house,techno",
+    "url": "http://sunsl.streamabc.net/sunsl-sslsimulcast-mp3-192-4434053?sABC=6557p1o3%230%236080533n48sp2nrq0o4389q6o67o3qps%23fgernz.fhafuvar-yvir.qr&aw_0_1st.playerid=stream.sunshine-live.de&amsparams=playerid:stream.sunshine-live.de;skey:1700250035",
+    "codec": "MP3",
+    "bitrate": 0,
+    "stream": {
+      "metaint": "8192",
+      "icy_name": "SUNSHINE LIVE - Simulcast",
+      "server": "QuantumCast Streamer (Version v1.30.9 SHA:71054a870f7cb63002fb8dcb52f3e45b59a3b876 26.10.06 19:48:30)",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "SUNSHINE LIVE - Simulcast"
+      ],
+      "bytes": 411235
+    },
+    "platform": {
+      "host": "sunsl.streamabc.net",
+      "path": "/sunsl-sslsimulcast-mp3-192-4434053",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "SomaFM Space Station Soma (128k AAC)",
+    "country": "The United States Of America",
+    "tags": "ambient,electronica,mid-tempo",
+    "url": "https://ice5.somafm.com/spacestation-128-aac",
+    "codec": "AAC",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "",
+      "content_type": "",
+      "titles": [],
+      "bytes": 0
+    },
+    "platform": {
+      "host": "ice5.somafm.com",
+      "path": "/spacestation-128-aac",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "_DEEJAY REMIXE_ Your Radio for finest House, EDM, Electro, Dance, Mashup, Hypertechno, Techno, Bootleg, Charts, Top40, Chillout, Lounge, HipHop, Urban & Latin Party DJ Remixes!",
+    "country": "Germany",
+    "tags": "#mashup,bass,beach music,breaks,breakz,breakzfm,charts,chill,chill house,chillout,club,club dance electronic house trance,clubbing,dance,deejay,deep house,dj mix,dj mixes,dj remix,dj sets,djmix,edm,electronic,electronic dance music,electronic music,electropop,hard techno,high energy,house,houseparty,hypertechno,latin pop,local radio,lounge,mashup,mixtape,music non stop,online,online radio,party,partymix,partymusik,pool beach bar,promodj,public radio,rap hiphop rnb,reggaeton,remix,remixed,remixes,rnb,smooth,techno,top 40,urban",
+    "url": "https://breakz-high.rautemusik.fm/?ref=radiobrowser-deejay-remixes-radio",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "nginx/1.22.1",
+      "content_type": "text/html; charset=UTF-8",
+      "titles": [],
+      "bytes": 725
+    },
+    "platform": {
+      "host": "breakz-high.rautemusik.fm",
+      "path": "/",
+      "platform": "icecast",
+      "title": "",
+      "stamp": "",
+      "mount": "http://audio128.pop-radio.de"
+    }
+  },
+  {
+    "name": "Jovem Pan FM - Florianópolis - SC",
+    "country": "Brazil",
+    "tags": "chr,contemporary hits radio,dance,electronic dance music,jovem,jovem pan,pop,pop rock,top 40",
+    "url": "https://live.paineldj.com.br/proxy/jfloripa?mp=/stream",
+    "codec": "AAC+",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "8192",
+      "icy_name": "My Station name",
+      "server": "nginx/1.24.0 (Ubuntu)",
+      "content_type": "audio/aacp",
+      "titles": [],
+      "bytes": 351331
+    },
+    "platform": {
+      "host": "live.paineldj.com.br",
+      "path": "/proxy/jfloripa",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "__TRANCE__ by rautemusik (rm.fm)",
+    "country": "Germany",
+    "tags": "electro,electro house,electronic,hits,progressive psytrance,progressive trance,psytrance,trance,vocal trance",
+    "url": "https://trance-high.rautemusik.fm/?ref=radiobrowser",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "nginx/1.22.1",
+      "content_type": "text/html; charset=UTF-8",
+      "titles": [],
+      "bytes": 704
+    },
+    "platform": {
+      "host": "trance-high.rautemusik.fm",
+      "path": "/",
+      "platform": "icecast",
+      "title": "",
+      "stamp": "",
+      "mount": "http://audio128.pop-radio.de"
+    }
+  },
+  {
+    "name": "TranceBase.FM - AAC HD 256k",
+    "country": "Germany",
+    "tags": "electronic,techno,trance",
+    "url": "http://listen.trancebase.fm/tunein-aac-hd-pls",
+    "codec": "AAC",
+    "bitrate": 256,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "nginx",
+      "content_type": "",
+      "titles": [],
+      "bytes": 230
+    },
+    "platform": {
+      "host": "listen.trancebase.fm",
+      "path": "/tunein-aac-hd-pls",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "TechnoBase.FM",
+    "country": "Germany",
+    "tags": "electronic",
+    "url": "https://listener3.mp3.tb-group.fm/tb.mp3",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "TechnoBase.FM - 24h Techno, Dance, HandsUp and More",
+      "server": "Icecast 2.4.0-kh15-addlog-fix with AdBreak 1.1.3",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Marc Manga - Chaze The Sun"
+      ],
+      "bytes": 206348
+    },
+    "platform": {
+      "host": "listener3.mp3.tb-group.fm",
+      "path": "/tb.mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "KEXP",
+    "country": "The United States Of America",
+    "tags": "afrobeats,alternative,alternative rock,ambient,dj mixes,dj remix,djs,electronic,folk,highlife,hip hop,indie,indie rock,jazz,live sessions,local music,mrcrosby,music,punk,rock,talk",
+    "url": "https://kexp.streamguys1.com/kexp160.aac?listenerid=f4bcb5c771d830fbdd4195088a946ea6&awparams=companionAds%3Atrue",
+    "codec": "AAC",
+    "bitrate": 162,
+    "stream": {
+      "metaint": "4096",
+      "icy_name": "KEXP 90.3 FM",
+      "server": "AIS Streaming Server 9.1.4",
+      "content_type": "audio/aacp",
+      "titles": [],
+      "bytes": 125699
+    },
+    "platform": {
+      "host": "kexp.streamguys1.com",
+      "path": "/kexp160.aac",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": " # 100 NU-DISCO CENTRAL RADIO",
+    "country": "Italy",
+    "tags": "club dance,clubbing,community radio,dance,dance hits,disco,electronic,euro disco,fm,high quality audio,hits,italo disco,music,nu disco,public radio,radio",
+    "url": "https://stream.zeno.fm/jqhhzffjynbuv",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "",
+      "content_type": "",
+      "titles": [],
+      "bytes": 482
+    },
+    "platform": {
+      "host": "stream.zeno.fm",
+      "path": "/jqhhzffjynbuv",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Beats Radio",
+    "country": "Canada",
+    "tags": "dance,edm,electronic",
+    "url": "https://satcom.rfchosting.ca:8100/stream",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "error": "SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)"
+    },
+    "platform": {
+      "host": "satcom.rfchosting.ca:8100",
+      "path": "/stream",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Technolovers EDM",
+    "country": "Germany",
+    "tags": "club house,dance,edm,electro,electro house,electronic,electronic dance music,electronica,electropop,house,pop dance",
+    "url": "https://stream.technolovers.fm/edm?ref=radiobrowser",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "nginx/1.22.1",
+      "content_type": "text/html; charset=UTF-8",
+      "titles": [],
+      "bytes": 715
+    },
+    "platform": {
+      "host": "stream.technolovers.fm",
+      "path": "/edm",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": " # RdMix DJSET 70s 80s 90s",
+    "country": "Canada",
+    "tags": "1970s,1980s,1990s,70's,70er,70s,70s disco,80's,80er,80s,90's,90er,90s,anni 70,anni 80,anni 90,classic hip hop,classic hits,classic hits 60s 70a 80s,club house,dance,dance music,dance pop,dancefloor,disco,disco funk,discomusic 70,discomusic 80,dj,dj mix,dj mixes,dj remix,dj sets,electronic,euro disco,eurodance,fm,funky,funky 70,goldies,high quality audio,hip-hop and rap oldies,hits,house,italo disco,music,music 70s 80s 90s,musica,musica anni 70,musica anni 80,oldies,oldschool,pop,pop music,public radio,radio,rap,studio 54,techno,vintage music,vintage radio",
+    "url": "https://cast1.torontocast.com:4560/stream",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "32768",
+      "icy_name": "RDMIX DJSET 70s 80s 90s",
+      "server": "",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "RdMix - Vintage80s(20260821) Only Funk"
+      ],
+      "bytes": 352095
+    },
+    "platform": {
+      "host": "cast1.torontocast.com:4560",
+      "path": "/stream",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Radio M2O",
+    "country": "Italy",
+    "tags": "commercial,dance,electronic,house",
+    "url": "https://4c4b867c89244861ac216426883d1ad0.msvdn.net/radiom2o/radiom2o/master_ma.m3u8",
+    "codec": "AAC+",
+    "bitrate": 122,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "MainStreaming Delivery Edge",
+      "content_type": "application/vnd.apple.mpegurl",
+      "titles": [],
+      "bytes": 571
+    },
+    "platform": {
+      "host": "4c4b867c89244861ac216426883d1ad0.msvdn.net",
+      "path": "/radiom2o/radiom2o/master_ma.m3u8",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Mixadance FM",
+    "country": "The Russian Federation",
+    "tags": "dance,electro,electronic,house,music",
+    "url": "https://stream.mixadance.fm/mixadance",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Mixadance Fm",
+      "server": "nginx/1.24.0 (Ubuntu)",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Acrobat - Side Quest (Extended Mix)"
+      ],
+      "bytes": 200718
+    },
+    "platform": {
+      "host": "stream.mixadance.fm",
+      "path": "/mixadance",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "FM4 | ORF",
+    "country": "Austria",
+    "tags": "orf,alternative mainstream,electronic,pop,rock,public radio",
+    "url": "https://orf-live.ors-shoutcast.at/fm4-q1a",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "",
+      "server": "nginx",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "FM4 Digital Konfusion | Mixshow mit DJ Joe-Joe und Gästen",
+        "FM4 Digital Konfusion | fm4.orf.at"
+      ],
+      "bytes": 353683
+    },
+    "platform": {
+      "host": "orf-live.ors-shoutcast.at",
+      "path": "/fm4-q1a",
+      "platform": "icecast",
+      "title": "FM4 Digital Konfusion | fm4.orf.at",
+      "stamp": "31/Oct/2026:23:26:09 +0000",
+      "mount": "http://ors-sn05.ors-shoutcast.at:8000/fm4-q1a"
+    }
+  },
+  {
+    "name": " # RdMix Italo Disco 80s",
+    "country": "Canada",
+    "tags": "1980,1980s,1980s hits,80's,80er,80s,anni 80,classic hits,club dance,club hits,dance,dance music,dance pop,disco,dj,dj mix,dj mixes,dj remix,electronic,fm,hits,italo dance,italo disco,italo-disco,italy,local radio,mixed,music,musica,musica anni 80,oldies,pop,pop dance,pop music,public radio,radio,radio anni 80,the best of 80's",
+    "url": "https://cast1.torontocast.com:2130/stream",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "32768",
+      "icy_name": "RDMIX ITALO DISCO 80S",
+      "server": "",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Jack Is Fallen - That"
+      ],
+      "bytes": 403715
+    },
+    "platform": {
+      "host": "cast1.torontocast.com:2130",
+      "path": "/stream",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": " CAPITAL DANCE: The UK's Official Dance Station",
+    "country": "The United Kingdom Of Great Britain And Northern Ireland",
+    "tags": "capital,capital dance,dab+,dance,dance music,edm,electronic dance music,england,entertainment,europe,global radio,london,moi merino,music,radio,uk,united kingdom",
+    "url": "https://media-ssl.musicradio.com/CapitalDance",
+    "codec": "AAC",
+    "bitrate": 48,
+    "stream": {
+      "metaint": "8000",
+      "icy_name": "Capital Dance",
+      "server": "",
+      "content_type": "audio/aac",
+      "titles": [
+        "ANOTR feat. 54 Ultra - Talk To You",
+        "ANOTR feat. 54 Ultra - Talk To You",
+        "ANOTR feat. 54 Ultra - Talk To You",
+        "ANOTR feat. 54 Ultra - Talk To You",
+        "ANOTR feat. 54 Ultra - Talk To You",
+        "ANOTR feat. 54 Ultra - Talk To You",
+        "ANOTR feat. 54 Ultra - Talk To You",
+        "ANOTR feat. 54 Ultra - Talk To You",
+        "ANOTR feat. 54 Ultra - Talk To You",
+        "ANOTR feat. 54 Ultra - Talk To You",
+        "ANOTR feat. 54 Ultra - Talk To You",
+        "ANOTR feat. 54 Ultra - Talk To You",
+        "ANOTR feat. 54 Ultra - Talk To You",
+        "ANOTR feat. 54 Ultra - Talk To You",
+        "ANOTR feat. 54 Ultra - Talk To You"
+      ],
+      "bytes": 131113
+    },
+    "platform": {
+      "host": "media-ssl.musicradio.com",
+      "path": "/CapitalDance",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "RTL 102.5 Disco",
+    "country": "Italy",
+    "tags": "club,dance,electronic dance music,eurodance,house",
+    "url": "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S51100361/Sz3kCA55PrRh/playlist_audio.m3u8",
+    "codec": "AAC",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "MainStreaming Delivery Edge",
+      "content_type": "application/vnd.apple.mpegurl",
+      "titles": [],
+      "bytes": 773
+    },
+    "platform": {
+      "host": "dd782ed59e2a4e86aabf6fc508674b59.msvdn.net",
+      "path": "/live/S51100361/Sz3kCA55PrRh/playlist_audio.m3u8",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Pescobar Radio",
+    "country": "Romania",
+    "tags": "afro house,chill,dance,deep,deep house,electronic,house,relax",
+    "url": "https://listen.radioking.com/radio/701141/stream/766385",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Pescobar Radio",
+      "server": "",
+      "content_type": "audio/mpeg",
+      "titles": [
+        " - PESCOBAR RADIO - JIngle - NIGHT - After midnight deeper still",
+        "Qodes - Dime"
+      ],
+      "bytes": 211281
+    },
+    "platform": {
+      "host": "listen.radioking.com",
+      "path": "/radio/701141/stream/766385",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "#CLUB CHARTS -> TOP 100 || IMMER AKTUELL || DJ CHARTS || HOUSE, EDM, DEEP HOUSE - TECH HOUSE - TECHNO - MELODIC TECHNO - EDM - ELECTRONIC DANCE MUSIC - CLUB - DJ - DJ MIX - REMIX - FESTIVAL - FESTIVAL RADIO - IBIZA - IBIZA HOUSE - SUMMER HOUSE - BEACH CLUB - CHILLOUT - LOUNGE - RAVE - PARTY MUSIC - NIGHTLIFE - URBAN - HIP HOP - RNB - AFRO HOUSE - LATIN HOUSE - TRANCE - HARDSTYLE - HARDCORE",
+    "country": "Germany",
+    "tags": "24/7,ambient,charts,chillout,dance,dance pop,deep house,dj mixes,dj remix,dj sets,electronic,electronica,eurodance,hiphop,house,instagram,jazz,klassik,lounge,lounge music,mainstream,mix,news,non-stop,non-stop music,party,party hits,partymix,pop,pop dance,radio,tech house,techno,tiktok,top 40,top charts,top40,vocal jazz",
+    "url": "https://radio.breakz.fm/?ref=club2-71",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "nginx/1.22.1",
+      "content_type": "text/html; charset=UTF-8",
+      "titles": [],
+      "bytes": 700
+    },
+    "platform": {
+      "host": "radio.breakz.fm",
+      "path": "/",
+      "platform": "icecast",
+      "title": "",
+      "stamp": "",
+      "mount": "http://audio128.pop-radio.de"
+    }
+  },
+  {
+    "name": "NEU RADIO",
+    "country": "Italy",
+    "tags": "afrobeats,alternative,ambient,arts,beats,black,breakbeat,cinema,culture,dub,electronic,electropop,experimental,funk,house,indie pop,indie rock,jazz,local news,minimal,minimal wave,music,new wave,news,nu-jazz,post-punk,post-rock,reggae,soul,synth,synthwave,world,worldbeat",
+    "url": "https://nr9.newradio.it/proxy/ebaruffa?mp=/stream",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "NEU RADIO",
+      "server": "nginx/1.22.1",
+      "content_type": "audio/mpeg; charset=UTF-8",
+      "titles": [
+        "- Lost In Translation - Sometimes - My Bloody Valentine"
+      ],
+      "bytes": 158971
+    },
+    "platform": {
+      "host": "nr9.newradio.it",
+      "path": "/proxy/ebaruffa",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "# Aktuelle HITS - 24H NON-STOP MUSIC - DANCE & DJ MIX RADIO @ TikTok Hits, Ibiza House, Sunset Lounge, Melodic Music, EDM, Deep House, Dance Music, Techno & Hypertechno, Rave Charts, Top 40 Charts, Latin, Reggaeton Music, Moombahton, Urban Hits, HipHop, Party & Clubbing Radio, Trending Chartmusic, R&B, Urban, Mixtape - & LIVE DJ SET",
+    "country": "Germany",
+    "tags": "#,#charts,#dj,#hits,#mixtapes,00s,90s,adult contemporary,charts,chill house,chillout,club,club dance,clubbing,dance,dance music,deejay,deejay remix,dj remix,dj sets,edm,electro house,electronic,hiphop,hits,house,houseparty,latin music,latin pop,livestream,madewithheart,moombahton,non-stop,pop,pop dance,pop music,popular,rave,reggaeton,remix,rnb,summer,summer hits,summer lounge,summer radio,summer tunes,techno,top 100,top 40,top 40 hits,top charts,top hits,urban,yearmix",
+    "url": "https://breakz-2012-high.rautemusik.fm/?ref=radiobrowser-akthits",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "nginx/1.22.1",
+      "content_type": "text/html; charset=UTF-8",
+      "titles": [],
+      "bytes": 712
+    },
+    "platform": {
+      "host": "breakz-2012-high.rautemusik.fm",
+      "path": "/",
+      "platform": "icecast",
+      "title": "",
+      "stamp": "",
+      "mount": "http://audio128.pop-radio.de"
+    }
+  },
+  {
+    "name": "SomaFM Lush (128k MP3)",
+    "country": "The United States Of America",
+    "tags": "electronic,femalevocals,lounge,mellow,vocal",
+    "url": "https://ice2.somafm.com/lush-128-mp3",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "",
+      "content_type": "",
+      "titles": [],
+      "bytes": 0
+    },
+    "platform": {
+      "host": "ice2.somafm.com",
+      "path": "/lush-128-mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": " - NEUERSCHEINUNGEN - Radio Charts - DJ Charts - Club Charts - Top 100 - Top 40 Club - Pop, Hip-Hop, Dance, EDM, House, Techno, R&B, Trap, Reggaeton, Afrobeat, Indie-Pop, Tropical House, Future Bass, Electro Swing, Synthwave, Deep House, Progressive House, Vocal House, DJ Sets, Remix, Mashup, Dancefloor, Festival-Hits, Club-Hits, Nightlife, Underground.",
+    "country": "Germany",
+    "tags": "chillout,club,club dance,dj,dj sets,electro sets,electronic dance music,future bass,house,ibiza,mashup,non-stop music,pop,pop dance,pop music,promodj,radiocharts,remixes,soul,sunset,tech house,techhouse,top 100,top 40,top charts,top club,top hits,top100,top40",
+    "url": "https://breakz-high.rautemusik.fm/?ref=rb-neuerscheinungen",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "nginx/1.22.1",
+      "content_type": "text/html; charset=UTF-8",
+      "titles": [],
+      "bytes": 711
+    },
+    "platform": {
+      "host": "breakz-high.rautemusik.fm",
+      "path": "/",
+      "platform": "icecast",
+      "title": "",
+      "stamp": "",
+      "mount": "http://audio128.pop-radio.de"
+    }
+  },
+  {
+    "name": " BBC RADIO 1 DANCE: The biggest current, future and classic dance vibes",
+    "country": "The United Kingdom Of Great Britain And Northern Ireland",
+    "tags": "bbc,bbc radio 1,bbc radio 1 dance,club dance,dab+,dance,dance music,edm,electronic dance music,england,english,entertainment,europe,london,moi merino,music,public,public radio,public service,radio,uk,united kingdom",
+    "url": "http://151.80.56.90:8090/bbc_radio_one_dance.aac",
+    "codec": "AAC",
+    "bitrate": 0,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "BBC Radio 1 Dance",
+      "server": "Icecast 2.4.0-kh22",
+      "content_type": "audio/aac",
+      "titles": [
+        "Aktive - Missing You"
+      ],
+      "bytes": 169279
+    },
+    "platform": {
+      "host": "151.80.56.90:8090",
+      "path": "/bbc_radio_one_dance.aac",
+      "platform": "icecast",
+      "title": "Aktive - Missing You",
+      "stamp": "31/Oct/2026:23:24:22 +0000",
+      "mount": "http://151.80.56.90:8090/bbc_radio_one_dance.aac"
+    }
+  },
+  {
+    "name": "Pure Ibiza Radio",
+    "country": "Spain",
+    "tags": "dance,electronic music,ibiza club",
+    "url": "https://pureibizaradio.clubbingradios.com:9518/PureIbizaRadio",
+    "codec": "MP3",
+    "bitrate": 256,
+    "stream": {
+      "metaint": "16384",
+      "icy_name": "Pure Ibiza Radio - Encoder",
+      "server": "nginx/1.16.1",
+      "content_type": "audio/mpeg",
+      "titles": [],
+      "bytes": 409600
+    },
+    "platform": {
+      "host": "pureibizaradio.clubbingradios.com:9518",
+      "path": "/PureIbizaRadio",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Sunshine Live - Die 90er",
+    "country": "Germany",
+    "tags": "90s,dance,electronica,eurodance",
+    "url": "http://stream.sunshine-live.de/90er/mp3-192/stream.sunshine-live.de",
+    "codec": "MP3",
+    "bitrate": 0,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "Caddy",
+      "content_type": "audio/mpeg",
+      "titles": [],
+      "bytes": 509
+    },
+    "platform": {
+      "host": "stream.sunshine-live.de",
+      "path": "/90er/mp3-192/stream.sunshine-live.de",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "0R - DEEP HOUSE || Chillout, Ambient House, Chill, Lounge, Electronic, Dance, Smooth, Vocal, Club, Night, Party, Groove, Melodic, Summer, Beat",
+    "country": "Germany",
+    "tags": "ambient,club house,deep house,easy listening,electro house,electronic,house,ibiza,soulful house,summer,summer hits",
+    "url": "https://0nlineradio.radioho.st/technolovers-deep-house?ref=radio-browser26",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "nginx/1.22.1",
+      "content_type": "text/html; charset=UTF-8",
+      "titles": [],
+      "bytes": 725
+    },
+    "platform": {
+      "host": "0nlineradio.radioho.st",
+      "path": "/technolovers-deep-house",
+      "platform": "icecast",
+      "title": "",
+      "stamp": "",
+      "mount": "http://0nlineradio.do-not-publish.com/technolovers-deep-house"
+    }
+  },
+  {
+    "name": "Café del Mar CALM",
+    "country": "Spain",
+    "tags": "ambient,chillout,electronic,ibiza",
+    "url": "https://streamer.radio.co/sb748f24ad/listen",
+    "codec": "AAC",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Cafe del Mar Calm",
+      "server": "streamer-montreal2.radio.co",
+      "content_type": "audio/aac",
+      "titles": [
+        "Healion - I"
+      ],
+      "bytes": 203497
+    },
+    "platform": {
+      "host": "streamer.radio.co",
+      "path": "/sb748f24ad/listen",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Radio Meuh",
+    "country": "France",
+    "tags": "electronic,funk,music",
+    "url": "http://radiomeuh.ice.infomaniak.ch/radiomeuh-128.mp3",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Radiomeuh.com",
+      "server": "IcecastSC 1.5.7",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Rejoicer - Handle with care (ice-cream)"
+      ],
+      "bytes": 224840
+    },
+    "platform": {
+      "host": "radiomeuh.ice.infomaniak.ch",
+      "path": "/radiomeuh-128.mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Intamixx 80s 90s Radio UK",
+    "country": "The United Kingdom Of Great Britain And Northern Ireland",
+    "tags": "80s,90s,dance,drum and bass,electronic,funk,garage,jungle,mashup,old skool,reggae,vintage,world music",
+    "url": "https://radio.intamixx.uk:8443/radio2",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Intamixx 80s 90s Radio UK",
+      "server": "nginx/1.18.0 (Ubuntu)",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "T"
+      ],
+      "bytes": 163840
+    },
+    "platform": {
+      "host": "radio.intamixx.uk:8443",
+      "path": "/radio2",
+      "platform": "icecast",
+      "title": "China In Your Hand",
+      "stamp": "31/Oct/2026:23:25:49 +0000",
+      "mount": "http://radio.intamixx.uk:8443/radio2"
+    }
+  },
+  {
+    "name": "* TOP 100 CLUB CHARTS * | DJ TOP 100 | UP-TO-DATE | DJ CHARTS - CLUBBING HITS - - DEEP HOUSE - LOUNGE -  DANCE - TECHNO - RAVE - EDM - HOUSE - TECHHOUSE - REMIX - TRANCE - HARDSTYLE - MINIMAL - IBIZA - CHILLOUT - LOUNGE - URBAN - HIP HOP - RNB - SUMMER IBIZA HOUSE - HARDSTYLE & HARDCORE - REMIX & MIXTAPE | FESTIVAL RADIO ",
+    "country": "Germany",
+    "tags": "#charts,#edm,#house,#techhouse,beachclub,charts,chillout,chillout+lounge,club,club dance,club dance electronic house trance,club house,clubbing,deep ambient,deep house,deep techno,disco,dj,dj mix,dj remix,dj sets,electro techno,hiphop,ibiza club,live,lounge,minimal,non-stop,party,party hits,partymix,radio,radiocharts,reggaeton,relax,schlager,tech house,techno,top 40,top hits,top40",
+    "url": "https://breakz-high.rautemusik.fm/?ref=rb26-t100clubcharts",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "nginx/1.22.1",
+      "content_type": "text/html; charset=UTF-8",
+      "titles": [],
+      "bytes": 711
+    },
+    "platform": {
+      "host": "breakz-high.rautemusik.fm",
+      "path": "/",
+      "platform": "icecast",
+      "title": "",
+      "stamp": "",
+      "mount": "http://audio128.pop-radio.de"
+    }
+  },
+  {
+    "name": "Radio Piterpan",
+    "country": "Italy",
+    "tags": "electronica,pop,top 40",
+    "url": "http://wma01.fluidstream.net/piterpan",
+    "codec": "AAC+",
+    "bitrate": 64,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Radio Piterpan",
+      "server": "Icecast 2.4.0-kh15",
+      "content_type": "audio/aacp",
+      "titles": [
+        "FOREVER FUN, FOREVER YOUNG"
+      ],
+      "bytes": 173388
+    },
+    "platform": {
+      "host": "wma01.fluidstream.net",
+      "path": "/piterpan",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Ibiza X Radio",
+    "country": "Spain",
+    "tags": "dance,dance anthems,deep house,edm,electronica,house,ibiza classics,melodic techno,trance",
+    "url": "https://stream.radiojar.com/p1f2vpv37reuv",
+    "codec": "AAC",
+    "bitrate": 0,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "",
+      "content_type": "",
+      "titles": [],
+      "bytes": 153
+    },
+    "platform": {
+      "host": "stream.radiojar.com",
+      "path": "/p1f2vpv37reuv",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Trance Athena",
+    "country": "Greece",
+    "tags": "electronic,melodic trance,music,trance,uplifting trance",
+    "url": "http://cast.streams.ovh:8008/stream",
+    "codec": "MP3",
+    "bitrate": 320,
+    "stream": {
+      "metaint": "8192",
+      "icy_name": "Trance Athena Radio",
+      "server": "",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Johan Gielen - Endless Forever (The WLT Extended Remix)",
+        "Ahmed Romel - Victory (Original Mix)"
+      ],
+      "bytes": 402086
+    },
+    "platform": {
+      "host": "cast.streams.ovh:8008",
+      "path": "/stream",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Best Pro Electronic",
+    "country": "Albania",
+    "tags": "electronic,tech house,techno",
+    "url": "https://az1.sednastream.com/radio/8150/Live?1582297952",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "16384",
+      "icy_name": "Vitium Radio",
+      "server": "nginx",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Antrim - Crossing The Ocean (Petar Dundov Remix)"
+      ],
+      "bytes": 349333
+    },
+    "platform": {
+      "host": "az1.sednastream.com",
+      "path": "/radio/8150/Live",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": " CAPITAL CHILL: Non-stop chilled beats",
+    "country": "The United Kingdom Of Great Britain And Northern Ireland",
+    "tags": "ambient and relaxation music,capital,capital chill,chill,chill house,chilled house,chillout,chillout+lounge,dab,deep house,electronic,electronic music,electrónica,england,europe,global radio,london,lounge,lounge music,moi merino,music,música electrónica,radio,uk,united kingdom,youth",
+    "url": "https://media-ssl.musicradio.com/CapitalChill",
+    "codec": "AAC",
+    "bitrate": 48,
+    "stream": {
+      "metaint": "8000",
+      "icy_name": "Capital Chill",
+      "server": "",
+      "content_type": "audio/aac",
+      "titles": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "bytes": 131113
+    },
+    "platform": {
+      "host": "media-ssl.musicradio.com",
+      "path": "/CapitalChill",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Melodic House & Techno @ Technolovers.FM (Chillout, Beach, Festival, Sundowner, Relax, Ibiza, Sea, Ocean Music, Beachclub, Cocktailbar, 2024, 2025, 2026 Future Rave 126, 128, 124 Beats per Minute , BPM)",
+    "country": "Germany",
+    "tags": "#,beach,beachclub,chill,chillout,chillout+lounge,dj remix,electro,electro techno,electronic,festival,lounge,melodic house,melodic house & techno,melodic techno,pool beach bar,rave,relax,sea sounds,techno",
+    "url": "https://stream.technolovers.fm/melodic-house-techno?ref=radiobrowser-2",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "nginx/1.22.1",
+      "content_type": "text/html; charset=UTF-8",
+      "titles": [],
+      "bytes": 734
+    },
+    "platform": {
+      "host": "stream.technolovers.fm",
+      "path": "/melodic-house-techno",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Sunshine Live",
+    "country": "Germany",
+    "tags": "electronic",
+    "url": "http://stream.sunshine-live.de/live/mp3-192",
+    "codec": "MP3",
+    "bitrate": 0,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "Caddy",
+      "content_type": "audio/mpeg",
+      "titles": [],
+      "bytes": 448
+    },
+    "platform": {
+      "host": "stream.sunshine-live.de",
+      "path": "/live/mp3-192",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "m2o originals radio",
+    "country": "Italy",
+    "tags": "dance,electro house,electroindustrial,electronic",
+    "url": "https://stream.laut.fm/m2o-originals-radio",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "openresty/1.29.2.3",
+      "content_type": "text/html",
+      "titles": [],
+      "bytes": 456
+    },
+    "platform": {
+      "host": "stream.laut.fm",
+      "path": "/m2o-originals-radio",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "#TOP 200 DJ CHARTS - JUST MUSIC - DJ REMIX & CHARTS RADIO @ TikTok Charts, Electronic Music, EDM, House, Deep House, Dance Music, Techno & Hypertechno, Top40, Latin Charts, Reggaeton, Urban, HipHop, Club & Party Radio - & LIVE DJ SETS @ Festival Melodic House, Melodic Techno. Best 100 Lounge, Mixed Radio Station @ PartyHits / Schlager Remix Top 50",
+    "country": "Germany",
+    "tags": "#00s,#80,#top200,90's,90s,bass,chillout,dance,deep house,discofox+schlager,dj,dj remix,electronic,electronica,festivals,hiphop,hot adult contemporary,house,liveradio,livestream,lounge,minimal,moombahton,pop,pop dance,pop music,reggae,reggaeton,remixes,rnb,schlager,techno,top 100,top 40,top 40 hits,top charts,top100,top200,urban",
+    "url": "https://breakz-high.rautemusik.fm/stream.mp3?ref=DJCHARTSRB",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "nginx/1.22.1",
+      "content_type": "text/html; charset=UTF-8",
+      "titles": [],
+      "bytes": 702
+    },
+    "platform": {
+      "host": "breakz-high.rautemusik.fm",
+      "path": "/stream.mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Technolovers ELECTRO HOUSE",
+    "country": "Germany",
+    "tags": "club dance,dance,edm,electro,electro house,electronic,electronic dance music,electronic music,electronica,electropop,elektro,elektronik,house,houseparty",
+    "url": "https://stream.technolovers.fm/electro-house?ref=radiobrowser",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "nginx/1.22.1",
+      "content_type": "text/html; charset=UTF-8",
+      "titles": [],
+      "bytes": 725
+    },
+    "platform": {
+      "host": "stream.technolovers.fm",
+      "path": "/electro-house",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Radio Party - Kanał Główny",
+    "country": "Poland",
+    "tags": "electronic,party,rap",
+    "url": "https://s2.radioparty.pl:8015/stream?nocache=4171",
+    "codec": "MP3",
+    "bitrate": 0,
+    "stream": {
+      "metaint": "4096",
+      "icy_name": "",
+      "server": "Icecast",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Partyboy - After Party"
+      ],
+      "bytes": 162090
+    },
+    "platform": {
+      "host": "s2.radioparty.pl:8015",
+      "path": "/stream",
+      "platform": "icecast",
+      "title": "After Party",
+      "stamp": "01/Nov/2026:00:26:02 +0100",
+      "mount": "http://s2.radioparty.pl:8000/stream"
+    }
+  },
+  {
+    "name": "SomaFM DEF CON Radio (128k AAC)",
+    "country": "The United States Of America",
+    "tags": "ambient,chill,defcon,electronic,hacker,non-commercial",
+    "url": "https://ice6.somafm.com/defcon-128-aac",
+    "codec": "AAC",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "",
+      "content_type": "",
+      "titles": [],
+      "bytes": 0
+    },
+    "platform": {
+      "host": "ice6.somafm.com",
+      "path": "/defcon-128-aac",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Technolovers DEEP HOUSE",
+    "country": "Germany",
+    "tags": "deep house,electro house,electronic,elektro,elektronik,house,progressive house,vocal house",
+    "url": "https://stream.technolovers.fm/deep-house?ref=radiobrowser",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "nginx/1.22.1",
+      "content_type": "text/html; charset=UTF-8",
+      "titles": [],
+      "bytes": 722
+    },
+    "platform": {
+      "host": "stream.technolovers.fm",
+      "path": "/deep-house",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "MFM STATION",
+    "country": "Ukraine",
+    "tags": "dance,dance pop,electronic,pop,top 20,top 40,world music",
+    "url": "https://radio.mfm.ua/online128",
+    "codec": "MP3",
+    "bitrate": 320,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "nginx",
+      "content_type": "text/html",
+      "titles": [],
+      "bytes": 336
+    },
+    "platform": {
+      "host": "radio.mfm.ua",
+      "path": "/online128",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": " KISS DANCE: The Biggest Dance Anthems 24/7",
+    "country": "The United Kingdom Of Great Britain And Northern Ireland",
+    "tags": "anthems,bauer radio,club dance,dab,dab+,dance,dance anthems,dance music,edm,electronic dance music,england,entertainment,europe,kiss,kiss dance,london,moi merino,radio,rayo,uk,united kingdom",
+    "url": "https://stream-kiss.hellorayo.co.uk/kissdance.aac?direct=true&aw_0_1st.skey=1602676850&rp_source=1&=&&___cb=60456375243858",
+    "codec": "AAC",
+    "bitrate": 127,
+    "stream": {
+      "metaint": "1024",
+      "icy_name": "",
+      "server": "edge-bauerkiss-w2-04.sharp-stream.com 9.2.1",
+      "content_type": "audio/aac",
+      "titles": [
+        ""
+      ],
+      "bytes": 244317
+    },
+    "platform": {
+      "host": "stream-kiss.hellorayo.co.uk",
+      "path": "/kissdance.aac",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "* HYPERTECHNO || Techno, Hard Techno, Hands Up, Industrial Techno, Rave, Acid Techno, Peak Time, Warehouse, Underground, Driving Beats, High Energy, Dark, Fast BPM, Club, Festival, Night",
+    "country": "Germany",
+    "tags": "dark techno,dj remix,early hardstyle,edm,electronic,hands up,handsup,hard techno,hardstyle,hardstyle/handsup/edm,hypertechno,liveradio,livestream,remixed,remixes,techno",
+    "url": "https://0nlineradio.radioho.st/technolovers-hypertechno?ref=radio-browser26",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "nginx/1.22.1",
+      "content_type": "text/html; charset=UTF-8",
+      "titles": [],
+      "bytes": 726
+    },
+    "platform": {
+      "host": "0nlineradio.radioho.st",
+      "path": "/technolovers-hypertechno",
+      "platform": "icecast",
+      "title": "",
+      "stamp": "",
+      "mount": "http://0nlineradio.do-not-publish.com/technolovers-hypertechno"
+    }
+  },
+  {
+    "name": "Best Deep FM",
+    "country": "The Russian Federation",
+    "tags": "electronic",
+    "url": "http://myradio24.org/5129_320",
+    "codec": "AAC",
+    "bitrate": 336,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "nginx",
+      "content_type": "text/html",
+      "titles": [],
+      "bytes": 200
+    },
+    "platform": {
+      "host": "myradio24.org",
+      "path": "/5129_320",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Radio Dancefloor 90s",
+    "country": "Italy",
+    "tags": "90s,dance,electronica,eurodance,milano,power pop",
+    "url": "http://streaming.radiodancefloor.it:443/",
+    "codec": "MP3",
+    "bitrate": 96,
+    "stream": {
+      "metaint": "16384",
+      "icy_name": "Radio Dancefloor 90s",
+      "server": "",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "I SUONATI DI ENRICO"
+      ],
+      "bytes": 82504
+    },
+    "platform": {
+      "host": "streaming.radiodancefloor.it:443",
+      "path": "/",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "ElectroDanceWorld Radio",
+    "country": "Spain",
+    "tags": "big room,club house,dance,deep house,drum and bass,dubstep,dutch house,edm,electro house,electronic,future house,hardstyle,melbourne bounce,progressive house,remember,tech house,techno,trance,tropical house",
+    "url": "http://stream.zeno.fm/s70bvdgqks8uv",
+    "codec": "AAC",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "",
+      "content_type": "",
+      "titles": [],
+      "bytes": 481
+    },
+    "platform": {
+      "host": "stream.zeno.fm",
+      "path": "/s70bvdgqks8uv",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "KFM - Kampala - 93.3 FM (MP3)",
+    "country": "Uganda",
+    "tags": "electronic,entertainment,music,news,talk show",
+    "url": "http://radio.kfm.co.ug:8000/stream",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "KFM",
+      "server": "Icecast 2.4.4",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "VYROOTA - KUNSI"
+      ],
+      "bytes": 154490
+    },
+    "platform": {
+      "host": "radio.kfm.co.ug:8000",
+      "path": "/stream",
+      "platform": "icecast",
+      "title": "VYROOTA - KUNSI",
+      "stamp": "",
+      "mount": "http://stream.kfm.co.ug:8000/stream"
+    }
+  },
+  {
+    "name": "# REMIX & PARTYBREAKS - Your House - EDM - HipHop - RnB - Techno - TechHouse - Top 40 Charts - Latin - DJ Mixtape RADIO",
+    "country": "Germany",
+    "tags": "#,#00s,#90,#dj,#partybreaks,#top100,charts,dance,dance house club  electronic techhouse,deep house,dj,dj mix,dj mixes,dj remix,electro house,electro techno,house,latin,latin music,latin pop,liveradio,mixtape,moombahton,partymix,pop,pop dance,r&b/urban,rap hiphop rnb,remix,remixed,remixes,techhouse,techno,top 40,top charts,top100,top40,urban",
+    "url": "https://stream.breakz.fm/?ref=radiobrowser-remix-partybreaks-radio",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "nginx/1.22.1",
+      "content_type": "text/html; charset=UTF-8",
+      "titles": [],
+      "bytes": 728
+    },
+    "platform": {
+      "host": "stream.breakz.fm",
+      "path": "/",
+      "platform": "icecast",
+      "title": "",
+      "stamp": "",
+      "mount": "http://audio128.pop-radio.de"
+    }
+  },
+  {
+    "name": "LOCA FM",
+    "country": "Spain",
+    "tags": "electronic",
+    "url": "http://s3.we4stream.com:8045/live",
+    "codec": "MP3",
+    "bitrate": 160,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Loca FM",
+      "server": "Icecast 2.4.4",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Loca FM"
+      ],
+      "bytes": 182428
+    },
+    "platform": {
+      "host": "s3.we4stream.com:8045",
+      "path": "/live",
+      "platform": "icecast",
+      "title": "",
+      "stamp": "",
+      "mount": "http://s3.we4stream.com:8046/live"
+    }
+  },
+  {
+    "name": "## CLUB CHARTS - TOP 100 CLUB CHARTS - DJ CHARTS - CLUBBING HITS - DANCE - TECHNO - RAVE - EDM - HOUSE - TECHHOUSE - REMIX - TRANCE - HARDSTYLE - MINIMAL - IBIZA - CHILLOUT - URBAN - HIP HOP - RNB - LATIN RADIO",
+    "country": "Germany",
+    "tags": "#,#edm,90s,adult contemporary,charts,chill out,chillout,club,club dance,club dance electronic house trance,club house,clubbing,deep house,drum & bass,drum and bass,dubstep,edm,electro,electro techno,electronic,hard techno,hardcore,hardstyle/handsup/edm,hip hop,hiphop,house,house techno,hypertechno,ibiza,ibiza club,lounge,moombahton,non-stop music,oldies,reggaeton,rnb,tech house,techno,top charts,top hits,top100,top40",
+    "url": "https://breakz-2012-high.rautemusik.fm/?ref=rb-clubcharts26",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "nginx/1.22.1",
+      "content_type": "text/html; charset=UTF-8",
+      "titles": [],
+      "bytes": 707
+    },
+    "platform": {
+      "host": "breakz-2012-high.rautemusik.fm",
+      "path": "/",
+      "platform": "icecast",
+      "title": "",
+      "stamp": "",
+      "mount": "http://audio128.pop-radio.de"
+    }
+  },
+  {
+    "name": "Music Radio",
+    "country": "France",
+    "tags": "chillout,chillout+lounge,club house,cool jazz,disco funk,easy listening,easy music,electronic,entertainment,funk,funky,funky house,hits,house,jazz,música pop,new releases,nu-jazz,piano jazz,pop dance,pop en español e inglés,pop en inglés,pop music,pop rock,popular,smooth jazz,soulful house,tech house,top hits",
+    "url": "https://radio.musicradio.ai/listen/musicradio.ai/radio.mp3",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "MusicRadio.AI",
+      "server": "cloudflare",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "festival groove in avignon",
+        "beyond-the-sky"
+      ],
+      "bytes": 201714
+    },
+    "platform": {
+      "host": "radio.musicradio.ai",
+      "path": "/listen/musicradio.ai/radio.mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "__CLUB__ by rautemusik (rm.fm)",
+    "country": "Germany",
+    "tags": "dance,deejay,dj,edm,electronic,elektro,handsup,hardstyle,hits,techno,trance",
+    "url": "https://club-high.rautemusik.fm/?ref=radiobrowser",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "nginx/1.22.1",
+      "content_type": "text/html; charset=UTF-8",
+      "titles": [],
+      "bytes": 702
+    },
+    "platform": {
+      "host": "club-high.rautemusik.fm",
+      "path": "/",
+      "platform": "icecast",
+      "title": "",
+      "stamp": "",
+      "mount": "http://audio128.pop-radio.de"
+    }
+  },
+  {
+    "name": "Metro 95.1",
+    "country": "Argentina",
+    "tags": "95.1,95.1 fm,argentina,buenos aires,ciudad de buenos aires,dance,electronic,entertainment,estación,fm,metro,radio,talk,urbano",
+    "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/METRO.mp3",
+    "codec": "MP3",
+    "bitrate": 96,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "",
+      "content_type": "",
+      "titles": [],
+      "bytes": 341
+    },
+    "platform": {
+      "host": "playerservices.streamtheworld.com",
+      "path": "/api/livestream-redirect/METRO.mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Sunshine Live - Lounge",
+    "country": "Germany",
+    "tags": "dance,electronic,lounge",
+    "url": "http://stream.sunshine-live.de/lounge/mp3-192/stream.sunshine-live.de/",
+    "codec": "MP3",
+    "bitrate": 0,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "Caddy",
+      "content_type": "audio/mpeg",
+      "titles": [],
+      "bytes": 511
+    },
+    "platform": {
+      "host": "stream.sunshine-live.de",
+      "path": "/lounge/mp3-192/stream.sunshine-live.de/",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "ISEKOI Radio | Chill Zone",
+    "country": "France",
+    "tags": "chill,chillout,electronic,house,intelligent drum and bass,intelligent drum&bass,liquid,liquid drum and bas,liquid funk,lofi,phonk,relax",
+    "url": "https://public.isekoi-radio.com/listen/chill/radio.mp3",
+    "codec": "MP3",
+    "bitrate": 320,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "ISEKOI Radio | Chill Zone",
+      "server": "nginx",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Wayvee - Pinky Ring"
+      ],
+      "bytes": 300014
+    },
+    "platform": {
+      "host": "public.isekoi-radio.com",
+      "path": "/listen/chill/radio.mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "DnB&EDM",
+    "country": "The United States Of America",
+    "tags": "chillstep,dnb,drum & bass,drum and bass,dubstep,edm,electronic,future bass,house,synthwave",
+    "url": "https://edmdnb.com:448/radio/8000/radio.mp3",
+    "codec": "MP3",
+    "bitrate": 0,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "DnB&EDM",
+      "server": "nginx",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Ylvis - The Fox (FLP DnB Remix)"
+      ],
+      "bytes": 161075
+    },
+    "platform": {
+      "host": "edmdnb.com:448",
+      "path": "/radio/8000/radio.mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "* Meme dans les orties *",
+    "country": "France",
+    "tags": "electronic",
+    "url": "https://radio.sk8ter.org:8443/stream",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "* Meme dans les orties *",
+      "server": "Icecast 2.4.999.2",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Sigvard - Fusion 01"
+      ],
+      "bytes": 202580
+    },
+    "platform": {
+      "host": "radio.sk8ter.org:8443",
+      "path": "/stream",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Russian Dance Radio",
+    "country": "Kazakhstan",
+    "tags": "electronic",
+    "url": "https://lux-radio.com:8015/stream",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Russian Dance Radio",
+      "server": "Icecast 2.4.0-kh12",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Ay Yola - Черная Луна"
+      ],
+      "bytes": 157335
+    },
+    "platform": {
+      "host": "lux-radio.com:8015",
+      "path": "/stream",
+      "platform": "icecast",
+      "title": "Ay Yola - Черная Луна",
+      "stamp": "01/Nov/2026:04:24:08 +0500",
+      "mount": "http://lux-radio.com:8010/stream"
+    }
+  },
+  {
+    "name": "Minimal Techno Radio & Track Discovery - ROminimal.club",
+    "country": "Romania",
+    "tags": "electronic,minimal techno,techno",
+    "url": "https://r4.rominimal.club/listen/rominimal.club/radio2.m4a",
+    "codec": "AAC",
+    "bitrate": 320,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "ROminimal.club",
+      "server": "cloudflare",
+      "content_type": "audio/aac",
+      "titles": [
+        "DJ W!LD - Rainbow in my pocket  - ROminimal.club",
+        "Brett Jacobs - A1 Bar Di Boor VINYL ONLY  [NG Trax] - ROminimal.club"
+      ],
+      "bytes": 348149
+    },
+    "platform": {
+      "host": "r4.rominimal.club",
+      "path": "/listen/rominimal.club/radio2.m4a",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Clubmix",
+    "country": "The Philippines",
+    "tags": "club,dance,disco,electronic,party",
+    "url": "https://stream.zeno.fm/vztn8ux96zhvv",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "",
+      "content_type": "",
+      "titles": [],
+      "bytes": 482
+    },
+    "platform": {
+      "host": "stream.zeno.fm",
+      "path": "/vztn8ux96zhvv",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Blue Marlin Ibiza",
+    "country": "Spain",
+    "tags": "electronic dance music",
+    "url": "https://ibizasonica.streaming-pro.com:8001/bluemarlin",
+    "codec": "MP3",
+    "bitrate": 0,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "u7gk5agata3vv",
+      "server": "Icecast",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Djs Blue Marlin Sessions"
+      ],
+      "bytes": 158536
+    },
+    "platform": {
+      "host": "ibizasonica.streaming-pro.com:8001",
+      "path": "/bluemarlin",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Hits 1 Ibiza",
+    "country": "Spain",
+    "tags": "dance,dj,dj mix,dj mixes,dj radio,dj remix,dj sets,djs,edm,electronic,hits,house,music,top 40,top 40 hits,top charts",
+    "url": "https://hits1spain-audiomediaradio.radioca.st/hits1mallorca",
+    "codec": "MP3",
+    "bitrate": 256,
+    "stream": {
+      "metaint": "8192",
+      "icy_name": "Hits 1",
+      "server": "cc-web/1.6.3",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Jack Costello - Ibiza World Club Tour Radioshow"
+      ],
+      "bytes": 409600
+    },
+    "platform": {
+      "host": "hits1spain-audiomediaradio.radioca.st",
+      "path": "/hits1mallorca",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "90s Dance by Mix (iHeart Radio) - Online - ACIR Online / iHeart Radio - Ciudad de México",
+    "country": "Mexico",
+    "tags": "acir,acir online,cdmx,ciudad de méxico,club dance,clásicos,clásicos en inglés,dance,dance music,dance radio online,edm,electronic,electronic beats,electronic dance music,electronic music,entretenimiento,español,estación,eurodance,grupo acir,iheart,iheart radio,mexico city,mix,mix fm,moi merino,music,música,música electrónica,música en inglés,oldies,online,online only,radio,radio online,retro,valle de méxico",
+    "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/ACIR11_s01AAC.aac",
+    "codec": "AAC+",
+    "bitrate": 48,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "",
+      "content_type": "",
+      "titles": [],
+      "bytes": 349
+    },
+    "platform": {
+      "host": "playerservices.streamtheworld.com",
+      "path": "/api/livestream-redirect/ACIR11_s01AAC.aac",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Technolovers - PSYTRANCE",
+    "country": "Germany",
+    "tags": "dark psytrance,electronic,progressive psytrance,psytrance,trance",
+    "url": "https://stream.technolovers.fm/psytrance?ref=radiobrowser",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "nginx/1.22.1",
+      "content_type": "text/html; charset=UTF-8",
+      "titles": [],
+      "bytes": 721
+    },
+    "platform": {
+      "host": "stream.technolovers.fm",
+      "path": "/psytrance",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "PulseEDM Dance Music Radio",
+    "country": "The United States Of America",
+    "tags": "dubstep,edm,electro,electronic,pop,techno,trance",
+    "url": "http://pulseedm.cdnstream1.com:8124/1373_128",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "PulseEDM DANCE Music Radio",
+      "server": "Icecast 2.4.0-kh22",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Mahalo - Heartbeat"
+      ],
+      "bytes": 351230
+    },
+    "platform": {
+      "host": "pulseedm.cdnstream1.com:8124",
+      "path": "/1373_128",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "dinamo.fm locodyno",
+    "country": "Türkiye",
+    "tags": "dj sets,dub,electronic,house,mix,nu disco,techno",
+    "url": "http://channels.dinamo.fm/locodyno-mp3",
+    "codec": "MP3",
+    "bitrate": 320,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "dinamo.fm locodyno",
+      "server": "Icecast 2.4.4",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "BeatUnity Radio Show - guest mix That Man Monkz 14.05.14"
+      ],
+      "bytes": 299063
+    },
+    "platform": {
+      "host": "channels.dinamo.fm",
+      "path": "/locodyno-mp3",
+      "platform": "icecast",
+      "title": "BeatUnity Radio Show - guest mix That Man Monkz 14.05.14",
+      "stamp": "",
+      "mount": "http://channels.dinamo.fm:80/locodyno-mp3"
+    }
+  },
+  {
+    "name": "BEST DEEP FM",
+    "country": "The Russian Federation",
+    "tags": "electronic",
+    "url": "https://myradio24.org/5129",
+    "codec": "AAC",
+    "bitrate": 114,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "nginx",
+      "content_type": "text/html",
+      "titles": [],
+      "bytes": 197
+    },
+    "platform": {
+      "host": "myradio24.org",
+      "path": "/5129",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "SomaFM Fluid (128k MP3)",
+    "country": "The United States Of America",
+    "tags": "chilled trap,future soul,hiphop,woozy electronica",
+    "url": "https://ice6.somafm.com/fluid-128-mp3",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "",
+      "content_type": "",
+      "titles": [],
+      "bytes": 0
+    },
+    "platform": {
+      "host": "ice6.somafm.com",
+      "path": "/fluid-128-mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "WeRave Music Radio 01 - Dark and Underground",
+    "country": "The United States Of America",
+    "tags": "dance,deep house,electro,electronica,house,iconyc,indie dance,melodic house,melodic house & techno,new york,polyptych,progressive house,techno,underground,werave music",
+    "url": "https://stream.zeno.fm/pjktyby8dn5tv",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "",
+      "content_type": "",
+      "titles": [],
+      "bytes": 482
+    },
+    "platform": {
+      "host": "stream.zeno.fm",
+      "path": "/pjktyby8dn5tv",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Happy Hardcore",
+    "country": "The United Kingdom Of Great Britain And Northern Ireland",
+    "tags": "dj mixes,electronic,hardcore,oldskool hardcore",
+    "url": "https://audio-edge-3mayu.fra.h.radiomast.io/73055724-1141-41e2-a69b-24a6ca96c8e7",
+    "codec": "MP3",
+    "bitrate": 256,
+    "stream": {
+      "metaint": "16384",
+      "icy_name": "H A P P Y H A R D C O R E - HappyHardcore.com DJ Mixes, UK Happy Hardcore, NuNRG & oldskool",
+      "server": "rocketstreamingserver",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Stevie C NL - Hardstyle Techno Beats"
+      ],
+      "bytes": 263218
+    },
+    "platform": {
+      "host": "audio-edge-3mayu.fra.h.radiomast.io",
+      "path": "/73055724-1141-41e2-a69b-24a6ca96c8e7",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": " Nightwave Plaza ",
+    "country": "The Russian Federation",
+    "tags": "ambient,chillwave,citypop,disco,electronic,elevatormusic,futurefunk,japanesedisco,lofi,mallsoft,plunderphonics,retrowave,signalwave,slowed,synthwave,vaporwave",
+    "url": "https://radio.plaza.one/ogg",
+    "codec": "OGG",
+    "bitrate": 64,
+    "stream": {
+      "metaint": "",
+      "icy_name": "Nightwave Plaza",
+      "server": "nginx/1.31.0",
+      "content_type": "application/ogg",
+      "titles": [],
+      "bytes": 118746
+    },
+    "platform": {
+      "host": "radio.plaza.one",
+      "path": "/ogg",
+      "platform": "icecast",
+      "title": "",
+      "stamp": "",
+      "mount": "http://localhost:8000/ogg"
+    }
+  },
+  {
+    "name": "TMM 2",
+    "country": "The United Kingdom Of Great Britain And Northern Ireland",
+    "tags": "alternative,hiphop,electronic",
+    "url": "https://listen-msmn.sharp-stream.com/nme2.mp3",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "1024",
+      "icy_name": "",
+      "server": "edge-ads-w1-02.sharp-stream.com 9.2.1",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Solar Radio - Urban Soul Jazz Funk"
+      ],
+      "bytes": 244176
+    },
+    "platform": {
+      "host": "listen-msmn.sharp-stream.com",
+      "path": "/nme2.mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "#joint radio Beat Trance",
+    "country": "Israel",
+    "tags": "ambient,edm,edm radioshows,electronic,electronic music,goa,goa trance,goa trance psychedelic trance,progressive psytrance,progressive trance,psytrance,trance",
+    "url": "https://jointil.com/stream-beat",
+    "codec": "MP3",
+    "bitrate": 320,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "LiteSpeed",
+      "content_type": "text/html",
+      "titles": [],
+      "bytes": 1509
+    },
+    "platform": {
+      "host": "jointil.com",
+      "path": "/stream-beat",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Studio 92 (92.5 FM Lima)",
+    "country": "Peru",
+    "tags": "electronic music,hip hop,k-pop,pop music,r&b",
+    "url": "https://mdstrm.com/audio/5fada553978fe1080e3ac5ea/icecast.audio",
+    "codec": "AAC",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "nginx/1.24.0 (Ubuntu)",
+      "content_type": "text/plain; charset=utf-8",
+      "titles": [],
+      "bytes": 1977
+    },
+    "platform": {
+      "host": "mdstrm.com",
+      "path": "/audio/5fada553978fe1080e3ac5ea/icecast.audio",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "SomaFM Synphaera Radio",
+    "country": "The United States Of America",
+    "tags": "ambient,electronic,space",
+    "url": "https://ice6.somafm.com/synphaera-256-mp3",
+    "codec": "MP3",
+    "bitrate": 256,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "",
+      "content_type": "",
+      "titles": [],
+      "bytes": 0
+    },
+    "platform": {
+      "host": "ice6.somafm.com",
+      "path": "/synphaera-256-mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "ORBITAL",
+    "country": "Portugal",
+    "tags": "dance,electronic,house",
+    "url": "http://centova.radios.pt:8401/;listen.pls",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "8192",
+      "icy_name": "Radio Orbital",
+      "server": "",
+      "content_type": "audio/mpeg",
+      "titles": [
+        ""
+      ],
+      "bytes": 399423
+    },
+    "platform": {
+      "host": "centova.radios.pt:8401",
+      "path": "/;listen.pls",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Worldwide FM",
+    "country": "The United Kingdom Of Great Britain And Northern Ireland",
+    "tags": "electronica,jazz,progressive,underground music,world music",
+    "url": "https://worldwide-fm.radiocult.fm/stream",
+    "codec": "MP3",
+    "bitrate": 320,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Worldwide FM",
+      "server": "Icecast",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Black Flower - Black Flower - Out of One, Many"
+      ],
+      "bytes": 298387
+    },
+    "platform": {
+      "host": "worldwide-fm.radiocult.fm",
+      "path": "/stream",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "РадиоКанск",
+    "country": "The Russian Federation",
+    "tags": "disco,electronic,jazz,podcast,rock",
+    "url": "https://azura-cast.radiokansk.ru/listen/radiokansk/live",
+    "codec": "MP3",
+    "bitrate": 256,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Ð Ð°Ð´Ð¸Ð¾ÐÐ°Ð½ÑÐº",
+      "server": "openresty",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Пикник - Иероглиф"
+      ],
+      "bytes": 245760
+    },
+    "platform": {
+      "host": "azura-cast.radiokansk.ru",
+      "path": "/listen/radiokansk/live",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Le Son Parisien",
+    "country": "France",
+    "tags": "electro,electronic,electronica,electropop,indie,indie pop",
+    "url": "http://stream.lesonparisien.com/hi.mp3",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Le Son Parisien [Paris, France]",
+      "server": "Icecast 2.4.4",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "A Reminiscent Drive - Ambrosia (Bertrand Burgalat Cover) (2001)"
+      ],
+      "bytes": 205219
+    },
+    "platform": {
+      "host": "stream.lesonparisien.com",
+      "path": "/hi.mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "+Buena FM",
+    "country": "Spain",
+    "tags": "club dance,dance,electronic,electronic dance music,entretenimiento,eurodance,house,music",
+    "url": "https://sonic.mediatelekom.net/8156/stream",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "32768",
+      "icy_name": "mas buena",
+      "server": "SonicPanel",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Now Playing info goes here"
+      ],
+      "bytes": 360448
+    },
+    "platform": {
+      "host": "sonic.mediatelekom.net",
+      "path": "/8156/stream",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Dance Wave!",
+    "country": "Hungary",
+    "tags": "club dance electronic house trance",
+    "url": "https://dancewave.online/dance.ogg",
+    "codec": "OGG",
+    "bitrate": 160,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "cloudflare",
+      "content_type": "text/html; charset=UTF-8",
+      "titles": [],
+      "bytes": 838
+    },
+    "platform": {
+      "host": "dancewave.online",
+      "path": "/dance.ogg",
+      "platform": "icecast",
+      "title": "Dance Wave!",
+      "stamp": "",
+      "mount": "http://stream1.dancewave.online:8080/dance.ogg"
+    }
+  },
+  {
+    "name": "0R - SOFT HOUSE || Chill, Lounge, Dance, Deep House, Smooth, Vocal, Party, Electronic, Club, Night, Beat, Melodic, Summer, Relax",
+    "country": "Germany",
+    "tags": "ambient,ambient and relaxation music,chill,chillout,dance,deep house,easy listening,electronic,hits,house,lounge,pool beach bar,poolside,relax,relaxing,smooth,soulful house,summer,tech house",
+    "url": "https://0nlineradio.radioho.st/lounge-soft-house-lounge?ref=radio-browser26",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "nginx/1.22.1",
+      "content_type": "text/html; charset=UTF-8",
+      "titles": [],
+      "bytes": 726
+    },
+    "platform": {
+      "host": "0nlineradio.radioho.st",
+      "path": "/lounge-soft-house-lounge",
+      "platform": "icecast",
+      "title": "",
+      "stamp": "",
+      "mount": "http://0nlineradio.do-not-publish.com/lounge-soft-house-lounge"
+    }
+  },
+  {
+    "name": "KXTJ \"Classic Hits 96.9\" San Antonio Texas",
+    "country": "The United States Of America",
+    "tags": "classic hits,electronic dance music",
+    "url": "https://s5.radio.co/s6ac20f7f4/listen",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "KXTJ-LP",
+      "server": "s5-hillsboro.radio.co",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Strive SNDP Halloween Dance MIx - Single "
+      ],
+      "bytes": 197499
+    },
+    "platform": {
+      "host": "s5.radio.co",
+      "path": "/s6ac20f7f4/listen",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "ambient.fm",
+    "country": "The United States Of America",
+    "tags": "ambient,ambient and relaxation music,ambient easy listening,ambient lounge,ambient techno,deep ambient,easy music,electronic,light,meditate,meditation,nevada,peace,relaxation music,relaxing,tonopah,yoga,zen ambient",
+    "url": "https://ambient.fm/live/",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "Apache",
+      "content_type": "text/html; charset=UTF-8",
+      "titles": [],
+      "bytes": 235
+    },
+    "platform": {
+      "host": "ambient.fm",
+      "path": "/live/",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "KEXP 90.3 FM Seattle",
+    "country": "The United States Of America",
+    "tags": "alternative,eclectic,electronic,folk,indie,jazz,pop,rock",
+    "url": "https://kexp-mp3-128.streamguys1.com/kexp128.mp3",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "4096",
+      "icy_name": "KEXP 90.3 FM",
+      "server": "AIS Streaming Server 9.1.4",
+      "content_type": "audio/aac",
+      "titles": [
+        "",
+        ""
+      ],
+      "bytes": 251546
+    },
+    "platform": {
+      "host": "kexp-mp3-128.streamguys1.com",
+      "path": "/kexp128.mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "  90S DANCE by Mix: Dance de los 90",
+    "country": "Mexico",
+    "tags": "acir,acir online,bailable,cdmx,ciudad de méxico,club dance,clásicos,clásicos en inglés,dance,dance music,dance radio online,edm,electronic,electronic beats,electronic dance music,electronic music,entretenimiento,español,estación,eurodance,grupo acir,iheart,iheart radio,mexico city,mix,mix fm,moi merino,music,music only,música,música del recuerdo,música electrónica,música en inglés,oldies,online,online only,radio,radio online,retro,valle de méxico",
+    "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/ACIR11_s01AAC.aac",
+    "codec": "AAC+",
+    "bitrate": 48,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "",
+      "content_type": "",
+      "titles": [],
+      "bytes": 349
+    },
+    "platform": {
+      "host": "playerservices.streamtheworld.com",
+      "path": "/api/livestream-redirect/ACIR11_s01AAC.aac",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Armin van Buuren (Record)",
+    "country": "The Russian Federation",
+    "tags": "club dance electronic house trance,club house trance dance,deejay remix,remixed,remixes,trance",
+    "url": "https://radiorecord.hostingradio.ru/armin96.aacp",
+    "codec": "AAC",
+    "bitrate": 0,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Record Armin van Buuren",
+      "server": "Icecast 2.4.0-kh10-hss7",
+      "content_type": "audio/aac",
+      "titles": [
+        "Armin van Buuren - Pulstar"
+      ],
+      "bytes": 133401
+    },
+    "platform": {
+      "host": "radiorecord.hostingradio.ru",
+      "path": "/armin96.aacp",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Musical Decadence Radio",
+    "country": "The Russian Federation",
+    "tags": "#electro,#electronic-radio,#house,#techno",
+    "url": "https://stream.musicaldecadence.ru/live",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Musical Decadence Radio",
+      "server": "nginx/1.22.1",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "DJ Ostap - Submersive Influence #044"
+      ],
+      "bytes": 147456
+    },
+    "platform": {
+      "host": "stream.musicaldecadence.ru",
+      "path": "/live",
+      "platform": "icecast",
+      "title": "DJ Ostap - Submersive Influence #044",
+      "stamp": "",
+      "mount": "http://stream.musicaldecadence.ru:8000/live"
+    }
+  },
+  {
+    "name": "SomaFM Deep Space One (128k MP3)",
+    "country": "The United States Of America",
+    "tags": "ambient,electronic,space",
+    "url": "https://ice5.somafm.com/deepspaceone-128-mp3",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "",
+      "content_type": "",
+      "titles": [],
+      "bytes": 0
+    },
+    "platform": {
+      "host": "ice5.somafm.com",
+      "path": "/deepspaceone-128-mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Frisky Chill",
+    "country": "The United States Of America",
+    "tags": "chillout,electronic,new york city",
+    "url": "http://chill.friskyradio.com/friskychill_mp3_high",
+    "codec": "MP3",
+    "bitrate": 96,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "CHILL",
+      "server": "nginx/1.18.0 (Ubuntu)",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "FRISKY | SubZero - CoolCarla | for tracklist and more: FRISKY.fm"
+      ],
+      "bytes": 416245
+    },
+    "platform": {
+      "host": "chill.friskyradio.com",
+      "path": "/friskychill_mp3_high",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "HKM radio",
+    "country": "Spain",
+    "tags": "80,90,club dance electronic house trance,dance,disco,electronic,free,hkm,house,internet radio,music,pop,radio,radio online,remember,spain,valencia,www",
+    "url": "https://stream.zenolive.com/rhf9cqkz3yzuv.aac",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "",
+      "content_type": "",
+      "titles": [],
+      "bytes": 482
+    },
+    "platform": {
+      "host": "stream.zenolive.com",
+      "path": "/rhf9cqkz3yzuv.aac",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Club FM GR",
+    "country": "Greece",
+    "tags": "dark progressive,electronica,progressive house,progressive trance,techno",
+    "url": "https://stream-32.zeno.fm/z8cp1nqwhnruv?zs=sUtan8GnTDGarEqChfudfg&acu-uid=727435602967&triton-uid=cookie%3A83ca5b14-582e-4c12-a5ab-255cdb39e2cb",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "",
+      "content_type": "",
+      "titles": [],
+      "bytes": 560
+    },
+    "platform": {
+      "host": "stream-32.zeno.fm",
+      "path": "/z8cp1nqwhnruv",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Ibiza Global Classics",
+    "country": "Spain",
+    "tags": "club,dance,electronic,house,trance",
+    "url": "https://control.streaming-pro.com:8000/ibizaglobalclassics.mp3",
+    "codec": "MP3",
+    "bitrate": 0,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Ibiza Global Classics",
+      "server": "Icecast 2.4.0-kh15",
+      "content_type": "audio/mpeg",
+      "titles": [
+        ""
+      ],
+      "bytes": 184937
+    },
+    "platform": {
+      "host": "control.streaming-pro.com:8000",
+      "path": "/ibizaglobalclassics.mp3",
+      "platform": "icecast",
+      "title": "",
+      "stamp": "",
+      "mount": "http://control.streaming-pro.com:8000/ibizaglobalclassics.mp3"
+    }
+  },
+  {
+    "name": "Радио Сектор / Sector SPACE (flac)",
+    "country": "The Russian Federation",
+    "tags": "electronic,relaxing",
+    "url": "http://89.223.45.5:8000/space-flac",
+    "codec": "OGG",
+    "bitrate": 1411,
+    "stream": {
+      "metaint": "",
+      "icy_name": "SECTOR  |  Space channel",
+      "server": "Icecast 2.4.3",
+      "content_type": "audio/ogg",
+      "titles": [],
+      "bytes": 404555
+    },
+    "platform": {
+      "host": "89.223.45.5:8000",
+      "path": "/space-flac",
+      "platform": "icecast",
+      "title": "",
+      "stamp": "",
+      "mount": "http://89.223.45.5:8000/space-flac"
+    }
+  },
+  {
+    "name": "1st Greek New Age FLAC Radio AAC+ 320kbps",
+    "country": "Greece",
+    "tags": "ambient,audiophile radio,chillout,downtempo,electronic,flac radio,greek internet radio,healing music,instrumental,lounge,meditation,new age,relax,space music,yoga",
+    "url": "https://stream.newageradio.gr/listen/hq/radio.aac",
+    "codec": "AAC",
+    "bitrate": 320,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "1st Greek New Age FLAC Radio",
+      "server": "nginx",
+      "content_type": "audio/aac",
+      "titles": [
+        "Tangerine Dream - Flute Organ Piece"
+      ],
+      "bytes": 299515
+    },
+    "platform": {
+      "host": "stream.newageradio.gr",
+      "path": "/listen/hq/radio.aac",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "# PartyHits - Dein Musikmix aus Ballermann, Apres Ski, Wiesn, Karneval, Silvesterparty, TOP 100 Party, Malle, Nonstop, DJ LIVE, Abriss, Feier, Bass, Feiermusik, Partymusik, Apres ski Party, Fussball Hits",
+    "country": "Germany",
+    "tags": "\"bob\",#,0,11.11,abriss,abrissparty,apresski,ballermann,electronic,eskalation,fasching,feiern,fussball,fußball,karneval,karnevalsmusik,malle,mallorca,nonstop-party-channel,party,party hits,partycharts,partymix,partymusik,wiesn",
+    "url": "https://partyhits-high.rautemusik.fm/?ref=radio-browser-ph2",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "nginx/1.22.1",
+      "content_type": "text/html; charset=UTF-8",
+      "titles": [],
+      "bytes": 712
+    },
+    "platform": {
+      "host": "partyhits-high.rautemusik.fm",
+      "path": "/",
+      "platform": "icecast",
+      "title": "",
+      "stamp": "",
+      "mount": "http://audio128.pop-radio.de"
+    }
+  },
+  {
+    "name": "Chilltrax (USA) HQ 128k AAC+",
+    "country": "The United States Of America",
+    "tags": "chillout,downtempo,electronica",
+    "url": "http://streams.electronicmusicradiogroup.org:9050/",
+    "codec": "AAC+",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "32768",
+      "icy_name": "Chilltrax - The World's Chillout Channel",
+      "server": "",
+      "content_type": "audio/aacp",
+      "titles": [
+        "ORACLE & MOONE - Tether"
+      ],
+      "bytes": 351529
+    },
+    "platform": {
+      "host": "streams.electronicmusicradiogroup.org:9050",
+      "path": "/",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Radio ACID - Everything Chill.",
+    "country": "The United States Of America",
+    "tags": "chill,chillhop,electronic,funk,g-funk,grooves,hip hop,old school hip-hop,old-school,reggae,socal,west coast",
+    "url": "https://stream.radioacid.com/stream",
+    "codec": "MP3",
+    "bitrate": 256,
+    "stream": {
+      "metaint": "16384",
+      "icy_name": "Radio ACID - Everything Chill.",
+      "server": "rocketstreamingserver",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Ziggy Marley - One Bright Day"
+      ],
+      "bytes": 262921
+    },
+    "platform": {
+      "host": "stream.radioacid.com",
+      "path": "/stream",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "  RADIOACTIVO 98 1/2: Fuck Everyone Else!",
+    "country": "Mexico",
+    "tags": "2000s,90s,alternative rock,américa,cdmx,ciudad de méxico,clásicos en inglés,electronic,electronic music,entretenimiento,español,estación,hard rock,latinoamérica,mexico city,moi merino,music,méxico,música,música electrónica,música en inglés,norteamérica,online,online only,online radio,programas grabados,radio,radio online,radioactivo,rock,rock en inglés,trance,valle de méxico",
+    "url": "http://stream.zeno.fm/0dede0adz4zuv",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "",
+      "content_type": "",
+      "titles": [],
+      "bytes": 481
+    },
+    "platform": {
+      "host": "stream.zeno.fm",
+      "path": "/0dede0adz4zuv",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Italia Dance Music",
+    "country": "Italy",
+    "tags": "dance,electronica,genova,house",
+    "url": "http://sr2.inmystream.info:8032/stream",
+    "codec": "AAC+",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "8192",
+      "icy_name": "ItaliaDanceMusic",
+      "server": "",
+      "content_type": "audio/aacp",
+      "titles": [
+        "Italia Dance Music Radio - FOREVER IN THE NIGHT"
+      ],
+      "bytes": 349832
+    },
+    "platform": {
+      "host": "sr2.inmystream.info:8032",
+      "path": "/stream",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Radio Paradise Serenity - FLAC",
+    "country": "The United States Of America",
+    "tags": "ambiant,concentration,electroacoustic,electronic,experimental",
+    "url": "https://audio-geo.radioparadise.com/chan/42/x/4254/4/b/4254-0.flac?ngsw-bypass=true",
+    "codec": "FLAC",
+    "bitrate": 0,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "openresty/1.17.8.2",
+      "content_type": "text/html",
+      "titles": [],
+      "bytes": 474
+    },
+    "platform": {
+      "host": "audio-geo.radioparadise.com",
+      "path": "/chan/42/x/4254/4/b/4254-0.flac",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "106.5 Kiss FM",
+    "country": "Ukraine",
+    "tags": "dance,electronic",
+    "url": "https://online.kissfm.ua/KissFM_HD",
+    "codec": "MP3",
+    "bitrate": 320,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Kiss FM",
+      "server": "IPFM",
+      "content_type": "audio/mpeg",
+      "titles": [
+        ""
+      ],
+      "bytes": 352378
+    },
+    "platform": {
+      "host": "online.kissfm.ua",
+      "path": "/KissFM_HD",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "ROminimal Radio",
+    "country": "The United Kingdom Of Great Britain And Northern Ireland",
+    "tags": "deep minimal,electronic,microhouse,minimal techno,minimal techno mixes,rominimal",
+    "url": "https://r4.rominimal.club/listen/rominimal.club/radio2.m4a",
+    "codec": "AAC",
+    "bitrate": 320,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "ROminimal.club",
+      "server": "cloudflare",
+      "content_type": "audio/aac",
+      "titles": [
+        "Brett Jacobs - A1 Bar Di Boor VINYL ONLY  [NG Trax] - ROminimal.club"
+      ],
+      "bytes": 361089
+    },
+    "platform": {
+      "host": "r4.rominimal.club",
+      "path": "/listen/rominimal.club/radio2.m4a",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Frisky",
+    "country": "The United States Of America",
+    "tags": "electronic,house,progressive,techno,trance",
+    "url": "https://stream.frisky.friskyradio.com/frisky_mp3_high",
+    "codec": "MP3",
+    "bitrate": 96,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "FRISKY",
+      "server": "nginx/1.18.0 (Ubuntu)",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Christian Monique - FRISKY | SEVENTEEN - ChristianMonique | FRISKY.fm for track titles and to stream this mix"
+      ],
+      "bytes": 401364
+    },
+    "platform": {
+      "host": "stream.frisky.friskyradio.com",
+      "path": "/frisky_mp3_high",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "PBS 106.7FM",
+    "country": "Australia",
+    "tags": "australian music,blues,community radio,electronic,funk,global,heavy metal,hip hop,independent,indie,jazz,rock,roots,soul",
+    "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/3PBS_FMAACHIGH.aac",
+    "codec": "AAC+",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "",
+      "content_type": "",
+      "titles": [],
+      "bytes": 350
+    },
+    "platform": {
+      "host": "playerservices.streamtheworld.com",
+      "path": "/api/livestream-redirect/3PBS_FMAACHIGH.aac",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Hi On Line Lounge Radio",
+    "country": "The Netherlands",
+    "tags": "320kbps,electronic,lounge",
+    "url": "http://mediaserv33.live-streams.nl:8036/live",
+    "codec": "MP3",
+    "bitrate": 320,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Hi On Line Lounge Radio",
+      "server": "Icecast 2.4.0-kh10",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Kevin Yost - Stronger Love"
+      ],
+      "bytes": 400040
+    },
+    "platform": {
+      "host": "mediaserv33.live-streams.nl:8036",
+      "path": "/live",
+      "platform": "icecast",
+      "title": "Kevin Yost - Stronger Love",
+      "stamp": "01/Nov/2026:00:24:56 +0100",
+      "mount": "http://mediaserv33.live-streams.nl:8036/live"
+    }
+  },
+  {
+    "name": "SomaFM Beat Blender (128k MP3)",
+    "country": "The United States Of America",
+    "tags": "chillout,deep house,downtempo,electronica",
+    "url": "https://ice2.somafm.com/beatblender-128-mp3",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "",
+      "content_type": "",
+      "titles": [],
+      "bytes": 0
+    },
+    "platform": {
+      "host": "ice2.somafm.com",
+      "path": "/beatblender-128-mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Kiss FM 87.6, 87.8 & 88.0 Melbourne, VIC",
+    "country": "Australia",
+    "tags": "dance,electronica,melbourne",
+    "url": "http://cc.net2streams.com:8565/kissfm.mp3",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Kiss FM - Melbourne Australia",
+      "server": "Icecast 2.4.4",
+      "content_type": "audio/mpeg",
+      "titles": [
+        ""
+      ],
+      "bytes": 157303
+    },
+    "platform": {
+      "host": "cc.net2streams.com:8565",
+      "path": "/kissfm.mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "HighFi Dream",
+    "country": "The United States Of America",
+    "tags": "new wave,shoegaze,melodic house,alternative / indie,dream pop,neo soul,dream-pop,neo-soul,electronic,house/soulful/deep house,synthwave,synthpop,trip-hop,electronic,post punk,psychedelic,indie",
+    "url": "https://cdn06-us-east.radio.cloud/80ba63862a97bd69c593cc7a2ccaab1c_hq",
+    "codec": "OGG",
+    "bitrate": 1200,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "Icecast 2.4.0-kh22",
+      "content_type": "application/ogg",
+      "titles": [],
+      "bytes": 407462
+    },
+    "platform": {
+      "host": "cdn06-us-east.radio.cloud",
+      "path": "/80ba63862a97bd69c593cc7a2ccaab1c_hq",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Italo Disco",
+    "country": "Germany",
+    "tags": "electronic",
+    "url": "https://italo-disco.stream.laut.fm/italo-disco",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Italo-Disco",
+      "server": "lautcast/2.23.0",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Scotch - Disco Band",
+        "Eros Ramazotti - Emozione Dopo Emozione "
+      ],
+      "bytes": 352722
+    },
+    "platform": {
+      "host": "italo-disco.stream.laut.fm",
+      "path": "/italo-disco",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "-- NICHT EINSCHALTEN -- !!! Nichts außer House - EDM - HipHop - RnB - Techno - TechHouse - Top 40 Charts - Latin - Afro - Sunset - Beach und Aktuelle Hits -  DJ Mixtape RADIO",
+    "country": "Germany",
+    "tags": "beach,chillout,dance,dj,dj mixes,dj sets,edm,electro,electronic,electronic dance music,hiphop,lounge,mixed,música pop,non-stop music,pop,reggaeton,remix,remixes,techno,top 100,top 40,top charts,top hits,urban",
+    "url": "https://breakz-2012-high.rautemusik.fm/?ref=rbnichteinschalten",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "nginx/1.22.1",
+      "content_type": "text/html; charset=UTF-8",
+      "titles": [],
+      "bytes": 710
+    },
+    "platform": {
+      "host": "breakz-2012-high.rautemusik.fm",
+      "path": "/",
+      "platform": "icecast",
+      "title": "",
+      "stamp": "",
+      "mount": "http://audio128.pop-radio.de"
+    }
+  },
+  {
+    "name": "Night Drive Radio – Synthwave & Retrowave",
+    "country": "Germany",
+    "tags": "chillwave,electronic,night drive,retrowave,synthwave",
+    "url": "https://a5.asurahosting.com:7920/radio.mp3",
+    "codec": "MP3",
+    "bitrate": 0,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Night Drive Radio â Synthwave & Retrowave",
+      "server": "Icecast",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "PixelNatureWave - The Worksite Falls Quiet"
+      ],
+      "bytes": 207194
+    },
+    "platform": {
+      "host": "a5.asurahosting.com:7920",
+      "path": "/radio.mp3",
+      "platform": "icecast",
+      "title": "The Worksite Falls Quiet",
+      "stamp": "31/Oct/2026:23:26:03 +0000",
+      "mount": "https://a5.asurahosting.com:7920/radio.mp3"
+    }
+  },
+  {
+    "name": "SomaFM Beat Blender (128k AAC)",
+    "country": "The United States Of America",
+    "tags": "chillout,deep house,downtempo,electronica",
+    "url": "https://ice2.somafm.com/beatblender-128-aac",
+    "codec": "AAC",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "",
+      "content_type": "",
+      "titles": [],
+      "bytes": 0
+    },
+    "platform": {
+      "host": "ice2.somafm.com",
+      "path": "/beatblender-128-aac",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Kabana Rooftop Marrakech",
+    "country": "Morocco",
+    "tags": "arabic grooves,disco,electronic,house,live music",
+    "url": "https://stream.vibe-stream.com/kabana-rooftop-marrakech.mp3",
+    "codec": "MP3",
+    "bitrate": 0,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "",
+      "server": "cloudflare",
+      "content_type": "audio/mpeg",
+      "titles": [
+        ""
+      ],
+      "bytes": 153606
+    },
+    "platform": {
+      "host": "stream.vibe-stream.com",
+      "path": "/kabana-rooftop-marrakech.mp3",
+      "platform": "icecast",
+      "title": "",
+      "stamp": "",
+      "mount": "http://localhost:8000/kabana-rooftop-marrakech.mp3"
+    }
+  },
+  {
+    "name": "Radio Caprice - Retrowave",
+    "country": "The Russian Federation",
+    "tags": "80s,electronic,retrowave,synthwave",
+    "url": "http://79.120.39.202:9125/",
+    "codec": "AAC+",
+    "bitrate": 320,
+    "stream": {
+      "metaint": "8192",
+      "icy_name": "",
+      "server": "",
+      "content_type": "audio/aacp",
+      "titles": [
+        "Headlighter - Evening Highway"
+      ],
+      "bytes": 400471
+    },
+    "platform": {
+      "host": "79.120.39.202:9125",
+      "path": "/",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Sovietwave",
+    "country": "The Russian Federation",
+    "tags": "chillout,electronic,lounge,retro electronica,retrowave,soviet",
+    "url": "http://station.waveradio.org/soviet.mp3",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Sovietwave MP3",
+      "server": "nginx/1.28.3",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Parks - 4am"
+      ],
+      "bytes": 156014
+    },
+    "platform": {
+      "host": "station.waveradio.org",
+      "path": "/soviet.mp3",
+      "platform": "icecast",
+      "title": "Parks - 4am",
+      "stamp": "",
+      "mount": "http://127.0.0.1:8000/soviet.mp3"
+    }
+  },
+  {
+    "name": "RauteMusik - TECHNO",
+    "country": "Germany",
+    "tags": "acid,acidcore,dark techno,electro,electronic,hard techno,melodic house,melodic house & techno,techno",
+    "url": "https://streams.rautemusik.fm/techno/mp3-192?ref=radiobrowser",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "nginx/1.22.1",
+      "content_type": "text/html; charset=UTF-8",
+      "titles": [],
+      "bytes": 723
+    },
+    "platform": {
+      "host": "streams.rautemusik.fm",
+      "path": "/techno/mp3-192",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Traxx FM - Tech Minimal",
+    "country": "Switzerland",
+    "tags": "commercial-free,electronic,minimal,minimal techno,no ads,tech minimal,techno",
+    "url": "http://traxx020.ice.infomaniak.ch/traxx020-low.mp3",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "",
+      "server": "Icecast 2.4.0-kh6",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "East Everything - edible bEatsRadio Show"
+      ],
+      "bytes": 224840
+    },
+    "platform": {
+      "host": "traxx020.ice.infomaniak.ch",
+      "path": "/traxx020-low.mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "1000 ELECTRONIC DANCE MUSIC",
+    "country": "Austria",
+    "tags": "dance & electronic,edm,hardstyle",
+    "url": "http://stream.laut.fm/1000-electronic-dance-music",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "openresty/1.29.2.3",
+      "content_type": "text/html",
+      "titles": [],
+      "bytes": 471
+    },
+    "platform": {
+      "host": "stream.laut.fm",
+      "path": "/1000-electronic-dance-music",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Los 40 Catalunya",
+    "country": "Spain",
+    "tags": "adult contemporary,adult hits,electro,electronic,hits,pop,pop music,top 40",
+    "url": "http://playerservices.streamtheworld.com/api/livestream-redirect/LOS40_CAT_SC",
+    "codec": "MP3",
+    "bitrate": 96,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "",
+      "content_type": "",
+      "titles": [],
+      "bytes": 342
+    },
+    "platform": {
+      "host": "playerservices.streamtheworld.com",
+      "path": "/api/livestream-redirect/LOS40_CAT_SC",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "* EDM FESTIVAL || Festival EDM, Big Room, Mainstage, Electro House, Progressive House, Hard EDM, Drops, Anthems, Party, Energy, Club, Rave, Future EDM, Bass, Peak Time",
+    "country": "Germany",
+    "tags": "all of edm and all of music,big room,bigroom,club hits,dance,dance music,edm,edm festival,edm radioshows,electro,electronic,festival,festivals,house,mainstage",
+    "url": "https://0nlineradio.radioho.st/0r-edm-festival?ref=rb26",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "nginx/1.22.1",
+      "content_type": "text/html; charset=UTF-8",
+      "titles": [],
+      "bytes": 706
+    },
+    "platform": {
+      "host": "0nlineradio.radioho.st",
+      "path": "/0r-edm-festival",
+      "platform": "icecast",
+      "title": "",
+      "stamp": "",
+      "mount": "http://0nlineradio.do-not-publish.com/0r-edm-festival"
+    }
+  },
+  {
+    "name": "Divine Radio London",
+    "country": "The United Kingdom Of Great Britain And Northern Ireland",
+    "tags": "dj mixes,electronic,underground",
+    "url": "https://uk2.internet-radio.com/proxy/divinestream?mp=/stream",
+    "codec": "AAC+",
+    "bitrate": 64,
+    "stream": {
+      "metaint": "8192",
+      "icy_name": "Divine Radio",
+      "server": "cc-web/1.6.3",
+      "content_type": "audio/aacp",
+      "titles": [
+        ""
+      ],
+      "bytes": 303718
+    },
+    "platform": {
+      "host": "uk2.internet-radio.com",
+      "path": "/proxy/divinestream",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Tomorrowland One World Radio - Anthems",
+    "country": "Belgium",
+    "tags": "dance,edm,electronic",
+    "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/OWR_ANTHEMS_ADP.aac",
+    "codec": "AAC+",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "",
+      "content_type": "",
+      "titles": [],
+      "bytes": 351
+    },
+    "platform": {
+      "host": "playerservices.streamtheworld.com",
+      "path": "/api/livestream-redirect/OWR_ANTHEMS_ADP.aac",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "OpenLab Radio",
+    "country": "Spain",
+    "tags": "beats,electronica,hip-hop,house,jazz,r&b,soul,techno",
+    "url": "https://ice04.fluidstream.net/openlab.mp3",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "8192",
+      "icy_name": "No Name",
+      "server": "nginx/1.20.1",
+      "content_type": "audio/mpeg",
+      "titles": [],
+      "bytes": 221549
+    },
+    "platform": {
+      "host": "ice04.fluidstream.net",
+      "path": "/openlab.mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "# TOP 40 DEEJAY CHARTS –  CLUB CHARTS NONSTOP - DANCE & DJ MIX RADIO - 24 HOURS NON-STOP MUSIC @ TikTok Hits, Ibiza House, Sunset Lounge, Melodic Music, EDM, Deep House, Dance Music, Techno, Techhouse & Hypertechno, Rave Charts, Top 40 Charts, Latin, Reggaeton Music, Moombahton, Urban Hits, HipHop, Party & Clubbing Radio, Trending Chartmusic, R&B, Urban, Mixtape - & LIVE DJ SET",
+    "country": "Germany",
+    "tags": "### top 40 club ###,#dj,#edm,#partybreaks,#remix,#techhouse,''''''''' top 100 '''''''''',********,00s,2000s,90,90's,90s,ambient,ambient lounge,best,best music,bounce,chamber,charts,chillout,classic hits,contemporary hits,dance,dance music,dance/chr/edm,deejay,deejay remix,deep house,dj,dj mix,dj mixes,dj radio,dj remix,dj sets,edm,electro house,electronic,eurodance,festivals,game,handsup! rave oldscool 90s 00s 10s trance techno,highfield-festival,hiphop,hits,house,houseparty,hypertechno,live dj,local music,local radio,lounge,lounge music,love,love songs,minimal,minimal tech house,minimal techno,mix,oldies,party,partycharts,partymusik,pop,promodj,rap hiphop rnb,rave,relax,remixes,rnb,rock,spring break festival,techhouse,techno,top 100,top 40,video game music,video games,videogames",
+    "url": "https://breakz-high.rautemusik.fm/?ref=26T40",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "nginx/1.22.1",
+      "content_type": "text/html; charset=UTF-8",
+      "titles": [],
+      "bytes": 697
+    },
+    "platform": {
+      "host": "breakz-high.rautemusik.fm",
+      "path": "/",
+      "platform": "icecast",
+      "title": "",
+      "stamp": "",
+      "mount": "http://audio128.pop-radio.de"
+    }
+  },
+  {
+    "name": "SomaFM Deep Space One (32k AAC)",
+    "country": "The United States Of America",
+    "tags": "ambient,electronic,space",
+    "url": "https://ice6.somafm.com/deepspaceone-32-aac",
+    "codec": "AAC",
+    "bitrate": 32,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "",
+      "content_type": "",
+      "titles": [],
+      "bytes": 0
+    },
+    "platform": {
+      "host": "ice6.somafm.com",
+      "path": "/deepspaceone-32-aac",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Technolovers HARDSTYLE",
+    "country": "Germany",
+    "tags": "dance,electronic,elektronik,hardcore,hardstyle",
+    "url": "https://stream.technolovers.fm/hardstyle?ref=radiobrowser",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "nginx/1.22.1",
+      "content_type": "text/html; charset=UTF-8",
+      "titles": [],
+      "bytes": 721
+    },
+    "platform": {
+      "host": "stream.technolovers.fm",
+      "path": "/hardstyle",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Costa del Mar - Deep House",
+    "country": "",
+    "tags": "beat,deep,deep house,electronic,house",
+    "url": "http://stream.cdm-chillout.com:8012/stream-mp3-Deep",
+    "codec": "MP3",
+    "bitrate": 96,
+    "stream": {
+      "metaint": "16000",
+      "icy_name": "Costa Del Mar - Deep House",
+      "server": "Icecast 2.4.0-kh15",
+      "content_type": "audio/mpeg",
+      "titles": [
+        "Rob Hayes - Just Be Good to Me (Latin Breeze Remix CDM Master)"
+      ],
+      "bytes": 263736
+    },
+    "platform": {
+      "host": "stream.cdm-chillout.com:8012",
+      "path": "/stream-mp3-Deep",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Best Of Techno",
+    "country": "Germany",
+    "tags": "2000er,2000s,classic,deep techno,dub techno,electro,electronic,electronica,minimal,minimal techno,techno",
+    "url": "http://stream.laut.fm/best-of-techno",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "openresty/1.29.2.3",
+      "content_type": "text/html",
+      "titles": [],
+      "bytes": 445
+    },
+    "platform": {
+      "host": "stream.laut.fm",
+      "path": "/best-of-techno",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "__HOUSE__ by rautemusik (rm.fm)",
+    "country": "Germany",
+    "tags": "dance,deep house,edm,electro house,electronic,electropop,house,minimal,tech house,techno",
+    "url": "https://house-high.rautemusik.fm/?ref=radiobrowser",
+    "codec": "MP3",
+    "bitrate": 192,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "nginx/1.22.1",
+      "content_type": "text/html; charset=UTF-8",
+      "titles": [],
+      "bytes": 703
+    },
+    "platform": {
+      "host": "house-high.rautemusik.fm",
+      "path": "/",
+      "platform": "icecast",
+      "title": "",
+      "stamp": "",
+      "mount": "http://audio128.pop-radio.de"
+    }
+  },
+  {
+    "name": "70's 80's 90's Riw Vintage Channel",
+    "country": "Germany",
+    "tags": "128 kbit/s,128 kbps,1970s,1980's,1990s,70,70 80 hits,70's,70er,70s,70s disco,80,80's,80er,80s,80s rock,90,90's,90er,90s,90s y más,classic hits,classic rock,community radio,dance,discomusic 70,discomusic 80,electronic,entretenimiento,fm,german,germany,gold hits,golden oldies,goldies,hits,hits 70's,local radio,music,musica,música pop,news,oldies,only the golden classics,pop,pop music,pop rock,public radio,radio,rock,the best of 80's,vintage,vintage music",
+    "url": "https://stream.laut.fm/70s-80s-90s-riw-vintage-channel",
+    "codec": "MP3",
+    "bitrate": 128,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "openresty/1.29.2.3",
+      "content_type": "text/html",
+      "titles": [],
+      "bytes": 480
+    },
+    "platform": {
+      "host": "stream.laut.fm",
+      "path": "/70s-80s-90s-riw-vintage-channel",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  },
+  {
+    "name": "Radio FG Underground",
+    "country": "France",
+    "tags": "electronic dance music,underground",
+    "url": "https://radiofg.impek.com/ufg.mp3",
+    "codec": "MP3",
+    "bitrate": 0,
+    "stream": {
+      "metaint": "",
+      "icy_name": "",
+      "server": "Apache/2.4.25 (Debian)",
+      "content_type": "text/html; charset=UTF-8",
+      "titles": [],
+      "bytes": 256
+    },
+    "platform": {
+      "host": "radiofg.impek.com",
+      "path": "/ufg.mp3",
+      "platform": null,
+      "title": "",
+      "stamp": 0
+    }
+  }
+]

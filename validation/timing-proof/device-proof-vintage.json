@@ -1,0 +1,1223 @@
+{
+  "station": "Recovery Unavailable",
+  "seconds": 1800,
+  "started": 1793495026.961131,
+  "timeline": [
+    {
+      "at": 1793495027.051,
+      "at_clock": "21:03:47",
+      "session": [
+        "metadata: size=6, description=OXZ -- Touching My Heart [Japanese Post-Punk] (1985), null, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 21:03:32.114 I/PLAY    ( 6322): The stream named a song. corroborated=0 title=OXZ -- Touching My Heart [Japanese Post-Punk] (1985)",
+        "10-31 21:03:44.240 I/PLAY    ( 6322): The stream named a song. corroborated=0 title=OXZ -- Touching My Heart [Japanese Post-Punk] (1985)"
+      ]
+    },
+    {
+      "at": 1793495042.335,
+      "at_clock": "21:04:02",
+      "session": [
+        "metadata: size=6, description=OXZ -- Touching My Heart [Japanese Post-Punk] (1985), null, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 21:03:47.244 I/PLAY    ( 6322): METADATA_DISCOVERY result=matched-undated"
+      ]
+    },
+    {
+      "at": 1793495057.71,
+      "at_clock": "21:04:17",
+      "session": [
+        "metadata: size=6, description=OXZ -- Touching My Heart [Japanese Post-Punk] (1985), null, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495073.053,
+      "at_clock": "21:04:33",
+      "session": [
+        "metadata: size=6, description=OXZ -- Touching My Heart [Japanese Post-Punk] (1985), null, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495088.377,
+      "at_clock": "21:04:48",
+      "session": [
+        "metadata: size=6, description=OXZ -- Touching My Heart [Japanese Post-Punk] (1985), null, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495103.726,
+      "at_clock": "21:05:03",
+      "session": [
+        "metadata: size=6, description=OXZ -- Touching My Heart [Japanese Post-Punk] (1985), null, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495119.056,
+      "at_clock": "21:05:19",
+      "session": [
+        "metadata: size=6, description=OXZ -- Touching My Heart [Japanese Post-Punk] (1985), null, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495134.373,
+      "at_clock": "21:05:34",
+      "session": [
+        "metadata: size=6, description=OXZ -- Touching My Heart [Japanese Post-Punk] (1985), null, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495149.75,
+      "at_clock": "21:05:49",
+      "session": [
+        "metadata: size=6, description=OXZ -- Touching My Heart [Japanese Post-Punk] (1985), null, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495165.148,
+      "at_clock": "21:06:05",
+      "session": [
+        "metadata: size=6, description=OXZ -- Touching My Heart [Japanese Post-Punk] (1985), null, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495180.477,
+      "at_clock": "21:06:20",
+      "session": [
+        "metadata: size=6, description=OXZ -- Touching My Heart [Japanese Post-Punk] (1985), null, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495195.816,
+      "at_clock": "21:06:35",
+      "session": [
+        "metadata: size=6, description=OXZ -- Touching My Heart [Japanese Post-Punk] (1985), null, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495211.16,
+      "at_clock": "21:06:51",
+      "session": [
+        "metadata: size=6, description=OXZ -- Touching My Heart [Japanese Post-Punk] (1985), null, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495226.479,
+      "at_clock": "21:07:06",
+      "session": [
+        "metadata: size=6, description=OXZ -- Touching My Heart [Japanese Post-Punk] (1985), null, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495241.805,
+      "at_clock": "21:07:21",
+      "session": [
+        "metadata: size=8, description=Pool Of Piranhas [Denver, CO, USA ; Heavy Metal] (1984), Hammers Rule, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 21:07:18.241 I/PLAY    ( 6322): The stream named a song. corroborated=2 title=Pool Of Piranhas [Denver, CO, USA ; Heavy Metal] (1984)"
+      ]
+    },
+    {
+      "at": 1793495257.149,
+      "at_clock": "21:07:37",
+      "session": [
+        "metadata: size=8, description=Pool Of Piranhas [Denver, CO, USA ; Heavy Metal] (1984), Hammers Rule, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495272.528,
+      "at_clock": "21:07:52",
+      "session": [
+        "metadata: size=8, description=Pool Of Piranhas [Denver, CO, USA ; Heavy Metal] (1984), Hammers Rule, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 21:07:46.246 I/PLAY    ( 6322): The stream named a song. corroborated=2 title=Pool Of Piranhas [Denver, CO, USA ; Heavy Metal] (1984)"
+      ]
+    },
+    {
+      "at": 1793495287.875,
+      "at_clock": "21:08:07",
+      "session": [
+        "metadata: size=8, description=Pool Of Piranhas [Denver, CO, USA ; Heavy Metal] (1984), Hammers Rule, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495303.209,
+      "at_clock": "21:08:23",
+      "session": [
+        "metadata: size=8, description=Pool Of Piranhas [Denver, CO, USA ; Heavy Metal] (1984), Hammers Rule, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495318.549,
+      "at_clock": "21:08:38",
+      "session": [
+        "metadata: size=8, description=Pool Of Piranhas [Denver, CO, USA ; Heavy Metal] (1984), Hammers Rule, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495333.887,
+      "at_clock": "21:08:53",
+      "session": [
+        "metadata: size=8, description=Pool Of Piranhas [Denver, CO, USA ; Heavy Metal] (1984), Hammers Rule, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495349.279,
+      "at_clock": "21:09:09",
+      "session": [
+        "metadata: size=8, description=Pool Of Piranhas [Denver, CO, USA ; Heavy Metal] (1984), Hammers Rule, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495364.662,
+      "at_clock": "21:09:24",
+      "session": [
+        "metadata: size=8, description=Pool Of Piranhas [Denver, CO, USA ; Heavy Metal] (1984), Hammers Rule, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495380.039,
+      "at_clock": "21:09:40",
+      "session": [
+        "metadata: size=8, description=Pool Of Piranhas [Denver, CO, USA ; Heavy Metal] (1984), Hammers Rule, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495395.404,
+      "at_clock": "21:09:55",
+      "session": [
+        "metadata: size=8, description=Pool Of Piranhas [Denver, CO, USA ; Heavy Metal] (1984), Hammers Rule, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495410.753,
+      "at_clock": "21:10:10",
+      "session": [
+        "metadata: size=8, description=Pool Of Piranhas [Denver, CO, USA ; Heavy Metal] (1984), Hammers Rule, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495426.089,
+      "at_clock": "21:10:26",
+      "session": [
+        "metadata: size=8, description=Pool Of Piranhas [Denver, CO, USA ; Heavy Metal] (1984), Hammers Rule, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495441.637,
+      "at_clock": "21:10:41",
+      "session": [
+        "metadata: size=8, description=Pool Of Piranhas [Denver, CO, USA ; Heavy Metal] (1984), Hammers Rule, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495457.197,
+      "at_clock": "21:10:57",
+      "session": [
+        "metadata: size=8, description=Pool Of Piranhas [Denver, CO, USA ; Heavy Metal] (1984), Hammers Rule, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495472.562,
+      "at_clock": "21:11:12",
+      "session": [
+        "metadata: size=8, description=Pool Of Piranhas [Denver, CO, USA ; Heavy Metal] (1984), Hammers Rule, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495487.889,
+      "at_clock": "21:11:27",
+      "session": [
+        "metadata: size=8, description=Pool Of Piranhas [Denver, CO, USA ; Heavy Metal] (1984), Hammers Rule, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495503.235,
+      "at_clock": "21:11:43",
+      "session": [
+        "metadata: size=8, description=Dowanna Love [Melbourne, Australia ; Punk] (1977), Babeez, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 21:11:30.236 I/PLAY    ( 6322): The stream named a song. corroborated=2 title=Dowanna Love [Melbourne, Australia ; Punk] (1977)"
+      ]
+    },
+    {
+      "at": 1793495518.57,
+      "at_clock": "21:11:58",
+      "session": [
+        "metadata: size=8, description=Dowanna Love [Melbourne, Australia ; Punk] (1977), Babeez, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 21:11:44.243 I/PLAY    ( 6322): The stream named a song. corroborated=2 title=Dowanna Love [Melbourne, Australia ; Punk] (1977)"
+      ]
+    },
+    {
+      "at": 1793495534.112,
+      "at_clock": "21:12:14",
+      "session": [
+        "metadata: size=8, description=Dowanna Love [Melbourne, Australia ; Punk] (1977), Babeez, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495549.74,
+      "at_clock": "21:12:29",
+      "session": [
+        "metadata: size=8, description=Dowanna Love [Melbourne, Australia ; Punk] (1977), Babeez, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495565.115,
+      "at_clock": "21:12:45",
+      "session": [
+        "metadata: size=8, description=Dowanna Love [Melbourne, Australia ; Punk] (1977), Babeez, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495580.455,
+      "at_clock": "21:13:00",
+      "session": [
+        "metadata: size=8, description=Dowanna Love [Melbourne, Australia ; Punk] (1977), Babeez, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495595.797,
+      "at_clock": "21:13:15",
+      "session": [
+        "metadata: size=8, description=Dowanna Love [Melbourne, Australia ; Punk] (1977), Babeez, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495611.132,
+      "at_clock": "21:13:31",
+      "session": [
+        "metadata: size=8, description=Dowanna Love [Melbourne, Australia ; Punk] (1977), Babeez, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495626.461,
+      "at_clock": "21:13:46",
+      "session": [
+        "metadata: size=8, description=Character Assassinator [UK, Prog Hardcore?/Art Crust?/Punk] (1989), Gold, Frankincense and Disk Drive, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 21:13:44.241 I/PLAY    ( 6322): The stream named a song. corroborated=3 title=Character Assassinator [UK, Prog Hardcore?/Art Crust?/Punk] (1989)"
+      ]
+    },
+    {
+      "at": 1793495641.808,
+      "at_clock": "21:14:01",
+      "session": [
+        "metadata: size=8, description=Character Assassinator [UK, Prog Hardcore?/Art Crust?/Punk] (1989), Gold, Frankincense and Disk Drive, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495657.144,
+      "at_clock": "21:14:17",
+      "session": [
+        "metadata: size=8, description=Character Assassinator [UK, Prog Hardcore?/Art Crust?/Punk] (1989), Gold, Frankincense and Disk Drive, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495672.476,
+      "at_clock": "21:14:32",
+      "session": [
+        "metadata: size=8, description=Character Assassinator [UK, Prog Hardcore?/Art Crust?/Punk] (1989), Gold, Frankincense and Disk Drive, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495687.926,
+      "at_clock": "21:14:47",
+      "session": [
+        "metadata: size=8, description=Character Assassinator [UK, Prog Hardcore?/Art Crust?/Punk] (1989), Gold, Frankincense and Disk Drive, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495703.441,
+      "at_clock": "21:15:03",
+      "session": [
+        "metadata: size=8, description=Character Assassinator [UK, Prog Hardcore?/Art Crust?/Punk] (1989), Gold, Frankincense and Disk Drive, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495718.906,
+      "at_clock": "21:15:18",
+      "session": [
+        "metadata: size=8, description=Character Assassinator [UK, Prog Hardcore?/Art Crust?/Punk] (1989), Gold, Frankincense and Disk Drive, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495734.248,
+      "at_clock": "21:15:34",
+      "session": [
+        "metadata: size=8, description=Character Assassinator [UK, Prog Hardcore?/Art Crust?/Punk] (1989), Gold, Frankincense and Disk Drive, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495749.597,
+      "at_clock": "21:15:49",
+      "session": [
+        "metadata: size=8, description=Character Assassinator [UK, Prog Hardcore?/Art Crust?/Punk] (1989), Gold, Frankincense and Disk Drive, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495765.003,
+      "at_clock": "21:16:05",
+      "session": [
+        "metadata: size=8, description=Character Assassinator [UK, Prog Hardcore?/Art Crust?/Punk] (1989), Gold, Frankincense and Disk Drive, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495780.357,
+      "at_clock": "21:16:20",
+      "session": [
+        "metadata: size=8, description=Character Assassinator [UK, Prog Hardcore?/Art Crust?/Punk] (1989), Gold, Frankincense and Disk Drive, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495795.717,
+      "at_clock": "21:16:35",
+      "session": [
+        "metadata: size=8, description=Character Assassinator [UK, Prog Hardcore?/Art Crust?/Punk] (1989), Gold, Frankincense and Disk Drive, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495811.092,
+      "at_clock": "21:16:51",
+      "session": [
+        "metadata: size=8, description=Character Assassinator [UK, Prog Hardcore?/Art Crust?/Punk] (1989), Gold, Frankincense and Disk Drive, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495826.434,
+      "at_clock": "21:17:06",
+      "session": [
+        "metadata: size=8, description=Character Assassinator [UK, Prog Hardcore?/Art Crust?/Punk] (1989), Gold, Frankincense and Disk Drive, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495841.772,
+      "at_clock": "21:17:21",
+      "session": [
+        "metadata: size=8, description=Character Assassinator [UK, Prog Hardcore?/Art Crust?/Punk] (1989), Gold, Frankincense and Disk Drive, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495857.151,
+      "at_clock": "21:17:37",
+      "session": [
+        "metadata: size=8, description=Character Assassinator [UK, Prog Hardcore?/Art Crust?/Punk] (1989), Gold, Frankincense and Disk Drive, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495872.533,
+      "at_clock": "21:17:52",
+      "session": [
+        "metadata: size=8, description=Marble Station [Denmark, post-punk] (4AD, 1981), Sort Sol, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 21:17:42.235 I/PLAY    ( 6322): The stream named a song. corroborated=4 title=Marble Station [Denmark, post-punk] (4AD, 1981)",
+        "10-31 21:17:46.236 I/PLAY    ( 6322): The stream named a song. corroborated=4 title=Marble Station [Denmark, post-punk] (4AD, 1981)"
+      ]
+    },
+    {
+      "at": 1793495887.874,
+      "at_clock": "21:18:07",
+      "session": [
+        "metadata: size=8, description=Marble Station [Denmark, post-punk] (4AD, 1981), Sort Sol, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495903.222,
+      "at_clock": "21:18:23",
+      "session": [
+        "metadata: size=8, description=Marble Station [Denmark, post-punk] (4AD, 1981), Sort Sol, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495918.607,
+      "at_clock": "21:18:38",
+      "session": [
+        "metadata: size=8, description=Marble Station [Denmark, post-punk] (4AD, 1981), Sort Sol, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495933.952,
+      "at_clock": "21:18:53",
+      "session": [
+        "metadata: size=8, description=Marble Station [Denmark, post-punk] (4AD, 1981), Sort Sol, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495949.306,
+      "at_clock": "21:19:09",
+      "session": [
+        "metadata: size=8, description=Marble Station [Denmark, post-punk] (4AD, 1981), Sort Sol, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495964.645,
+      "at_clock": "21:19:24",
+      "session": [
+        "metadata: size=8, description=Marble Station [Denmark, post-punk] (4AD, 1981), Sort Sol, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495979.99,
+      "at_clock": "21:19:39",
+      "session": [
+        "metadata: size=8, description=Marble Station [Denmark, post-punk] (4AD, 1981), Sort Sol, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793495995.501,
+      "at_clock": "21:19:55",
+      "session": [
+        "metadata: size=8, description=Marble Station [Denmark, post-punk] (4AD, 1981), Sort Sol, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496011.029,
+      "at_clock": "21:20:11",
+      "session": [
+        "metadata: size=8, description=Marble Station [Denmark, post-punk] (4AD, 1981), Sort Sol, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496026.489,
+      "at_clock": "21:20:26",
+      "session": [
+        "metadata: size=8, description=Marble Station [Denmark, post-punk] (4AD, 1981), Sort Sol, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496042.152,
+      "at_clock": "21:20:42",
+      "session": [
+        "metadata: size=8, description=Marble Station [Denmark, post-punk] (4AD, 1981), Sort Sol, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496057.491,
+      "at_clock": "21:20:57",
+      "session": [
+        "metadata: size=8, description=Marble Station [Denmark, post-punk] (4AD, 1981), Sort Sol, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496072.813,
+      "at_clock": "21:21:12",
+      "session": [
+        "metadata: size=8, description=Marble Station [Denmark, post-punk] (4AD, 1981), Sort Sol, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496088.195,
+      "at_clock": "21:21:28",
+      "session": [
+        "metadata: size=8, description=Marble Station [Denmark, post-punk] (4AD, 1981), Sort Sol, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496103.676,
+      "at_clock": "21:21:43",
+      "session": [
+        "metadata: size=8, description=Marble Station [Denmark, post-punk] (4AD, 1981), Sort Sol, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496119.024,
+      "at_clock": "21:21:59",
+      "session": [
+        "metadata: size=8, description=Marble Station [Denmark, post-punk] (4AD, 1981), Sort Sol, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496134.455,
+      "at_clock": "21:22:14",
+      "session": [
+        "metadata: size=8, description=Marble Station [Denmark, post-punk] (4AD, 1981), Sort Sol, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496150.02,
+      "at_clock": "21:22:30",
+      "session": [
+        "metadata: size=8, description=Darkness on the Other Side [US, Post Punk] (1991), Blue Green Gods, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 21:22:26.276 I/PLAY    ( 6322): The stream named a song. corroborated=6 title=Darkness on the Other Side [US, Post Punk] (1991)"
+      ]
+    },
+    {
+      "at": 1793496165.525,
+      "at_clock": "21:22:45",
+      "session": [
+        "metadata: size=8, description=Darkness on the Other Side [US, Post Punk] (1991), Blue Green Gods, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 21:22:44.258 I/PLAY    ( 6322): The stream named a song. corroborated=6 title=Darkness on the Other Side [US, Post Punk] (1991)"
+      ]
+    },
+    {
+      "at": 1793496180.899,
+      "at_clock": "21:23:00",
+      "session": [
+        "metadata: size=8, description=Darkness on the Other Side [US, Post Punk] (1991), Blue Green Gods, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496196.389,
+      "at_clock": "21:23:16",
+      "session": [
+        "metadata: size=8, description=Darkness on the Other Side [US, Post Punk] (1991), Blue Green Gods, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496211.979,
+      "at_clock": "21:23:31",
+      "session": [
+        "metadata: size=8, description=Darkness on the Other Side [US, Post Punk] (1991), Blue Green Gods, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496227.335,
+      "at_clock": "21:23:47",
+      "session": [
+        "metadata: size=8, description=Darkness on the Other Side [US, Post Punk] (1991), Blue Green Gods, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496242.733,
+      "at_clock": "21:24:02",
+      "session": [
+        "metadata: size=8, description=Darkness on the Other Side [US, Post Punk] (1991), Blue Green Gods, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496258.117,
+      "at_clock": "21:24:18",
+      "session": [
+        "metadata: size=8, description=Darkness on the Other Side [US, Post Punk] (1991), Blue Green Gods, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496273.495,
+      "at_clock": "21:24:33",
+      "session": [
+        "metadata: size=8, description=Isolation [Pittsburgh, PA / New York City, NY, USA ; Punk] (1978), The Fingers, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 21:24:28.253 I/PLAY    ( 6322): The stream named a song. corroborated=7 title=Isolation [Pittsburgh, PA / New York City, NY, USA ; Punk] (1978)"
+      ]
+    },
+    {
+      "at": 1793496288.875,
+      "at_clock": "21:24:48",
+      "session": [
+        "metadata: size=8, description=Isolation [Pittsburgh, PA / New York City, NY, USA ; Punk] (1978), The Fingers, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 21:24:44.246 I/PLAY    ( 6322): The stream named a song. corroborated=7 title=Isolation [Pittsburgh, PA / New York City, NY, USA ; Punk] (1978)"
+      ]
+    },
+    {
+      "at": 1793496304.208,
+      "at_clock": "21:25:04",
+      "session": [
+        "metadata: size=8, description=Isolation [Pittsburgh, PA / New York City, NY, USA ; Punk] (1978), The Fingers, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496319.552,
+      "at_clock": "21:25:19",
+      "session": [
+        "metadata: size=8, description=Isolation [Pittsburgh, PA / New York City, NY, USA ; Punk] (1978), The Fingers, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496334.91,
+      "at_clock": "21:25:34",
+      "session": [
+        "metadata: size=8, description=Isolation [Pittsburgh, PA / New York City, NY, USA ; Punk] (1978), The Fingers, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496350.252,
+      "at_clock": "21:25:50",
+      "session": [
+        "metadata: size=8, description=Isolation [Pittsburgh, PA / New York City, NY, USA ; Punk] (1978), The Fingers, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496365.579,
+      "at_clock": "21:26:05",
+      "session": [
+        "metadata: size=8, description=Isolation [Pittsburgh, PA / New York City, NY, USA ; Punk] (1978), The Fingers, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496380.935,
+      "at_clock": "21:26:20",
+      "session": [
+        "metadata: size=8, description=Isolation [Pittsburgh, PA / New York City, NY, USA ; Punk] (1978), The Fingers, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496396.276,
+      "at_clock": "21:26:36",
+      "session": [
+        "metadata: size=8, description=Isolation [Pittsburgh, PA / New York City, NY, USA ; Punk] (1978), The Fingers, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496411.661,
+      "at_clock": "21:26:51",
+      "session": [
+        "metadata: size=8, description=Isolation [Pittsburgh, PA / New York City, NY, USA ; Punk] (1978), The Fingers, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496427.009,
+      "at_clock": "21:27:07",
+      "session": [
+        "metadata: size=8, description=Kill For Kicks [US, Punkrock] (1980), PuKe SpiT &amp; GuTs, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 21:27:04.237 I/PLAY    ( 6322): The stream named a song. corroborated=7 title=Kill For Kicks [US, Punkrock] (1980)"
+      ]
+    },
+    {
+      "at": 1793496442.346,
+      "at_clock": "21:27:22",
+      "session": [
+        "metadata: size=8, description=Kill For Kicks [US, Punkrock] (1980), PuKe SpiT &amp; GuTs, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 21:27:14.246 I/PLAY    ( 6322): The stream named a song. corroborated=7 title=Kill For Kicks [US, Punkrock] (1980)"
+      ]
+    },
+    {
+      "at": 1793496457.667,
+      "at_clock": "21:27:37",
+      "session": [
+        "metadata: size=8, description=Kill For Kicks [US, Punkrock] (1980), PuKe SpiT &amp; GuTs, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496473.02,
+      "at_clock": "21:27:53",
+      "session": [
+        "metadata: size=8, description=Kill For Kicks [US, Punkrock] (1980), PuKe SpiT &amp; GuTs, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496488.367,
+      "at_clock": "21:28:08",
+      "session": [
+        "metadata: size=8, description=Kill For Kicks [US, Punkrock] (1980), PuKe SpiT &amp; GuTs, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496503.704,
+      "at_clock": "21:28:23",
+      "session": [
+        "metadata: size=8, description=Kill For Kicks [US, Punkrock] (1980), PuKe SpiT &amp; GuTs, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496519.047,
+      "at_clock": "21:28:39",
+      "session": [
+        "metadata: size=8, description=Kill For Kicks [US, Punkrock] (1980), PuKe SpiT &amp; GuTs, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496534.385,
+      "at_clock": "21:28:54",
+      "session": [
+        "metadata: size=8, description=Kill For Kicks [US, Punkrock] (1980), PuKe SpiT &amp; GuTs, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496549.834,
+      "at_clock": "21:29:09",
+      "session": [
+        "metadata: size=8, description=Kill For Kicks [US, Punkrock] (1980), PuKe SpiT &amp; GuTs, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496565.17,
+      "at_clock": "21:29:25",
+      "session": [
+        "metadata: size=8, description=Kill For Kicks [US, Punkrock] (1980), PuKe SpiT &amp; GuTs, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496580.515,
+      "at_clock": "21:29:40",
+      "session": [
+        "metadata: size=8, description=Je suis mort [France, teen punks] (1984), Zéro de conduite, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 21:29:26.257 I/PLAY    ( 6322): The stream named a song. corroborated=9 title=Je suis mort [France, teen punks] (1984)"
+      ]
+    },
+    {
+      "at": 1793496595.855,
+      "at_clock": "21:29:55",
+      "session": [
+        "metadata: size=8, description=Je suis mort [France, teen punks] (1984), Zéro de conduite, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 21:29:44.247 I/PLAY    ( 6322): The stream named a song. corroborated=9 title=Je suis mort [France, teen punks] (1984)"
+      ]
+    },
+    {
+      "at": 1793496611.199,
+      "at_clock": "21:30:11",
+      "session": [
+        "metadata: size=8, description=Je suis mort [France, teen punks] (1984), Zéro de conduite, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496626.557,
+      "at_clock": "21:30:26",
+      "session": [
+        "metadata: size=8, description=Je suis mort [France, teen punks] (1984), Zéro de conduite, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496641.897,
+      "at_clock": "21:30:41",
+      "session": [
+        "metadata: size=8, description=Je suis mort [France, teen punks] (1984), Zéro de conduite, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496657.248,
+      "at_clock": "21:30:57",
+      "session": [
+        "metadata: size=8, description=Je suis mort [France, teen punks] (1984), Zéro de conduite, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496672.588,
+      "at_clock": "21:31:12",
+      "session": [
+        "metadata: size=8, description=Je suis mort [France, teen punks] (1984), Zéro de conduite, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496687.933,
+      "at_clock": "21:31:27",
+      "session": [
+        "metadata: size=8, description=Je suis mort [France, teen punks] (1984), Zéro de conduite, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496703.282,
+      "at_clock": "21:31:43",
+      "session": [
+        "metadata: size=8, description=Je suis mort [France, teen punks] (1984), Zéro de conduite, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496718.631,
+      "at_clock": "21:31:58",
+      "session": [
+        "metadata: size=8, description=Hard as a Rock [USA, Punk, Glam Rock] (1978), Cherry Vanilla, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": [
+        "10-31 21:31:52.241 I/PLAY    ( 6322): The stream named a song. corroborated=9 title=Hard as a Rock [USA, Punk, Glam Rock] (1978)"
+      ]
+    },
+    {
+      "at": 1793496733.991,
+      "at_clock": "21:32:13",
+      "session": [
+        "metadata: size=8, description=Hard as a Rock [USA, Punk, Glam Rock] (1978), Cherry Vanilla, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496749.299,
+      "at_clock": "21:32:29",
+      "session": [
+        "metadata: size=8, description=Hard as a Rock [USA, Punk, Glam Rock] (1978), Cherry Vanilla, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496764.635,
+      "at_clock": "21:32:44",
+      "session": [
+        "metadata: size=8, description=Hard as a Rock [USA, Punk, Glam Rock] (1978), Cherry Vanilla, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496779.977,
+      "at_clock": "21:32:59",
+      "session": [
+        "metadata: size=8, description=Hard as a Rock [USA, Punk, Glam Rock] (1978), Cherry Vanilla, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496795.314,
+      "at_clock": "21:33:15",
+      "session": [
+        "metadata: size=8, description=Hard as a Rock [USA, Punk, Glam Rock] (1978), Cherry Vanilla, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496810.658,
+      "at_clock": "21:33:30",
+      "session": [
+        "metadata: size=8, description=Hard as a Rock [USA, Punk, Glam Rock] (1978), Cherry Vanilla, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    },
+    {
+      "at": 1793496826.005,
+      "at_clock": "21:33:46",
+      "session": [
+        "metadata: size=8, description=Hard as a Rock [USA, Punk, Glam Rock] (1978), Cherry Vanilla, null",
+        "metadata: size=8, description=Instrumental II, James Taylor, One Man Dog"
+      ],
+      "notification": [],
+      "log": []
+    }
+  ]
+}
