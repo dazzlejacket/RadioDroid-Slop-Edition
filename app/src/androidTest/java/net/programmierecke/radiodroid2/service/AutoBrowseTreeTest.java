@@ -310,6 +310,55 @@ public class AutoBrowseTreeTest {
     }
 
     /**
+     * The stations of the user can be reached through the folders.
+     *
+     * <p>The folders of the user are a tree: "Imported Playlists" holds the
+     * playlists, a playlist holds its categories and a category holds the
+     * stations. The car has to be able to walk down that tree, otherwise the
+     * stations of the imported playlists are out of reach in the car.</p>
+     */
+    @Test
+    public void theStationsOfTheUserAreReachableThroughTheFolders() throws Exception {
+        List<MediaBrowserCompat.MediaItem> folders = children(AutoBrowseIds.FOLDERS);
+        assertNotNull(folders);
+
+        List<String> queue = new ArrayList<>();
+        for (MediaBrowserCompat.MediaItem item : folders) {
+            queue.add(item.getDescription().getMediaId());
+        }
+
+        int depth = 0;
+        int stations = 0;
+        int nodes = 0;
+
+        // The tree of the folders is not endless: four levels are enough for
+        // the playlists, their categories and the stations.
+        while (!queue.isEmpty() && depth < 4) {
+            List<String> next = new ArrayList<>();
+            for (String mediaId : queue) {
+                List<MediaBrowserCompat.MediaItem> inside = children(mediaId);
+                assertNotNull("the folder " + mediaId + " did not answer", inside);
+                for (MediaBrowserCompat.MediaItem row : inside) {
+                    if (row.isBrowsable()) {
+                        nodes++;
+                        next.add(row.getDescription().getMediaId());
+                    } else {
+                        assertTrue("the station " + row.getDescription().getMediaId()
+                                + " cannot be played", row.isPlayable());
+                        stations++;
+                    }
+                }
+            }
+            queue = next;
+            depth++;
+        }
+
+        Log.i(TAG, "the walk through the folders found " + nodes + " nodes and "
+                + stations + " stations");
+        assertTrue("the stations of the user are out of reach in the car", stations > 0);
+    }
+
+    /**
      * Every list of the tree answers with its own name.
      *
      * <p>The car shows the name of the list at the top of the page. A list
