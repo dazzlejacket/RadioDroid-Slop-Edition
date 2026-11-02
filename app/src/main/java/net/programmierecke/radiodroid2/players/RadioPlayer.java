@@ -71,6 +71,15 @@ public class RadioPlayer implements PlayerWrapper.PlayListener, Recordable {
 
     private PlayStationTask playStationTask;
 
+    /**
+     * Tells which lookup of the link of a station is the current one.
+     *
+     * <p>A lookup that was overtaken must not open its station any more,
+     * otherwise the player switches to a station that the user did not pick
+     * last.</p>
+     */
+    private final PlayRequestGate playRequestGate = new PlayRequestGate();
+
     private final Runnable bufferCheckRunnable = new Runnable() {
         @Override
         public void run() {
@@ -137,20 +146,44 @@ public class RadioPlayer implements PlayerWrapper.PlayListener, Recordable {
         // so a resume costs a request of its own.
         AppLog.i(TAG, "The station '" + station.Name + "' is started. The link of the station is looked up first.");
 
-        playStationTask = new PlayStationTask(station, mainContext,
-                (url) -> RadioPlayer.this.play(station.playableUrl, station.Name, isAlarm),
-                (executionResult) -> {
-                    RadioPlayer.this.playStationTask = null;
+        // The lookup of the station before is stopped. Otherwise both
+        // stations could be opened, one after the other, and the player would
+        // be switched twice.
+        cancelStationLinkRetrieval();
 
-                    if (executionResult == PlayStationTask.ExecutionResult.FAILURE) {
+        // The number of the lookup tells which lookup is the current one. A
+        // lookup that was overtaken must not open its station any more.
+        final long token = playRequestGate.next();
+
+        final PlayStationTask task = new PlayStationTask(station, mainContext,
+                (url) -> {
+                    if (!playRequestGate.isCurrent(token)) {
+                        // Another station was started in the meantime.
+                        AppLog.i(TAG, "The link of the station was looked up, but another station was started in the meantime.");
+                        return;
+                    }
+                    RadioPlayer.this.play(url != null ? url : station.playableUrl, station.Name, isAlarm);
+                },
+                (executionResult) -> {
+                    if (playRequestGate.isCurrent(token)) {
+                        RadioPlayer.this.playStationTask = null;
+                    }
+
+                    if (executionResult == PlayStationTask.ExecutionResult.FAILURE
+                            && playRequestGate.isCurrent(token)) {
                         RadioPlayer.this.onPlayerError(R.string.error_station_load);
                     }
                 });
 
-        playStationTask.execute();
+        playStationTask = task;
+        task.execute();
     }
 
     private void cancelStationLinkRetrieval() {
+        // The lookup that is running is not the current one any more, so it
+        // cannot open its station even when it is finished after the pause or
+        // the stop.
+        playRequestGate.next();
         if (playStationTask != null) {
             playStationTask.cancel(true);
             playStationTask = null;
@@ -207,6 +240,60 @@ public class RadioPlayer implements PlayerWrapper.PlayListener, Recordable {
 
             setState(PlayState.Paused, audioSessionId);
         });
+    }
+
+    /**
+     * Pauses the playback for a moment, because another app took the audio
+     * focus.
+     *
+     * <p>Unlike the pause of the user, the player stays alive. The playback
+     * continues at the same place when the focus comes back, and the stream
+     * does not have to be opened again.</p>
+     */
+    public final void pauseForFocusLoss() {
+        cancelStationLinkRetrieval();
+
+        playerThreadHandler.post(() -> {
+            if (playState == PlayState.Idle || playState == PlayState.Paused) {
+                AppLog.i(TAG, "The pause for a moment is ignored, the state is already '" + playState.name() + "'.");
+                return;
+            }
+
+            final int audioSessionId = getAudioSessionId();
+            AppLog.i(TAG, "The playback is paused for a moment, because the audio focus was lost.");
+            if (currentPlayer instanceof ExoPlayerWrapper) {
+                ((ExoPlayerWrapper) currentPlayer).pauseForFocusLoss();
+            } else {
+                currentPlayer.pause();
+            }
+
+            setState(PlayState.Paused, audioSessionId);
+        });
+    }
+
+    /**
+     * The playback continues after the audio focus came back.
+     */
+    public final void resumeAfterFocusLoss() {
+        playerThreadHandler.post(() -> {
+            if (currentPlayer instanceof ExoPlayerWrapper) {
+                ((ExoPlayerWrapper) currentPlayer).resumeAfterFocusLoss();
+            }
+            setState(PlayState.Playing, getAudioSessionId());
+        });
+    }
+
+    /**
+     * Is the player still alive, so that the playback can continue where it
+     * stopped?
+     *
+     * @return true when the player is alive.
+     */
+    public final boolean isStreamAlive() {
+        if (currentPlayer instanceof ExoPlayerWrapper) {
+            return ((ExoPlayerWrapper) currentPlayer).isStreamAlive();
+        }
+        return false;
     }
 
     public final void stop() {

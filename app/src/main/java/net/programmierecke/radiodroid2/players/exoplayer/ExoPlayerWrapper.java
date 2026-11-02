@@ -242,13 +242,18 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
             }
             playerBuilder.setLoadControl(loadControlBuilder.build());
             player = playerBuilder.build();
-            player.setAudioAttributes(new AudioAttributes.Builder().setContentType(C.AUDIO_CONTENT_TYPE_MUSIC)
-                    .setUsage(isAlarm ? C.USAGE_ALARM : C.USAGE_MEDIA).build(), false);
 
             player.addListener(this);
             player.addAnalyticsListener(new AnalyticEventListener());
             newPlayer = true;
         }
+
+        // The usage of the audio belongs to every start and not only to the
+        // start of a new player. An alarm that was played before must not
+        // leave the alarm usage on the player for the next station.
+        player.setAudioAttributes(new AudioAttributes.Builder()
+                .setContentType(C.AUDIO_CONTENT_TYPE_MUSIC)
+                .setUsage(isAlarm ? C.USAGE_ALARM : C.USAGE_MEDIA).build(), false);
 
         if (playerThreadHandler == null) {
             playerThreadHandler = new Handler(Looper.getMainLooper());
@@ -274,6 +279,13 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
         // Enable the time-shift ring buffer only when rewind is enabled and for progressive
         // (ICY) streams; HLS has its own live window and a different seek path.
         final int rewindBufferBytes = (rewindEnabled && !isHls) ? REWIND_RING_BUFFER_BYTES : 0;
+
+        // The ring buffer of the stream that plays now is closed before the
+        // new one is built. Without that, the reader thread of the old stream
+        // and its connection to the server stay alive, because the factory
+        // of the new stream does not know the old ring buffer any more.
+        releaseRingBuffer();
+
         radioDataSourceFactory = new RadioDataSourceFactory(streamHttpClient(httpClient), new DefaultBandwidthMeter.Builder(context).build(), this, retryTimeout, retryDelay, rewindBufferBytes);
         DataSource.Factory dataSourceFactory = radioDataSourceFactory;
 
@@ -374,7 +386,11 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
         metrics.onReconnectAttempt(System.currentTimeMillis());
 
         // The factory builds a fresh data source for every stream, so the
-        // broken connection is not used again.
+        // broken connection is not used again. The ring buffer of the broken
+        // stream is closed first, so that its reader thread and its
+        // connection to the server do not stay alive.
+        releaseRingBuffer();
+
         DataSource.Factory dataSourceFactory = radioDataSourceFactory;
 
         audioSource = createAudioSource(dataSourceFactory, streamUrl, isHls);
@@ -407,10 +423,7 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
     // live connection). close() is reused by media3 for seeks, so teardown is explicit.
     private void releaseRingBuffer() {
         if (radioDataSourceFactory != null) {
-            RingBufferDataSource ringBuffer = radioDataSourceFactory.getRingBuffer();
-            if (ringBuffer != null) {
-                ringBuffer.release();
-            }
+            radioDataSourceFactory.releaseRingBuffer();
         }
     }
 
@@ -485,6 +498,60 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
             player = null;
             releaseRingBuffer();
         }
+    }
+
+    /**
+     * Pauses the playback for a moment, because another app took the audio
+     * focus.
+     *
+     * <p>Unlike the pause of the user, the player stays alive. The stream is
+     * not closed, the buffer of the rewind is kept, and the playback
+     * continues at the same place when the focus comes back. A stream that is
+     * thrown away and opened again starts at the live edge of the station
+     * again, and the place of the playback is lost.</p>
+     */
+    public void pauseForFocusLoss() {
+        AppLog.i(TAG, "Pause for a moment: the player stays alive, so the playback continues at the same place.");
+
+        cancelStopTask();
+        cancelReconnect();
+        stopStallWatchdog();
+
+        // The pause is not of the user, so a stream failure must not restart
+        // the playback behind their back.
+        reconnectController.onUserPaused();
+        stallDetector.onPlaybackPaused();
+
+        if (player != null) {
+            player.pause();
+        }
+    }
+
+    /**
+     * The playback continues after the audio focus came back.
+     *
+     * <p>The player was not closed during the pause, so the playback
+     * continues at the same place and the buffer of the rewind is still
+     * there.</p>
+     */
+    public void resumeAfterFocusLoss() {
+        if (player == null) {
+            return;
+        }
+        AppLog.i(TAG, "The audio focus is back, the playback continues at the same place.");
+        startStallWatchdog();
+        stallDetector.onPlaybackResumed(System.currentTimeMillis());
+        player.play();
+    }
+
+    /**
+     * Is the player still alive, so that the playback can continue where it
+     * stopped?
+     *
+     * @return true when the player is alive.
+     */
+    public boolean isStreamAlive() {
+        return player != null;
     }
 
     @Override

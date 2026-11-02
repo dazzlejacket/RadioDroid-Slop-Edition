@@ -36,6 +36,7 @@ import com.mikepenz.iconics.typeface.IIcon;
 import net.programmierecke.radiodroid2.players.PlayStationTask;
 import net.programmierecke.radiodroid2.players.selector.PlayerSelectorDialog;
 import net.programmierecke.radiodroid2.players.selector.PlayerType;
+import net.programmierecke.radiodroid2.players.exoplayer.StreamContentType;
 import net.programmierecke.radiodroid2.radiobrowser.DirectoryAccess;
 import net.programmierecke.radiodroid2.radiobrowser.MirrorCircuit;
 import net.programmierecke.radiodroid2.radiobrowser.RequestGate;
@@ -1068,12 +1069,15 @@ public class Utils {
     }
 
     public static String getMimeType(String url, String defaultMimeType) {
-        String type = defaultMimeType;
         String extension = MimeTypeMap.getFileExtensionFromUrl(url);
-        if (extension != null) {
-            type = MimeTypeMap.getSingleton().getMimeTypeFromExtension(extension);
+        String typeFromExtension = null;
+        if (extension != null && !extension.isEmpty()) {
+            typeFromExtension = MimeTypeMap.getSingleton().getMimeTypeFromExtension(extension);
         }
-        return type;
+        // An address without an extension must keep the type that the caller
+        // gave. Without it the player gets no type at all and refuses to open
+        // the stream.
+        return StreamContentType.choose(typeFromExtension, defaultMimeType);
     }
 
     public static OkHttpClient.Builder enableTls12OnPreLollipop(OkHttpClient.Builder client) {

@@ -1503,7 +1503,14 @@ private void applyHintToLiveInfo() {
         }
 
         externalTiming.reset();
-        radioPlayer.pause();
+        if (pauseReason == PauseReason.FOCUS_LOSS_TRANSIENT) {
+            // The focus can come back, so the player stays alive and the
+            // playback continues at the same place. A pause that throws the
+            // stream away would start the station at the live edge again.
+            radioPlayer.pauseForFocusLoss();
+        } else {
+            radioPlayer.pause();
+        }
         if (metadataDiscovery != null) metadataDiscovery.select(null, "disabled", "", false);
     }
 
@@ -1573,7 +1580,15 @@ private void applyHintToLiveInfo() {
                 station = historyManager.getFirst();
             }
 
-            if (station != null) {
+            if (station != null && radioPlayer.isStreamAlive()) {
+                // The player is still alive, so the playback continues at the
+                // same place. The stream was not thrown away, and the buffer
+                // of the rewind is still there.
+                AppLog.i(TAG, "The player is still alive, so the playback continues at the same place.");
+
+                radioPlayer.resumeAfterFocusLoss();
+                refreshDiscovery();
+            } else if (station != null) {
                 // The player was stopped when the playback was paused, so the
                 // station has to be started from the beginning. The link of
                 // the station is looked up again and the stream is buffered

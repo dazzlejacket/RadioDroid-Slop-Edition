@@ -82,7 +82,7 @@ public class IcyDataSource implements HttpDataSource {
 
     private Request request;
 
-    private ResponseBody responseBody;
+    private volatile ResponseBody responseBody;
     private Uri responseUri;
     private int responseCode = -1;
     private Map<String, List<String>> responseHeaders;
@@ -198,6 +198,24 @@ public class IcyDataSource implements HttpDataSource {
         if (responseBody != null) {
             closeQuietly(responseBody);
             responseBody = null;
+        }
+    }
+
+    /**
+     * Closes the connection of the stream without telling the listener.
+     *
+     * <p>The method is used when the reader of the stream is blocked in a
+     * read of the socket and the connection has to be closed from another
+     * thread, so that the read ends at once. The listener is not told,
+     * because the reader itself tells the listener when the read fails.</p>
+     */
+    public void closeConnection() {
+        ResponseBody body = responseBody;
+        if (body != null) {
+            closeQuietly(body);
+            if (responseBody == body) {
+                responseBody = null;
+            }
         }
     }
 

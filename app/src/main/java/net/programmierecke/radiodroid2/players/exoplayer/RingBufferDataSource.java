@@ -587,6 +587,9 @@ public class RingBufferDataSource implements DataSource {
      * NetworkOnMainThreadException.
      */
     public void release() {
+        if (closed) {
+            return;
+        }
         closed = true;
         synchronized (lock) {
             lock.notifyAll();
@@ -594,6 +597,34 @@ public class RingBufferDataSource implements DataSource {
         if (readerThread != null) {
             readerThread.interrupt();
         }
-        // delegate.close() happens in the reader thread's finally block.
+        // The reader thread is blocked in the read of the socket, and an
+        // interrupt does not end a read of a socket. The connection is
+        // therefore closed here, so that the read ends at once and the thread
+        // and the connection do not stay alive until the timeout of the read
+        // is over.
+        //
+        // The close of the socket does work in the network, so it is not done
+        // on the thread that called the release: that thread is the thread of
+        // the player, which is the main thread.
+        closeConnectionAsync();
+    }
+
+    /**
+     * Closes the connection of the stream without waiting for it.
+     *
+     * <p>The close is done in a thread of its own, because the close of a
+     * socket does work in the network and the release is called from the
+     * main thread of the player.</p>
+     */
+    private void closeConnectionAsync() {
+        Thread closer = new Thread(() -> {
+            try {
+                delegate.closeConnection();
+            } catch (Exception e) {
+                AppLog.w(TAG, "Error closing the connection of the ring buffer", e);
+            }
+        }, "RadioRingBufferCloser");
+        closer.setDaemon(true);
+        closer.start();
     }
 }
