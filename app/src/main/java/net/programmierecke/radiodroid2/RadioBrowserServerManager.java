@@ -21,8 +21,25 @@ import okhttp3.Response;
  */
 
 public class RadioBrowserServerManager {
-    static String currentServer = null;
-    static String[] serverList = null;
+    /**
+     * The mirror that worked the last time.
+     *
+     * <p>The field is written by one thread and read by another one, so it is
+     * volatile. The methods that read it and write it are synchronized, so
+     * that two threads do not pick two different mirrors and that the list of
+     * the mirrors is not built twice at the same time.</p>
+     */
+    static volatile String currentServer = null;
+
+    /**
+     * The mirrors of the directory that are known.
+     *
+     * <p>The list lives as long as the process. It is not written to the disk,
+     * because the mirrors of the directory are found again by the name of the
+     * host, and a mirror that is not in the list any more is of no use to the
+     * app.</p>
+     */
+    static volatile String[] serverList = null;
 
     /**
      * Suffix every official Radio Browser API mirror uses. The public mirrors are
@@ -153,7 +170,7 @@ public class RadioBrowserServerManager {
      * @param httpClient the configured OkHttpClient to use for SSL/TLS handling
      * @param context the application context to access preferences
      */
-    public static String[] getServerList(boolean forceRefresh, OkHttpClient httpClient, Context context){
+    public static synchronized String[] getServerList(boolean forceRefresh, OkHttpClient httpClient, Context context){
         if (serverList == null || serverList.length == 0 || forceRefresh){
             serverList = doDnsServerListing(httpClient, context);
         }
@@ -185,7 +202,7 @@ public class RadioBrowserServerManager {
      * @param httpClient the configured OkHttpClient to use for SSL/TLS handling
      * @param context the application context to access preferences
      */
-    public static String getCurrentServer(OkHttpClient httpClient, Context context) {
+    public static synchronized String getCurrentServer(OkHttpClient httpClient, Context context) {
         if (currentServer == null){
             String[] serverList = getServerList(false, httpClient, context);
             if (serverList.length > 0){
@@ -222,7 +239,7 @@ public class RadioBrowserServerManager {
     /**
      * Set new server as current
      */
-    public static void setCurrentServer(String newServer){
+    public static synchronized void setCurrentServer(String newServer){
         currentServer = newServer;
     }
 

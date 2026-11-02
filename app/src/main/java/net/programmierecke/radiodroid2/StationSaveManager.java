@@ -723,11 +723,13 @@ public class StationSaveManager extends Observable {
                 if (line.startsWith(M3U_PREFIX)) {
                     try {
                         String uuid = line.substring(M3U_PREFIX.length()).trim();
-                        listUuids.add(uuid); // <-- FIX: actually collect UUIDs
-                        DataRadioStation station = Utils.getStationByUuid(httpClient, context, uuid);
-                        if (station != null) {
-                            station.queue = this;
-                        }
+                        listUuids.add(uuid);
+                        // The station is not asked for here. The list of the
+                        // identifiers is asked for as a whole further down, in
+                        // batches. One question for every station of the list
+                        // would be a question for every station of the list
+                        // again, and the answer of the single question was
+                        // thrown away anyway.
                     } catch (Exception e) {
                         AppLog.e("LOAD", e.toString());
                     }
