@@ -1013,3 +1013,50 @@ CI runner and no Play-signed release build. No push and no pull request.
 
 Report: [the audit of the integrated release](../INTEGRATED_RELEASE_AUDIT.md).
 Evidence: [the results of the integration](../validation/integration/RESULTS.md).
+
+---
+
+## Phase 25 — The reliability of the playback and the car (2026-11-01) ✅
+
+The task was to make the features of the earlier phases reliable during long
+playback, during the change of the station, in the car of the user and behind
+the app. No broad redesign.
+
+**The radio browser.** The directory of the radio browser has **one** mirror,
+and a mirror that does not answer costs the whole timeout of the client —
+20 seconds per question, paid again and again, because the app kept no
+memory of a mirror that had failed. The phase gave the radio browser a
+memory of the mirrors that did not answer, a bound of the attempts, the
+deduplication of the questions that run at the same time, and the answer of
+the last time when the directory cannot be reached. The rules live in the
+plain classes `radiobrowser/MirrorCircuit`, `radiobrowser/RequestGate` and
+`radiobrowser/DirectoryAccess`.
+
+**The playback.** Four defects were found: the ring buffer of the stream that
+was left was never closed, so its reader thread and its connection to the
+server stayed alive until the timeout of the read was over; the lookup of the
+link of a station that was left was never stopped and could open its station
+later; an address without an extension lost the type of the stream; and a
+loss of the audio focus for a moment threw the stream away, so the playback
+started again from the beginning. All four were corrected in place. **The
+engine of the playback (ExoPlayer and the ring buffer) was not rewritten**, and
+the retry budget of the reconnect controller was not touched.
+
+**The car of the user.** The check of the tree of the car on the phone found
+a defect: a folder that holds folders was an **empty page**, so the user
+could not reach one single imported station through the folders of the car.
+The rule of what a folder shows now lives in the plain class
+`service/AutoFolderContent`. The walk through the folders finds **51 nodes
+and 2286 stations** — the imported stations of the user.
+
+**The data of the user was never at risk.** The app was never uninstalled and
+never cleared, the instrumented tests were run **without** the test
+orchestrator (which runs `pm clear`), and the numbers of the database were
+the same before and after every run: 2307 stations, 35 favourites, 2286
+imported.
+
+The suite of the app: **1285 cases in 153 classes, 0 failures, 3 skipped**.
+The instrumented test of the car: **5 tests, OK**.
+
+Report: [the results of the phase](validation/phase5-reliability/RESULTS.md).
+Evidence: [the report of the phase](../validation/phase5-reliability/RADIO_RELIABILITY_RESULTS.md).

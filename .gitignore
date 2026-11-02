@@ -45,3 +45,5 @@ build/*
 
 # The reports of the Kotlin compiler
 .kotlin/
+# The log of a build of the machine is a run artefact, not evidence.
+*.log
