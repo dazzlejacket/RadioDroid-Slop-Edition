@@ -29,6 +29,9 @@ The full report with every measurement is in the workspace of the phases:
 | `be54d7ec` | The correction of the record of the phase. |
 | `bcc5d7e3` | The player notices a stream that it cannot play: a stream whose bytes arrive but cannot be decoded made the player go back to buffering 9 times a second, for ever. |
 | `2bbac68e` | The detector of the loop is safe against the two threads that use it, and its list of the changes does not grow for the whole time of a stream. |
+| `faae22a6` | The record of the phase. |
+| `f8c230d5` | The number of the loops is kept over the whole session of the station. |
+| `440d9238` | The limits of the rule come from the numbers that the phone measured, and the times that the output ran dry became a second sign of a stream that cannot be played. |
 
 ## 2. The new rules, in plain Java
 
@@ -44,7 +47,7 @@ broken network or in a car.
 | `radiobrowser/DirectoryList` | The copy of the directory of the radio browser is written in one go, so that it does not go through an empty list. |
 | `players/PlayRequestGate` | Every lookup of the link of a station gets a number; a lookup that was overtaken does not open its station any more. |
 | `players/exoplayer/StreamContentType` | The type of a stream whose address does not tell one. |
-| `players/exoplayer/PlaybackLoopDetector` | Notices a stream that the player cannot play: the player goes back to buffering again and again, because the bytes arrive but cannot be decoded. It only says that the stream has to be opened again; the attempt budget stays with the reconnect controller. |
+| `players/exoplayer/PlaybackLoopDetector` | Notices a stream that the player cannot play: the player goes back to buffering again and again, or the output runs dry again and again, because the bytes arrive but cannot be decoded. It only says that the stream has to be opened again; the attempt budget stays with the reconnect controller. |
 | `service/AutoFolderContent` | What a folder of the user shows in the car: the folders inside of it first, then the stations. |
 
 ## 3. The tests
@@ -57,13 +60,13 @@ broken network or in a car.
 | `radiobrowser/DirectoryListTest` | 2 |
 | `players/PlayRequestGateTest` | 5 |
 | `players/exoplayer/StreamContentTypeTest` | 4 |
-| `players/exoplayer/PlaybackLoopDetectorTest` | 7 |
+| `players/exoplayer/PlaybackLoopDetectorTest` | 10 |
 | `service/AutoFolderContentTest` | 7 |
 
 The whole suite of the app:
 
 ```
-classes=155 tests=1294 failures=0 errors=0 skipped=3
+classes=155 tests=1298 failures=0 errors=0 skipped=3
 ```
 
 The instrumented test of the car is
@@ -92,6 +95,7 @@ OK (5 tests)
 | the data of the user | 2307 stations, 35 favourites, 2286 imported — the same before and after every run |
 | the list of the favourites | the file of the preferences held **exactly one key** on the 1st of November (the copy of the directory of the radio browser): the favourites, the history and every setting of the user were gone from it. The list was put back (41 stations of the walk of the 1st of November plus one of the Phase 4 session); on the 3rd of November the list holds 40 stations and the database 34 |
 | a station that carries a transport stream | the stream of the mock server of the checks loses **8 bytes in every packet** (the field of the clock of the program takes 8 bytes out of the packet, but the PES is cut into chunks of 184 instead of 176 bytes): the frames of the station arrive 401 bytes apart instead of 417 and cannot be decoded. **The cause is the server, not the player** — see §4.5 of the report |
+| a stream that the player cannot play | with the broken transport stream the player went back to buffering 39 times in 64 s and the output ran dry 354 times, and the rule **fired**: the stream was opened again 4 times, the delays grew 1,000 → 2,000 → 4,000 → 8,000 ms, and then the app told the user that it would try again later. The run was made twice with the same result. The position of the stream advanced 7.7 s in 126 s — the radio was silent. See §2.6 of the report |
 
 The numbers of the long sessions are in the workspace of the phases:
 `validation/phase5-reliability/sessions/`.
