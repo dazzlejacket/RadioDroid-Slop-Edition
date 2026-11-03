@@ -1100,7 +1100,12 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
             return false;
         }
 
-        AppLog.w(TAG, "The player goes back to buffering again and again. The stream cannot be played.");
+        if (loopDetector.isBufferingLoop(now)) {
+            AppLog.w(TAG, "The player goes back to buffering again and again. The stream cannot be played.");
+        }
+        if (loopDetector.isUnderrunLoop(now)) {
+            AppLog.w(TAG, "The audio output runs dry again and again. The stream cannot be played.");
+        }
         metrics.onPlaybackLoop(now);
 
         // The loop is forgotten, so that the recovery is not reported over
@@ -1482,6 +1487,10 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
                                     long actualPlaybackTimeUs, long mediaTimeUs) {
             AppLog.w(TAG, "The audio output ran dry.");
             metrics.onAudioUnderrun();
+            // The output running dry again and again is a sign that the
+            // player cannot play the stream, even when it does not go back
+            // to buffering often.
+            loopDetector.onAudioUnderrun(System.currentTimeMillis());
         }
 
         @Override

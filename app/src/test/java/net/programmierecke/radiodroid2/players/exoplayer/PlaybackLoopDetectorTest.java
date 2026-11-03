@@ -7,15 +7,21 @@ import org.junit.jupiter.api.Test;
 
 /**
  * The detection of a stream that the player cannot play: the player goes back
- * to buffering again and again and the user hears nothing but gaps.
+ * to buffering again and again, or the audio output runs dry again and again,
+ * and the user hears nothing but gaps.
+ *
+ * <p>The two cases at the end of the test use the numbers that the phone
+ * measured, so that the limits cannot drift away from the real streams
+ * without the test noticing it.</p>
  */
 class PlaybackLoopDetectorTest {
 
-    private static final long WINDOW = 10_000;
-    private static final int MIN_BUFFERINGS = 20;
+    private static final long WINDOW = 30_000;
+    private static final int MIN_BUFFERINGS = 8;
+    private static final int MIN_UNDERRUNS = 30;
 
     private PlaybackLoopDetector newDetector() {
-        return new PlaybackLoopDetector(WINDOW, MIN_BUFFERINGS);
+        return new PlaybackLoopDetector(WINDOW, MIN_BUFFERINGS, MIN_UNDERRUNS);
     }
 
     /**
@@ -36,7 +42,7 @@ class PlaybackLoopDetectorTest {
 
     /**
      * The stream of the broken transport stream: the player becomes ready
-     * every hundred milliseconds and goes back to buffering every time.
+     * again and then goes back to buffering, and the output runs dry.
      */
     @Test
     void aStreamThatNeverPlaysIsLooping() {
@@ -45,7 +51,7 @@ class PlaybackLoopDetectorTest {
 
         long now = 0;
         for (int cycle = 0; cycle < 40; cycle++) {
-            now += 110;
+            now += 1_600;
             detector.onStateChanged(now, false);
             now += 20;
             detector.onStateChanged(now, true);
@@ -65,10 +71,10 @@ class PlaybackLoopDetectorTest {
         detector.onStateChanged(500, false);
         detector.onStateChanged(3_000, true);
 
-        // Eight short hiccups inside the window: the network is not good,
-        // but the station is played.
+        // Six short hiccups inside the window: the network is not good, but
+        // the station is played.
         long now = 3_000;
-        for (int hiccup = 0; hiccup < 8; hiccup++) {
+        for (int hiccup = 0; hiccup < 6; hiccup++) {
             now += 1_000;
             detector.onStateChanged(now, false);
             now += 800;
@@ -76,6 +82,26 @@ class PlaybackLoopDetectorTest {
         }
 
         assertFalse(detector.isLooping(now), "a hiccup is not a loop");
+    }
+
+    /**
+     * The output can run dry over and over while the player stays ready: that
+     * is a stream that cannot be played as well.
+     */
+    @Test
+    void theUnderrunsAloneAreEnough() {
+        PlaybackLoopDetector detector = newDetector();
+        detector.onStreamStarted(0);
+
+        long now = 0;
+        for (int underrun = 0; underrun < 40; underrun++) {
+            now += 180;
+            detector.onAudioUnderrun(now);
+        }
+
+        assertTrue(detector.isLooping(now), "the underruns were not noticed");
+        assertTrue(detector.isUnderrunLoop(now), "the underruns were not the reason");
+        assertFalse(detector.isBufferingLoop(now), "the buffering was the reason");
     }
 
     /**
@@ -89,7 +115,7 @@ class PlaybackLoopDetectorTest {
 
         long now = 0;
         for (int cycle = 0; cycle < 40; cycle++) {
-            now += 110;
+            now += 1_600;
             detector.onStateChanged(now, false);
             now += 20;
             detector.onStateChanged(now, true);
@@ -103,7 +129,7 @@ class PlaybackLoopDetectorTest {
     }
 
     /**
-     * A new stream starts with a clean slate: the returns of the old stream
+     * A new stream starts with a clean slate: the signs of the old stream
      * must not decide anything.
      */
     @Test
@@ -113,7 +139,7 @@ class PlaybackLoopDetectorTest {
 
         long now = 0;
         for (int cycle = 0; cycle < 40; cycle++) {
-            now += 110;
+            now += 1_600;
             detector.onStateChanged(now, false);
             now += 20;
             detector.onStateChanged(now, true);
@@ -137,11 +163,11 @@ class PlaybackLoopDetectorTest {
     }
 
     /**
-     * The changes that fell out of the window are forgotten, so that the list
+     * The signs that fell out of the window are forgotten, so that the list
      * does not grow for the whole time of the stream.
      */
     @Test
-    void theChangesThatFellOutOfTheWindowAreForgotten() {
+    void theSignsThatFellOutOfTheWindowAreForgotten() {
         PlaybackLoopDetector detector = newDetector();
         detector.onStreamStarted(0);
 
@@ -149,7 +175,57 @@ class PlaybackLoopDetectorTest {
             detector.onStateChanged(now, false);
         }
 
-        assertTrue(detector.getChangeCount() <= 11,
-                "the list grew: " + detector.getChangeCount());
+        assertTrue(detector.getSignCount() <= 31,
+                "the list grew: " + detector.getSignCount());
+    }
+
+    /**
+     * The broken transport stream as the phone measured it on the 3rd of
+     * November: 39 returns to the buffering state and 354 times that the
+     * output ran dry inside 64 seconds. The rule has to fire.
+     */
+    @Test
+    void theBrokenStreamOfThePhoneIsLooping() {
+        PlaybackLoopDetector detector = newDetector();
+        detector.onStreamStarted(0);
+
+        long now = 0;
+        for (int underrun = 0; underrun < 354; underrun++) {
+            now += 181;
+            detector.onAudioUnderrun(now);
+            if (underrun % 9 == 0) {
+                detector.onStateChanged(now, false);
+                detector.onStateChanged(now + 20, true);
+            }
+        }
+
+        assertTrue(detector.isLooping(now), "the broken stream was not noticed");
+    }
+
+    /**
+     * The healthy station as the phone measured it on the 2nd of November: 6
+     * returns to the buffering state and 5 times that the output ran dry
+     * inside 186 seconds. The rule must not fire.
+     */
+    @Test
+    void theHealthyStreamOfThePhoneIsNotLooping() {
+        PlaybackLoopDetector detector = newDetector();
+        detector.onStreamStarted(0);
+
+        // Six returns to the buffering state inside 186 seconds.
+        long now = 0;
+        for (int buffering = 0; buffering < 6; buffering++) {
+            now += 31_000;
+            detector.onStateChanged(now, false);
+            detector.onStateChanged(now + 20, true);
+        }
+
+        // Five times that the output ran dry inside the same time.
+        for (int underrun = 0; underrun < 5; underrun++) {
+            now += 7_200;
+            detector.onAudioUnderrun(now);
+        }
+
+        assertFalse(detector.isLooping(now), "a healthy station was called broken");
     }
 }
