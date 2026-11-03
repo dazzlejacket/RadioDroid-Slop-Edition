@@ -1204,7 +1204,14 @@ is the stretch of 06:05:04 of the build of **this** phase — the three lines of
 the log of the reader are in it, and they are in no other branch — and the
 broken halves are the build of the session of the recording. The proof with the
 same build on both sides is the A/B of this phase of the 3rd of November at
-08:24 and 08:31.)
+08:24 and 08:31.) **The A/B rests on the counters of the app and not on the log of
+the server**: there is no copy of the log of the server in order for that window
+(the oldest one on disk is the one of 09:56:38 of the session of the recording),
+and the counters say whether a run is pure — the counters of the mixture of 06:13
+froze at 06:15:49 (162 underruns, 21 events) while the bytes went on growing to
+4,219,096, and the two halves of the A/B give 1 event and 0 underruns against 102
+events, 1,042 underruns, 31 jumps, 5 reconnects and 26 firings of the rule of the
+loop. The map of the server logs that are on disk is in §4.7 of the report.
 
 **The rule was checked a third time with the build that was on the phone then**
 (`f649c77e`), against the broken server of the session of the recording: the
