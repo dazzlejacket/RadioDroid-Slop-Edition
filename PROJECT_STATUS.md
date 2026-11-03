@@ -1320,8 +1320,9 @@ results of the workspace.
 with the package that it delivers: **88** events (48,504 ms), **38** jumps,
 5 reconnects that all succeeded, 4,214,584 bytes and **48 %** rendered — with
 the family of the build of the reliability phase now at 21, 88, 102, 88 and
-111 against 654, 663, 669, 676 and 677 for the base and the build of this
-phase. **And the reader of the station that is left behind is gone with the
+111 against 654 for the base and 658, 663 twice, 669, 676 and 677 for the
+build of this phase. **And the reader of the station that is left behind is
+gone with the
 package that is shipped**: one thread while the station plays and one with
 another number after the change of the station, none 45 seconds later — so
 claim 15 of this phase stands with the delivered package. §4.21 of the report
@@ -1580,10 +1581,10 @@ of the base): the storm is a property of the base that both branches share,
 and a change that takes it away belongs to the base code. And the symptom
 varies from run to run: the same build of the reliability phase gave 21
 events in the first 78 seconds at 06:13 and 102 events and 50 %
-at 08:31, while the build of this phase gave 663, 669, 676 and 677 events in
-four runs and the base 654 — the numbers of the two builds never touch each
-other, so the factor between them is between **six and eight** (654/111 = 5.9,
-677/88 = 7.7), read on the runs of the same length. The run of 06:13:45 is a
+at 08:31, while the build of this phase gave 658, 663 twice, 669, 676 and 677
+events in six runs and the base 654 — the numbers of the two builds never touch
+each other, so the factor between them is between **six and eight** (654/111 =
+5.9, 677/88 = 7.7), read on the runs of the same length. The run of 06:13:45 is a
 mixed run: its 78 % of the wall clock rendered and its 4,219,096 bytes are
 the numbers of the mixture and not of a run against one server. §4.14 and §4.15
 of the report of the phase.

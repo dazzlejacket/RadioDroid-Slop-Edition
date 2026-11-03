@@ -2098,9 +2098,9 @@ same script.
 **What it says.** With the rule of the loop switched off, the tip of the branch
 of the reliability **is the base**: 676 events, 43.1 % of the wall clock
 rendered, 0 reconnects and 0 times the rule — the numbers of the base (654
-events, 43 %) and of the branch of this phase (663, 669, 676 and 677 events,
-42 % and 43 %), and not the numbers of the tip (88 to 111 events, 48 % to
-50.4 %). The close of the socket, the gate of the request of the playback, the
+events, 43 %) and of the branch of this phase (658, 663 twice, 669, 676 and
+677 events in six runs, 41 % to 44 %), and not the numbers of the tip (88 to
+111 events, 48 % to 50.4 %). The close of the socket, the gate of the request of the playback, the
 type of the content and the repair of the line ending are all in that build,
 and **they do not bound the storm**.
 
@@ -2194,8 +2194,15 @@ seconds at 06:13 and **102** events in four minutes at 08:31 — the build of
 the reliability phase. (The run of 06:13:45 is a **mixed** run: the broken
 copy for 78 s and the stream in order for 161 s, so its 78 % of the wall clock
 rendered and its 4,219,096 bytes are the numbers of the mixture and not of a
-run against one server — §4.10.1.) The build of this phase gave **663**,
-**669**, **676** and **677** events in four runs, and the base **654**. The
+run against one server — §4.10.1.) The build of this phase gave **658**,
+**663** twice, **669**, **676** and **677** events in six runs, and the base
+**654**. The six runs are: the broken half of the clean A/B of §4.16 (658
+events, 1,214 underruns, 38 jumps, 42 % rendered, against 1 event, 0
+underruns, 0 jumps and 96 % for the half in order), the broken half of the
+second clean A/B (§4.17, 663), the two halves of the storm of §4.13 (663 with
+the spool open and 669 with it closed), the run of 06:22 of §4.10 (676) and
+the run of 07:18, which the other phase made with the build of this phase and
+its own script (677). The
 numbers of the two builds never touch each other, so the factor between them
 is between **six and eight** and not a fixed number (654/111 = 5.9,
 677/88 = 7.7), read on the runs of the same length and on nothing that is read
@@ -2349,9 +2356,9 @@ copy holds the traffic of this run and of nothing before it: that copy
 removes its log at every start, which is why the other phase set
 `STREAM_SERVER_LOG` to keep a run.
 
-The number of the broken half belongs next to the 676 and the 663 and 669 of
-the other runs of this phase, next to the 654 of the base (§4.14) and next
-to the 111 of the build of the reliability phase (§4.14).
+The number of the broken half belongs next to the 663, the 669, the 676 and
+the 677 of the other runs of this phase, next to the 654 of the base (§4.14)
+and next to the 111 of the build of the reliability phase (§4.14).
 
 The evidence is in `clean-ab-2026-11-03/`.
 
@@ -2793,7 +2800,8 @@ phase at 08:33. The difference in the setup is therefore the **script** and the
 hour of the day — and the counters are the app's own, so the script cannot
 explain 40 jumps against 31. The symptom varies from run to run, as it does
 in the other family (21, 88, 102, 88 and 111) and in the other one (654 for
-the base, 663, 669, 676 and 677 for the build of this phase): **the two runs
+the base, 658, 663 twice, 669, 676 and 677 for the build of this phase): **the
+two runs
 are two samples of one distribution**, and the number of a single run is not
 the number of a build.
 
