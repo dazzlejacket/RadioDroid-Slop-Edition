@@ -202,6 +202,14 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
             // stations.
             stopRecording();
 
+            // The source of the stream that played until now is retired
+            // before the buffer of the time shift is emptied. The reader of
+            // the old stream lives in a thread of its own and it can be in the
+            // middle of a read at this moment: without the retirement its
+            // last bytes would land in the buffer of the station that plays
+            // now, and the buffer would carry two stations.
+            retireDataSource();
+
             // The buffer of the time shift belongs to one station as well.
             final TimeshiftManager timeshift = TimeshiftManager.get(context);
             if (timeshift != null) {
@@ -425,6 +433,20 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
             if (ringBuffer != null) {
                 ringBuffer.release();
             }
+        }
+    }
+
+    /**
+     * Retires the source of the stream that plays now.
+     *
+     * <p>A retired source gives no bytes any more. The player retires the
+     * source of the stream of the old station before the buffer of the time
+     * shift is emptied, so that the last bytes of the old stream cannot land
+     * in the buffer of the station that plays now.</p>
+     */
+    private void retireDataSource() {
+        if (radioDataSourceFactory != null) {
+            radioDataSourceFactory.retire();
         }
     }
 

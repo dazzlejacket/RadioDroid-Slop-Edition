@@ -15,6 +15,7 @@ import androidx.media3.datasource.TransferListener;
 import androidx.media3.common.util.UnstableApi;
 
 import net.programmierecke.radiodroid2.logging.AppLog;
+import net.programmierecke.radiodroid2.recording.StreamFeedGate;
 import net.programmierecke.radiodroid2.station.live.ShoutcastInfo;
 import net.programmierecke.radiodroid2.station.live.StreamLiveInfo;
 
@@ -100,6 +101,15 @@ public class IcyDataSource implements HttpDataSource {
     private IcyFrameStripper frameStripper = new IcyFrameStripper(0);
 
     /**
+     * Says whether the bytes of this stream may still be given on.
+     *
+     * <p>The gate is closed when the station changes: the bytes of the old
+     * stream must not go into the file of the next station and must not go
+     * into the buffer of the time shift.</p>
+     */
+    private final StreamFeedGate feedGate = new StreamFeedGate();
+
+    /**
      * Sets the machine that takes the metadata out.
      *
      * <p>The machine is made when the connection is opened. The setter is
@@ -109,6 +119,19 @@ public class IcyDataSource implements HttpDataSource {
      */
     void setFrameStripper(@NonNull IcyFrameStripper stripper) {
         this.frameStripper = stripper;
+    }
+
+    /**
+     * Retires the source of a stream that does not play any more.
+     *
+     * <p>The source gives no bytes any more: the bytes of the old stream
+     * must not go into the file of the next station and must not go into the
+     * buffer of the time shift. The reader of the stream lives in a thread of
+     * its own and it can be in the middle of a read when the station
+     * changes, so the retirement is the only thing that holds the line.</p>
+     */
+    public void retire() {
+        feedGate.retire();
     }
 
     /**
@@ -253,6 +276,13 @@ public class IcyDataSource implements HttpDataSource {
             // The connection carries the text of a playlist. The text is not
             // audio, so it is not given to the recorder and not put into the
             // buffer of the time shift.
+            return;
+        }
+
+        // The source of a stream that does not play any more gives no bytes:
+        // a recording belongs to one station, and so does every part of the
+        // buffer of the time shift.
+        if (!feedGate.accepts()) {
             return;
         }
 

@@ -24,6 +24,10 @@ public class RadioDataSourceFactory implements DataSource.Factory {
     // single-item playback is effectively one instance per playRemote().
     private RingBufferDataSource lastRingBuffer;
 
+    // The most recently created source of the bytes, so that it can be retired
+    // when another station is played.
+    private IcyDataSource lastDataSource;
+
     public RadioDataSourceFactory(@NonNull OkHttpClient httpClient,
                                   @NonNull TransferListener transferListener,
                                   @NonNull IcyDataSource.IcyDataSourceListener dataSourceListener,
@@ -41,6 +45,7 @@ public class RadioDataSourceFactory implements DataSource.Factory {
     @Override
     public DataSource createDataSource() {
         IcyDataSource icyDataSource = new IcyDataSource(httpClient, transferListener, dataSourceListener);
+        lastDataSource = icyDataSource;
         if (rewindBufferBytes > 0) {
             // Wrap the live source in a time-shift ring buffer so backward seeks can be
             // served from retained bytes (rewind feature).
@@ -55,5 +60,19 @@ public class RadioDataSourceFactory implements DataSource.Factory {
     @Nullable
     public RingBufferDataSource getRingBuffer() {
         return lastRingBuffer;
+    }
+
+    /**
+     * Retires the source of the stream of this factory.
+     *
+     * <p>A retired source gives no bytes any more. The player retires the
+     * source of the stream that played until now before the buffer of the
+     * time shift is emptied, so that the last bytes of the old stream cannot
+     * land in the buffer of the station that plays now.</p>
+     */
+    public void retire() {
+        if (lastDataSource != null) {
+            lastDataSource.retire();
+        }
     }
 }
