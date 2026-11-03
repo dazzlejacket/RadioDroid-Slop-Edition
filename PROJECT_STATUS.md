@@ -1587,3 +1587,35 @@ other, so the factor between them is between **six and eight** (654/111 = 5.9,
 mixed run: its 78 % of the wall clock rendered and its 4,219,096 bytes are
 the numbers of the mixture and not of a run against one server. §4.14 and §4.15
 of the report of the phase.
+
+**And the cause of the storm is now a measurement, and not a reading of a
+window of the history.** Until now the cause was read out of the run of the
+night before of the other phase (1,463 returns to the buffering state in the
+first minute), and **the file of that run is not in the workspace** — so the
+reading rested on a number that nobody else could read. The other phase closed
+the gap with three builds of its own tip, **one line changed in each**, the
+rest of the branch held still, four minutes each against the same broken copy
+on 8101, the same station and the same script:
+
+| | the rule of the loop **off** | the close of the socket **off** | the **rule alone** |
+|---|---|---|---|
+| the rebuffering events | **676** | **102** | **97** |
+| the wall clock rendered | **43.1 %** | **49.6 %** | **51.0 %** |
+| the reconnects | **0** | 5, all of them a success | 5, all of them a success |
+| the rule of the loop | **0 times** | 26 times | 30 times |
+| the bytes of the stream | 4,211,200 | 4,223,044 | **18,257,244** |
+| the readers of the ring buffer | 1 | 1 | **6** |
+
+With the rule of the loop switched off, the tip of that branch **is the base**
+(676 events, 43.1 %, 0 reconnects — the family of the base and of this phase);
+with the close of the socket switched off, it **is the tip** (102 events,
+49.6 %, 5 reconnects). **The rule of the loop is what bounds the storm, and the
+two clean-ups are not** — they are worth one live reader and 4.2 MB instead of
+six and 18 MB, because the connections that are left stay open and keep
+reading. The factor between the two families stays **between six and eight**
+(676/111 = 6.1, 676/102 = 6.6, 676/88 = 7.7). The witnesses are in the
+evidence of the other phase
+(`validation/phase5-reliability/clean-separation-2026-11-03/`): the package of
+each build was pulled out of the phone and hashed before the run, the log of
+the broken copy holds the traffic of the phone, and the counters of the app
+are in the three files of the sessions. §4.13.1 of the report of the phase.

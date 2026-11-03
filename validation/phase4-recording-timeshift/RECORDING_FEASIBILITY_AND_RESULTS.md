@@ -2071,6 +2071,71 @@ The files of the numbers: `base-build-check-2026-11-03/sessions/base-build.json`
 `clean-ab-2-2026-11-03/` (this phase), `phase5-reliability/sessions/` (the
 other phase) and `merged-storm-check-2026-11-03/` (the merge).
 
+**And the attribution is now a measurement, and not a reading of a window of
+the history.** Until this point the cause of the storm was read out of the
+history of the other phase: the run of the night before (the 2nd of November,
+02:11) was made in a tip that has the close of the socket and not the rule of
+the loop, and it shows the symptom at its worst (1,463 returns to the buffering
+state in the first minute) — **but the file of that run is not in the
+workspace**, so the reading rests on a number that nobody else can read. The
+other phase closed the gap with a test of three builds: the tip of its branch
+with **one line changed in each**, the rest of the branch held still, four
+minutes each against the same broken copy on 8101, the same station and the
+same script.
+
+| | the rule of the loop **off** | the close of the socket **off** | the **rule alone** | the tip as it is | the base |
+|---|---|---|---|---|---|
+| the rebuffering events | **676** | **102** | **97** | 88, 102, 111 | 654 |
+| the time spent buffering | 18,526 ms | 48,183 ms | 44,261 ms | 45,949–48,504 ms | 26,212 ms |
+| the underruns | 1,261 | 1,009 | 1,071 | 1,042–1,045 | 1,216 |
+| the jumps of the position | 36 | 33 | 34 | 31–40 | 36 |
+| the reconnects | **0** | **5**, all of them a success | **5**, all of them a success | 5, all of them a success | 0 |
+| the rule of the loop | **0 times** | **26 times** | **30 times** | 25–32 times | 0 times |
+| the wall clock rendered | 103,501 ms of 239,951 ms (**43.1 %**) | 119,200 ms of 239,985 ms (**49.6 %**) | 122,502 ms of 240,039 ms (**51.0 %**) | 48 %–50.4 % | **43 %** |
+| the bytes of the stream | 4,211,200 | 4,223,044 | **18,257,244** | 4,217,968–4,221,728 | 4,217,968 |
+| the readers of the ring buffer | 1 | 1 | **6** | 1 | 1 |
+
+**What it says.** With the rule of the loop switched off, the tip of the branch
+of the reliability **is the base**: 676 events, 43.1 % of the wall clock
+rendered, 0 reconnects and 0 times the rule — the numbers of the base (654
+events, 43 %) and of the branch of this phase (663, 669, 676 and 677 events,
+42 % and 43 %), and not the numbers of the tip (88 to 111 events, 48 % to
+50.4 %). The close of the socket, the gate of the request of the playback, the
+type of the content and the repair of the line ending are all in that build,
+and **they do not bound the storm**.
+
+With the close of the socket switched off, the tip of the branch **is the
+tip**: 102 events, 49.6 % rendered, 5 reconnects that all succeeded and 26
+times the rule — the same numbers as the run of 08:31 of that phase with the
+deliverable on the phone (102 events, 31 jumps, 5 reconnects, 26 times the
+rule, 50 % rendered).
+
+And the third build has the rule of the loop **alone** — the release of the
+ring buffer before a new stream is switched off as well — and it gives 97
+events, 51.0 % rendered, 5 reconnects that all succeeded and 30 times the rule:
+the storm is bounded, a little better than the tip itself.
+
+**So the rule of the loop is what bounds the storm, and the two clean-ups are
+not.** The factor stays where it was read: between **six** and **eight** times,
+on the runs of the same length (676/111 = 6.1, 676/102 = 6.6, 676/88 = 7.7).
+
+**And what the two clean-ups are worth shows in the third run.** With them off
+the phone holds **six** live readers at the end instead of one, and it pulls
+**18,257,244** bytes off the wire in the same four minutes instead of 4,221,728
+— the connections that are left stay open and keep reading. That is the defect
+of its own that the leftovers are, and it is why the tip of the branch keeps
+the two clean-ups **and** the rule.
+
+The witnesses are in the evidence of the other phase
+(`validation/phase5-reliability/clean-separation-2026-11-03/`): the package of
+each build was pulled out of the phone and hashed before the run, so that every
+number carries the proof of the build it belongs to; the log of the broken copy
+holds the traffic of the phone (`stream-server-rule-off.log` holds **one**
+connection of 240 s and 184 answers — the rule never fired and the stream was
+never opened again; `stream-server-close-off.log` holds **six** connections);
+and the counters of the app are in the three files of the sessions
+(`playback_loops` 0 against 26 and 30).
+
 ### 4.14 The third point: the base on the phone
 
 The storm of the broken stream follows the build — 663 rebuffering events
