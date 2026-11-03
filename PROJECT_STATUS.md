@@ -1199,11 +1199,13 @@ saved part is the head of the stream, and the file holds 3,800,538 bytes and
 buffer of the rewind belongs to the open connection and is gone with it; the
 buffer of the time shift belongs to the station and stays.
 
-**The build of this phase plays the stream of an Xtream server in order for
-four minutes without an underrun.** The station "Xtream Radio 1" against the
-server in order, from 06:05:04 to 06:09:04 on the 3rd of November: **0**
-underruns, **1** rebuffering event of 2,602 ms, **0** jumps of the position,
-**0** errors, **0** reconnects, **0** stalls and **1** live reader. Against
+**The build of this phase plays the stream of an Xtream server in order
+without an underrun.** The station "Xtream Radio 1" against the server in
+order on the 3rd of November: **0** underruns, **1** rebuffering event of
+2,602 ms, **0** jumps of the position, **0** errors, **0** reconnects, **0**
+stalls and **1** live reader. The session was cut in two by the force-stop of
+the other session, so the numbers are the numbers of the first 97 s and of the
+last 110 s of it. Against
 the broken server — the copy that cuts the payload of the packets into 184
 bytes instead of 176 — the same build gives 162 underruns, 21 rebuffering
 events and 7 jumps in four minutes, and the rule of the phase opens the stream
