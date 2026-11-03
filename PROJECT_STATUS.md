@@ -1280,6 +1280,22 @@ clock rendered; the build of the reliability phase gives **102** events with
 32 times the rule and **50 %**. The merge brings the rule of the loop and
 nothing else. §4.21 of the report of the phase.
 
+**The difference between the two families of builds is a set of changes, not
+one rule.** Seven files of the player differ between the base and the branch
+of the reliability phase — the rule of the loop, the closing of the stream
+that is left, the gate of the request and the type of the content — and
+**only the rule shows itself in the session**: 5 reconnects that all
+succeeded and 25 to 27 times the rule, against 0 reconnects and 0 times the
+rule in every run of the base and of the build of this phase.
+
+**And the number of a single run is not the number of a build.** The 111
+events and the 40 jumps of the run of this phase of 09:08 and the 102 events
+and the 31 jumps of the run of the other phase of 08:33 are two samples of
+one distribution: the same build, the same station, the same broken copy, the
+same four minutes, and the counters are the app's own, so the script cannot
+explain the difference. §4.21 of the report of the phase, claim 31 of the
+results of the workspace.
+
 **A defect of the build of this phase was found by the check of the reader of
 the ring buffer**, which the phase of the reliability made for itself
 (`scripts/reader-check.py`, the 3rd of November, in the evening): while a

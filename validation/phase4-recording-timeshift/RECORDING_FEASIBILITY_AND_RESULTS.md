@@ -2061,16 +2061,26 @@ What the measurement says about the merge: the merge brings no new defect, and
 the **rule** of the reliability phase comes with it. What the measurement
 does **not** say: that the merge takes the storm away. It softens it — 105
 events against the 654 of the base — and the storm itself is a property of the
-**base** that both branches share. The two builds were compared part by part
-on the 3rd of November: the media source and the extractor (the flags and
-`MODE_SINGLE_PMT`), the type of the content, the read of the connection (the
-stripper of the metadata of the ice of this phase is a pass-through when the
-stream carries no metadata), the read of the ring buffer line for line and
-the 16 kB of the thread that reads the stream are the same. **The difference
-is in the policy of the player** — the rule of the loop with the budget of
-the reconnects. A change that takes the storm away belongs to the base code,
-not to one of the branches, and it is not the work of this phase: the rules
-of the fork say that the playback engine is not rewritten here.
+**base** that both branches share.
+
+**The difference between the two families of builds is a set of changes, not
+one rule.** Between the base and the branch of the reliability phase **seven**
+files of the player differ: `ExoPlayerWrapper.java`, `IcyDataSource.java`,
+`RingBufferDataSource.java`, `RadioDataSourceFactory.java` and the three new
+ones `PlaybackLoopDetector.java`, `PlaybackMetrics.java` and
+`StreamContentType.java` — the rule of the loop with the budget of the
+reconnects, the closing of the stream that is left, the gate of the request and
+the type of the content. What was compared part by part on the 3rd of November
+and found the same is the media source and the extractor (the flags and
+`MODE_SINGLE_PMT`), the read of the connection (the stripper of the metadata
+of the ice of this phase is a pass-through when the stream carries no
+metadata), the read of the ring buffer line for line and the 16 kB of the
+thread that reads the stream. **Only the rule of the loop shows itself in the
+session**: 5 reconnects that all succeeded and 25 to 27 times the rule,
+against 0 reconnects and 0 times the rule in every run of the base and of the
+build of this phase. A change that takes the storm away belongs to the base
+code, not to one of the branches, and it is not the work of this phase: the
+rules of the fork say that the playback engine is not rewritten here.
 
 The merge itself is still the decision of the owner of the workspace. A
 merged build wants its own pass of the unit tests of both branches and a
@@ -2400,7 +2410,7 @@ different sessions.
 | the same build on both sides | this phase 97f1d263 (the clean A/B of 09:51 and 10:05) | the reliability phase 0051cee9 (the A/B of 08:24 and 08:31) |
 |---|---|---|
 | **Against the server in order** | **1** event (2,572 ms and 2,601 ms), **0** underruns, **0** jumps, 0 errors, 0 stalls, 0 reconnects, 231,609 and 231,427 ms of 240,316 and 240,218 ms rendered (**96 %**), 4,217,968 and 4,215,712 bytes, 1 reader | **1** event (2,584 ms), **0** underruns, **0** jumps, 0 errors, 0 stalls, 0 reconnects, 231,806 ms of 240,258 ms rendered (**96 %**), 4,217,968 bytes, 1 reader (`sessions/xtream-radio-1-good-fixed-build.json`) |
-| **Against the broken copy on 8101** | **658** and **663** events (24,589 and 24,104 ms), **1,214** and **1,223** underruns, **38** and **39** jumps, 0 errors, 0 stalls, **0** reconnects, 100,962 and 98,931 ms of 240,225 and 240,207 ms rendered (**42 %** and **41 %**), 4,215,712 bytes, 1 reader | **102** events (45,949 ms), **1,042** underruns, **31** jumps, 0 errors, 0 stalls, **5** reconnects and every one of them a success, **26** times the rule of the loop, 120,310 ms of 240,227 ms rendered (**50 %**), 4,219,096 bytes (`sessions/xtream-radio-1-broken-fixed-build.json`) |
+| **Against the broken copy on 8101** | **658** and **663** events (24,589 and 24,104 ms), **1,214** and **1,223** underruns, **38** and **39** jumps, 0 errors, 0 stalls, **0** reconnects, 100,962 and 98,931 ms of 240,225 and 240,207 ms rendered (**42 %** and **41 %**), 4,215,712 bytes, 1 reader | **102** events (45,949 ms), **1,042** underruns, **31** jumps, 0 errors, 0 stalls, **5** reconnects and every one of them a success, **26** times the rule of the loop, 120,310 ms of 240,227 ms rendered (**50 %**), 4,219,096 bytes (`sessions/xtream-radio-1-broken-fixed-build.json`); and **111** events (46,780 ms), **1,045** underruns, **40** jumps, 5 reconnects, **27** times the rule, 121,163 ms of 240,224 ms rendered (**50 %**) in the run that **this** phase made against the same broken copy at 09:08 with the same build on the phone (claim 18, `loop-rule-check-2026-11-03/`) |
 
 **What the merge brings, in one line.** Against the stream in order the two
 branches are the same (one event, no underrun, 96 % of the wall clock
@@ -2417,7 +2427,7 @@ gives **99** events, **5** reconnects, 32 times the rule and **50 %** of the
 wall clock rendered (§4.20), and the recording side of it works as well
 (the clip of the time shift, the head after a reconnect, §4.19).
 
-**And the storm is not a pile of leftover streams.** The file of the storm of
+**The storm is not a pile of leftover streams.** The file of the storm of
 this phase
 (`validation/phase4-recording/storm-2026-11-03/connections-and-threads.txt`)
 holds, while the build of this phase plays the broken stream, **one** thread
@@ -2429,8 +2439,22 @@ one stream. Nothing piles up — the leftover reader of the base is a real
 defect, but it is a **different** case: the change of the station (§4.11,
 claim 15).
 
-The evidence is in `clean-ab-2026-11-03/`, `clean-ab-2-2026-11-03/` and
-`storm-2026-11-03/`.
+**The 111 events and the 40 jumps against the 102 events and the 31 jumps:**
+two samples of one distribution. The 111-event run is **mine** — the
+independent check of the rule of the loop of 09:08 (claim 18): the same build
+of the reliability phase on the phone (the package was pulled out of the phone
+and hashed), the same station, the same broken copy on 8101, the same four
+minutes, the script of this phase. The 102-event run is the one of the other
+phase at 08:33. The difference in the setup is therefore the **script** and the
+hour of the day — and the counters are the app's own, so the script cannot
+explain 40 jumps against 31. The symptom varies from run to run, as it does
+in the other family (102, 88 and 111) and in the other one (654 for the base,
+663, 669, 676 and 677 for the build of this phase): **the two runs are two
+samples of one distribution**, and the number of a single run is not the
+number of a build.
+
+The evidence is in `clean-ab-2026-11-03/`, `clean-ab-2-2026-11-03/`,
+`storm-2026-11-03/` and `loop-rule-check-2026-11-03/`.
 
 ---
 
