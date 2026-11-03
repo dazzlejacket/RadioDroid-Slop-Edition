@@ -1439,9 +1439,10 @@ broken half of the session of the recording carry neither — so the **676** and
 the **677** events of the broken stream are the numbers of the build of the
 session of the recording, and the stretch of 06:05 is a run of the build of
 this phase, whatever script wrote the file. **Two files of the morning cannot
-be named** (the runs of 04:17 and of 04:39 carry neither marker), so their
-rows in the table of §4 are runs of the phone and not runs of a named build
-(§4.7 of the report).
+be named** (the runs of 04:17 and of 04:39 carry no `playback_loops` in the
+metrics of the playback, and the trace of the reader is not judged in them),
+so their rows in the table of §4 are runs of the phone and not runs of a named
+build (§4.7 of the report).
 
 **What a capture can and cannot prove: the presence of a line is a proof, the
 absence of a line is not.** A capture holds what the log of the device still
