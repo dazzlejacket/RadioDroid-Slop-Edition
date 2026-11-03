@@ -1532,7 +1532,11 @@ package goes on the phone of the user.
 
 **What the reader of the station that is left behind can still reach.** The
 check of the merged build of the session of the recording found on the 3rd of
-November a clip of the time shift that carried two stations. The cause is the
+November a clip of the time shift that carried two stations. **The A/B of the
+repair of the mixed station is measured**: the clip of the new station after the
+change holds 4,017,619 bytes and **496 ms** of audio without the repair — its
+frames break at 7,923 bytes — and 2,436,531 bytes and **152,633 ms** of whole
+frames with it (§2.7 of the report). The cause is the
 reader of the old stream: it lives in a thread of its own, and the listener of
 the old stream is still attached when the station changes. **The symptom needs
 the buffer of the time shift, and this branch has none** (`git ls-tree
