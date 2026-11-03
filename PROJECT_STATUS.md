@@ -1322,5 +1322,29 @@ installed over the build before it with `adb install -r -d`, so the data of the
 user stayed in place: 2309 stations, 34 favourites, 2286 imported, and the
 file of the preferences is UTF-8 with its 10 keys.
 
+**The package that the phase delivers was measured on the phone as well.** In
+the window of the session of the recording (the 3rd of November, 10:35 to
+10:55) the package of the deliverable (`0051cee9`) was installed over the
+package that was on the phone — `adb install -r -d`, nothing uninstalled and
+nothing cleared — and the `base.apk` that was pulled off the phone is byte for
+byte the package of the deliverable (sha256 `dd1c21fe…`, installed at
+10:37:03). With it, the reader of the station that is left behind behaves as
+the report says: **one** thread of the ring buffer while a station plays,
+**one** with **another number** after the change of the station, **none** after
+the stop. The broken transport stream gives **88** rebuffering events,
+**38** jumps of the position, **5** reconnects that all succeeded, 0 errors,
+0 stalls and **48 %** of the wall clock rendered — the third sample of this
+build on the broken stream (21 events at 06:13, 102 at 08:31, 88 now, and 111
+measured by the session of the recording). The data of the user was the same
+before and after: 2,309 stations, 34 favourites, 2,286 imported, 323 rows of
+the history and the ten keys of the file of the preferences.
+
+The check found a defect of the tool of the workspace as well: the drawer of
+the app has two layouts, and the tool looked for the entries of the drawer by
+the id of one of them only, so the drawer was "open" and "not open" at the
+same time and the scripts that open a list of the app failed. `scripts/ui.py`
+knows both layouts now; the scripts that look for the rows of the drawer by
+hand still know the old id only.
+
 Report: [the results of the phase](validation/phase5-reliability/RESULTS.md).
 Evidence: [the report of the phase](../validation/phase5-reliability/RADIO_RELIABILITY_RESULTS.md).
