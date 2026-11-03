@@ -43,3 +43,12 @@ the loop, the recording of a transport stream, the nine stations and the time
 shift on and off. The evidence of the two phases belongs to two different
 builds and cannot be carried over. The merge itself is the decision of the
 owner of the workspace.
+
+WHAT THIS FILE IS NOT
+----------------------
+This file is the reading of the morning of the 3rd of November: the tree
+9091e949 is from before the repair of the buffer (the commit 0ac08143 of the
+phase of the recording) and it must not be taken for the merge of today. The
+merge of today has one conflict (the tracker of the product) and nothing in
+app/, and the code of its tree is the code of the build that was measured on
+the phone: `git diff <the tree> 558fe66d -- app/` is empty.

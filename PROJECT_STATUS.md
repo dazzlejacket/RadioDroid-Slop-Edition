@@ -1357,6 +1357,19 @@ that the owner would ship. The tree `ca1be67e` of the morning is behind it by
 the repair of the mixed station (`0ac08143`, five files and 170 lines), so a
 measurement of it is the measurement of the tree of the morning.
 
+**And the reason the code merges so cleanly is worth the owner knowing it.**
+Against the base of the two branches (`0209ef73`), **nine** files under `app/`
+were changed by *both* sides, and **three of the nine carry the same blob in
+the two branches** — `radiobrowser/DirectoryList.java`,
+`station/FragmentStations.java` and the test of the radio browser — because
+the radio browser of this phase came with its commit `97f1d263`. The branch of
+the recording is therefore **not independent** of the branch of the
+reliability: it carries a copy of the radio browser, and that copy is why the
+merge of the code touches nothing but the tracker of the product. The tree
+`9091e949` of the file `merge-2026-11-03/merge-tree.txt` is the reading of
+the morning, from before the repair of the buffer, and it must not be taken
+for the merge of today.
+
 **The suite of the tests of the tree of the morning was run twice, by the two
 phases**, and both runs give the same number: **1397 tests in 167 suites** with
 0 failures, 0 errors and 3 skipped (the tree with the repair has 1401 in 168).

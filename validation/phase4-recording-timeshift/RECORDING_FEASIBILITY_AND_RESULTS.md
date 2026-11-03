@@ -2386,6 +2386,25 @@ no branch (the section of this phase, then the section of the reliability
 phase) — **no branch was moved, no merge was done, nothing was pushed**. The
 merge is the decision of the owner of the workspace.
 
+**And the reason the code merges so cleanly is worth the owner knowing it.**
+Against the base of the two branches (`0209ef73`), **nine** files under `app/`
+were changed by *both* sides: `RadioDroidApp.java`, `StationSaveManager.java`,
+`ExoPlayerWrapper.java`, `IcyDataSource.java`, `RadioDataSourceFactory.java`,
+`RingBufferDataSource.java`, `radiobrowser/DirectoryList.java`,
+`station/FragmentStations.java` and the test of the radio browser. **Three of
+the nine carry the same blob in the two branches** — `radiobrowser/DirectoryList.java`,
+`station/FragmentStations.java` and `radiobrowser/DirectoryListTest.java` —
+because the radio browser of this phase came with its commit `97f1d263`. The
+branch of the recording is therefore **not independent** of the branch of the
+reliability: it carries a copy of the radio browser, and that copy is why the
+merge of the code touches nothing but the tracker of the product. The six
+files that differ are the ones of the player, and they merge without a word of
+conflict.
+
+**And the tree `9091e949` of the file `merge-2026-11-03/merge-tree.txt` is the
+reading of the morning**, from before the repair of the buffer (the commit
+`0ac08143` of this phase); it must not be taken for the merge of today.
+
 **The tests of both branches on the tree.**
 
 ```
