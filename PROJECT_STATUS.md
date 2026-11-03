@@ -1341,9 +1341,32 @@ fed during the whole run (09:38:25 to 09:42:10). **The repair of the storm
 arrives with the merge, and the recording code does not get in its way.** The
 merge itself is still the decision of the owner of the workspace.
 
+**The storm has a number of its own in the build of the merge now.** The
+session of the workspace could not open the search of the app on that build,
+twice, so the station was never played against the broken copy — the session
+ran a third time with the **list of the history** (the search is the slow
+part of the tool on this phone, the history is not), with the build of the
+merge with the repair of the buffer (558fe66d, the free package of 17,576,021
+bytes, sha256 `d3ed7574...`) on the phone and the broken copy of the server
+on 8101: **99** rebuffering events (41,262 ms), **1,145** underruns, **36**
+jumps of the position, 0 errors, 0 stalls, **5** reconnects and every one of
+them a success, the rule of the loop **32** times, **120,512 ms of 240,061 ms
+of the wall clock rendered (50 %)**, 1 reader of the ring buffer in every
+reading and 0 after the stop. The same kind of number as the tree of the
+morning (105) — the difference of six events is the variation of the symptom,
+not a change of the build. **The merge softens the storm, it does not take
+it away.** The state of the user was measured before and after: the database
+held (2309, 34, 2286) and the file of the preferences its ten keys, 40
+favourites, 1,000 stations of the directory and 14 of the history; **no
+setting of the user was touched**. The phone was handed back with the app
+stopped, the tunnel at 8099 → 8099, the copy of the broken server stopped
+and the package of the other phase (0051cee9) on it — 17,532,948 bytes,
+sha256 `dd1c21fe...`, pulled out of the phone and hashed.
+
 Evidence: [the base on the phone](../validation/phase4-recording/base-build-check-2026-11-03/RESULTS.txt),
 [the tree of the merge on the phone](../validation/phase4-recording/merged-tree-check-2026-11-03/RESULTS.txt),
-§4.14 and §4.15 of the report of the phase.
+[the storm in the build of the merge](../validation/phase4-recording/merged-storm-check-2026-11-03/RESULTS.txt),
+§4.14, §4.15 and §4.20 of the report of the phase.
 
 **And the A/B of this phase was measured again, clean.** The A/B of the
 morning was cut by the script of the other phase — the tunnel of the phone

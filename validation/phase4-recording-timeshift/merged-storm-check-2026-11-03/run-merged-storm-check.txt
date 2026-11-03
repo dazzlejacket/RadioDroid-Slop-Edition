@@ -1,0 +1,77 @@
+12:50:36  the check of the storm in the build of the merge begins
+12:50:37  the server in order runs, pid 45660
+12:50:37  the tunnel before the window: UsbFfs tcp:8099 tcp:8099
+12:50:37  the data of the user, before the window
+12:50:37      === SELECT COUNT(*), SUM(CASE WHEN favourite=1 THEN 1 ELSE 0 END), SUM(CASE WHEN imported=1 THEN 1 ELSE 0 END) FROM stations ===
+12:50:37      (2309, 34, 2286)
+12:50:38      history
+12:50:38      settings_timeshift_minutes
+12:50:38      widget_current_station_uuid
+12:50:38      favourites: 40 stations
+12:50:38      default: 1000 stations
+12:50:38      history: 14 stations
+12:50:41  the broken copy of the server is started, pid 46288
+12:50:41  its log is kept in C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\merged-storm-check-2026-11-03\broken-copy-log.txt
+12:50:41  the package of the merge is installed: RadioDroid-free-debug-DEV-0.86.912-morckx-558fe66d.apk
+12:50:42      Performing Streamed Install
+12:50:42      Success
+12:50:44  the package on the phone: versionName=0.86.912-morckx | lastUpdateTime=2026-11-03 12:50:41
+12:50:44  the tunnel is now: UsbFfs tcp:8099 tcp:8101
+12:50:48  the phone is awake: mWakefulness=Awake
+12:50:48  session merged-storm begins
+12:55:15  === the session of 'Xtream Radio 1' (4.0 minutes) ===
+12:55:15  === playing 'Xtream Radio 1' ===
+12:55:15        25.7 s   readers=1   threads=63   pid=22420
+12:55:15        45.9 s   readers=1   threads=63   pid=22420
+12:55:15        66.2 s   readers=1   threads=63   pid=22420
+12:55:15        86.5 s   readers=1   threads=62   pid=22420
+12:55:15       106.7 s   readers=1   threads=62   pid=22420
+12:55:15       127.0 s   readers=1   threads=62   pid=22420
+12:55:15       147.2 s   readers=1   threads=62   pid=22420
+12:55:15       167.5 s   readers=1   threads=62   pid=22420
+12:55:15       187.7 s   readers=1   threads=62   pid=22420
+12:55:15       207.9 s   readers=1   threads=62   pid=22420
+12:55:15       228.1 s   readers=1   threads=62   pid=22420
+12:55:15       240.3 s   readers=1   threads=61   pid=22420
+12:55:15       244.6 s   readers=0   threads=55   (after the stop)
+12:55:15  
+12:55:15  === the numbers of the session of 'Xtream Radio 1' ===
+12:55:15     duration_ms                240061
+12:55:15     first_audio_ms             2825
+12:55:15     playing_state_ms           198794
+12:55:15     rendered_progress_ms       120512
+12:55:15     buffering_events           99
+12:55:15     buffering_total_ms         41262
+12:55:15     stalls                     0
+12:55:15     longest_stall_ms           0
+12:55:15     errors                     0
+12:55:15     transport_errors           0
+12:55:15     reconnects                 5
+12:55:15     reconnect_successes        5
+12:55:15     recovery_ms                -1
+12:55:15     unexpected_stops           0
+12:55:15     position_jumps             36
+12:55:15     longest_position_jump_ms   8749
+12:55:15     bytes                      4217968
+12:55:15     max live readers           1
+12:55:15     radio browser questions    0
+12:55:15  
+12:55:15  the report is in C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\merged-storm-check-2026-11-03\sessions-merged-storm\merged-storm.json
+12:55:15  session merged-storm is over
+12:55:15  the app is stopped
+12:55:15  the tunnel is now: UsbFfs tcp:8099 tcp:8099
+12:55:18  the broken copy of the server is stopped
+12:55:18  the package of the phase of the reliability goes back on the phone: RadioDroid-free-debug-DEV-0.86.912-morckx-0051cee9.apk
+12:55:19      Performing Streamed Install
+12:55:19      Success
+12:55:21  the package on the phone: versionName=0.86.912-morckx | lastUpdateTime=2026-11-03 12:55:18
+12:55:21  the data of the user, after the window
+12:55:22      === SELECT COUNT(*), SUM(CASE WHEN favourite=1 THEN 1 ELSE 0 END), SUM(CASE WHEN imported=1 THEN 1 ELSE 0 END) FROM stations ===
+12:55:22      (2309, 34, 2286)
+12:55:22      history
+12:55:22      settings_timeshift_minutes
+12:55:22      widget_current_station_uuid
+12:55:22      favourites: 40 stations
+12:55:22      default: 1000 stations
+12:55:22      history: 14 stations
+12:55:22  the check is over

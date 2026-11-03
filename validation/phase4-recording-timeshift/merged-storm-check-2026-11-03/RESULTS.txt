@@ -1,0 +1,126 @@
+The storm of the broken stream in the build of the merge - 2026-11-03
+=============================================================
+
+What this folder holds
+----------------------
+
+The one measurement of the phase of the recording that was still open: the
+storm of the broken stream had a number for the base, for the build of the
+recording phase, for the build of the reliability phase and for the tree of
+the merge of the morning (9091e949), but not for the build of the merge with
+the repair of the buffer of the time shift (558fe66d) - §5.6 of the report
+of the phase.
+
+The build
+---------
+
+    the tree of the merge with the repair of the buffer: 558fe66d
+    (a prototype in a worktree of its own: no branch was moved, nothing was
+    merged, nothing was pushed - the merge is the decision of the owner of
+    the workspace)
+
+    RadioDroid-free-debug-DEV-0.86.912-morckx-558fe66d.apk
+        17,576,021 bytes
+        sha256 d3ed7574d9f2b783...
+
+    the package was put on the phone with `adb install -r -d` at 12:50:41
+    (the clock of the phone, which is the clock of the machine).
+
+The run
+-------
+
+    python scripts\long-session.py --station "Xtream Radio 1" --minutes 4 \
+        --list History --match exact --tag merged-storm
+
+    the list of the history and not the search: the search of the app failed
+    twice on this build (§4.19 of the report).
+
+    the broken copy of the server of the phase of the reliability on 8101
+    (validation\phase5-reliability\stream-server-broken-ts.py), the tunnel of
+    the phone at 8099 -> 8101 for the window, STREAM_SERVER_LOG set, so that
+    the traffic of the window survives in broken-copy-log.txt.
+
+The numbers
+-----------
+
+| what | the number |
+|---|---|
+| the rebuffering events | **99** (41,262 ms) |
+| the underruns of the audio | **1,145** |
+| the jumps of the position | **36** (the longest 8,749 ms) |
+| the errors, the stalls, the transport errors | 0, 0, 0 |
+| the reconnects | **5**, and every one of them a success |
+| the rule of the loop | **32** times (`playback_loops` in the metrics) |
+| the audio that was rendered | **120,512 ms of 240,061 ms (50 %)** |
+| the bytes of the stream | 4,217,968 |
+| the readers of the ring buffer | 1 in every one of the twelve readings, 0 after the stop |
+| the first audio | 2,825 ms |
+
+Next to the numbers of the other builds (the same station, the same four
+minutes, the same broken copy):
+
+| the build | the events | the rendered | the underruns | the jumps | the reconnects |
+|---|---|---|---|---|---|
+| the base 0209ef73 | 654 | 43 % | 1,216 | 36 | 0 |
+| the recording phase 97f1d263 | 663 / 669 | 42 / 43 % | 1,237 / 1,292 | 35 / 41 | 0 / 0 |
+| the reliability phase 0051cee9 | 111 (102 and 88 in other runs) | 50 % | 1,045 | 40 | 5 |
+| the tree of the morning 9091e949 | 105 | 50 % | 1,057 | 36 | 5 |
+| **the build of the merge 558fe66d** | **99** | **50 %** | **1,145** | **36** | **5** |
+
+**The merge softens the storm, it does not take it away**: 99 events against
+the 654 of the base, and the same 50 % of the wall clock rendered as the
+build of the reliability phase. The number is the same in kind as the number
+of the tree of the morning (105) - the difference of six events is the
+variation of the symptom, not a change of the build (§4.15).
+
+The witness beside the number
+-----------------------------
+
+The log of the broken copy holds the traffic of the window: six connections
+between 12:51:11 and 12:55:11 - the opening of the stream and the five
+reconnects of the rule of the loop - 193 answers, all of them on the route of
+the station. The log of the server in order holds **nothing** between 12:36:47
+and the end of the window: the phone was on the broken copy for the whole
+four minutes.
+
+The state of the user
+---------------------
+
+Measured before and after the window:
+
+    the database: (2309, 34, 2286) - 2,309 stations, 34 with the flag,
+        2,286 imported
+    the file of the preferences: the same ten keys, 40 stations in the list of
+        the favourites, 1,000 stations of the directory, 14 of the history
+
+**No setting of the user was touched** - the spool of the time shift ran with
+the setting of the user (5 minutes).
+
+The hand-back
+-------------
+
+    the app is stopped
+    the tunnel is at 8099 -> 8099
+    the copy of the broken server is stopped
+    the package of the phase of the reliability (0051cee9) is back on the
+        phone: 17,532,948 bytes, sha256
+        dd1c21fe744ce17c184f37500d6a617918f70f89458e53c23a20a15a95ead05f
+
+    the package was pulled out of the phone and hashed, so that the state of
+    the hand-back is a fact and not a name: it is the byte-for-byte same file
+    as the published package of the phase of the reliability.
+
+The files
+---------
+
+    run-merged-storm-check.ps1    the window, from the first port check to the
+                                  hand-back
+    run-merged-storm-check.txt    the log of the window
+    read-merged-storm.py          the reader of the file of the session
+    broken-copy-log.txt           the traffic of the window in the log of the
+                                  broken copy
+    sessions-merged-storm/        the file of the session
+    base-apk-on-the-phone.apk     the package that is on the phone after the
+                                  window (not in git: the rule of the
+                                  workspace keeps the packages out of the
+                                  history)

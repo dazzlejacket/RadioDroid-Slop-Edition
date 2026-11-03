@@ -2185,7 +2185,7 @@ build.
 | the saving of a part of the stream | **every check passed** — the buffer held 02:20, the clip was 4,011,957 bytes with 9,621 whole frames and 251,324 ms of audio, and the log of the app carries `playback_loops`, the number of the other phase: both phases are in the build |
 | the features of the phase | 19 of 23 checks passed in the first pass, 13 of 23 in the second — every one of the failures was a **reading of the screen** |
 | the head of the time shift after a reconnect | the buffer held the stream, the player noticed that the stream was gone and opened it again by itself, **the buffer kept the audio of before the reconnect** (30 seconds before, 100 seconds after), and the part of the stream was saved and pulled off the device |
-| the storm of the broken stream | the session did not run: "could not open the search" (twice) |
+| the storm of the broken stream | the session ran the second time, with the list of the history instead of the search: **99** rebuffering events, 50 % of the wall clock rendered, 5 reconnects — §4.20 |
 
 **The readings of the screen are slow on this phone.** Twenty readings in a
 row, with the full player open, took **15.63 seconds each**, and two of them
@@ -2237,6 +2237,61 @@ buffer was emptied when the station changed and holds the audio of the
 station that plays now only.
 
 The evidence is in `merged-build-check-2026-11-03/`.
+
+### 4.20 The storm of the broken stream in the build of the merge
+
+The storm was the one number of the build of the merge that was missing
+(§5.6): the session of the workspace could not open the search of the app on
+this build, twice, so the station was never played against the broken copy.
+The session ran a third time with the **list of the history** instead of the
+search — the search is the slow part of the tool on this phone (§4.19), the
+history is not — and the station played against the broken copy for four
+minutes on the build of the merge with the repair of the buffer (558fe66d,
+the free package of 17,576,021 bytes, sha256 `d3ed7574...`, the same file as
+the package of the build).
+
+| the number of the session | the base 0209ef73 | this phase 97f1d263 | the reliability phase 0051cee9 | the tree of the morning 9091e949 | **the build of the merge 558fe66d** |
+|---|---|---|---|---|---|
+| The rebuffering events | 654 | 663 / 669 | 111 (102 and 88 in other runs) | 105 | **99** (41,262 ms) |
+| The audio that was rendered | 103,572 ms (43 %) | 101,179 / 104,650 ms (42 / 43 %) | 121,163 ms (50 %) | 121,405 ms (50 %) | **120,512 ms of 240,061 ms (50 %)** |
+| The underruns | 1,216 | 1,237 / 1,292 | 1,045 | 1,057 | **1,145** |
+| The jumps of the position | 36 | 35 / 41 | 40 | 36 | **36** (the longest 8,749 ms) |
+| The errors and the stalls | 0 and 0 | 0 and 0 | 0 and 0 | 0 and 0 | **0 and 0** |
+| The reconnects | 0 | 0 / 0 | 5 (all of them a success) | 5 (all of them a success) | **5 (all of them a success)** |
+| The rule of the loop | — | — | 27 times | 25 times | **32 times** |
+| The bytes of the stream | 4,217,968 | 4,217,968 / 4,215,712 | 4,221,728 | 4,220,036 | 4,217,968 |
+| The readers of the ring buffer | 1 | 1 / 1 | 1 | 1 | **1**, and 0 after the stop |
+
+**The merge softens the storm, it does not take it away.** The 99 events stand
+next to the 654 of the base, the 663 and 669 of the build of this phase and
+the 111, 102 and 88 of the build of the reliability phase — and next to the
+105 of the tree of the morning: the same kind of number as the tree of the
+merge, and the difference of six events is the variation of the symptom, not
+a change of the build (§4.15). The rule of the loop of the reliability phase
+runs in the merged build (**32** times, every one of the five reconnects a
+success), and the reader of the ring buffer is one in every reading and none
+after the stop.
+
+**The witness beside the number.** The log of the broken copy holds the
+traffic of the window: six connections between 12:51:11 and 12:55:11 — the
+opening of the stream and the five reconnects of the rule of the loop — 193
+answers, all of them on the route of the station. The log of the server in
+order holds **nothing** between 12:36:47 and the end of the window: the phone
+was on the broken copy for the whole four minutes.
+
+**The state of the user.** The database held **(2309, 34, 2286)** before the
+window and after it, and the file of the preferences held its ten keys, 40
+stations in the list of the favourites, 1,000 stations of the directory and
+14 of the history. **No setting of the user was touched** — the spool of the
+time shift ran with the setting of the user (5 minutes).
+
+**The hand-back.** The app is stopped, the tunnel is at 8099 → 8099, the copy
+of the broken server is stopped and the package of the phase of the
+reliability (0051cee9) is back on the phone: 17,532,948 bytes, sha256
+`dd1c21fe...` — the package was pulled out of the phone and hashed, so that
+the state of the hand-back is a fact and not a name.
+
+The evidence is in `merged-storm-check-2026-11-03/`.
 
 ---
 
@@ -2349,21 +2404,26 @@ thread that reads the stream and the thread that starts the recording to
 agree on one place in the stream, and that belongs to the player, which this
 phase does not rewrite.
 
-### 5.6 The storm of the broken stream has no number of its own in the build of the merge
+### 5.6 The storm of the broken stream — the merge softens it, it does not take it away
 
-The build that the merge of the two branches produces was measured on the
-phone (§4.19): the tests of both branches on it, the saving of a part of the
-stream, the head of the time shift after a reconnect. **The storm of the
-broken stream has no number of its own for that build**: the session of the
-workspace could not open the search of the app, twice, so the station was
-never played against the broken copy.
+The storm of the broken stream has a number of its own in the build of the
+merge now (§4.20): **99** rebuffering events, 50 % of the wall clock
+rendered, five reconnects that all succeeded. The session of the workspace
+could not open the search of the app on this build, twice, and the number was
+missing for a while; the session ran a third time with the list of the
+history and the number is there.
 
-The number of the tree of the morning (105 events, 50 % of the wall clock
-rendered, 5 reconnects) is the number of that tree, and the numbers of the
-builds of the two branches are the numbers of those builds (§4.14, §4.15). A
-build of its own needs a session of its own, and the session has to find the
-station first. The reading of the screen is slow on this phone (§4.19), and
-the session is the tool that reads the screen the most.
+**What is not claimed: that the merge takes the storm away.** It softens it —
+99 events and 50 % of the wall clock rendered against the 654 events and the
+43 % of the base — and the storm itself is a property of the **base** that
+both branches share. The recording code of this phase is not the cause of it
+(§4.13 and §4.14 measure that), and a change that takes it away belongs to
+the base code and not to one of the branches.
+
+The numbers of the builds of the two branches are the numbers of those
+builds (§4.14, §4.15), and the number of the tree of the morning (105
+events) is the number of that tree. The build of the merge has a number of
+its own now, and it is the same kind of number as the tree of the morning.
 
 ---
 
