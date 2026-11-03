@@ -2433,6 +2433,45 @@ station that plays now only.
 
 The evidence is in `merged-build-check-2026-11-03/`.
 
+**The two stations of the merged tree, and which tree is which.** The
+measurements above were made on the tree of the morning (`f22712e3`, the tree
+without the repair). The phase of the reliability measured **two** stations on
+the tree **with** the repair (`558fe66d`, the tree the owner would ship), which
+it put on the phone at 12:31:53; the files of the runs are in the evidence of
+that phase (`validation/phase5-reliability/merged-tree-sessions/`):
+
+| the station | the file | the numbers |
+|---|---|---|
+| Xtream Radio 1 (the station of the mock server) | `merged-xtream-radio-1-2.json` | 240,014 ms, **1** rebuffering event of 2,562 ms, **0** underruns, **0** jumps, 0 errors, 0 stalls, 0 reconnects, 229,208 ms of 240,014 ms rendered (**96 %**), 4,213,456 bytes, 1 reader, the first audio after 2,832 ms |
+| Classic Rewind (a channel of a satellite radio, out of the internet) | `merged-classic-rewind-2.json` | 239,961 ms, **3** rebuffering events, 1 underrun, 1 jump, **26** errors, 1 reconnect that succeeded, 224,357 ms of 239,961 ms rendered (**94 %**), 4,596,788 bytes, the first audio after 1,823 ms |
+
+The run of Xtream Radio 1 has the witness of the server in order beside it:
+**one** connection of the phone, 12:32:47 → 12:36:47, 240 s, 184 answers — the
+app did not open the stream a second time (the map of §4.21). The run of
+Classic Rewind has no entry in the log of the server, and it must not have
+one: that station comes out of the internet and not out of the mock server of
+the workspace.
+
+The 26 errors of the second run are **the internet and not the player**: the
+log of the app holds `ExoPlaybackException: Source error` at 12:38:10.900 and
+at 12:41:27.846, the player waited a second, opened the stream again, and the
+bytes went on from 785,464 to 4,596,788. The build of this phase gave the same
+picture on that station (28 errors, 1 reconnect).
+
+**The difference between the two trees is the repair and nothing else.** The
+command is short and so is the answer:
+
+    git diff --stat ca1be67e 558fe66d -- app/
+    5 files changed, 170 insertions(+)
+
+The five files are `ExoPlayerWrapper.java`, `IcyDataSource.java`,
+`RadioDataSourceFactory.java`, `StreamFeedGate.java` and the test of that
+gate. The repair retires the source of the old station before the buffer is
+emptied: it changes what happens when the station changes, and not the
+playback of a single station. The two trees may therefore be compared station
+by station, and the numbers of the storm of §4.20 belong to the tree with the
+repair.
+
 ### 4.20 The storm of the broken stream in the build of the merge
 
 The storm was the one number of the build of the merge that was missing
