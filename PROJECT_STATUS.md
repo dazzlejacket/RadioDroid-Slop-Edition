@@ -1633,3 +1633,18 @@ record.** Three things, and what this phase checked of each of them.
   **17:07:27** for its own turn (the tunnel at **8099 → 8101**), and the state
   that this phase handed back is the state of **17:02**. §4.9 of the
   report.
+* **The control of the four stations: Phish Radio, with the code of the tree
+  that the merge writes.** The session of the recording named four stations for
+  the window of 14:27; three of them are measured with the code of the afternoon
+  (SiriusXM Hits 1 at 16:54, Classic Rewind and Xtream Radio 1 at 12:32 to
+  12:41) and the fourth — a station that carries no metadata of the ice — was
+  measured now with the same build. The station reads **5,806,707 bytes in 240.1 s
+  (24.2 kB/s)**, with 1 rebuffering event of 865 ms, 0 stalls, 0 errors, 0
+  reconnects, 0 jumps, 0 underruns, one reader through the whole run and **98.3 %**
+  rendered — **the same number of bytes to the byte** as the run of the 1st of
+  November with the branch of this phase. **The merge changes nothing on a station
+  that carries no metadata blocks.** The package of the tree that the merge writes
+  was installed over the deliverable of this phase for the window (nothing
+  uninstalled, nothing cleared) and the deliverable was put back at the end: the
+  app is stopped, the tunnel is at **8099 → 8099**, **8099** is the pid **45660**,
+  and the data of the user is untouched. §4.9 of the report.
