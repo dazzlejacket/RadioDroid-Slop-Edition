@@ -1274,6 +1274,61 @@ build, the station.
 The player is not the cause of the underruns of a transport stream. The
 stream is.
 
+**Where the two halves of that table come from.** The half with the broken
+stream was measured at 03:11, when the copy of the broken server of the
+reliability phase held the port 8099 of the machine: it took that port at
+03:04:30. The half with the stream in order was measured at 03:30, when the
+server in order was on the port again. The two halves answer the question
+the table asks, but the first one was measured against a server that the
+other phase had started, and **the numbers of it were never written into a
+file of this phase** — only the second half is in the evidence
+(`sessions/xtream-radio-1.json`).
+
+**The same experiment again, with the servers of this phase.** Because of
+that, the experiment was made a second time on the 3rd of November, in the
+evening, with the two servers of the workspace under the control of this
+phase: the server in order on **8099** and the copy that cuts the PES into
+184 bytes on **8101**. The phone, the build and the station are the same;
+only the server that the tunnel of the phone points at is different
+(`adb reverse tcp:8099 tcp:8099` and `adb reverse tcp:8099 tcp:8101`).
+
+| the station "Xtream Radio 1", the 3rd of November | the stream in order (8099) | the stream with the eight bytes lost (8101) |
+|---|---|---|
+| The rebuffering | **1** event (2,602 ms) | **676** events (19,608 ms) |
+| The underruns of the audio | **0** | **1,264** |
+| The jumps of the position | **0** | **36**, the longest 8,281 ms |
+| The errors of the stream | 0 | 0 |
+| The reconnects | 0 | 0 |
+| The stalls | 0 | 0 |
+| The bytes | 1,929,256 | 4,213,456 |
+| The live readers | 1 | 1 |
+| The time to the first audio | 2,875 ms | 2,799 ms |
+
+The bytes of the broken half are **4,213,456** — the same to the byte as the
+bytes of the first measurement of the broken half, the one that was made
+against the copy of the other phase: the same stream, the same player, the
+same result. The rate of the bytes is the same in the two halves (**17,531**
+and **17,550** bytes a second), so the broken stream does not lose a byte on
+the wire: it **corrupts** them.
+
+Two things are not the same in the two halves, and both are in the files of
+the runs. The numbers of the first half cover the **last 110 s** of the four
+minutes: the app starts the station a second time, because it looks up the
+link of the station in the account of the workspace first, and the server of
+that account was not running — the lookup gives up after about two minutes.
+The numbers of the broken half cover the whole four minutes, because the
+lookup never came to an end while the player was in its loop. And the
+numbers of the broken half are not the numbers of the first measurement to
+the point: the rate of a broken stream is not a constant (676 events here,
+655 there, and between 0.45 and 9.6 returns to the buffering state a second
+in the runs of the workspace), so the limits of a rule that watches such a
+stream have to come from the lowest rate that was ever measured, not from
+one run.
+
+The two files of the runs are
+`sessions-xtream-again/whole/xtream-radio-1.json` and
+`sessions-xtream-again/broken/xtream-radio-1.json`.
+
 ### 4.11 What was lost in the middle of the run, and the two readers
 
 Two things went wrong in the first run of the nine sessions, and both are

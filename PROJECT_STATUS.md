@@ -1164,6 +1164,19 @@ give **655** rebuffering events and **34** jumps of the position with the
 stream that loses eight bytes in every packet, and **1** event and **0** jumps
 with the stream in order.
 
+The experiment was made a second time on the 3rd of November, in the evening,
+with the two servers of the workspace under the control of this phase: the
+server in order on 8099 and the copy that cuts the PES into 184 bytes on
+8101. The same station, the same build, the same phone, the same four
+minutes: **1** rebuffering event and **0** underruns of the audio against the
+stream in order, **676** rebuffering events and **1,264** underruns against
+the stream with the eight bytes lost — and the bytes of the broken half are
+**4,213,456**, the same to the byte as the bytes of the first measurement.
+The broken half of the first measurement was made against the copy of the
+other phase, which held the port 8099 from 03:04:30, and its numbers were
+never written into a file of this phase; the two files of the new runs are in
+the evidence of the phase.
+
 Report: [the recording and the time shift](validation/phase4-recording-timeshift/RECORDING_FEASIBILITY_AND_RESULTS.md).
 Evidence: [the correction of the transport stream](validation/phase4-recording-timeshift/transport-stream-correction.txt),
 [the copy of the preferences](validation/phase4-recording-timeshift/preferences-encoding.txt),
