@@ -1558,7 +1558,9 @@ record.** Three things, and what this phase checked of each of them.
   way now.
 * **The build of the run of the night of the 1st of November is known, and its
   file is not**: `510e4e82`, the tip between the close of the socket
-  (`2224b9e6`) and the rule of the loop (`bcc5d7e3`). That run (**1,463**
+  (`2224b9e6`) and the rule of the loop (`bcc5d7e3`), and the tip at the
+  moment of the run (the next commit after it is `e3fb2472` of the 2nd of
+  November at 23:20, after the run). That run (**1,463**
   returns to the buffering state in the first minute) is the worst of the
   symptom that was ever measured, and it is the one run of it whose file is
   not in the workspace. §2.5.1 of the report.
