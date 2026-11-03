@@ -24,6 +24,10 @@ The full report with every measurement is in the workspace of the phases:
 | `2224b9e6` | Close the stream that is left and stop the playback from starting twice: the ring buffer of the old stream is closed, a lookup that was overtaken does not open its station any more, and a loss of the focus for a moment does not throw the stream away. |
 | `0a9b4c8b` | Let the car walk deeper into the folders of the user: a folder that holds folders was an empty page in the car. |
 | `59a1f6c8` | Show that the stations of the user are reachable through the folders: the instrumented test walks the whole tree. |
+| `510e4e82` | The record of the phase. |
+| `e3fb2472` | Keep the copy of the directory of the radio browser: the screen of the stations wrote an empty list over it and then wrote nothing, so the copy was lost. |
+| `be54d7ec` | The correction of the record of the phase. |
+| `bcc5d7e3` | The player notices a stream that it cannot play: a stream whose bytes arrive but cannot be decoded made the player go back to buffering 9 times a second, for ever. |
 
 ## 2. The new rules, in plain Java
 
@@ -36,8 +40,10 @@ broken network or in a car.
 | `radiobrowser/MirrorCircuit` | The memory of the mirrors that did not answer: after two failures in a row a mirror is left alone, and the pause grows (30 s … 15 minutes). |
 | `radiobrowser/RequestGate` | Two questions with the same key are answered by one question of the network. |
 | `radiobrowser/DirectoryAccess` | The single place that decides which mirror is asked, how many mirrors are asked at most, and what the app shows when the directory cannot be reached. |
+| `radiobrowser/DirectoryList` | The copy of the directory of the radio browser is written in one go, so that it does not go through an empty list. |
 | `players/PlayRequestGate` | Every lookup of the link of a station gets a number; a lookup that was overtaken does not open its station any more. |
 | `players/exoplayer/StreamContentType` | The type of a stream whose address does not tell one. |
+| `players/exoplayer/PlaybackLoopDetector` | Notices a stream that the player cannot play: the player goes back to buffering again and again, because the bytes arrive but cannot be decoded. It only says that the stream has to be opened again; the attempt budget stays with the reconnect controller. |
 | `service/AutoFolderContent` | What a folder of the user shows in the car: the folders inside of it first, then the stations. |
 
 ## 3. The tests
@@ -47,14 +53,16 @@ broken network or in a car.
 | `radiobrowser/MirrorCircuitTest` | 9 |
 | `radiobrowser/RequestGateTest` | 6 |
 | `radiobrowser/DirectoryAccessTest` | 10 |
+| `radiobrowser/DirectoryListTest` | 2 |
 | `players/PlayRequestGateTest` | 5 |
 | `players/exoplayer/StreamContentTypeTest` | 4 |
+| `players/exoplayer/PlaybackLoopDetectorTest` | 6 |
 | `service/AutoFolderContentTest` | 7 |
 
 The whole suite of the app:
 
 ```
-classes=153 tests=1285 failures=0 errors=0 skipped=3
+classes=155 tests=1293 failures=0 errors=0 skipped=3
 ```
 
 The instrumented test of the car is
@@ -81,6 +89,8 @@ OK (5 tests)
 | the change of the station | one reader of the ring buffer before, during and after the change, none after the stop |
 | the tree of the car | 5 tests, OK; 41 favourites with their images, 51 nodes of folders and 2286 stations through the folders |
 | the data of the user | 2307 stations, 35 favourites, 2286 imported — the same before and after every run |
+| the list of the favourites | the file of the preferences held **exactly one key** on the 1st of November (the copy of the directory of the radio browser): the favourites, the history and every setting of the user were gone from it. The list was put back (41 stations of the walk of the 1st of November plus one of the Phase 4 session); on the 3rd of November the list holds 40 stations and the database 34 |
+| a station that carries a transport stream | the stream of the mock server of the checks loses **8 bytes in every packet** (the field of the clock of the program takes 8 bytes out of the packet, but the PES is cut into chunks of 184 instead of 176 bytes): the frames of the station arrive 401 bytes apart instead of 417 and cannot be decoded. **The cause is the server, not the player** — see §4.5 of the report |
 
 The numbers of the long sessions are in the workspace of the phases:
 `validation/phase5-reliability/sessions/`.

@@ -1043,15 +1043,17 @@ empty copy into a permanent loss. The rule is now in the plain class
 `StationSaveManager.replaceTheList()`, so that the copy of the directory
 survives the opening of the screen and an outage.
 
-**The playback.** Four defects were found: the ring buffer of the stream that
+**The playback.** Five defects were found: the ring buffer of the stream that
 was left was never closed, so its reader thread and its connection to the
 server stayed alive until the timeout of the read was over; the lookup of the
 link of a station that was left was never stopped and could open its station
-later; an address without an extension lost the type of the stream; and a
-loss of the audio focus for a moment threw the stream away, so the playback
-started again from the beginning. All four were corrected in place. **The
-engine of the playback (ExoPlayer and the ring buffer) was not rewritten**, and
-the retry budget of the reconnect controller was not touched.
+later; an address without an extension lost the type of the stream; a loss of
+the audio focus for a moment threw the stream away, so the playback started
+again from the beginning; and a stream whose bytes arrive but cannot be
+decoded made the player go back to buffering again and again, for ever. All
+five were corrected in place. **The engine of the playback (ExoPlayer and the
+ring buffer) was not rewritten**, and the retry budget of the reconnect
+controller was not touched.
 
 **The car of the user.** The check of the tree of the car on the phone found
 a defect: a folder that holds folders was an **empty page**, so the user
@@ -1062,20 +1064,60 @@ and 2286 stations** — the imported stations of the user.
 
 **The data of the user was at risk once, and it was put back.** The app was
 never uninstalled and never cleared, and the instrumented tests were run
-**without** the test orchestrator (which runs `pm clear`). But the key
-`favourites` was lost from the file of the preferences of the app on the
-2nd of November: the list of the favourites was empty, and the copy of it in
-the database was reduced to the one station that a check of the Phase 4
-session had marked. The list was put back from the walk through the tree of
-the car of the 1st of November (41 stations, with their addresses out of the
-database of the phone); the app says `Saved station count: 42` and the
-database holds 36 stations with the flag. Which check of the workspace lost
-the key cannot be said — the file of the preferences is written as a whole
-by four scripts of the workspace, and the loss is not pinned on one of them.
-The outage check of this phase now reads the file again before it writes it
-and checks after every write that the keys are still there.
+**without** the test orchestrator (which runs `pm clear`). But on the 1st of
+November the file of the preferences of the app held **exactly one key**: the
+copy of the directory of the radio browser. The list of the favourites, the
+list of the history and every setting of the user were gone from it. On the
+2nd of November the key `favourites` was in the file again, but it held a
+list of one station, and the copy of the list in the database was reduced to
+that one station as well — the database only holds a copy, and the app
+writes the flags of the database from the list.
 
-The suite of the app: **1287 cases in 154 classes, 0 failures, 3 skipped**.
+The way the file loses its keys is known: the app reads the file when it
+starts and writes the **whole** map of the settings back when a list
+changes, so a file that is read while it is empty leaves the app with an
+empty map, and the next write of the app persists only the key that it had
+set in the meantime. The scripts of the workspace that write the file as a
+whole did it with `cat SRC > FILE`, which truncates the file first and
+writes the 1.1 MB afterwards: if the app is started in that window, it reads
+the empty file. The scripts of this phase write the file atomically
+(`cat SRC > FILE.tmp && mv FILE.tmp FILE`) and check the keys after every
+write. **Which check did it cannot be said.**
+
+The list was put back from the walk through the tree of the car of the 1st of
+November (41 stations, with their addresses out of the database of the
+phone); the app says `Saved station count: 42` and the database holds 36
+stations with the flag. The repair put the copy of the directory of the
+radio browser back as well, which the defect of the paragraph above had
+emptied.
+
+**The underruns of a transport stream are the fault of the server, not of the
+player.** A station that carries a real MPEG-TS produced 224 underruns in
+57 s, 60 buffering events and 4 reconnects, and the cause was put on the
+player. The stream of the mock server of the checks, read over plain HTTP
+without the app in between, loses **8 bytes in every packet**: the field of
+the clock of the program takes 8 bytes out of the packet, but the PES is cut
+into chunks of 184 bytes instead of the 176 that the packet has. The frames
+of the station arrive **401 bytes apart instead of 417**, so a decoder cannot
+decode them and the player starves. The clock of the program is **behind**
+the wall clock (25,077 ms against 25,128 ms), so the hypothesis that the
+clock runs ahead of the bytes is disproved. The fix belongs to the server of
+the checks: the PES has to be cut into chunks of 176 bytes.
+
+**A stream that the player cannot play is noticed now.** While the transport
+stream of the checks was broken, the player went back to the buffering state
+**9 times a second** (245 times in 26 seconds) and the playback never came
+out of it: there was no error, the bytes did arrive, and the player was ready
+now and then, so it never waited long enough for the check of a player that
+waits for data to fire. The user heard gaps and no explanation, for ever.
+The new rule `players/exoplayer/PlaybackLoopDetector` counts the returns to
+the buffering state: when they are dense (20 inside 10 seconds), the stream
+cannot be played and it is opened again. The decision belongs to the
+reconnect controller, which owns the attempt budget and the backoff, so the
+loop cannot run for ever and the user learns that the station does not play.
+The rule is a plain class with six cases in a unit test.
+
+The suite of the app: **1293 cases in 155 classes, 0 failures, 3 skipped**.
 The instrumented test of the car: **5 tests, OK**.
 
 Report: [the results of the phase](validation/phase5-reliability/RESULTS.md).
