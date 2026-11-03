@@ -7,12 +7,20 @@ Read on the 3rd of November, 2026, at 06:41 local.
 The two runs of the session of the Xtream station were made by two scripts of the
 workspace at the same time - the script of the recording and the script of the
 reliability phase - and each of them stops the app with am force-stop before it
-opens a station. The exits show it: the app of the run of the recording was
-stopped from the shell at 06:04:30 (reason=10 USER REQUESTED, subreason=21 FORCE
-STOP, from a process of the shell), started again, and it resumed the station by
-itself at 06:05:04. The numbers of the file of that run therefore cover the last
-110 s of the four minutes. The run against the broken server was not disturbed:
-its numbers cover the whole four minutes.
+opens a station. The exits show it: the app of the run of the reliability phase
+(pid 31300) was stopped from the shell at 06:04:30 (reason=10 USER REQUESTED,
+subreason=21 FORCE STOP, from a process of the shell) by the start of the
+script of the recording phase, started again as pid 31628, and it resumed the
+station by itself at 06:05:04. The numbers of the file of that run therefore
+cover the last 110 s of the four minutes, because the script of the reliability
+phase stopped the playback at 06:06:54 - its own four minutes were over. The
+run against the broken server was not disturbed: its numbers cover the whole
+four minutes.
+
+The pids of the two files of the runs say the same thing: the file of the
+recording phase carries pid 31628 in all 13 of its readings, the file of the
+reliability phase carries pid 31300 in its first reading and pid 31628 in its
+last one. See section 4.10 of the report of the phase.
 
 Last Timestamp of Persistence Into Persistent Storage: 2026-11-03 06:34:30.488
           timestamp=2026-11-03 06:25:29.048 pid=1655 realUid=10507 packageUid=10507 definingUid=10507 user=0

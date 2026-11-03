@@ -1172,8 +1172,11 @@ with the two servers of the workspace under the control of this phase: the
 server in order on 8099 and the copy that cuts the PES into 184 bytes on
 8101. The same station, the same build, the same phone, the same four minutes —
 the run against the server in order covers the **last 110 s** of them, because
-the session was cut in two by the force-stop of the script of the other phase
-at 06:04:30 (the app resumed the station by itself at 06:05:04): **1**
+**each of the two scripts cut the other**: the script of this phase stopped the
+app from the shell at 06:04:30 (the app resumed the station by itself at
+06:05:04) and the script of the other phase stopped the playback at 06:06:54 —
+the pids of the two files and the exits of the system show it (§4.10 of the
+report of the phase): **1**
 rebuffering event and **0** underruns of the audio against the stream in order,
 **676** rebuffering events and **1,264** underruns against the stream with the
 eight bytes lost — and the bytes of the broken half are

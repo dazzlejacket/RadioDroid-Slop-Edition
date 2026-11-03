@@ -1319,16 +1319,46 @@ the wire: it **corrupts** them.
 
 Two things are not the same in the two halves, and both are in the files of
 the runs. The numbers of the first half cover the **last 110 s** of the four
-minutes, because the session was **cut in two**: the script of the reliability
-phase stopped the app from the shell at 06:04:30 — the system says
-`reason=10 (USER REQUESTED) subreason=21 (FORCE STOP)` "from pid 31611 and
-uid 2000" — and started it again, and the app resumed the station by itself at
-06:05:04 and played until the script of this phase stopped the playback at
-06:06:54. The first part was clean as well: 0 underruns, 1 buffering event of
-2,598 ms, 0 errors, 0 stalls, 1 reader. The numbers of the broken half cover
-the whole four minutes, because the player was in its loop the whole time. The
-exits of the app of both runs are in the evidence
+minutes, because **each of the two scripts cut the other**: every script of
+the workspace stops the app with `am force-stop` before it opens a station, and
+the two scripts ran at the same time on the same phone.
+
+The exits of the system say who did what, and the pids in the two files of the
+runs say it too:
+
+| the time | what the system says | whose run it was |
+|---|---|---|
+| 06:02:20.347 | the app (pid 30962) is stopped from the shell — `reason=10 (USER REQUESTED) subreason=21 (FORCE STOP)` "from pid 31274 and uid 2000" | the **start of the script of the reliability phase**; the app comes up again as pid 31300 and the station plays from 06:02:56 |
+| 06:04:30.464 | the app (pid 31300) is stopped from the shell — "from pid 31611 and uid 2000" | the **start of the script of this phase**; the app comes up again as pid 31628 and resumes the station by itself at 06:05:04 |
+| 06:06:54 | the script of the reliability phase stops the playback (its four minutes are over) | the playback of the session of this phase ends here, after **110 s** |
+| 06:11:15.305 | the app (pid 31628) is stopped from the shell — "from pid 32287 and uid 2000" | the start of the second half of the A/B of this phase, the broken stream |
+
+The files of the two runs say the same thing with their readings: the file of
+this phase (`sessions-xtream-again/whole/xtream-radio-1.json`) carries the pid
+**31628** in all 13 of its readings, so the run of this phase only ever saw
+the app that came up after the force-stop of 06:04:30 — **the force-stop of
+06:04:30 was the start of the script of this phase**. The file of the other
+phase (`validation/phase5-reliability/sessions/xtream-radio-1-my-build.json`)
+carries the pid **31300** in its first reading (20.4 s after the start of that
+run) and **31628** in its last one, so that run was already running before
+06:04:30 and went on after it.
+
+Both files carry the same numbers (duration 110,050 ms, first audio 2,875 ms,
+1 buffering event of 2,602 ms, 1,929,256 bytes), because both scripts read the
+log of the **same** playback: the one of 06:05:04 to 06:06:54.
+
+So the first part of the session of the other phase — 06:02:56 to 06:04:30,
+**97 s** — was clean as well: 0 underruns, 1 buffering event of 2,598 ms, 0
+errors, 0 stalls, 1 reader. The numbers of the broken half cover the whole
+four minutes, because the player was in its loop the whole time. The exits of
+the app of both runs are in the evidence
 (`sessions-xtream-again/exit-info.txt`).
+
+The first reading of this section named the script of the other phase as the
+one that stopped the app at 06:04:30 and the script of this phase as the one
+that stopped the playback at 06:06:54. The pids of the two files show that it
+is the other way round, and the report of the other phase carries the same
+correction.
 
 And the numbers of the broken half are not the numbers of the first
 measurement to
