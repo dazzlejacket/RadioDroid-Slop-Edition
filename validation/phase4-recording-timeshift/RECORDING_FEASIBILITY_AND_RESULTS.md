@@ -1996,6 +1996,38 @@ stream, and the thread of the spool would be the better place for it. That is
 a note for the merge and not a change of this phase: the storm is not its
 fault, and the repair of the storm belongs to the branch of the playback.
 
+### 4.13.1 Which counter carries the difference between the two builds, and which does not
+
+Three counters come out of every run of a broken stream, and they do not say
+the same thing about the two families of builds:
+
+| the counter | the base 0209ef73 | this phase 97f1d263 | the reliability phase 0051cee9 | the merge 558fe66d |
+|---|---|---|---|---|
+| the rebuffering events | 654 | 658, 663, 663, 669, 676 | 88, 102, 111 | 99 |
+| the underruns of the audio | 1,216 | 1,214, 1,223, 1,237, 1,264, 1,292 | 955, 1,042, 1,045 | 1,145 |
+| the wall clock rendered | 43 % | 41 %, 42 %, 42 %, 43 %, 44 % | 48 %, 50 %, 50 % | 50 % |
+
+**The difference between the two families is the count of the events and the
+share of the wall clock — and it is not the underruns.** The underruns of the
+audio lie in one band for every build, 955 to 1,292, and the two families are
+about a fifth apart in that number (1,264 against 1,042, 1,237 against 955)
+while they are six to eight times apart in the count of the events. **The rule
+of the loop does not make the broken stream whole**: the decoder runs dry about
+as often with the one build as with the other. What the rule changes is **how
+often the player has to wait** and **how much of the wall clock the audio
+fills**.
+
+The merge softens the storm in that measure and no further: **99** events and
+**50 %** against the 654 and the 43 % of the base, with **1,145** underruns —
+inside the band of the base (1,216). The one who decides about the merge
+should read the number of the events and the share of the wall clock, and not
+the number of the underruns.
+
+The files of the numbers: `base-build-check-2026-11-03/sessions/base-build.json`
+(the base), `storm-2026-11-03/`, `clean-ab-2026-11-03/` and
+`clean-ab-2-2026-11-03/` (this phase), `phase5-reliability/sessions/` (the
+other phase) and `merged-storm-check-2026-11-03/` (the merge).
+
 ### 4.14 The third point: the base on the phone
 
 The storm of the broken stream follows the build — 663 rebuffering events
@@ -2591,6 +2623,15 @@ on top of the recording code without an obstacle: the build of the merge
 gives **99** events, **5** reconnects, 32 times the rule and **50 %** of the
 wall clock rendered (§4.20), and the recording side of it works as well
 (the clip of the time shift, the head after a reconnect, §4.19).
+
+**And the counter that carries this difference is the count of the events and
+the share of the wall clock, not the underruns of the audio.** The table above
+shows it: 1,214 and 1,223 underruns on one side, 1,042 and 1,045 on the other
+— about a fifth apart — while the events are six to eight times apart and the
+wall clock 41 % against 50 %. The rule of the loop does **not** make the
+broken stream whole; the decoder runs dry about as often with the one build as
+with the other. What it changes is how often the player has to wait and how
+much of the wall clock the audio fills (§4.13.1).
 
 **The storm is not a pile of leftover streams.** The file of the storm of
 this phase

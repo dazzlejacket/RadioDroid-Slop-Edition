@@ -1412,6 +1412,18 @@ behaviour of the base, and the branch of the reliability repairs it
 the evidence: §4.13 of the report of the phase and
 `validation/phase4-recording-timeshift/storm-2026-11-03/`.
 
+**And the counter that carries the difference is named: the count of the
+rebuffering events and the share of the wall clock, and not the underruns of
+the audio.** The underruns lie in one band for every build — 955 (the build of
+the reliability phase) to 1,292 (the build of this phase) — and the two
+families are about a fifth apart in that number (1,264 against 1,042, 1,237
+against 955) while they are six to eight times apart in the count of the
+events. **The rule of the loop does not make the broken stream whole**: the
+decoder runs dry about as often with the one build as with the other. What it
+changes is how often the player has to wait and how much of the wall clock the
+audio fills. The build of the merge stands in the same band: 99 events, 50 %
+rendered and 1,145 underruns. §4.13.1 of the report of the phase.
+
 **Which server answered which run of the phone** — §4.10.1 of the report of the
 phase is new, and the evidence is
 `validation/phase4-recording-timeshift/server-log-2026-11-03/`. The good half
