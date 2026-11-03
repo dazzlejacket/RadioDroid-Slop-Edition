@@ -865,11 +865,24 @@ The rule that comes out of it:
 > looked at before they are used, and a copy that is not in UTF-8 is never
 > written back to the phone.
 
-Every script of the workspace that reads or writes the file of the preferences
-does it that way already (`adb exec-out … cat …` into `open(…, "wb")`), so a
-copy of the wrong encoding cannot reach the phone. The new
-`scripts/pull-prefs.py` prints the size, the first bytes and the encoding of
-every copy it takes, so that a copy of the wrong encoding is seen at once.
+**And this rule was not held everywhere: the readers of the file read it
+through the shell of adb.** The scripts that pulled the file held it, but the
+scripts that *wrote* it did not: `adb shell run-as … cat` gives the output of
+a pty, and that pty adds a byte to every line of the file. A file that is
+read that way and written back holds one byte too many on every line, so
+every write of a script of the workspace made the file of the user bigger and
+turned it into a file that the app has not written. The same file, read the
+two ways on the device: **1,146,542 bytes against 1,146,555**, 13 bytes too
+many — one for every line of the file. (`adb push` is byte-exact: a file of
+14 bytes with three lines came on the device with 14 bytes and no CR.)
+
+The file is read with `adb exec-out` everywhere now, the pull reads it the
+same way, and the file of the user was put back into the form that the app
+writes: **1,146,516 bytes, sha256 `2166ada2…`, 13 lines that end with LF**,
+the ten keys of the user in it (the favourites with 40 stations, the copy of
+the directory with 1,000 and the history with 14) and the database at (2309,
+34, 2286). The writer of the workspace is byte-exact: the same size and the
+same hash before and after a write. §4.18 holds the work.
 
 ### 2.19 The screen of the stations emptied the copy of the radio browser
 
@@ -1928,6 +1941,69 @@ The witnesses are the logs of the two servers again: `good-server-log.txt`
 (10:06:10 – 10:10:24) and `broken-copy-log.txt` (10:10:34 – 10:15:09).
 
 The evidence is in `clean-ab-2-2026-11-03/`.
+
+### 4.18 One writer for the file of the preferences
+
+The reliability phase left this work to this phase, because the scripts of the
+workspace belong to it: the folder of the scripts held several writers of the
+file of the preferences of the app, and the rules of that file were in each
+of them.
+
+The list of the writers is **five**, and one of the scripts that were named
+is not one of them:
+
+| the script | what it writes |
+|---|---|
+| `set-timeshift.py` | the setting of the time shift |
+| `set-favourite-url.py` | the address of a station |
+| `set-station-everywhere.py` | the address of a station |
+| `radio-browser-outage.py` | the dead proxy |
+| `restore-favourites.py` | the list of the favourites |
+| ~~`set-station-url.py`~~ | **the database and nothing else** |
+
+All five now go through `scripts/prefs_file.py`, which is the one place that
+holds the rules: the atomic write (the file is written beside the file of the
+app and moved over it), the copy that is put back when a key is lost, the
+check of the keys before and after the write, and **the reading of the file
+after the app was stopped** — two of the five did not do that, so a write of
+theirs could carry an older state of the file over what the app had written
+in the meantime. The two copies of the rule for the proxy are gone as well:
+there is one now.
+
+The work found the defect of §2.18 — the pty of the shell of adb — and the
+file was repaired. The proof on the device, with the write of the setting of
+the user (5 minutes, so the content of the file does not change):
+
+```
+before   1146516 bytes, sha256 2166ada2..., UTF-8, 10 keys,
+         40 favourites, 1000 stations of the directory, 14 of the history
+the write  "the file holds 10 keys before the write"
+           "the setting is now: 5"
+           "the file holds 10 keys after the write"
+after    1146516 bytes, sha256 2166ada2..., UTF-8, 10 keys,
+         40 favourites, 1000 stations of the directory, 14 of the history
+```
+
+**The file is the same to the byte before and after the write**, and the data
+of the user is the same as it was: (2309, 34, 2286) in the database. The
+self-tests: `prefs_file.py --test` (13 rules) and `set-timeshift.py --test`
+(7 rules).
+
+**And the check caused a collision, and it is my fault.** The check stops the
+app, because the app must not write the preferences while they are changed.
+The stop at 10:43:53 (the clock of the phone) hit the app of the reliability
+phase — its build (0051cee9) was on the phone and the app was running (pid
+30940); the app was started again right afterwards (pid 31066). The cause is
+mine: the copy of the broken server had come up at 10:40:09 and the tunnel
+of the phone pointed at it, and that was a turn of the other phase. I took
+the phone without looking at the ports and the tunnel first. The
+announcement of my turn was in the queue of the session of the other phase
+and was not read in time, but the rule is more than the announcement: the
+state of the phone has to be looked at before it is taken. The log of the
+broken copy holds no request of the phone, so the stream had not begun when
+the app was stopped, and the tunnel was left as the other phase had it.
+
+The evidence is in `prefs-one-writer-2026-11-03/`.
 
 ---
 

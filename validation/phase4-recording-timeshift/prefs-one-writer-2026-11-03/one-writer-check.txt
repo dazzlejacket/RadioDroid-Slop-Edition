@@ -1,0 +1,52 @@
+10:42:53  the check of the one writer of the file of the preferences begins
+10:42:53  --- the file before the write ---
+bytes: 1146516
+sha256: 2166ada2a09030116b525110a49fe9772eea82924e2f382ee89d41c1c520891a
+head: 3C 3F 78 6D 6C 20 76 65
+encoding: UTF-8
+keys: 10
+  widget_current_station_name
+  default
+  widget_has_station
+  favourites
+  last_selectedMenuItem
+  widget_is_playing
+  record_num
+  history
+  settings_timeshift_minutes
+  widget_current_station_uuid
+favourites: 40 stations
+default: 1000 stations
+history: 14 stations
+10:42:53  --- the write: the setting of the user is 5, the file gets the same content ---
+the file holds 10 keys before the write
+the setting is now: 5
+a copy of the file is in C:\Users\grego\AppData\Local\Temp\radiodroid-preferences\preferences-before-set-timeshift.xml
+the setting is now: 5
+the file holds 10 keys after the write
+10:42:58  --- the file after the write ---
+bytes: 1146516
+sha256: 2166ada2a09030116b525110a49fe9772eea82924e2f382ee89d41c1c520891a
+head: 3C 3F 78 6D 6C 20 76 65
+encoding: UTF-8
+keys: 10
+  widget_current_station_name
+  default
+  widget_has_station
+  favourites
+  last_selectedMenuItem
+  widget_is_playing
+  record_num
+  history
+  settings_timeshift_minutes
+  widget_current_station_uuid
+favourites: 40 stations
+default: 1000 stations
+history: 14 stations
+10:42:58  --- the data of the user ---
+=== SELECT (SELECT COUNT(*) FROM stations) AS stations, (SELECT COUNT(*) FROM stations WHERE favourite=1) AS favourites, (SELECT COUNT(*) FROM stations WHERE imported=1) AS imported ===
+    (2309, 34, 2286)
+10:42:59  --- the app and the tunnel ---
+10:42:59  the app runs: 
+10:42:59  the tunnel: UsbFfs tcp:8099 tcp:8101
+10:42:59  the check is over

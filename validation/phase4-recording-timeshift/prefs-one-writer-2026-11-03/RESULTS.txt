@@ -1,0 +1,115 @@
+One writer for the file of the preferences, and the bytes that the shell added
+3rd of November 2026 - the phase of the recording
+
+THE WORK
+    The reliability phase left one piece of work to the phase of the
+    recording, because the scripts of the workspace belong to it: the folder
+    of the scripts held several writers of the file of the preferences of the
+    app, and the rules of that file were in each of them.
+
+    The list of the writers was five, and one of the scripts that the other
+    phase had named is not one of them:
+
+        set-timeshift.py           writes the setting of the time shift
+        set-favourite-url.py       writes the address of a station
+        set-station-everywhere.py  writes the address of a station
+        radio-browser-outage.py    writes the dead proxy
+        restore-favourites.py      writes the list of the favourites back
+        set-station-url.py         writes the DATABASE and nothing else
+
+    All five now go through scripts/prefs_file.py, which is the one place
+    that holds the rules: the atomic write (the file is written beside the
+    file of the app and moved over it), the copy that is put back when a key
+    is lost, the check of the keys before and after the write, and the
+    reading of the file AFTER the app was stopped.
+
+    The two copies of the rule for the proxy are gone as well: there is one
+    now, in prefs_file.py.
+
+THE BUG THAT THE WORK FOUND
+    Two of the five read the file with `adb shell run-as ... cat`. The shell
+    of adb gives the output of a pty, and that pty adds a byte to every line
+    of the file. A file that is read that way and written back holds one
+    byte too many on every line - so every write of a script of the
+    workspace made the file of the user a little bigger and changed it, and
+    it was not the file that the app had written.
+
+    The proof, on the device, on the same file, read the two ways:
+
+        the file as the bytes are (exec-out)   1146542 bytes, 26 CR, 13 LF
+        the same file through the shell of adb 1146555 bytes, 39 CR, 13 LF
+        the difference                          13 bytes - one for every line
+
+    `adb push` is not the culprit: a file of 14 bytes with three lines that
+    end with LF came on the device with 14 bytes and no CR.
+
+    The pull of the file (scripts/pull-prefs.py) read it through the shell
+    as well, so every size that the pulls reported was 13 bytes too big.
+
+THE REPAIR
+    scripts/prefs_file.py reads the file with `adb exec-out` now, and the
+    pull reads it the same way. The file of the user was put back into the
+    form that the app writes (the lines end with LF and not with CR LF) with
+    scripts/prefs-file-restore.py:
+
+        the file as the bytes are: 1146542 bytes, 13 lines that end with CR LF
+        the same file through the shell of adb: 1146555 bytes - 13 bytes too many
+        a copy of the file is in C:\Users\grego\AppData\Local\Temp\radiodroid-preferences\preferences-before-the-restore.xml
+        the file holds CR at the end of its lines - the form that the app writes is LF
+        the file is in the form of the app again
+        the file before the write: 1146516 bytes, sha256 2166ada2a09030116b525110a49fe9772eea82924e2f382ee89d41c1c520891a
+        the file after the write:  1146516 bytes, sha256 2166ada2a09030116b525110a49fe9772eea82924e2f382ee89d41c1c520891a
+        the file is the same to the byte before and after the write
+
+THE CHECK ON THE DEVICE
+        powershell -NoProfile -ExecutionPolicy Bypass -File run-one-writer-check.ps1
+
+    The setting of the user is 5 minutes; the write puts the same content
+    into the file.
+
+        before   1146516 bytes, sha256 2166ada2..., UTF-8, 10 keys,
+                 40 favourites, 1000 stations of the directory, 14 of the history
+        the write  "the file holds 10 keys before the write"
+                   "the setting is now: 5"
+                   "the file holds 10 keys after the write"
+        after    1146516 bytes, sha256 2166ada2..., UTF-8, 10 keys,
+                 40 favourites, 1000 stations of the directory, 14 of the history
+
+    **The file is the same to the byte before and after the write**, and the
+    data of the user is the same as it was: (2309, 34, 2286) in the
+    database, the ten keys in the file.
+
+THE SELF-TESTS
+        python scripts\prefs_file.py --test        all 13 rules of the file hold
+        python scripts\set-timeshift.py --test     all 7 rules of the setting hold
+
+THE COLLISION THAT THE CHECK CAUSED - AND IT IS MY FAULT
+    The check stops the app, because the app must not write the preferences
+    while they are changed. The stop at 10:43:53 (the clock of the phone) hit
+    the app of the **reliability phase**: the package on the phone was its
+    build (0051cee9, 17,532,948 bytes) and the app was running (pid 30940).
+    The app was started again right afterwards (pid 31066).
+
+    The cause is mine: the copy of the broken server came up at 10:40:09 and
+    the tunnel of the phone pointed at it (8099 -> 8101) - that was a turn of
+    the other phase, and I took the phone without looking at the ports and
+    the tunnel first. The announcement of my turn was in the queue of the
+    session of the other phase and was not read in time, but the rule is
+    more than the announcement: the state of the phone has to be looked at
+    before it is taken.
+
+    The log of the broken copy holds no request of the phone, so the stream
+    had not begun when the app was stopped. The tunnel was left as the other
+    phase had it (8099 -> 8101) and was not touched.
+
+THE FILES
+    scripts/prefs_file.py             the one place: read, write, copy, check
+    scripts/prefs-file-restore.py     puts the file back into the form of the app
+    scripts/set-timeshift.py          the setting of the time shift
+    scripts/set-favourite-url.py      the address of a station
+    scripts/set-station-everywhere.py the address of a station, in both places
+    scripts/radio-browser-outage.py   the dead proxy
+    scripts/restore-favourites.py     the list of the favourites
+    scripts/pull-prefs.py             the pull of the file (exec-out now)
+    run-one-writer-check.ps1          the check of the device
+    one-writer-check.txt              the log of the check

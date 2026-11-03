@@ -1319,3 +1319,16 @@ and 0 jumps. The rule of the turns of the phone is now **rule 20 of
 `AGENTS.md`**. Evidence:
 [the second A/B](../validation/phase4-recording/clean-ab-2-2026-11-03/RESULTS.txt),
 §4.17 of the report of the phase.
+
+**One writer for the file of the preferences.** The scripts of the workspace
+held five writers of that file and the rules of the file were in each of
+them; all five now go through `scripts/prefs_file.py`, which holds the atomic
+write, the copy that is put back when a key is lost, the check of the keys and
+the reading of the file after the app was stopped. The work found a defect:
+the writers read the file through the shell of adb, whose pty adds a byte to
+every line, so every write of a script made the file of the user bigger and
+changed it. The file is read as bytes everywhere now and was put back into
+the form that the app writes (1,146,516 bytes, sha256 `2166ada2…`); the
+writer is byte-exact. Evidence:
+[the one writer](../validation/phase4-recording/prefs-one-writer-2026-11-03/RESULTS.txt),
+§4.18 of the report of the phase.
