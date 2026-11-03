@@ -1155,6 +1155,21 @@ closed on the wire. After the stop of the playback there is no thread of the
 ring buffer at all. The player was not at fault, and nothing had to be
 changed in it — the measurement was.
 
+**The threads are not the connections.** In the build of the session of the
+recording a station whose link is looked up first leaves a thread of that
+lookup behind, so its counter of the readers reads 2 for the whole session,
+although the server of the station saw one connection and the log of the app
+has one "The stream is opened": there was never a second stream. The
+connections are what count, and the proxy of the phase counted them.
+
+**The same build on both sides of the broken transport stream.** The session of
+the recording played the station "Xtream Radio 1" twice with the same build,
+on the same phone, for the same four minutes: against the broken server **655**
+rebuffering events and **34** jumps of the position (the longest 6,418 ms),
+against the repaired server **1** event and **0** jumps, 0 errors, 0
+reconnects. The bytes of the two sessions are the same (4,213,456 and
+4,215,712): the broken stream lost no byte on the wire, it **corrupted** them.
+
 **The rule was checked a third time with the build that is on the phone now**
 (`f649c77e`), against the broken server of the session of the recording: the
 rule fired **14 times, and every time because the output ran dry** — the
