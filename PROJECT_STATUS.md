@@ -1659,7 +1659,10 @@ record.** Three things, and what this phase checked of each of them.
   reconnects, 0 jumps, 0 underruns, one reader through the whole run and **98.3 %**
   rendered — **the same number of bytes to the byte** as the run of the 1st of
   November with the branch of this phase. **The merge changes nothing on a station
-  that carries no metadata blocks.** The package of the tree that the merge writes
+  that carries no metadata blocks.** The witness of the server that is in order stands beside the run of
+  12:32: **one** connection on the path of the station, 12:32:47 to 12:36:47, 240 s, 184 answers - the app
+  did not open the stream a second time in the four minutes (§4.9 of the report).
+  The package of the tree that the merge writes
   was installed over the deliverable of this phase for the window (nothing
   uninstalled, nothing cleared) and the deliverable was put back at the end: the
   app is stopped, the tunnel is at **8099 → 8099**, **8099** is the pid **45660**,
