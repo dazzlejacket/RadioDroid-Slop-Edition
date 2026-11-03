@@ -1526,3 +1526,33 @@ emptied, and the merge has both halves in that order (§2.7 of the report).
 
 Report: [the results of the phase](validation/phase5-reliability/RESULTS.md).
 Evidence: [the report of the phase](../validation/phase5-reliability/RADIO_RELIABILITY_RESULTS.md).
+
+**What came from the session of the recording after this phase wrote its
+record.** Three things, and what this phase checked of each of them.
+
+* **The size of the change of the player.** Between the base (`0209ef73`) and
+  the tip of this branch (`639b17ea`) the player is **seven** files under
+  `players/exoplayer/` and two more under `players/` — nine files, **+634**
+  lines and **-15** — and with `service/PlayerService.java` ten files on the
+  path of the playback (+651 / -17). The whole branch is **22** files of Java
+  and **+1,776** lines.
+  `git -C radiodroid-modern diff --numstat 0209ef73 639b17ea -- app/src/main/java`
+  is the command. §2.2 of the report.
+* **The price of the spool of the time shift.** With the spool on: **663**
+  events and **24,286 ms** of buffering; with it off: **669** events and
+  **21,143 ms**. The events move by **six**, inside the spread of the family
+  of that build (654 to 677 events in six runs) — so the spool is not the
+  cause of the storm. **It is a note for the merge**, and the owner of the
+  merge should have it. §4.9 of the report.
+* **One writer for the file of the preferences.** The session of the recording
+  put every writer of the file behind one script (`scripts/prefs_file.py`,
+  the commit `779d094` of the workspace): the read is byte-exact (`exec-out`)
+  and the pull reads it the same way. **The list was checked against the
+  scripts of the workspace and it is right, with two additions**:
+  `check-directory-kept.py` and `prefs-file-restore.py` write the file as
+  well, so the count is **seven** and not five; `set-station-url.py` writes
+  the database and nothing else. §7.2 and §7.7 of the report.
+* **The run of 08:31 and the run of 08:35:52 are one run** — the file
+  `sessions/xtream-radio-1-broken-fixed-build.json`, **102** events, **1,042**
+  underruns, **5** reconnects and **50 %** rendered. Both sides name it that
+  way now.
