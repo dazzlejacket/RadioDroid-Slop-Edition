@@ -1427,12 +1427,33 @@ and is not a sample of four minutes). The data of the user was the same
 before and after: 2,309 stations, 34 favourites, 2,286 imported, 323 rows of
 the history and the ten keys of the file of the preferences.
 
-The check found a defect of the tool of the workspace as well: the drawer of
-the app has two layouts, and the tool looked for the entries of the drawer by
-the id of one of them only, so the drawer was "open" and "not open" at the
-same time and the scripts that open a list of the app failed. `scripts/ui.py`
-knows both layouts now; the scripts that look for the rows of the drawer by
-hand still know the old id only.
+The check found a defect of the tool of the workspace as well, and the reading
+of this phase about it was wrong: the drawer of the app does not have two
+layouts. **The five ids `nav_item_stations`, `nav_item_starred`,
+`nav_item_history`, `nav_item_alarm` and `nav_item_settings` are the
+navigation bar at the bottom of the app** — they lie at y=2200 of 2400 in
+every state of the app, they never move, and they are in the dump with the
+drawer closed and with it open; the rows of the drawer carry the id
+`design_menu_item_text` (eleven rows, from "Stations" to "Settings") and they
+are in the dump **only while the drawer is open**. The measurement of the
+session of the recording on the phone says it, with the log of
+`scripts/drawer-check.py` and two pictures
+(`validation/phase4-recording/drawer-tool-check-2026-11-03/`, the claim 33 of
+the results of that phase); the truth was in the workspace all along, in the
+usability work of Phase 3. **The tool of this phase therefore said "the
+drawer is open" in every state of the app**, and the scripts that open a list
+of the app found the navigation bar at the bottom instead: it holds five of
+the names of the drawer ("Stations", "Favorites", "History", "Alarm",
+"Settings") and not the other six ("Add station", "Import", "Imported
+Stations", "Near me", "Folders", "Search"), which is why the checks of this
+phase worked for the history and would have failed for the search. The tool
+tells the two apart now (`is_drawer_entry()`, `is_bottom_bar_item()`,
+`is_app_chrome()`, `drawer_entries()`, `drawer_rows()`, `find_drawer_item()`,
+`wake_screen()`), and the seven scripts ask the tool instead of knowing the
+ids themselves. **No measurement of this phase depends on the way the list was
+opened** — the reader check of §2.7 and the sessions of §4 are the same
+whatever the way in. A tap on a screen that is asleep does nothing either:
+the screen of this phone sleeps after 30 seconds, and the tool wakes it now.
 
 **The rule of the base for the metadata of an icy stream loses the bytes of the audio, and this phase has checked it in the code and in a program of its own** (§4.9 of the report). The rule of the base skips the bytes of a metadata block with `canSkip` without lowering the count of the bytes that are still to be skipped, so a read of the connection that ends inside a metadata block costs the stream the bytes of the audio: in **216 of 300** cuts of the same stream the rule of the base loses bytes, and the rule of the stripper of the phase of the recording loses none. The rule of the base is in this branch as well, and the package that this phase delivers has it; the merge is what brings the fix. **The question is closed from both sides**: the phase of the recording answered it in its own phase with its own test (`IcyFrameStripperTest`) and its own measurement (§4.9 of its report) - the bytes of the nine stations of this phase are the same to the byte on four of them, **+9.6 %** on Classic Rewind and **+4.3 %** on SiriusXM Hits 1, the two streams that carry metadata blocks. **The storm on the broken transport stream is a different question**: a transport stream carries no icy metadata, so the stripper cannot be the cause of it, and the four lines that belong to it are the four of this phase (§8.11).
 
