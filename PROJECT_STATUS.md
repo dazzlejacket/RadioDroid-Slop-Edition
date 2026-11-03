@@ -1106,18 +1106,32 @@ the checks: the PES has to be cut into chunks of 176 bytes.
 
 **A stream that the player cannot play is noticed now.** While the transport
 stream of the checks was broken, the player went back to the buffering state
-**9 times a second** (245 times in 26 seconds) and the playback never came
-out of it: there was no error, the bytes did arrive, and the player was ready
-now and then, so it never waited long enough for the check of a player that
-waits for data to fire. The user heard gaps and no explanation, for ever.
-The new rule `players/exoplayer/PlaybackLoopDetector` counts the returns to
-the buffering state: when they are dense (20 inside 10 seconds), the stream
-cannot be played and it is opened again. The decision belongs to the
-reconnect controller, which owns the attempt budget and the backoff, so the
+again and again and the output ran dry again and again, and the playback never
+came out of it: there was no error, the bytes did arrive, and the player was
+ready now and then, so it never waited long enough for the check of a player
+that waits for data to fire. The user heard gaps and no explanation, for ever.
+The new rule `players/exoplayer/PlaybackLoopDetector` counts two signs of such
+a stream: the returns to the buffering state and the times the audio output
+ran dry. When they are dense (8 returns or 30 underruns inside 30 seconds),
+the stream cannot be played and it is opened again. The decision belongs to
+the reconnect controller, which owns the attempt budget and the backoff, so the
 loop cannot run for ever and the user learns that the station does not play.
-The rule is a plain class with seven cases in a unit test.
+The rule is a plain class with ten cases in a unit test, two of them with the
+numbers that the phone measured.
 
-The suite of the app: **1294 cases in 155 classes, 0 failures, 3 skipped**.
+**The rule was checked on the phone, and the phone found a defect in it.** The
+first limit of the rule (20 returns inside 10 seconds) came from one run of
+the broken stream, in which the player went back to buffering 9.2 times a
+second. The rate of the same stream is not a constant: in another run it was
+0.61 times a second, so the rule stayed silent while the radio was silent.
+The limits come now from the lowest rate that was ever measured, and the
+times that the output ran dry became a second sign, because the two signs do
+not always come together. With the corrected rule the phone opens the broken
+stream again four times, the delays grow from 1,000 ms over 2,000 ms and
+4,000 ms to 8,000 ms, and then the app tells the user that it will try again
+later. The run was made twice with the same result.
+
+The suite of the app: **1298 cases in 155 classes, 0 failures, 3 skipped**.
 The instrumented test of the car: **5 tests, OK**.
 
 Report: [the results of the phase](validation/phase5-reliability/RESULTS.md).
