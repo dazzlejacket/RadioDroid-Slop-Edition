@@ -1032,6 +1032,17 @@ the last time when the directory cannot be reached. The rules live in the
 plain classes `radiobrowser/MirrorCircuit`, `radiobrowser/RequestGate` and
 `radiobrowser/DirectoryAccess`.
 
+**A second defect of the radio browser, found by the pass over the earlier
+phases.** The screen of the stations emptied the copy of the directory that
+the app keeps under the key `default`: it called `clear()`, which writes the
+list that is there, and then `addAll()`, which writes nothing. The copy of
+the 661 kB directory was measured empty (`[]`) for 27 minutes while the
+mirror was reachable, and a restart of the app in that window turns the
+empty copy into a permanent loss. The rule is now in the plain class
+`radiobrowser/DirectoryList`, and the new list is written in one go with
+`StationSaveManager.replaceTheList()`, so that the copy of the directory
+survives the opening of the screen and an outage.
+
 **The playback.** Four defects were found: the ring buffer of the stream that
 was left was never closed, so its reader thread and its connection to the
 server stayed alive until the timeout of the read was over; the lookup of the
@@ -1049,13 +1060,22 @@ The rule of what a folder shows now lives in the plain class
 `service/AutoFolderContent`. The walk through the folders finds **51 nodes
 and 2286 stations** — the imported stations of the user.
 
-**The data of the user was never at risk.** The app was never uninstalled and
-never cleared, the instrumented tests were run **without** the test
-orchestrator (which runs `pm clear`), and the numbers of the database were
-the same before and after every run: 2307 stations, 35 favourites, 2286
-imported.
+**The data of the user was at risk once, and it was put back.** The app was
+never uninstalled and never cleared, and the instrumented tests were run
+**without** the test orchestrator (which runs `pm clear`). But the key
+`favourites` was lost from the file of the preferences of the app on the
+2nd of November: the list of the favourites was empty, and the copy of it in
+the database was reduced to the one station that a check of the Phase 4
+session had marked. The list was put back from the walk through the tree of
+the car of the 1st of November (41 stations, with their addresses out of the
+database of the phone); the app says `Saved station count: 42` and the
+database holds 36 stations with the flag. Which check of the workspace lost
+the key cannot be said — the file of the preferences is written as a whole
+by four scripts of the workspace, and the loss is not pinned on one of them.
+The outage check of this phase now reads the file again before it writes it
+and checks after every write that the keys are still there.
 
-The suite of the app: **1285 cases in 153 classes, 0 failures, 3 skipped**.
+The suite of the app: **1287 cases in 154 classes, 0 failures, 3 skipped**.
 The instrumented test of the car: **5 tests, OK**.
 
 Report: [the results of the phase](validation/phase5-reliability/RESULTS.md).
