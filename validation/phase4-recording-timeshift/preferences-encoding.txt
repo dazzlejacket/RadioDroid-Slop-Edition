@@ -22,8 +22,12 @@ Result:
     1147126 2026-11-03 01:35:22.832001432 -0500
     3C 3F 78 6D 6C 20 76 65 72 73 69 6F 6E 3D 27 31   ("<?xml version='1")
 
-The file is in UTF-8. The time of the last write is the write of the app
-itself at 01:35:22, and it did not change afterwards.
+The file is in UTF-8. The write of 01:35:22 is the write of the app itself.
+The app writes the file again from time to time - at 03:55:00, when the
+build of the reliability phase was started, and at 06:23, when the build of
+this phase was stopped - so the time of the last write and the hash of the
+file move. Section 5 holds the state of the file on the 3rd of November, in
+the evening.
 
 2. The same file, pulled as bytes
 ---------------------------------
@@ -47,8 +51,12 @@ Result:
     read as UTF-16 -> 1146794 characters
     sha256 of that text: c6accb3c2ec009ac69e82d0ca66f7c49ff5d8de2237a68fae742c361355d5c0f
 
-The hash of the text of the copy is the hash of the file of the phone: the two
-hold the same text. The copy is the file of the phone in UTF-16.
+The hash of the text of the copy is the hash of the file of the phone **as
+it was at 01:35**: the two hold the same text. The copy is the file of the
+phone in UTF-16. The file of the phone has been written again since
+(section 5), so its hash is not the same any more - the comparison is with
+the file of that time, and it is the proof that the copy was pulled from the
+file of the phone and that the file is UTF-8.
 
 4. The cause
 ------------
@@ -62,6 +70,30 @@ Result:
 The redirection of the shell of Windows writes what it redirects as UTF-16LE
 with a byte order mark. A pull of the same file in that way has the same size
 and the same first bytes as the copy of section 3.
+
+5. The file on the 3rd of November, in the evening
+--------------------------------------------------
+Command:
+    python scripts\pull-prefs.py
+    adb shell "run-as net.programmierecke.radiodroid2 ls -l shared_prefs/net.programmierecke.radiodroid2_preferences.xml"
+
+Result:
+    bytes: 1146533
+    sha256: e6614b32b16ccca7a96e8a123c9e7dc3cb84422fe0e0582f71083d0d54cacd14
+    head: 3C 3F 78 6D 6C 20 76 65
+    encoding: UTF-8
+    keys: 10
+    favourites: 40 stations
+    default: 1000 stations
+    history: 14 stations
+
+    -rw-rw---- 1 u0_a507 u0_a507 1146520 2026-11-03 06:23 shared_prefs/net.programmierecke.radiodroid2_preferences.xml
+
+The file is still UTF-8 and the keys of the user are still in it: the app
+wrote the file again, it did not lose anything. The hash of the file is not
+the hash of section 2 any more, because the app rewrote it - that is the
+normal life of the file of the preferences, and it is the reason why the
+comparison of section 3 is made with the file of 01:35.
 
 Answer
 ------

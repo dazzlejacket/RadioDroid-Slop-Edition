@@ -832,15 +832,21 @@ text:
 | the copy of the pull | 2,293,590 B | `FF FE 3C 00 3F 00 78 00` | UTF-16LE |
 
 The hash of the text of the copy, read as UTF-16, is the same as the hash of
-the file of the phone:
+the file of the phone **as it was at 01:35**:
 
 ```
 c6accb3c2ec009ac69e82d0ca66f7c49ff5d8de2237a68fae742c361355d5c0f
 ```
 
-The time of the last write of the file on the phone is `01:35:22` — the write
-of the app itself — and it did not change afterwards, so the file was already in
-UTF-8 when the copy was pulled at 01:41.
+The write of `01:35:22` is the write of the app itself. The app writes the
+file again from time to time — at 03:55:00, when the build of the
+reliability phase was started, and at 06:23, when the build of this phase
+was stopped — so the hash of the file moves, and the comparison above is
+with the file of that time. The file was already in UTF-8 when the copy
+was pulled at 01:41; it is still in UTF-8 (1,146,533 bytes, head
+`3C 3F 78 6D 6C 20 76 65`, sha256 `e6614b32…acd14`), and the keys of the
+user are still in it: 10 keys, the list of the favourites with 40 stations,
+the copy of the directory with 1,000 and the history with 14.
 
 The cause is the shell of Windows. A pull that is written with a redirection is
 written as **UTF-16LE with a byte order mark**, because that is what the
@@ -1698,7 +1704,10 @@ The result of the run: the file holds 1,147,139 bytes, begins with
 `3C 3F 78 6D 6C 20 76 65`, is in UTF-8, has the hash
 `c6accb3c…d5c0f`, and holds 10 keys — the list of the favourites with 40
 stations, the copy of the directory of the radio browser with 1,000, the
-history with 14, and the setting of the buffer of the time shift.
+history with 14, and the setting of the buffer of the time shift. The hash
+is the hash of the file of that moment: the app writes the file again from
+time to time, and the file of the 3rd of November, in the evening, is still
+UTF-8 with the same ten keys (1,146,533 bytes, sha256 `e6614b32…acd14`).
 
 The copy of the same file that is made by the redirection of the shell of
 Windows:

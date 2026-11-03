@@ -1107,11 +1107,14 @@ button of the player, so that the app itself writes the list.
 A copy of the file of the preferences that looked like a file in **UTF-16** was
 cleared up on the 3rd of November: the file on the phone is in UTF-8 and was
 written by the app at 01:35:22, and the text of the copy, read as UTF-16, has
-the same hash as the file of the phone. The copy was in UTF-16 because the
-redirection of the shell of Windows writes what it redirects as UTF-16LE with a
-byte order mark. The new `scripts/pull-prefs.py` of the workspace pulls the
-file as bytes and prints its size, its first bytes, its encoding and its hash,
-so that a copy of the wrong encoding is seen at once. Evidence:
+the same hash as the file of the phone **of that moment**. The app writes the
+file again from time to time (at 03:55:00 and at 06:23), so the hash of the
+file moves; the file of the evening is still UTF-8 and still holds the ten
+keys of the user. The copy was in UTF-16 because the redirection of the shell
+of Windows writes what it redirects as UTF-16LE with a byte order mark. The
+new `scripts/pull-prefs.py` of the workspace pulls the file as bytes and
+prints its size, its first bytes, its encoding and its hash, so that a copy
+of the wrong encoding is seen at once. Evidence:
 [`preferences-encoding.txt`](validation/phase4-recording-timeshift/preferences-encoding.txt).
 
 **Android Auto was not touched**: no recording can start by accident while
