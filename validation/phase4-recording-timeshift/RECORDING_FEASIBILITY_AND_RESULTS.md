@@ -2388,6 +2388,50 @@ the state of the hand-back is a fact and not a name.
 
 The evidence is in `merged-storm-check-2026-11-03/`.
 
+### 4.21 The comparison of the two branches on the broken stream, one build on each side
+
+Each phase measured the broken stream with **one build on both sides** — the
+same build against the server in order and the same build against the copy on
+8101 — so the numbers of the two branches can be read against each other.
+This is the half of the question "what does the merge bring" that the table
+of §4.15 does not hold, because there the two builds were measured in
+different sessions.
+
+| the same build on both sides | this phase 97f1d263 (the clean A/B of 09:51 and 10:05) | the reliability phase 0051cee9 (the A/B of 08:24 and 08:31) |
+|---|---|---|
+| **Against the server in order** | **1** event (2,572 ms and 2,601 ms), **0** underruns, **0** jumps, 0 errors, 0 stalls, 0 reconnects, 231,609 and 231,427 ms of 240,316 and 240,218 ms rendered (**96 %**), 4,217,968 and 4,215,712 bytes, 1 reader | **1** event (2,584 ms), **0** underruns, **0** jumps, 0 errors, 0 stalls, 0 reconnects, 231,806 ms of 240,258 ms rendered (**96 %**), 4,217,968 bytes, 1 reader (`sessions/xtream-radio-1-good-fixed-build.json`) |
+| **Against the broken copy on 8101** | **658** and **663** events (24,589 and 24,104 ms), **1,214** and **1,223** underruns, **38** and **39** jumps, 0 errors, 0 stalls, **0** reconnects, 100,962 and 98,931 ms of 240,225 and 240,207 ms rendered (**42 %** and **41 %**), 4,215,712 bytes, 1 reader | **102** events (45,949 ms), **1,042** underruns, **31** jumps, 0 errors, 0 stalls, **5** reconnects and every one of them a success, **26** times the rule of the loop, 120,310 ms of 240,227 ms rendered (**50 %**), 4,219,096 bytes (`sessions/xtream-radio-1-broken-fixed-build.json`) |
+
+**What the merge brings, in one line.** Against the stream in order the two
+branches are the same (one event, no underrun, 96 % of the wall clock
+rendered). Against the broken stream they are not: the build of this phase
+gives **658 and 663** events and **0** reconnects — the storm of the base, with
+the extractor running dry again and again on the one stream that the player
+opened — while the build of the reliability phase gives **102** events with
+**5** reconnects that all succeeded and the rule of the loop **26** times
+(**88** events and 24 times the rule in its other run of the same build of
+10:48, `sessions/xtream-radio-1-broken-delivered-build.json`).
+**The merge brings the rule of the loop and nothing else**, and it brings it
+on top of the recording code without an obstacle: the build of the merge
+gives **99** events, **5** reconnects, 32 times the rule and **50 %** of the
+wall clock rendered (§4.20), and the recording side of it works as well
+(the clip of the time shift, the head after a reconnect, §4.19).
+
+**And the storm is not a pile of leftover streams.** The file of the storm of
+this phase
+(`validation/phase4-recording/storm-2026-11-03/connections-and-threads.txt`)
+holds, while the build of this phase plays the broken stream, **one** thread
+of the ring buffer and **three** established connections, flat from 07:21:56
+to 07:23:01, with `reconnects: 0` and the reader counted at **1** in every
+one of the twelve readings. The player opens the stream **once**, and the
+extractor of the corrupted transport stream runs dry again and again on that
+one stream. Nothing piles up — the leftover reader of the base is a real
+defect, but it is a **different** case: the change of the station (§4.11,
+claim 15).
+
+The evidence is in `clean-ab-2026-11-03/`, `clean-ab-2-2026-11-03/` and
+`storm-2026-11-03/`.
+
 ---
 
 ## 5. What is not there yet

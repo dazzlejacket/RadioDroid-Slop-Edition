@@ -1271,6 +1271,15 @@ in both folders of the workspace is
 the build of the merge (12:53:40) carries them too, because the merge holds
 the code of the reliability phase. §4.10 of the report of the phase.
 
+**What the merge brings, in one line.** The two branches against the broken
+stream, each with one build on both sides: the build of this phase gives
+**658 and 663** events with **0** reconnects and 42 % and 41 % of the wall
+clock rendered; the build of the reliability phase gives **102** events with
+**5** reconnects that all succeeded, **26** times the rule of the loop and
+50 % rendered; the build of the merge gives **99** events, **5** reconnects,
+32 times the rule and **50 %**. The merge brings the rule of the loop and
+nothing else. §4.21 of the report of the phase.
+
 **A defect of the build of this phase was found by the check of the reader of
 the ring buffer**, which the phase of the reliability made for itself
 (`scripts/reader-check.py`, the 3rd of November, in the evening): while a
