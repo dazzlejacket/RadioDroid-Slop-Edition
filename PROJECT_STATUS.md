@@ -1153,6 +1153,20 @@ behind) is the one that fits the code. This phase closes the connection in the
 app itself, in a thread of its own (`2224b9e6`), so the read of the socket ends
 at once and the reader ends with it.
 
+**One phone, one session, one build.** The window of the 3rd of November shows
+what two sessions on one phone do to each other. The script of this phase
+installed its package (`f649c77e`) at 06:01:04, force-stopped the app at
+06:02:20 and opened the station at 06:02:54; the script of the session of the
+recording force-stopped the app at **06:04:30** — which cut the run of this
+phase after 97 s — and opened its own station at 06:05:04, on the build of
+this phase; the end of the window of the script of this phase stopped that
+playback at **06:06:54**. The two files of the stretch (written at 06:06:59
+and at 06:09:09) hold the same numbers, because both scripts read the same
+lines of the log of the app. The rule of the phase: the window of the phone is
+asked for and given back with a word, the build that goes on the phone is
+announced before it goes on, and the tunnel of the phone is left at `adb
+reverse tcp:8099 tcp:8099`. §8.12 of the report.
+
 So the app writes down the life of the reader (the ring buffer is released,
 the connection of the stream is closed, the reader of the stream is finished),
 and the phase measured it with a proxy of its own that writes down every
