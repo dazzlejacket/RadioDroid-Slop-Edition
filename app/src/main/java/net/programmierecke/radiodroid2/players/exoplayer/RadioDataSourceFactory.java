@@ -56,12 +56,6 @@ public class RadioDataSourceFactory implements DataSource.Factory {
         return icyDataSource;
     }
 
-    /** The active ring buffer, if any, so the player can release() it. */
-    @Nullable
-    public RingBufferDataSource getRingBuffer() {
-        return lastRingBuffer;
-    }
-
     /**
      * Retires the source of the stream of this factory.
      *
@@ -74,5 +68,11 @@ public class RadioDataSourceFactory implements DataSource.Factory {
         if (lastDataSource != null) {
             lastDataSource.retire();
         }
+    }
+
+    /** The active ring buffer, if any, so the player can release() it. */
+    @Nullable
+    public RingBufferDataSource getRingBuffer() {
+        return lastRingBuffer;
     }
 }
