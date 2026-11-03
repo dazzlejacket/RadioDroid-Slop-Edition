@@ -2427,7 +2427,7 @@ different sessions.
 | the same build on both sides | this phase 97f1d263 (the clean A/B of 09:51 and 10:05) | the reliability phase 0051cee9 (the A/B of 08:24 and 08:31) |
 |---|---|---|
 | **Against the server in order** | **1** event (2,572 ms and 2,601 ms), **0** underruns, **0** jumps, 0 errors, 0 stalls, 0 reconnects, 231,609 and 231,427 ms of 240,316 and 240,218 ms rendered (**96 %**), 4,217,968 and 4,215,712 bytes, 1 reader | **1** event (2,584 ms), **0** underruns, **0** jumps, 0 errors, 0 stalls, 0 reconnects, 231,806 ms of 240,258 ms rendered (**96 %**), 4,217,968 bytes, 1 reader (`sessions/xtream-radio-1-good-fixed-build.json`) |
-| **Against the broken copy on 8101** | **658** and **663** events (24,589 and 24,104 ms), **1,214** and **1,223** underruns, **38** and **39** jumps, 0 errors, 0 stalls, **0** reconnects, 100,962 and 98,931 ms of 240,225 and 240,207 ms rendered (**42 %** and **41 %**), 4,215,712 bytes, 1 reader | **102** events (45,949 ms), **1,042** underruns, **31** jumps, 0 errors, 0 stalls, **5** reconnects and every one of them a success, **26** times the rule of the loop, 120,310 ms of 240,227 ms rendered (**50 %**), 4,219,096 bytes (`sessions/xtream-radio-1-broken-fixed-build.json`); and **111** events (46,780 ms), **1,045** underruns, **40** jumps, 5 reconnects, **27** times the rule, 121,163 ms of 240,224 ms rendered (**50 %**) in the run that **this** phase made against the same broken copy at 09:08 with the same build on the phone (claim 18, `loop-rule-check-2026-11-03/`) |
+| **Against the broken copy on 8101** | **658** and **663** events (24,589 and 24,104 ms), **1,214** and **1,223** underruns, **38** and **39** jumps, 0 errors, 0 stalls, **0** reconnects, 100,962 and 98,931 ms of 240,225 and 240,207 ms rendered (**42 %** and **41 %**), 4,215,712 bytes, 1 reader | **102** events (45,949 ms), **1,042** underruns, **31** jumps, 0 errors, 0 stalls, **5** reconnects and every one of them a success, **26** times the rule of the loop, 120,310 ms of 240,227 ms rendered (**50 %**), 4,219,096 bytes (`sessions/xtream-radio-1-broken-fixed-build.json`); and **111** events (46,780 ms), **1,045** underruns, **40** jumps, 5 reconnects, **27** times the rule, 121,163 ms of 240,224 ms rendered (**50 %**) in the run that **this** phase made against the same broken copy at 09:08 with the same build on the phone (claim 18, `loop-rule-check-2026-11-03/`); and **88** events (48,504 ms), **38** jumps, 5 reconnects and every one of them a success, 4,214,584 bytes and **48 %** rendered (115,748 ms of 239,985 ms) in the run of the other phase of the afternoon with the package that the phase delivers (the report of that phase, the commit `3e90b26` of the workspace) |
 
 **What the merge brings, in one line.** Against the stream in order the two
 branches are the same (one event, no underrun, 96 % of the wall clock
@@ -2465,10 +2465,20 @@ minutes, the script of this phase. The 102-event run is the one of the other
 phase at 08:33. The difference in the setup is therefore the **script** and the
 hour of the day — and the counters are the app's own, so the script cannot
 explain 40 jumps against 31. The symptom varies from run to run, as it does
-in the other family (102, 88 and 111) and in the other one (654 for the base,
-663, 669, 676 and 677 for the build of this phase): **the two runs are two
-samples of one distribution**, and the number of a single run is not the
-number of a build.
+in the other family (21, 88, 102, 88 and 111) and in the other one (654 for
+the base, 663, 669, 676 and 677 for the build of this phase): **the two runs
+are two samples of one distribution**, and the number of a single run is not
+the number of a build.
+
+**And the reader of the station that is left behind is gone with the package
+that the phase delivers.** The other phase has measured the change of the
+station with the package `0051cee9`: one thread of the ring buffer while the
+station plays and **one** with **another** number after the change — the
+reader of the old stream and its connection are gone — and none 45 seconds
+after the change and after the stop (the report of that phase, the commit
+`3e90b26` of the workspace). **Claim 15 of this phase stands with the package
+that is shipped**: the leftover reader of the base is a real defect of the
+base, and the repair of the other phase (`2224b9e6`) closes it.
 
 The evidence is in `clean-ab-2026-11-03/`, `clean-ab-2-2026-11-03/`,
 `storm-2026-11-03/` and `loop-rule-check-2026-11-03/`.

@@ -1316,6 +1316,17 @@ same four minutes, and the counters are the app's own, so the script cannot
 explain the difference. §4.21 of the report of the phase, claim 31 of the
 results of the workspace.
 
+**A third sample of that family came in the afternoon of the other phase**
+with the package that it delivers: **88** events (48,504 ms), **38** jumps,
+5 reconnects that all succeeded, 4,214,584 bytes and **48 %** rendered — with
+the family of the build of the reliability phase now at 21, 88, 102, 88 and
+111 against 654, 663, 669, 676 and 677 for the base and the build of this
+phase. **And the reader of the station that is left behind is gone with the
+package that is shipped**: one thread while the station plays and one with
+another number after the change of the station, none 45 seconds later — so
+claim 15 of this phase stands with the delivered package. §4.21 of the report
+of the phase.
+
 **A defect of the build of this phase was found by the check of the reader of
 the ring buffer**, which the phase of the reliability made for itself
 (`scripts/reader-check.py`, the 3rd of November, in the evening): while a
