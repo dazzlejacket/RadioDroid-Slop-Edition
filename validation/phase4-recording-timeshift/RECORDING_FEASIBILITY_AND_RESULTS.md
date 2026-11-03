@@ -2133,12 +2133,16 @@ the two clean-ups **and** the rule.
 The witnesses are in the evidence of the other phase
 (`validation/phase5-reliability/clean-separation-2026-11-03/`): the package of
 each build was pulled out of the phone and hashed before the run, so that every
-number carries the proof of the build it belongs to; the log of the broken copy
-holds the traffic of the phone (`stream-server-rule-off.log` holds **one**
-connection of 240 s and 184 answers — the rule never fired and the stream was
-never opened again; `stream-server-close-off.log` holds **six** connections);
-and the counters of the app are in the three files of the sessions
-(`playback_loops` 0 against 26 and 30).
+number carries the proof of the build it belongs to — the rule off is
+`f23db28c…` (17,533,001 bytes), the close of the socket off is `5a7dc17e…`
+(17,532,964 bytes) and the rule alone is `0c653c1f…` (17,533,039 bytes); the
+log of the broken copy holds the traffic of the phone (`stream-server-rule-off.log`
+holds **one** connection of 240 s and 184 answers — the rule never fired and the
+stream was never opened again; `stream-server-close-off.log` holds **six**
+connections and 187 answers in 200 lines; `stream-server-rule-alone.log` holds
+**six** connections and **812** answers in 825 lines — the traffic of the
+connections that are left open keeps reading); and the counters of the app are
+in the three files of the sessions (`playback_loops` 0 against 26 and 30).
 
 ### 4.14 The third point: the base on the phone
 
