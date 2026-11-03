@@ -1219,16 +1219,30 @@ on is not known yet; the symptom is the same in every run of it, and the
 player is not the cause of it.
 
 **The key `proxySettings` of the file of the preferences is not a loss of
-data, and the file was not written.** Every copy of the file on the machine
-was read: the only copy that ever held the key holds the dead proxy of the
-outage check of this phase, and the full copies of the preferences of the user
-(43 keys, 31.10.) never held it. A missing key means "no proxy" for the app:
-`ProxySettings.fromPreferences()` reads the key with the default `""`, Gson
-gives `null` back for it, and the app then talks to the network directly. The
-file on the phone holds **ten** keys. The tool that could have rolled the file
-back (`scripts/check-directory-kept.py` of the workspace) was changed: the
-reading and the writing of that file now stand in one place,
-`scripts/prefs_file.py`.
+data, and the file was not written by the scripts of this phase.** Every copy
+of the file on the machine was read: the only copy that ever held the key
+holds the dead proxy of the outage check of this phase, and the full copies of
+the preferences of the user (43 keys, 31.10.) never held it. A missing key
+means "no proxy" for the app: `ProxySettings.fromPreferences()` reads the key
+with the default `""`, Gson gives `null` back for it, and the app then talks
+to the network directly. The file on the phone holds **ten** keys. The app
+writes the file itself whenever it saves a setting or the directory of the
+radio browser (on the 3rd of November at 03:55 and at 06:23), so the file does
+change and a sentence that said that it "did not change afterwards" would be
+wrong; what the hash of the evening proves is that the text of the file is the
+text of the copy of 01:35. The tool that could have rolled the file back
+(`scripts/check-directory-kept.py` of the workspace) was changed: the reading
+and the writing of that file now stand in one place, `scripts/prefs_file.py`.
+
+**One writer for the file of the preferences, and the merge is the moment to
+make it one.** The phase of the recording has three writers of its own
+(`scripts/set-timeshift.py`, `scripts/set-favourite-url.py`,
+`scripts/set-station-everywhere.py`), and they were given the same rules:
+pull with `adb exec-out … binary=True` without a redirection of the shell of
+Windows, write on the phone with `cat FILE > FILE.tmp && mv FILE.tmp FILE`,
+and read the file back before the app is allowed to start. Five writers of one
+file in one folder is one writer too many; the four `set-*` scripts should
+call `prefs_file.py` when the two branches are merged.
 
 The suite of the app: **1299 cases in 155 classes, 0 failures, 3 skipped**.
 The instrumented test of the car: **5 tests, OK**.
