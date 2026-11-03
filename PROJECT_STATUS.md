@@ -1339,6 +1339,14 @@ does **not** port the stripper into its branch: the same file in two branches
 is a conflict at the merge, and the rule for the format of an icy stream
 belongs in one place. §1.11 of the report of the phase.
 
+**And on the phone, the build of the merge keeps the audio that the rule of
+the base throws away**: 44.4 kB/s on SiriusXM Hits 1 against 39.2 kB/s for
+the build of this phase alone and 37.6 kB/s for the build of the other phase
+alone — +13.3 % and +18.1 %, with 1 rebuffering event, 0 jumps and 97 % of
+the wall clock rendered. The session was shared with the second pass of the
+check of the merge (the rate is a property of the build, the counters come
+from an app that two scripts drove). §1.11 of the report of the phase.
+
 **And the tree that the merge writes now is `4bda5589`**, and its code of
 `app/` is the code that was measured on the phone (`git diff 4bda5589 558fe66d
 -- app/` is empty). The tree `ca1be67e` of the morning is behind it by the

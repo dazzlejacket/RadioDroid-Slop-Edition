@@ -374,6 +374,40 @@ accepted the finding and does **not** port the stripper into its branch: the
 same file in two branches is a conflict at the merge, and the rule for the
 format of an icy stream belongs in one place — here.
 
+**And on the phone, the build of the merge keeps the audio that the rule of
+the base throws away.** The phase of the reliability measured the build of the
+merge (`f22712e3`) against the two branches on **SiriusXM Hits 1**, a station
+that carries metadata blocks, and compared the **rate of the bytes** — the
+three runs are not of the same length of media, so the rate is the fair
+comparison:
+
+| the build | the bytes | the time | the rate | the events | the jumps |
+|---|---|---|---|---|---|
+| the build of the merge (`f22712e3`) | 10,278,712 | 231.2 s | **44.4 kB/s** | **1** | **0** |
+| the build of this phase alone | 9,414,668 | 240.2 s | 39.2 kB/s | 2 | 1 |
+| the build of the phase of the reliability alone | 9,029,456 | 240.2 s | 37.6 kB/s | 4 | 3 |
+
+**+13.3 % against the build of this phase and +18.1 % against the build of the
+other phase**, and the run of the merge had 0 stalls, 0 errors, 0 reconnects,
+0 jumps and **97 %** of the wall clock rendered with one reader through the
+whole run. **The audio that the rule of the base throws away at every
+metadata block is kept** — the fix of this phase is on the phone, and the
+number says it (the session of the other phase:
+`validation/phase5-reliability/merged-tree-sessions/merged-siriusxm-hits-1.json`).
+
+**And one word about that session, because it was shared.** It ran from
+11:38:47 to 11:43:13, and the second pass of the check of the merge of this
+phase was on the phone in the same minutes: it installed the same package at
+11:38:15 and its script recorded the same station (SiriusXM Hits 1, 11:40:41
+– 11:41:18) because it could not change the station — the app was playing the
+station that the other phase had started. **The rate is a property of the
+build** — the same build, the same station, the same source — and it is the
+number that carries the effect of the stripper. **The counters of the app
+come from an app that two scripts drove**, so they are the counters of a
+shared session, exactly like the run of 06:01 to 06:09 (claim 27). The
+measurement on **Classic Rewind** and on **Xtream Radio 1** is still open, and
+it is the window that the other phase took at 14:27 for it.
+
 The proof on the device: the recording of the first runs was **shorter than the
 stream it recorded**, and the walk of the frames found the break at the first
 block of the metadata.
