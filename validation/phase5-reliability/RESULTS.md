@@ -10,6 +10,15 @@ long sessions, during the change of the station and in the car of the user.
 * The build: `RadioDroid-free-debug` and `RadioDroid-play-debug`, installed
   over the app that was on the phone with `adb install -r`, so that no data of
   the user was lost.
+* The packages of the phase:
+  `RadioDroid-free-debug-DEV-0.86.912-morckx-f649c77e.apk` and
+  `RadioDroid-play-debug-DEV-0.86.912-morckx-f649c77e.apk`, in
+  `validation/phase5-reliability/apk/` of the workspace of the phases. **The
+  name of the file holds the commit of the code that is in it** (`f649c77e`),
+  and not the tip of the branch: the test of the rule got its eleventh case
+  after that commit (`04f50fae`), and the code of the player is the same in
+  both. The build is from scratch: 1,299 cases in 155 classes, 0 failures, and
+  the lint with 0 errors.
 
 The full report with every measurement is in the workspace of the phases:
 `validation/phase5-reliability/RADIO_RELIABILITY_RESULTS.md`.
