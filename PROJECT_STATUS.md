@@ -1628,5 +1628,8 @@ record.** Three things, and what this phase checked of each of them.
   this phase and **0.05 %** away from the branch of the session of the
   recording. The number of the morning (44.4 kB/s) did not come again, and the
   repair of the mixed station cannot take bytes off the wire of a single
-  station: the column of the bytes is a lower bound in every row. §4.9 of the
+  station: the column of the bytes is a lower bound in every row. **The phone
+  has moved on since that hand-back**: the session of the recording took it at
+  **17:07:27** for its own turn (the tunnel at **8099 → 8101**), and the state
+  that this phase handed back is the state of **17:02**. §4.9 of the
   report.
