@@ -2812,6 +2812,119 @@ The evidence is in `clean-ab-2026-11-03/`, `clean-ab-2-2026-11-03/`,
 
 ---
 
+### 4.22 The recording path of the build of the merge, on the phone
+
+**What was missing.** The recording path of the build of the merge had never
+been measured. §4.19 measured the features of the phase on `f22712e3` — the
+tree of the morning, which does not hold the repair of the buffer of the time
+shift — and the A/B of that repair was made between two builds of **this**
+branch alone (`97f1d263` without the repair, `0ac08143` with it). **The branch
+of the reliability was in neither half.** So the build the owner would ship
+had never played the transport stream and the mpeg audio one after the other,
+its clip of the time shift had never been read, and its recording of a
+transport stream had never been pulled off the phone and measured.
+
+**Which build.** The package `558fe66d` — 17,576,021 bytes, sha256
+`d3ed7574d9f2b783c2c6be1169e569881da3562fc844f8f91e0ee8a9b07b68b5` — was
+installed at **15:43:28** and pulled straight back out of the phone with the
+same size and the same hash. Its code is the code of the tree that the merge
+writes with the tips of this moment: `git merge-tree --write-tree` writes
+`d472456d` (the hash of the tree moves with the tips, the code of `app/` does
+not) and `git diff d472456d 558fe66d -- app/` is **empty**, main and test
+alike.
+
+**The clip of the time shift after a change of the station.** The station with
+the transport stream (`Xtream Radio 1`) plays, then the station with the mpeg
+audio (`Phase 4 Icy`) — **without a restart of the app**, because a restart
+throws the buffer of the time shift away. The buffer said `01:20`, the menu
+offered `Save everything in the buffer (01:31)`, and the file that came was
+
+    Phase_4_Icy - 2026-11-03 - 15-46 - 1_31.mp3    2,407,341 bytes
+    5,773 frames, 150,804 ms, the audio breaks at 2,407,341 of 2,407,341 bytes
+
+**The clip carries one station only.** The first bytes are `ff fb 90 00` — a
+frame of MPEG-1 layer III — there are 5,773 sync bytes in the file, and there
+is no transport stream sync anywhere in it. The repair of the mixed station
+holds in the build of the merge: the bytes of the transport stream do not get
+into the clip of the station that plays now.
+
+**The recording of a transport stream.** The check of the workspace reported a
+failure here, and **the failure is the check**. It waits thirty seconds for
+the publication of the recording (`phase4-ts-check.py:146`,
+`wait_until_published(timeout=30.0)`), the publication of this build came
+just past that window, and the check then read **the old file of 11:20** — a
+channel of the satellite radio, whose audio is AAC, so the test of the frames
+of the mpeg audio does not apply to it. The file that the app published was
+pulled off the device and measured with the tool of the workspace
+(`scripts/inspect-ts.py`):
+
+    Phase_4_TS_-_-_2026-11-03_15-47.ts    1,579,952 bytes
+    the packets: 8,404      the packets that do not start with 0x47: 0
+    the packets per pid: 0: 68, 257: 8,268, 4096: 68
+    the tables with a right crc: 68 of the pattern table, 68 of the map table
+    the packets of the audio with a broken counter: 0
+    the clock of the program runs over 89,775 ms, the clock that went backwards: 0
+    the frames of mpeg audio in the stream: 3,445
+    the first frame is at the byte 0 of the audio
+    the frames that fit together: 3,445      the frames that do not fit: 0
+    the result: the stream is whole
+
+**The storm with the time shift off.** The missing half of the pair of §4.13,
+on the build of the merge: the same broken copy on 8101, the same station,
+the same four minutes, the setting of the time shift at 0 (the app stopped,
+the file of the preferences written atomically by `scripts/prefs_file.py`).
+
+| the number of the session | the time shift **on** (12:51) | the time shift **off** (15:49) |
+|---|---|---|
+| The rebuffering events | **99** (41,262 ms of buffering) | **80** (47,655 ms of buffering) |
+| The audio that was rendered | 120,512 ms of 240,061 ms (50 %) | 121,376 ms of 240,081 ms (**50.5 %**) |
+| The underruns | 1,145 | — |
+| The jumps of the position | 36 (the longest 8,749 ms) | 37 (the longest 9,850 ms) |
+| The stalls, the errors, the reconnects | 0, 0, 5 (all of them a success) | 0, 0, 5 (all of them a success) |
+| The rule of the loop | 32 times | — |
+| The bytes of the stream | 4,217,968 | 4,216,840 |
+| The readers of the ring buffer | 1 | 1 |
+
+**So the spool of the time shift is not the cause of the storm here either**:
+with the spool closed the build of the merge gives 80 events and 50.5 % of the
+wall clock rendered, with the spool open 99 events and 49 % — one family, the
+family of the tip of the reliability phase (88 to 111 events, 48 % to 50.4 %).
+The number of a single run is not the number of a build (§4.21), so the 80
+events are one sample below the band and not a new family. And the bytes of
+the four minutes are 4,216,840 — the band of the tip (4,217,968 to
+4,221,728) and not the 18,257,244 of the build whose ring buffer is released
+before a new stream (§4.13.1).
+
+**The state of the user after the window.** The data of the user is the same
+before and after: **2,309** stations, **2,286** imported, **34** favourites,
+**331** rows of the history, and the file of the preferences holds its **ten
+keys** (favourites 40, default 1000, history 14) with
+`settings_timeshift_minutes` back at **5**. The settings of the phone are back
+at the values of the user (the rotation on, the screen after 30 s, the
+plug-in setting off), the app is stopped, the tunnel is at 8099 → 8099, the
+copy of the broken server on 8101 is stopped, and the package of the phase of
+the reliability (`0051cee9`, 17,532,948 bytes, sha256
+`dd1c21fe744ce17c184f37500d6a617918f70f89458e53c23a20a15a95ead05f`) is back
+on the phone — pulled off the phone and hashed, so that the hand-back is a
+fact and not a name.
+
+**A note on the tool of the screen.** The four failures of the other phase
+(`dump()` in `scripts/ui.py` ignores the result of `uiautomator dump` and does
+not remove `/sdcard/ui.xml` before it, so a failed dump leaves the screen of
+an earlier moment on the phone and the tool reads it as if it were now) are
+**the tool and not the build**. The fix of the other phase was applied in this
+window in `validation/phase4-recording/merged-window-2026-11-03/uifix.py`,
+which is imported before the check, so that the check binds the fixed reading
+of the screen; the scripts of the workspace were not touched while the window
+of the other phase ran with them.
+
+The evidence is in `validation/phase4-recording/merged-window-2026-11-03/`
+(the log of the window, the report of the clip, the file of the recording of
+the transport stream, the file of the session of the storm, the two packages
+that were pulled off the phone and the copy of the file of the preferences).
+
+---
+
 ## 5. What is not there yet
 
 ### 5.1 The recording that starts by itself — the design

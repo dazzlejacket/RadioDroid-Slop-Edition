@@ -1619,3 +1619,41 @@ evidence of the other phase
 each build was pulled out of the phone and hashed before the run, the log of
 the broken copy holds the traffic of the phone, and the counters of the app
 are in the three files of the sessions. §4.13.1 of the report of the phase.
+
+**And the recording path of the build of the merge is measured now.** It had
+never been measured: §4.19 measured the features of the phase on `f22712e3`
+(the tree of the morning, without the repair of the buffer) and the A/B of that
+repair was made between two builds of this branch alone (`97f1d263` against
+`0ac08143`) — **the branch of the reliability was in neither half**. The window
+of 15:43 to 15:54 put the package `558fe66d` on the phone (17,576,021 bytes,
+sha256 `d3ed7574…`, pulled off the phone again with the same hash; the code of
+it is the code of the tree of the merge of the tips of the moment,
+`git diff d472456d 558fe66d -- app/` is empty).
+
+* **The clip of the time shift after a change of the station carries one
+  station only**: the transport stream plays, then the mpeg audio **without a
+  restart of the app**, and the file that came holds 2,407,341 bytes, 5,773
+  frames and 150,804 ms of mpeg audio, the first bytes `ff fb 90 00`, and no
+  transport stream sync anywhere in it. The repair of the mixed station holds
+  in the build of the merge.
+* **The recording of a transport stream is whole**: the file that the app
+  published, pulled off the device, holds 8,404 packets, 0 without the sync
+  byte, 8,268 packets of the audio with 0 broken counters, 68 tables with a
+  right crc, the clock of the program over 89,775 ms with 0 backwards, and
+  3,445 frames of mpeg audio that all fit together. The check of the workspace
+  reported a failure here, and **the failure is the check**: it waits thirty
+  seconds for the publication of the recording and the publication of this
+  build came just past that window, so the check read the old file of 11:20.
+* **The storm with the time shift off**: 80 rebuffering events, 47,655 ms of
+  buffering, 0 stalls, 0 errors, 5 reconnects that all succeeded, 121,376 ms
+  of 240,081 ms rendered (**50.5 %**), 4,216,840 bytes, 1 reader — with the
+  spool closed. With the spool open the same build gave 99 events and 50 %.
+  **The spool of the time shift is not the cause of the storm here either.**
+
+The state of the user is the same before and after the window: 2,309 stations,
+2,286 imported, 34 favourites, 331 rows of the history, ten keys in the file of
+the preferences with `settings_timeshift_minutes` back at 5; the settings of
+the phone are back at the values of the user, the app is stopped, the tunnel
+is at 8099 → 8099, the broken copy on 8101 is stopped and the package of the
+phase of the reliability (`0051cee9`, sha256 `dd1c21fe…`) is back on the
+phone. §4.22 of the report of the phase.
