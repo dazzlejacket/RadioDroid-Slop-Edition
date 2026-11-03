@@ -1558,6 +1558,28 @@ the **merge of 11:00** (`f22712e3`, without the repair of the buffer), so its
 numbers carry that name; the numbers of the storm are the numbers of
 `558fe66d`. §4.23 of the report of the phase.
 
+**The clip of the build with the retirement, and the two halves of the
+repair.** The other phase asked for the numbers of the A/B, and they are
+here. The clip that the build with the retirement saves: **4,011,957 bytes,
+9,621 whole frames, 251,324 ms**, the audio breaks nowhere, and the check
+"the part of the stream holds no metadata of the stream" passes — **one
+station only**. The A/B itself: without the retirement the clip holds
+4,017,619 bytes with **19 frames and 496 ms**, the audio breaking at 7,923
+bytes (the mixture of two stations, and the bigger file of the two); with it
+2,436,531 bytes with **5,843 whole frames and 152,633 ms**, one station. The
+order in the tree of the merge was checked in the tree itself: in
+`ExoPlayerWrapper.java` of the tree `d0677118` the retirement (217) comes
+before the emptying of the buffer (222), and the release of the ring buffer
+(316) stands immediately before the new factory (318) — in the branch of the
+recording alone the new factory is at 299 with no release before it. **The
+two consequences are two things:** the clip of two stations needs the spool of
+the time shift, and the other branch has no spool at all, so that defect
+cannot happen in its build; the **recording** across a change of the station
+is in both branches, and with the two repairs of the merge it cannot happen
+at all — `stopRecording()` is the first action of `playRemote()` and the
+source of the old stream is retired before the buffer is emptied. §4.24 of
+the report of the phase.
+
 The state of the user was measured before and after: the database
 held (2309, 34, 2286) and the file of the preferences its ten keys, 40
 favourites, 1,000 stations of the directory and 14 of the history; **no

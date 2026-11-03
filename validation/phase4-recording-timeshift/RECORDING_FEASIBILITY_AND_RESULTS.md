@@ -3147,6 +3147,95 @@ builds of the two windows were the merge of 11:00 (`f22712e3`, without the
 repair of the buffer) and the build with the repair (`558fe66d`). The numbers
 of the storm (§4.20) are the numbers of `558fe66d`, and they stand.
 
+### 4.24 The clip of the build with the retirement, and the two halves of the repair
+
+The other phase asked for the numbers of the A/B of the retirement: the clip
+that the build with the retirement saves, and how many whole frames the
+inspector finds in it — one station or two. They are here, and they are in
+the evidence of the window of 12:13 (`validation/phase4-recording/
+merged-build-check-2026-11-03/`).
+
+**The clip of the build with the retirement** (the check of the saving of a
+part of the stream, `558fe66d`, 11:27):
+
+| the number | the value |
+|---|---|
+| the file | `Phase_4_Icy - 2026-11-03 - 11-27 - 2_32.mp3` |
+| the size | **4,011,957 bytes** |
+| the whole frames | **9,621** |
+| the audio | **251,324 ms** |
+| where the audio breaks | at 4,011,957 of 4,011,957 bytes — nowhere |
+| the check of the container | "the part of the stream is a file of mpeg audio" — **ok** |
+| the check of the frames | "the part of the stream holds whole frames of audio" — **ok** |
+| the check of the metadata | "the part of the stream holds no metadata of the stream" — **ok** |
+
+**One station only.** The whole buffer of the time shift (01:20) was saved,
+and the file carries nothing but the mpeg audio of the station that plays.
+
+**The A/B of the retirement itself** (the same check, the same phone, the same
+two stations, the app not restarted between them — a station with a transport
+stream, then a station with mpeg audio):
+
+| the number | without the retirement (`f22712e3`) | **with the retirement (`558fe66d`)** |
+|---|---|---|
+| the size of the clip | 4,017,619 bytes | **2,436,531 bytes** |
+| the whole frames | **19** | **5,843** |
+| the audio | **496 ms** | **152,633 ms** |
+| where the audio breaks | at **7,923** of 4,017,619 bytes | at 2,436,531 of 2,436,531 bytes — nowhere |
+| the checks | two of three **FAIL** | all three **ok** |
+
+**The clip without the retirement is the bigger one, and that is not a
+quality.** It holds the head of the old station and then the transport stream
+of the new one; the inspector finds one frame of 26 ms in 1,698,988 bytes of
+it. The clip with the retirement holds one station and 152,633 ms of whole
+frames.
+
+**And the order in the tree of the merge.** The other phase wrote that each
+branch has one half of the repair and the merge has both. It is right, and it
+can be checked in the tree itself. The tree that
+`git -C radiodroid-modern merge-tree --write-tree feature/phase5-playback-reliability
+feature/metadata-pipeline-audit` writes for the tips of now (`d0677118`), in
+`players/exoplayer/ExoPlayerWrapper.java`:
+
+| the line | the call | of the branch |
+|---|---|---|
+| 199 | `playRemote(...)` | — |
+| 209 | `stopRecording()` | the phase of the recording |
+| 217 | `retireDataSource()` | the phase of the recording |
+| 222 | `timeshift.reset()` | the phase of the recording |
+| 316 | `releaseRingBuffer()` | the phase of the reliability |
+| 318 | `radioDataSourceFactory = new RadioDataSourceFactory(...)` | — |
+
+**The source of the old stream is retired (217) before the buffer is emptied
+(222), and the release of the ring buffer of the old stream (316) stands
+immediately before the new factory is built (318).** In the branch of the
+recording alone the same file has `stopRecording()` at 203, `retireDataSource()`
+at 211 and `timeshift.reset()` at 216, and then **the new factory at 299 with
+no release of the ring buffer before it** — the release is only in the paths of
+the stop (522 and 546). That is the half that the other phase has, and the
+merge has it.
+
+**The two consequences are two different things, and it is worth keeping them
+apart.**
+
+* **The clip of two stations needs the spool of the time shift.** It is the
+  feature of this phase, and the branch of the reliability has no buffer of the
+  time shift at all
+  (`git ls-tree feature/phase5-playback-reliability -- app/src/main/java | grep -i timeshift`
+  gives nothing), so **that defect cannot happen in the build of the other
+  phase**. The cause is in the code of both branches — the reader of the old
+  stream lives in a thread of its own — but it needs a place to put the bytes
+  of the old station, and the other branch has no such place.
+* **The recording across a change of the station is in both branches.** The
+  base does not end a running recording when the station changes either, and
+  the bytes of the old stream go on to the listener of the recording. The
+  window in which that can happen is short in the build of the other phase
+  (7 ms, §2.7 of the report of that phase) and long in the branch of the
+  recording alone (87 s), and with the two repairs of the merge it is
+  **zero**: `stopRecording()` is the first action of `playRemote()` and the
+  source of the old stream is retired before the buffer is emptied, so
+  nothing of the old station can reach the recording at all.
+
 ---
 
 ## 5. What is not there yet
