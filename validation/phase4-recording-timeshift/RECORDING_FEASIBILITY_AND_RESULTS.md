@@ -2049,13 +2049,21 @@ phone is in `validation/phase5-reliability/spool-parts-after-the-two-runs.txt`
 the run with the spool switched off.
 
 **And the symptom of the broken stream varies from run to run.** The same
-build against the same broken server gave **21** rebuffering events and 78 %
-of the wall clock rendered at 06:13 and **102** events and 50 % at 08:31 —
-the build of the reliability phase. The build of this phase gave **663**,
+build against the same broken server gave **21** events in the first 78
+seconds at 06:13 and **102** events in four minutes at 08:31 — the build of
+the reliability phase. (The run of 06:13:45 is a **mixed** run: the broken
+copy for 78 s and the stream in order for 161 s, so its 78 % of the wall clock
+rendered and its 4,219,096 bytes are the numbers of the mixture and not of a
+run against one server — §4.10.1.) The build of this phase gave **663**,
 **669**, **676** and **677** events in four runs, and the base **654**. The
 numbers of the two builds never touch each other, so the factor between them
-is between **six and thirty** and not a fixed number: the storm is the same
-in its kind in every run, the count of it is not.
+is between **six and eight** and not a fixed number (654/111 = 5.9,
+677/88 = 7.7), read on the runs of the same length and on nothing that is read
+on a part of a run: the storm is the same in its kind in every run, the count
+of it is not. **The "thirty" that stood here before came from the mixed run of
+06:13:45** — 21 events of 78 s against 677 events of 240 s, which are not the
+same length of media; the index of the workspace and the report of the other
+phase carry the corrected wording, and the correction is theirs.
 
 The evidence is in `base-build-check-2026-11-03/`.
 

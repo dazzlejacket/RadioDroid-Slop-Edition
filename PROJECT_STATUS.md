@@ -1393,12 +1393,14 @@ proves it: it holds a connection of the phone from 06:15:04 to 06:17:46, the
 app opened it at 06:15:03.733 and closed it at 06:17:45.690, and the counters
 of the app stopped at 06:15:04 (162 underruns, 21 events) while the bytes went
 on growing by a megabyte a minute. The difference of the two builds on the
-broken stream is still there, and it is **between six and thirty times**,
-depending on the run: the thirty comes from the mixed run above — two thirds
-of its 187,093 ms came from the 161 seconds of the stream in order — and the
-six from two pure runs, the one of this phase (677 events, 43 % of the wall
-clock rendered) and the one of the reliability phase of 08:35:52 (102 events,
-1,042 underruns, 50 %). This phase has measured the cause: with the buffer of
+broken stream is still there, and it is **between six and eight times**, read
+on the runs of the same length (654/111 = 5.9, 677/88 = 7.7). The "thirty"
+that stood here before came from the mixed run above — 21 events of 78
+seconds against 677 events of 240 seconds, which are not the same length of
+media — and the six comes from two pure runs, the one of this phase (677
+events, 43 % of the wall clock rendered) and the one of the reliability phase
+of 08:35:52 (102 events, 1,042 underruns, 50 %). The correction is the one
+of the reliability phase. This phase has measured the cause: with the buffer of
 the time shift switched off
 (the setting `settings_timeshift_minutes` = 0 closes the spool, and no new
 build is needed for that) the storm is the same — **669** events against
@@ -1536,8 +1538,11 @@ merge does not take the storm away, it softens it (105 events against the 654
 of the base): the storm is a property of the base that both branches share,
 and a change that takes it away belongs to the base code. And the symptom
 varies from run to run: the same build of the reliability phase gave 21
-events and 78 % of the wall clock rendered at 06:13 and 102 events and 50 %
+events in the first 78 seconds at 06:13 and 102 events and 50 %
 at 08:31, while the build of this phase gave 663, 669, 676 and 677 events in
 four runs and the base 654 — the numbers of the two builds never touch each
-other, so the factor between them is between six and thirty. §4.14 and §4.15
+other, so the factor between them is between **six and eight** (654/111 = 5.9,
+677/88 = 7.7), read on the runs of the same length. The run of 06:13:45 is a
+mixed run: its 78 % of the wall clock rendered and its 4,219,096 bytes are
+the numbers of the mixture and not of a run against one server. §4.14 and §4.15
 of the report of the phase.
