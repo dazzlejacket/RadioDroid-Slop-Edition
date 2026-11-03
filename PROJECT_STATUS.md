@@ -1600,3 +1600,18 @@ record.** Three things, and what this phase checked of each of them.
   after the stop of the playback; the old connection is closed by the app and
   the old reader is finished **6 ms** after the change. **The claim 15 of the
   session of the recording needs no correction.** §2.7 of the report.
+* **The tree of the afternoon has run its own suite — the piece the merge was
+  missing.** The two branches do not hold the same classes (**158** test files
+  in the branch of this phase, **164** in the branch of the session of the
+  recording, **171** in the tree of the merge), so the tests of the tree are
+  the only answer to that question. The tree was built and tested in the
+  worktree `merged-check-worktree` (detached at `558fe66d`, the code of the
+  tree of the merge): **BUILD SUCCESSFUL in 1m 22s**, the unit tests **168
+  suites, 1,401 tests, 0 failures, 0 errors, 3 skipped**, the lint **0 errors**
+  (919 warnings and one hint), and the packages of the tree were not touched
+  by the run. The evidence is in
+  `validation/phase5-reliability/merged-tree-tests-2026-11-03/`. The
+  measurement of the stations with metadata blocks is the measurement of the
+  **code of the morning** (`ca1be67e`), and the code of the afternoon is the
+  code of `558fe66d`, which was measured on the phone at 12:32 to 12:41.
+  §4.9 of the report.
