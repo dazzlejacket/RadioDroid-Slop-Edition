@@ -1218,12 +1218,18 @@ proves it: it holds a connection of the phone from 06:15:04 to 06:17:46, the
 app opened it at 06:15:03.733 and closed it at 06:17:45.690, and the counters
 of the app stopped at 06:15:04 (162 underruns, 21 events) while the bytes went
 on growing by a megabyte a minute. The difference of the two builds on the
-broken stream is still there — 0.27 events a second against 2.8 — but it is
-ten times, not thirty. This phase has measured the cause: with the buffer of
+broken stream is still there, and it is **between six and thirty times**,
+depending on the run: the thirty comes from the mixed run above — two thirds
+of its 187,093 ms came from the 161 seconds of the stream in order — and the
+six from two pure runs, the one of this phase (677 events, 43 % of the wall
+clock rendered) and the one of the reliability phase of 08:35:52 (102 events,
+1,042 underruns, 50 %). This phase has measured the cause: with the buffer of
 the time shift switched off
 (the setting `settings_timeshift_minutes` = 0 closes the spool, and no new
 build is needed for that) the storm is the same — **669** events against
-**663**, 0 errors, 0 stalls and 0 reconnects in both. The storm is the
+**663**, 0 errors, 0 stalls and 0 reconnects in both. With the setting at 0
+the code writes not one byte to the disk: `TimeshiftManager.ensureSpool()`
+gives `null` back and `append()` returns at once. The storm is the
 behaviour of the base, and the branch of the reliability repairs it
 (`PlaybackLoopDetector`, `2224b9e6`); this branch has neither. The numbers and
 the evidence: §4.13 of the report of the phase and
