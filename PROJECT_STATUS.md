@@ -1180,6 +1180,25 @@ have stayed silent again. The stream was opened again 4 times, the delays grew
 the user that it would try again later (`playback_loops=7`,
 `audio_underruns=316`, 0 errors, 0 stalls).
 
+**How long the app needs to notice that a stream is gone is bounded.** When
+the socket is closed, the reader thread sees the end of the stream at once
+and the first attempt of the reconnect follows after 1,000 ms. When the
+tunnel of adb holds the socket open after the server on the host is gone,
+the notice comes with the read timeout of **30 seconds**
+(`StreamDeliveryPolicy.READ_TIMEOUT_SECONDS` = the 20 seconds of the longest
+silence of a feed plus 10 seconds of headroom), and after that the ladder of
+the attempts runs with 4 seconds of connect timeout each (1, 2, 4, 8 s). The
+56 seconds that the session of the recording measured are 30 seconds of the
+read timeout plus that ladder — not an app that does not notice.
+
+**The buffer of the time shift survives a reconnect; the ring buffer of the
+rewind does not.** The session of the recording measured the first one: the
+buffer held 01:20 before the reconnect and 03:10 after it, the head of the
+saved part is the head of the stream, and the file holds 3,800,538 bytes and
+9,114 whole frames with the seconds of before the reconnect in it. The ring
+buffer of the rewind belongs to the open connection and is gone with it; the
+buffer of the time shift belongs to the station and stays.
+
 The suite of the app: **1299 cases in 155 classes, 0 failures, 3 skipped**.
 The instrumented test of the car: **5 tests, OK**.
 
