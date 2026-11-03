@@ -1338,6 +1338,15 @@ differ in is the count of the storm: the rule of the loop of the reliability
 phase bounds it, and the recording code of this phase does not touch it
 (§4.13 measures that).
 
+**And the A/B with both halves in one session, with the build of this phase:
+§4.16 and §4.17.** The pairs above come from two sessions for each build.
+The clean A/B of §4.16 and §4.17 is one session per half with the build of
+this phase on the phone for **both** halves: the half with the stream in
+order — 1 rebuffering event, 0 underruns, 0 jumps of the position, 96 % of
+the wall clock rendered; the half with the broken stream — 658 and 663
+rebuffering events, 1,214 and 1,223 underruns. It was measured twice, in
+both orders of the halves, and the order changes nothing.
+
 The bytes of the broken half are **4,213,456** — the same to the byte as the
 bytes of the first measurement of the broken half, the one that was made
 against the copy of the other phase: the same stream, the same player, the
