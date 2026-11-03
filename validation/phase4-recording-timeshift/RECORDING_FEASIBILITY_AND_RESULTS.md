@@ -2348,7 +2348,14 @@ traffic of the window: six connections between 12:51:11 and 12:55:11 — the
 opening of the stream and the five reconnects of the rule of the loop — 193
 answers, all of them on the route of the station. The log of the server in
 order holds **nothing** between 12:36:47 and the end of the window: the phone
-was on the broken copy for the whole four minutes.
+was on the broken copy for the whole four minutes. The log holds **199**
+lines in all: six are the opening of a stream and 193 are the answers, the
+rest being the questions of the metadata with the answers of the server with a
+404. The phase of the reliability has read the same log and has written the
+same witness down from its side (the commit `400f999` of the workspace): the
+whole window went against the broken copy, so the 99 events belong to one
+pure run of four minutes, like the 88, 102 and 111 of the build of that
+phase.
 
 **The state of the user.** The database held **(2309, 34, 2286)** before the
 window and after it, and the file of the preferences held its ten keys, 40
