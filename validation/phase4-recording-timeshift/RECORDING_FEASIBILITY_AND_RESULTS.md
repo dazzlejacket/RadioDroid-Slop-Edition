@@ -1143,6 +1143,17 @@ but noise to decode:
 The player was never the cause of the underruns of a transport stream. The
 stream of the server was.
 
+**The player had a gap of its own, and it is closed now.** With the broken
+stream the player went back to the buffering state again and again — the phase
+of the reliability measured it at 0.45 to 9.6 times a second, depending on the
+run — and it never came out of it: there was no error, the bytes did arrive, and
+the player was ready again every 113 ms, so none of the three watches of the
+playback fired. The user heard gaps and got no explanation. The phase of the
+reliability closed that gap with a rule that counts the returns and hands the
+decision to open the stream again to the reconnect controller, which owns the
+attempt budget and the backoff (§2.5 and §2.6 of its report). The number of the
+loops is in the metrics of the playback (`playback_loops`).
+
 ### 4.8 The route of an xtream server
 
 The stations of the app that come from an xtream server have their address in
