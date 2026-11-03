@@ -1443,6 +1443,24 @@ be named** (the runs of 04:17 and of 04:39 carry neither marker), so their
 rows in the table of §4 are runs of the phone and not runs of a named build
 (§4.7 of the report).
 
+**What a capture can and cannot prove: the presence of a line is a proof, the
+absence of a line is not.** A capture holds what the log of the device still
+has, the buffer of the device rotates, and the script of the session keeps
+only the first 400 lines of the app — so the end of a run, where the app gives
+up the stream and writes the lines of the reader, is often not in the file.
+The field of the metrics is the exception that holds: the app writes the
+numbers of the playback as a map of keys, and `playback_loops` is one of them
+in every build of this branch after 02:29 of the 3rd of November, so **its
+absence in a metrics line that is in the file is a proof that the app was not
+such a build** — the line is there, the key is not. The session of the
+recording found the rule on the line of the buffer of the time shift (§4.10 of
+the report of the phase of the recording) and this phase has taken it over.
+**The hash in the resources of a package names the commit that was built, and
+not the tip of the branch of the hour** (`app/build.gradle` writes
+`git rev-parse --short HEAD`), so the attributions of this phase are of runs
+that came after the commit they name: `bcc5d7e3` at 02:29:03, `f649c77e` at
+05:23:51 and `0051cee9` at 08:19:41.
+
 **The search of the app does not work on the merged build.** The session of the
 recording found it (§4.19 of the report of the phase of the recording): the
 search of the app failed twice on that build — the two runs of the morning died
