@@ -94,6 +94,15 @@ WHAT EACH RUN WAS
 | 07:30:43 - 07:34:43 | phase4-recording/storm-2026-11-03/sessions-timeshift-on/timeshift-on.json | 97f1d263 | **the broken copy** (8101) |
 | 07:36:36 - 07:40:36 | phase4-recording/storm-2026-11-03/sessions-timeshift-off/timeshift-off.json | 97f1d263 | **the broken copy** (8101) |
 | 08:23:57 - 08:24:02 | a probe of the station after the build of the reliability phase went on the phone at 08:06 | f649c77e | the server in order |
+| 09:08:14 - 09:12:44 | phase4-recording/loop-rule-check-2026-11-03/ | 0051cee9 (the build of the reliability phase, checked against the published package) | **the broken copy** (8101) |
+| 09:52:01 - 10:01:26 (the two halves of one run) | phase4-recording/clean-ab-2026-11-03/ | 97f1d263 | **the broken copy** for the first half, **the server in order** for the second |
+| 10:00:00 - 10:15:08 (the two halves of one run) | phase4-recording/clean-ab-2-2026-11-03/ | 97f1d263 | **the server in order** for the first half, **the broken copy** for the second |
+| 10:46:33 - 10:50:33 | phase5-reliability/sessions/xtream-radio-1-broken-delivered-build.json | 0051cee9 | **the broken copy** (8101) - six connections: the opening of the stream and the five reconnects of the rule of the loop (`reconnects: 5`) |
+| 12:14:06 - 12:16:55 and 12:17:22 - 12:20:10 (the two halves of the mixing A/B) | phase4-recording/merged-build-check-2026-11-03/ | f22712e3 (the tree of the morning) and then 558fe66d (the tree with the repair) | **the server in order** (8099) - the first station and then the second one |
+| 12:32:47 - 12:36:47 | phase5-reliability/sessions/merged-xtream-radio-1-2.json | 558fe66d (the tree of the merge) | **the server in order** (8099) - one connection of 240 s |
+| 12:51:11 - 12:55:11 | phase4-recording/merged-storm-check-2026-11-03/ | 558fe66d (the tree of the merge) | **the broken copy** (8101) |
+| 14:15:14 - 14:19:39 | phase5-reliability/sessions/clean-rule-off.json | the tip of the reliability phase | **the broken copy** (8101) |
+| 14:20:26 - 14:24:52 | phase5-reliability/sessions/clean-close-off.json | the tip of the reliability phase | **the broken copy** (8101) |
 
 THE FINDING: THE RUN OF 06:13:45 IS A MIXED RUN
 -----------------------------------------------
@@ -170,6 +179,62 @@ WHAT IT DOES NOT CHANGE
 * The cause of the storm is not the recording code of this phase. That is
   measured with one build on one stream and does not depend on the run of the
   other phase.
+
+THE LOGS OF THE SERVERS THAT SURVIVE (the whole day)
+------------------------------------------------------
+A server deletes its own log at every start, so the copies that are kept in
+the workspace are the only windows of the day that still have a witness. The
+tool that finds them walks the workspace and reads the window out of the lines
+of every copy:
+
+    python scripts\map-server-logs.py
+    python scripts\map-server-logs.py --from 08:10:00 --to 08:45:00
+
+The copies and the windows they hold, measured at 14:47 of the 3rd of November:
+
+    the window                    lines  the server            the file
+    09:08:14 -> 09:12:44           199  the broken copy        validation\phase4-recording\loop-rule-check-2026-11-03\broken-copy-log.txt
+    09:52:01 -> 09:56:30           192  the broken copy        validation\phase4-recording\clean-ab-2026-11-03\broken-copy-log.txt
+    09:56:38 -> 10:01:26           200  the server in order    validation\phase4-recording\clean-ab-2026-11-03\good-server-log.txt
+    10:00:00 -> 10:10:23           259  the server in order    validation\phase4-recording\clean-ab-2-2026-11-03\good-server-log.txt
+    10:10:39 -> 10:15:08           192  the broken copy        validation\phase4-recording\clean-ab-2-2026-11-03\broken-copy-log.txt
+    10:46:33 -> 10:50:33           198  the broken copy        validation\phase5-reliability\stream-server.log
+    11:58:25 -> 12:36:47           460  the server in order    validation\phase5-reliability\server-log-placement-2026-11-03\stream-server-log-window.txt
+    12:51:11 -> 12:55:11           199  the broken copy        validation\phase4-recording\merged-storm-check-2026-11-03\broken-copy-log.txt
+    14:15:14 -> 14:19:39           192  the broken copy        validation\phase5-reliability\clean-separation-2026-11-03\stream-server-rule-off.log
+    14:20:26 -> 14:24:52           200  the broken copy        validation\phase5-reliability\clean-separation-2026-11-03\stream-server-close-off.log
+    11:58:25 -> 14:25:31           475  the server in order    scripts\stream-server.log (the live log of the server that runs now)
+
+(The same copies stand in the folder of the phase in the fork and in the
+worktrees; the list above names the place of the workspace. The windows of the
+phase of the reliability after 14:25 were in flight when this was measured and
+are not in the list.)
+
+WHAT IT SAYS ABOUT THE WINDOW OF 08:24
+---------------------------------------
+Nothing holds it. The tool says it in one command:
+
+    python scripts\map-server-logs.py --from 08:10:00 --to 08:45:00
+    ...
+    NO copy of the log of a server holds the window 08:10:00 -> 08:45:00
+
+The same question against the session logs of the runtime of both phases
+answers the same way:
+
+    python scripts\map-server-logs.py --from 08:10:00 --to 08:45:00 --root C:\Users\grego\.minimax\v2\sessions
+
+So the A/B of 08:24 and 08:31 of the phase of the reliability rests on the
+counters of the app and not on the log of the server. The counters are on disk
+and they are a witness of their own: the good half
+(phase5-reliability/sessions/xtream-radio-1-good-fixed-build.json) holds 1
+event, 0 underruns and 0 jumps while its bytes grow to 4,217,968, and the
+broken half (phase5-reliability/sessions/xtream-radio-1-broken-fixed-build.json)
+holds 102 events, 1,042 underruns and 31 jumps. A counter that grows to the
+end belongs to a pure run; a mixture freezes the counters while the bytes go
+on growing, as the run of 06:13 shows.
+
+The oldest copy of the log of a server in the workspace is the one of 09:08:14,
+and the oldest copy of the log of the server IN ORDER is the one of 09:56:38.
 
 THE RULE
 --------

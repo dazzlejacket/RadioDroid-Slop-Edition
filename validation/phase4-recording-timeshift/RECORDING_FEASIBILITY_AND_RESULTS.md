@@ -2509,6 +2509,35 @@ different sessions.
 | **Against the server in order** | **1** event (2,572 ms and 2,601 ms), **0** underruns, **0** jumps, 0 errors, 0 stalls, 0 reconnects, 231,609 and 231,427 ms of 240,316 and 240,218 ms rendered (**96 %**), 4,217,968 and 4,215,712 bytes, 1 reader | **1** event (2,584 ms), **0** underruns, **0** jumps, 0 errors, 0 stalls, 0 reconnects, 231,806 ms of 240,258 ms rendered (**96 %**), 4,217,968 bytes, 1 reader (`sessions/xtream-radio-1-good-fixed-build.json`) |
 | **Against the broken copy on 8101** | **658** and **663** events (24,589 and 24,104 ms), **1,214** and **1,223** underruns, **38** and **39** jumps, 0 errors, 0 stalls, **0** reconnects, 100,962 and 98,931 ms of 240,225 and 240,207 ms rendered (**42 %** and **41 %**), 4,215,712 bytes, 1 reader | **102** events (45,949 ms), **1,042** underruns, **31** jumps, 0 errors, 0 stalls, **5** reconnects and every one of them a success, **26** times the rule of the loop, 120,310 ms of 240,227 ms rendered (**50 %**), 4,219,096 bytes (`sessions/xtream-radio-1-broken-fixed-build.json`); and **111** events (46,780 ms), **1,045** underruns, **40** jumps, 5 reconnects, **27** times the rule, 121,163 ms of 240,224 ms rendered (**50 %**) in the run that **this** phase made against the same broken copy at 09:08 with the same build on the phone (claim 18, `loop-rule-check-2026-11-03/`); and **88** events (48,504 ms), **38** jumps, 5 reconnects and every one of them a success, 4,214,584 bytes and **48 %** rendered (115,748 ms of 239,985 ms) in the run of the other phase of the afternoon with the package that the phase delivers (the report of that phase, the commit `3e90b26` of the workspace) |
 
+**Which of these runs has the witness of the server beside it.** A server
+deletes its own log at every start, so the copies that are kept are the only
+windows of the day that still have a witness. The tool that maps them is
+`scripts/map-server-logs.py` of the workspace:
+
+    python scripts\map-server-logs.py --from 08:10:00 --to 08:45:00
+    ...
+    NO copy of the log of a server holds the window 08:10:00 -> 08:45:00
+
+The clean A/B of this phase (09:51 and 10:05) has the witness of the server on
+**both** halves: the copy of the log of the server in order (09:56:38 ->
+10:01:26 and 10:00:00 -> 10:10:23) and the copy of the log of the broken copy
+(09:52:01 -> 09:56:30 and 10:10:39 -> 10:15:08). The run of 09:08 of this
+phase has it as well (09:08:14 -> 09:12:44), and so has the run of 10:46 of
+the other phase (10:46:33 -> 10:50:33 — six connections: the opening of the
+stream and the five reconnects of the rule of the loop, which the counters of
+the app count as `reconnects: 5`).
+
+The A/B of 08:24 and 08:31 of the other phase has **no** copy of the log of
+the server in order: nothing of the window from 08:10 to 08:45 survives, in
+the workspace or in the session logs of the runtime of the two phases. That
+A/B therefore rests on the counters of the app, and the counters are a witness
+of their own: the good half holds 1 event, 0 underruns and 0 jumps while its
+bytes grow to 4,217,968, and the broken half holds 102 events and 31 jumps. A
+counter that grows to the end belongs to a pure run, while a mixture freezes
+the counters and lets the bytes go on growing (§4.10.1).
+
+The map is in `server-log-2026-11-03/server-log-placement.txt` of this phase.
+
 **What the merge brings, in one line.** Against the stream in order the two
 branches are the same (one event, no underrun, 96 % of the wall clock
 rendered). Against the broken stream they are not: the build of this phase
