@@ -1180,8 +1180,9 @@ of the radio browser, is taken over from the worktree of Phase 5 word for word
 (`radiobrowser/DirectoryList`, `StationSaveManager.replaceTheList()`,
 `FragmentStations`), so that the two branches carry the same fix.
 
-The **nine stations of the reliability phase** were played again with this
-build, with the same script and the same four minutes each: **no stall in any
+The **nine stations of the reliability phase** were played again with the
+**code** of this build (the commit of the phase was written at 03:36, after
+that run), with the same script and the same four minutes each: **no stall in any
 of them**, the same time to the first audio (0.7 s to 4.2 s), the same
 rebuffering, and the bytes **the same to the byte** on the four stations whose
 stream is the same and **+9.6 %** and **+4.3 %** on the two streams that carry
@@ -1196,6 +1197,14 @@ the broken stream with the build of this phase (97f1d263), and the proof is in
 the code (the four statements of the log of the half in order exist in the
 build of the reliability phase and in no other commit of the two branches).
 The A/B with one build on both sides is §4.16 and §4.17 of the report.
+
+**What a capture can and cannot prove:** the four statements of the log are
+the proof of the build, because they are in the capture and in no commit of
+this branch. The absence of a line of this branch proves nothing — the line
+of the buffer of the time shift ("The buffer of the time shift keeps N
+minutes.") is missing in the capture of the half in order as well as in the
+captures of the runs of this build, because it is written when the buffer is
+created and a capture holds what the log of the device still has.
 
 The experiment was made a second time on the 3rd of November, in the evening,
 with the two servers of the workspace under the control of this phase: the

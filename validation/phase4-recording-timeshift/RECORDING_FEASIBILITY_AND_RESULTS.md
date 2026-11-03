@@ -1237,6 +1237,16 @@ audio are kept. The script is the same one
 the folder of the reliability phase was not written to: the script takes the
 folder of the reports from the environment variable `RD_SESSIONS_DIR`.
 
+**The build of that run is the code of this phase, and the commit of the
+phase came after it.** The nine sessions ran between 02:35 and 03:30, and
+the commit that carries the code of the phase (`97f1d263`) was written at
+**03:36:18** — the string of the commit in the resources of the package is
+the head of the branch at the moment of the build (`app/build.gradle`, the
+function `gitHash`), so a package built before that commit carries the hash
+of the commit before it. What the sessions prove is therefore the **code**:
+the stripper of the metadata of the ice is on the phone, and it shows itself
+in the bytes of the two stations that carry metadata blocks (the table below).
+
 ```powershell
 $env:RD_SESSIONS_DIR='...\validation\phase4-recording\sessions-corrected'
 python scripts\run-sessions.py --minutes 4
@@ -1328,6 +1338,24 @@ that half (pid 1655) carries neither the field `playback_loops` nor the lines
 of the trace of the reader, and the installation that put it there is the
 entry of **06:18:44**.
 
+**What a capture can and cannot prove.** The proof of the build is the four
+lines of the reader and the field `playback_loops`: they exist in the build of
+the reliability phase and in no commit of this branch, and they **are** in the
+capture of the process 31628. **The absence of a line of this branch proves
+nothing.** This branch writes a line of its own when the buffer of the time
+shift is created — "The buffer of the time shift keeps N minutes."
+(`recording/TimeshiftManager.java`, the function `ensureSpool()`, which
+`append()` calls) — and that line is missing in the capture of the process
+31628. But it is missing in the captures of the runs of **this** build as
+well: the run of 03:26 of §4.9, the broken half of 06:22, both halves of the
+clean A/B of §4.16 and §4.17, and the two runs of the storm of §4.13. The
+capture of the half in order of the clean A/B holds the **whole life** of the
+app process — from its start at 09:56:52 to the stop at 10:01:25, 56 lines —
+and the line is not in it either. The line is written when the buffer is
+created, and a capture holds what the log of the device still has. In the
+whole workspace the line stands **once**: in the log of the device of the
+check of the merge, at 11:51:02.
+
 | the station "Xtream Radio 1", four minutes | the stream with the eight bytes lost | the stream in order |
 |---|---|---|
 | The rebuffering | **655** events | **1** event |
@@ -1390,7 +1418,7 @@ pairs with one build each are these:
 
 | the build | the stream in order | the stream with the eight bytes lost |
 |---|---|---|
-| **97f1d263** (this phase) | **1** event, **0** underruns — the run of 03:26 of §4.9, with the stripper of the metadata of the ice on the phone (the bytes of the two stations that carry metadata blocks are the proof) | **676** events, **1,264** underruns, **36** jumps — the run of 06:22 |
+| **97f1d263** (this phase) | **1** event, **0** underruns — the clean A/B of §4.16 and §4.17 (the runs of 09:56 and 10:06, with the package of the phase: 2,572 ms and 2,601 ms). The run of 03:26 of §4.9 is the **code** of this phase, but not yet its commit (it was written at 03:36): the stripper of the metadata of the ice is on the phone there (the bytes of the two stations that carry metadata blocks are the proof) | **676** events, **1,264** underruns, **36** jumps — the run of 06:22 |
 | **f649c77e** (the reliability phase) | **1** event, **0** underruns — the run of 06:04 and the run of 07:05 | **21** events, **162** underruns — the run of 06:13:45, and it is a **mixed** run: the first 78 s came from the broken copy, the last 161 s from the server in order (§4.10.1) |
 
 So the broken stream makes the storm on **both** builds, and what the builds
@@ -1566,8 +1594,12 @@ stands under that rule from end to end.
 The phase of the reliability read the same three files of that evening and
 wrote its own reading down (§4.7 of its report; the commits `1a2c8d8`,
 `50af8a9` and `2d75e33` of the workspace, `a32c755d` and `adb2986f` of its
-branch). Its report carries the sentence this section has come to, with the
-names of the two phases exchanged. In the words of this report:
+branch). It came to the same reading from the other side: the process that
+played the stretch (31628) is not the process that ran from 05:57, and the two
+are separated by the installation of 06:01:04 — the installation of the build
+of the reliability phase, which the script of that phase made at 06:00:51.
+Its report carries the sentence this section has come to, with the names of
+the two phases exchanged. In the words of this report:
 
 > The stretch of 06:05:04 to 06:06:54 was played with the **build of the
 > reliability phase** (f649c77e) — the process was the one of the session of
