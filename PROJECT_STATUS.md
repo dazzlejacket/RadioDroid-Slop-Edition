@@ -1657,4 +1657,10 @@ the preferences with `settings_timeshift_minutes` back at 5; the settings of
 the phone are back at the values of the user, the app is stopped, the tunnel
 is at 8099 → 8099, the broken copy on 8101 is stopped and the package of the
 phase of the reliability (`0051cee9`, sha256 `dd1c21fe…`) is back on the
-phone. §4.22 of the report of the phase.
+phone. **And at 16:16 the phone carries the build of the merge instead**, at
+the request of that phase and with its reason: the `app/` tree of `558fe66d`
+is byte for byte the tree that the merge writes, so it carries the code of the
+two phases together and it is the build the decision of the owner is about.
+The package was pulled out of the phone again and hashed: 17,576,021 bytes,
+sha256 `d3ed7574…`. The rows of the history are 332 and not 331: the app
+wrote the station that the window played. §4.22 of the report of the phase.

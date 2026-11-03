@@ -2914,7 +2914,19 @@ copy of the broken server on 8101 is stopped, and the package of the phase of
 the reliability (`0051cee9`, 17,532,948 bytes, sha256
 `dd1c21fe744ce17c184f37500d6a617918f70f89458e53c23a20a15a95ead05f`) is back
 on the phone — pulled off the phone and hashed, so that the hand-back is a
-fact and not a name.
+fact and not a name. The rows of the history are **332** and not 331: the app
+wrote the station that the window played.
+
+**And at 16:16 the phone carries the build of the merge instead of that one.**
+The phase of the reliability asked for it, and the reason is right: the `app/`
+tree of `558fe66d` is byte for byte the tree that the merge writes
+(`git diff d472456d 558fe66d -- app/` is empty), so it carries the code of the
+two phases together and it is the build the decision of the owner is about,
+while `0051cee9` is the tip of the branch of the reliability alone. The
+package was pulled out of the phone again and hashed: **17,576,021 bytes,
+sha256 `d3ed7574d9f2b783c2c6be1169e569881da3562fc844f8f91e0ee8a9b07b68b5`** —
+the same file as the package of the window, to the byte. The app is stopped,
+the tunnel is at 8099 → 8099 and 8101 is free.
 
 **A note on the tool of the screen.** The four failures of the other phase
 (`dump()` in `scripts/ui.py` ignores the result of `uiautomator dump` and does
