@@ -1441,6 +1441,18 @@ changes is how often the player has to wait and how much of the wall clock the
 audio fills. The build of the merge stands in the same band: 99 events, 50 %
 rendered and 1,145 underruns. §4.13.1 of the report of the phase.
 
+**And the time in the buffering is not the counter either.** The build of the
+reliability phase spends **more** time in the buffering state than the base
+(45,949 ms against 26,212 ms) and yet renders **more** of the wall clock (50 %
+against 43 %), because its gaps are eleven times longer and six times fewer
+(102 gaps of about 450 ms against 654 gaps of about 40 ms): the stream that is
+opened again plays, and the wait before it is long. **The counter of the storm
+is the event, not the time.** And the two changes that are on the path of a
+stream that cannot be played — the close of the socket of the abandoned
+connection (`2224b9e6`) and the rule of the loop (`bcc5d7e3`) — are in the
+branch of the reliability only: neither is in the base (`0209ef73`) and neither
+is in this branch.
+
 **Which server answered which run of the phone** — §4.10.1 of the report of the
 phase is new, and the evidence is
 `validation/phase4-recording-timeshift/server-log-2026-11-03/`. The good half

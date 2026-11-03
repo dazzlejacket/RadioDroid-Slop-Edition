@@ -2044,6 +2044,28 @@ inside the band of the base (1,216). The one who decides about the merge
 should read the number of the events and the share of the wall clock, and not
 the number of the underruns.
 
+**And the time in the buffering is not the counter either.** The build of the
+reliability phase spends **more** time in the buffering state than the base:
+**45,949 ms** against **26,212 ms** (the run of 08:35:52 against the run of
+09:32, read out of the files of the runs) — and yet it renders **more** of the
+wall clock, 50 % against 43 %. The reason is the shape of the gaps: the build
+of the reliability phase has **102** gaps of about **450 ms**, the base
+**654** gaps of about **40 ms** — the gaps are eleven times longer and six
+times fewer. The stream that is opened again plays, and the wait before it is
+long. **The counter of the storm is the event, not the time** — and not the
+underruns either.
+
+**And what is on the path of a stream that cannot be played is now named.**
+Two changes of the branch of the reliability are on that path and the base has
+neither: the close of the socket of the abandoned connection (`2224b9e6`,
+"Close the stream that is left and stop the playback from starting twice") and
+the rule of the loop (`bcc5d7e3`, "The player notices a stream that it cannot
+play"). Neither is in the base (`0209ef73`) and **neither is in this branch**:
+`git grep closeConnectionAsync` finds nothing in `0209ef73` and nothing in
+`feature/metadata-pipeline-audit`, and `PlaybackLoopDetector` is in no other
+branch. The base is in the family of the storm (654 events, 43 %), and the
+build of the reliability phase is the one that is different.
+
 The files of the numbers: `base-build-check-2026-11-03/sessions/base-build.json`
 (the base), `storm-2026-11-03/`, `clean-ab-2026-11-03/` and
 `clean-ab-2-2026-11-03/` (this phase), `phase5-reliability/sessions/` (the
