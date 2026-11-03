@@ -1647,6 +1647,20 @@ branches is what brings it here. A merged build wants its own build, its own
 pass of the tests and its own numbers on the phone — it has never been built,
 and the merge is the decision of the owner of the workspace.
 
+**How far that repair goes.** The log of the run of 05:39:06 to 05:42:08 of
+the reliability phase (`validation/phase5-reliability/sessions/loop-rule-final-build.log`,
+read out here) has the rule of the loop at work against the broken stream: the
+stream was opened again at 05:39:57, at 05:40:24, at 05:40:52 and at 05:41:00,
+and at 05:41:24 the app wrote "The stream failed and the attempts are used up.
+Trying again later." The numbers of that phase are the rule fired 14 times,
+every time because the output ran dry, and the run ended with 316 underruns,
+0 errors and 0 stalls (§2.6 and §6.12 of its report). The ladder of the delays
+(1,000, 2,000, 4,000 and 8,000 ms) belongs to the controller of the attempts,
+and the two branches agree on that architecture: the rule counts and asks, the
+controller decides and owns the budget (`ReconnectController` in this branch,
+the policy of the attempts in the other). That is the one place where the
+merge must not end up with two watchdogs.
+
 One small thing is left for the feed of the spool: it costs **3,143 ms** of
 buffering in four minutes on the broken stream (24,286 against 21,143), and
 nothing that can be measured on a stream in order (0 underruns, 1 event, 99 %
