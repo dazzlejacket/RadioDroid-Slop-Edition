@@ -1500,6 +1500,23 @@ two builds** — the two builds stand on the same sources, and the only files
 that were touched in between are the reports of this document and the reports
 of the sessions.
 
+The name of the APK holds the commit `97f1d263` ("Record the station, and
+save a part of the stream"), because the build writes the commit of the head
+of the branch into the name. That commit is the **last commit of the phase
+that changes the program**: the four commits that stand on it (`73b60450`,
+`9dd74942`, `07e57ef3`, `634409fb`) change only this document, the status of
+the project and the evidence of the measurements —
+`git diff --name-only 97f1d263..634409fb` lists **no file of `app/`**. The APK
+of the table above is therefore the program of the head of the branch.
+
+The archive was read to make sure that the two phases did not mix: the dex of
+the APK holds `IcyFrameStripper`, `TimeshiftManager`, `TimeshiftSpool`,
+`TimeshiftSnapshot`, `AudioContainerSniffer`, `RecordingStorage`,
+`MpegFrameAligner`, `RecordingHead`, `RecordingState` and `RecordingMediaKind`,
+and it holds **no** `PlaybackLoopDetector` — that class belongs to the branch
+of the reliability phase (`feature/phase5-playback-reliability`), which is a
+separate branch and is not merged into this one.
+
 The 98 tests that this phase adds are in:
 
 * `app/src/test/java/net/programmierecke/radiodroid2/recording/AudioContainerSnifferTest.java`
