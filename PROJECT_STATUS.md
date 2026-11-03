@@ -1567,9 +1567,13 @@ held five writers of that file and the rules of the file were in each of
 them; all five now go through `scripts/prefs_file.py`, which holds the atomic
 write, the copy that is put back when a key is lost, the check of the keys and
 the reading of the file after the app was stopped. The work found a defect:
-the writers read the file through the shell of adb, whose pty adds a byte to
-every line, so every write of a script made the file of the user bigger and
-changed it. The file is read as bytes everywhere now and was put back into
+two of the writers read the file through the shell of adb, whose pty adds a
+byte to every line on the way out and takes the CR away again on the way in,
+so a writer that pushes what it read leaves a CR at the end of every line —
+one writer of the workspace did that, and the outage check of the other phase
+piped the bytes in and wrote the bytes of the app back, so the file of the
+user was not damaged by it. The file is read as bytes everywhere now and was
+put back into
 the form that the app writes (1,146,516 bytes, sha256 `2166ada2…`); the
 writer is byte-exact. Evidence:
 [the one writer](../validation/phase4-recording/prefs-one-writer-2026-11-03/RESULTS.txt),

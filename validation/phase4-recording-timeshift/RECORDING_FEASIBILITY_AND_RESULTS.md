@@ -919,10 +919,13 @@ file again from time to time — at 03:55:00, when the build of the
 reliability phase was started, and at 06:23, when the build of this phase
 was stopped — so the hash of the file moves, and the comparison above is
 with the file of that time. The file was already in UTF-8 when the copy
-was pulled at 01:41; it is still in UTF-8 (1,146,533 bytes, head
-`3C 3F 78 6D 6C 20 76 65`, sha256 `e6614b32…acd14`), and the keys of the
-user are still in it: 10 keys, the list of the favourites with 40 stations,
-the copy of the directory with 1,000 and the history with 14.
+was pulled at 01:41; it is still in UTF-8 (**the copy of the evening holds
+1,146,533 bytes and the file of the phone is 13 bytes smaller — 1,146,520 —
+because that copy came through the shell of adb and its pty adds a byte to
+every line; head `3C 3F 78 6D 6C 20 76 65`, and `e6614b32…acd14` is the hash
+of the copy, not of the file**), and the keys of the user are still in it: 10
+keys, the list of the favourites with 40 stations, the copy of the directory
+with 1,000 and the history with 14.
 
 The cause is the shell of Windows. A pull that is written with a redirection is
 written as **UTF-16LE with a byte order mark**, because that is what the
@@ -942,15 +945,37 @@ The rule that comes out of it:
 > written back to the phone.
 
 **And this rule was not held everywhere: the readers of the file read it
-through the shell of adb.** The scripts that pulled the file held it, but the
-scripts that *wrote* it did not: `adb shell run-as … cat` gives the output of
-a pty, and that pty adds a byte to every line of the file. A file that is
-read that way and written back holds one byte too many on every line, so
-every write of a script of the workspace made the file of the user bigger and
-turned it into a file that the app has not written. The same file, read the
-two ways on the device: **1,146,542 bytes against 1,146,555**, 13 bytes too
-many — one for every line of the file. (`adb push` is byte-exact: a file of
-14 bytes with three lines came on the device with 14 bytes and no CR.)
+through the shell of adb.** `adb shell run-as … cat` gives the output of a
+pty, and that pty works in **both** directions: on the way out it turns every
+LF of the file into a CR LF, and on the way in it takes the CR away again.
+The measurement, on the device, on the file of the user
+(`scripts/measure-pty.py`):
+
+    adb shell (pty)        1,145,878 bytes, 13 CRLF, 0 bare LF
+    adb exec-out           1,145,865 bytes, 0 CRLF, 13 bare LF
+    the pty gives 13 bytes more — one for every line of the file
+
+**So a writer that pipes the bytes into the phone puts the bytes of the app
+back into the file** — the CR is taken away on the way in: two lines with LF
+came back unchanged, two lines with CR LF came back without the CR. **A
+writer that reads through the pty and pushes what it read does leave a CR at
+the end of every line**, and a second round over that file leaves two: that is
+the state the file of the phone was in at 10:42, **26 CR and 13 LF**. The same
+file, read the two ways: **1,146,542 bytes against 1,146,555**. (`adb push` is
+byte-exact: a file of 14 bytes with three lines came on the device with 14
+bytes and no CR.)
+
+**And which writer did that is in the scripts themselves: one of the five, not
+all of them.** Before the rule was put in one place (the commit `779d094` of
+10:49), `set-timeshift.py` read the file through the pty and **pushed** what it
+had read — that is the writer that left the CRs in the file of the user.
+`radio-browser-outage.py` read it through the pty as well, but it **piped** the
+bytes into the phone, so it wrote the bytes of the app back and did no harm;
+the same is true of the outage check of the other phase of the 1st of November,
+which put the dead proxy in and took it out again — **that check wrote the
+file, and what it wrote were the bytes the app had written, so the file of the
+user was not damaged by it.** The other three read the file with `exec-out` and
+pushed it: byte-exact.
 
 The file is read with `adb exec-out` everywhere now, the pull reads it the
 same way, and the file of the user was put back into the form that the app
@@ -3282,7 +3307,9 @@ stations, the copy of the directory of the radio browser with 1,000, the
 history with 14, and the setting of the buffer of the time shift. The hash
 is the hash of the file of that moment: the app writes the file again from
 time to time, and the file of the 3rd of November, in the evening, is still
-UTF-8 with the same ten keys (1,146,533 bytes, sha256 `e6614b32…acd14`).
+UTF-8 with the same ten keys (the copy of the evening holds 1,146,533 bytes
+and the file of the phone 1,146,520 — the 13 bytes are the pty of the shell of
+adb, §2.18 — and `e6614b32…acd14` is the hash of the copy).
 
 The copy of the same file that is made by the redirection of the shell of
 Windows:
