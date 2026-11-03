@@ -360,6 +360,20 @@ The rule was checked with a program that cuts the same stream into pieces in
 that ends inside a metadata block loses them, and the chance of that is the
 chance of a read ending there.
 
+**And the phase of the reliability has reproduced the defect with a program of
+its own and cuts of its own** (`validation/phase5-reliability/icy-rule-check/`,
+the 3rd of November): a stream of 240,000 bytes with a block of 16 bytes of
+metadata every 16,000 bytes of audio, cut into pieces of a different size in
+every cut, and the two rules written out again in plain Python so that they
+can be read without a phone. The rule of the base loses the bytes of the
+audio in **216 of the 300 cuts** and the rule of the stripper in **none of
+them**. The number is not the one of the program of this phase (82 of 300)
+because the cuts are not the same cuts — the verdict is the same, and it is
+now written down twice, with two programs. The phase of the reliability has
+accepted the finding and does **not** port the stripper into its branch: the
+same file in two branches is a conflict at the merge, and the rule for the
+format of an icy stream belongs in one place — here.
+
 The proof on the device: the recording of the first runs was **shorter than the
 stream it recorded**, and the walk of the frames found the break at the first
 block of the metadata.

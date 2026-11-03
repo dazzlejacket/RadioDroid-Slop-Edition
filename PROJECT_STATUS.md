@@ -1327,6 +1327,24 @@ another number after the change of the station, none 45 seconds later — so
 claim 15 of this phase stands with the delivered package. §4.21 of the report
 of the phase.
 
+**The rule of the base for the metadata of an icy stream is reproduced by the
+other phase, with a program of its own**: a stream of 240,000 bytes with a
+block of 16 bytes of metadata every 16,000 bytes of audio, cut into pieces of
+a different size in every cut, and the two rules written out again in plain
+Python so that they can be read without a phone — **216 of the 300 cuts lose
+the bytes of the audio with the rule of the base and none of them with the
+stripper of this phase** (the number of the program of this phase is 82 of
+300; the cuts are not the same cuts, the verdict is the same). The other phase
+does **not** port the stripper into its branch: the same file in two branches
+is a conflict at the merge, and the rule for the format of an icy stream
+belongs in one place. §1.11 of the report of the phase.
+
+**And the tree that the merge writes now is `4bda5589`**, and its code of
+`app/` is the code that was measured on the phone (`git diff 4bda5589 558fe66d
+-- app/` is empty). The tree `ca1be67e` of the morning is behind it by the
+repair of the mixed station (`0ac08143`, five files and 170 lines), so a
+measurement of it is the measurement of the tree of the morning.
+
 **A defect of the build of this phase was found by the check of the reader of
 the ring buffer**, which the phase of the reliability made for itself
 (`scripts/reader-check.py`, the 3rd of November, in the evening): while a
