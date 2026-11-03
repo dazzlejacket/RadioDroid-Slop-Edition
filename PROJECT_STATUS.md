@@ -1155,6 +1155,16 @@ closed on the wire. After the stop of the playback there is no thread of the
 ring buffer at all. The player was not at fault, and nothing had to be
 changed in it — the measurement was.
 
+**The rule was checked a third time with the build that is on the phone now**
+(`f649c77e`), against the broken server of the session of the recording: the
+rule fired **14 times, and every time because the output ran dry** — the
+buffering of that run was 0.32 times a second, below the limit of the rule on
+its own, so a rule that counted only the returns to the buffering state would
+have stayed silent again. The stream was opened again 4 times, the delays grew
+1,000 → 2,000 → 4,000 → 8,000 ms, the attempts were used up, and the app told
+the user that it would try again later (`playback_loops=7`,
+`audio_underruns=316`, 0 errors, 0 stalls).
+
 The suite of the app: **1298 cases in 155 classes, 0 failures, 3 skipped**.
 The instrumented test of the car: **5 tests, OK**.
 
