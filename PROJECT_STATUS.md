@@ -1131,8 +1131,46 @@ stream again four times, the delays grow from 1,000 ms over 2,000 ms and
 4,000 ms to 8,000 ms, and then the app tells the user that it will try again
 later. The run was made twice with the same result.
 
+**The reader of the station that is left behind: measured, and it was not a
+defect.** The brief asks for exactly one active playback session and for no
+reader of the old stream that survives the change of the station or the stop.
+That cannot be read out of the log of the app alone: the kernel cuts the name
+of a thread after 15 characters, so the thread that reads from the network
+(`RadioRingBufferReader`) and the thread that closes the connection of the
+stream that is left (`RadioRingBufferCloser`) are both called
+`RadioRingBuffer`, and the counter of the readers of the session counts both
+of them — "2 readers" does not mean two readers. The log of the mock server
+of the workspace cannot tell the connections of one check from the
+connections of another either, because two checks share one server.
+
+So the app writes down the life of the reader (the ring buffer is released,
+the connection of the stream is closed, the reader of the stream is finished),
+and the phase measured it with a proxy of its own that writes down every
+connection of the phone. **While a station plays there is one thread of the
+ring buffer; after the change of the station there is still one, but it is a
+thread with another number — the reader of the old station is gone.** The app
+releases the ring buffer, closes the connection and ends the reader in 7 ms,
+before the next station is opened, and the proxy sees the old connection
+closed on the wire. After the stop of the playback there is no thread of the
+ring buffer at all. The player was not at fault, and nothing had to be
+changed in it — the measurement was.
+
 The suite of the app: **1298 cases in 155 classes, 0 failures, 3 skipped**.
 The instrumented test of the car: **5 tests, OK**.
+
+The build of the phase, run on the committed state:
+
+```
+classes=155 tests=1298 failures=0 errors=0 skipped=3
+lint: 0 errors
+RadioDroid-free-debug-DEV-0.86.912-morckx-f649c77e.apk   (17,532,947 bytes)
+RadioDroid-play-debug-DEV-0.86.912-morckx-f649c77e.apk   (18,935,996 bytes)
+```
+
+The free flavour is the one that is on the phone (the 3rd of November, 05:25),
+installed over the build before it with `adb install -r -d`, so the data of the
+user stayed in place: 2309 stations, 34 favourites, 2286 imported, and the
+file of the preferences is UTF-8 with its 10 keys.
 
 Report: [the results of the phase](validation/phase5-reliability/RESULTS.md).
 Evidence: [the report of the phase](../validation/phase5-reliability/RADIO_RELIABILITY_RESULTS.md).

@@ -32,6 +32,9 @@ The full report with every measurement is in the workspace of the phases:
 | `faae22a6` | The record of the phase. |
 | `f8c230d5` | The number of the loops is kept over the whole session of the station. |
 | `440d9238` | The limits of the rule come from the numbers that the phone measured, and the times that the output ran dry became a second sign of a stream that cannot be played. |
+| `2450bf40` | The record of the phase: the rule was checked on the phone and it fired. |
+| `21ff8a87` | The record of the phase. |
+| `f649c77e` | Write down the life of the reader of a stream, so that the reader of the station that is left can be checked. |
 
 ## 2. The new rules, in plain Java
 
@@ -91,6 +94,7 @@ OK (5 tests)
 |---|---|
 | the radio browser during an outage | one attempt for a question, the answer of the last time, and **zero** attempts after the second failure — the broken mirror is not hammered |
 | the change of the station | one reader of the ring buffer before, during and after the change, none after the stop |
+| the reader of the station that is left behind | measured again with the trace of the app and with a proxy that writes down every connection of the phone: **one** thread of the ring buffer while a station plays, **one** thread with **another number** after the change of the station (the reader of the old station is gone), **none** after the stop. The app releases the ring buffer, closes the connection and ends the reader in **7 ms**, before the next station is opened |
 | the tree of the car | 5 tests, OK; 41 favourites with their images, 51 nodes of folders and 2286 stations through the folders |
 | the data of the user | 2307 stations, 35 favourites, 2286 imported — the same before and after every run |
 | the list of the favourites | the file of the preferences held **exactly one key** on the 1st of November (the copy of the directory of the radio browser): the favourites, the history and every setting of the user were gone from it. The list was put back (41 stations of the walk of the 1st of November plus one of the Phase 4 session); on the 3rd of November the list holds 40 stations and the database 34 |
