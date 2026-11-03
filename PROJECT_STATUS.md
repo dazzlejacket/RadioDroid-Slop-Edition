@@ -1155,6 +1155,17 @@ from scratch from the commit of the phase. The build before the commit gave a
 bigger APK (19,747,085 and 21,479,950 bytes): that build was an incremental
 one, and no file of the program was changed between the two builds.
 
+**And the build of the tip of the branch** (`98e7742d`): from scratch,
+`BUILD SUCCESSFUL in 54s`, **1348 unit tests in 161 suites, 0 failures, 0
+errors, 3 skipped**, lint with **0 errors** — the two packages
+`RadioDroid-free-debug-DEV-0.86.912-morckx-98e7742d.apk` (17,564,904 bytes,
+sha256 `887b967f…`) and `RadioDroid-play-debug-DEV-0.86.912-morckx-98e7742d.apk`
+(18,967,648 bytes, sha256 `6072d029…`), and the hash of the tip is in the
+resources of both. Two commits of the code came after the commit of the phase:
+the repair of the mixed station (`0ac08143`) and the move of two members that
+keeps the merge free of a conflict (`32ecda40`, no change of the behaviour).
+Evidence: [the build of the tip](../validation/phase4-recording/branch-tip-build-2026-11-03/RESULTS.txt).
+
 Measured on the phone: the recording of 12 seconds is **1,472 whole frames**
 of 417 bytes, and the clip of 4 minutes and 11 seconds is **9,628 whole
 frames**. Neither file has a broken place, and neither holds the metadata of
