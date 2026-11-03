@@ -1331,7 +1331,7 @@ pairs with one build each are these:
 | the build | the stream in order | the stream with the eight bytes lost |
 |---|---|---|
 | **97f1d263** (this phase) | **1** event, **0** underruns — the run of 03:26 of §4.9, with the stripper of the metadata of the ice on the phone (the bytes of the two stations that carry metadata blocks are the proof) | **676** events, **1,264** underruns, **36** jumps — the run of 06:22 |
-| **f649c77e** (the reliability phase) | **1** event, **0** underruns — the run of 06:04 | **21** to **24** events, **162** to **180** underruns — the runs of the reliability phase |
+| **f649c77e** (the reliability phase) | **1** event, **0** underruns — the run of 06:04 and the run of 07:05 | **21** events, **162** underruns — the run of 06:13:45, and it is a **mixed** run: the first 78 s came from the broken copy, the last 161 s from the server in order (§4.10.1) |
 
 So the broken stream makes the storm on **both** builds, and what the builds
 differ in is the count of the storm: the rule of the loop of the reliability
@@ -1399,6 +1399,65 @@ one run.
 The two files of the runs are
 `sessions-xtream-again/whole/xtream-radio-1.json` and
 `sessions-xtream-again/broken/xtream-radio-1.json`.
+
+### 4.10.1 Which server answered which run — the log of the servers
+
+The table above cannot be read without knowing which server stood behind the
+tunnel of the phone in each run. The log of a server is the witness: the app
+always asks for `http://127.0.0.1:8099/…`, and the server that answers it
+writes a line for every answer. The tool that reads the log is
+`scripts/place-stream-traffic.py` of the workspace, the evidence is
+`server-log-2026-11-03/server-log-placement.txt`.
+
+| the run | the file | the build | the server that answered it |
+|---|---|---|---|
+| 06:02:55 – 06:06:54, the good half | `sessions-xtream-again/whole/xtream-radio-1.json` | f649c77e | **the server in order** (8099), in two pieces: 96 s and 109 s |
+| 06:13:45 – 06:17:50 | `validation/phase5-reliability/sessions/xtream-radio-1-clean.json` | f649c77e | **both**: the broken copy for the first 78 s, **the server in order for the last 161 s** |
+| about 06:19 – 06:23:05, the broken half | `sessions-xtream-again/broken/xtream-radio-1.json` | 97f1d263 | **the broken copy** (8101) — nothing of the phone is in the log of the server in order |
+| 07:30:43 – 07:34:43 and 07:36:36 – 07:40:36, the storm | `storm-2026-11-03/sessions-timeshift-on/…` and `…/timeshift-off/…` | 97f1d263 | **the broken copy** (8101), two connections of 240 s each |
+
+**The run of 06:13:45 of the reliability phase is a mixed run, and the row of
+the table above now says so.** Three witnesses say it:
+
+1. The log of the server in order holds a connection of the phone on the path
+   of the station from **06:15:04 to 06:17:46** — 161 seconds. The app opened
+   that stream at 06:15:03.733 ("The stream is opened again. url=…") and closed
+   it at 06:17:45.690 ("The connection of the stream is closed by the app."),
+   and the server saw the connection open 0.3 s after the first and close 0.3 s
+   after the second.
+2. The log of the server in order holds **nothing** between 06:06:54 and
+   06:15:04. The app was playing from 06:13:45, so the first 78 seconds of that
+   run did not come from that server. The broken copy is the only other server
+   of the workspace, and it serves the broken transport stream.
+3. The counters of the app say it too: at 06:14:49 they are 99 underruns and
+   12 events with 1,126,872 bytes, at 06:15:49 they are 162 and 21 with
+   2,184,560 bytes, and at 06:17:45 they are still 162 and 21 with 4,219,096
+   bytes. The counters stopped at 06:15:04 and the bytes went on growing by a
+   megabyte a minute: the last 161 seconds were clean. Before that the log of
+   the app is full of "The audio output ran dry" and of two reconnects — the
+   symptom of the broken stream.
+
+So the **21** events, the **162** underruns and the **78 %** of the wall clock
+rendered of that run are the numbers of a mixture: 78 seconds of the broken
+stream and 161 seconds of the stream in order. They are not a measurement of
+the broken stream with the build of the reliability phase.
+
+**What the finding does not touch.** The two halves of the A/B of this phase
+are pure runs: the good half is in the log of the server in order in two
+pieces, and the broken half is nowhere in it. The test of the storm is a pair
+of connections of 240 seconds each in the log of the broken copy. And the
+cause of the storm — the recording code of this phase or the base — is
+measured with one build on one stream, so it does not depend on the run of the
+other phase.
+
+**The tunnel is shared state, and the switch was not announced.** In the
+window from 06:11 to 06:19 the tunnel of the phone was switched more than
+once; the switch at 06:15 is the one that turned a run of the broken stream
+into a mixed run. The log of the phone cannot say who switched it — the
+script of this phase does not touch the tunnel (`scripts/long-session.py`
+holds no `adb reverse`) — so it was done by hand, by one of the two phases,
+without a word. The rule stands: whoever switches the tunnel says so, and it
+is left at 8099 → 8099 at the end of every turn.
 
 ### 4.11 What was lost in the middle of the run, and the two threads of the ring buffer
 
@@ -1516,12 +1575,21 @@ The commands are in §6.6, the evidence in `reconnect/`.
 ### 4.13 The storm on a broken stream, and what it is **not** caused by
 
 The reliability phase measured the same broken stream with the build of this
-phase and with the build of that phase, and the difference was thirty times:
-**677** rebuffering events and 43 % of the wall clock rendered against **21**
-events and 78 %. The cause that the phase named is a line of this branch: the
-bytes of the stream are written into the spool of the time shift on the thread
-that reads the stream (`onDataSourceBytesRead` → `feedTimeshift` →
-`TimeshiftManager.append`), and that happens "also when nothing is being
+phase and with the build of that phase, and the difference looked like thirty
+times: **677** rebuffering events and 43 % of the wall clock rendered against
+**21** events and 78 %. **That was not a comparison of two builds on one
+stream**, and §4.10.1 says why: the run of 06:13:45 is a mixed run — 78
+seconds of the broken stream and 161 seconds of the stream in order — so its
+21 events and its 78 % cover a mixture. The difference between the two builds
+on the broken stream is still there, and the clean part of that run measures
+it: in its **78 seconds of the broken stream** the build of the reliability
+phase counted **21** events and **162** underruns (0.27 events a second), where
+the build of this phase counts **676** events and **1,264** underruns in 240
+seconds (2.8 events a second) — **ten times** as many events and two and a
+half times as many underruns. The cause that the phase named is a line of this
+branch: the bytes of the stream are written into the spool of the time shift
+on the thread that reads the stream (`onDataSourceBytesRead` → `feedTimeshift`
+→ `TimeshiftManager.append`), and that happens "also when nothing is being
 recorded".
 
 The test that settles it needs no new build. The setting

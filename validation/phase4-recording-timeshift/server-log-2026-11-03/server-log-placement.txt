@@ -1,0 +1,154 @@
+The traffic of the phone in the log of the servers
+3rd of November 2026 - the phase of the recording
+
+WHAT THIS FILE HOLDS
+--------------------
+Every run of the phone of the 3rd of November, placed against the server that
+answered it. The log of a server is the only witness of the side of the tunnel
+the phone was on: the app always asks for http://127.0.0.1:8099/..., so the log
+of the server that answered it says which server stood behind the tunnel.
+
+The command
+-----------
+    python scripts\place-stream-traffic.py scripts\stream-server.log --path /xtream/live/radiodroid/secret/1.ts --runs
+    python scripts\place-stream-traffic.py validation\phase5-reliability\stream-server.log --path /xtream/live/radiodroid/secret/1.ts --runs
+
+The tool is new and it is in the workspace: scripts/place-stream-traffic.py. The
+log of a server holds one line for every answer: <epoch>\t<path>\t<note>. The
+line "the station of an xtream server" opens a connection to the station of the
+playlist of a server, and the lines "the tables of the program again" are the
+answers to it. A gap in the lines of the path is a connection that was closed.
+
+THE SERVER IN ORDER (the port 8099, scripts/stream-server.py)
+-------------------------------------------------------------
+It was started at 05:47:13 and it held the port until the end of the phase.
+Its log holds 1,185 lines from 05:47:26 to 07:18:28. The lines of the path of
+the station of the playlist of a server:
+
+    minute  answers  the paths
+    06:02         4  {'/xtream/live/radiodroid/secret/1.ts': 4}
+    06:03        46  {'/xtream/live/radiodroid/secret/1.ts': 46}
+    06:04        25  {'/xtream/live/radiodroid/secret/1.ts': 25}
+    06:05        42  {'/xtream/live/radiodroid/secret/1.ts': 42}
+    06:06        43  {'/xtream/live/radiodroid/secret/1.ts': 43}
+    06:15        43  {'/xtream/live/radiodroid/secret/1.ts': 43}
+    06:16        46  {'/xtream/live/radiodroid/secret/1.ts': 46}
+    06:17        36  {'/xtream/live/radiodroid/secret/1.ts': 36}
+    06:21        12  {'/xtream/live/radiodroid/secret/1.ts': 12}
+    06:22         4  {'/xtream/live/radiodroid/secret/1.ts': 4}
+    06:56         6  {'/xtream/live/radiodroid/secret/1.ts': 6}
+    06:57        46  {'/xtream/live/radiodroid/secret/1.ts': 46}
+    06:58         5  {'/xtream/live/radiodroid/secret/1.ts': 5}
+    07:02         3  {'/xtream/live/radiodroid/secret/1.ts': 3}
+    07:05         3  {'/xtream/live/radiodroid/secret/1.ts': 3}
+    07:06        45  {'/xtream/live/radiodroid/secret/1.ts': 45}
+    07:07        46  {'/xtream/live/radiodroid/secret/1.ts': 46}
+    07:08        46  {'/xtream/live/radiodroid/secret/1.ts': 46}
+    07:09        45  {'/xtream/live/radiodroid/secret/1.ts': 45}
+    07:12        40  {'/xtream/live/radiodroid/secret/1.ts': 40}
+    07:13        46  {'/xtream/live/radiodroid/secret/1.ts': 46}
+    07:14        46  {'/xtream/live/radiodroid/secret/1.ts': 46}
+    07:15        46  {'/xtream/live/radiodroid/secret/1.ts': 46}
+    07:16        46  {'/xtream/live/radiodroid/secret/1.ts': 46}
+    07:17        46  {'/xtream/live/radiodroid/secret/1.ts': 46}
+    07:18        22  {'/xtream/live/radiodroid/secret/1.ts': 22}
+
+The connections of the phone, read out of the log:
+
+    06:02:55 -> 06:04:31  ( 96 s,   74 answers)
+    06:05:05 -> 06:06:54  (109 s,   84 answers)
+    06:15:04 -> 06:17:46  (161 s,  124 answers)
+    06:21:45 -> 06:22:04  ( 19 s,   15 answers)
+    06:56:52 -> 06:58:05  ( 73 s,   56 answers)
+    07:02:50 -> 07:02:53  (  2 s,    2 answers)
+    07:05:57 -> 07:09:57  (240 s,  184 answers)
+    07:12:08 -> 07:18:28  (379 s,  291 answers)
+    08:23:57 -> 08:24:02  (  5 s,    4 answers)
+
+THE BROKEN COPY (the port 8101, validation/phase5-reliability/stream-server-broken-ts.py)
+----------------------------------------------------------------------------------------
+The server deletes its own log at every start, so its log holds only what came
+after 07:30:14: the test of the storm of section 4.13 of the report of the phase
+and nothing else.
+
+    07:30:43 -> 07:34:43  (240 s,  184 answers)
+    07:36:36 -> 07:40:36  (240 s,  184 answers)
+
+Two connections of 240 seconds each: the two runs of the storm, the one with the
+time shift on and the one with it off.
+
+WHAT EACH RUN WAS
+-----------------
+| the run | the file of the run | the build | the server that answered it |
+|---|---|---|---|
+| 06:02:55 - 06:06:54 (the two parts of one run) | phase4-recording/sessions-xtream-again/whole/xtream-radio-1.json | f649c77e | **the server in order** (8099) - both parts, 96 s and 109 s |
+| 06:13:45 - 06:17:50 | phase5-reliability/sessions/xtream-radio-1-clean.json | f649c77e | **both**: the broken copy for the first 78 s, **the server in order for the last 161 s** |
+| 06:21:45 - 06:22:04 | the measurement of the tool of this phase (measure-ts-payload.py, 20 s) | - | the server in order (19 s) |
+| 06:19:45 - 06:23:45 | phase4-recording/sessions-xtream-again/broken/xtream-radio-1.json | 97f1d263 | **the broken copy** (8101) - nothing of the phone is in the log of the server in order |
+| 06:56:52 - 06:58:05 | phase5-reliability/sessions/xtream-radio-1-good-interrupted.json | f649c77e | the server in order |
+| 07:02:50 - 07:02:53 | a probe of the station of the phone | f649c77e | the server in order |
+| 07:05:36 - 07:09:56 (the stream: 07:05:57 - 07:09:57) | phase5-reliability/sessions/xtream-radio-1-good.json | f649c77e | the server in order |
+| 07:12:08 - 07:18:28 | the app of the phone kept the station of the 07:05 run playing | f649c77e | the server in order |
+| 07:18:38 - 07:22:35 | phase5-reliability/sessions/xtream-radio-1-broken-their-build.json | 97f1d263 | **the broken copy** (8101) - the log of the server in order ends at 07:18:28 |
+| 07:30:43 - 07:34:43 | phase4-recording/storm-2026-11-03/sessions-timeshift-on/timeshift-on.json | 97f1d263 | **the broken copy** (8101) |
+| 07:36:36 - 07:40:36 | phase4-recording/storm-2026-11-03/sessions-timeshift-off/timeshift-off.json | 97f1d263 | **the broken copy** (8101) |
+| 08:23:57 - 08:24:02 | a probe of the station after the build of the reliability phase went on the phone at 08:06 | f649c77e | the server in order |
+
+THE FINDING: THE RUN OF 06:13:45 IS A MIXED RUN
+-----------------------------------------------
+The file of the run is phase5-reliability/sessions/xtream-radio-1-clean.json
+(the process 32743, the build f649c77e). It is filed as a run of the broken
+stream. It is not one: it is the broken stream for 78 seconds and the stream in
+order for 161 seconds, and the switch happened at 06:15:03.
+
+Three independent witnesses say so.
+
+1. The log of the server in order holds a connection of the phone on the path of
+   the station from 06:15:04 to 06:17:46 - 161 seconds. The app opened that
+   stream at 06:15:03.733 ("The stream is opened again. url=http://127.0.0.1:8099/
+   xtream/live/radiodroid/secret/1.ts") and closed it at 06:17:45.690 ("The
+   connection of the stream is closed by the app."), and the server saw the
+   connection open 0.3 s after the first and close 0.3 s after the second.
+
+2. The log of the server in order holds NOTHING between 06:06:54 and 06:15:04.
+   The app was playing from 06:13:45, so the first 78 seconds of its run did not
+   come from that server. The broken copy is the only other server of the
+   workspace, and it serves the broken transport stream.
+
+3. The counters of the app say it too. The metrics of the run at 06:14:49 are
+   99 underruns and 12 events with 1,126,872 bytes; at 06:15:49 they are 162
+   underruns and 21 events with 2,184,560 bytes; at the end, at 06:17:45, they
+   are 162 underruns and 21 events with 4,219,096 bytes. The counters stopped
+   at 06:15:04 and the bytes went on growing by a megabyte a minute: the last
+   161 seconds were clean. Before that the log of the app is full of "The audio
+   output ran dry" and "The audio output runs dry again and again. The stream
+   cannot be played." and of two reconnects - the symptom of the broken stream.
+
+So the 21 events, the 162 underruns and the 78 % of the wall clock rendered of
+that run are the numbers of a mixture: 78 seconds of the broken stream and 161
+seconds of the stream in order.
+
+WHAT IT DOES NOT CHANGE
+-----------------------
+* The broken half of the A/B of this phase (the run of 06:22, the build
+  97f1d263, 676 events, 1,264 underruns, 36 jumps of the position) is a pure
+  run of the broken stream: the log of the server in order holds nothing of the
+  phone between 06:17:46 and 07:02, and the log of the broken copy holds the two
+  runs of the storm of 240 seconds each.
+* The good half of the A/B (the run of 06:04, the build f649c77e) is a pure run
+  of the stream in order: both of its parts are in the log of the server in
+  order (96 s and 109 s).
+* The test of the storm (663 events with the time shift on, 669 with it off) is
+  a pair of runs of 240 seconds each against the broken copy, and the log of the
+  broken copy holds both of them.
+* The cause of the storm is not the recording code of this phase. That is
+  measured with one build on one stream and does not depend on the run of the
+  other phase.
+
+THE RULE
+--------
+The tunnel of the phone is shared state. Whoever switches it says so, and it is
+left at 8099 -> 8099 at the end of every turn. In the window of 06:09 to 06:19
+it was switched more than once, and the switch at 06:15 was not announced by
+either phase. The log of the phone cannot say who switched it; the log of the
+server says what it did. This file is what the log of the server says.
