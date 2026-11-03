@@ -1291,7 +1291,7 @@ its worst: **1463** returns to the buffering state in the first minute and **9.2
 9.6** a second afterwards. The rule of the loop is what asks for the recovery.
 §8.11 of the report.
 
-**And the clean test says it with the rest of the branch held still.** Two
+**And the clean test says it with the rest of the branch held still.** Three
 builds of the tip of the branch (`8bd4349e`), each with **one line changed**
 and each four minutes against the broken copy of the server on 8101: the rule
 of the loop switched off gives **676** rebuffering events, **43.1 %** of the
@@ -1300,8 +1300,15 @@ of the base (654 events, 43 %), so the close of the socket, the gate of the
 request, the type of the content and the repair of the focus do not bound the
 storm; the close of the socket switched off gives **102** events, **49.6 %**
 rendered, **5** reconnects that all succeeded and **26** times the rule — the
-numbers of the tip itself. The package of each build was pulled out of the
-phone and hashed before its run; the files are in
+numbers of the tip itself; and the rule **alone** — the release of the ring
+buffer before a new stream and the close of the socket both off — gives
+**97** events, **51.0 %** rendered, **5** reconnects and **30** times the rule:
+the storm is bounded, a little better than the tip. **So the rule of the loop
+is what bounds the storm and the two clean-ups are not.** What the clean-ups
+are worth shows in the same run: with them off the phone holds **6** live
+readers at the end instead of one and pulls **18,257,244** bytes off the wire
+in the same four minutes instead of 4,221,728. The package of each build was
+pulled out of the phone and hashed before its run; the files are in
 `validation/phase5-reliability/clean-separation-2026-11-03/` of the workspace.
 
 **The storm is the behaviour of the base, and the repair of it arrives with the
