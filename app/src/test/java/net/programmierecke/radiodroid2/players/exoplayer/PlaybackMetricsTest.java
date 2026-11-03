@@ -246,4 +246,19 @@ class PlaybackMetricsTest {
         assertEquals(1, metrics.asMap(5000).get("reconnect_successes"));
     }
 
+    @Test void theLoopsAreCountedOverTheWholeSessionOfTheStation() {
+        PlaybackMetrics metrics = new PlaybackMetrics();
+        metrics.onStreamStarted(0);
+        metrics.onPlaybackLoop(1000);
+
+        // The stream is opened again. The new stream starts with a clean slate,
+        // but the number of the loops is not thrown away: it says how often
+        // the station went back to buffering again and again.
+        metrics.onStreamStarted(2000);
+        metrics.onPlaybackLoop(3000);
+
+        assertEquals(2, metrics.asMap(4000).get("playback_loops"));
+        assertEquals(0, metrics.asMap(4000).get("buffering_events"));
+    }
+
 }
