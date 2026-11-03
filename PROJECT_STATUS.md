@@ -1311,6 +1311,14 @@ in the same four minutes instead of 4,221,728. The package of each build was
 pulled out of the phone and hashed before its run; the files are in
 `validation/phase5-reliability/clean-separation-2026-11-03/` of the workspace.
 
+**And the counter of the clean test says the same.** The underruns of the three
+cells are **1,261** (the rule of the loop off), **1,009** (the close of the
+socket off) and **1,071** (the rule alone) — a fifth apart and inside the band
+of 955 to 1,292 that the session of the recording read out of the runs of both
+phases (its claim 40) — while their events are **676**, **102** and **97**.
+What the rule changes is how often the player has to wait and how much of the
+wall clock the audio fills, and not how often the decoder runs dry.
+
 **The storm is the behaviour of the base, and the repair of it arrives with the
 merge.** The phase of the recording put the base of the two branches
 (`0209ef73`) on the phone: **654** events, 26,212 ms of buffering, **0**
