@@ -88,6 +88,7 @@ WHAT EACH RUN WAS
 | 06:56:52 - 06:58:05 | phase5-reliability/sessions/xtream-radio-1-good-interrupted.json | f649c77e | the server in order |
 | 07:02:50 - 07:02:53 | a probe of the station of the phone | f649c77e | the server in order |
 | 07:05:36 - 07:09:56 (the stream: 07:05:57 - 07:09:57) | phase5-reliability/sessions/xtream-radio-1-good.json | f649c77e | the server in order |
+| 07:09:45 - 07:13:45, the broken half of the reliability phase (no file of its own) | - | f649c77e | **both**: the broken copy for the first 143 s, **the server in order from 07:12:08 to 07:13:45** |
 | 07:12:08 - 07:18:28 | the app of the phone kept the station of the 07:05 run playing | f649c77e | the server in order |
 | 07:18:38 - 07:22:35 | phase5-reliability/sessions/xtream-radio-1-broken-their-build.json | 97f1d263 | **the broken copy** (8101) - the log of the server in order ends at 07:18:28 |
 | 07:30:43 - 07:34:43 | phase4-recording/storm-2026-11-03/sessions-timeshift-on/timeshift-on.json | 97f1d263 | **the broken copy** (8101) |
@@ -127,6 +128,31 @@ Three independent witnesses say so.
 So the 21 events, the 162 underruns and the 78 % of the wall clock rendered of
 that run are the numbers of a mixture: 78 seconds of the broken stream and 161
 seconds of the stream in order.
+
+THE THIRD MIXED RUN: 07:09:45
+----------------------------
+The broken half of the reliability phase of 07:09:45 is the same story, and it
+has no file of its own. Three things say it:
+
+1. The log of the server in order holds **one** request on the path of the
+   station in the whole window from 07:11:30 to 07:15:30: it was opened at
+   **07:12:08** and it was answered every 1.3 s until 07:18:28. There is no
+   second request, and there is none at 07:14:26 either.
+2. The metrics of the app at the end of that run (the DIAG line of 07:13:45)
+   are **24** rebuffering events and **180** underruns. Those are the numbers
+   of the broken stream: the stream in order gives 1 event and 0 underruns in
+   four minutes. The counters had stopped growing at 07:12:08, when the
+   stream became the stream in order.
+3. The app instance of that run sits between the two app instances of the
+   reliability phase that have files — 10364 at 07:05 and 11911 at 07:18 — so
+   it is the app of the reliability phase, and its build was f649c77e.
+
+So that run was the **broken** stream for 143 seconds and the stream **in
+order** from 07:12:08 to 07:13:45, and its 24 events and its 180 underruns
+belong to the first part. The connection of the server in order stayed open
+until 07:18:28 because the reader of the stream that is left behind stays
+alive after the playback is stopped (§4.11 of the report of the phase) and the
+tunnel of adb holds the socket of the phone.
 
 WHAT IT DOES NOT CHANGE
 -----------------------

@@ -1414,6 +1414,8 @@ writes a line for every answer. The tool that reads the log is
 | 06:02:55 – 06:06:54, the good half | `sessions-xtream-again/whole/xtream-radio-1.json` | f649c77e | **the server in order** (8099), in two pieces: 96 s and 109 s |
 | 06:13:45 – 06:17:50 | `validation/phase5-reliability/sessions/xtream-radio-1-clean.json` | f649c77e | **both**: the broken copy for the first 78 s, **the server in order for the last 161 s** |
 | about 06:19 – 06:23:05, the broken half | `sessions-xtream-again/broken/xtream-radio-1.json` | 97f1d263 | **the broken copy** (8101) — nothing of the phone is in the log of the server in order |
+| 07:05:56 – 07:09:57 | `validation/phase5-reliability/sessions/xtream-radio-1-good.json` | f649c77e | the server in order |
+| 07:09:45 – 07:13:45, the broken half of the reliability phase (no file of its own) | — | f649c77e | **both**: the broken copy for the first 143 s, **the server in order from 07:12:08 to 07:13:45** |
 | 07:30:43 – 07:34:43 and 07:36:36 – 07:40:36, the storm | `storm-2026-11-03/sessions-timeshift-on/…` and `…/timeshift-off/…` | 97f1d263 | **the broken copy** (8101), two connections of 240 s each |
 
 **The run of 06:13:45 of the reliability phase is a mixed run, and the row of
