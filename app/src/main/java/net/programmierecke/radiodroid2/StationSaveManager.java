@@ -142,6 +142,33 @@ public class StationSaveManager extends Observable {
         }
         listStations.addAll(stations);
     }
+
+    /**
+     * Puts a new list in place of the old one and writes it.
+     *
+     * <p>Unlike {@link #clear()} followed by {@link #addAll(List)}, the list
+     * that was there stays in the file of the preferences until the new list
+     * is complete. The copy of the directory of the radio browser is used
+     * when the network is not there, and it must not be empty in the file
+     * while the new list is being put in place.</p>
+     */
+    public void replaceTheList(List<DataRadioStation> stations) {
+        List<DataRadioStation> oldStation = listStations;
+        listStations = new ArrayList<>();
+        if (stations != null) {
+            for (DataRadioStation station : stations) {
+                station.queue = this;
+                listStations.add(station);
+            }
+        }
+        Save();
+        notifyObservers();
+        if (stationStatusListener != null) {
+            for (DataRadioStation station : oldStation) {
+                stationStatusListener.onStationStatusChanged(station, false);
+            }
+        }
+    }
     
     public DataRadioStation getLast() {
         if (!listStations.isEmpty()) {

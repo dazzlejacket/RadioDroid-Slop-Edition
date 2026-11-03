@@ -1,0 +1,69 @@
+=== the recording and the time shift of RadioDroid ===
+the device is moto g power 5G - 2024
+the system is Android 15
+=== the server of the checks ===
+    the device reaches the server through the port 8099
+    the server answers with the interval of the metadata: 16000
+    the first bytes of the stream: ff fb 90 00 00 00 00 00 00 00 00 00 00 00 00 00
+  [ok] the server serves the stream with the metadata of an icy stream
+=== the recordings of the device ===
+    the folder of the recordings holds 0 files now
+=== a station with the metadata of an icy stream ===
+    the station is already in the app, so it is not added again
+  [ok] the station is in the app
+=== a recording of the station ===
+  [ok] the station plays
+    picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\run7\03_player.png
+    the indicator says: 00:00, 26.1 KB
+  [ok] the indicator shows the time of the recording - the time is empty
+  [ok] the indicator shows the size of the recording - the size is empty
+    picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\run7\04_recording_running.png
+    the device holds 1 recordings: Phase_4_Icy_-_Rad_2026-11-02_22-29.mp3
+  [ok] the recording was saved
+  [ok] the recording could be pulled off the device
+    Phase_4_Icy_-_Rad_2026-11-02_22-29.mp3: 613824 bytes, 1472 frames, 38452 ms, the audio breaks at 613824
+  [ok] the recording is a file of mpeg audio
+  [ok] the recording holds whole frames of audio - the audio breaks at 613824 of 613824 bytes
+  [ok] the recording holds more than five seconds - 38452 ms
+  [ok] the recording holds no metadata of the stream
+  [ok] the name of the recording carries the extension of the audio - Phase_4_Icy_-_Rad_2026-11-02_22-29.mp3
+=== a part of the stream out of the buffer of the time shift ===
+    the stream plays for 75 seconds, so that the buffer holds a minute
+    picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\run7\05_recordings_page.png
+    the buffer says: 00:13 in the buffer
+  [ok] the page shows how much the buffer holds - the text is empty
+  [ok] the buffer holds the stream that ran - the buffer is empty
+  [ok] the action to save a part of the stream is there
+    picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\run7\06_save_menu.png
+    the menu offers: Save everything in the buffer (02:20)
+  [ok] the menu offers the lengths the buffer holds
+    picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\run7\07_clip_saved.png
+    the device holds 1 recordings now
+  [FAIL] the part of the stream was saved
+=== a recording and the next station ===
+    the indicator says 26.1 KB before the change
+    the indicator says 26.1 KB before and None after the change
+  [ok] the recording was ended by the change of the station - the indicator still says None
+    the device holds 2 recordings
+  [ok] the recording of the first station was saved
+=== a recording that the death of the app cuts short ===
+    the device holds 2 recordings and 2 files of a recording that runs
+  [ok] the recording that runs has a file
+    the device holds 3 recordings and 1 files of a recording that runs now
+  [ok] the recording that was cut short is kept - the recording was lost
+  [ok] the file of the recording that was cut short is published - the file still lies under the name of a pending file
+    MediaStore holds 3 entries of the recordings
+  [ok] MediaStore knows the recording that was cut short
+  [ok] no entry of the recordings is pending any more
+=== a recording while the screen is off ===
+  [ok] the station plays
+    the indicator says None, the file of the recording holds 720576 bytes
+    the device says: mWakefulness=Dozing
+  [ok] the screen of the phone is off - mWakefulness=Dozing
+    the file of the recording holds 1307712 bytes after the screen was off
+  [ok] the recording ran while the screen was off - the size of the file did not grow
+    the indicator cannot be read while the phone shows its lock screen, the size of the file is the proof
+    picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\run7\08_after_screen_off.png
+=== the result ===
+these checks failed:
+  - the part of the stream was saved

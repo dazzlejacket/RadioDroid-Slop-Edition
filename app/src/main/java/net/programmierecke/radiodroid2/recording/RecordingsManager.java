@@ -3,26 +3,25 @@ package net.programmierecke.radiodroid2.recording;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Context;
-import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.MediaStore;
-import net.programmierecke.radiodroid2.logging.AppLog;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.preference.PreferenceManager;
 
 import net.programmierecke.radiodroid2.BuildConfig;
 import net.programmierecke.radiodroid2.R;
 import net.programmierecke.radiodroid2.Utils;
+import net.programmierecke.radiodroid2.logging.AppLog;
 import net.programmierecke.radiodroid2.station.live.StreamLiveInfo;
 
 import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.text.DateFormat;
@@ -30,7 +29,6 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collections;
-import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -61,48 +59,226 @@ public class RecordingsManager {
 
     private final Observable savedRecordingsObservable = new RecordingsObservable();
 
+    /**
+     * Writes the bytes of the stream into the file of the recording.
+     *
+     * <p>The first bytes of the stream are kept back until they tell what the
+     * stream carries. Only then the file is made, with the name and the type
+     * that belong to the stream.</p>
+     *
+     * <p>A recording that fails leaves nothing behind: the file that was
+     * begun is thrown away.</p>
+     */
     private class RunningRecordableListener implements RecordableListener {
         private final RunningRecordingInfo runningRecordingInfo;
-        private boolean ended;
+        private final Recordable recordable;
+        private final RecordingHead head = new RecordingHead();
+        private final RecordingState state = new RecordingState();
+        private boolean targetIsMade;
 
-        private RunningRecordableListener(@NonNull RunningRecordingInfo runningRecordingInfo) {
+        RunningRecordableListener(@NonNull RunningRecordingInfo runningRecordingInfo,
+                                   @NonNull Recordable recordable) {
             this.runningRecordingInfo = runningRecordingInfo;
+            this.recordable = recordable;
         }
 
         @Override
         public void onBytesAvailable(byte[] buffer, int offset, int length) {
+            if (!state.acceptsBytes()) {
+                // The recording has ended. The bytes that still arrive belong
+                // to the stream and not to the recording, and the file of the
+                // recording is closed. They must not throw the recording away.
+                return;
+            }
             try {
-                runningRecordingInfo.getOutputStream().write(buffer, offset, length);
-                runningRecordingInfo.setBytesWritten(runningRecordingInfo.getBytesWritten() + length);
+                if (!targetIsMade) {
+                    // The bytes that are held back decide what the stream
+                    // carries. Only they are taken; the rest of this piece
+                    // is written after the head, so that no byte is written
+                    // twice and no byte is left out.
+                    final int taken = head.take(buffer, offset, length);
+
+                    if (!head.isFull()) {
+                        // There are not enough bytes yet to tell what the
+                        // stream carries. The bytes wait for the next ones.
+                        return;
+                    }
+
+                    makeTarget(AudioContainerSniffer.sniffFirstFrame(head.bytes(), 0, head.length()));
+                    writeHead();
+                    writeRest(buffer, offset, length, taken);
+                    return;
+                }
+
+                write(buffer, offset, length);
             } catch (IOException e) {
-                e.printStackTrace();
-                runningRecordingInfo.getRecordable().stopRecording();
+                fail(e);
+            } catch (RuntimeException e) {
+                // A failure of the storage must not take the app down with
+                // it. The recording is given up, and the app goes on.
+                fail(new IOException("The recording could not be written: " + e.getMessage(), e));
             }
         }
 
         @Override
         public void onRecordingEnded() {
-            if (ended) {
+            if (state.hasEnded()) {
                 return;
             }
 
-            ended = true;
+            state.end();
 
-            try {
-                runningRecordingInfo.getOutputStream().close();
-            } catch (IOException e) {
-                e.printStackTrace();
+            if (!targetIsMade && head.length() > 0) {
+                // The recording was too short to tell what the stream
+                // carries. The type that the player reports is used, so that
+                // the recording is not lost.
+                try {
+                    makeTarget(AudioContainerSniffer.sniff(head.bytes(), 0, head.length()));
+                    writeHead();
+                } catch (IOException e) {
+                    fail(e);
+                    return;
+                } catch (RuntimeException e) {
+                    fail(new IOException("The recording could not be written: " + e.getMessage(), e));
+                    return;
+                }
             }
 
-            RecordingsManager.this.stopRecording(runningRecordingInfo.getRecordable());
+            RecordingStorage.closeQuietly(runningRecordingInfo.getTarget() == null
+                    ? null : runningRecordingInfo.getTarget().stream);
+
+            if (runningRecordingInfo.getTarget() != null) {
+                RecordingStorage.finalizeEntry(context, runningRecordingInfo.getTarget());
+            }
+
+            RecordingsManager.this.stopRecording(recordable);
+        }
+
+        /**
+         * Writes the bytes that were held back.
+         *
+         * <p>A recording can begin in the middle of a frame. The file has to
+         * begin at the beginning of a frame, so that a player reads it
+         * without a noise at the start. The bytes in front of the first frame
+         * are therefore left out.</p>
+         */
+        private void writeHead() throws IOException {
+            int start = 0;
+            final AudioContainer container = runningRecordingInfo.getContainer();
+
+            if (container == AudioContainer.MP3 || container == AudioContainer.AAC) {
+                final int frame = head.firstFrameStart();
+                if (frame > 0) {
+                    start = frame;
+                }
+            }
+
+            write(head.bytes(), start, head.length() - start);
+        }
+
+        /**
+         * Writes the rest of the piece that filled the head.
+         */
+        private void writeRest(byte[] buffer, int offset, int length, int taken)
+                throws IOException {
+            if (taken < length) {
+                write(buffer, offset + taken, length - taken);
+            }
+        }
+
+        /**
+         * Makes the file of the recording.
+         *
+         * @param sniffed what the bytes of the stream say.
+         */
+        private void makeTarget(@NonNull AudioContainer sniffed) throws IOException {
+            final AudioContainer container = resolveContainer(sniffed);
+
+            if (!container.isKnown()) {
+                throw new IOException("The format of the stream is not known, so the stream "
+                        + "cannot be recorded without telling a lie about its content.");
+            }
+
+            final String fileName = runningRecordingInfo.getTitle() + "." + container.getExtension();
+            final RecordingStorage.Target target =
+                    RecordingStorage.create(context, fileName, container.getMimeType());
+
+            runningRecordingInfo.setTarget(target);
+            runningRecordingInfo.setFileName(fileName);
+            runningRecordingInfo.setContainer(container);
+            targetIsMade = true;
+        }
+
+        /**
+         * The container of the file.
+         *
+         * <p>The bytes of the stream have the last word. When they do not
+         * tell, the type that the player reports is used, so that the file of
+         * a stream that carries something unusual still has a name.</p>
+         */
+        @NonNull
+        private AudioContainer resolveContainer(@NonNull AudioContainer sniffed) {
+            if (sniffed.isKnown()) {
+                return sniffed;
+            }
+            return AudioContainer.fromExtension(recordable.getExtension());
+        }
+
+        private void write(byte[] buffer, int offset, int length) throws IOException {
+            final RecordingStorage.Target target = runningRecordingInfo.getTarget();
+            if (target == null) {
+                return;
+            }
+            target.stream.write(buffer, offset, length);
+            runningRecordingInfo.setBytesWritten(runningRecordingInfo.getBytesWritten() + length);
+        }
+
+        /**
+         * The recording could not be written. The file that was begun is
+         * thrown away, so that no broken file lies in the list.
+         */
+        private void fail(@NonNull IOException e) {
+            AppLog.e(TAG, "The recording could not be written: " + e.getMessage(), e);
+
+            state.fail();
+
+            final RecordingStorage.Target target = runningRecordingInfo.getTarget();
+            if (target != null) {
+                RecordingStorage.discardEntry(context, target);
+                runningRecordingInfo.setTarget(null);
+            }
+
+            runningRecordingInfo.setFailure(e.getMessage());
+            showMessage(context.getString(R.string.error_recording_failed));
+
+            recordable.stopRecording();
         }
     }
 
     private final Map<Recordable, RunningRecordingInfo> runningRecordings = new HashMap<>();
     private final ArrayList<DataRecording> savedRecordings = new ArrayList<>();
-    
+
     public RecordingsManager(Context context) {
         this.context = context;
+        publishInterruptedRecordings();
+    }
+
+    /**
+     * Publishes the recordings that were cut short by the death of the app.
+     *
+     * <p>A recording that runs when the app dies keeps its entry marked as
+     * pending, and the audio would be lost. The app publishes those entries
+     * when it starts, so that the user keeps what was recorded.</p>
+     */
+    private void publishInterruptedRecordings() {
+        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.Q) {
+            return;
+        }
+        try {
+            RecordingStorage.publishPendingEntries(context);
+        } catch (Exception e) {
+            AppLog.e(TAG, "The recordings that were cut short could not be published.", e);
+        }
     }
 
     public void record(@NonNull Context context, @NonNull Recordable recordable) {
@@ -111,13 +287,24 @@ public class RecordingsManager {
         }
 
         if (getRecordingInfo(recordable) == null) {
+            if (!RecordingStorage.hasRecordingPermission(context)) {
+                showMessage(context.getString(R.string.error_record_needs_write));
+                return;
+            }
+
+            if (!RecordingStorage.hasFreeSpace(context)) {
+                showMessage(context.getString(R.string.error_recording_no_space));
+                return;
+            }
+
             RunningRecordingInfo info = new RunningRecordingInfo();
 
             info.setRecordable(recordable);
 
-            SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context.getApplicationContext());
+            SharedPreferencesHolder prefs = new SharedPreferencesHolder(context);
 
-            final String fileNameFormat = prefs.getString("record_name_formatting", context.getString(R.string.settings_record_name_formatting_default));
+            final String fileNameFormat = prefs.getString("record_name_formatting",
+                    context.getString(R.string.settings_record_name_formatting_default));
 
             final Map<String, String> args = recordable.getRecordNameFormattingArgs();
             final Map<String, String> formattingArgs = (args != null) ? new HashMap<>(args) : new HashMap<>();
@@ -139,27 +326,49 @@ public class RecordingsManager {
             final String recordTitle = buildRecordingTitle(recordable, fileNameFormat, formattingArgs, currentTime.getTime());
 
             info.setTitle(recordTitle);
-            info.setFileName(String.format("%s.%s", recordTitle, recordable.getExtension()));
             info.setStartTimeMillis(currentTime.getTime());
 
-            //TODO: check available disk space here
-
-            OutputStream outputStream;
-            try {
-                outputStream = createOutputStream(info, recordable.getExtension());
-                info.setOutputStream(outputStream);
-            } catch (IOException e) {
-                AppLog.e(TAG, "Failed to create output stream for recording: " + info.getFileName(), e);
-                return;
-            }
-
-            recordable.startRecording(new RunningRecordableListener(info));
+            recordable.startRecording(new RunningRecordableListener(info, recordable));
 
             synchronized (runningRecordings) {
                 runningRecordings.put(recordable, info);
             }
 
-            prefs.edit().putInt("record_num", recordNum + 1).apply();
+            prefs.putInt("record_num", recordNum + 1);
+        }
+    }
+
+    /**
+     * The preferences of the app.
+     *
+     * <p>A small holder keeps the calls of this class short.</p>
+     */
+    private static final class SharedPreferencesHolder {
+        private final android.content.SharedPreferences preferences;
+
+        SharedPreferencesHolder(@NonNull Context context) {
+            this.preferences = PreferenceManager
+                    .getDefaultSharedPreferences(context.getApplicationContext());
+        }
+
+        String getString(String key, String fallback) {
+            try {
+                return preferences.getString(key, fallback);
+            } catch (ClassCastException e) {
+                return fallback;
+            }
+        }
+
+        int getInt(String key, int fallback) {
+            try {
+                return preferences.getInt(key, fallback);
+            } catch (ClassCastException e) {
+                return fallback;
+            }
+        }
+
+        void putInt(String key, int value) {
+            preferences.edit().putInt(key, value).apply();
         }
     }
 
@@ -196,9 +405,9 @@ public class RecordingsManager {
             info = runningRecordings.remove(recordable);
         }
 
-        // Finalize MediaStore entry if using modern storage API
-        if (info != null && info.getMediaStoreUri() != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            finalizeMediaStoreEntry(info);
+        // The entry of a recording that never began must not stay behind.
+        if (info != null && info.getTarget() != null) {
+            RecordingStorage.finalizeEntry(context, info.getTarget());
         }
 
         updateRecordingsList();
@@ -233,99 +442,103 @@ public class RecordingsManager {
     }
 
     /**
-     * Creates an OutputStream for recording files.
-     * Uses MediaStore API for Android 10+ and legacy file API for older versions.
+     * Gives a saved recording another name.
+     *
+     * @param recording the recording.
+     * @param newName   the new name, without the extension.
+     * @return true when the recording was renamed.
      */
-    private OutputStream createOutputStream(RunningRecordingInfo info, String extension) throws IOException {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            // Use MediaStore API for Android 10+
-            return createOutputStreamWithMediaStore(info, extension);
-        } else {
-            // Use legacy file API for older Android versions
-            return createOutputStreamLegacy(info.getFileName());
+    public boolean renameRecording(@NonNull DataRecording recording, @NonNull String newName) {
+        final String cleanName = Utils.sanitizeName(newName);
+        if (cleanName.isEmpty() || recording.Name == null) {
+            return false;
         }
-    }
 
-    @androidx.annotation.RequiresApi(api = Build.VERSION_CODES.Q)
-    private OutputStream createOutputStreamWithMediaStore(RunningRecordingInfo info, String extension) throws IOException {
-        ContentResolver resolver = context.getContentResolver();
-        
-        ContentValues contentValues = new ContentValues();
-        contentValues.put(MediaStore.Audio.Media.DISPLAY_NAME, info.getFileName());
-        contentValues.put(MediaStore.Audio.Media.MIME_TYPE, getMimeTypeForExtension(extension));
-        contentValues.put(MediaStore.Audio.Media.RELATIVE_PATH, Environment.DIRECTORY_MUSIC + "/Recordings");
-        contentValues.put(MediaStore.Audio.Media.IS_PENDING, 1); // Mark as pending during recording
-        
-        Uri uri = resolver.insert(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, contentValues);
-        if (uri == null) {
-            throw new IOException("Failed to create MediaStore entry for recording");
-        }
-        
-        // Store the URI so we can finalize it later
-        info.setMediaStoreUri(uri);
-        
-        return resolver.openOutputStream(uri);
-    }
-    
-    @androidx.annotation.RequiresApi(api = Build.VERSION_CODES.Q)
-    private void finalizeMediaStoreEntry(RunningRecordingInfo info) {
+        final String extension = extensionOf(recording.Name);
+        final String newFileName = extension.isEmpty() ? cleanName : cleanName + "." + extension;
+
         try {
-            ContentResolver resolver = context.getContentResolver();
-            ContentValues contentValues = new ContentValues();
-            contentValues.put(MediaStore.Audio.Media.IS_PENDING, 0); // Mark as completed
-            
-            int updated = resolver.update(info.getMediaStoreUri(), contentValues, null, null);
-            if (updated > 0) {
-                if (BuildConfig.DEBUG) {
-                    AppLog.d(TAG, "Successfully finalized MediaStore entry for: " + info.getFileName());
+            if (recording.Uri != null) {
+                final ContentValues values = new ContentValues();
+                values.put(MediaStore.Audio.Media.DISPLAY_NAME, newFileName);
+                final int updated = context.getContentResolver()
+                        .update(recording.Uri, values, null, null);
+                if (updated <= 0) {
+                    return false;
                 }
-
-                // Schedule a delayed update to ensure the MediaStore change is visible.
-                // The handler of the user interface is used, because a recording
-                // is stopped on the thread of the service, which has no looper.
-                mainHandler.postDelayed(this::updateRecordingsList, 1200);
             } else {
-                AppLog.w(TAG, "Failed to finalize MediaStore entry for: " + info.getFileName());
+                final File file = fileOf(recording);
+                if (file == null || !file.exists()) {
+                    return false;
+                }
+                final File target = new File(file.getParentFile(), newFileName);
+                if (!file.renameTo(target)) {
+                    return false;
+                }
             }
         } catch (Exception e) {
-            AppLog.e(TAG, "Error finalizing MediaStore entry for: " + info.getFileName(), e);
+            AppLog.e(TAG, "The recording could not be renamed.", e);
+            return false;
         }
-    }
-    
-    private OutputStream createOutputStreamLegacy(String fileName) throws IOException {
-        String pathRecordings = getRecordDirLegacy();
-        String filePath = pathRecordings + "/" + fileName;
-        return new FileOutputStream(filePath);
-    }
-    
-    private String getMimeTypeForExtension(String extension) {
-        switch (extension.toLowerCase()) {
-            case "mp3":
-                return "audio/mpeg";
-            case "aac":
-                return "audio/aac";
-            case "m4a":
-                return "audio/mp4";
-            case "wav":
-                return "audio/wav";
-            default:
-                return "audio/mpeg"; // Default to mp3
-        }
+
+        recording.Name = newFileName;
+        updateRecordingsList();
+        return true;
     }
 
-    public static String getRecordDir() {
-        return getRecordDirLegacy();
-    }
-    
-    private static String getRecordDirLegacy() {
-        String pathRecordings = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC) + "/Recordings";
-        File folder = new File(pathRecordings);
-        if (!folder.exists()) {
-            if (!folder.mkdirs()) {
-                AppLog.e(TAG, "could not create dir:" + pathRecordings);
+    /**
+     * Throws a saved recording away.
+     *
+     * @param recording the recording.
+     * @return true when the recording was thrown away.
+     */
+    public boolean deleteRecording(@NonNull DataRecording recording) {
+        try {
+            if (recording.Uri != null) {
+                final int deleted = context.getContentResolver()
+                        .delete(recording.Uri, null, null);
+                if (deleted <= 0) {
+                    return false;
+                }
+            } else {
+                final File file = fileOf(recording);
+                if (file == null || !file.exists() || !file.delete()) {
+                    return false;
+                }
             }
+        } catch (Exception e) {
+            AppLog.e(TAG, "The recording could not be thrown away.", e);
+            return false;
         }
-        return pathRecordings;
+
+        updateRecordingsList();
+        return true;
+    }
+
+    /**
+     * The extension of the name of a file.
+     */
+    @NonNull
+    private static String extensionOf(@Nullable String fileName) {
+        if (fileName == null) {
+            return "";
+        }
+        final int dot = fileName.lastIndexOf('.');
+        if (dot < 0 || dot == fileName.length() - 1) {
+            return "";
+        }
+        return fileName.substring(dot + 1);
+    }
+
+    /**
+     * The file of a recording, when the app holds the file itself.
+     */
+    @Nullable
+    private static File fileOf(@NonNull DataRecording recording) {
+        if (recording.Name == null) {
+            return null;
+        }
+        return new File(getRecordDir(), recording.Name);
     }
 
     public void updateRecordingsList() {
@@ -374,40 +587,63 @@ public class RecordingsManager {
     private void updateRecordingsListFromMediaStore(List<DataRecording> recordings) {
         try {
             ContentResolver resolver = context.getContentResolver();
-            
+
             String[] projection = {
-                MediaStore.Audio.Media.DISPLAY_NAME,
-                MediaStore.Audio.Media.DATE_MODIFIED,
-                MediaStore.Audio.Media.RELATIVE_PATH
+                MediaStore.MediaColumns._ID,
+                MediaStore.MediaColumns.DISPLAY_NAME,
+                MediaStore.MediaColumns.DATE_MODIFIED,
+                MediaStore.MediaColumns.SIZE,
+                MediaStore.MediaColumns.MIME_TYPE,
+                MediaStore.MediaColumns.RELATIVE_PATH
             };
-            
-            String selection = MediaStore.Audio.Media.RELATIVE_PATH + " LIKE ?";
-            String[] selectionArgs = {"%" + Environment.DIRECTORY_MUSIC + "/Recordings%"};
-            
-            String sortOrder = MediaStore.Audio.Media.DATE_MODIFIED + " DESC";
-            
-            try (android.database.Cursor cursor = resolver.query(
-                    MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,
-                    projection,
-                    selection,
-                    selectionArgs,
-                    sortOrder)) {
-                
-                if (cursor != null) {
-                    int nameColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.DISPLAY_NAME);
-                    int dateColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.DATE_MODIFIED);
-                    
-                    while (cursor.moveToNext()) {
-                        String fileName = cursor.getString(nameColumn);
-                        long dateModified = cursor.getLong(dateColumn) * 1000; // Convert to milliseconds
-                        
-                        DataRecording dr = new DataRecording();
-                        dr.Name = fileName;
-                        dr.Time = new Date(dateModified);
-                        recordings.add(dr);
-                        
-                        if (BuildConfig.DEBUG) {
-                            AppLog.d(TAG, "Found MediaStore recording: " + fileName);
+
+            // Only the files that are finished are shown. A recording that
+            // failed leaves an entry that is still marked as pending, and
+            // that entry is not a recording.
+            String selection = "(" + MediaStore.MediaColumns.RELATIVE_PATH + " LIKE ?)"
+                    + " AND (" + MediaStore.MediaColumns.IS_PENDING + " = 0"
+                    + " OR " + MediaStore.MediaColumns.IS_PENDING + " IS NULL)";
+
+            String sortOrder = MediaStore.MediaColumns.DATE_MODIFIED + " DESC";
+
+            // The recordings are in the collection of the audio and in the
+            // collection of the video: a recording of a transport stream has
+            // the type "video/mp2t" and may not be put into the collection of
+            // the audio.
+            for (RecordingMediaKind kind : RecordingMediaKind.values()) {
+                final Uri collection = RecordingStorage.collectionOf(kind);
+                final String[] selectionArgs = {"%" + RecordingStorage.relativePathOf(kind) + "%"};
+
+                try (android.database.Cursor cursor = resolver.query(
+                        collection,
+                        projection,
+                        selection,
+                        selectionArgs,
+                        sortOrder)) {
+
+                    if (cursor != null) {
+                        final int idColumn = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns._ID);
+                        final int nameColumn = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.DISPLAY_NAME);
+                        final int dateColumn = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.DATE_MODIFIED);
+                        final int sizeColumn = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.SIZE);
+                        final int mimeColumn = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.MIME_TYPE);
+
+                        final java.util.ArrayList<Uri> uris = new java.util.ArrayList<>();
+
+                        while (cursor.moveToNext()) {
+                            final String fileName = cursor.getString(nameColumn);
+                            final long dateModified = cursor.getLong(dateColumn) * 1000;
+
+                            DataRecording dr = new DataRecording();
+                            dr.Name = fileName;
+                            dr.Time = new Date(dateModified);
+                            dr.Size = cursor.getLong(sizeColumn);
+                            dr.MimeType = cursor.getString(mimeColumn);
+                            dr.Uri = ContentUrisCompat.withAppendedId(
+                                    collection, cursor.getLong(idColumn));
+                            uris.add(dr.Uri);
+
+                            recordings.add(dr);
                         }
                     }
                 }
@@ -418,7 +654,7 @@ public class RecordingsManager {
             updateRecordingsListFromFiles(recordings);
         }
     }
-    
+
     private void updateRecordingsListFromFiles(List<DataRecording> recordings) {
         String path = getRecordDir();
         if (BuildConfig.DEBUG) {
@@ -432,41 +668,61 @@ public class RecordingsManager {
                 DataRecording dr = new DataRecording();
                 dr.Name = f.getName();
                 dr.Time = new Date(f.lastModified());
+                dr.Size = f.length();
+                dr.Uri = null;
                 recordings.add(dr);
             }
         } else {
             AppLog.e(TAG, "Could not enumerate files in recordings directory");
         }
     }
-    
+
     /**
      * Checks if the app has permission to record audio to storage.
      * @return true if recording is allowed, false otherwise
      */
     public boolean hasRecordingPermission() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            // Android 13+ requires READ_MEDIA_AUDIO permission
-            return Utils.hasPermission(context, android.Manifest.permission.READ_MEDIA_AUDIO);
-        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            // Android 10-12 can use MediaStore without explicit permissions for app-created content
-            return true;
-        } else {
-            // Android 9 and below require WRITE_EXTERNAL_STORAGE
-            return Utils.hasPermission(context, android.Manifest.permission.WRITE_EXTERNAL_STORAGE);
-        }
+        return RecordingStorage.hasRecordingPermission(context);
     }
-    
+
     /**
      * Gets the permissions needed for recording based on Android version.
      * @return array of permission strings needed
      */
     public String[] getRequiredPermissions() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            return new String[]{android.Manifest.permission.READ_MEDIA_AUDIO};
-        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            return new String[]{}; // No explicit permissions needed for MediaStore
+        return RecordingStorage.getRequiredPermissions();
+    }
+
+    /**
+     * The folder of the recordings.
+     */
+    public static String getRecordDir() {
+        return RecordingStorage.getRecordDirectory();
+    }
+
+    /**
+     * Says something to the user.
+     *
+     * <p>The thread that stops a recording has no looper, so the message
+     * goes to the thread of the user interface.</p>
+     */
+    private void showMessage(@NonNull final String message) {
+        if (Looper.myLooper() == Looper.getMainLooper()) {
+            Toast.makeText(context, message, Toast.LENGTH_LONG).show();
         } else {
-            return new String[]{android.Manifest.permission.WRITE_EXTERNAL_STORAGE};
+            mainHandler.post(() -> Toast.makeText(context, message, Toast.LENGTH_LONG).show());
+        }
+    }
+
+    /**
+     * Makes the address of a file of the system.
+     *
+     * <p>The own class is used, because the class of the system is not there
+     * on every device that the app runs on.</p>
+     */
+    private static final class ContentUrisCompat {
+        static Uri withAppendedId(@NonNull Uri base, long id) {
+            return android.content.ContentUris.withAppendedId(base, id);
         }
     }
 }

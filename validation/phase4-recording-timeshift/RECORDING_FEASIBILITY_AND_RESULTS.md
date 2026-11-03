@@ -1,0 +1,1584 @@
+# Recording and time shift — feasibility and results
+
+**Date:** 2026-11-01, the last run on 2026-11-03
+**Workspace:** `radiodroid-modern/` (separate Git repository, see
+[`PROJECT_STATUS.md`](../../PROJECT_STATUS.md))
+**Package:** `net.programmierecke.radiodroid2` — unchanged
+**Scope:** the recording of a station, the saving of a part of the stream out
+of the buffer of the time shift, the list of the recordings, and the design
+of a recording that starts by itself.
+
+---
+
+## 0. The short version
+
+* A recording worked before this phase, but it wrote **the wrong file** for
+  every station that does not carry MPEG audio, it was **blocked on Android
+  13 and later** by a permission that is not needed, the seconds before the
+  start of the recording **corrupted the file**, and a recording of one
+  station **ran into the next station**.
+* The **live path of the stream lost the bytes of the audio**: the rule of
+  the upstream did not lower the number of the metadata bytes that were
+  still to be skipped, so every metadata block of an icy stream cost the
+  stream the bytes of the audio. The recording was shorter than the stream
+  it recorded.
+* The rewind buffer is **not a file**. It keeps the raw bytes of the stream,
+  and the raw bytes carry the metadata of the stream between the audio. It
+  also holds about **twenty seconds**, so it can never hold the five, ten or
+  fifteen minutes that the saving of a part of the stream needs.
+* The time shift therefore got a **buffer of its own** on the disk, in parts
+  of fifteen seconds, which holds the minutes that the user asks for and is
+  written on the thread that reads the stream.
+* The container of a file is now **read out of the bytes** of the stream. A
+  station of AAC is no longer written into a file that is called ".mp3".
+* The saving of a part of the stream **worked** after two more defects were
+  found on the phone: the head of the clip was empty, and the first bytes of
+  the clip were in the file **twice**.
+* The files are checked **on their own** on the device: the frames of the
+  audio are counted, the broken places are named.
+* **Measured on the phone:** the recording of 12 seconds is 1,472 whole frames
+  of 417 bytes, and the clip of 4 minutes and 11 seconds is 9,628 whole
+  frames. Neither file has a broken place, and neither holds the metadata of
+  the stream.
+* A station that carries a **transport stream** found three more defects: the
+  stream was taken for plain audio, the recording of it **took the app down**,
+  and the recording was thrown away by the bytes that came after it had ended.
+  The recording of a transport stream now works and is measured (§4.6).
+* The **underruns of a transport stream were the fault of the server of the
+  workspace and not of the player**: the server cut the packets of PES into
+  184 bytes, and a packet that carries the clock of the program holds 176.
+  Eight bytes were lost in every packet, and the audio of the stream was
+  broken from the first packet to the last. The finding is of Phase 5; the
+  Phase 4 session had put the cause on the player, and that was wrong. With
+  the server fixed, the same playback has **0 underruns** where it had 461,
+  and the player renders 58,639 ms of audio in 64 s where it rendered 8,416 ms
+  in 70 s (§4.7).
+* The route of an **xtream server** serves the same transport stream, and the
+  recording of it is a whole transport stream with 2,125 frames of audio that
+  fit together (§4.8).
+* The **nine stations of the reliability phase** were played again with this
+  build: **no stall in any of them**, the same time to the first audio, the
+  same rebuffering, and the bytes **+9.6 %** and **+4.3 %** on the two
+  streams that carry metadata blocks, where the correction of the live path
+  recovers the bytes of the audio (§4.9).
+* The list of the favourites of the user is **not touched** by the checks any
+  more: the check reads it before and after, and the stations that the checks
+  have added are taken out of it again (§2.15).
+* A copy of the file of the preferences can look like a file in **UTF-16**,
+  because the shell of Windows writes what it redirects as UTF-16. The file on
+  the phone was and is in UTF-8; it was never in UTF-16 (§2.18).
+* The screen of the stations **emptied the copy of the directory of the radio
+  browser**: it wrote an empty list and then filled the list in memory without
+  writing it. The fix of Phase 5 is taken over word for word (§2.19).
+* The recording that starts by itself is **not built**; its design is in §5.
+
+---
+
+## 1. What was there before
+
+### 1.1 The recording
+
+The app could already record the station that was played. The button of the
+player started a recording, the panel of the recordings showed the name of
+the file, the number of the bytes and the time that the recording runs, and
+the file was written into `Music/Recordings`.
+
+The file was written from the bytes that the data source gave to the
+listener. Those bytes are the audio alone: `IcyDataSource` takes the
+metadata of an icy stream out before it hands the bytes over. The recording
+therefore wrote real audio, and not the bytes of the stream.
+
+That part was sound. Around it there were seven defects.
+
+### 1.2 The file was called ".mp3", whatever the station carried
+
+```java
+// ExoPlayerWrapper.java, before this phase
+@Override
+public String getExtension() {
+    return isHls ? "ts" : "mp3";
+}
+```
+
+Every station that is not an HLS stream was written into a file that is
+called ".mp3". A station of AAC, of Ogg or of FLAC produced a file that no
+player reads, and the type of the file in MediaStore said "audio/mpeg" as
+well:
+
+```java
+// RecordingsManager.java, before this phase
+private String getMimeTypeForExtension(String extension) {
+    switch (extension.toLowerCase()) {
+        ...
+        default:
+            return "audio/mpeg"; // Default to mp3
+    }
+}
+```
+
+The extension was decided **before** the first byte of the stream was read,
+so the app had to guess. The bytes themselves were never looked at.
+
+### 1.3 The recording was blocked on Android 13 and later
+
+```java
+// RecordingsManager.java, before this phase
+public boolean hasRecordingPermission() {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        // Android 13+ requires READ_MEDIA_AUDIO permission
+        return Utils.hasPermission(context, android.Manifest.permission.READ_MEDIA_AUDIO);
+    }
+    ...
+}
+```
+
+An app may always write a file of its own into the collection of the system
+on Android 10 and later. `READ_MEDIA_AUDIO` is needed to read the media of
+**other** apps, and nothing here reads such a file. The permission was
+therefore not needed at all, but it was asked for, and the recording was
+refused when the user did not grant it.
+
+The phone of the check runs **Android 15**. The recording of this phase was
+therefore only possible after the permission was removed.
+
+### 1.4 The seconds before the start of the recording broke the file
+
+The setting `settings_prerecord_seconds` writes the seconds that came before
+the recording into the file, so that a song does not miss its beginning.
+The bytes came out of the ring buffer of the rewind:
+
+```java
+// ExoPlayerWrapper.java, before this phase
+ringBuffer.copyRecentBytes(preRecordSeconds * 1000L,
+        (data, dataLength) -> recordableListener.onBytesAvailable(data, 0, dataLength));
+```
+
+`copyRecentBytes()` copies the **raw** bytes of the stream. The raw bytes of
+an icy stream carry the metadata of the stream between the audio:
+
+```
+[metaint bytes of audio][1 length byte][L*16 bytes of metadata] repeating
+```
+
+The recorder writes the bytes as they are. A file with the metadata of the
+stream in it is **not** a file that a player reads. The pre-recording
+therefore broke every file of every station that sends the metadata of the
+stream, which is most of the stations of an icy stream.
+
+### 1.5 A recording that failed left a broken file behind
+
+The entry of a recording is made with `IS_PENDING = 1`, so that the file is
+not shown to the other apps while it is being written. The entry is made
+finished at the end of the recording. When the writing failed — the disk was
+full, the file could not be opened — nothing set the entry free:
+
+```java
+// RecordingsManager.java, before this phase
+@Override
+public void onBytesAvailable(byte[] buffer, int offset, int length) {
+    try {
+        runningRecordingInfo.getOutputStream().write(buffer, offset, length);
+        ...
+    } catch (IOException e) {
+        e.printStackTrace();
+        runningRecordingInfo.getRecordable().stopRecording();
+    }
+}
+```
+
+The entry stayed `IS_PENDING = 1` for ever. Such an entry is invisible to
+every app, and the list of the recordings showed it, because the list asked
+MediaStore for the files of the folder **without** asking for the finished
+ones only.
+
+There was also no check for the free space of the device. The code said so
+itself:
+
+```java
+//TODO: check available disk space here
+```
+
+### 1.6 A recording of one station ran into the next station
+
+`playRemote()` opens a new stream. It stopped the player of Media3, but it
+did not end the recording:
+
+```java
+// ExoPlayerWrapper.java, before this phase
+if (player != null) {
+    player.stop();
+}
+```
+
+The listener of the recording stayed as it was, so the bytes of the **next**
+station went into the file of the **first** one. The file of the recording
+held two stations, and the name of the file named only the first.
+
+### 1.7 The list of the recordings could only play
+
+The list offered one thing: playing the file. There was no way to rename a
+recording, to give it to another app or to throw it away. The file was even
+found by building its path by hand:
+
+```java
+// RecordingsAdapter.java, before this phase
+String path = RecordingsManager.getRecordDir() + "/" + theData.Name;
+```
+
+### 1.8 The playlist of an HLS stream went into the file
+
+Media3 reads the playlist of an HLS stream over the same kind of connection
+as the audio. `IcyDataSource` gave the bytes of the playlist to the listener
+as well, so the recording of an HLS stream began with the text of the
+playlist:
+
+```
+#EXTM3U
+#EXT-X-VERSION:3
+...
+```
+
+followed by the bytes of the transport stream. The file was not a transport
+stream, and no player could read it.
+
+### 1.9 The recording fell over when the settings had been opened
+
+This one was not found by reading the code. It was found by the check on the
+phone: the app died as soon as the recording was started.
+
+```
+java.lang.ClassCastException: java.lang.String cannot be cast to java.lang.Integer
+    at android.app.SharedPreferencesImpl.getInt(SharedPreferencesImpl.java:329)
+    at net.programmierecke.radiodroid2.players.exoplayer.ExoPlayerWrapper.startRecording(ExoPlayerWrapper.java:880)
+    at net.programmierecke.radiodroid2.recording.RecordingsManager.record(RecordingsManager.java:272)
+    at net.programmierecke.radiodroid2.service.PlayerService.startRecording(PlayerService.java:476)
+```
+
+The setting of the seconds before the recording is an ordinary
+androidx.preference.EditTextPreference:
+
+```xml
+<!-- preferences.xml, before this phase -->
+<androidx.preference.EditTextPreference
+    android:defaultValue="0"
+    android:key="settings_prerecord_seconds" ... />
+```
+
+Such a preference writes a **text** into the preferences, and the code read
+the setting as a **number**:
+
+```java
+// ExoPlayerWrapper.java, before this phase
+preRecordSeconds = prefs.getInt("settings_prerecord_seconds", 0);
+```
+
+As long as the key is not in the preferences, the fallback is returned and
+nothing happens. The key is written as soon as the screen of the settings is
+opened for the first time, because the preferences write their default
+values into the preferences of the app. **From that moment on, every
+recording of the app ended the app.**
+
+The app has its own views/IntEditTextPreference for the settings that hold
+a number, and that one writes a number. The setting of the seconds before
+the recording did not use it.
+
+The reading of a number out of the preferences now accepts both kinds of
+value, so that the recordings work on the devices whose settings have been
+opened — and on the devices whose settings have not.
+
+### 1.10 The buffer of the rewind is not a file
+
+`RingBufferDataSource` keeps the bytes of the stream in a `byte[]` of 480 KB,
+in a circular way. The bytes are the **raw** ones, with the metadata of the
+stream between the audio. Two things follow from that:
+
+* The buffer **cannot** be written into a file as it is. It is not an MP3 and
+  it is not an AAC file. It is the bytes of a stream.
+* The buffer is **short**. It holds `20 s * 24 KB/s = 480 KB`, and the
+  duration it really holds depends on the bitrate of the station: about 12
+  seconds at 320 kbit/s, about 60 seconds at 64 kbit/s.
+
+The five, ten and fifteen minutes that the saving of a part of the stream
+needs do not fit into it. Fifteen minutes at 128 kbit/s are 14.4 MB, and a
+`byte[]` of that size in the heap of every playback is not acceptable.
+
+### 1.11 The live path of the stream lost the bytes of the audio
+
+This one was found by the check on the phone, and it is the reason why the
+files of the recordings of the first runs were broken. The upstream took the
+metadata of an icy stream out in a state machine that spanned the reads of
+the connection:
+
+```java
+// IcyDataSource.java, before this phase
+void sendToDataSourceListenersWithoutMetadata(byte[] buffer, int offset, int bytesAvailable) {
+    int canSkip = Math.min(metadataBytesToSkip, bytesAvailable);
+    offset += canSkip;
+    bytesAvailable -= canSkip;
+    remainingUntilMetadata -= canSkip;
+    while (bytesAvailable > 0) {
+        if (bytesAvailable > remainingUntilMetadata) {
+            if (remainingUntilMetadata > 0) {
+                dataSourceListener.onDataSourceBytesRead(buffer, offset, remainingUntilMetadata);
+                offset += remainingUntilMetadata;
+                bytesAvailable -= remainingUntilMetadata;
+            }
+            metadataBytesToSkip = IcyMetadataBlock.lengthWithHeader(buffer[offset]);
+            remainingUntilMetadata = shoutcastInfo.metadataOffset + metadataBytesToSkip;
+        }
+
+        int bytesLeft = Math.min(bytesAvailable, remainingUntilMetadata);
+        if (bytesLeft > metadataBytesToSkip) {
+            dataSourceListener.onDataSourceBytesRead(buffer, offset + metadataBytesToSkip,
+                    bytesLeft - metadataBytesToSkip);
+            metadataBytesToSkip = 0;
+        } else {
+            metadataBytesToSkip -= bytesLeft;
+        }
+        ...
+    }
+}
+```
+
+The number of the metadata bytes that are still to be skipped is written into
+`metadataBytesToSkip` when the block begins. It is **lowered** in the branch
+`else`, but it is **not** lowered by `canSkip` at the top of the method. When a
+read of the connection ended in the middle of a metadata block, the count of the
+bytes that were still to be skipped stayed at the value of the whole block. The
+next read therefore skipped that many bytes of the **audio** at its beginning.
+
+**The size of the loss is the size of the metadata block**, so every block of
+the metadata of the stream cost the stream the bytes of the audio. The count
+depends on where the reads of the connection end, and that is different every
+time.
+
+The rule was checked with a program that cuts the same stream into pieces in
+300 different ways: **82 of the 300 cuts lost the bytes of the audio.** A cut
+that ends inside a metadata block loses them, and the chance of that is the
+chance of a read ending there.
+
+The proof on the device: the recording of the first runs was **shorter than the
+stream it recorded**, and the walk of the frames found the break at the first
+block of the metadata.
+
+### 1.12 The head of a clip was empty
+
+The saving of a part of the stream reads the first bytes of the clip, to find
+out what the stream carries. The bytes were read into a buffer, and then the
+method that reads the head returned the array of the head **without putting
+the bytes into it**:
+
+```java
+final byte[] bytes = buffer.toByteArray();
+if (bytes.length >= head.length) {
+    return head;          // the bytes are still in the buffer
+}
+System.arraycopy(bytes, 0, head, 0, bytes.length);
+return head;
+```
+
+When the clip was long enough to fill the head, the head was returned with
+**nothing in it**, and the app said that the format of the stream could not be
+read. When the clip was shorter than the head, the bytes were copied, and
+the app found the format. The clip of the check was always long enough to
+fill the head, so the saving of a clip never worked.
+
+The proof on the device: the log of the app showed the head of the clip as
+`00 00 00 00 …`, and the part of the buffer held a frame of the audio at the
+byte 160 of the head.
+
+The reading of the head now lives in `recording/TimeshiftHead.java`, which
+has no Android dependency, so that the rule can be checked in a unit test.
+
+### 1.13 The first bytes of the clip were in the file twice
+
+The clip is written in two pieces: the head, which is the first bytes of the
+buffer, and then the bytes of the buffer itself, beginning at the beginning of
+the frame:
+
+```java
+final byte[] first = new byte[Math.max(0, head.length - skip)];
+System.arraycopy(head, skip, first, 0, first.length);
+out.write(first);
+
+return snapshot.copyTo(out, skip);
+```
+
+The head is read from the **first** part of the buffer, and the copy of the
+snapshot also begins at the first part of the buffer. The bytes of the head
+were therefore written **twice** into the file: once as the head, and once as
+the beginning of the copy.
+
+The proof on the device: the file of the clip was **4,013,095** bytes, and the
+bytes of the parts of the buffer were **4,012,791** bytes. The difference of
+**304** bytes was the head, which was written again. The walk of the frames
+found the break at the byte **417**: the frame that follows the head in the
+file is the frame that follows the head in the buffer, and the two are not at
+the same place.
+
+The head is only read to find out the container and the beginning of the
+frame. It is not written any more, and the rule lives in
+`recording/TimeshiftHead.java` with a unit test that says that every byte of
+the buffer is in the file **once**.
+
+### 1.14 A transport stream was taken for plain audio
+
+The container of a recording is read out of the bytes of the stream. The
+search for the first frame of the audio runs first, and the container is read
+at the place where that frame begins:
+
+```java
+// AudioContainerSniffer.java, before the fix of this phase
+public static AudioContainer sniffFirstFrame(byte[] data, int offset, int length) {
+    final int frame = findAudioStart(data, offset, length);
+    if (frame >= 0) {
+        final AudioContainer container = sniff(data, frame, data.length - frame);
+        ...
+```
+
+A transport stream carries the audio of the station **inside** its packets.
+The first frame of the audio is therefore found inside the stream, the
+container is read at that place, and the recording of a transport stream was
+written into a file that is called ".mp3" and that holds a transport stream.
+No player reads such a file.
+
+The finding came from the check of the transport stream, which the server of
+the workspace now serves: a real transport stream with the table of the
+program, the table of the map and the audio in the packets of PES.
+
+### 1.15 A transport stream took the app down
+
+MediaStore keeps the audio in one collection and the video in another, and it
+refuses an entry whose type does not fit. The recording of a transport stream
+has the type "video/mp2t", and the app wrote every recording into the
+collection of the audio:
+
+```java
+// RecordingStorage.java, before the fix of this phase
+final Uri uri = resolver.insert(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, values);
+```
+
+MediaStore answered with an exception of its own:
+
+```
+java.lang.IllegalArgumentException: MIME type video/mp2t cannot be inserted
+into content://media/external/audio/media; expected MIME type under audio/*
+```
+
+The exception was not caught, so it went through the thread that reads the
+stream and through the thread of the user interface. **The app died** when the
+recording of a transport stream was stopped. The recording of every other
+format was never affected, because every other format is audio.
+
+A second rule of MediaStore showed up with it: the collection of the video
+only keeps its files in the folders DCIM, Movies and Pictures. A recording of
+a transport stream cannot stand in Music, not even when the type would fit.
+
+### 1.16 A recording was thrown away because of the bytes that came after it
+
+The bytes of the stream keep coming after the recording has ended: the stream
+does not know that the app has stopped writing. The file of the recording is
+closed at that moment, and the bytes that arrive afterwards meet a closed
+stream:
+
+```
+E/Recordings: The recording could not be written: Stream Closed
+	at ...RecordingsManager$RunningRecordableListener.write(RecordingsManager.java:226)
+```
+
+The failure threw the whole recording away, and the audio that had already
+been written was lost with it. The recording of a format that arrives in
+bursts — a transport stream among them — met this every time, because the
+bytes arrive while the recording is being stopped.
+
+---
+
+## 2. What was built
+
+### 2.1 The container is read out of the bytes
+
+`recording/AudioContainer.java` and `recording/AudioContainerSniffer.java`
+read the container of a stream out of its first bytes: the tag of the id3
+kind, the magic number of an Ogg stream, the sync word of a frame of MPEG or
+of AAC, the sync byte of a transport stream, the name of the box of an ISO
+media file.
+
+The rule that tells MPEG audio and AAC apart is the layer: layer `00` is not
+allowed for the audio of MPEG, so it can only be AAC.
+
+The container decides the extension and the type of the file:
+
+| Container | Extension | Type of the file |
+|---|---|---|
+| MPEG audio, layer 3 | `mp3` | `audio/mpeg` |
+| AAC in an ADTS stream | `aac` | `audio/aac` |
+| Ogg, with Vorbis or Opus inside | `ogg` | `audio/ogg` |
+| FLAC | `flac` | `audio/flac` |
+| A transport stream | `ts` | `video/mp2ts` |
+| An ISO media file | `m4a` | `audio/mp4` |
+| A wave file | `wav` | `audio/wav` |
+
+A stream that belongs to none of them is **not recorded**. The app says so
+instead of writing a file that carries a lie in its name.
+
+### 2.2 One place for the storage
+
+`recording/RecordingStorage.java` holds the decisions that were spread over
+three classes before:
+
+* which permission is really needed (none on Android 10 and later),
+* whether the device has room for a recording,
+* how the entry of MediaStore is made, finished and **thrown away**,
+* the folder of the recordings on the older systems.
+
+### 2.3 The recording
+
+`recording/RecordingsManager.java` keeps the first 512 bytes of the stream
+back until they say what the stream carries. Only then the file is made,
+with the name and the type that belong to the stream. The bytes that were
+kept back go into the file first.
+
+When the writing fails, the file is thrown away and the app says so. The
+list of the recordings asks MediaStore for the **finished** entries only, so
+a failed recording cannot lie in the list.
+
+The list holds the entry of the system, and the file is opened through it.
+A recording can be **played**, **renamed**, **given to another app** and
+**thrown away**. The actions are reached by a long press on the row.
+
+### 2.4 One rule for the metadata of an icy stream
+
+`players/exoplayer/IcyFrameStripper.java` takes the metadata of an icy
+stream out of a stretch of raw bytes. It stands next to `IcyMetadataBlock`,
+which holds the rule for the length byte of a metadata block, so that the
+rule for the format of an icy stream lives in one place.
+
+The stripper is used by **two** paths, and by nothing else:
+
+* the **live path** of the stream, in `IcyDataSource`. The upstream rule lost
+  the bytes of the audio (§1.11) and is gone. The stripper is made again for
+  every connection, with the interval of the metadata of that connection, so
+  that a station that changes its interval is read rightly.
+* the **pre-recording**, in `RingBufferDataSource.copyRecentAudioBytes()`. The
+  copy begins at the beginning of an audio segment of the stream, so that the
+  metadata can be found while the bytes are read, and the consumer gets the
+  audio alone.
+
+The stripper has two ways to give the audio away: to an `OutputStream` and to
+an `AudioSink`. The second one is used by the live path, so that the audio can
+be given to several receivers without being copied into a new array for each
+of them.
+
+### 2.5 The playlist of an HLS stream stays out of the file
+
+`IcyDataSource` knows whether the connection carries a playlist or audio.
+The bytes of a playlist are not given to the listener any more, so they go
+neither into a recording nor into the buffer of the time shift.
+
+### 2.6 A change of the station ends the recording
+
+`playRemote()` ends a running recording when the stream changes, and the
+buffer of the time shift is emptied. Every recording belongs to one
+station, and every part of the buffer belongs to one station.
+
+### 2.7 The buffer of the time shift
+
+`recording/TimeshiftSpool.java` is a rolling buffer of the audio on the
+disk.
+
+* It is made of **parts of fifteen seconds**. Every part is a file of its
+  own, and a file is never written a second time. A part that is read for a
+  clip cannot be changed under the reader's feet.
+* The bytes that go into it are the bytes of the **audio**, without the
+  metadata of the stream. They are the same bytes that a recording writes
+  into its file, so a part of the buffer can be saved without being changed.
+* A part that falls out of the window is thrown away. A part that is being
+  read for a clip is held until the clip is written.
+* The window is a setting of the user: off, 1, 5, 10, 15 or 30 minutes. The
+  space on the disk is the size of the window times the rate of the stream.
+
+`recording/TimeshiftSnapshot.java` takes a part of the buffer out of it. The
+snapshot knows the files and the places of the bytes, and writes them into
+the target **without the lock of the buffer**, so that the playback is not
+held up while the clip is written.
+
+### 2.8 The saving of a part of the stream
+
+`recording/TimeshiftManager.java` saves the last seconds of the stream as a
+file:
+
+1. The snapshot is taken. The clip is never longer than the buffer really
+   holds, and the time of the bytes is taken from the parts, not guessed.
+2. The container is read out of the first bytes.
+3. The name of the file carries the station, the date, the time and the
+   length of the part: `BBC Radio 1 - 2026-11-01 - 10-33 - 5 min.mp3`.
+4. The bytes are written. For MPEG audio and for AAC the clip begins at the
+   beginning of a frame, so that a player reads it without a noise at the
+   start. The frames are found by `recording/MpegFrameAligner.java`, which
+   rejects the bytes that only look like a frame.
+
+The clip is written on a thread of its own, so that the player keeps
+playing while the file is written.
+
+### 2.9 The screen
+
+* The panel of the **time shift** stands above the list of the recordings.
+  It says how much the buffer holds, and it has the button that saves a part
+  of the stream. The menu offers only the lengths that the buffer really
+  holds.
+* The indicator of the running recording in the player shows the **time**
+  that the recording runs, next to the number of the bytes.
+* The recordings of the list can be played, renamed, given to another app
+  and thrown away.
+
+### 2.10 The reading of a number out of the preferences
+
+`utils/PreferenceValues.java` reads a number out of the preferences, whether
+the preference wrote a number or a text. The rule is in a plain class, so
+that it can be checked in a unit test:
+
+```java
+public static int asInt(@Nullable Object value, int fallback)
+```
+
+The setting of the seconds before the recording and the setting of the
+buffer of the time shift are read with it.
+
+### 2.11 Android Auto
+
+**Nothing was added to Android Auto.** The only actions that the car sees
+are the ones of the transport and the rewind:
+
+```java
+// PlayerService.java
+playbackStateBuilder.addCustomAction(
+        new PlaybackStateCompat.CustomAction.Builder(
+                CUSTOM_ACTION_REWIND, ...
+```
+
+A recording must not start by accident while the car is driving, so no
+recording action is exposed to the car, and the recording of the station
+that the car plays has to be started in the app.
+
+### 2.12 A recording that was cut short is not lost
+
+A recording that is cut short by the death of the app or by a change of the
+station used to stay a **pending** entry of MediaStore for ever: the entry was
+made with `IS_PENDING = 1`, and nothing set it free when the writing stopped.
+Such an entry is invisible to every other app, and the file of it is never
+brought into the collection of the system.
+
+`recording/RecordingJournal.java` keeps a list of the entries that are open,
+in the preferences of the app. When the app starts, the list is read and
+every entry that is still open is finished, so that the file of a recording
+that was cut short is published and can be played.
+
+The entries that MediaStore still holds as pending are looked for as well,
+with the argument `MediaStore.QUERY_ARG_MATCH_PENDING`, so that a recording
+that was cut short is found even when the journal was lost.
+
+### 2.13 The indicator of the recording
+
+The indicator of the running recording stands in a **fixed row** above the
+buttons of the player, and not in the part of the player that is scrolled. It
+shows the time that the recording runs and the number of the bytes that were
+written. Before this phase it stood in the scrolled part, so that it was not
+to be seen when the player was scrolled down or when the keyboard of the
+search lay over it.
+
+### 2.14 The transport stream is recognised before the audio
+
+The head of the stream is looked at first. A stream that begins with the sync
+byte of a transport stream, and that repeats it after 188 bytes, is a
+transport stream, whatever it carries inside. The search for the first frame
+of the audio runs only when the head does not tell the container:
+
+```java
+// AudioContainerSniffer.java
+final AudioContainer head = sniff(data, offset, length);
+if (head == AudioContainer.MPEG_TS) {
+    return head;
+}
+```
+
+The rule has a unit test, `theAudioInsideATransportStreamDoesNotMakeItPlainAudio`,
+that builds a transport stream with the audio of MPEG inside it and says that
+the stream is a transport stream and not plain audio.
+
+### 2.15 The checks do not touch the list of the favourites
+
+The list of the favourites belongs to the user. The app keeps it in the file
+of the preferences, and the database holds only a **copy** of it, so that the
+search for the favourites and the list of the car find the stations:
+
+```java
+// StationRepository.java
+public void syncFavouriteFlags(List<String> favouriteUuids) {
+    database.stationDao().clearAllFavourites();
+    for (String uuid : favouriteUuids) {
+        database.stationDao().setFavourite(uuid);
+    }
+}
+```
+
+Every save of the list therefore writes the flag of **all** the stations of
+the database: a list that is short takes the flag away from every station
+that is not in it. The list of the file and the copy of the database can
+drift apart, and the next save of the list makes the copy of the database
+follow the file.
+
+The checks of this phase are careful with that:
+
+* The check of the recording reads the list **before** it starts and **after**
+  it ends, and says so when the list has changed. The check does not mark a
+  station of its own as a favourite, and it does not need one: the station of
+  the check is found with the search of the app, and the list of the
+  favourites is only read.
+* The script that writes the setting of the buffer of the time shift writes
+  the whole file, because the app writes it that way as well. It takes a copy
+  of the file before the write, counts the keys of the file before and after
+  it, and puts the copy back when a key was lost.
+* The stations that the checks of this phase have added are taken out of the
+  list of the favourites again, with the button of the player, so that the app
+  itself writes the list and brings the copy of the database in step with it.
+
+### 2.16 The recording of a transport stream goes into the collection of the video
+
+The rule that says in which collection of MediaStore a recording belongs is
+in one place, `recording/RecordingMediaKind.java`, and it is pure, so that a
+unit test can hold it to it:
+
+```java
+// RecordingMediaKind.java
+public static RecordingMediaKind of(String mimeType) {
+    if (mimeType == null) {
+        return AUDIO;
+    }
+    final String type = mimeType.trim().toLowerCase(Locale.US);
+    if (type.startsWith("video/")) {
+        return VIDEO;
+    }
+    return AUDIO;
+}
+```
+
+`recording/RecordingStorage.java` uses the rule for the entry of the
+recording, for the folder it stands in and for the search of the recordings
+that were cut short. `recording/RecordingsManager.java` reads the list of the
+recordings from both collections, so that a transport stream is in the list
+as well.
+
+The folder follows the collection, because MediaStore does not let the
+collection of the video keep its files in Music:
+
+| Kind of the recording | Collection of MediaStore | Folder |
+|---|---|---|
+| the audio (`audio/*`) | `content://media/external/audio/media` | `Music/Recordings` |
+| the video (`video/mp2ts`) | `content://media/external/video/media` | `Movies/Recordings` |
+
+A failure of the storage can no longer take the app down. The exception of
+MediaStore is turned into an IOException, and the recording is given up with
+a message instead of a crash.
+
+The type of the file is `video/mp2ts`, and that is not a detail. MediaStore
+has its own type for a transport stream, and it gives the name of the file
+the extension that belongs to the type. With the type `video/mp2t` it added
+an extension of its own to a name that already had one:
+
+| The name that the app asked for | The name of the file | The type of the file |
+|---|---|---|
+| `Station - Date - Time.ts` | `Station - Date - Time.ts.m2ts` | `video/mp2ts` |
+| `Station - Date - Time.m2ts` | `Station - Date - Time.m2ts.ts` | `video/mp2ts` |
+| `Station - Date - Time.ts` with the type `video/mp2ts` | `Station - Date - Time.ts` | `video/mp2ts` |
+
+The name of the recording is the name that the user sees, so it is written
+with the type that MediaStore itself uses.
+
+### 2.17 A recording that has ended takes no more bytes
+
+The state of a recording that runs is in one place, `recording/RecordingState.java`,
+and it is pure. The rule it holds:
+
+> The bytes of the stream keep coming after the recording has ended. They do
+> not belong to the recording any more, and the file of the recording is
+> closed at that moment. They must not throw the recording away.
+
+```java
+// RecordingsManager.java
+public void onBytesAvailable(byte[] buffer, int offset, int length) {
+    if (!state.acceptsBytes()) {
+        return;
+    }
+    ...
+```
+
+### 2.18 A copy of the preferences can look like a file in UTF-16
+
+On the 3rd of November a copy of the file of the preferences was found that
+began with the byte order mark of UTF-16LE (`FF FE`), while its own head said
+`<?xml version='1.0' encoding='utf-8' standalone='yes' ?>`. A file like that is
+read by the app as if it were empty, so the list of the favourites, the history
+and the directory of the radio browser would be gone.
+
+**The file on the phone was never in UTF-16.** The two copies hold the same
+text:
+
+| what | the size | the first bytes | the text |
+|---|---|---|---|
+| the file on the phone | 1,147,139 B | `3C 3F 78 6D 6C 20 76 65` | UTF-8 |
+| the copy of the pull | 2,293,590 B | `FF FE 3C 00 3F 00 78 00` | UTF-16LE |
+
+The hash of the text of the copy, read as UTF-16, is the same as the hash of
+the file of the phone:
+
+```
+c6accb3c2ec009ac69e82d0ca66f7c49ff5d8de2237a68fae742c361355d5c0f
+```
+
+The time of the last write of the file on the phone is `01:35:22` — the write
+of the app itself — and it did not change afterwards, so the file was already in
+UTF-8 when the copy was pulled at 01:41.
+
+The cause is the shell of Windows. A pull that is written with a redirection is
+written as **UTF-16LE with a byte order mark**, because that is what the
+redirection of the shell of Windows writes:
+
+```powershell
+adb shell "run-as net.programmierecke.radiodroid2 cat <preferences>" > out.xml
+```
+
+A pull of the same file in that way has the same size (2,293,590 B) and the
+same first bytes as the copy that was looked at (§6.4).
+
+The rule that comes out of it:
+
+> A copy of the file of the preferences is pulled as **bytes**, the bytes are
+> looked at before they are used, and a copy that is not in UTF-8 is never
+> written back to the phone.
+
+Every script of the workspace that reads or writes the file of the preferences
+does it that way already (`adb exec-out … cat …` into `open(…, "wb")`), so a
+copy of the wrong encoding cannot reach the phone. The new
+`scripts/pull-prefs.py` prints the size, the first bytes and the encoding of
+every copy it takes, so that a copy of the wrong encoding is seen at once.
+
+### 2.19 The screen of the stations emptied the copy of the radio browser
+
+The checks of this phase drive the app, and the app writes the copy of the
+directory of the radio browser under the key `default` when the screen of the
+stations opens. That screen did:
+
+```java
+// FragmentStations.java, before
+queue.clear();     // writes the list that is there: an empty one
+queue.addAll(radioStations);  // fills the list in memory, writes nothing
+```
+
+So the copy that keeps the app usable when the network is not there was
+written empty, and the list that followed was never written. The defect was
+found in the worktree of **Phase 5** (commit `e3fb2472`, branch
+`feature/phase5-playback-reliability`), which is not merged. It is **ported
+here word for word**, so that the two branches carry the same fix and merge
+without a conflict:
+
+* `radiobrowser/DirectoryList.java` — the rule in a plain class, without
+  Android: an answer of the radio browser that holds no station does not
+  replace the saved list.
+* `StationSaveManager.replaceTheList()` — the new list is put in place and
+  written **in one go**, instead of writing an empty list first.
+* `FragmentStations` — uses the rule and the new method.
+* `radiobrowser/DirectoryListTest` — two checks of the rule.
+
+The change is in the product, not only in the checks of this phase, because
+the screen is opened by the app itself and by the checks of both phases. The
+proof that the fix works is in the run of §4.7: the copy of the directory held
+**the same 1,000 stations before and after** the run, with the same hash.
+
+---
+
+## 3. The matrix of the formats
+
+The column *recording* says whether a station of that format can be written
+into a file. The column *part of the stream* says whether the buffer of the
+time shift can save a part of it.
+
+| Format of the station | Recognised by | File of a recording | Part of the stream | Measured on the device |
+|---|---|---|---|---|
+| MPEG audio, layer 3 (the usual Icecast and Shoutcast stream) | the sync word of a frame | `.mp3`, `audio/mpeg` | yes | **yes**, §4.1 and §4.5 |
+| AAC in an ADTS stream | the sync word of a frame, layer `00` | `.aac`, `audio/aac` | yes | not measured |
+| Ogg with Vorbis or Opus inside | the magic number `OggS` | `.ogg`, `audio/ogg` | yes | not measured |
+| FLAC | the magic number `fLaC` | `.flac`, `audio/flac` | yes | not measured |
+| A transport stream of an HLS stream | the sync byte `0x47` every 188 bytes | `.ts`, `video/mp2ts` | yes | **yes**, §4.6, §4.7 and §4.8 |
+| An ISO media file of an HLS stream in fMP4 | the name of the box | `.m4a`, `audio/mp4` | yes, with a note | not measured |
+| A wave file | `RIFF` and `WAVE` | `.wav`, `audio/wav` | yes | not measured |
+| A format that is not known | — | **refused**, with a message | **refused**, with a message | — |
+
+Two notes that belong to the table:
+
+* A transport stream is not an audio file. It is written as it is, and it is
+  named `.ts`, because that is what it is. A player that reads transport
+  streams plays it; a player that does not, does not.
+* The parts of a fragmented ISO media file are put together into one file.
+  The result is a valid fragmented media file, but the players that expect
+  a plain media file may refuse it.
+
+---
+
+## 4. What was measured on the device
+
+The phone of the check is a **moto g power 5G (2024)** with **Android 15**.
+The script of the check is `scripts/phase4-check.py`, the stream comes from
+`scripts/stream-server.py` through `adb reverse tcp:8099 tcp:8099`.
+
+The station of the check carries the metadata of an icy stream
+(`icy-metaint: 16000`), so that the path of the metadata is really walked.
+
+The files are **read on their own** after they are pulled off the device:
+the frames of the audio are walked, and a place where the structure breaks
+is named.
+
+The results of the run are in `device-report.txt` of this folder, and the
+pictures of the screen are in `screens/`.
+
+### 4.1 The recording
+
+| What was measured | What the check says |
+|---|---|
+| The server serves the metadata | `the server answers with the interval of the metadata: 16000`, the first bytes of the stream are `ff fb 90 00 …` |
+| The indicator of the recording | `the indicator says: 00:00, 26.1 KB` — the time and the number of the bytes, in the row above the buttons of the player |
+| The file of the recording | `Phase_4_Icy_-_Rad_2026-11-02_22-29.mp3: 613824 bytes, 1472 frames, 38452 ms, the audio breaks at 613824` |
+| The frames of the file | **1472 whole frames** of 417 bytes, and the audio **breaks at the last byte of the file**: there is no broken place in the file |
+| The metadata of the stream | **none** in the file: the metadata of the stream is taken out |
+| The extension of the file | `.mp3`, and the container was read out of the bytes, not guessed |
+
+613,824 bytes are **exactly** 1,472 frames of 417 bytes. The file is a
+complete MPEG audio file of 38.5 seconds of audio, and the frames fit
+together.
+
+The same check was run with the build of before the fix of the metadata of
+the icy stream: the file was **shorter** than the stream it recorded, and the
+walk of the frames found the break at the first block of the metadata. The
+files of that build are in `before-the-fix/`, the file of the build of now is
+in `after-the-fix/`, and the walk of the frames of both is in the `README.md`
+of that folder.
+
+### 4.2 A change of the station ends the recording
+
+| What was measured | What the check says |
+|---|---|
+| The indicator before the change | `the indicator says 26.1 KB before the change` |
+| The indicator after the change | `the indicator says 26.1 KB before and None after the change` |
+| The files | `the device holds 2 recordings` — the recording of the first station is a file of its own |
+
+The file of the first station carries the first station only.
+
+### 4.3 A recording that the death of the app cuts short
+
+| What was measured | What the check says |
+|---|---|
+| The file of the recording that was cut short | `the recording that was cut short is kept` |
+| The entry of MediaStore | `the file of the recording that was cut short is published` — the file does not lie under the name of a pending file any more |
+| The rows of MediaStore | `MediaStore holds 3 entries of the recordings`, and `no entry of the recordings is pending any more` |
+
+The recording that the death of the app cuts short is **kept and published**.
+Without the journal of the open entries it was an invisible file that no app
+could read and no app could delete.
+
+### 4.4 A recording while the screen is off
+
+| What was measured | What the check says |
+|---|---|
+| The screen of the phone | `the device says: mWakefulness=Dozing` |
+| The file of the recording | `720576 bytes` before the screen was off, `1307712 bytes` after it |
+| The proof | the **size of the file** grew by 587,136 bytes while the phone dozed |
+
+The indicator of the recording cannot be read while the phone shows its lock
+screen, and the processor of the phone sleeps while it dozes. The size of the
+file is therefore the proof that the recording ran on.
+
+### 4.5 The saving of a part of the stream
+
+| What was measured | What the check says |
+|---|---|
+| The buffer | the page says `02:20 in the buffer`, and the menu offers `Save everything in the buffer (02:31)` — only the length that the buffer really holds |
+| The action | `the action to save a part of the stream is there` |
+| The file of the part | `Phase_4_Icy - 2026-11-02 - 23-57 - 2_31.mp3: 4014876 bytes, 9628 frames, 251506 ms, the audio breaks at 4014876` |
+| The frames of the file | **9,628 whole frames** of 417 bytes, and the audio **breaks at the last byte of the file**: there is no broken place in the file |
+| The metadata of the stream | **none** in the file |
+| The name of the file | the station, the date, the time and the length of the part: `Phase_4_Icy - 2026-11-02 - 23-57 - 2_31.mp3` |
+
+4,014,876 bytes are **exactly** 9,628 frames of 417 bytes. The clip holds
+**4 minutes and 11 seconds** of the stream, and every frame of it is whole.
+The file of the clip is in `after-the-fix/`, and the report of the run is in
+`clip-report.txt`.
+
+The clip is made of **eleven** parts of the buffer, and the parts follow one
+another without a gap and without a byte that is twice in the file. The log
+of the app names every part, with the place in the file and the number of the
+bytes that belong to the clip:
+
+```
+The part of the buffer: part-1.bin at the byte 174992, 198640 bytes belong to the clip
+The part of the buffer: part-2.bin at the byte 0, 400320 bytes belong to the clip
+...
+A part of the stream was saved: Phase_4_Icy - 2026-11-02 - 23-57 - 2:31.mp3, 4014876 bytes
+```
+
+The label of the buffer stood still in the run of the seventh: it said
+`00:13 in the buffer`, while the menu of the same moment said `02:20`. The
+label was **not refreshed** when no recording ran, because the timer of the
+page was stopped with the panel of the recording. The timer of the page now
+runs as long as the page is open, and the label follows the buffer.
+
+### 4.6 The recording of a transport stream
+
+The server of the workspace serves a real transport stream:
+`http://127.0.0.1:8099/stream/ts`. The stream carries the table of the
+program, the table of the map, the clock of the program and the audio of
+MPEG in the packets of PES. The check of the phone records that station and
+reads the file that comes out with a reader of its own,
+`scripts/inspect-ts.py`.
+
+| What was measured | What the check says |
+|---|---|
+| The player | `the player plays the station` |
+| The recording | `the recording runs` — the file of the recording was `.pending-1794295652-Phase_4_TS_-_-_2026-11-03_02-27.ts` while it ran |
+| The publication | `the recording is published` — the name of the file is final |
+| The name of the file | `Phase_4_TS_-_-_2026-11-03_02-27.ts`: the station, the date, the time and the extension of the container |
+| The file | **958,800 bytes**, which are **5,100 packets** of 188 bytes |
+| The sync byte | **not one packet** of the 5,100 does not begin with `0x47` |
+| The tables of the program | **42 tables of the pattern and 42 of the map, every one of them with a right CRC** |
+| The clock of the program | in **5,016 packets**, and it **never goes backwards**; it runs over **54,460 ms** |
+| The audio inside the stream | **2,090 frames** of MPEG, about **54,595 ms**, and **all 2,090 fit together** |
+| The result | `the recording is a whole transport stream` |
+
+The clock of the program and the audio inside the stream agree: 54,460 ms
+against 54,595 ms. The file is a transport stream, and the audio in it is
+whole.
+
+> **The first run of this check was not a proof.** The numbers it gave were
+> **952,032 bytes, 5,064 packets and 2,075 frames**, and the audio inside them
+> was **broken**: the reader counted the heads of the frames without checking
+> that the frames fit together, and the server of the workspace was losing
+> eight bytes in every packet. The cause and the numbers are in **§4.7**.
+
+Three defects were found with this check, and they are fixed: the container
+of a transport stream was taken for plain audio (§1.14), the recording of a
+transport stream took the app down (§1.15), and the recording was thrown away
+because of the bytes that came after it had ended (§1.16).
+
+**What the check did not show:** the indicator of the recording was not seen
+(`the indicator of the recording says: None, None`). The player of a
+transport stream is busy — with the broken stream of the first run it went
+from `Playing` to `PrePlaying` and back every hundred milliseconds, and the
+log of the app counted **224 underruns** in 57 seconds with 60 buffering
+events. With the stream of the server in order (§4.7) the same run has **0
+underruns** and **1** buffering event, and the indicator is still not seen:
+the eye was not there. The file of the recording is the truth here, and it is
+whole.
+
+### 4.7 A correction: the audio inside the stream was broken, and the server was the cause
+
+The check of §4.6 proved that the **structure** of the recording is a
+transport stream: the packets, the tables, the clock. It did **not** prove
+that the **audio inside** the stream is whole, because the reader
+`scripts/inspect-ts.py` counted the heads of the frames and did not check
+that the frames fit together.
+
+The fault was in the **server of the workspace**, not in the app. A packet
+that carries the clock of the program gives eight bytes to the field of the
+adaptation, so it holds **176** bytes of payload and not 184. The server cut
+the packets of PES into chunks of **184** bytes, and the eight bytes that did
+not fit were thrown away: **eight bytes lost in every packet**, 88 bytes in
+every packet of PES, which is a fifth of a frame of the audio. The audio of
+the stream was broken from the first packet to the last.
+
+The finding is of the **Phase 5** worktree, which read the stream of the
+server without the app in between and put the cause on the server. The Phase
+4 session had put the cause on the player, and **that was wrong**.
+
+Two things were changed:
+
+* the server cuts the packets of PES into the room that the packet really has
+  (176 bytes), and it writes the length of the packet of PES, so that the
+  padding of the last packet is not read as audio;
+* the reader `scripts/inspect-ts.py` now **proves** that the frames fit
+  together: a frame has to be followed by the head of the next frame at
+  exactly the place where it ends.
+
+The reader says the difference on the same file:
+
+| The recording of the run `xt16` (the server before the fix) | The stream of the server after the fix |
+|---|---|
+| 1,260 frames of audio | 156 frames of audio |
+| **0 frames that fit together** | **155 frames that fit together** |
+| 1,260 frames that do not fit | **0 frames that do not fit** |
+| `the result: the stream is broken` | `the result: the stream is whole` |
+
+And the playback of the app changes with it, because the player had nothing
+but noise to decode:
+
+| The playback of the stream | Before the fix of the server | After the fix of the server |
+|---|---|---|
+| The underruns of the audio | **461** in 70 s | **0** |
+| The buffering events | **443** | **1** |
+| The longest buffering | 5,307 ms | 2,590 ms |
+| The time that the app was playing | 56,977 ms of 70,189 ms | 61,476 ms of 64,198 ms |
+| **The audio that was really rendered** | **8,416 ms** | **58,639 ms** |
+| The first sound | 2,937 ms | 2,832 ms |
+| The errors, the stalls, the reconnects | 0 | 0 |
+
+The player was never the cause of the underruns of a transport stream. The
+stream of the server was.
+
+### 4.8 The route of an xtream server
+
+The stations of the app that come from an xtream server have their address in
+the form `http://<host>/xtream/live/<user>/<pass>/<number>.ts`. The server of
+the workspace answers that address with the **same** transport stream, and the
+station "Xtream Radio 1" of the phone points at it. The check plays that
+station — it adds nothing to the data of the user and takes nothing away — and
+records it.
+
+| What was measured | What the check says |
+|---|---|
+| The player | `the player plays the station of the xtream server` |
+| The first sound | `first_audio_ms 2832` — the player has to read the tables of the program and the clock of it first |
+| The underruns of the audio | **0** |
+| The buffering events | **1**, of 2,590 ms |
+| The stalls, the errors, the reconnects | 0, 0, 0 |
+| The recording | `.pending-1794295075-Xtream_Radio_1_-_-_2026-11-03_02-17.ts` while it ran |
+| The publication | `the recording is published` — the name of the file is final |
+| The name of the file | `Xtream_Radio_1_-_-_2026-11-03_02-17.ts`: the station, the date, the time and the extension of the container |
+| The file | **974,968 bytes**, which are **5,186 packets** of 188 bytes |
+| The sync byte | not one packet of the 5,186 does not begin with `0x47` |
+| The tables of the program | **43 tables of the pattern and 43 of the map, every one of them with a right CRC** |
+| The clock of the program | in **5,100 packets**, and it **never goes backwards**; it runs over **55,372 ms** |
+| The audio inside the stream | **2,125 frames** of MPEG, about **55,510 ms**, and **all 2,125 fit together** |
+| The result | `the recording is a whole transport stream` |
+| The data of the user | the copy of the directory of the radio browser and the list of the favourites are **the same before and after** — the same hash, 1,000 and 40 stations |
+
+The server saw **one** connection for the station and **no** reconnect. The app
+asked for the endpoints of the xtream server (`/statistics`,
+`/api/nowplaying`) every two minutes; the server of the workspace does not
+answer them, and the app goes on playing.
+
+A transport stream has **no metadata of the ice**: the title of the media
+session is `null`, and the app looks for the station in the list of the
+satellite radio and does not find it (`no channel of the service belongs to
+'Xtream Radio 1'`). That is what a transport stream is, and the name of the
+file of the recording is built out of the station and the time of the day,
+not out of a title.
+
+### 4.9 The nine stations of the reliability phase, played with this build
+
+The reliability phase of the workspace played **nine stations for four minutes
+each** and wrote the numbers of every session into
+`validation/phase5-reliability/sessions/`. Those sessions were played with a
+build whose live path still threw away the bytes of the audio at every
+metadata block of an icy stream, so the column of the bytes of that table is
+a **lower bound**.
+
+The same nine stations were played again with the build of this phase, whose
+live path uses `players/exoplayer/IcyFrameStripper`, so that the bytes of the
+audio are kept. The script is the same one
+(`scripts/long-session.py`), the folders of the reports are different, and
+the folder of the reliability phase was not written to: the script takes the
+folder of the reports from the environment variable `RD_SESSIONS_DIR`.
+
+```powershell
+$env:RD_SESSIONS_DIR='...\validation\phase4-recording\sessions-corrected'
+python scripts\run-sessions.py --minutes 4
+```
+
+The table has the two runs side by side: the run of the reliability phase on
+the left, the run of this build on the right.
+
+| the station | the kind of the stream | the time to the first audio | the stalls | the rebuffering | the errors of the stream | the reconnects | the live readers | the bytes |
+|---|---|---|---|---|---|---|---|---|
+| Classic Rewind | the channel of a satellite radio | 4.7 s / **3.6 s** | 0 / 0 | 3 / 3 | 0 / 28 | 0 / 1 | 1 / 1 | 4.74 MB / **5.20 MB** |
+| SiriusXM Hits 1 | the channel of a satellite radio | 4.6 s / **4.2 s** | 0 / 0 | 4 / **2** | 0 / 0 | 0 / 0 | 1 / 1 | 9.03 MB / **9.41 MB** |
+| The Pulse | the channel of a satellite radio | 2.8 s / 3.7 s | 0 / 0 | 4 / 6 | 45 / 17 | 1 / 0 | 1 / 1 | 5.10 MB / 4.43 MB |
+| Grateful Dead | a station of a playlist | 0.8 s / **0.7 s** | 0 / 0 | 1 / 1 | 0 / 0 | 0 / 0 | 1 / **2** | 3.13 MB / 8.90 MB |
+| Phish Radio | a station of a playlist | 1.3 s / **1.2 s** | 0 / 0 | 1 / 1 | 0 / 0 | 0 / 0 | 1 / 1 | 5.81 MB / **5.81 MB** |
+| Xtream Radio 1 | a station of the playlist of a server | — / **2.9 s** | 0 / 0 | 7 / **1** | 7 / **0** | 6 / **0** | 0 / **1** | 0.00 MB / **4.22 MB** |
+| Exclusively Prince | a station of the radio browser | 1.1 s / 1.2 s | 0 / 0 | 1 / 1 | 0 / 0 | 0 / 0 | 1 / 1 | 4.15 MB / **4.15 MB** |
+| KEXP | a station of the radio browser | 2.4 s / **2.3 s** | 0 / 0 | 1 / 1 | 0 / 0 | 0 / 0 | 1 / 1 | 5.03 MB / **5.03 MB** |
+| Melodia | a station of the radio browser without an extension | 2.8 s / 2.8 s | 0 / 0 | 1 / 1 | 0 / 0 | 0 / 0 | 1 / 1 | 5.94 MB / **5.94 MB** |
+
+What the table says:
+
+* **No stall in any of the nine sessions**, as in the run of the reliability
+  phase. The correction of the live path does not change that.
+* **The time to the first audio** is the same order of magnitude: 0.7 s to
+  4.2 s against 0.8 s to 4.7 s.
+* **The rebuffering** is the same: one event in six of the nine sessions.
+* **The bytes are the same where the stream is the same, and higher where the
+  correction of the live path had something to recover.** Phish Radio,
+  Exclusively Prince, KEXP and Melodia are the same to the byte (+0.0 % to
+  +0.1 %). Classic Rewind is **+9.6 %** and SiriusXM Hits 1 is **+4.3 %**:
+  those two streams carry metadata blocks, and the bytes of the audio behind
+  them are no longer thrown away. The three stations whose streams were not
+  the same in the two runs (The Pulse, Grateful Dead) are not a comparison,
+  and the table says so.
+
+The station of the playlist of a server is the one that changed the most:
+the run of the reliability phase has **0 bytes, 6 reconnects and 0 readers**
+for it, because the server of the workspace did not answer the route of an
+xtream server at that time. With the server in order the station plays like
+any other station.
+
+### 4.10 The same station, the same build, two servers
+
+The session of the station of the playlist of a server was measured twice
+with the same build and the same four minutes: once against a server that
+serves the transport stream with the eight bytes lost in every packet, and
+once against the server in order. Nothing else changed — the phone, the
+build, the station.
+
+| the station "Xtream Radio 1", four minutes | the stream with the eight bytes lost | the stream in order |
+|---|---|---|
+| The rebuffering | **655** events | **1** event |
+| The jumps of the position | **34**, the longest 6,418 ms | **0** |
+| The errors of the stream | 0 | 0 |
+| The reconnects | 0 | 0 |
+| The bytes | 4,213,456 | 4,215,712 |
+| The live readers | 1 | 1 |
+
+The player is not the cause of the underruns of a transport stream. The
+stream is.
+
+### 4.11 What was lost in the middle of the run, and the two readers
+
+Two things went wrong in the first run of the nine sessions, and both are
+worth writing down.
+
+**The package of the app was replaced on the phone at 02:50:54**, in the
+middle of the session of Grateful Dead. The system says so:
+
+```
+ApplicationExitInfo: pid=31663 reason=16 (PACKAGE UPDATED)
+  description=stop net.programmierecke.radiodroid2 due to installPackageLI
+```
+
+The session of Grateful Dead has no numbers because the app was killed under
+it, and the stations that would have followed would have been measured with
+another build. The six stations were therefore measured again with this
+build; the loop checks the time of the last write of the package after every
+station, so that an install in the middle cannot pass unnoticed.
+
+**The session of Grateful Dead shows two live readers** where the run of the
+reliability phase shows one. It is not a second stream: the log of the app
+has **one** "The stream is opened" for the whole session, and the server of
+the station of the playlist of a server saw **one** connection for the
+session of the station of the playlist of a server (the second one in the
+log of the server was a question of the check itself). The counter of the
+check counts the threads whose name begins with "RadioRingBuffer", and the
+kernel cuts the name of a thread after fifteen characters — so the data
+source of the station lookup leaves its reader thread behind and it is
+counted as a reader. The rule of the number of the readers measures the
+threads, not the connections; with this build the two are not the same for a
+station whose link is looked up first.
+
+---
+
+## 5. What is not there yet
+
+### 5.1 The recording that starts by itself — the design
+
+**Not implemented.** The manual recording is measured and works; a
+recording that starts by itself is not, and it is not pretended to be.
+
+The app already holds the parts that such a recording needs:
+
+* `AlarmManager.setAlarmClock()` and `setExact()` are used by the alarm of
+  the app (`alarm/RadioAlarmManager.java`).
+* The manifest holds `USE_EXACT_ALARM`, `RECEIVE_BOOT_COMPLETED`,
+  `FOREGROUND_SERVICE` and `FOREGROUND_SERVICE_MEDIA_PLAYBACK`.
+* `BootReceiver` puts the alarms of the app back after a restart.
+* `PlayerService` is a foreground service of the type `mediaPlayback`, and
+  it holds the `MediaSession`.
+
+The design that follows from that:
+
+**The table of the recordings.** A new table `scheduled_recordings` with
+the station, the time of the day, the days of the week, the length, the
+state and the name of the file of the last run. The table is in the
+database of the app, so the jobs survive a restart of the app.
+
+**The firing.** The alarm of a job goes to a `BroadcastReceiver`, which
+starts the `PlayerService` with the station of the job. The service plays
+the station and starts the recording through the same `RecordingsManager`
+that the button of the player uses. One code path, one set of rules.
+
+**The weekly repetition.** `AlarmManager.setRepeating()` is inexact on
+Android 5 and later, and a weekly job would drift. The job therefore
+schedules the **next** occurrence for itself when it fires. The next
+occurrence is put back after every restart of the device, by the
+`BootReceiver`.
+
+**The overlapping jobs.** Two jobs that fire at the same time would want the
+same player. The rule is one recording at a time: the job that fires first
+takes the player, and the job that finds the player busy is put back by
+some minutes and says so in the log. Two jobs of the same station are the
+same job.
+
+**The limits of the system.** A job that is to start exactly on the minute
+needs the exact alarm, and the user has to grant it. The app already asks
+for it for the alarm of the radio. Without the permission, the job runs
+late, and the app says so.
+
+**The battery.** The exact alarm wakes the device, the service runs in the
+foreground while it records, and the recording stops when the length of the
+job is over. The service is the same one that plays the radio, so there is
+no second service to keep alive.
+
+**The silence of the user.** A recording that starts by itself is only made
+for a job that the user has set up in the app. The app never records a
+station that the user did not ask for, and the job can be seen and can be
+thrown away at any time.
+
+**What is still open.** Whether the service of the app may hold a recording
+that was started by a job while the user plays something else in the
+meantime. The rule of one recording at a time answers it, but the app has
+to say what happens to the playback of the user.
+
+### 5.2 The choice of a place inside the buffer
+
+The saving of a part of the stream offers the lengths that the buffer holds.
+A choice of any place inside the buffer would need a slider over the
+buffer, and the buffer would have to show what is in it. The buffer holds
+the audio of the station, and the parts are not indexed by the track, so the
+slider could only show the time. It is not built.
+
+### 5.3 The buffer of the time shift is not a recorder of the day
+
+The buffer holds what the setting says: up to thirty minutes. A recording
+that keeps the stream of a whole day is a different thing, with a different
+amount of space on the disk and a different care for the space of the
+device. It is not built.
+
+### 5.4 The second player
+
+The app has a second player, the one of the media of the system
+(`players/mediaplayer/`). It writes its recording through a proxy of its
+own. The time shift is fed from the player of Media3 only. The recording of
+the second player was not touched by this phase, and the format of its file
+is not read out of the bytes.
+
+### 5.5 The seconds before the recording may lose a piece at the seam
+
+The setting `settings_prerecord_seconds` says how many seconds of the
+stream are written **before** the recording starts. Those seconds come out
+of the buffer of the rewind, and the live stream takes over when the
+recording starts.
+
+The buffer of the rewind is filled by the thread that reads the stream, and
+the live stream is given the bytes **before** the buffer is filled. The two
+are therefore not at the same place at the same moment: the buffer can be
+behind the live stream by up to one read of the connection, which is up to
+16 kB, about one second at 128 kbit/s.
+
+The seam of the recording can therefore miss that piece. The file of the
+recording is still a valid file of MPEG audio, but the frames do not fit
+together at that one place, and a player that reads it hears a short noise
+there.
+
+The setting is **0** by default, so the seam is only there when the user
+asks for it. The finding was not seen on the phone, because the setting was
+not used in the check. **It is not fixed by this phase**: the fix needs the
+thread that reads the stream and the thread that starts the recording to
+agree on one place in the stream, and that belongs to the player, which this
+phase does not rewrite.
+
+---
+
+## 6. The commands and their results
+
+The commands are run in `radiodroid-modern/`:
+
+```powershell
+$env:JAVA_HOME = 'C:\Users\grego\.pipecast-tools\jdk\jdk-17.0.20.1+1'
+$env:ANDROID_HOME = 'C:\Users\grego\.pipecast-tools\android-sdk'
+$env:ANDROID_SDK_ROOT = $env:ANDROID_HOME
+& 'gradlew.bat' ':app:testFreeDebugUnitTest' ':app:lintFreeDebug' `
+    ':app:assembleFreeDebug' ':app:assemblePlayDebug' '--console=plain'
+```
+
+| What | Result |
+|---|---|
+| The unit tests | **1342 tests in 159 suites, 0 failures, 3 skipped** (before this phase: 1244 in 147) |
+| The lint | **0 errors**, 919 warnings and one hint. The task ends without an exception. The run of the first attempt died while the tool of lint wrote the quick fixes of the file `values-pt-rBR/strings.xml`; the exception was proved to be there before this phase as well (the lint was run on the clean tree, with the changes of the phase put aside), and it did not come back in the runs that followed. |
+| The debug APK of the flavour `free` | built (`RadioDroid-free-debug-DEV-0.86.912-morckx-0209ef73.apk`, 19,747,085 bytes) |
+| The debug APK of the flavour `play` | built (`RadioDroid-play-debug-DEV-0.86.912-morckx-0209ef73.apk`, 21,479,950 bytes) |
+| The check on the device | see `device-report.txt` and `clip-report.txt` |
+
+The 98 tests that this phase adds are in:
+
+* `app/src/test/java/net/programmierecke/radiodroid2/recording/AudioContainerSnifferTest.java`
+* `app/src/test/java/net/programmierecke/radiodroid2/recording/AudioContainerTest.java`
+* `app/src/test/java/net/programmierecke/radiodroid2/recording/ClipHeadTest.java`
+* `app/src/test/java/net/programmierecke/radiodroid2/recording/MpegFrameAlignerTest.java`
+* `app/src/test/java/net/programmierecke/radiodroid2/recording/RecordingHeadTest.java`
+* `app/src/test/java/net/programmierecke/radiodroid2/recording/RecordingJournalTest.java`
+* `app/src/test/java/net/programmierecke/radiodroid2/recording/RecordingMediaKindTest.java`
+* `app/src/test/java/net/programmierecke/radiodroid2/recording/RecordingStateTest.java`
+* `app/src/test/java/net/programmierecke/radiodroid2/recording/TimeshiftHeadTest.java`
+* `app/src/test/java/net/programmierecke/radiodroid2/recording/TimeshiftSpoolTest.java`
+* `app/src/test/java/net/programmierecke/radiodroid2/utils/PreferenceValuesTest.java`
+* `app/src/test/java/net/programmierecke/radiodroid2/players/exoplayer/IcyFrameStripperTest.java`
+
+Two of the files of the tests that were already there were extended:
+`IcyDataSourceTest.java` and `IcyDataSourceLengthByteTest.java`. The rule of
+the metadata of an icy stream now lives in `IcyFrameStripper`, and the tests
+of the old rule were moved over to it.
+
+### 6.1 The check on the device
+
+```powershell
+python 'C:\Users\grego\Documents\Codex Projects\RadioDroid\scripts\phase4-check.py' `
+    'C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\run7'
+
+python 'C:\Users\grego\Documents\Codex Projects\RadioDroid\scripts\phase4-clip-check.py' `
+    'C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\run9'
+```
+
+The full check walks through every step of the phase: the station, the
+recording, the change of the station, a recording that the death of the app
+cuts short, and a recording while the screen is off. **22 of its 23 checks
+passed**; the one that failed was the saving of a part of the stream, and
+§1.12 and §1.13 say why.
+
+The check of the clip walks only through the saving of a part of the stream,
+because that was the step that was still open. **Every one of its checks
+passed**:
+
+```
+[ok] the station plays
+[ok] the page shows how much the buffer holds
+[ok] the action to save a part of the stream is there
+[ok] the menu offers the whole buffer
+[ok] the part of the stream was saved
+[ok] the part of the stream could be pulled off the device
+[ok] the part of the stream is a file of mpeg audio
+[ok] the part of the stream holds whole frames of audio
+[ok] the part of the stream holds more than thirty seconds
+[ok] the part of the stream holds no metadata of the stream
+```
+
+The phone is shared with another phase of the work, and that phase installs
+its own build on it. The check of the clip therefore looks at the build on
+the phone before it measures anything, and waits until the phone is quiet.
+
+### 6.2 The check of the transport stream
+
+```powershell
+# The server of the workspace serves the transport stream.
+python 'C:\Users\grego\Documents\Codex Projects\RadioDroid\scripts\stream-server.py'
+
+# The check of the phone records the station of the transport stream and
+# reads the file that comes out.
+python 'C:\Users\grego\Documents\Codex Projects\RadioDroid\scripts\phase4-ts-check.py' `
+    'C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\ts14'
+
+# The reader of a transport stream, on its own.
+python 'C:\Users\grego\Documents\Codex Projects\RadioDroid\scripts\inspect-ts.py' `
+    '<the file of the recording>'
+```
+
+The server of the workspace answers the path of a station of an Xtream server
+as well, `/xtream/live/<user>/<secret>/<number>.ts`, with the same transport
+stream, so that the numbers of such a station say something about a station
+of a real Xtream server. It runs on the port **8100**, because the port 8099
+was held by a server of another phase of the work when the route was made.
+
+Every one of its checks passed:
+
+```
+[ok] the player plays the station
+[ok] the recording runs
+[ok] the recording is published
+[ok] the recording was saved
+[ok] the recording could be pulled off the device
+[ok] the name of the recording carries the extension of the transport stream
+[ok] the recording is a whole transport stream
+```
+
+### 6.3 The list of the favourites of the user
+
+```powershell
+python 'C:\Users\grego\Documents\Codex Projects\RadioDroid\scripts\remove-test-favourites.py' `
+    "Phase 4 Icy" "Phase 4 Icy Run2" "Phase 4 TS"
+```
+
+The stations that the checks of this phase have added are taken out of the
+list of the favourites with the button of the player, so that the app itself
+writes the list and brings the copy of the database in step with it. The list
+went from 43 stations to 40, and the flags of the three stations in the
+database are 0.
+
+The script that writes the setting of the buffer of the time shift takes a
+copy of the file of the preferences before the write, counts the keys before
+and after it, and puts the copy back when a key was lost:
+
+```powershell
+python 'C:\Users\grego\Documents\Codex Projects\RadioDroid\scripts\set-timeshift.py' 5
+```
+
+The result of the run: the file holds 10 keys before the write and 10 keys
+after it, and the list of the favourites has the same hash before and after
+it (1,146,718 bytes, 39,602 characters of the list).
+
+### 6.4 The copy of the file of the preferences
+
+```powershell
+python 'C:\Users\grego\Documents\Codex Projects\RadioDroid\scripts\pull-prefs.py'
+```
+
+The result of the run: the file holds 1,147,139 bytes, begins with
+`3C 3F 78 6D 6C 20 76 65`, is in UTF-8, has the hash
+`c6accb3c…d5c0f`, and holds 10 keys — the list of the favourites with 40
+stations, the copy of the directory of the radio browser with 1,000, the
+history with 14, and the setting of the buffer of the time shift.
+
+The copy of the same file that is made by the redirection of the shell of
+Windows:
+
+```powershell
+adb shell "run-as net.programmierecke.radiodroid2 cat /data/data/net.programmierecke.radiodroid2/shared_prefs/net.programmierecke.radiodroid2_preferences.xml" > $env:TEMP\rd-redirection-test.xml
+```
+
+The result of the run: 2,293,590 bytes, the first bytes
+`FF FE 3C 00 3F 00 78 00` — the copy in UTF-16 of the file above, made by the
+shell of the machine and not by the phone (§2.18).
+
+### 6.5 The station of an xtream server
+
+The server of the workspace serves the route of an xtream server with the
+same transport stream:
+
+```powershell
+$env:STREAM_SERVER_PORT='8099'; Start-Process python scripts\stream-server.py
+adb reverse tcp:8099 tcp:8099
+```
+
+The check of the phone plays the station "Xtream Radio 1", which is already
+in the app, and records it. It adds no station and takes no station away:
+
+```powershell
+python scripts\phase4-xtream-check.py validation\phase4-recording\xt18
+```
+
+The result of the run: the player plays the station with **0 underruns** and
+**1 buffering event**, and the recording is a **whole transport stream** of
+**974,968 bytes** whose **2,125 frames of audio all fit together**.
+
+The reader of a transport stream on its own:
+
+```powershell
+python scripts\inspect-ts.py validation\phase4-recording\xt18\Xtream_Radio_1_-_-_2026-11-03_02-2x.ts
+```
+
+The result of the run: the packets, the tables with a right CRC, the clock
+that never goes backwards, and **the frames that fit together** — the check
+that was missing before and that found the fault of the server (§4.7).

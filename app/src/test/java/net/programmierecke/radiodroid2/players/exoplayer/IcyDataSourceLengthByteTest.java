@@ -25,17 +25,17 @@ import okhttp3.OkHttpClient;
 class IcyDataSourceLengthByteTest {
 
     /** The place of the byte that says how long the metadata is. */
-    private static final int LENGTH_BYTE_AT = 9;
+    private static final int LENGTH_BYTE_AT = 6;
 
     /** The first byte behind the metadata. */
-    private static final int AUDIO_BEHIND_AT = 2058;
+    private static final int AUDIO_BEHIND_AT = 2055;
 
     private final StringBuffer audio = new StringBuffer();
 
     @Test
     void aLengthByteAboveTheHalfOfTheRangeIsNotNegative() {
-        final byte[] buffer = new byte[2061];
-        System.arraycopy("OFFSETAUD".getBytes(), 0, buffer, 0, LENGTH_BYTE_AT);
+        final byte[] buffer = new byte[2058];
+        System.arraycopy("AUDIOS".getBytes(), 0, buffer, 0, LENGTH_BYTE_AT);
         buffer[LENGTH_BYTE_AT] = (byte) 0x80;
         for (int i = LENGTH_BYTE_AT + 1; i < AUDIO_BEHIND_AT; i++) {
             buffer[i] = 'M';
@@ -45,15 +45,12 @@ class IcyDataSourceLengthByteTest {
         IcyDataSource source = new IcyDataSource(new OkHttpClient(), new TestTransferListener(),
                 new TestDataSourceListener());
         source.shoutcastInfo = new ShoutcastInfo();
-        source.shoutcastInfo.metadataOffset = 16000;
-        source.remainingUntilMetadata = 3;
-        source.metadataBytesToSkip = 0;
+        source.shoutcastInfo.metadataOffset = LENGTH_BYTE_AT;
+        source.setFrameStripper(new IcyFrameStripper(LENGTH_BYTE_AT));
 
-        source.sendToDataSourceListenersWithoutMetadata(buffer, LENGTH_BYTE_AT - 3,
-                buffer.length - (LENGTH_BYTE_AT - 3));
+        source.sendToDataSourceListenersWithoutMetadata(buffer, 0, buffer.length);
 
-        assertEquals("AUDEND", audio.toString());
-        assertEquals(0, source.metadataBytesToSkip);
+        assertEquals("AUDIOSEND", audio.toString());
     }
 
     @Test

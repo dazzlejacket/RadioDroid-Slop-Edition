@@ -1,0 +1,55 @@
+=== the station of an xtream server ===
+the device is moto g power 5G - 2024
+the system is Android 15
+    the file of the preferences holds 1147143 bytes, the directory of the radio browser 1000 stations, the favourites 40 stations
+    picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\xt18\xt-01_station.png
+  [ok] the player plays the station of the xtream server
+    picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\xt18\xt-02_playing.png
+  [ok] the app writes the metrics of the playback
+    first_audio_ms               2812
+    audio_underruns              0
+    buffering_events             1
+    buffering_total_ms           2578
+    buffering_longest_ms         2578
+    stalls                       0
+    position_jumps               0
+    reconnects                   0
+    errors                       0
+    duration_ms                  64177
+    bytes                        1126120
+    playing_state_ms             61482
+    rendered_progress_ms         58676
+    timestamp_discontinuities    0
+    unexpected_stops             0
+    picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\xt18\xt-03_player.png
+    the indicator of the recording says: None, None
+    the recording that runs: .pending-1794295284-Xtream_Radio_1_-_-_2026-11-03_02-21.ts
+  [ok] the recording runs - no file of the recording was made
+    picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\xt18\xt-04_recording.png
+  [ok] the recording is published
+  [ok] the recording was saved
+    the recording is called: Xtream_Radio_1_-_-_2026-11-03_02-21.ts
+  [ok] the recording could be pulled off the device
+  [ok] the name of the recording carries the extension of the transport stream - Xtream_Radio_1_-_-_2026-11-03_02-21.ts
+    the file holds 976848 bytes
+    the packets: 5196
+    the packets that do not start with 0x47: 0
+    the packets per pid: 0: 42, 257: 5112, 4096: 42
+    the tables with a right crc: 42 of the pattern table, 42 of the map table
+    the table of the program is on the pid 4096
+    the audio is on the pid 257
+    the packets of the audio with a broken counter: 0
+    the packets with the clock of the program: 5112
+    the clock that went backwards: 0
+    the clock of the program runs over 55502 ms
+    the frames of mpeg audio in the stream: 2130
+    the first frame is at the byte 0 of the audio
+    the frames that fit together: 2130
+    the frames that do not fit: 0
+    the audio is about 55640 ms
+    the result: the stream is whole
+  [ok] the recording is a whole transport stream
+  [ok] the copy of the directory of the radio browser is the same before and after - before {'sha256': 'c5a2fe8f2d7a592167dd58154168489b713db23e430e99091b9f0ce761f78157', 'characters': 661597, 'stations': 1000}, after {'sha256': 'c5a2fe8f2d7a592167dd58154168489b713db23e430e99091b9f0ce761f78157', 'characters': 661597, 'stations': 1000}
+  [ok] the list of the favourites is the same before and after - before {'sha256': 'e31c5c903211e47ab465e9ebd911c1857e2cef0e562891c4e4bf1c8f0f55596c', 'characters': 20325, 'stations': 40}, after {'sha256': 'e31c5c903211e47ab465e9ebd911c1857e2cef0e562891c4e4bf1c8f0f55596c', 'characters': 20325, 'stations': 40}
+    the file of the preferences holds 1147143 bytes before and 1147143 bytes after
+    the folder of the recordings holds 0 files now

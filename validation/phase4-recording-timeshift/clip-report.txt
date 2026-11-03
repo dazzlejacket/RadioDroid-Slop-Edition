@@ -1,0 +1,48 @@
+=== the saving of a part of the stream ===
+--- the attempt 1 ---
+    the app of the phone was started again, the check waits
+  [ok] the station plays
+    the stream plays for 80 seconds, so that the buffer holds minutes
+    the buffer says: 02:20 in the buffer
+    picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\run9\05_recordings_page.png
+  [ok] the page shows how much the buffer holds
+  [ok] the action to save a part of the stream is there
+    picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\run9\06_save_menu.png
+    the menu offers: Save everything in the buffer (02:31)
+  [ok] the menu offers the whole buffer
+    picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\run9\07_clip_saved.png
+    the device holds 1 recordings now
+    the new files are: Phase_4_Icy - 2026-11-02 - 23-57 - 2_31.mp3
+  [ok] the part of the stream was saved
+  [ok] the part of the stream could be pulled off the device
+    Phase_4_Icy - 2026-11-02 - 23-57 - 2_31.mp3: 4014876 bytes, 9628 frames, 251506 ms, the audio breaks at 4014876
+  [ok] the part of the stream is a file of mpeg audio
+  [ok] the part of the stream holds whole frames of audio - the audio breaks at 4014876 of 4014876 bytes
+  [ok] the part of the stream holds more than thirty seconds - 251506 ms
+  [ok] the part of the stream holds no metadata of the stream
+=== the lines of the log of the app ===
+    2026-11-02 23:54:50.050 I/RadioPlayer: The state of the player is 'PrePlaying'.
+    2026-11-02 23:54:50.054 I/ExoPlayerWrapper: The stream is opened. url=http://<redacted>:8099/<redacted> hls=false newPlayer=true rewindBuffer=true retryTimeout=10s retryDelay=1000ms
+    2026-11-02 23:54:50.062 I/NetworkMonitor: Network available.
+    2026-11-02 23:54:50.340 I/PLAY: DIAG what=metadata album=Phase 4 Icy artist= confidence=low event=- freshness=verified mapping=unmapped proof=none raw_artist= raw_title=Rad rule=unsplit source=stream title=Rad
+    2026-11-02 23:54:50.353 I/PLAY: The stream named a song. corroborated=0 title=Rad
+    2026-11-02 23:54:52.188 I/ExoPlayerWrapper: Buffering ended after 2139 ms. playWhenReady=true
+    2026-11-02 23:54:52.189 I/RadioPlayer: The state of the player is 'Playing'.
+    2026-11-02 23:54:52.210 I/PLAY: MEDIASESSION title=Rad artist=null album=Phase 4 Icy displayTitle=Rad subtitle=null
+    2026-11-02 23:54:53.453 I/PLAY: DIAG what=metadata album=Phase 4 Icy artist= confidence=low event=- freshness=verified mapping=unmapped proof=none raw_artist= raw_title=Rad rule=unsplit source=stream title=Rad
+    2026-11-02 23:55:54.094 I/ExoPlayerWrapper: DIAG what=playback_metrics audio_underruns=0 buffering_events=1 buffering_longest_ms=2145 buffering_total_ms=2145 bytes=1681344 decoder_errors=0 duration_ms=64168 errors=0 extractor_errors=0 first_audio_ms=2381 longest_position_jump_ms=0 longest_stall_ms=0 playing_state_ms=61904 position_jumps=0 position_ms=61822 reconnect_successes=0 reconnects=0 recovery_ms=-1 rendered_progress_ms=59988 stalls=0 timestamp_discontinuities=0 transport_errors=0 unexpected_stops=0
+    2026-11-02 23:55:54.095 I/ExoPlayerWrapper: The playback numbers (running) are in the log.
+    2026-11-02 23:56:54.124 I/ExoPlayerWrapper: DIAG what=playback_metrics audio_underruns=0 buffering_events=1 buffering_longest_ms=2145 buffering_total_ms=2145 bytes=3282624 decoder_errors=0 duration_ms=124199 errors=0 extractor_errors=0 first_audio_ms=2381 longest_position_jump_ms=0 longest_stall_ms=0 playing_state_ms=121935 position_jumps=0 position_ms=121850 reconnect_successes=0 reconnects=0 recovery_ms=-1 rendered_progress_ms=119961 stalls=0 timestamp_discontinuities=0 transport_errors=0 unexpected_stops=0
+    2026-11-02 23:56:54.125 I/ExoPlayerWrapper: The playback numbers (running) are in the log.
+    2026-11-02 23:57:28.872 I/Timeshift: The part of the buffer: part-1.bin at the byte 174992, 198640 bytes belong to the clip, the file holds 373632 bytes
+    2026-11-02 23:57:28.874 I/Timeshift: The part of the buffer: part-2.bin at the byte 0, 400320 bytes belong to the clip, the file holds 400320 bytes
+    2026-11-02 23:57:28.876 I/Timeshift: The part of the buffer: part-3.bin at the byte 0, 400320 bytes belong to the clip, the file holds 400320 bytes
+    2026-11-02 23:57:28.878 I/Timeshift: The part of the buffer: part-4.bin at the byte 0, 400320 bytes belong to the clip, the file holds 400320 bytes
+    2026-11-02 23:57:28.884 I/Timeshift: The part of the buffer: part-5.bin at the byte 0, 400320 bytes belong to the clip, the file holds 400320 bytes
+    2026-11-02 23:57:28.885 I/Timeshift: The part of the buffer: part-6.bin at the byte 0, 400320 bytes belong to the clip, the file holds 400320 bytes
+    2026-11-02 23:57:28.887 I/Timeshift: The part of the buffer: part-7.bin at the byte 0, 400320 bytes belong to the clip, the file holds 400320 bytes
+    2026-11-02 23:57:28.887 I/Timeshift: The part of the buffer: part-8.bin at the byte 0, 400320 bytes belong to the clip, the file holds 400320 bytes
+    2026-11-02 23:57:28.888 I/Timeshift: The part of the buffer: part-9.bin at the byte 0, 400320 bytes belong to the clip, the file holds 400320 bytes
+    2026-11-02 23:57:28.889 I/Timeshift: The part of the buffer: part-10.bin at the byte 0, 400320 bytes belong to the clip, the file holds 400320 bytes
+    2026-11-02 23:57:28.889 I/Timeshift: The part of the buffer: part-11.bin at the byte 0, 213504 bytes belong to the clip, the file holds 213504 bytes
+    2026-11-02 23:57:29.012 I/Timeshift: A part of the stream was saved: Phase_4_Icy - 2026-11-02 - 23-57 - 2:31.mp3, 4014876 bytes, 32119 kbit/s

@@ -1,0 +1,103 @@
+The transport stream of the server was broken, and the underruns were its fault
+=============================================================================
+
+Date: 2026-11-03
+Phone: ZD222N4S4K (moto g power 5G, Android 15)
+The finding: the worktree of Phase 5, which read the stream of the server
+without the app in between.
+
+The claim of the phase 4 session was wrong
+-----------------------------------------
+The phase 4 session wrote that the underruns of a transport stream are the
+fault of the player. They are not. They are the fault of the server of the
+workspace, and the fault is in the way the server cuts the packets of PES.
+
+A packet of a transport stream is 188 bytes long: four bytes of head, and the
+rest is payload. A packet that carries the clock of the program (PCR) gives
+seven bytes to the field of the adaptation and one byte to the length of that
+field, so it holds
+
+    188 - 4 - 1 - 7 = 176 bytes of payload
+
+and not 184. The server cut the packets of PES into chunks of 184 bytes, and
+the eight bytes that did not fit were thrown away by the packet builder:
+
+    old:  chunk = pes[offset:offset + 184]
+          room = TS_PACKET_SIZE - 4 - 1 - len(field)   # 176
+          return header + ... + payload[:room]...      # 8 bytes lost
+
+Eight bytes lost in every packet are 88 bytes in every packet of PES, which is
+a fifth of a frame of the audio. The audio of the stream was broken from the
+first packet to the last.
+
+The proof on the recording of the phone
+----------------------------------------
+Command:
+    python scripts\inspect-ts.py validation\phase4-recording\xt16\Xtream_Radio_1_-_-_2026-11-03_02-09.ts
+
+Result:
+    the frames of mpeg audio in the stream: 1260
+    the frames that fit together: 0
+    the frames that do not fit: 1260
+    the result: the stream is broken
+
+The reader counted the heads of the frames and did not check that the frames
+fit together. It says now how many frames fit together, and a frame has to be
+followed by the head of the next frame at exactly the place where it ends.
+
+The fix of the server
+---------------------
+    new:  room = ts_payload_room(True)            # 176
+          chunk = pes[offset:offset + room]
+
+The length of the packet of PES is written as well, so that the padding of the
+last packet of a PES (0xFF) is not read as audio.
+
+Command:
+    python scripts\inspect-ts.py $env:TEMP\xtream-8099.ts
+
+Result:
+    the frames of mpeg audio in the stream: 156
+    the frames that fit together: 155
+    the frames that do not fit: 0
+    the frames that the end of the file cuts: 1
+    the result: the stream is whole
+
+The playback of the app, before and after
+-----------------------------------------
+The line of the log of the app:
+
+    DIAG what=playback_metrics audio_underruns=... buffering_events=...
+    rendered_progress_ms=... first_audio_ms=...
+
+| what | the broken server | the fixed server |
+|---|---|---|
+| audio_underruns | 461 | 0 |
+| buffering_events | 443 | 1 |
+| buffering_longest_ms | 5307 | 2578 |
+| duration_ms | 70189 | 64177 |
+| playing_state_ms | 56977 | 61482 |
+| rendered_progress_ms | 8416 | 58676 |
+| first_audio_ms | 2937 | 2812 |
+| stalls | 0 | 0 |
+| errors | 0 | 0 |
+| reconnects | 0 | 0 |
+
+The player rendered 8,416 ms of audio in 70 s before, and 58,676 ms in 64 s
+after. The player was never the cause.
+
+The recording of the fixed stream
+---------------------------------
+Command:
+    python scripts\phase4-xtream-check.py validation\phase4-recording\xt18
+
+Result:
+    the file holds 976848 bytes
+    the packets: 5196
+    the packets that do not start with 0x47: 0
+    the tables with a right crc: 42 of the pattern table, 42 of the map table
+    the clock that went backwards: 0
+    the frames of mpeg audio in the stream: 2130
+    the frames that fit together: 2130
+    the frames that do not fit: 0
+    the result: the stream is whole

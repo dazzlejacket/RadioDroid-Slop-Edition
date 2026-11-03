@@ -1,0 +1,169 @@
+{
+  "station": "KEXP",
+  "search_term": "KEXP",
+  "match": "exact",
+  "list": "global",
+  "tag": "kexp",
+  "requested_minutes": 4.0,
+  "measured_seconds": 244.6,
+  "metrics": {
+    "what": "playback_metrics",
+    "audio_underruns": "0",
+    "buffering_events": "1",
+    "buffering_longest_ms": "2038",
+    "buffering_total_ms": "2038",
+    "bytes": "5033984",
+    "decoder_errors": "0",
+    "duration_ms": "239991",
+    "errors": "0",
+    "extractor_errors": "0",
+    "first_audio_ms": "2329",
+    "longest_position_jump_ms": "0",
+    "longest_stall_ms": "0",
+    "playing_state_ms": "237823",
+    "position_jumps": "0",
+    "position_ms": "236144",
+    "reconnect_successes": "0",
+    "reconnects": "0",
+    "recovery_ms": "-1",
+    "rendered_progress_ms": "234070",
+    "stalls": "0",
+    "timestamp_discontinuities": "0",
+    "transport_errors": "0",
+    "unexpected_stops": "0"
+  },
+  "radio_browser": {},
+  "readings": [
+    {
+      "at_seconds": 20.4,
+      "readers": 1,
+      "threads": 69,
+      "pid": "5010"
+    },
+    {
+      "at_seconds": 40.6,
+      "readers": 1,
+      "threads": 68,
+      "pid": "5010"
+    },
+    {
+      "at_seconds": 60.8,
+      "readers": 1,
+      "threads": 67,
+      "pid": "5010"
+    },
+    {
+      "at_seconds": 81.1,
+      "readers": 1,
+      "threads": 66,
+      "pid": "5010"
+    },
+    {
+      "at_seconds": 101.3,
+      "readers": 1,
+      "threads": 66,
+      "pid": "5010"
+    },
+    {
+      "at_seconds": 121.5,
+      "readers": 1,
+      "threads": 66,
+      "pid": "5010"
+    },
+    {
+      "at_seconds": 141.7,
+      "readers": 1,
+      "threads": 66,
+      "pid": "5010"
+    },
+    {
+      "at_seconds": 162.0,
+      "readers": 1,
+      "threads": 66,
+      "pid": "5010"
+    },
+    {
+      "at_seconds": 182.2,
+      "readers": 1,
+      "threads": 66,
+      "pid": "5010"
+    },
+    {
+      "at_seconds": 202.5,
+      "readers": 1,
+      "threads": 66,
+      "pid": "5010"
+    },
+    {
+      "at_seconds": 222.7,
+      "readers": 1,
+      "threads": 66,
+      "pid": "5010"
+    },
+    {
+      "at_seconds": 240.2,
+      "readers": 1,
+      "threads": 67,
+      "pid": "5010"
+    },
+    {
+      "at_seconds": 244.6,
+      "readers": 0,
+      "threads": 59,
+      "pid": "5010",
+      "after_stop": true
+    }
+  ],
+  "max_readers": 1,
+  "counts": {
+    "radio_browser_questions": 0,
+    "downloads": 0,
+    "errors": 0,
+    "reconnect_lines": 0,
+    "recovery_lines": 0,
+    "metadata_lines": 4,
+    "stall_lines": 0
+  },
+  "error_lines": [],
+  "reconnect_lines": [],
+  "stall_lines": [],
+  "metadata_lines": [
+    "11-03 03:16:42.227 I/PLAY    ( 5010): DIAG what=metadata album=KEXP artist=Shabazz Palaces confidence=medium event=- freshness=verified mapping=unmapped proof=none raw_artist= raw_title=Shabazz Palaces - Deadstock Dude rule=artist_track_separator source=stream title=Deadstock Dude",
+    "11-03 03:20:38.324 I/PLAY    ( 5010): DIAG what=metadata album=KEXP artist=Cybotron confidence=medium event=- freshness=verified mapping=unmapped proof=none raw_artist= raw_title=Cybotron - Techno City (Vocal) rule=artist_track_separator source=stream title=Techno City (Vocal)",
+    "11-03 03:16:42.203 I/PLAY    ( 5010): MEDIASESSION title=Deadstock Dude artist=Shabazz Palaces album=KEXP displayTitle=Deadstock Dude subtitle=Shabazz Palaces",
+    "11-03 03:20:38.337 I/PLAY    ( 5010): MEDIASESSION title=Techno City (Vocal) artist=Cybotron album=KEXP displayTitle=Techno City (Vocal) subtitle=Cybotron"
+  ],
+  "download_lines": [],
+  "stream_lines": [],
+  "radio_browser_lines": [],
+  "all_lines": [
+    "11-03 03:16:42.184 I/ExoPlayerWrapper( 5010): Buffering ended after 2035 ms. playWhenReady=true",
+    "11-03 03:16:42.188 D/PLAY    ( 5010): Open audio effect control session, session id=1121",
+    "11-03 03:16:42.190 D/PLAY    ( 5010): update message:Deadstock Dude",
+    "11-03 03:16:42.203 I/PLAY    ( 5010): MEDIASESSION title=Deadstock Dude artist=Shabazz Palaces album=KEXP displayTitle=Deadstock Dude subtitle=Shabazz Palaces",
+    "11-03 03:16:42.227 I/PLAY    ( 5010): DIAG what=metadata album=KEXP artist=Shabazz Palaces confidence=medium event=- freshness=verified mapping=unmapped proof=none raw_artist= raw_title=Shabazz Palaces - Deadstock Dude rule=artist_track_separator source=stream title=Deadstock Dude",
+    "11-03 03:17:44.177 I/ExoPlayerWrapper( 5010): DIAG what=playback_metrics audio_underruns=0 buffering_events=1 buffering_longest_ms=2038 buffering_total_ms=2038 bytes=1460413 decoder_errors=0 duration_ms=64158 errors=0 extractor_errors=0 first_audio_ms=2329 longest_position_jump_ms=0 longest_stall_ms=0 playing_state_ms=61990 position_jumps=0 position_ms=61877 reconnect_successes=0 reconnects=0 recovery_ms=-1 rendered_progress_ms=59956 stalls=0 timestamp_discontinuities=0 transport_errors=0 unexpected_stops=0",
+    "11-03 03:17:44.179 I/ExoPlayerWrapper( 5010): The playback numbers (running) are in the log.",
+    "11-03 03:18:44.200 I/ExoPlayerWrapper( 5010): DIAG what=playback_metrics audio_underruns=0 buffering_events=1 buffering_longest_ms=2038 buffering_total_ms=2038 bytes=2685535 decoder_errors=0 duration_ms=124182 errors=0 extractor_errors=0 first_audio_ms=2329 longest_position_jump_ms=0 longest_stall_ms=0 playing_state_ms=122014 position_jumps=0 position_ms=121900 reconnect_successes=0 reconnects=0 recovery_ms=-1 rendered_progress_ms=119931 stalls=0 timestamp_discontinuities=0 transport_errors=0 unexpected_stops=0",
+    "11-03 03:18:44.202 I/ExoPlayerWrapper( 5010): The playback numbers (running) are in the log.",
+    "11-03 03:19:44.326 I/ExoPlayerWrapper( 5010): DIAG what=playback_metrics audio_underruns=0 buffering_events=1 buffering_longest_ms=2038 buffering_total_ms=2038 bytes=3902255 decoder_errors=0 duration_ms=184306 errors=0 extractor_errors=0 first_audio_ms=2329 longest_position_jump_ms=0 longest_stall_ms=0 playing_state_ms=182138 position_jumps=0 position_ms=182028 reconnect_successes=0 reconnects=0 recovery_ms=-1 rendered_progress_ms=180010 stalls=0 timestamp_discontinuities=0 transport_errors=0 unexpected_stops=0",
+    "11-03 03:19:44.330 I/ExoPlayerWrapper( 5010): The playback numbers (running) are in the log.",
+    "11-03 03:20:38.324 I/PLAY    ( 5010): DIAG what=metadata album=KEXP artist=Cybotron confidence=medium event=- freshness=verified mapping=unmapped proof=none raw_artist= raw_title=Cybotron - Techno City (Vocal) rule=artist_track_separator source=stream title=Techno City (Vocal)",
+    "11-03 03:20:38.325 D/PLAY    ( 5010): update message:Techno City (Vocal)",
+    "11-03 03:20:38.337 I/PLAY    ( 5010): MEDIASESSION title=Techno City (Vocal) artist=Cybotron album=KEXP displayTitle=Techno City (Vocal) subtitle=Cybotron",
+    "11-03 03:20:38.341 I/PLAY    ( 5010): The stream named a song. corroborated=0 title=Techno City (Vocal)",
+    "11-03 03:20:39.976 D/PLAY    ( 5010): stopping playback.",
+    "11-03 03:20:39.977 D/PLAY    ( 5010): releasing audio focus.",
+    "11-03 03:20:39.981 D/PLAY    ( 5010): disabling media session.",
+    "11-03 03:20:39.987 D/PLAY    ( 5010): releasing wake lock and wifi lock.",
+    "11-03 03:20:40.005 I/ExoPlayerWrapper( 5010): Stop: the player is stopped and released.",
+    "11-03 03:20:40.010 I/ExoPlayerWrapper( 5010): DIAG what=playback_metrics audio_underruns=0 buffering_events=1 buffering_longest_ms=2038 buffering_total_ms=2038 bytes=5033984 decoder_errors=0 duration_ms=239991 errors=0 extractor_errors=0 first_audio_ms=2329 longest_position_jump_ms=0 longest_stall_ms=0 playing_state_ms=237823 position_jumps=0 position_ms=236144 reconnect_successes=0 reconnects=0 recovery_ms=-1 rendered_progress_ms=234070 stalls=0 timestamp_discontinuities=0 transport_errors=0 unexpected_stops=0",
+    "11-03 03:20:40.013 I/ExoPlayerWrapper( 5010): The playback numbers (stopped) are in the log.",
+    "11-03 03:20:40.016 I/ExoPlayerWrapper( 5010): Player is idle. playWhenReady=true",
+    "11-03 03:20:40.020 I/ExoPlayerImpl( 5010): Release 29d7655 [AndroidXMedia3/1.11.0] [cancunn, moto g power 5G - 2024, motorola, 35] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor]",
+    "11-03 03:20:40.058 D/PLAY    ( 5010): Close audio effect control session, session id=1121",
+    "11-03 03:20:40.059 D/PLAY    ( 5010): stopping playback.",
+    "11-03 03:20:40.059 D/PLAY    ( 5010): releasing audio focus.",
+    "11-03 03:20:40.061 D/PLAY    ( 5010): releasing wake lock and wifi lock."
+  ]
+}

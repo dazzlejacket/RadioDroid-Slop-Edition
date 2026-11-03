@@ -2,6 +2,8 @@ package net.programmierecke.radiodroid2.recording;
 
 import android.net.Uri;
 
+import androidx.annotation.Nullable;
+
 import java.io.OutputStream;
 
 public class RunningRecordingInfo {
@@ -12,6 +14,9 @@ public class RunningRecordingInfo {
     private volatile long bytesWritten;
     private long startTimeMillis;
     private Uri mediaStoreUri;
+    private RecordingStorage.Target target;
+    private AudioContainer container;
+    private String failure;
 
     public Recordable getRecordable() {
         return recordable;
@@ -88,5 +93,42 @@ public class RunningRecordingInfo {
 
     protected void setMediaStoreUri(Uri mediaStoreUri) {
         this.mediaStoreUri = mediaStoreUri;
+    }
+
+    /**
+     * The place the recording is written to.
+     */
+    public RecordingStorage.Target getTarget() {
+        return target;
+    }
+
+    protected void setTarget(RecordingStorage.Target target) {
+        this.target = target;
+        if (target != null && target.uri != null) {
+            this.mediaStoreUri = target.uri;
+        }
+    }
+
+    /**
+     * The container the file of the recording has.
+     */
+    public AudioContainer getContainer() {
+        return container;
+    }
+
+    protected void setContainer(AudioContainer container) {
+        this.container = container;
+    }
+
+    /**
+     * Why the recording failed, when it failed.
+     */
+    @Nullable
+    public String getFailure() {
+        return failure;
+    }
+
+    protected void setFailure(@Nullable String failure) {
+        this.failure = failure;
     }
 }

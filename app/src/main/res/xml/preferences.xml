@@ -387,6 +387,15 @@
             android:summaryOn="@string/settings_rewind_in_mini_player_on"
             android:title="@string/settings_rewind_in_mini_player" />
 
+        <ListPreference
+            android:defaultValue="5"
+            android:entries="@array/settings_timeshift_minutes_entries"
+            android:entryValues="@array/settings_timeshift_minutes_values"
+            android:key="settings_timeshift_minutes"
+            android:summary="%s"
+            search:summary=""
+            android:title="@string/settings_timeshift_minutes" />
+
     </PreferenceScreen>
 
     <!--

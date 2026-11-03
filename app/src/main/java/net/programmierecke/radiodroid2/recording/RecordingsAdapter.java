@@ -3,6 +3,7 @@ package net.programmierecke.radiodroid2.recording;
 import android.app.ProgressDialog;
 import android.content.ClipData;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
@@ -12,12 +13,18 @@ import android.os.Handler;
 import android.os.Looper;
 import net.programmierecke.radiodroid2.logging.AppLog;
 import android.view.LayoutInflater;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.PopupMenu;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.core.content.FileProvider;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -25,8 +32,10 @@ import net.programmierecke.radiodroid2.BuildConfig;
 import net.programmierecke.radiodroid2.R;
 import net.programmierecke.radiodroid2.RadioDroidApp;
 import net.programmierecke.radiodroid2.Utils;
+import net.programmierecke.radiodroid2.station.DataRadioStation;
 
 import java.io.File;
+import java.io.IOException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -59,6 +68,14 @@ public class RecordingsAdapter extends RecyclerView.Adapter<RecordingsAdapter.Re
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final DateFormat dateFormatter = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault());
 
+    /**
+     * The shortest part of the stream that is worth saving.
+     *
+     * <p>Below this length the buffer holds no whole part of the stream, and
+     * a clip of it would be an empty file.</p>
+     */
+    private static final long MINIMUM_CLIP_MILLIS = 10_000L;
+
     private List<DataRecording> recordings;
     private RecyclerView recyclerView;
 
@@ -68,6 +85,12 @@ public class RecordingsAdapter extends RecyclerView.Adapter<RecordingsAdapter.Re
     private TextView textViewRecordingProgressName;
     private TextView textViewRecordingProgressTime;
     private TextView textViewRecordingProgressSize;
+
+    // The views of the panel of the time shift. They are part of the page of
+    // the recordings as well.
+    private View layoutTimeshift;
+    private TextView textViewTimeshiftBuffered;
+    private Button buttonSaveClip;
 
     private boolean progressUpdatesRunning;
 
@@ -119,6 +142,156 @@ public class RecordingsAdapter extends RecyclerView.Adapter<RecordingsAdapter.Re
                 openRecording(recording);
             }
         });
+
+        // The actions on a recording are reached by a long press, so that
+        // the list stays a list and not a list of buttons.
+        holder.viewRoot.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View view) {
+                showActions(view, recording);
+                return true;
+            }
+        });
+    }
+
+    /**
+     * Shows what can be done with a saved recording.
+     */
+    private void showActions(@NonNull View view, @NonNull DataRecording recording) {
+        final PopupMenu menu = new PopupMenu(context, view);
+        menu.getMenuInflater().inflate(R.menu.menu_recording_item, menu.getMenu());
+
+        menu.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
+            @Override
+            public boolean onMenuItemClick(MenuItem item) {
+                final int id = item.getItemId();
+
+                if (id == R.id.action_recording_play) {
+                    openRecording(recording);
+                    return true;
+                }
+                if (id == R.id.action_recording_rename) {
+                    askForNewName(recording);
+                    return true;
+                }
+                if (id == R.id.action_recording_share) {
+                    shareRecording(recording);
+                    return true;
+                }
+                if (id == R.id.action_recording_delete) {
+                    askToDelete(recording);
+                    return true;
+                }
+
+                return false;
+            }
+        });
+
+        menu.show();
+    }
+
+    /**
+     * Asks the user for the new name of a recording.
+     */
+    private void askForNewName(@NonNull final DataRecording recording) {
+        if (recordingsManager == null) {
+            return;
+        }
+
+        final EditText input = new EditText(context);
+        input.setText(recording.Name);
+        input.setSelection(input.getText().length());
+
+        new AlertDialog.Builder(context)
+                .setTitle(R.string.recording_action_rename)
+                .setView(input)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        final String newName = input.getText().toString();
+                        if (recordingsManager.renameRecording(recording, newName)) {
+                            Toast.makeText(context, R.string.recording_renamed, Toast.LENGTH_SHORT).show();
+                        } else {
+                            Toast.makeText(context, R.string.recording_rename_failed, Toast.LENGTH_LONG).show();
+                        }
+                    }
+                })
+                .show();
+    }
+
+    /**
+     * Asks the user whether a recording may be thrown away.
+     */
+    private void askToDelete(@NonNull final DataRecording recording) {
+        if (recordingsManager == null) {
+            return;
+        }
+
+        new AlertDialog.Builder(context)
+                .setMessage(context.getString(R.string.recording_delete_question, recording.Name))
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        if (recordingsManager.deleteRecording(recording)) {
+                            Toast.makeText(context, R.string.recording_deleted, Toast.LENGTH_SHORT).show();
+                        } else {
+                            Toast.makeText(context, R.string.recording_delete_failed, Toast.LENGTH_LONG).show();
+                        }
+                    }
+                })
+                .show();
+    }
+
+    /**
+     * Gives a recording to another app.
+     */
+    private void shareRecording(@NonNull DataRecording recording) {
+        final Uri uri = uriOf(recording);
+        if (uri == null) {
+            Toast.makeText(context, R.string.recording_no_app_to_share, Toast.LENGTH_LONG).show();
+            return;
+        }
+
+        final Intent intent = new Intent(Intent.ACTION_SEND);
+        intent.setType(recording.MimeType != null ? recording.MimeType : "audio/*");
+        intent.putExtra(Intent.EXTRA_STREAM, uri);
+        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+
+        try {
+            context.startActivity(Intent.createChooser(intent, null));
+        } catch (Exception e) {
+            AppLog.e(TAG, "The recording could not be shared: " + e.getMessage());
+            Toast.makeText(context, R.string.recording_no_app_to_share, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    /**
+     * The place of a recording, so that another app can read it.
+     *
+     * <p>On Android 10 and later the system holds the file, and the address
+     * of the system is used. On the older systems the app holds the file, and
+     * the file is given to the other app with the help of the provider of the
+     * app.</p>
+     */
+    @Nullable
+    private Uri uriOf(@NonNull DataRecording recording) {
+        if (recording.Uri != null) {
+            return recording.Uri;
+        }
+
+        final File file = new File(RecordingsManager.getRecordDir(), recording.Name);
+        if (!file.exists()) {
+            return null;
+        }
+
+        try {
+            return FileProvider.getUriForFile(context, context.getPackageName() + ".fileprovider", file);
+        } catch (Exception e) {
+            AppLog.e(TAG, "The address of the recording could not be made: " + e.getMessage());
+            return null;
+        }
     }
 
     /**
@@ -220,18 +393,228 @@ public class RecordingsAdapter extends RecyclerView.Adapter<RecordingsAdapter.Re
     /**
      * Shows the progress of the running recording, or hides it when no
      * recording runs.
+     *
+     * <p>The timer keeps running while the page is open, also when no
+     * recording runs. The time shift buffer grows all the time, so its label
+     * would stand still otherwise.</p>
      */
     private void updateRunningRecording() {
         final RunningRecordingInfo info = getRunningRecordingInfo();
 
+        updateTimeshift();
+
         if (info == null) {
             hideRecordingProgress();
-            stopProgressUpdates();
             return;
         }
 
         showRecordingProgress(info);
         startProgressUpdates();
+    }
+
+    /**
+     * Shows how much of the stream the buffer of the time shift holds.
+     */
+    private void updateTimeshift() {
+        if (!resolveTimeshiftViews()) {
+            return;
+        }
+
+        final TimeshiftManager timeshift = getTimeshiftManager(context);
+
+        if (timeshift == null || !timeshift.isEnabled()) {
+            layoutTimeshift.setVisibility(View.GONE);
+            return;
+        }
+
+        layoutTimeshift.setVisibility(View.VISIBLE);
+
+        final long buffered = timeshift.getBufferedMillis();
+        if (buffered <= 0L) {
+            textViewTimeshiftBuffered.setText(R.string.timeshift_buffer_empty);
+        } else {
+            textViewTimeshiftBuffered.setText(context.getString(R.string.timeshift_buffered,
+                    RecordingProgress.formatDuration(buffered)));
+        }
+    }
+
+    /**
+     * The buffer of the time shift of the app.
+     */
+    private static @Nullable
+    TimeshiftManager getTimeshiftManager(@NonNull Context context) {
+        final Context appContext = context.getApplicationContext();
+
+        if (appContext instanceof RadioDroidApp) {
+            return ((RadioDroidApp) appContext).getTimeshiftManager();
+        }
+
+        return null;
+    }
+
+    /**
+     * Finds the views of the panel of the time shift.
+     */
+    private boolean resolveTimeshiftViews() {
+        if (layoutTimeshift != null) {
+            return true;
+        }
+
+        if (recyclerView == null) {
+            return false;
+        }
+
+        final View parent = recyclerView.getParent() instanceof View
+                ? (View) recyclerView.getParent() : null;
+
+        if (parent == null) {
+            return false;
+        }
+
+        final View panel = parent.findViewById(R.id.layoutTimeshift);
+        final TextView buffered = panel == null ? null
+                : panel.findViewById(R.id.textViewTimeshiftBuffered);
+        final Button save = panel == null ? null : panel.findViewById(R.id.buttonSaveClip);
+
+        if (panel == null || buffered == null || save == null) {
+            return false;
+        }
+
+        layoutTimeshift = panel;
+        textViewTimeshiftBuffered = buffered;
+        buttonSaveClip = save;
+
+        buttonSaveClip.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                showClipChoices(view);
+            }
+        });
+
+        return true;
+    }
+
+    /**
+     * Shows how long a part of the stream may be.
+     *
+     * <p>Only the lengths that the buffer really holds are offered, so that
+     * the user cannot ask for more than there is.</p>
+     */
+    private void showClipChoices(@NonNull View view) {
+        final TimeshiftManager timeshift = getTimeshiftManager(context);
+        if (timeshift == null || !timeshift.isEnabled()) {
+            Toast.makeText(context, R.string.timeshift_disabled, Toast.LENGTH_LONG).show();
+            return;
+        }
+
+        final long buffered = timeshift.getBufferedMillis();
+
+        final int[] lengths = {5, 10, 15};
+        final java.util.List<String> titles = new java.util.ArrayList<>();
+        final java.util.List<Long> allowed = new java.util.ArrayList<>();
+
+        for (int length : lengths) {
+            final long millis = length * 60_000L;
+            if (buffered >= millis) {
+                titles.add(context.getString(R.string.timeshift_save_last,
+                        RecordingProgress.formatDuration(millis)));
+                allowed.add(millis);
+            }
+        }
+
+        if (titles.isEmpty()) {
+            // The buffer holds less than the shortest length that is offered.
+            // The user may still keep what the buffer really holds, so that
+            // the button is never dead while the stream plays.
+            if (buffered < MINIMUM_CLIP_MILLIS) {
+                Toast.makeText(context, R.string.timeshift_nothing_to_save, Toast.LENGTH_LONG).show();
+                return;
+            }
+            titles.add(context.getString(R.string.timeshift_save_all,
+                    RecordingProgress.formatDuration(buffered)));
+            allowed.add(buffered);
+        }
+
+        final PopupMenu menu = new PopupMenu(context, view);
+        final android.view.Menu menuView = menu.getMenu();
+
+        for (int i = 0; i < titles.size(); i++) {
+            menuView.add(0, i, i, titles.get(i));
+        }
+
+        menu.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
+            @Override
+            public boolean onMenuItemClick(MenuItem item) {
+                final int index = item.getItemId();
+                if (index < 0 || index >= allowed.size()) {
+                    return false;
+                }
+                saveClip(allowed.get(index));
+                return true;
+            }
+        });
+
+        menu.show();
+    }
+
+    /**
+     * Saves a part of the stream as a file.
+     *
+     * <p>The bytes are copied on a thread of its own, so that the player
+     * keeps playing while the file is written.</p>
+     */
+    private void saveClip(final long durationMillis) {
+        final TimeshiftManager timeshift = getTimeshiftManager(context);
+        if (timeshift == null) {
+            return;
+        }
+
+        final String stationName = currentStationName();
+
+        Toast.makeText(context, R.string.timeshift_saving, Toast.LENGTH_SHORT).show();
+
+        final Thread worker = new Thread(() -> {
+            String message = null;
+            boolean saved = false;
+
+            try {
+                final TimeshiftManager.TimeshiftClip clip =
+                        timeshift.saveClip(durationMillis, stationName);
+                if (clip == null) {
+                    message = context.getString(R.string.timeshift_nothing_to_save);
+                } else {
+                    saved = true;
+                    message = context.getString(R.string.timeshift_saved, clip.fileName);
+                }
+            } catch (IOException e) {
+                AppLog.e(TAG, "The part of the stream could not be saved: " + e.getMessage());
+                message = context.getString(R.string.timeshift_save_failed);
+            }
+
+            final String text = message;
+            final boolean ok = saved;
+
+            handler.post(() -> {
+                Toast.makeText(context, text, Toast.LENGTH_LONG).show();
+                if (ok && recordingsManager != null) {
+                    recordingsManager.updateRecordingsList();
+                }
+            });
+        });
+
+        worker.start();
+    }
+
+    /**
+     * The name of the station that is played.
+     */
+    @NonNull
+    private String currentStationName() {
+        final DataRadioStation station = Utils.getCurrentOrLastStation(context);
+        if (station == null || station.Name == null || station.Name.isEmpty()) {
+            return "Radio";
+        }
+        return station.Name;
     }
 
     /**
@@ -319,38 +702,25 @@ public class RecordingsAdapter extends RecyclerView.Adapter<RecordingsAdapter.Re
     }
 
     void openRecording(DataRecording theData) {
-        ProgressDialog dialog = ProgressDialog.show(context, "Loading...", "Please wait...", true, false);
-        String path = RecordingsManager.getRecordDir() + "/" + theData.Name;
+        final Uri uri = uriOf(theData);
+        if (uri == null) {
+            Toast.makeText(context, R.string.recording_no_app_found, Toast.LENGTH_LONG).show();
+            return;
+        }
+
         if (BuildConfig.DEBUG) {
-            AppLog.d(TAG, "play: " + path);
+            AppLog.d(TAG, "play: " + uri);
         }
 
-        Intent i = new Intent(path);
-        i.setAction(android.content.Intent.ACTION_VIEW);
+        Intent i = new Intent(Intent.ACTION_VIEW);
+        i.setDataAndType(uri, theData.MimeType != null ? theData.MimeType : "audio/*");
+        i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
 
-        File file = new File(path);
-        Uri fileUri = FileProvider.getUriForFile(context, context.getPackageName() + ".fileprovider", file);
-        i.setDataAndType(fileUri, "audio/*");
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            i.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {
-            ClipData clip = ClipData.newUri(context.getContentResolver(), "Record", fileUri);
-            i.setClipData(clip);
-            i.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        } else {
-            List<ResolveInfo> resInfoList =
-                    context.getPackageManager().queryIntentActivities(i, PackageManager.MATCH_DEFAULT_ONLY);
-
-            for (ResolveInfo resolveInfo : resInfoList) {
-                String packageName = resolveInfo.activityInfo.packageName;
-                context.grantUriPermission(packageName, fileUri,
-                        Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                dialog.dismiss();
-            }
+        try {
+            context.startActivity(i);
+        } catch (Exception e) {
+            AppLog.e(TAG, "The recording could not be played: " + e.getMessage());
+            Toast.makeText(context, R.string.recording_no_app_found, Toast.LENGTH_LONG).show();
         }
-
-        context.startActivity(i);
-        dialog.dismiss();
     }
 }

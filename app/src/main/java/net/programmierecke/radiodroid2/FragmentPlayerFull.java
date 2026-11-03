@@ -27,7 +27,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.constraintlayout.widget.Group;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -56,6 +55,7 @@ import net.programmierecke.radiodroid2.players.PlayState;
 import net.programmierecke.radiodroid2.recording.Recordable;
 import net.programmierecke.radiodroid2.recording.RecordingsAdapter;
 import net.programmierecke.radiodroid2.recording.RecordingsManager;
+import net.programmierecke.radiodroid2.recording.RecordingProgress;
 import net.programmierecke.radiodroid2.recording.RunningRecordingInfo;
 import net.programmierecke.radiodroid2.service.PauseReason;
 import net.programmierecke.radiodroid2.service.PlayerService;
@@ -140,9 +140,16 @@ public class FragmentPlayerFull extends Fragment {
     private TextView textViewNetworkUsageInfo;
     private TextView textViewTimeCached;
 
-    private Group groupRecordings;
+    /**
+     * The row that shows the state of the recording that runs.
+     *
+     * <p>The row lies outside of the area of the player that scrolls, so that
+     * the user sees it while the recording runs.</p>
+     */
+    private View layoutRecordingInfo;
     private ImageView imgRecordingIcon;
     private TextView textViewRecordingSize;
+    private TextView textViewRecordingTime;
     private TextView textViewRecordingName;
 
     private ViewPager pagerHistoryAndRecordings;
@@ -262,9 +269,10 @@ public class FragmentPlayerFull extends Fragment {
         textViewNetworkUsageInfo = view.findViewById(R.id.textViewNetworkUsageInfo);
         textViewTimeCached = view.findViewById(R.id.textViewTimeCached);
 
-        groupRecordings = view.findViewById(R.id.group_recording_info);
+        layoutRecordingInfo = view.findViewById(R.id.layoutRecordingInfo);
         imgRecordingIcon = view.findViewById(R.id.imgRecordingIcon);
         textViewRecordingSize = view.findViewById(R.id.textViewRecordingSize);
+        textViewRecordingTime = view.findViewById(R.id.textViewRecordingTime);
         textViewRecordingName = view.findViewById(R.id.textViewRecordingName);
 
         pagerHistoryAndRecordings = view.findViewById(R.id.pagerHistoryAndRecordings);
@@ -941,18 +949,43 @@ public class FragmentPlayerFull extends Fragment {
     }
 
     private void updateRunningRecording() {
-        if (PlayerServiceUtil.isRecording()) {
-            final Map<Recordable, RunningRecordingInfo> runningRecordings = recordingsManager.getRunningRecordings();
-            final RunningRecordingInfo recordingInfo = runningRecordings.entrySet().iterator().next().getValue();
+        final RunningRecordingInfo recordingInfo = getRunningRecordingInfo();
 
-            groupRecordings.setVisibility(View.VISIBLE);
+        if (recordingInfo != null) {
+            layoutRecordingInfo.setVisibility(View.VISIBLE);
             imgRecordingIcon.startAnimation(AnimationUtils.loadAnimation(getContext(), R.anim.blink_recording));
             textViewRecordingSize.setText(Utils.getReadableBytes(recordingInfo.getBytesWritten()));
+            textViewRecordingTime.setText(RecordingProgress.formatDuration(recordingInfo.getElapsedMillis()));
             textViewRecordingName.setText(recordingInfo.getFileName());
         } else {
-            groupRecordings.setVisibility(View.GONE);
+            layoutRecordingInfo.setVisibility(View.GONE);
             imgRecordingIcon.clearAnimation();
         }
+    }
+
+    /**
+     * The recording that runs at the moment.
+     *
+     * <p>The player says that a recording runs a moment before the manager of
+     * the recordings knows of it, so the row is empty for that moment and
+     * nothing is shown.</p>
+     *
+     * @return the recording, null when no recording runs.
+     */
+    @Nullable
+    private RunningRecordingInfo getRunningRecordingInfo() {
+        if (!PlayerServiceUtil.isRecording()) {
+            return null;
+        }
+
+        final Map<Recordable, RunningRecordingInfo> runningRecordings =
+                recordingsManager.getRunningRecordings();
+
+        if (runningRecordings.isEmpty()) {
+            return null;
+        }
+
+        return runningRecordings.values().iterator().next();
     }
 
     private void updateAlbumArt() {

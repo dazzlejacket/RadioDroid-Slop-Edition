@@ -11,6 +11,7 @@ import androidx.media3.datasource.DataSource;
 import androidx.media3.datasource.DataSpec;
 import androidx.media3.datasource.TransferListener;
 
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
@@ -496,6 +497,87 @@ public class RingBufferDataSource implements DataSource {
         }
 
         return copyRetainedBytes(maxBytes, consumer);
+    }
+
+    /**
+     * Copies the audio of the last milliseconds out of the ring.
+     *
+     * <p>The ring keeps the raw bytes of the stream, and the raw bytes carry
+     * the metadata of the stream between the audio. The metadata is not
+     * audio, so it is taken out here. What the consumer gets is therefore
+     * audio that a player can read, and not the bytes of the stream.</p>
+     *
+     * <p>The copy begins at the beginning of an audio segment, so that the
+     * metadata of the stream can be found while the bytes are read.</p>
+     *
+     * @param millis   how many milliseconds back the bytes are taken from.
+     * @param consumer the consumer of the bytes.
+     * @return the number of audio bytes that were copied.
+     */
+    public int copyRecentAudioBytes(long millis, @NonNull RetainedBytesConsumer consumer) {
+        byte[] copy;
+        int length;
+        final int metaint;
+
+        synchronized (lock) {
+            final long bytesPerSecond = measuredBytesPerSecond();
+            if (bytesPerSecond <= 0) {
+                // The rate of the stream is not known yet, so there is no way
+                // to tell how many bytes the time means.
+                return 0;
+            }
+
+            final long retained = liveBytePos - oldestRetainedBytePos;
+            if (retained <= 0) {
+                return 0;
+            }
+
+            long toCopy = Math.min((bytesPerSecond * millis) / 1000L, retained);
+            long start = liveBytePos - toCopy;
+
+            metaint = this.metaint;
+
+            if (metaint > 0) {
+                // The copy has to begin at the beginning of an audio segment,
+                // so that the metadata of the stream can be found while the
+                // bytes are read.
+                final long snapped = snapToSegmentBoundary(start);
+                if (snapped >= 0) {
+                    start = snapped;
+                } else {
+                    start = segmentBoundaries.isEmpty()
+                            ? oldestRetainedBytePos
+                            : segmentBoundaries.peekFirst();
+                }
+            }
+
+            length = (int) Math.min(liveBytePos - start, Integer.MAX_VALUE);
+            if (length <= 0) {
+                return 0;
+            }
+
+            copy = new byte[length];
+            RingBufferWindow.copy(ring, start, length, copy, 0);
+        }
+
+        if (metaint <= 0) {
+            // The stream carries no metadata, so every byte is audio.
+            consumer.onRetainedBytes(copy, length);
+            return length;
+        }
+
+        final ByteArrayOutputStream audio = new ByteArrayOutputStream(Math.max(1024, length));
+        try {
+            new IcyFrameStripper(metaint).strip(copy, 0, length, audio);
+        } catch (IOException e) {
+            AppLog.w(TAG, "The metadata of the stream could not be taken out of the "
+                    + "bytes before the recording: " + e.getMessage());
+            return 0;
+        }
+
+        final byte[] audioBytes = audio.toByteArray();
+        consumer.onRetainedBytes(audioBytes, audioBytes.length);
+        return audioBytes.length;
     }
 
     /**

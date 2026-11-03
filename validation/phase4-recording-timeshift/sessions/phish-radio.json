@@ -1,0 +1,185 @@
+{
+  "station": "Phish Radio",
+  "search_term": "Phish Radio",
+  "match": "exact",
+  "list": "search",
+  "tag": "phish-radio",
+  "requested_minutes": 4.0,
+  "measured_seconds": 244.5,
+  "metrics": {
+    "what": "playback_metrics",
+    "audio_underruns": "0",
+    "buffering_events": "1",
+    "buffering_longest_ms": "887",
+    "buffering_total_ms": "887",
+    "bytes": "5806707",
+    "decoder_errors": "0",
+    "duration_ms": "240155",
+    "errors": "0",
+    "extractor_errors": "0",
+    "first_audio_ms": "1228",
+    "longest_position_jump_ms": "0",
+    "longest_stall_ms": "0",
+    "playing_state_ms": "239091",
+    "position_jumps": "0",
+    "position_ms": "237116",
+    "reconnect_successes": "0",
+    "reconnects": "0",
+    "recovery_ms": "-1",
+    "rendered_progress_ms": "235900",
+    "stalls": "0",
+    "timestamp_discontinuities": "0",
+    "transport_errors": "0",
+    "unexpected_stops": "0"
+  },
+  "radio_browser": {},
+  "readings": [
+    {
+      "at_seconds": 20.3,
+      "readers": 1,
+      "threads": 63,
+      "pid": "2369"
+    },
+    {
+      "at_seconds": 40.6,
+      "readers": 1,
+      "threads": 63,
+      "pid": "2369"
+    },
+    {
+      "at_seconds": 60.8,
+      "readers": 1,
+      "threads": 63,
+      "pid": "2369"
+    },
+    {
+      "at_seconds": 81.1,
+      "readers": 1,
+      "threads": 63,
+      "pid": "2369"
+    },
+    {
+      "at_seconds": 101.3,
+      "readers": 1,
+      "threads": 63,
+      "pid": "2369"
+    },
+    {
+      "at_seconds": 121.5,
+      "readers": 1,
+      "threads": 63,
+      "pid": "2369"
+    },
+    {
+      "at_seconds": 141.7,
+      "readers": 1,
+      "threads": 63,
+      "pid": "2369"
+    },
+    {
+      "at_seconds": 162.0,
+      "readers": 1,
+      "threads": 63,
+      "pid": "2369"
+    },
+    {
+      "at_seconds": 182.2,
+      "readers": 1,
+      "threads": 63,
+      "pid": "2369"
+    },
+    {
+      "at_seconds": 202.4,
+      "readers": 1,
+      "threads": 63,
+      "pid": "2369"
+    },
+    {
+      "at_seconds": 222.6,
+      "readers": 1,
+      "threads": 63,
+      "pid": "2369"
+    },
+    {
+      "at_seconds": 240.2,
+      "readers": 1,
+      "threads": 63,
+      "pid": "2369"
+    },
+    {
+      "at_seconds": 244.5,
+      "readers": 0,
+      "threads": 57,
+      "pid": "2369",
+      "after_stop": true
+    }
+  ],
+  "max_readers": 1,
+  "counts": {
+    "radio_browser_questions": 0,
+    "downloads": 0,
+    "errors": 0,
+    "reconnect_lines": 0,
+    "recovery_lines": 0,
+    "metadata_lines": 4,
+    "stall_lines": 0
+  },
+  "error_lines": [],
+  "reconnect_lines": [],
+  "stall_lines": [],
+  "metadata_lines": [
+    "11-03 03:02:36.006 I/PLAY    ( 2369): DIAG what=metadata album=Phish Radio artist=Phish confidence=high event=1793692710166 freshness=recent mapping=id:0b5b5f60-dfcf-eba9-1dc6-ec3c909f4541,number:29 proof=none raw_artist=7.8.00 E. Troy, WI raw_title=NICU rule=concert_info source=xmplaylist title=NICU (7.8.00 E. Troy, WI)",
+    "11-03 03:02:36.429 I/PLAY    ( 2369): DIAG what=metadata album=Phish Radio artist=Grateful Dead confidence=medium event=- freshness=verified mapping=id:0b5b5f60-dfcf-eba9-1dc6-ec3c909f4541,number:29 proof=none raw_artist= raw_title=Grateful Dead - So Many Roads>Promised Land (10-1-94) rule=artist_track_separator source=stream title=So Many Roads>Promised Land (10-1-94)",
+    "11-03 03:02:41.359 I/PLAY    ( 2369): DIAG what=metadata album=Phish Radio artist=Grateful Dead confidence=medium event=- freshness=verified mapping=id:0b5b5f60-dfcf-eba9-1dc6-ec3c909f4541,number:29 proof=none raw_artist= raw_title=Grateful Dead - So Many Roads>Promised Land (10-1-94) rule=artist_track_separator source=stream title=So Many Roads>Promised Land (10-1-94)",
+    "11-03 03:02:36.505 I/PLAY    ( 2369): MEDIASESSION title=So Many Roads>Promised Land (10-1-94) artist=Grateful Dead album=Phish Radio displayTitle=So Many Roads>Promised Land (10-1-94) subtitle=Grateful Dead"
+  ],
+  "download_lines": [],
+  "stream_lines": [
+    "11-03 03:02:35.610 I/ExoPlayerWrapper( 2369): The stream is opened. url=https://streaming.radio.co/sd71de59b3/listen hls=false newPlayer=true rewindBuffer=true retryTimeout=10s retryDelay=1000ms"
+  ],
+  "radio_browser_lines": [],
+  "all_lines": [
+    "11-03 03:02:35.354 D/PLAY    ( 2369): acquiring audio focus.",
+    "11-03 03:02:35.358 D/PLAY    ( 2369): enabling media session.",
+    "11-03 03:02:35.364 D/PLAY    ( 2369): acquiring wake lock and wifi lock.",
+    "11-03 03:02:35.483 I/ExoPlayerImpl( 2369): Init 7f9a79c [AndroidXMedia3/1.11.0] [cancunn, moto g power 5G - 2024, motorola, 35]",
+    "11-03 03:02:35.600 I/ExoPlayerWrapper( 2369): Buffering started. playWhenReady=false",
+    "11-03 03:02:35.608 I/ExoPlayerWrapper( 2369): Buffering started. playWhenReady=true",
+    "11-03 03:02:35.610 I/ExoPlayerWrapper( 2369): The stream is opened. url=https://streaming.radio.co/sd71de59b3/listen hls=false newPlayer=true rewindBuffer=true retryTimeout=10s retryDelay=1000ms",
+    "11-03 03:02:35.670 D/RadioDroidBrowser( 2369): Setting list style for playables",
+    "11-03 03:02:36.006 I/PLAY    ( 2369): DIAG what=metadata album=Phish Radio artist=Phish confidence=high event=1793692710166 freshness=recent mapping=id:0b5b5f60-dfcf-eba9-1dc6-ec3c909f4541,number:29 proof=none raw_artist=7.8.00 E. Troy, WI raw_title=NICU rule=concert_info source=xmplaylist title=NICU (7.8.00 E. Troy, WI)",
+    "11-03 03:02:36.156 D/PLAY    ( 2369): Metadata offset:16000",
+    "11-03 03:02:36.156 D/PLAY    ( 2369): Bitrate:192",
+    "11-03 03:02:36.156 D/PLAY    ( 2369): Name:JEMP Radio",
+    "11-03 03:02:36.156 D/PLAY    ( 2369): Hls:false",
+    "11-03 03:02:36.156 D/PLAY    ( 2369): Server:streaming-montreal.radio.co",
+    "11-03 03:02:36.156 D/PLAY    ( 2369): AudioInfo:channels=2;samplerate=44100;bitrate=192",
+    "11-03 03:02:36.429 I/PLAY    ( 2369): DIAG what=metadata album=Phish Radio artist=Grateful Dead confidence=medium event=- freshness=verified mapping=id:0b5b5f60-dfcf-eba9-1dc6-ec3c909f4541,number:29 proof=none raw_artist= raw_title=Grateful Dead - So Many Roads>Promised Land (10-1-94) rule=artist_track_separator source=stream title=So Many Roads>Promised Land (10-1-94)",
+    "11-03 03:02:36.445 I/PLAY    ( 2369): The stream named a song. corroborated=0 title=So Many Roads>Promised Land (10-1-94)",
+    "11-03 03:02:36.486 I/ExoPlayerWrapper( 2369): Buffering ended after 878 ms. playWhenReady=true",
+    "11-03 03:02:36.489 D/PLAY    ( 2369): Open audio effect control session, session id=1097",
+    "11-03 03:02:36.491 D/PLAY    ( 2369): update message:So Many Roads>Promised Land (10-1-94)",
+    "11-03 03:02:36.505 I/PLAY    ( 2369): MEDIASESSION title=So Many Roads>Promised Land (10-1-94) artist=Grateful Dead album=Phish Radio displayTitle=So Many Roads>Promised Land (10-1-94) subtitle=Grateful Dead",
+    "11-03 03:02:41.359 I/PLAY    ( 2369): DIAG what=metadata album=Phish Radio artist=Grateful Dead confidence=medium event=- freshness=verified mapping=id:0b5b5f60-dfcf-eba9-1dc6-ec3c909f4541,number:29 proof=none raw_artist= raw_title=Grateful Dead - So Many Roads>Promised Land (10-1-94) rule=artist_track_separator source=stream title=So Many Roads>Promised Land (10-1-94)",
+    "11-03 03:02:52.996 I/PLAY    ( 2369): METADATA_DISCOVERY result=no-fresh-exact-match",
+    "11-03 03:03:37.642 I/ExoPlayerWrapper( 2369): DIAG what=playback_metrics audio_underruns=0 buffering_events=1 buffering_longest_ms=887 buffering_total_ms=887 bytes=1537254 decoder_errors=0 duration_ms=62218 errors=0 extractor_errors=0 first_audio_ms=1228 longest_position_jump_ms=0 longest_stall_ms=0 playing_state_ms=61154 position_jumps=0 position_ms=61044 reconnect_successes=0 reconnects=0 recovery_ms=-1 rendered_progress_ms=59976 stalls=0 timestamp_discontinuities=0 transport_errors=0 unexpected_stops=0",
+    "11-03 03:03:37.643 I/ExoPlayerWrapper( 2369): The playback numbers (running) are in the log.",
+    "11-03 03:04:37.669 I/ExoPlayerWrapper( 2369): DIAG what=playback_metrics audio_underruns=0 buffering_events=1 buffering_longest_ms=887 buffering_total_ms=887 bytes=2979213 decoder_errors=0 duration_ms=122246 errors=0 extractor_errors=0 first_audio_ms=1228 longest_position_jump_ms=0 longest_stall_ms=0 playing_state_ms=121182 position_jumps=0 position_ms=121072 reconnect_successes=0 reconnects=0 recovery_ms=-1 rendered_progress_ms=119951 stalls=0 timestamp_discontinuities=0 transport_errors=0 unexpected_stops=0",
+    "11-03 03:04:37.670 I/ExoPlayerWrapper( 2369): The playback numbers (running) are in the log.",
+    "11-03 03:05:37.699 I/ExoPlayerWrapper( 2369): DIAG what=playback_metrics audio_underruns=0 buffering_events=1 buffering_longest_ms=887 buffering_total_ms=887 bytes=4419919 decoder_errors=0 duration_ms=182276 errors=0 extractor_errors=0 first_audio_ms=1228 longest_position_jump_ms=0 longest_stall_ms=0 playing_state_ms=181212 position_jumps=0 position_ms=181094 reconnect_successes=0 reconnects=0 recovery_ms=-1 rendered_progress_ms=179919 stalls=0 timestamp_discontinuities=0 transport_errors=0 unexpected_stops=0",
+    "11-03 03:05:37.701 I/ExoPlayerWrapper( 2369): The playback numbers (running) are in the log.",
+    "11-03 03:06:35.563 D/PLAY    ( 2369): stopping playback.",
+    "11-03 03:06:35.563 D/PLAY    ( 2369): releasing audio focus.",
+    "11-03 03:06:35.565 D/PLAY    ( 2369): disabling media session.",
+    "11-03 03:06:35.567 D/PLAY    ( 2369): releasing wake lock and wifi lock.",
+    "11-03 03:06:35.576 I/ExoPlayerWrapper( 2369): Stop: the player is stopped and released.",
+    "11-03 03:06:35.579 I/ExoPlayerWrapper( 2369): DIAG what=playback_metrics audio_underruns=0 buffering_events=1 buffering_longest_ms=887 buffering_total_ms=887 bytes=5806707 decoder_errors=0 duration_ms=240155 errors=0 extractor_errors=0 first_audio_ms=1228 longest_position_jump_ms=0 longest_stall_ms=0 playing_state_ms=239091 position_jumps=0 position_ms=237116 reconnect_successes=0 reconnects=0 recovery_ms=-1 rendered_progress_ms=235900 stalls=0 timestamp_discontinuities=0 transport_errors=0 unexpected_stops=0",
+    "11-03 03:06:35.579 I/ExoPlayerWrapper( 2369): The playback numbers (stopped) are in the log.",
+    "11-03 03:06:35.582 I/ExoPlayerWrapper( 2369): Player is idle. playWhenReady=true",
+    "11-03 03:06:35.583 I/ExoPlayerImpl( 2369): Release 7f9a79c [AndroidXMedia3/1.11.0] [cancunn, moto g power 5G - 2024, motorola, 35] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor]",
+    "11-03 03:06:35.595 D/PLAY    ( 2369): Close audio effect control session, session id=1097",
+    "11-03 03:06:35.597 D/PLAY    ( 2369): stopping playback.",
+    "11-03 03:06:35.598 D/PLAY    ( 2369): releasing audio focus.",
+    "11-03 03:06:35.598 D/PLAY    ( 2369): releasing wake lock and wifi lock."
+  ]
+}

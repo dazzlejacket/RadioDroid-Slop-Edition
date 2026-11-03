@@ -14,6 +14,7 @@ import androidx.media3.datasource.HttpDataSource;
 import androidx.media3.datasource.TransferListener;
 import androidx.media3.common.util.UnstableApi;
 
+import net.programmierecke.radiodroid2.logging.AppLog;
 import net.programmierecke.radiodroid2.station.live.ShoutcastInfo;
 import net.programmierecke.radiodroid2.station.live.StreamLiveInfo;
 
@@ -87,9 +88,37 @@ public class IcyDataSource implements HttpDataSource {
     private int responseCode = -1;
     private Map<String, List<String>> responseHeaders;
 
-    int metadataBytesToSkip = 0;
-    int remainingUntilMetadata = Integer.MAX_VALUE;
     private boolean opened;
+
+    /**
+     * The machine that takes the metadata out of the bytes of the stream.
+     *
+     * <p>It keeps its place between the reads, so that the audio of the
+     * stream is the same as the audio that the player hears, no matter how
+     * the bytes arrive.</p>
+     */
+    private IcyFrameStripper frameStripper = new IcyFrameStripper(0);
+
+    /**
+     * Sets the machine that takes the metadata out.
+     *
+     * <p>The machine is made when the connection is opened. The setter is
+     * there for the tests, which cannot open a connection.</p>
+     *
+     * @param stripper the machine.
+     */
+    void setFrameStripper(@NonNull IcyFrameStripper stripper) {
+        this.frameStripper = stripper;
+    }
+
+    /**
+     * Whether the connection carries a playlist instead of audio.
+     *
+     * <p>The player reads the playlist of an HLS stream over the same kind of
+     * connection. The text of the playlist is not audio, and it must not go
+     * into a recording or into the buffer of the time shift.</p>
+     */
+    private boolean isPlaylistSource;
 
     ShoutcastInfo shoutcastInfo;
     private StreamLiveInfo streamLiveInfo;
@@ -170,17 +199,23 @@ public class IcyDataSource implements HttpDataSource {
         transferListener.onTransferStart(this, dataSpec, true);
 
         if (type.equals("application/vnd.apple.mpegurl") || type.equals("application/x-mpegurl")) {
+            // This connection carries the playlist of an HLS stream. The text
+            // of the playlist is not audio.
+            isPlaylistSource = true;
             return responseBody.contentLength();
         } else {
+            isPlaylistSource = false;
+
             // try to get shoutcast information from stream connection
             shoutcastInfo = ShoutcastInfo.Decode(response);
             dataSourceListener.onDataSourceShoutcastInfo(shoutcastInfo);
 
-            metadataBytesToSkip = 0;
             if (shoutcastInfo != null) {
-                remainingUntilMetadata = shoutcastInfo.metadataOffset;
+                // A new connection begins with a new stream, so the machine
+                // that takes the metadata out begins anew as well.
+                frameStripper = new IcyFrameStripper(shoutcastInfo.metadataOffset);
             } else {
-                remainingUntilMetadata = Integer.MAX_VALUE;
+                frameStripper = new IcyFrameStripper(0);
             }
 
             return responseBody.contentLength();
@@ -214,31 +249,26 @@ public class IcyDataSource implements HttpDataSource {
     }
 
     void sendToDataSourceListenersWithoutMetadata(byte[] buffer, int offset, int bytesAvailable) {
-        int canSkip = Math.min(metadataBytesToSkip, bytesAvailable);
-        offset += canSkip;
-        bytesAvailable -= canSkip;
-        remainingUntilMetadata -= canSkip;
-        while (bytesAvailable > 0) {
-            if (bytesAvailable > remainingUntilMetadata) { // do we need to handle a metadata frame at all?
-                if (remainingUntilMetadata > 0) { // is there any audio data before the metadata frame?
-                    dataSourceListener.onDataSourceBytesRead(buffer, offset, remainingUntilMetadata);
-                    offset += remainingUntilMetadata;
-                    bytesAvailable -= remainingUntilMetadata;
-                }
-                metadataBytesToSkip = IcyMetadataBlock.lengthWithHeader(buffer[offset]);
-                remainingUntilMetadata = shoutcastInfo.metadataOffset + metadataBytesToSkip;
-            }
+        if (isPlaylistSource) {
+            // The connection carries the text of a playlist. The text is not
+            // audio, so it is not given to the recorder and not put into the
+            // buffer of the time shift.
+            return;
+        }
 
-            int bytesLeft = Math.min(bytesAvailable, remainingUntilMetadata);
-            if (bytesLeft > metadataBytesToSkip) { // is there audio data left we need to send?
-                dataSourceListener.onDataSourceBytesRead(buffer, offset + metadataBytesToSkip, bytesLeft - metadataBytesToSkip);
-                metadataBytesToSkip = 0;
-            } else {
-                metadataBytesToSkip -= bytesLeft;
-            }
-            offset += bytesLeft;
-            bytesAvailable -= bytesLeft;
-            remainingUntilMetadata -= bytesLeft;
+        if (bytesAvailable <= 0) {
+            return;
+        }
+
+        try {
+            // The machine that takes the metadata out keeps its place between
+            // the reads, so that the audio of the stream is the same as the
+            // audio that the player hears, no matter how the bytes arrive.
+            frameStripper.strip(buffer, offset, bytesAvailable,
+                    (data, start, count) -> dataSourceListener.onDataSourceBytesRead(data, start, count));
+        } catch (IOException e) {
+            // The listener does not write to a file, so this cannot happen.
+            AppLog.e(TAG, "The bytes of the stream could not be read: " + e.getMessage());
         }
     }
 

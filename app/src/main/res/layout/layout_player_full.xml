@@ -224,45 +224,6 @@
                 android:background="?attr/separatorColor"
                 app:layout_constraintTop_toBottomOf="@+id/textViewTimeCached" />
 
-            <ImageView
-                android:id="@+id/imgRecordingIcon"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_marginLeft="8dp"
-                app:layout_constraintBottom_toTopOf="@+id/divider2"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/divider1"
-                app:srcCompat="@drawable/ic_start_recording"
-                tools:ignore="ContentDescription" />
-
-            <TextView
-                android:id="@+id/textViewRecordingSize"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_marginLeft="8dp"
-                android:minWidth="75dp"
-                app:layout_constraintBottom_toTopOf="@+id/divider2"
-                app:layout_constraintStart_toEndOf="@+id/imgRecordingIcon"
-                app:layout_constraintTop_toBottomOf="@+id/divider1"
-                tools:text="2.5 mb" />
-
-            <TextView
-                android:id="@+id/textViewRecordingName"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_marginLeft="8dp"
-                android:layout_marginTop="8dp"
-                android:layout_marginEnd="8dp"
-                android:layout_marginRight="8dp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.0"
-                app:layout_constraintStart_toEndOf="@+id/textViewRecordingSize"
-                app:layout_constraintTop_toBottomOf="@+id/divider1"
-                tools:text="Long long long long long long long long long long long long long long long long long long long long long long recording name" />
-
             <View
                 android:id="@+id/divider2"
                 android:layout_width="match_parent"
@@ -270,13 +231,7 @@
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="8dp"
                 android:background="?attr/separatorColor"
-                app:layout_constraintTop_toBottomOf="@+id/textViewRecordingName" />
-
-            <androidx.constraintlayout.widget.Group
-                android:id="@+id/group_recording_info"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                app:constraint_referenced_ids="divider2,imgRecordingIcon,textViewRecordingSize,textViewRecordingName" />
+                app:layout_constraintTop_toBottomOf="@+id/textViewTimeCached" />
 
             <!-- The tabs of the song history and of the recordings. -->
             <com.google.android.material.tabs.TabLayout
@@ -304,6 +259,62 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </net.programmierecke.radiodroid2.views.RecyclerAwareNestedScrollView>
+
+    <!-- The state of the recording that runs. It lies outside of the area
+         that scrolls, so that the user sees it while the recording runs. -->
+    <LinearLayout
+        android:id="@+id/layoutRecordingInfo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="8dp"
+        android:paddingLeft="8dp"
+        android:paddingEnd="8dp"
+        android:paddingRight="8dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <ImageView
+            android:id="@+id/imgRecordingIcon"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:srcCompat="@drawable/ic_start_recording"
+            tools:ignore="ContentDescription" />
+
+        <TextView
+            android:id="@+id/textViewRecordingSize"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginLeft="8dp"
+            android:minWidth="75dp"
+            tools:text="2.5 mb" />
+
+        <TextView
+            android:id="@+id/textViewRecordingTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginLeft="8dp"
+            tools:text="00:42" />
+
+        <TextView
+            android:id="@+id/textViewRecordingName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginLeft="8dp"
+            android:layout_marginEnd="8dp"
+            android:layout_marginRight="8dp"
+            android:layout_weight="1"
+            android:ellipsize="middle"
+            android:maxLines="1"
+            tools:text="The name of the recording" />
+    </LinearLayout>
+
 
     <View
         android:id="@+id/dividerBottom"

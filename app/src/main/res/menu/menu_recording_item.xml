@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/action_recording_play"
+        android:title="@string/recording_action_play" />
+
+    <item
+        android:id="@+id/action_recording_rename"
+        android:title="@string/recording_action_rename" />
+
+    <item
+        android:id="@+id/action_recording_share"
+        android:title="@string/recording_action_share" />
+
+    <item
+        android:id="@+id/action_recording_delete"
+        android:title="@string/recording_action_delete" />
+
+</menu>

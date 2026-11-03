@@ -1,0 +1,161 @@
+{
+  "station": "Melodia",
+  "search_term": "Melod",
+  "match": "contains",
+  "list": "global",
+  "tag": "melodia",
+  "requested_minutes": 4.0,
+  "measured_seconds": 244.5,
+  "metrics": {
+    "what": "playback_metrics",
+    "audio_underruns": "0",
+    "buffering_events": "1",
+    "buffering_longest_ms": "2460",
+    "buffering_total_ms": "2460",
+    "bytes": "5936483",
+    "decoder_errors": "0",
+    "duration_ms": "239935",
+    "errors": "0",
+    "extractor_errors": "0",
+    "first_audio_ms": "2751",
+    "longest_position_jump_ms": "0",
+    "longest_stall_ms": "0",
+    "playing_state_ms": "237346",
+    "position_jumps": "0",
+    "position_ms": "235754",
+    "reconnect_successes": "0",
+    "reconnects": "0",
+    "recovery_ms": "-1",
+    "rendered_progress_ms": "234130",
+    "stalls": "0",
+    "timestamp_discontinuities": "0",
+    "transport_errors": "0",
+    "unexpected_stops": "0"
+  },
+  "radio_browser": {},
+  "readings": [
+    {
+      "at_seconds": 20.3,
+      "readers": 1,
+      "threads": 69,
+      "pid": "5693"
+    },
+    {
+      "at_seconds": 40.6,
+      "readers": 1,
+      "threads": 68,
+      "pid": "5693"
+    },
+    {
+      "at_seconds": 60.8,
+      "readers": 1,
+      "threads": 67,
+      "pid": "5693"
+    },
+    {
+      "at_seconds": 81.0,
+      "readers": 1,
+      "threads": 66,
+      "pid": "5693"
+    },
+    {
+      "at_seconds": 101.3,
+      "readers": 1,
+      "threads": 66,
+      "pid": "5693"
+    },
+    {
+      "at_seconds": 121.5,
+      "readers": 1,
+      "threads": 66,
+      "pid": "5693"
+    },
+    {
+      "at_seconds": 141.7,
+      "readers": 1,
+      "threads": 66,
+      "pid": "5693"
+    },
+    {
+      "at_seconds": 161.9,
+      "readers": 1,
+      "threads": 66,
+      "pid": "5693"
+    },
+    {
+      "at_seconds": 182.2,
+      "readers": 1,
+      "threads": 66,
+      "pid": "5693"
+    },
+    {
+      "at_seconds": 202.4,
+      "readers": 1,
+      "threads": 66,
+      "pid": "5693"
+    },
+    {
+      "at_seconds": 222.6,
+      "readers": 1,
+      "threads": 66,
+      "pid": "5693"
+    },
+    {
+      "at_seconds": 240.2,
+      "readers": 1,
+      "threads": 66,
+      "pid": "5693"
+    },
+    {
+      "at_seconds": 244.5,
+      "readers": 0,
+      "threads": 59,
+      "pid": "5693",
+      "after_stop": true
+    }
+  ],
+  "max_readers": 1,
+  "counts": {
+    "radio_browser_questions": 0,
+    "downloads": 0,
+    "errors": 0,
+    "reconnect_lines": 0,
+    "recovery_lines": 0,
+    "metadata_lines": 2,
+    "stall_lines": 0
+  },
+  "error_lines": [],
+  "reconnect_lines": [],
+  "stall_lines": [],
+  "metadata_lines": [
+    "11-03 03:22:48.708 I/PLAY    ( 5693): DIAG what=metadata album=# TOP 100 CLUB CHARTS - DANCE & DJ MIX RADIO - 24 HOURS NON-STOP MUSIC @ TikTok Hits, Ibiza House, Sunset Lounge, Melodic Music, EDM, Deep House, Dance Music, Techno & Hypertechno, Rave Charts, Top 40 Charts, Latin, Reggaeton Music, Moombahton, Urban Hits, HipHop, Party & Clubbing Radio, Trending Chartmusic, R&B, Urban, Mixtape - & LIVE DJ SET  artist= confidence=none event=- freshness=verified mapping=unmapped proof=none raw_artist= raw_title= rule=empty source=stream title=",
+    "11-03 03:22:48.719 I/PLAY    ( 5693): MEDIASESSION title=null artist=null album=# TOP 100 CLUB CHARTS - DANCE & DJ MIX RADIO - 24 HOURS NON-STOP MUSIC @ TikTok Hits, Ibiza House, Sunset Lounge, Melodic Music, EDM, Deep House, Dance Music, Techno & Hypertechno, Rave Charts, Top 40 Charts, Latin, Reggaeton Music, Moombahton, Urban Hits, HipHop, Party & Clubbing Radio, Trending Chartmusic, R&B, Urban, Mixtape - & LIVE DJ SET  displayTitle=null subtitle=null"
+  ],
+  "download_lines": [],
+  "stream_lines": [],
+  "radio_browser_lines": [],
+  "all_lines": [
+    "11-03 03:22:26.853 I/ExoPlayerWrapper( 5693): DIAG what=playback_metrics audio_underruns=0 buffering_events=1 buffering_longest_ms=2460 buffering_total_ms=2460 bytes=1717185 decoder_errors=0 duration_ms=64154 errors=0 extractor_errors=0 first_audio_ms=2751 longest_position_jump_ms=0 longest_stall_ms=0 playing_state_ms=61565 position_jumps=0 position_ms=61454 reconnect_successes=0 reconnects=0 recovery_ms=-1 rendered_progress_ms=59968 stalls=0 timestamp_discontinuities=0 transport_errors=0 unexpected_stops=0",
+    "11-03 03:22:26.854 I/ExoPlayerWrapper( 5693): The playback numbers (running) are in the log.",
+    "11-03 03:22:48.708 I/PLAY    ( 5693): DIAG what=metadata album=# TOP 100 CLUB CHARTS - DANCE & DJ MIX RADIO - 24 HOURS NON-STOP MUSIC @ TikTok Hits, Ibiza House, Sunset Lounge, Melodic Music, EDM, Deep House, Dance Music, Techno & Hypertechno, Rave Charts, Top 40 Charts, Latin, Reggaeton Music, Moombahton, Urban Hits, HipHop, Party & Clubbing Radio, Trending Chartmusic, R&B, Urban, Mixtape - & LIVE DJ SET  artist= confidence=none event=- freshness=verified mapping=unmapped proof=none raw_artist= raw_title= rule=empty source=stream title=",
+    "11-03 03:22:48.708 D/PLAY    ( 5693): update message:# TOP 100 CLUB CHARTS - DANCE & DJ MIX RADIO - 24 HOURS NON-STOP MUSIC @ TikTok Hits, Ibiza House, Sunset Lounge, Melodic Music, EDM, Deep House, Dance Music, Techno & Hypertechno, Rave Charts, Top 40 Charts, Latin, Reggaeton Music, Moombahton, Urban Hits, HipHop, Party & Clubbing Radio, Trending Chartmusic, R&B, Urban, Mixtape - & LIVE DJ SET ",
+    "11-03 03:22:48.719 I/PLAY    ( 5693): MEDIASESSION title=null artist=null album=# TOP 100 CLUB CHARTS - DANCE & DJ MIX RADIO - 24 HOURS NON-STOP MUSIC @ TikTok Hits, Ibiza House, Sunset Lounge, Melodic Music, EDM, Deep House, Dance Music, Techno & Hypertechno, Rave Charts, Top 40 Charts, Latin, Reggaeton Music, Moombahton, Urban Hits, HipHop, Party & Clubbing Radio, Trending Chartmusic, R&B, Urban, Mixtape - & LIVE DJ SET  displayTitle=null subtitle=null",
+    "11-03 03:23:26.879 I/ExoPlayerWrapper( 5693): DIAG what=playback_metrics audio_underruns=0 buffering_events=1 buffering_longest_ms=2460 buffering_total_ms=2460 bytes=3159479 decoder_errors=0 duration_ms=124176 errors=0 extractor_errors=0 first_audio_ms=2751 longest_position_jump_ms=0 longest_stall_ms=0 playing_state_ms=121587 position_jumps=0 position_ms=121476 reconnect_successes=0 reconnects=0 recovery_ms=-1 rendered_progress_ms=119940 stalls=0 timestamp_discontinuities=0 transport_errors=0 unexpected_stops=0",
+    "11-03 03:23:26.883 I/ExoPlayerWrapper( 5693): The playback numbers (running) are in the log.",
+    "11-03 03:24:27.015 I/ExoPlayerWrapper( 5693): DIAG what=playback_metrics audio_underruns=0 buffering_events=1 buffering_longest_ms=2460 buffering_total_ms=2460 bytes=4603611 decoder_errors=0 duration_ms=184314 errors=0 extractor_errors=0 first_audio_ms=2751 longest_position_jump_ms=0 longest_stall_ms=0 playing_state_ms=181725 position_jumps=0 position_ms=181609 reconnect_successes=0 reconnects=0 recovery_ms=-1 rendered_progress_ms=180025 stalls=0 timestamp_discontinuities=0 transport_errors=0 unexpected_stops=0",
+    "11-03 03:24:27.018 I/ExoPlayerWrapper( 5693): The playback numbers (running) are in the log.",
+    "11-03 03:25:22.620 D/PLAY    ( 5693): stopping playback.",
+    "11-03 03:25:22.620 D/PLAY    ( 5693): releasing audio focus.",
+    "11-03 03:25:22.621 D/PLAY    ( 5693): disabling media session.",
+    "11-03 03:25:22.623 D/PLAY    ( 5693): releasing wake lock and wifi lock.",
+    "11-03 03:25:22.631 I/ExoPlayerWrapper( 5693): Stop: the player is stopped and released.",
+    "11-03 03:25:22.634 I/ExoPlayerWrapper( 5693): DIAG what=playback_metrics audio_underruns=0 buffering_events=1 buffering_longest_ms=2460 buffering_total_ms=2460 bytes=5936483 decoder_errors=0 duration_ms=239935 errors=0 extractor_errors=0 first_audio_ms=2751 longest_position_jump_ms=0 longest_stall_ms=0 playing_state_ms=237346 position_jumps=0 position_ms=235754 reconnect_successes=0 reconnects=0 recovery_ms=-1 rendered_progress_ms=234130 stalls=0 timestamp_discontinuities=0 transport_errors=0 unexpected_stops=0",
+    "11-03 03:25:22.635 I/ExoPlayerWrapper( 5693): The playback numbers (stopped) are in the log.",
+    "11-03 03:25:22.636 I/ExoPlayerWrapper( 5693): Player is idle. playWhenReady=true",
+    "11-03 03:25:22.639 I/ExoPlayerImpl( 5693): Release 3bc745e [AndroidXMedia3/1.11.0] [cancunn, moto g power 5G - 2024, motorola, 35] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor]",
+    "11-03 03:25:22.653 D/PLAY    ( 5693): Close audio effect control session, session id=1129",
+    "11-03 03:25:22.655 D/PLAY    ( 5693): stopping playback.",
+    "11-03 03:25:22.655 D/PLAY    ( 5693): releasing audio focus.",
+    "11-03 03:25:22.655 D/PLAY    ( 5693): releasing wake lock and wifi lock."
+  ]
+}

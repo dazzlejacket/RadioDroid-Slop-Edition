@@ -22,6 +22,7 @@ import net.programmierecke.radiodroid2.players.mpd.MPDClient;
 import net.programmierecke.radiodroid2.station.live.metadata.TrackMetadataSearcher;
 import net.programmierecke.radiodroid2.proxy.ProxySettings;
 import net.programmierecke.radiodroid2.recording.RecordingsManager;
+import net.programmierecke.radiodroid2.recording.TimeshiftManager;
 import net.programmierecke.radiodroid2.utils.AppEqualizer;
 import net.programmierecke.radiodroid2.utils.TvChannelManager;
 
@@ -41,6 +42,7 @@ public class RadioDroidApp extends Application {
     private HistoryManager historyManager;
     private FavouriteManager favouriteManager;
     private RecordingsManager recordingsManager;
+    private TimeshiftManager timeshiftManager;
     private FallbackStationsManager fallbackStationsManager;
     private RadioAlarmManager alarmManager;
     private TvChannelManager tvChannelManager;
@@ -114,6 +116,7 @@ public class RadioDroidApp extends Application {
         favouriteManager = new FavouriteManager(this);
         fallbackStationsManager = new FallbackStationsManager(this);
         recordingsManager = new RecordingsManager(this);
+        timeshiftManager = new TimeshiftManager(this);
         alarmManager = new RadioAlarmManager(this);
 
         UiModeManager uiModeManager = (UiModeManager) getSystemService(UI_MODE_SERVICE);
@@ -184,6 +187,14 @@ public class RadioDroidApp extends Application {
 
     public RecordingsManager getRecordingsManager() {
         return recordingsManager;
+    }
+
+    /**
+     * The buffer of the time shift, which holds the last minutes of the
+     * stream that is played.
+     */
+    public TimeshiftManager getTimeshiftManager() {
+        return timeshiftManager;
     }
 
     public RadioAlarmManager getAlarmManager() {

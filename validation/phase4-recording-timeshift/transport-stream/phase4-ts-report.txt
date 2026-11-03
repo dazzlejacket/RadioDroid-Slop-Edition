@@ -1,0 +1,32 @@
+=== the recording of a transport stream ===
+the device is moto g power 5G - 2024
+the system is Android 15
+=== a station that carries a transport stream ===
+    the station is already in the app, so it is not added again
+  [ok] the player plays the station
+    the indicator of the recording says: None, None
+    the recording that runs: .pending-1794295652-Phase_4_TS_-_-_2026-11-03_02-27.ts
+  [ok] the recording runs - no file of the recording was made
+  [ok] the recording is published
+    the device holds 2 recordings: Phase_4_TS_-_-_2026-11-03_02-25.ts, Phase_4_TS_-_-_2026-11-03_02-27.ts
+  [ok] the recording was saved
+  [ok] the recording could be pulled off the device
+  [ok] the name of the recording carries the extension of the transport stream - Phase_4_TS_-_-_2026-11-03_02-27.ts
+    the file holds 958800 bytes
+    the packets: 5100
+    the packets that do not start with 0x47: 0
+    the packets per pid: 0: 42, 257: 5016, 4096: 42
+    the tables with a right crc: 42 of the pattern table, 42 of the map table
+    the table of the program is on the pid 4096
+    the audio is on the pid 257
+    the packets of the audio with a broken counter: 0
+    the packets with the clock of the program: 5016
+    the clock that went backwards: 0
+    the clock of the program runs over 54460 ms
+    the frames of mpeg audio in the stream: 2090
+    the first frame is at the byte 0 of the audio
+    the frames that fit together: 2090
+    the frames that do not fit: 0
+    the audio is about 54595 ms
+    the result: the stream is whole
+  [ok] the recording is a whole transport stream

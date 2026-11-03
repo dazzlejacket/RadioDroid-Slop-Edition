@@ -1,0 +1,70 @@
+The copy of the file of the preferences that looked like a file in UTF-16
+=======================================================================
+
+Date: 2026-11-03
+Phone: ZD222N4S4K (moto g power 5G, Android 15)
+The file: /data/data/net.programmierecke.radiodroid2/shared_prefs/net.programmierecke.radiodroid2_preferences.xml
+
+The question
+------------
+A copy of the file of the preferences was found that begins with the byte
+order mark of UTF-16LE (FF FE), while its own head says
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>. Was the file on the
+phone written in UTF-16, and by whom?
+
+1. The file on the phone
+-----------------------
+Command:
+    adb shell "run-as net.programmierecke.radiodroid2 stat -c '%s %y' /data/data/net.programmierecke.radiodroid2/shared_prefs/net.programmierecke.radiodroid2_preferences.xml"
+    adb shell "run-as net.programmierecke.radiodroid2 head -c 16 /data/data/net.programmierecke.radiodroid2/shared_prefs/net.programmierecke.radiodroid2_preferences.xml"
+
+Result:
+    1147126 2026-11-03 01:35:22.832001432 -0500
+    3C 3F 78 6D 6C 20 76 65 72 73 69 6F 6E 3D 27 31   ("<?xml version='1")
+
+The file is in UTF-8. The time of the last write is the write of the app
+itself at 01:35:22, and it did not change afterwards.
+
+2. The same file, pulled as bytes
+---------------------------------
+Command:
+    python scripts\pull-prefs.py
+
+Result:
+    bytes: 1147139
+    sha256: c6accb3c2ec009ac69e82d0ca66f7c49ff5d8de2237a68fae742c361355d5c0f
+    head: 3C 3F 78 6D 6C 20 76 65
+    encoding: UTF-8
+    keys: 10
+    favourites: 40 stations
+    default: 1000 stations
+    history: 14 stations
+
+3. The copy of the pull that was looked at
+------------------------------------------
+    %TEMP%\rdprefs-now.xml
+    2293590 bytes, head FF FE 3C 00 3F 00 78 00
+    read as UTF-16 -> 1146794 characters
+    sha256 of that text: c6accb3c2ec009ac69e82d0ca66f7c49ff5d8de2237a68fae742c361355d5c0f
+
+The hash of the text of the copy is the hash of the file of the phone: the two
+hold the same text. The copy is the file of the phone in UTF-16.
+
+4. The cause
+------------
+Command:
+    adb shell "run-as net.programmierecke.radiodroid2 cat /data/data/net.programmierecke.radiodroid2/shared_prefs/net.programmierecke.radiodroid2_preferences.xml" > $env:TEMP\rd-redirection-test.xml
+
+Result:
+    Length 2293590
+    head: FF FE 3C 00 3F 00
+
+The redirection of the shell of Windows writes what it redirects as UTF-16LE
+with a byte order mark. A pull of the same file in that way has the same size
+and the same first bytes as the copy of section 3.
+
+Answer
+------
+Nobody wrote UTF-16 into the phone. The file on the phone was and is in UTF-8.
+The copy is in UTF-16 because of the way it was pulled, and the copy was never
+written back to the phone.

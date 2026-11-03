@@ -44,6 +44,8 @@ import net.programmierecke.radiodroid2.Utils;
 import net.programmierecke.radiodroid2.players.PlayState;
 import net.programmierecke.radiodroid2.players.PlayerWrapper;
 import net.programmierecke.radiodroid2.recording.RecordableListener;
+import net.programmierecke.radiodroid2.recording.TimeshiftManager;
+import net.programmierecke.radiodroid2.utils.PreferenceValues;
 import net.programmierecke.radiodroid2.station.live.ShoutcastInfo;
 import net.programmierecke.radiodroid2.station.live.StreamLiveInfo;
 import net.programmierecke.radiodroid2.station.live.metadata.Id3MetadataParser;
@@ -193,6 +195,18 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
         // I still get exceptions from this from google
         if (!streamUrl.equals(this.streamUrl)) {
             currentPlaybackTransferredBytes = 0;
+
+            // Another station is played. A recording that runs belongs to the
+            // station that is played now, so it is ended here. Without this,
+            // the file of the recording would carry the audio of two
+            // stations.
+            stopRecording();
+
+            // The buffer of the time shift belongs to one station as well.
+            final TimeshiftManager timeshift = TimeshiftManager.get(context);
+            if (timeshift != null) {
+                timeshift.reset();
+            }
         }
 
         this.context = context;
@@ -810,16 +824,45 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
         stallDetector.onBytesRead(System.currentTimeMillis());
         metrics.onBytesRead(length);
 
-        // Create a copy of the buffer to avoid race conditions with buffer reuse
-        byte[] recordingBuffer = new byte[length];
-        System.arraycopy(buffer, offset, recordingBuffer, 0, length);
+        // The buffer of the time shift holds the bytes of the stream, so
+        // that a part of the stream can be saved later. It is fed on every
+        // byte of the stream, also when nothing is being recorded.
+        feedTimeshift(buffer, offset, length);
 
         // The lock keeps the bytes of the pre recording and the bytes of the
         // live stream in the right order in the file.
         synchronized (recordingLock) {
             if (recordableListener != null) {
+                // Create a copy of the buffer to avoid race conditions with buffer reuse
+                final byte[] recordingBuffer = new byte[length];
+                System.arraycopy(buffer, offset, recordingBuffer, 0, length);
+
                 recordableListener.onBytesAvailable(recordingBuffer, 0, length);
             }
+        }
+    }
+
+    /**
+     * Puts the bytes of the stream into the buffer of the time shift.
+     *
+     * <p>The bytes that go in are the bytes of the audio, without the
+     * metadata of the stream. They are therefore the same bytes that a
+     * recording writes into its file, and a part of the buffer can be saved
+     * as a file without being changed.</p>
+     */
+    private void feedTimeshift(byte[] buffer, int offset, int length) {
+        final TimeshiftManager timeshift = TimeshiftManager.get(context);
+        if (timeshift == null) {
+            return;
+        }
+
+        try {
+            timeshift.append(buffer, offset, length);
+        } catch (IOException e) {
+            // The buffer of the time shift is a comfort of the user, not the
+            // playback itself. When the disk says no, the playback goes on.
+            AppLog.w(TAG, "The bytes of the stream could not be put into the time shift buffer: "
+                    + e.getMessage());
         }
     }
 
@@ -835,7 +878,9 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
         int preRecordSeconds = 0;
         if (context != null) {
             SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context.getApplicationContext());
-            preRecordSeconds = prefs.getInt("settings_prerecord_seconds", 0);
+            // The setting is written by a preference that writes a text, so
+            // the number can be a text as well.
+            preRecordSeconds = PreferenceValues.getInt(prefs, "settings_prerecord_seconds", 0);
         }
 
         synchronized (recordingLock) {
@@ -855,7 +900,12 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
             }
 
             try {
-                ringBuffer.copyRecentBytes(preRecordSeconds * 1000L,
+                // The ring buffer holds the raw bytes of the stream, and the
+                // raw bytes carry the metadata of the stream between the
+                // audio. The metadata is not audio, so it has to be taken out
+                // before the bytes go into the file. A file with the
+                // metadata in it is a file that no player reads.
+                ringBuffer.copyRecentAudioBytes(preRecordSeconds * 1000L,
                         (data, dataLength) -> recordableListener.onBytesAvailable(data, 0, dataLength));
             } catch (Exception e) {
                 AppLog.w(TAG, "The bytes before the recording could not be written: " + e.getMessage());

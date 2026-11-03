@@ -1,0 +1,195 @@
+{
+  "station": "SiriusXM Hits 1",
+  "search_term": "SiriusXM Hits 1",
+  "match": "exact",
+  "list": "search",
+  "tag": "siriusxm-hits-1",
+  "requested_minutes": 4.0,
+  "measured_seconds": 244.6,
+  "metrics": {
+    "what": "playback_metrics",
+    "audio_underruns": "1",
+    "buffering_events": "2",
+    "buffering_longest_ms": "4599",
+    "buffering_total_ms": "8464",
+    "bytes": "9414668",
+    "decoder_errors": "0",
+    "duration_ms": "240151",
+    "errors": "0",
+    "extractor_errors": "0",
+    "first_audio_ms": "4177",
+    "longest_position_jump_ms": "16846",
+    "longest_stall_ms": "0",
+    "playing_state_ms": "231535",
+    "position_jumps": "1",
+    "position_ms": "229232",
+    "reconnect_successes": "0",
+    "reconnects": "0",
+    "recovery_ms": "-1",
+    "rendered_progress_ms": "221196",
+    "stalls": "0",
+    "timestamp_discontinuities": "0",
+    "transport_errors": "0",
+    "unexpected_stops": "0"
+  },
+  "radio_browser": {},
+  "readings": [
+    {
+      "at_seconds": 20.3,
+      "readers": 1,
+      "threads": 67,
+      "pid": "30523"
+    },
+    {
+      "at_seconds": 40.5,
+      "readers": 1,
+      "threads": 67,
+      "pid": "30523"
+    },
+    {
+      "at_seconds": 60.8,
+      "readers": 1,
+      "threads": 66,
+      "pid": "30523"
+    },
+    {
+      "at_seconds": 81.0,
+      "readers": 1,
+      "threads": 67,
+      "pid": "30523"
+    },
+    {
+      "at_seconds": 101.2,
+      "readers": 1,
+      "threads": 66,
+      "pid": "30523"
+    },
+    {
+      "at_seconds": 121.5,
+      "readers": 1,
+      "threads": 65,
+      "pid": "30523"
+    },
+    {
+      "at_seconds": 141.7,
+      "readers": 1,
+      "threads": 66,
+      "pid": "30523"
+    },
+    {
+      "at_seconds": 161.9,
+      "readers": 1,
+      "threads": 66,
+      "pid": "30523"
+    },
+    {
+      "at_seconds": 182.2,
+      "readers": 1,
+      "threads": 67,
+      "pid": "30523"
+    },
+    {
+      "at_seconds": 202.4,
+      "readers": 1,
+      "threads": 66,
+      "pid": "30523"
+    },
+    {
+      "at_seconds": 222.7,
+      "readers": 1,
+      "threads": 66,
+      "pid": "30523"
+    },
+    {
+      "at_seconds": 240.2,
+      "readers": 1,
+      "threads": 66,
+      "pid": "30523"
+    },
+    {
+      "at_seconds": 244.6,
+      "readers": 0,
+      "threads": 60,
+      "pid": "30523",
+      "after_stop": true
+    }
+  ],
+  "max_readers": 1,
+  "counts": {
+    "radio_browser_questions": 0,
+    "downloads": 0,
+    "errors": 0,
+    "reconnect_lines": 0,
+    "recovery_lines": 0,
+    "metadata_lines": 5,
+    "stall_lines": 0
+  },
+  "error_lines": [],
+  "reconnect_lines": [],
+  "stall_lines": [],
+  "metadata_lines": [
+    "11-03 02:39:49.967 I/PLAY    (30523): DIAG what=metadata album=SiriusXM Hits 1 artist=Slayyyter confidence=high event=1793691520859 freshness=recent mapping=id:194adbca-34d6-cb94-b153-3488ee563308,number:2 proof=none raw_artist=Slayyyter raw_title=brand new chanel$ rule=explicit_artist source=xmplaylist title=brand new chanel$",
+    "11-03 02:39:55.405 I/PLAY    (30523): DIAG what=metadata album=SiriusXM Hits 1 artist=Slayyyter confidence=high event=1793691520859 freshness=recent mapping=id:194adbca-34d6-cb94-b153-3488ee563308,number:2 proof=none raw_artist=Slayyyter raw_title=brand new chanel$ rule=explicit_artist source=xmplaylist title=brand new chanel$",
+    "11-03 02:42:49.936 I/PLAY    (30523): DIAG what=metadata album=SiriusXM Hits 1 artist=Fall Out Boy confidence=high event=1793691752678 freshness=recent mapping=id:194adbca-34d6-cb94-b153-3488ee563308,number:2 proof=none raw_artist=Fall Out Boy raw_title=Sugar, We're Going Down rule=explicit_artist source=xmplaylist title=Sugar, We're Going Down",
+    "11-03 02:39:53.286 I/PLAY    (30523): MEDIASESSION title=brand new chanel$ artist=Slayyyter album=SiriusXM Hits 1 displayTitle=brand new chanel$ subtitle=Slayyyter",
+    "11-03 02:42:49.968 I/PLAY    (30523): MEDIASESSION title=Sugar, We're Going Down artist=Fall Out Boy album=SiriusXM Hits 1 displayTitle=Sugar, We're Going Down subtitle=Fall Out Boy"
+  ],
+  "download_lines": [],
+  "stream_lines": [
+    "11-03 02:39:49.408 I/ExoPlayerWrapper(30523): The stream is opened. url=http://cdn.stackpop.io:80/arF57nVU27144/fwzxYD5Tdg/522277 hls=false newPlayer=true rewindBuffer=true retryTimeout=10s retryDelay=1000ms"
+  ],
+  "radio_browser_lines": [],
+  "all_lines": [
+    "11-03 02:39:49.173 D/PLAY    (30523): acquiring audio focus.",
+    "11-03 02:39:49.177 D/PLAY    (30523): enabling media session.",
+    "11-03 02:39:49.183 D/PLAY    (30523): acquiring wake lock and wifi lock.",
+    "11-03 02:39:49.302 I/ExoPlayerImpl(30523): Init c1923fc [AndroidXMedia3/1.11.0] [cancunn, moto g power 5G - 2024, motorola, 35]",
+    "11-03 02:39:49.401 I/ExoPlayerWrapper(30523): Buffering started. playWhenReady=false",
+    "11-03 02:39:49.406 I/ExoPlayerWrapper(30523): Buffering started. playWhenReady=true",
+    "11-03 02:39:49.408 I/ExoPlayerWrapper(30523): The stream is opened. url=http://cdn.stackpop.io:80/arF57nVU27144/fwzxYD5Tdg/522277 hls=false newPlayer=true rewindBuffer=true retryTimeout=10s retryDelay=1000ms",
+    "11-03 02:39:49.542 D/RadioDroidBrowser(30523): Setting list style for playables",
+    "11-03 02:39:49.967 I/PLAY    (30523): DIAG what=metadata album=SiriusXM Hits 1 artist=Slayyyter confidence=high event=1793691520859 freshness=recent mapping=id:194adbca-34d6-cb94-b153-3488ee563308,number:2 proof=none raw_artist=Slayyyter raw_title=brand new chanel$ rule=explicit_artist source=xmplaylist title=brand new chanel$",
+    "11-03 02:39:53.265 I/ExoPlayerWrapper(30523): Buffering ended after 3859 ms. playWhenReady=true",
+    "11-03 02:39:53.270 D/PLAY    (30523): Open audio effect control session, session id=1057",
+    "11-03 02:39:53.272 D/PLAY    (30523): update message:brand new chanel$",
+    "11-03 02:39:53.286 I/PLAY    (30523): MEDIASESSION title=brand new chanel$ artist=Slayyyter album=SiriusXM Hits 1 displayTitle=brand new chanel$ subtitle=Slayyyter",
+    "11-03 02:39:55.405 I/PLAY    (30523): DIAG what=metadata album=SiriusXM Hits 1 artist=Slayyyter confidence=high event=1793691520859 freshness=recent mapping=id:194adbca-34d6-cb94-b153-3488ee563308,number:2 proof=none raw_artist=Slayyyter raw_title=brand new chanel$ rule=explicit_artist source=xmplaylist title=brand new chanel$",
+    "11-03 02:40:06.389 I/PLAY    (30523): METADATA_DISCOVERY result=matched-recent",
+    "11-03 02:40:06.392 I/PLAY    (30523): METADATA_DISCOVERY source=third-party proof=third-party-name start=2026-11-03 02:36:23",
+    "11-03 02:40:10.294 I/ExoPlayerWrapper(30523): Buffering started. playWhenReady=true",
+    "11-03 02:40:10.298 D/PLAY    (30523): Close audio effect control session, session id=1057",
+    "11-03 02:40:13.828 W/ExoPlayerWrapper(30523): The audio output ran dry.",
+    "11-03 02:40:14.893 I/ExoPlayerWrapper(30523): Buffering ended after 4599 ms. playWhenReady=true",
+    "11-03 02:40:14.896 D/PLAY    (30523): Open audio effect control session, session id=1057",
+    "11-03 02:40:14.897 D/PLAY    (30523): update message:brand new chanel$",
+    "11-03 02:40:37.038 I/PLAY    (30523): METADATA_DISCOVERY source=third-party proof=third-party-name start=2026-11-03 02:36:23",
+    "11-03 02:40:53.445 I/ExoPlayerWrapper(30523): DIAG what=playback_metrics audio_underruns=1 buffering_events=2 buffering_longest_ms=4599 buffering_total_ms=8464 bytes=2931864 decoder_errors=0 duration_ms=64194 errors=0 extractor_errors=0 first_audio_ms=4177 longest_position_jump_ms=16846 longest_stall_ms=0 playing_state_ms=55578 position_jumps=1 position_ms=55232 reconnect_successes=0 reconnects=0 recovery_ms=-1 rendered_progress_ms=52391 stalls=0 timestamp_discontinuities=0 transport_errors=0 unexpected_stops=0",
+    "11-03 02:40:53.447 I/ExoPlayerWrapper(30523): The playback numbers (running) are in the log.",
+    "11-03 02:41:08.176 I/PLAY    (30523): METADATA_DISCOVERY source=third-party proof=third-party-name start=2026-11-03 02:40:24",
+    "11-03 02:41:38.868 I/PLAY    (30523): METADATA_DISCOVERY source=third-party proof=third-party-name start=2026-11-03 02:40:24",
+    "11-03 02:41:53.489 I/ExoPlayerWrapper(30523): DIAG what=playback_metrics audio_underruns=1 buffering_events=2 buffering_longest_ms=4599 buffering_total_ms=8464 bytes=5339952 decoder_errors=0 duration_ms=124237 errors=0 extractor_errors=0 first_audio_ms=4177 longest_position_jump_ms=16846 longest_stall_ms=0 playing_state_ms=115621 position_jumps=1 position_ms=115289 reconnect_successes=0 reconnects=0 recovery_ms=-1 rendered_progress_ms=110657 stalls=0 timestamp_discontinuities=0 transport_errors=0 unexpected_stops=0",
+    "11-03 02:41:53.490 I/ExoPlayerWrapper(30523): The playback numbers (running) are in the log.",
+    "11-03 02:42:09.919 I/PLAY    (30523): METADATA_DISCOVERY source=third-party proof=third-party-name start=2026-11-03 02:40:24",
+    "11-03 02:42:40.596 I/PLAY    (30523): METADATA_DISCOVERY source=third-party proof=third-party-name start=2026-11-03 02:40:24",
+    "11-03 02:42:49.936 I/PLAY    (30523): DIAG what=metadata album=SiriusXM Hits 1 artist=Fall Out Boy confidence=high event=1793691752678 freshness=recent mapping=id:194adbca-34d6-cb94-b153-3488ee563308,number:2 proof=none raw_artist=Fall Out Boy raw_title=Sugar, We're Going Down rule=explicit_artist source=xmplaylist title=Sugar, We're Going Down",
+    "11-03 02:42:49.937 D/PLAY    (30523): update message:Sugar, We're Going Down",
+    "11-03 02:42:49.968 I/PLAY    (30523): MEDIASESSION title=Sugar, We're Going Down artist=Fall Out Boy album=SiriusXM Hits 1 displayTitle=Sugar, We're Going Down subtitle=Fall Out Boy",
+    "11-03 02:42:53.522 I/ExoPlayerWrapper(30523): DIAG what=playback_metrics audio_underruns=1 buffering_events=2 buffering_longest_ms=4599 buffering_total_ms=8464 bytes=7628288 decoder_errors=0 duration_ms=184266 errors=0 extractor_errors=0 first_audio_ms=4177 longest_position_jump_ms=16846 longest_stall_ms=0 playing_state_ms=175650 position_jumps=1 position_ms=175158 reconnect_successes=0 reconnects=0 recovery_ms=-1 rendered_progress_ms=168704 stalls=0 timestamp_discontinuities=0 transport_errors=0 unexpected_stops=0",
+    "11-03 02:42:53.525 I/ExoPlayerWrapper(30523): The playback numbers (running) are in the log.",
+    "11-03 02:43:11.719 I/PLAY    (30523): METADATA_DISCOVERY source=third-party proof=third-party-name start=2026-11-03 02:40:24",
+    "11-03 02:43:42.344 I/PLAY    (30523): METADATA_DISCOVERY source=third-party proof=third-party-name start=2026-11-03 02:40:24",
+    "11-03 02:43:49.384 D/PLAY    (30523): stopping playback.",
+    "11-03 02:43:49.384 D/PLAY    (30523): releasing audio focus.",
+    "11-03 02:43:49.386 D/PLAY    (30523): disabling media session.",
+    "11-03 02:43:49.389 D/PLAY    (30523): releasing wake lock and wifi lock.",
+    "11-03 02:43:49.399 I/ExoPlayerWrapper(30523): Stop: the player is stopped and released.",
+    "11-03 02:43:49.402 I/ExoPlayerWrapper(30523): DIAG what=playback_metrics audio_underruns=1 buffering_events=2 buffering_longest_ms=4599 buffering_total_ms=8464 bytes=9414668 decoder_errors=0 duration_ms=240151 errors=0 extractor_errors=0 first_audio_ms=4177 longest_position_jump_ms=16846 longest_stall_ms=0 playing_state_ms=231535 position_jumps=1 position_ms=229232 reconnect_successes=0 reconnects=0 recovery_ms=-1 rendered_progress_ms=221196 stalls=0 timestamp_discontinuities=0 transport_errors=0 unexpected_stops=0",
+    "11-03 02:43:49.404 I/ExoPlayerWrapper(30523): The playback numbers (stopped) are in the log.",
+    "11-03 02:43:49.405 I/ExoPlayerWrapper(30523): Player is idle. playWhenReady=true",
+    "11-03 02:43:49.406 I/ExoPlayerImpl(30523): Release c1923fc [AndroidXMedia3/1.11.0] [cancunn, moto g power 5G - 2024, motorola, 35] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor]",
+    "11-03 02:43:49.421 D/PLAY    (30523): Close audio effect control session, session id=1057",
+    "11-03 02:43:49.422 D/PLAY    (30523): stopping playback.",
+    "11-03 02:43:49.422 D/PLAY    (30523): releasing audio focus.",
+    "11-03 02:43:49.424 D/PLAY    (30523): releasing wake lock and wifi lock."
+  ]
+}

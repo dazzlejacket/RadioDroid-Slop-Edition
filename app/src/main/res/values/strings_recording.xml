@@ -9,4 +9,45 @@
     <!-- A recording that was saved -->
     <string name="recording_saved_at">Recorded at %1$s</string>
 
+    <!-- The actions on a saved recording -->
+    <string name="recording_action_play">Play</string>
+    <string name="recording_action_rename">Rename</string>
+    <string name="recording_action_share">Share</string>
+    <string name="recording_action_delete">Delete</string>
+    <string name="recording_rename_hint">Name of the recording</string>
+    <string name="recording_delete_question">Delete the recording \"%1$s\"?</string>
+    <string name="recording_deleted">The recording was deleted</string>
+    <string name="recording_renamed">The recording was renamed</string>
+    <string name="recording_rename_failed">The recording could not be renamed</string>
+    <string name="recording_delete_failed">The recording could not be deleted</string>
+    <string name="recording_no_app_found">No app can play this recording</string>
+    <string name="recording_no_app_to_share">No app can share this recording</string>
+
+    <!-- The buffer of the time shift and the saving of a part of it -->
+    <string name="timeshift_title">Time shift</string>
+    <string name="timeshift_buffered">%1$s in the buffer</string>
+    <string name="timeshift_buffer_empty">Nothing in the buffer yet</string>
+    <string name="timeshift_save_last">Save the last %1$s</string>
+    <string name="timeshift_save_all">Save everything in the buffer (%1$s)</string>
+    <string name="timeshift_save_clip">Save part of the stream</string>
+    <string name="timeshift_saving">The part of the stream is being saved…</string>
+    <string name="timeshift_saved">Saved %1$s</string>
+    <string name="timeshift_save_failed">The part of the stream could not be saved</string>
+    <string name="timeshift_nothing_to_save">The buffer does not hold enough yet</string>
+    <string name="timeshift_disabled">The buffer of the time shift is switched off</string>
+
+    <!-- When a recording cannot be written -->
+    <string name="error_recording_failed">The recording could not be written</string>
+    <string name="error_recording_no_space">There is not enough space left for a recording</string>
+    <string name="error_recording_format">This stream cannot be recorded, because its format is not known</string>
+
+    <!-- The setting of the buffer of the time shift -->
+    <string name="settings_timeshift_minutes">Time shift buffer</string>
+    <string name="settings_timeshift_minutes_off">Switched off</string>
+    <string name="settings_timeshift_minutes_1">1 minute</string>
+    <string name="settings_timeshift_minutes_5">5 minutes</string>
+    <string name="settings_timeshift_minutes_10">10 minutes</string>
+    <string name="settings_timeshift_minutes_15">15 minutes</string>
+    <string name="settings_timeshift_minutes_30">30 minutes</string>
+
 </resources>
