@@ -1,0 +1,49 @@
+The reader of the ring buffer across a change of the station, with the build of
+this phase (97f1d263) on the phone, the 3rd of November, 2026.
+
+Commands:
+    python scripts\reader-check.py --first "Grateful Dead" --second "Phase 4 Icy" --wait 45
+    python scripts\reader-check.py --first "Phase 4 TS" --second "Phase 4 Icy" --wait 45
+
+The first run (a station whose link is looked up first):
+    === the first station: Grateful Dead ===
+    the station Grateful Dead is played
+    the threads of the ring buffer: [('6730', 'RadioRingBuffer', -23.5)]
+    === the change to Phase 4 Icy ===
+    the station Phase 4 Icy is played
+    8 s after the change: [('6730', 'RadioRingBuffer', -23.5), ('7073', 'RadioRingBuffer', -63.3)]
+    45 s after the change: [('6730', 'RadioRingBuffer', -23.5), ('7073', 'RadioRingBuffer', -63.3)]
+    === the stop of the playback ===
+    after the stop of the playback: [('6730', 'RadioRingBuffer', -23.5)]
+
+The second run (two stations of the mock server, without a lookup that finds
+something):
+    === the first station: Phase 4 TS ===
+    the station Phase 4 TS is played
+    the threads of the ring buffer: [('7906', 'RadioRingBuffer', -24.0)]
+    === the change to Phase 4 Icy ===
+    the station Phase 4 Icy is played
+    8 s after the change: [('7906', 'RadioRingBuffer', -24.0), ('8207', 'RadioRingBuffer', -61.4)]
+    45 s after the change: [('7906', 'RadioRingBuffer', -24.0), ('8207', 'RadioRingBuffer', -61.4)]
+    === the stop of the playback ===
+    after the stop of the playback: [('7906', 'RadioRingBuffer', -24.0)]
+
+The age is the age of the thread against the start of the process of the app, so
+the thread with the more negative age is the newer one: 7906 is the reader of the
+station that played first, 8207 the reader of the station that plays now.
+
+WHAT IT SAYS: with this build, the reader of the stream that is left behind stays
+alive - 8 s and 45 s after the change of the station, and after the playback is
+stopped. The thread of the station that plays is gone after the stop; the one of
+the station that is left is not. The two runs are the same, so the lookup of the
+link of a station is not the cause: a change of the station is.
+
+THE SERVER SAW IT TOO (scripts/stream-server.log of the second run):
+    06:52:31  /stream/ts   ts        <- the first station is played
+    06:53:08  /stream/icy  icy       <- the change of the station
+    ... the requests of /stream/ts go on until 06:55:25
+The old connection is not closed and the old stream is still being read, 87 s
+after the change and 87 s after the stop of the playback.
+
+The branch of the reliability phase closes the stream that is left
+(`2224b9e6`), so the defect is not in the build of this phase.

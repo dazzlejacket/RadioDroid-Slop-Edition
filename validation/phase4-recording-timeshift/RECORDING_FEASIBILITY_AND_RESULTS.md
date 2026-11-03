@@ -1374,12 +1374,34 @@ are both counted. The rule of the number of the readers measures the
 **threads**, not the connections; with this build the two are not the same.
 
 Which of the two threads the second one is — the reader of the old stream
-that stays behind, or the closer that shuts the connection — was not
-measured by this phase. The hypothesis of this phase was that the data
-source of the station lookup leaves its reader thread behind. The check of
-the reliability phase was made to settle it
-(`scripts/reader-check.py`, which reads the age of every thread of the
-process), and the answer stands in the report of that phase.
+that stays behind, or the closer that shuts the connection — was measured on
+the 3rd of November, in the evening, with the build of this phase on the phone
+(`scripts/reader-check.py`, which reads the name and the age of every thread
+of the process):
+
+| the threads of the ring buffer | while the station plays | 8 s after the change | 45 s after the change | after the stop of the playback |
+|---|---|---|---|---|
+| a station whose link is looked up first | **1** | **2** | **2** | **1** — the thread that is left |
+| two stations of the mock server | **1** | **2** | **2** | **1** — the thread that is left |
+
+**The reader of the stream that is left behind stays alive.** The thread of the
+station that plays is gone when the playback is stopped; the thread of the
+station that is left is not. The two runs are the same, so the lookup of the
+link of a station is not the cause: a change of the station is. The server of
+the mock server saw it as well: the requests of the old stream go on 87 s
+after the change of the station and 87 s after the stop of the playback, so the
+old connection is not closed either.
+
+That is a defect of the build of this phase, and it is **not** in the branch of
+the reliability phase, which closes the stream that is left (`2224b9e6`): with
+the build of that phase the reader of the old station is gone 7 ms after the
+change of the station, and the proxy of that phase sees the old connection
+closed on the wire.
+
+So the number of the readers of the sessions of this phase — the column of the
+table of §4.9 — is the number of the threads of the ring buffer that are
+alive, and it grows with every station that is left behind. The two runs are
+in the evidence (`reader-check/reader-check-with-this-build.txt`).
 
 ### 4.12 The head of the time shift after a reconnect
 

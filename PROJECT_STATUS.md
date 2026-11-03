@@ -1183,6 +1183,21 @@ other phase, which held the port 8099 from 03:04:30, and its numbers were
 never written into a file of this phase; the two files of the new runs are in
 the evidence of the phase.
 
+**A defect of the build of this phase was found by the check of the reader of
+the ring buffer**, which the phase of the reliability made for itself
+(`scripts/reader-check.py`, the 3rd of November, in the evening): while a
+station plays there is **one** thread of the ring buffer; after a change of the
+station there are **two**, and the thread of the station that is left is still
+there 8 s and 45 s after the change **and after the playback is stopped** — the
+same with two stations of the mock server, so the lookup of the link of a
+station is not the cause: a change of the station is. The server of the mock
+server saw it too: the requests of the old stream go on 87 s after the change
+and after the stop, so the old connection is not closed either. The branch of
+the reliability closes the stream that is left (`2224b9e6`), so the defect is
+not in that branch. It is why the number of the readers of the sessions of
+this phase is the number of the threads of the ring buffer that are alive, and
+not the number of the connections.
+
 Report: [the recording and the time shift](validation/phase4-recording-timeshift/RECORDING_FEASIBILITY_AND_RESULTS.md).
 Evidence: [the correction of the transport stream](validation/phase4-recording-timeshift/transport-stream-correction.txt),
 [the copy of the preferences](validation/phase4-recording-timeshift/preferences-encoding.txt),
