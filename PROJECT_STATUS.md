@@ -1204,7 +1204,7 @@ broken halves are the build of the session of the recording. The proof with the
 same build on both sides is the A/B of this phase of the 3rd of November at
 08:24 and 08:31.)
 
-**The rule was checked a third time with the build that is on the phone now**
+**The rule was checked a third time with the build that was on the phone then**
 (`f649c77e`), against the broken server of the session of the recording: the
 rule fired **14 times, and every time because the output ran dry** — the
 buffering of that run was 0.32 times a second, below the limit of the rule on
@@ -1255,13 +1255,27 @@ again three times and recovers every time. **The symptom of the broken stream
 varies from run to run**: the same build against the same broken server gave
 **102** events, **31** jumps, **5** reconnects and **50 %** rendered in the run
 of 08:31, with the bytes the same to the byte, while the build of the recording
-gave 663–677 events in four runs. The gap between the two builds is between
-**6** and **30** times and the numbers never touch each other. The bytes of the
-broken stream are the same to the byte as the bytes of the good stream: it
-corrupts them, it does not lose them. The player is not the cause of it; the
-way the bytes come in is the same in the two builds, and the difference is in
-the policy of the player — the rule of the loop with the budget of the
-reconnects.
+gave 663–677 events in four runs and the **base** of the two branches gave
+**654**. The gap between the two families of builds is between **6** and **30**
+times and the numbers never touch each other. The bytes of the broken stream
+are the same to the byte as the bytes of the good stream: it corrupts them, it
+does not lose them. The player is not the cause of it; the way the bytes come
+in is the same in the two builds, and the difference is in the policy of the
+player — the rule of the loop with the budget of the reconnects, the closing
+of the stream that is left, the gate of the request, the type of the content
+and the repair of the focus of the audio.
+
+**The storm is the behaviour of the base, and the repair of it arrives with the
+merge.** The phase of the recording put the base of the two branches
+(`0209ef73`) on the phone: **654** events, 26,212 ms of buffering, **0**
+reconnects, **43 %** of the wall clock rendered — the same as the build of the
+recording phase (663 events, 42 %; 669 events and 43 % with the spool of the
+time shift off). The recording code adds nothing to the storm. The tree that
+the merge would produce (`9091e949`), built outside the workspace without
+moving a branch, gave **105** events, 5 reconnects, 25 times the rule of the
+loop and **50 %** rendered: the recording code does not get in the way of the
+repair. What the difference between the two families of builds is, is not one
+line, and this phase does not claim that the rule of the loop alone is it.
 
 **The key `proxySettings` of the file of the preferences is not a loss of
 data, and the file was not written by the scripts of this phase.** Every copy
@@ -1301,7 +1315,7 @@ RadioDroid-free-debug-DEV-0.86.912-morckx-f649c77e.apk   (17,532,947 bytes)
 RadioDroid-play-debug-DEV-0.86.912-morckx-f649c77e.apk   (18,935,996 bytes)
 ```
 
-The free flavour is the one that is on the phone (the 3rd of November, 05:25),
+The free flavour is the one that was measured on the phone (the 3rd of November, 05:25),
 installed over the build before it with `adb install -r -d`, so the data of the
 user stayed in place: 2309 stations, 34 favourites, 2286 imported, and the
 file of the preferences is UTF-8 with its 10 keys.
