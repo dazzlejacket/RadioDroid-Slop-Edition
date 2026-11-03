@@ -1199,6 +1199,32 @@ saved part is the head of the stream, and the file holds 3,800,538 bytes and
 buffer of the rewind belongs to the open connection and is gone with it; the
 buffer of the time shift belongs to the station and stays.
 
+**The build of this phase plays the stream of an Xtream server in order for
+four minutes without an underrun.** The station "Xtream Radio 1" against the
+server in order, from 06:05:04 to 06:09:04 on the 3rd of November: **0**
+underruns, **1** rebuffering event of 2,602 ms, **0** jumps of the position,
+**0** errors, **0** reconnects, **0** stalls and **1** live reader. Against
+the broken server — the copy that cuts the payload of the packets into 184
+bytes instead of 176 — the same build gives 162 underruns, 21 rebuffering
+events and 7 jumps in four minutes, and the rule of the phase opens the stream
+again three times and recovers every time. The bytes of the broken stream are
+the same to the byte as the bytes of the good stream: it corrupts them, it
+does not lose them. What the count of the underruns of a broken stream depends
+on is not known yet; the symptom is the same in every run of it, and the
+player is not the cause of it.
+
+**The key `proxySettings` of the file of the preferences is not a loss of
+data, and the file was not written.** Every copy of the file on the machine
+was read: the only copy that ever held the key holds the dead proxy of the
+outage check of this phase, and the full copies of the preferences of the user
+(43 keys, 31.10.) never held it. A missing key means "no proxy" for the app:
+`ProxySettings.fromPreferences()` reads the key with the default `""`, Gson
+gives `null` back for it, and the app then talks to the network directly. The
+file on the phone holds **ten** keys. The tool that could have rolled the file
+back (`scripts/check-directory-kept.py` of the workspace) was changed: the
+reading and the writing of that file now stand in one place,
+`scripts/prefs_file.py`.
+
 The suite of the app: **1299 cases in 155 classes, 0 failures, 3 skipped**.
 The instrumented test of the car: **5 tests, OK**.
 
