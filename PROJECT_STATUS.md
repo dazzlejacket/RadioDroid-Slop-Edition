@@ -1345,6 +1345,18 @@ belongs in one place. §1.11 of the report of the phase.
 repair of the mixed station (`0ac08143`, five files and 170 lines), so a
 measurement of it is the measurement of the tree of the morning.
 
+**The suite of the tests of the tree of the morning was run twice, by the two
+phases**, and both runs give the same number: **1397 tests in 167 suites** with
+0 failures, 0 errors and 3 skipped (the tree with the repair has 1401 in 168).
+The code of the two trees of the morning is the same (`git diff 8a978193
+ca1be67e -- app/` is empty), so the two runs are two runs of one thing.
+
+**And the first pass of the check of the merged build on the phone was
+disturbed** by the installation of the other phase at 11:15:56 and the stop of
+the app at 11:22:3x — the two failures of the indicator of the recording came
+from that and not from the app — and **the check was made again at 11:37**;
+the storm of the broken stream got a number of its own at 12:50 (claim 28).
+
 **A defect of the build of this phase was found by the check of the reader of
 the ring buffer**, which the phase of the reliability made for itself
 (`scripts/reader-check.py`, the 3rd of November, in the evening): while a

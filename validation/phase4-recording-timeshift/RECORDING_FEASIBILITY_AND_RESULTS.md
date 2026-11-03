@@ -2302,6 +2302,18 @@ the test files of the tree: 170 = 163 of this phase + 7 of the other phase
 lint: 0 errors, 919 warnings, 1 hint
 ```
 
+**And the suite was run twice, by the two phases.** The phase of the
+reliability built the tree of the morning outside the workspace (`ca1be67e`) and
+ran the whole suite of that tree: **167 classes, 1397 tests, 0 failures, 0
+errors, 3 skipped** — the number of the run of this phase on its own tree of
+the morning (`8a978193`). The code of the two trees of the morning is the same
+(`git diff 8a978193 ca1be67e -- app/` is empty), so the two runs are two runs
+of one thing, made in two trees that carry the same program. The tree with the
+repair of the buffer of the time shift (`bcddb02a`) has **1401 tests in 168
+suites**, and the tree that the merge writes today (`4bda5589`) has the same
+code as `bcddb02a` and as the build that was measured on the phone
+(`558fe66d`).
+
 **The package on the phone.** The package was pulled out of the phone and
 hashed, so that the runs belong to the build and not to a name: 17,575,732
 bytes, sha256 `c6eb8570...`, the same to the byte as the package of the
@@ -2324,6 +2336,18 @@ complained. The windows of the checks are twenty seconds long, so one slow
 reading fills a window. The picture that the check took right after a failed
 reading shows the app with the row of the recording in front of it, with the
 time and the size in it: **the failures were the tool, not the app.**
+
+**And the first pass was disturbed by the other phase, which says so itself.**
+The package of the other phase went on the phone at **11:15:56**, two seconds
+after the package of this phase, and the app was stopped at **11:22:3x**, four
+minutes before the check ended: the app that was measured was not the app
+that was started. The two failures of the indicator of the recording — the
+time was empty and the size was empty — come from that: the app had nothing
+left to show, because it was killed in the middle of the recording of "Phase
+4 Icy". **The check was made again at 11:37** (`run-merged-build-check-2.ps1`),
+and the storm got a number of its own at 12:50 (§4.20). The two passes are
+both in the evidence, and the failure of the first one is not a failure of the
+app.
 
 **And the check of the merge found a defect.** The clip that the second pass
 saved was **a mixture of two stations**: its first 32 bytes are a frame of
