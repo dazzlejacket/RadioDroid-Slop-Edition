@@ -143,6 +143,12 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
             StreamDeliveryPolicy.STALL_THRESHOLD_MILLIS,
             PlaybackStallDetector.DEFAULT_STARTUP_GRACE_MILLIS);
 
+    // Notices a stream that the player cannot play: the player goes back to
+    // buffering again and again, because the bytes arrive but cannot be
+    // decoded. The decision to open the stream again is not made here, it
+    // belongs to the reconnect controller.
+    private final PlaybackLoopDetector loopDetector = new PlaybackLoopDetector();
+
     // The numbers that say how the playback went. They are written into the
     // log, so that a stream that does not sound right can be looked at.
     private final PlaybackMetrics metrics = new PlaybackMetrics();
@@ -209,6 +215,7 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
         reconnectController.onPlaybackStarted();
         periodicRecoveryReported = false;
         stallDetector.onStreamStarted(System.currentTimeMillis());
+        loopDetector.onStreamStarted(System.currentTimeMillis());
         metrics.onStreamStarted(System.currentTimeMillis());
         metricsWrittenAtMillis = 0;
 
@@ -383,6 +390,7 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
         // was silent before the reconnect would be reported as stalled right
         // away.
         stallDetector.onStreamStarted(System.currentTimeMillis());
+        loopDetector.onStreamStarted(System.currentTimeMillis());
         metrics.onReconnectAttempt(System.currentTimeMillis());
 
         // The factory builds a fresh data source for every stream, so the
@@ -449,10 +457,12 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
         switch (playbackState) {
             case Player.STATE_BUFFERING:
                 bufferingStartedAt = now;
+                loopDetector.onStateChanged(now, false);
                 metrics.onBufferingStarted(now);
                 AppLog.i(TAG, "Buffering started. playWhenReady=" + playWhenReady);
                 break;
             case Player.STATE_READY:
+                loopDetector.onStateChanged(now, true);
                 if (bufferingStartedAt > 0) {
                     AppLog.i(TAG, "Buffering ended after " + (now - bufferingStartedAt)
                             + " ms. playWhenReady=" + playWhenReady);
@@ -1020,6 +1030,13 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
         lastObservedAudioPosition = position;
         metrics.onPositionSample(System.currentTimeMillis(), position, player.isPlaying());
 
+        // A stream that the player cannot play is noticed before the other
+        // checks, because the player keeps being ready in that case and none
+        // of them fires.
+        if (checkForPlaybackLoop()) {
+            return;
+        }
+
         // Only a player that believes it is playing can stall. A buffering
         // player is waiting for data, which is not a stall - unless it waits
         // for ever, which is handled by the check below.
@@ -1057,6 +1074,41 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
         stallDetector.onStreamStarted(now);
 
         recoverFromFailure();
+    }
+
+    /**
+     * Whether the player goes back to buffering again and again without ever
+     * playing the stream.
+     *
+     * <p>A stream can deliver bytes that the decoder cannot use. The player
+     * becomes ready again every hundred milliseconds and goes back to
+     * buffering every time, and the user hears gaps instead of the station.
+     * None of the other checks notices it: there is no error, the bytes do
+     * arrive, and the player is ready now and then, so it never waits long
+     * enough for the check of a stuck buffer to fire. The playback would stay
+     * in that loop for ever.</p>
+     *
+     * <p>The stream is opened again here. How often that happens is decided
+     * by the reconnect controller, which owns the attempt budget and the
+     * backoff, so the loop cannot run for ever.</p>
+     *
+     * @return true when the recovery was started.
+     */
+    private boolean checkForPlaybackLoop() {
+        long now = System.currentTimeMillis();
+        if (!loopDetector.isLooping(now)) {
+            return false;
+        }
+
+        AppLog.w(TAG, "The player goes back to buffering again and again. The stream cannot be played.");
+        metrics.onPlaybackLoop(now);
+
+        // The loop is forgotten, so that the recovery is not reported over
+        // and over while the recovery itself is running. The new stream gets
+        // a fresh slate when it is opened.
+        loopDetector.onStreamStarted(now);
+        recoverFromFailure();
+        return true;
     }
 
     /**

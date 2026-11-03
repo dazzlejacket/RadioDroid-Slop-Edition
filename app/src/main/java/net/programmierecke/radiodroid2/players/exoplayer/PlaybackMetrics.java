@@ -71,6 +71,8 @@ public final class PlaybackMetrics {
     private int stalls;
     private long longestStallMillis;
 
+    private int playbackLoops;
+
     private int unexpectedStops;
 
     private long bytesRead;
@@ -223,6 +225,14 @@ public final class PlaybackMetrics {
     public void onStall(long nowMillis, long durationMillis) {
         stalls++;
         longestStallMillis = Math.max(longestStallMillis, Math.max(0, durationMillis));
+    }
+
+    /**
+     * The player went back to buffering again and again: the stream delivers
+     * bytes that cannot be played.
+     */
+    public void onPlaybackLoop(long nowMillis) {
+        playbackLoops++;
     }
 
     /**
@@ -432,6 +442,7 @@ public final class PlaybackMetrics {
         values.put("recovery_ms", recoveryMillis);
         values.put("stalls", stalls);
         values.put("longest_stall_ms", longestStallMillis);
+        values.put("playback_loops", playbackLoops);
         values.put("unexpected_stops", unexpectedStops);
         values.put("bytes", bytesRead);
         values.put("position_ms", lastKnownPositionMillis);
