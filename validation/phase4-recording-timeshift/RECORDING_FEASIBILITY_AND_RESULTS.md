@@ -1273,13 +1273,36 @@ for it, because the server of the workspace did not answer the route of an
 xtream server at that time. With the server in order the station plays like
 any other station.
 
-### 4.10 The same station, the same build, two servers
+### 4.10 The same station against two servers, and the two builds that played it
 
-The session of the station of the playlist of a server was measured twice
-with the same build and the same four minutes: once against a server that
-serves the transport stream with the eight bytes lost in every packet, and
-once against the server in order. Nothing else changed — the phone, the
-build, the station.
+The station of the playlist of a server was measured against the two servers:
+once against a server that serves the transport stream with the eight bytes
+lost in every packet, and once against the server in order. There are two
+pairs of it: the pair of the morning (03:11 and 03:30) is the table below,
+the pair of the evening (06:04 and 06:22) is the one with the servers of this
+phase. **The two halves of the pair of the evening did not run the same
+build**, and the proof is in the code: the log of the run of the half in
+order holds four statements that exist in the build of the reliability phase
+and in no other commit of the two branches — `The ring buffer of the stream is
+released.`, `The connection of the stream is closed by the app.`, `The
+connection of the stream is closed.`, `The reader of the stream is
+finished.`:
+
+```
+git grep -n 'The reader of the stream is finished' 0051cee9 -- app/src/main/java   -> 1 line
+git grep -n 'The reader of the stream is finished' f649c77e -- app/src/main/java   -> 1 line
+git grep -n 'The reader of the stream is finished' 97f1d263 -- app/src/main/java   -> no line
+git grep -n 'The reader of the stream is finished' 1f6448f5 -- app/src/main/java   -> no line
+git grep -n 'The reader of the stream is finished' 0209ef73 -- app/src/main/java   -> no line
+```
+
+The process that wrote them is pid 31628, and the exit information of the
+file names the installation of 06:01:04 and the stop of 06:11:15 from the
+shell. **The half with the stream in order was played with the build of the
+reliability phase (f649c77e), the half with the broken stream with the build
+of this phase (97f1d263).** The A/B with **one build on both sides** is §4.16
+and §4.17: 1 rebuffering event and 96 % of the wall clock rendered against
+the server in order, 658 and 663 events against the broken copy.
 
 | the station "Xtream Radio 1", four minutes | the stream with the eight bytes lost | the stream in order |
 |---|---|---|
@@ -1573,6 +1596,29 @@ So the number of the readers of the sessions of this phase — the column of the
 table of §4.9 — is the number of the threads of the ring buffer that are
 alive, and it grows with every station that is left behind. The two runs are
 in the evidence (`reader-check/reader-check-with-this-build.txt`).
+
+**And the code answers which of the two threads the second one is.** The
+kernel cuts the name of a thread after fifteen characters, so the reader of a
+stream and the thread that closes its connection carry the same name in the
+list — but **the base and the build of this phase have only one of the two
+names**:
+
+```
+git grep -n RadioRingBuffer 0209ef73 -- app/src/main/java   -> 1 line: "RadioRingBufferReader"
+git grep -n RadioRingBuffer 0051cee9 -- app/src/main/java   -> 2 lines: "RadioRingBufferReader" and "RadioRingBufferCloser"
+```
+
+So the "2" of the sessions of this phase is **two readers** — the one that
+plays and the one of the lookup that is left behind, which stays alive until
+the read of its socket ends: the base closes the connection of a stream that
+is left in the reader thread, when the read of the socket ends (`delegate.close()`
+happens in the reader thread's finally block). The build of the reliability
+phase closes the connection in the app itself (`2224b9e6`), in a thread of its
+own, so the read of the socket ends at once and the reader ends with it —
+that is what its check of 05:17:41 measured (one thread while a station
+plays, one thread with another number after the change of the station, none
+after the stop, the whole thing in 7 ms). That is what a merge brings to this
+branch.
 
 ### 4.12 The head of the time shift after a reconnect
 

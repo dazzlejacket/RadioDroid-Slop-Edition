@@ -1162,10 +1162,15 @@ rebuffering, and the bytes **the same to the byte** on the four stations whose
 stream is the same and **+9.6 %** and **+4.3 %** on the two streams that carry
 metadata blocks — the correction of the live path recovers the bytes of the
 audio that were thrown away. The station of the playlist of a server now plays
-at all. Measured against the two servers, the same station and the same build
-give **655** rebuffering events and **34** jumps of the position with the
+at all. Measured against the two servers, the same station and the same four
+minutes give **655** rebuffering events and **34** jumps of the position with the
 stream that loses eight bytes in every packet, and **1** event and **0** jumps
-with the stream in order.
+with the stream in order — but **not with the same build**: the half in order
+was played with the build of the reliability phase (f649c77e), the half with
+the broken stream with the build of this phase (97f1d263), and the proof is in
+the code (the four statements of the log of the half in order exist in the
+build of the reliability phase and in no other commit of the two branches).
+The A/B with one build on both sides is §4.16 and §4.17 of the report.
 
 The experiment was made a second time on the 3rd of November, in the evening,
 with the two servers of the workspace under the control of this phase: the
