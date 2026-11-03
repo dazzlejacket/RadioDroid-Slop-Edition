@@ -1120,9 +1120,12 @@ the car is driving.
 The recording that starts by itself is **not implemented**; the design is in
 the report of the phase, on the parts that the app already has.
 
-The build of the phase: **1344 unit tests in 160 suites, 0 failures, 3
-skipped**, lint with **0 errors** and 919 warnings, and the two debug APKs of
-the flavours `free` (19,747,085 bytes) and `play` (21,479,950 bytes).
+The build of the phase: **1344 unit tests in 160 suites, 0 failures, 0 errors,
+3 skipped**, lint with **0 errors** and 919 warnings, and the two debug APKs of
+the flavours `free` (17,564,498 bytes) and `play` (18,967,241 bytes), built
+from scratch from the commit of the phase. The build before the commit gave a
+bigger APK (19,747,085 and 21,479,950 bytes): that build was an incremental
+one, and no file of the program was changed between the two builds.
 
 Measured on the phone: the recording of 12 seconds is **1,472 whole frames**
 of 417 bytes, and the clip of 4 minutes and 11 seconds is **9,628 whole

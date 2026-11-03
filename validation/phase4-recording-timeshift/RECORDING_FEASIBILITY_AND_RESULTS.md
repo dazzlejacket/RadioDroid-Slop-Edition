@@ -1218,9 +1218,12 @@ What the table says:
   Exclusively Prince, KEXP and Melodia are the same to the byte (+0.0 % to
   +0.1 %). Classic Rewind is **+9.6 %** and SiriusXM Hits 1 is **+4.3 %**:
   those two streams carry metadata blocks, and the bytes of the audio behind
-  them are no longer thrown away. The three stations whose streams were not
-  the same in the two runs (The Pulse, Grateful Dead) are not a comparison,
-  and the table says so.
+  them are no longer thrown away. The **two** stations whose streams were not
+  the same in the two runs are not a comparison, and the table says so: The
+  Pulse carries discontinuities of the clock in both runs (**45** in the run of
+  the reliability phase, **17** in this one), and Grateful Dead is a station of
+  a playlist, which plays another recording each time — this run played the
+  concert of 1987 ("Space").
 
 The station of the playlist of a server is the one that changed the most:
 the run of the reliability phase has **0 bytes, 6 reconnects and 0 readers**
@@ -1401,17 +1404,26 @@ The commands are run in `radiodroid-modern/`:
 $env:JAVA_HOME = 'C:\Users\grego\.pipecast-tools\jdk\jdk-17.0.20.1+1'
 $env:ANDROID_HOME = 'C:\Users\grego\.pipecast-tools\android-sdk'
 $env:ANDROID_SDK_ROOT = $env:ANDROID_HOME
-& 'gradlew.bat' ':app:testFreeDebugUnitTest' ':app:lintFreeDebug' `
+& 'gradlew.bat' 'clean' ':app:testFreeDebugUnitTest' ':app:lintFreeDebug' `
     ':app:assembleFreeDebug' ':app:assemblePlayDebug' '--console=plain'
 ```
 
 | What | Result |
 |---|---|
-| The unit tests | **1342 tests in 159 suites, 0 failures, 3 skipped** (before this phase: 1244 in 147) |
+| The unit tests | **1344 tests in 160 suites, 0 failures, 0 errors, 3 skipped** (before this phase: 1244 in 147) |
 | The lint | **0 errors**, 919 warnings and one hint. The task ends without an exception. The run of the first attempt died while the tool of lint wrote the quick fixes of the file `values-pt-rBR/strings.xml`; the exception was proved to be there before this phase as well (the lint was run on the clean tree, with the changes of the phase put aside), and it did not come back in the runs that followed. |
-| The debug APK of the flavour `free` | built (`RadioDroid-free-debug-DEV-0.86.912-morckx-0209ef73.apk`, 19,747,085 bytes) |
-| The debug APK of the flavour `play` | built (`RadioDroid-play-debug-DEV-0.86.912-morckx-0209ef73.apk`, 21,479,950 bytes) |
+| The debug APK of the flavour `free` | built from the commit of the phase (`RadioDroid-free-debug-DEV-0.86.912-morckx-97f1d263.apk`, **17,564,498 bytes**) |
+| The debug APK of the flavour `play` | built from the commit of the phase (`RadioDroid-play-debug-DEV-0.86.912-morckx-97f1d263.apk`, **18,967,241 bytes**) |
 | The check on the device | see `device-report.txt` and `clip-report.txt` |
+
+The numbers above come from a build **from scratch** (`gradlew.bat clean` before
+the other tasks) of the commit of the phase. The build that ran before the
+commit of the phase gave a bigger APK (19,747,085 and 21,479,950 bytes): that
+build was an **incremental** one, and the dexing of an incremental build holds
+more than a clean build does. **No file of the program was changed between the
+two builds** — the two builds stand on the same sources, and the only files
+that were touched in between are the reports of this document and the reports
+of the sessions.
 
 The 98 tests that this phase adds are in:
 
