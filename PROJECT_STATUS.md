@@ -1291,3 +1291,20 @@ merge itself is still the decision of the owner of the workspace.
 Evidence: [the base on the phone](../validation/phase4-recording/base-build-check-2026-11-03/RESULTS.txt),
 [the tree of the merge on the phone](../validation/phase4-recording/merged-tree-check-2026-11-03/RESULTS.txt),
 §4.14 and §4.15 of the report of the phase.
+
+**And the A/B of this phase was measured again, clean.** The A/B of the
+morning was cut by the script of the other phase — the tunnel of the phone
+was switched in the middle of the run — so its two halves were not two runs
+of the same build against the two servers. The clean form: the same build
+(97f1d263), the same phone, the same station, the same script, the same four
+minutes per half, nothing else touching the phone and **no setting of the
+user touched**. The **broken half** (8099 → 8101): **658** rebuffering
+events, **1,214** underruns, 38 jumps of the position, 100,962 ms of 240,225
+ms of the wall clock rendered (42 %), 0 errors, 0 stalls, 0 reconnects. The
+**half in order** (8099 → 8099): **1** rebuffering event of 2,572 ms, **0**
+underruns, **0** jumps, 231,609 ms of 240,316 ms rendered (96 %), 0 errors.
+The rate of the bytes is the same in the two halves (17,541 and 17,546 bytes
+a second): **the broken stream loses no byte, it corrupts them.**
+
+Evidence: [the clean A/B](../validation/phase4-recording/clean-ab-2026-11-03/RESULTS.txt),
+§4.16 of the report of the phase.

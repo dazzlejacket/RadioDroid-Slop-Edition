@@ -1,0 +1,100 @@
+The A/B of this phase, clean: both halves with the same build
+3rd of November 2026 - the phase of the recording
+
+WHY IT WAS DONE AGAIN
+    The A/B of this phase (the claims 8 and 14 of the phase) was not a clean
+    comparison: the tunnel of the phone was switched in the middle of the
+    run by the script of the other phase, so the two halves of it were not
+    two runs of the same build against the two servers. The numbers of the
+    broken half were right (the stream was the broken one), but the pair
+    belonged to two runs with a switch in between.
+
+    The clean A/B: the same build, the same phone, the same station, the
+    same script, the same four minutes per half - first against the broken
+    copy of the server, then against the server in order. Nothing else
+    touched the phone in the window and no setting of the user was touched.
+
+THE BUILD
+    The build of this phase: 97f1d263, the package of the phase.
+        RadioDroid-free-debug-DEV-0.86.912-morckx-97f1d263.apk
+        17,564,498 bytes
+        sha256 E454ABC3F60B76A156CBF115E88DE324CF45BAD57BE42BB0289BD243CB84BBFD
+
+THE RUN
+        powershell -NoProfile -ExecutionPolicy Bypass -File run-clean-ab.ps1
+
+    The broken copy of the server was started on 8101 (its default port
+    since the commit 4ce5a3c of the other phase) and the tunnel of the
+    phone pointed at it (adb reverse tcp:8099 tcp:8101). After the first
+    half the app was stopped, the tunnel was pointed at the server in order
+    (adb reverse tcp:8099 tcp:8099) and the second half ran.
+
+    The server in order was measured on the route that the station plays,
+    between the two halves, with the tool of the workspace:
+        python scripts\measure-ts-payload.py --port 8099 \
+            --path /xtream/live/radiodroid/secret/1.ts --seconds 10
+    -> 941 packets, 0 without the sync byte, 0 with a broken counter, the
+    frames 417 bytes apart (308 times), 0 runs of padding.
+
+THE TWO HALVES
+
+    the broken transport stream (8101)      the transport stream in order (8099)
+    duration_ms                240225      duration_ms                240316
+    first_audio_ms             2815        first_audio_ms             2832
+    playing_state_ms           215695      playing_state_ms           237589
+    rendered_progress_ms       100962      rendered_progress_ms       231609
+      (42 % of the wall clock)               (96 % of the wall clock)
+    buffering_events           658         buffering_events           1
+    buffering_total_ms         24589       buffering_total_ms         2572
+    audio_underruns            1214        audio_underruns            0
+    position_jumps             38          position_jumps             0
+      (the longest 8855 ms)                 (the longest 0 ms)
+    stalls                     0           stalls                     0
+    errors                     0           errors                     0
+    transport_errors           0           transport_errors           0
+    reconnects                 0           reconnects                 0
+    unexpected_stops           0           unexpected_stops           0
+    bytes                      4215712     bytes                      4217968
+    live readers               1           live readers               1
+
+THE READING
+    The same build plays a stream in order without a hole: **1** buffering
+    event of 2,572 ms in four minutes, **0** underruns, **0** jumps of the
+    position, 0 errors and 96 % of the wall clock rendered. The same build
+    against the broken copy of the server: **658** rebuffering events,
+    **1,214** underruns, 38 jumps of the position and 42 % of the wall
+    clock rendered.
+
+    **The defect is in the stream and not in the player.** The rate of the
+    bytes is the same in the two halves (17,541 and 17,546 bytes a second):
+    the broken stream loses no byte, it corrupts them.
+
+    The broken half of this A/B is the number that belongs next to the 676
+    and the 663 and 669 of the other runs of this phase - and next to the
+    654 of the base (claim 20) and the 111 of the build of the reliability
+    phase (claim 18).
+
+THE WITNESSES
+    broken-copy-log.txt   the traffic of the phone in the log of the broken
+                          copy (09:52:01 - 09:56:30): one connection of the
+                          station, the tables of the program again and again.
+    good-server-log.txt   the traffic of the phone in the log of the server
+                          in order (09:56:38 - 10:01:26): the same route,
+                          the same connection.
+    The log of the broken copy holds the traffic of this run and of nothing
+    before it: the copy removes its log at every start. That is why the run
+    of the other phase set STREAM_SERVER_LOG to keep a run.
+
+THE END STATE
+    The phone carries the package of the reliability phase (0051cee9, the
+    build that phase delivers, sha256 DD1C21FE...), the broken copy of the
+    server on 8101 is stopped, the tunnel is 8099 -> 8099, and no setting
+    of the user was touched.
+
+THE FILES
+    run-clean-ab.ps1          the script of the run
+    run-clean-ab.txt          the log of the run
+    sessions/clean-ab-broken.json    the report of the broken half
+    sessions/clean-ab-in-order.json  the report of the half in order
+    broken-copy-log.txt       the log of the broken copy
+    good-server-log.txt       the log of the server in order

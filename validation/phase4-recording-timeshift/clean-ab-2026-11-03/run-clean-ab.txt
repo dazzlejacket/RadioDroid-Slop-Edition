@@ -1,0 +1,113 @@
+09:51:44  the clean A/B of this phase begins
+09:51:48  the broken copy of the server is started, pid 2964
+09:51:48  the build of this phase goes on the phone: RadioDroid-free-debug-DEV-0.86.912-morckx-97f1d263.apk
+09:51:48  the sha256 of the package: E454ABC3F60B76A156CBF115E88DE324CF45BAD57BE42BB0289BD243CB84BBFD
+09:51:49  Success
+09:51:52  the tunnel points at the broken copy (8099 -> 8101)
+09:51:53  the tunnel is now: UsbFfs tcp:8099 tcp:8101
+09:51:56  the phone is awake: mWakefulness=Awake
+09:51:56  session clean-ab-broken begins
+09:56:34  === the session of 'Xtream Radio 1' (4.0 minutes) ===
+09:56:34  === playing 'Xtream Radio 1' ===
+09:56:34        20.3 s   readers=1   threads=67   pid=24819
+09:56:34        40.6 s   readers=1   threads=66   pid=24819
+09:56:34        60.9 s   readers=1   threads=65   pid=24819
+09:56:34        81.1 s   readers=1   threads=63   pid=24819
+09:56:34       101.4 s   readers=1   threads=63   pid=24819
+09:56:34       121.7 s   readers=1   threads=63   pid=24819
+09:56:34       141.9 s   readers=1   threads=64   pid=24819
+09:56:34       162.2 s   readers=1   threads=64   pid=24819
+09:56:34       182.4 s   readers=1   threads=64   pid=24819
+09:56:34       202.7 s   readers=1   threads=63   pid=24819
+09:56:34       223.0 s   readers=1   threads=63   pid=24819
+09:56:34       240.3 s   readers=1   threads=63   pid=24819
+09:56:34       244.6 s   readers=0   threads=56   (after the stop)
+09:56:34  
+09:56:34  === the numbers of the session of 'Xtream Radio 1' ===
+09:56:34     duration_ms                240225
+09:56:34     first_audio_ms             2815
+09:56:34     playing_state_ms           215695
+09:56:34     rendered_progress_ms       100962
+09:56:34     buffering_events           658
+09:56:34     buffering_total_ms         24589
+09:56:34     stalls                     0
+09:56:34     longest_stall_ms           0
+09:56:34     errors                     0
+09:56:34     transport_errors           0
+09:56:34     reconnects                 0
+09:56:34     reconnect_successes        0
+09:56:34     recovery_ms                -1
+09:56:34     unexpected_stops           0
+09:56:34     position_jumps             38
+09:56:34     longest_position_jump_ms   8855
+09:56:34     bytes                      4215712
+09:56:34     max live readers           1
+09:56:34     radio browser questions    0
+09:56:34  
+09:56:34  the report is in C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\clean-ab-2026-11-03\sessions\clean-ab-broken.json
+09:56:34  session clean-ab-broken is over
+09:56:34  the app is stopped and the tunnel points at the server in order (8099 -> 8099)
+09:56:38  the tunnel is now: UsbFfs tcp:8099 tcp:8099
+09:56:38  the server in order is measured on the route that the station plays
+09:56:48      Cache-Control: no-cache
+09:56:48      Connection: close
+09:56:48  the body holds 176908 bytes
+09:56:48  the packets: 941 (the rest: 0 bytes)
+09:56:48  the packets without the sync byte: 0
+09:56:48  the packets per pid: 0: 8, 257: 925, 4096: 8
+09:56:48  the packets with a broken counter: 0
+09:56:48  the audio is on the pid 257
+09:56:48  the packets of the audio: 925, the pes that are whole: 78
+09:56:48  the frames of the station: 386
+09:56:48  the runs of padding that are longer than 8 bytes: 0, 0 bytes
+09:56:48  the distances between two frame headers: 417 bytes: 308 times
+09:56:51  the phone is awake: mWakefulness=Awake
+09:56:51  session clean-ab-in-order begins
+10:01:30  === the session of 'Xtream Radio 1' (4.0 minutes) ===
+10:01:30  === playing 'Xtream Radio 1' ===
+10:01:30        20.3 s   readers=1   threads=65   pid=25435
+10:01:30        40.6 s   readers=1   threads=64   pid=25435
+10:01:30        60.8 s   readers=1   threads=64   pid=25435
+10:01:30        81.1 s   readers=1   threads=63   pid=25435
+10:01:30       101.3 s   readers=1   threads=63   pid=25435
+10:01:30       121.6 s   readers=1   threads=63   pid=25435
+10:01:30       141.8 s   readers=1   threads=64   pid=25435
+10:01:30       162.1 s   readers=1   threads=64   pid=25435
+10:01:30       182.3 s   readers=1   threads=64   pid=25435
+10:01:30       202.6 s   readers=1   threads=63   pid=25435
+10:01:30       222.9 s   readers=1   threads=63   pid=25435
+10:01:30       240.4 s   readers=1   threads=63   pid=25435
+10:01:30       244.8 s   readers=0   threads=56   (after the stop)
+10:01:30  
+10:01:30  === the numbers of the session of 'Xtream Radio 1' ===
+10:01:30     duration_ms                240316
+10:01:30     first_audio_ms             2832
+10:01:30     playing_state_ms           237589
+10:01:30     rendered_progress_ms       231609
+10:01:30     buffering_events           1
+10:01:30     buffering_total_ms         2572
+10:01:30     stalls                     0
+10:01:30     longest_stall_ms           0
+10:01:30     errors                     0
+10:01:30     transport_errors           0
+10:01:30     reconnects                 0
+10:01:30     reconnect_successes        0
+10:01:30     recovery_ms                -1
+10:01:30     unexpected_stops           0
+10:01:30     position_jumps             0
+10:01:30     longest_position_jump_ms   0
+10:01:30     bytes                      4217968
+10:01:30     max live readers           1
+10:01:30     radio browser questions    0
+10:01:30  
+10:01:30  the report is in C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\clean-ab-2026-11-03\sessions\clean-ab-in-order.json
+10:01:30  session clean-ab-in-order is over
+10:01:30  the app is stopped and the package of the reliability phase goes on the phone
+10:01:32  the package: RadioDroid-free-debug-DEV-0.86.912-morckx-0051cee9.apk
+10:01:32  the sha256 of the package: DD1C21FE744CE17C184F37500D6A617918F70F89458E53C23A20A15A95EAD05F
+10:01:34  Success
+10:01:37  the package of the phone: package:/data/app/~~75B0uRq0-NqBtFEBAckqqA==/net.programmierecke.radiodroid2-ldMK7cALh0POwWGmigbvhw==/base.apk
+10:01:37  the size of the package of the phone: -rw-r--r-- 1 system system 17532948 2026-11-03 10:01 /data/app/~~75B0uRq0-NqBtFEBAckqqA==/net.programmierecke.radiodroid2-ldMK7cALh0POwWGmigbvhw==/base.apk
+10:01:39  the broken copy of the server is stopped
+10:01:39  the tunnel is now: UsbFfs tcp:8099 tcp:8099
+10:01:39  the clean A/B is over

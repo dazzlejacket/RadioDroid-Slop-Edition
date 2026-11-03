@@ -1806,6 +1806,57 @@ committed tree.
 
 The evidence is in `merged-tree-check-2026-11-03/`.
 
+### 4.16 The A/B of this phase, clean: both halves with the same build
+
+The A/B of §4.10 was not a clean comparison: the tunnel of the phone was
+switched in the middle of the run by the script of the other phase, so the
+two halves of it were not two runs of the same build against the two servers.
+The number of the broken half was right — the stream was the broken one —
+but the pair belonged to two runs with a switch in between.
+
+The clean form of it: the same build (97f1d263), the same phone, the same
+station, the same script, the same four minutes per half — first against the
+broken copy of the server (the tunnel 8099 → 8101), then against the server
+in order (8099 → 8099). Nothing else touched the phone in the window, and no
+setting of the user was touched. Between the two halves the server in order
+was measured on the route that the station plays: 941 packets, 0 without the
+sync byte, 0 with a broken counter, the frames 417 bytes apart (308 times),
+0 runs of padding.
+
+| the number of the session | the broken transport stream (8101) | the transport stream in order (8099) |
+|---|---|---|
+| The duration of the run | 240,225 ms | 240,316 ms |
+| The time to the first audio | 2,815 ms | 2,832 ms |
+| The rebuffering events | **658** | **1** |
+| The time spent buffering | 24,589 ms | 2,572 ms |
+| The underruns | **1,214** | **0** |
+| The audio that was rendered | 100,962 ms (42 %) | 231,609 ms (96 %) |
+| The jumps of the position | 38 (the longest 8,855 ms) | 0 |
+| The stalls, the errors, the reconnects | 0, 0, 0 | 0, 0, 0 |
+| The bytes of the stream | 4,215,712 | 4,217,968 |
+| The readers of the ring buffer | 1 | 1 |
+
+**The same build plays a stream in order without a hole**: one buffering event
+of 2,572 ms in four minutes, no underrun, no jump of the position, no error
+and 96 % of the wall clock rendered. The same build against the broken copy:
+658 rebuffering events, 1,214 underruns, 38 jumps and 42 % rendered. The
+rate of the bytes is the same in the two halves (17,541 and 17,546 bytes a
+second) — **the broken stream loses no byte, it corrupts them**.
+
+The witnesses are the logs of the two servers: `broken-copy-log.txt` holds
+the traffic of the phone in the log of the broken copy (09:52:01 – 09:56:30,
+one connection of the station), `good-server-log.txt` holds the same route in
+the log of the server in order (09:56:38 – 10:01:26). The log of the broken
+copy holds the traffic of this run and of nothing before it: that copy
+removes its log at every start, which is why the other phase set
+`STREAM_SERVER_LOG` to keep a run.
+
+The number of the broken half belongs next to the 676 and the 663 and 669 of
+the other runs of this phase, next to the 654 of the base (§4.14) and next
+to the 111 of the build of the reliability phase (§4.14).
+
+The evidence is in `clean-ab-2026-11-03/`.
+
 ---
 
 ## 5. What is not there yet
