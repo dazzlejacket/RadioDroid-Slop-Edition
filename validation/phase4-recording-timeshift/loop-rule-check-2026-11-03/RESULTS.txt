@@ -1,0 +1,82 @@
+An independent check of the rule of the loop, with the build of the
+reliability phase on the phone - 3rd of November 2026
+
+WHAT WAS ASKED FOR: the numbers and the lines of the log of a run against the
+broken copy of the server on 8101, with the build that is on the phone, as an
+independent check of the rule of the loop (sections 2.6 and 6.12 of the report
+of the reliability phase).
+
+WHAT WAS DONE: nothing was installed and no setting of the user was touched.
+The build on the phone was left alone, the copy of the broken server was
+started on 8101, the tunnel of the phone was pointed at it, and the same
+station was played for the same four minutes with the same script as the runs
+of the storm of this phase. The file of the preferences was not written at
+all - the time shift kept its five minutes.
+
+THE COMMAND
+    powershell -NoProfile -ExecutionPolicy Bypass -File \
+        validation\phase4-recording\loop-rule-check-2026-11-03\run-loop-rule-check.ps1
+
+THE BUILD ON THE PHONE
+The package was pulled out of the phone and compared with the published
+package of the reliability phase:
+    the package on the phone:  17532948 bytes, sha256 dd1c21fe744ce17c184f37500d6a617918f70f89458e53c23a20a15a95ead05f
+    the published package:     17532948 bytes, sha256 dd1c21fe744ce17c184f37500d6a617918f70f89458e53c23a20a15a95ead05f
+    validation/phase5-reliability/apk/RadioDroid-free-debug-DEV-0.86.912-morckx-0051cee9.apk
+They are the same package to the byte, so the run carried the build 0051cee9 of
+the reliability phase. The string of the commit in the resources of the package
+is 0051cee9 as well, and the metrics of the session carry `playback_loops`
+(27), a field that exists only in that branch.
+
+THE NUMBERS OF THE RUN
+
+    the duration of the playback                         240224 ms
+    the time until the first audio                       2863 ms
+    the audio that was rendered                          121163 ms of 240224 ms - 50.4 %
+    the rebuffering events                               111
+    the time spent buffering                             46780 ms
+    the underruns of the audio                           1045
+    the jumps of the position                            40 (the longest 9950 ms)
+    the reconnects                                       5, every one of them a success (5)
+    the loops of the playback                            27
+    the stalls, the errors, the transport errors         0, 0, 0
+    the bytes of the stream                              4221728
+    the live readers                                     None
+    the questions of the radio browser                   None
+
+THE LINES OF THE LOG
+
+The app wrote, again and again:
+    09:10:44.993  The audio output runs dry again and again. The stream cannot be played.
+    09:10:44.998  The stream failed and the attempts are used up. Trying again later.
+    09:10:51.007  The audio output runs dry again and again. The stream cannot be played.
+    09:10:55.011  The audio output runs dry again and again. The stream cannot be played.
+    09:10:59.015  The audio output runs dry again and again. The stream cannot be played.
+    09:11:03.020  The audio output runs dry again and again. The stream cannot be played.
+    09:11:07.024  The audio output runs dry again and again. The stream cannot be played.
+    09:11:13.031  The audio output runs dry again and again. The stream cannot be played.
+and between them the single lines "The audio output ran dry."
+
+WHAT THE SERVER SAW
+
+The copy of the broken server wrote its own log (broken-copy-log.txt): the
+device opened the station again and again, in short connections of 12 s, 27 s,
+31 s, 83 s and 25 s - the rule of the loop at work against a stream that cannot
+be decoded.
+
+THE END STATE
+The tunnel is back at 8099 -> 8099, the copy of the broken server is stopped, and
+the build on the phone is untouched (0051cee9).
+
+WHAT THE NUMBER SAYS NEXT TO THE OTHERS
+
+    the build of the reliability phase, the rule of the loop (08:35:52):  102 events, 1042 underruns, 5 reconnects, 50 %
+    the build of the reliability phase, the rule of the loop (this run):     111 events, 1045 underruns, 5 reconnects, 50.4 %
+    the build of the recording phase, no rule of the loop:                    663 events, 1237 underruns, 0 reconnects, 42 %
+    the build of the recording phase, no rule of the loop:                    669 events, 1292 underruns, 0 reconnects, 44 %
+
+Two runs of the same build of the same branch on the same broken stream give
+the same numbers (102 against 111 events), and the build without the rule
+gives six times as many events and never reconnects. The rule of the loop is
+what bounds the storm; the recording code of this phase is not part of it
+(section 4.13 of the report of the phase).

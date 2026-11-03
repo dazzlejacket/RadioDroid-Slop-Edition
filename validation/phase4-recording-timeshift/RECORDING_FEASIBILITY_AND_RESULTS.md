@@ -1672,6 +1672,24 @@ controller decides and owns the budget (`ReconnectController` in this branch,
 the policy of the attempts in the other). That is the one place where the
 merge must not end up with two watchdogs.
 
+**An independent check of that rule, with the build of the other phase on the
+phone.** The reliability phase asked for a second pair of eyes on the rule
+(§2.6 and §6.12 of its report), so the same station was played for the same
+four minutes against the same broken copy on 8101 with the build that was on
+the phone — 0051cee9: the package pulled out of the phone is the same to the
+byte as the published package of that phase (sha256 `dd1c21fe…`) — with the
+script of this phase and without touching the setting of the user: **111**
+rebuffering events, **1,045** underruns, 5 reconnects and every one of them a
+success, 121,163 ms of 240,224 ms of the wall clock rendered (**50 %**), 0
+stalls and 0 errors. The app wrote "The audio output runs dry again and
+again. The stream cannot be played." again and again, and "The stream failed
+and the attempts are used up. Trying again later." at 09:10:44.998. The
+numbers stand next to the 102 events, 1,042 underruns and 50 % of the run of
+08:35:52 of that phase, and against the 663 events, 1,237 underruns, 0
+reconnects and 42 % of the build of this phase: **the rule of the loop is what
+bounds the storm**, and the recording code of this phase is not part of it.
+The evidence is in `loop-rule-check-2026-11-03/`.
+
 One small thing is left for the feed of the spool: it costs **3,143 ms** of
 buffering in four minutes on the broken stream (24,286 against 21,143), and
 nothing that can be measured on a stream in order (0 underruns, 1 event, 99 %
