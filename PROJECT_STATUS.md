@@ -1321,17 +1321,24 @@ the merge would produce (`9091e949`), built outside the workspace without
 moving a branch, gave **105** events, 5 reconnects, 25 times the rule of the
 loop and **50 %** rendered: the recording code does not get in the way of the
 repair. What the difference between the two families of builds is, is not one
-line, and this phase does not claim that the rule of the loop alone is it.
+line — but on the path of a stream that cannot be played the rule of the loop
+alone is the difference, and the clean test of §8.11 measures it.
 
 **The key `proxySettings` of the file of the preferences is not a loss of
-data, and the file was not written by the scripts of this phase.** Every copy
-of the file on the machine was read: the only copy that ever held the key
-holds the dead proxy of the outage check of this phase, and the full copies of
-the preferences of the user (43 keys, 31.10.) never held it. A missing key
-means "no proxy" for the app: `ProxySettings.fromPreferences()` reads the key
-with the default `""`, Gson gives `null` back for it, and the app then talks
-to the network directly. The file on the phone holds **ten** keys. The app
-writes the file itself whenever it saves a setting or the directory of the
+data, and no copy was restored by the scripts of this phase — but the outage
+check of this phase did write the file.** Every copy of the file on the machine
+was read: the only copy that ever held the key holds the dead proxy of the
+outage check of this phase, and the full copies of the preferences of the user
+(43 keys, 31.10.) never held it. A missing key means "no proxy" for the app:
+`ProxySettings.fromPreferences()` reads the key with the default `""`, Gson
+gives `null` back for it, and the app then talks to the network directly. The
+file on the phone holds **ten** keys. The check of the outage wrote the file on
+the 1st of November (the dead proxy in and out again), so the sentence that
+nothing was written by the scripts of this phase was wrong; what it wrote were
+the bytes the app had written, because the bytes went into the phone through
+the stdin of the shell of adb, and its pty takes the CR away again on that way
+(the measurement: `validation/phase5-reliability/prefs-pty-2026-11-03/`). The
+app writes the file itself whenever it saves a setting or the directory of the
 radio browser (on the 3rd of November at 03:55 and at 06:23), so the file does
 change and a sentence that said that it "did not change afterwards" would be
 wrong; what the hash of the evening proves is that the text of the file is the
