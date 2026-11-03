@@ -1802,6 +1802,15 @@ phone is in `validation/phase5-reliability/spool-parts-after-the-two-runs.txt`
 — the parts carry the times 07:30:57 to 07:34:42, and nothing was written in
 the run with the spool switched off.
 
+**And the symptom of the broken stream varies from run to run.** The same
+build against the same broken server gave **21** rebuffering events and 78 %
+of the wall clock rendered at 06:13 and **102** events and 50 % at 08:31 —
+the build of the reliability phase. The build of this phase gave **663**,
+**669**, **676** and **677** events in four runs, and the base **654**. The
+numbers of the two builds never touch each other, so the factor between them
+is between **six and thirty** and not a fixed number: the storm is the same
+in its kind in every run, the count of it is not.
+
 The evidence is in `base-build-check-2026-11-03/`.
 
 ### 4.15 The tree that the merge would produce, on the phone
@@ -1850,11 +1859,24 @@ time shift was fed during the whole run — the parts on the phone carry the
 times 09:38:25 to 09:42:10, 16 parts of about 264 kB, the rate of the stream
 itself.
 
-What the measurement says about the merge: the merge brings no new defect,
-and the repair of the storm arrives with it. What it does not say: the merge
-is the decision of the owner of the workspace, and a merged build still
-wants its own pass of the unit tests of both branches and a build of the
-committed tree.
+What the measurement says about the merge: the merge brings no new defect, and
+the **rule** of the reliability phase comes with it. What the measurement
+does **not** say: that the merge takes the storm away. It softens it — 105
+events against the 654 of the base — and the storm itself is a property of the
+**base** that both branches share. The two builds were compared part by part
+on the 3rd of November: the media source and the extractor (the flags and
+`MODE_SINGLE_PMT`), the type of the content, the read of the connection (the
+stripper of the metadata of the ice of this phase is a pass-through when the
+stream carries no metadata), the read of the ring buffer line for line and
+the 16 kB of the thread that reads the stream are the same. **The difference
+is in the policy of the player** — the rule of the loop with the budget of
+the reconnects. A change that takes the storm away belongs to the base code,
+not to one of the branches, and it is not the work of this phase: the rules
+of the fork say that the playback engine is not rewritten here.
+
+The merge itself is still the decision of the owner of the workspace, and a
+merged build still wants its own pass of the unit tests of both branches and a
+build of the committed tree.
 
 The evidence is in `merged-tree-check-2026-11-03/`.
 

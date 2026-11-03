@@ -1332,3 +1332,14 @@ the form that the app writes (1,146,516 bytes, sha256 `2166ada2…`); the
 writer is byte-exact. Evidence:
 [the one writer](../validation/phase4-recording/prefs-one-writer-2026-11-03/RESULTS.txt),
 §4.18 of the report of the phase.
+
+**And two corrections that the other phase measured after the evening.** The
+merge does not take the storm away, it softens it (105 events against the 654
+of the base): the storm is a property of the base that both branches share,
+and a change that takes it away belongs to the base code. And the symptom
+varies from run to run: the same build of the reliability phase gave 21
+events and 78 % of the wall clock rendered at 06:13 and 102 events and 50 %
+at 08:31, while the build of this phase gave 663, 669, 676 and 677 events in
+four runs and the base 654 — the numbers of the two builds never touch each
+other, so the factor between them is between six and thirty. §4.14 and §4.15
+of the report of the phase.
