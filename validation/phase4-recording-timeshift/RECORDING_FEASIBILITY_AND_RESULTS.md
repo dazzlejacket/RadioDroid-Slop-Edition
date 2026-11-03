@@ -1582,17 +1582,26 @@ times: **677** rebuffering events and 43 % of the wall clock rendered against
 **21** events and 78 %. **That was not a comparison of two builds on one
 stream**, and §4.10.1 says why: the run of 06:13:45 is a mixed run — 78
 seconds of the broken stream and 161 seconds of the stream in order — so its
-21 events and its 78 % cover a mixture. The difference between the two builds
-on the broken stream is still there, and the clean part of that run measures
-it: in its **78 seconds of the broken stream** the build of the reliability
-phase counted **21** events and **162** underruns (0.27 events a second), where
-the build of this phase counts **676** events and **1,264** underruns in 240
-seconds (2.8 events a second) — **ten times** as many events and two and a
-half times as many underruns. The cause that the phase named is a line of this
-branch: the bytes of the stream are written into the spool of the time shift
-on the thread that reads the stream (`onDataSourceBytesRead` → `feedTimeshift`
-→ `TimeshiftManager.append`), and that happens "also when nothing is being
-recorded".
+21 events and its 78 % cover a mixture. Two thirds of the 187,093 ms it
+rendered came from those 161 seconds of the stream in order: the 78 seconds of
+the broken stream gave about 27,700 ms, which is the rate of the build of this
+phase.
+
+On the broken stream alone the difference is smaller. The run of the
+reliability phase of 08:35:52 — the same four minutes of the same broken copy
+with the build of that phase, read out of the log of the phone while it ran —
+gives **102** rebuffering events, **1,042** underruns, **31** jumps of the
+position, 5 reconnects and 120,310 ms of 240,227 ms rendered (**50 %**). So
+against the **677** events and the **43 %** of the build of this phase the
+difference is about **six times** in the count of the events and seven points
+of the wall clock. The number thirty comes from the mixed run.
+
+The cause that the phase named is a line of this branch: the bytes of the
+stream are written into the spool of the time shift on the thread that reads
+the stream (`onDataSourceBytesRead` → `feedTimeshift` →
+`TimeshiftManager.append`), and that happens "also when nothing is being
+recorded". **The test below settles it: the feed of the spool is not the
+cause.**
 
 The test that settles it needs no new build. The setting
 `settings_timeshift_minutes` decides whether the spool exists at all: with `0`
@@ -1613,7 +1622,10 @@ in `storm-2026-11-03/`.
 | The readers of the ring buffer | 1 | 1 |
 
 **The storm is the same with the time shift switched off.** The feed of the
-spool is therefore **not** the cause of it.
+spool is therefore **not** the cause of it. The code says the same: with the
+setting at 0, `TimeshiftManager.ensureSpool()` closes the spool and gives
+`null` back, and `append()` returns at once — not one byte of the stream is
+written to the disk.
 
 With the time shift off, the live path of this branch is the live path of the
 base for this stream: the stripper of the metadata of the ice does nothing
