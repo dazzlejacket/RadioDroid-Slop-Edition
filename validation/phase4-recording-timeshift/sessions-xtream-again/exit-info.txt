@@ -1,0 +1,65 @@
+The exits of the app on the phone while the two runs of the A/B of section 4.10
+were made. Command:
+    adb shell dumpsys activity exit-info net.programmierecke.radiodroid2
+
+Read on the 3rd of November, 2026, at 06:41 local.
+
+The two runs of the session of the Xtream station were made by two scripts of the
+workspace at the same time - the script of the recording and the script of the
+reliability phase - and each of them stops the app with am force-stop before it
+opens a station. The exits show it: the app of the run of the recording was
+stopped from the shell at 06:04:30 (reason=10 USER REQUESTED, subreason=21 FORCE
+STOP, from a process of the shell), started again, and it resumed the station by
+itself at 06:05:04. The numbers of the file of that run therefore cover the last
+110 s of the four minutes. The run against the broken server was not disturbed:
+its numbers cover the whole four minutes.
+
+Last Timestamp of Persistence Into Persistent Storage: 2026-11-03 06:34:30.488
+          timestamp=2026-11-03 06:25:29.048 pid=1655 realUid=10507 packageUid=10507 definingUid=10507 user=0
+          process=net.programmierecke.radiodroid2 reason=16 (PACKAGE UPDATED) subreason=0 (UNKNOWN) status=0
+          importance=100 pss=0.00 rss=348MB description=stop net.programmierecke.radiodroid2 due to installPackageLI state=empty trace=null
+          timestamp=2026-11-03 06:18:44.102 pid=32743 realUid=10507 packageUid=10507 definingUid=10507 user=0
+          process=net.programmierecke.radiodroid2 reason=16 (PACKAGE UPDATED) subreason=0 (UNKNOWN) status=0
+          importance=100 pss=0.00 rss=342MB description=stop net.programmierecke.radiodroid2 due to installPackageLI state=empty trace=null
+          timestamp=2026-11-03 06:13:08.730 pid=32316 realUid=10507 packageUid=10507 definingUid=10507 user=0
+          process=net.programmierecke.radiodroid2 reason=16 (PACKAGE UPDATED) subreason=0 (UNKNOWN) status=0
+          importance=100 pss=0.00 rss=325MB description=stop net.programmierecke.radiodroid2 due to installPackageLI state=empty trace=null
+          timestamp=2026-11-03 06:11:15.305 pid=31628 realUid=10507 packageUid=10507 definingUid=10507 user=0
+          process=net.programmierecke.radiodroid2 reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=314MB description=stop net.programmierecke.radiodroid2 due to from pid 32287 and uid 2000 state=empty trace=null
+          timestamp=2026-11-03 06:04:30.464 pid=31300 realUid=10507 packageUid=10507 definingUid=10507 user=0
+          process=net.programmierecke.radiodroid2 reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=287MB description=stop net.programmierecke.radiodroid2 due to from pid 31611 and uid 2000 state=empty trace=null
+          timestamp=2026-11-03 06:02:20.347 pid=30962 realUid=10507 packageUid=10507 definingUid=10507 user=0
+          process=net.programmierecke.radiodroid2 reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=193MB description=stop net.programmierecke.radiodroid2 due to from pid 31274 and uid 2000 state=empty trace=null
+          timestamp=2026-11-03 06:01:04.270 pid=30553 realUid=10507 packageUid=10507 definingUid=10507 user=0
+          process=net.programmierecke.radiodroid2 reason=16 (PACKAGE UPDATED) subreason=0 (UNKNOWN) status=0
+          importance=325 pss=0.00 rss=0.00 description=stop net.programmierecke.radiodroid2 due to installPackageLI state=empty trace=null
+          timestamp=2026-11-03 05:57:03.768 pid=29598 realUid=10507 packageUid=10507 definingUid=10507 user=0
+          process=net.programmierecke.radiodroid2 reason=16 (PACKAGE UPDATED) subreason=0 (UNKNOWN) status=0
+          importance=100 pss=0.00 rss=303MB description=stop net.programmierecke.radiodroid2 due to installPackageLI state=empty trace=null
+          timestamp=2026-11-03 05:39:08.866 pid=28215 realUid=10507 packageUid=10507 definingUid=10507 user=0
+          process=net.programmierecke.radiodroid2 reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=309MB description=stop net.programmierecke.radiodroid2 due to from pid 29574 and uid 2000 state=empty trace=null
+          timestamp=2026-11-03 05:25:07.433 pid=26999 realUid=10507 packageUid=10507 definingUid=10507 user=0
+          process=net.programmierecke.radiodroid2 reason=16 (PACKAGE UPDATED) subreason=0 (UNKNOWN) status=0
+          importance=300 pss=0.00 rss=309MB description=stop net.programmierecke.radiodroid2 due to installPackageLI state=empty trace=null
+          timestamp=2026-11-03 05:17:13.039 pid=26297 realUid=10507 packageUid=10507 definingUid=10507 user=0
+          process=net.programmierecke.radiodroid2 reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=125 pss=0.00 rss=305MB description=stop net.programmierecke.radiodroid2 due to from pid 26946 and uid 2000 state=empty trace=null
+          timestamp=2026-11-03 05:14:33.196 pid=25137 realUid=10507 packageUid=10507 definingUid=10507 user=0
+          process=net.programmierecke.radiodroid2 reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=300 pss=0.00 rss=309MB description=stop net.programmierecke.radiodroid2 due to from pid 26216 and uid 2000 state=empty trace=null
+          timestamp=2026-11-03 05:07:21.515 pid=24116 realUid=10507 packageUid=10507 definingUid=10507 user=0
+          process=net.programmierecke.radiodroid2 reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=300 pss=0.00 rss=302MB description=stop net.programmierecke.radiodroid2 due to from pid 25079 and uid 2000 state=empty trace=null
+          timestamp=2026-11-03 05:05:24.663 pid=22964 realUid=10507 packageUid=10507 definingUid=10507 user=0
+          process=net.programmierecke.radiodroid2 reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=300 pss=0.00 rss=308MB description=stop net.programmierecke.radiodroid2 due to from pid 24048 and uid 2000 state=empty trace=null
+          timestamp=2026-11-03 04:49:18.810 pid=21261 realUid=10507 packageUid=10507 definingUid=10507 user=0
+          process=net.programmierecke.radiodroid2 reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=323MB description=stop net.programmierecke.radiodroid2 due to from pid 22197 and uid 2000 state=empty trace=null
+          timestamp=2026-11-03 04:46:21.280 pid=20867 realUid=10507 packageUid=10507 definingUid=10507 user=0
+          process=net.programmierecke.radiodroid2 reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop net.programmierecke.radiodroid2 due to from pid 21206 and uid 2000 state=empty trace=null

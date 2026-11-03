@@ -1319,12 +1319,19 @@ the wire: it **corrupts** them.
 
 Two things are not the same in the two halves, and both are in the files of
 the runs. The numbers of the first half cover the **last 110 s** of the four
-minutes: the app starts the station a second time, because it looks up the
-link of the station in the account of the workspace first, and the server of
-that account was not running — the lookup gives up after about two minutes.
-The numbers of the broken half cover the whole four minutes, because the
-lookup never came to an end while the player was in its loop. And the
-numbers of the broken half are not the numbers of the first measurement to
+minutes, because the session was **cut in two**: the script of the reliability
+phase stopped the app from the shell at 06:04:30 — the system says
+`reason=10 (USER REQUESTED) subreason=21 (FORCE STOP)` "from pid 31611 and
+uid 2000" — and started it again, and the app resumed the station by itself at
+06:05:04 and played until the script of this phase stopped the playback at
+06:06:54. The first part was clean as well: 0 underruns, 1 buffering event of
+2,598 ms, 0 errors, 0 stalls, 1 reader. The numbers of the broken half cover
+the whole four minutes, because the player was in its loop the whole time. The
+exits of the app of both runs are in the evidence
+(`sessions-xtream-again/exit-info.txt`).
+
+And the numbers of the broken half are not the numbers of the first
+measurement to
 the point: the rate of a broken stream is not a constant (676 events here,
 655 there, and between 0.45 and 9.6 returns to the buffering state a second
 in the runs of the workspace), so the limits of a rule that watches such a

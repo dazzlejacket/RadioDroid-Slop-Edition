@@ -1170,10 +1170,13 @@ with the stream in order.
 The experiment was made a second time on the 3rd of November, in the evening,
 with the two servers of the workspace under the control of this phase: the
 server in order on 8099 and the copy that cuts the PES into 184 bytes on
-8101. The same station, the same build, the same phone, the same four
-minutes: **1** rebuffering event and **0** underruns of the audio against the
-stream in order, **676** rebuffering events and **1,264** underruns against
-the stream with the eight bytes lost — and the bytes of the broken half are
+8101. The same station, the same build, the same phone, the same four minutes —
+the run against the server in order covers the **last 110 s** of them, because
+the session was cut in two by the force-stop of the script of the other phase
+at 06:04:30 (the app resumed the station by itself at 06:05:04): **1**
+rebuffering event and **0** underruns of the audio against the stream in order,
+**676** rebuffering events and **1,264** underruns against the stream with the
+eight bytes lost — and the bytes of the broken half are
 **4,213,456**, the same to the byte as the bytes of the first measurement.
 The broken half of the first measurement was made against the copy of the
 other phase, which held the port 8099 from 03:04:30, and its numbers were
