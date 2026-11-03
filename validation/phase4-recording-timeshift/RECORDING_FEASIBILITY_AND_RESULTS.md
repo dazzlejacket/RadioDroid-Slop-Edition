@@ -70,6 +70,9 @@ of a recording that starts by itself.
 * The screen of the stations **emptied the copy of the directory of the radio
   browser**: it wrote an empty list and then filled the list in memory without
   writing it. The fix of Phase 5 is taken over word for word (§2.19).
+* The **buffer of the time shift survives a reconnect**: the player opens the
+  stream again by itself, the buffer keeps the audio of before, and the head of
+  the saved part is the head of the stream (§4.12).
 * The recording that starts by itself is **not built**; its design is in §5.
 
 ---
@@ -1283,6 +1286,58 @@ counted as a reader. The rule of the number of the readers measures the
 threads, not the connections; with this build the two are not the same for a
 station whose link is looked up first.
 
+### 4.12 The head of the time shift after a reconnect
+
+The report of the phase of the reliability says (§2.3 and §8.6 there): *"The
+ring buffer of the rewind is rebuilt when a stream is opened again, so the
+rewind is lost after a reconnect."* That is right, and the correction of the
+head of a clip of this phase does not touch it: **the ring buffer of the
+rewind belongs to the open connection, the buffer of the time shift belongs to
+the station.** The question that the other phase left open was whether the
+head of the time shift comes out right after a reconnect. It does.
+
+The check stops the server of the checks, so that the connection on the phone
+is closed and the player has to open the stream again, and then it saves the
+whole buffer as a file:
+
+| what | the measurement |
+|---|---|
+| the buffer before the reconnect | **01:20** (80 seconds) |
+| the server is stopped | the ring buffer of the app says *"The reader of the live stream stopped: The live stream ended"* |
+| the player notices and tries again | *"Reconnecting in 1000 ms (attempt 1 of 5)"* |
+| the player opens the stream again | *"The stream is opened again"*, and the state of the player is 'Playing' two seconds later |
+| the numbers of the playback | `reconnects=1`, `reconnect_successes=1`, `recovery_ms=3185` |
+| the buffer after the reconnect | **03:10** (190 seconds) — the buffer was **not** thrown away |
+| the head of the saved part | **`ff fb 90 00`** — the head of the stream, not a hole |
+| the saved part | 3,800,538 bytes, **9,114 whole frames**, 238,079 ms, no broken place, no metadata of the stream |
+| the parts of the buffer that the clip is made of | `part-1.bin` at the byte 175,957, then `part-2.bin` … `part-11.bin` |
+
+Two things follow from this:
+
+* **The buffer of the time shift keeps the audio of before the reconnect.** The
+  saved part holds **238 seconds** of audio, while only **20 seconds** played
+  after the reconnect: the seconds of before are in the file.
+* **The head of the clip is the head of the stream.** The clip begins with the
+  frame header of the stream, and every one of its 9,114 frames fits.
+
+One number is worth the attention of the phase of the reliability: **the time
+that the player needs to notice that the stream was gone.** In the run of §4.12
+it was **56 seconds** (the reader of the ring buffer saw the end of the stream
+at once, the player reported the error 56 seconds later); in a second run it
+was **2 seconds**. The difference comes from the tunnel of adb, which can hold
+the socket on the phone open after the server on the host is gone, so that the
+phone waits for the timeout of the read instead of seeing the end of the
+stream. The number is therefore **not** a measurement of the timeout of the
+app, and it is written down here as an open question for that phase.
+
+A second run of the check was of no use, and it says why: at 04:39:39 the
+other phase started its own station ("Xtream Radio 1") on the phone while the
+check was playing its station, and the buffer of the time shift belongs to the
+station — it was thrown away, and the check had nothing left to save. The
+phone is shared, and that is the price of it.
+
+The commands are in §6.6, the evidence in `reconnect/`.
+
 ---
 
 ## 5. What is not there yet
@@ -1594,3 +1649,18 @@ python scripts\inspect-ts.py validation\phase4-recording\xt18\Xtream_Radio_1_-_-
 The result of the run: the packets, the tables with a right CRC, the clock
 that never goes backwards, and **the frames that fit together** — the check
 that was missing before and that found the fault of the server (§4.7).
+
+### 6.6 The head of the time shift after a reconnect
+
+The check of §4.12. It needs the server of the checks on the port 8099 and the
+tunnel of the phone to it:
+
+```powershell
+$env:STREAM_SERVER_PORT='8099'; Start-Process python scripts\stream-server.py
+adb reverse tcp:8099 tcp:8099
+python scripts\phase4-reconnect-check.py validation\phase4-recording\rc7
+```
+
+The check stops the server itself in the middle of the run, so that the
+connection on the phone breaks, and it starts it again. The result of the run
+is in `validation/phase4-recording-timeshift/reconnect/`.

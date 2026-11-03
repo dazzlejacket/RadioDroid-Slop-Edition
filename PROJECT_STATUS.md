@@ -1168,4 +1168,18 @@ Report: [the recording and the time shift](validation/phase4-recording-timeshift
 Evidence: [the correction of the transport stream](validation/phase4-recording-timeshift/transport-stream-correction.txt),
 [the copy of the preferences](validation/phase4-recording-timeshift/preferences-encoding.txt),
 [the run of the xtream route](validation/phase4-recording-timeshift/xtream/phase4-xtream-report.txt),
-[the nine sessions](validation/phase4-recording-timeshift/sessions/the-comparison.txt).
+[the nine sessions](validation/phase4-recording-timeshift/sessions/the-comparison.txt),
+[the head of the time shift after a reconnect](validation/phase4-recording-timeshift/reconnect/phase4-reconnect-report.txt).
+
+**The buffer of the time shift survives a reconnect.** The report of the
+reliability phase calls the loss of the rewind after a reconnect a limit of
+that phase, and it is right: the ring buffer of the rewind belongs to the open
+connection. The buffer of the time shift belongs to the station. Measured on
+the phone: the player opens the stream again by itself ("The stream is opened
+again"), the buffer keeps the audio of before the reconnect (**01:20** before,
+**03:10** after), and the head of the saved part is the head of the stream
+(**ff fb 90 00**) — 3,800,538 bytes, **9,114 whole frames**, 238,079 ms, while
+only 20 seconds played after the reconnect. The time that the player needs to
+notice that the stream is gone was **56 seconds** in one run and **2 seconds**
+in another; the tunnel of adb can hold the socket open, so the number is an
+open question for the reliability phase and not a measurement of the app.
