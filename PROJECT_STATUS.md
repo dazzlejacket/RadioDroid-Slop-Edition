@@ -1347,14 +1347,14 @@ the wall clock rendered. The session was shared with the second pass of the
 check of the merge (the rate is a property of the build, the counters come
 from an app that two scripts drove). §1.11 of the report of the phase.
 
-**And the tree that the merge writes now is `56745b48`**, and its code of
-`app/` is the code that was measured on the phone (`git diff 56745b48 558fe66d
--- app/` is empty). The hash of the tree moves with the tips of the two
-branches — it was `4bda5589` before the documents of the afternoon — but the
-code of `app/` does not move with it, so the numbers on the phone belong to
-the code that the owner would ship. The tree `ca1be67e` of the morning is
-behind it by the
-repair of the mixed station (`0ac08143`, five files and 170 lines), so a
+**And the tree that the merge writes is not a fixed number, and the code of
+it is.** Its hash moves with every commit of either branch — during the
+afternoon `4bda5589`, then `56745b48`, then `18702f0c` — but the code of
+`app/` does not move with it: at every one of those steps `git diff <the tree>
+558fe66d -- app/` is empty, and `558fe66d` is the build of the merge that was
+measured on the phone. The numbers on the phone therefore belong to the code
+that the owner would ship. The tree `ca1be67e` of the morning is behind it by
+the repair of the mixed station (`0ac08143`, five files and 170 lines), so a
 measurement of it is the measurement of the tree of the morning.
 
 **The suite of the tests of the tree of the morning was run twice, by the two

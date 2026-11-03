@@ -1978,7 +1978,13 @@ stream was opened again at 05:39:57, at 05:40:24, at 05:40:52 and at 05:41:00,
 and at 05:41:24 the app wrote "The stream failed and the attempts are used up.
 Trying again later." The numbers of that phase are the rule fired 14 times,
 every time because the output ran dry, and the run ended with 316 underruns,
-0 errors and 0 stalls (§2.6 and §6.12 of its report). The ladder of the delays
+0 errors and 0 stalls (§2.6 and §6.12 of its report). **And that 316 is the
+counter of the app**: the last metric of the run is the one at 05:41:38, while
+the capture of the log goes on to 05:42:07 and holds **538** lines of "The
+audio output ran dry." — 222 of them after the metric was written. Both
+numbers are right for what they measure, and the phase of the reliability has
+written the difference into its own report (§2.5 and §8), so that the two
+reports cannot be read against each other. The ladder of the delays
 (1,000, 2,000, 4,000 and 8,000 ms) belongs to the controller of the attempts,
 and the two branches agree on that architecture: the rule counts and asks, the
 controller decides and owns the budget (`ReconnectController` in this branch,
@@ -2399,14 +2405,20 @@ the morning (`8a978193`). The code of the two trees of the morning is the same
 (`git diff 8a978193 ca1be67e -- app/` is empty), so the two runs are two runs
 of one thing, made in two trees that carry the same program. The tree with the
 repair of the buffer of the time shift (`bcddb02a`) has **1401 tests in 168
-suites**, and the tree that the merge writes today (`56745b48`) has the same
-code as `bcddb02a` and as the build that was measured on the phone
-(`558fe66d`): `git diff 56745b48 558fe66d -- app/` is empty. **The hash of the
-tree moves with the tips of the two branches** — it was `4bda5589` before the
-documents of the afternoon — **but the code of `app/` does not move with it**,
-so the numbers that were measured on the phone belong to the code that the
-owner would ship. The conflict is still the one file of the tracker of the
-product.
+suites**, and the tree with the repair of the buffer of the time shift
+(`bcddb02a`) carries the same code as the build that was measured on the phone
+(`558fe66d`).
+
+**The tree that the merge writes is not a fixed number, and the code of it is.**
+`git merge-tree --write-tree feature/phase5-playback-reliability
+feature/metadata-pipeline-audit` writes the tree of the two tips, and its hash
+moves with every commit of either branch, because the tracker of the product
+is a part of the tree — during the afternoon it was `4bda5589`, then
+`56745b48`, then `18702f0c`. **The code of `app/` does not move with it**: at
+every one of those steps `git diff <the tree> 558fe66d -- app/` is **empty**,
+and `558fe66d` is the build of the merge that was measured on the phone (the
+storm of 12:51 with 99 events, the two stations of 12:32 to 12:41). The
+conflict is the one file of the tracker of the product, and nothing in `app/`.
 
 **The package on the phone.** The package was pulled out of the phone and
 hashed, so that the runs belong to the build and not to a name: 17,575,732
