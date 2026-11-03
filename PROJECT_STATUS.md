@@ -1580,6 +1580,22 @@ at all — `stopRecording()` is the first action of `playRemote()` and the
 source of the old stream is retired before the buffer is emptied. §4.24 of
 the report of the phase.
 
+**The second mark of the build of a run, and what a file without a mark can
+say.** The other phase counted the lines of the reader again and found the
+same number — **four**, not three — and the second mark came with it: the
+field `playback_loops` exists only in their branch as well, and **the two
+marks came at two different moments** — the field with `bcc5d7e3` of
+**02:29** of the 3rd of November, the four lines with `f649c77e` of **05:23**.
+So a file says more than "whose build": the field means a build of that
+branch after 02:29, the four lines a build of it after 05:23, and **neither**
+means **not** a build of that branch after 02:29 — the build of this phase,
+the base, or something older. The rows of the table of the build of a run
+that carry nothing (the runs of 03:26, of 06:22, of 09:56 and of 10:06) are
+named by the record of the installations, and the nine stations of §4.9 carry
+neither mark either: what they prove is the **code** — the stripper of the
+metadata of the ice — and not the name of a commit. §4.10.1 of the report of
+the phase.
+
 The state of the user was measured before and after: the database
 held (2309, 34, 2286) and the file of the preferences its ten keys, 40
 favourites, 1,000 stations of the directory and 14 of the history; **no

@@ -1487,6 +1487,47 @@ made by the build of this phase is proved the other way round: by the record
 of the installations of the phone, and by the stripper of the metadata of the
 ice (the bytes of the two stations that carry metadata blocks, §4.9).
 
+**The second mark, and what a file without a mark can say.** The other phase
+counted the lines of the reader and found that there are **four** of them, not
+three — the same number as the claim 29 of the results of this phase. The
+field `playback_loops` and the four lines came at **two different moments**,
+and each of them dates a build:
+
+| the mark | it came with | the time |
+|---|---|---|
+| the field `playback_loops` | `bcc5d7e3` ("the player notices a stream that it cannot play") | **02:29** of the 3rd of November |
+| the four lines of the reader | `f649c77e` ("write down the life of a reader of a stream") | **05:23** of the 3rd of November |
+
+(The file `PlaybackMetrics.java` is older — the commit of the 27th of October
+that added it — but the field came with the commit of 02:29, and the commit
+before it, `be54d7ec` of the 2nd of November, does not have it. The command is
+`git grep -c 'playback_loops' <rev> -- app/src/main/java`: one line for
+`f649c77e`, for `0051cee9` and for the tree of the merge `558fe66d`, and
+nothing for `97f1d263` and for the base `0209ef73`.)
+
+So a file of a run says more than "whose build":
+
+* it carries the field → a build of the branch of the reliability phase
+  **after 02:29 of the 3rd of November**,
+* it carries the four lines → such a build **after 05:23**,
+* it carries **neither** → **not** a build of that branch after 02:29: it was
+  the build of this phase, the base, or something older still.
+
+**The rows of the table above that carry nothing are therefore runs of this
+phase or of the base, and the record of the installations names them.** The
+runs of 03:26, of 06:22, of 09:56 and of 10:06 all come after 02:29 and
+carry neither mark, so they were not made by the branch of the reliability
+phase. **And one row of §4.10.1 has no file at all**: the half with the
+broken stream that was measured at 03:11 (655 events) was never written into
+a file of this phase, so no mark can name its build — the number stands as a
+number of that window.
+
+**The nine stations of §4.9 are in the same case.** Their files carry neither
+mark, so they were not made by a build of the branch of the reliability phase
+after 02:29; what they prove is the **code** — the stripper of the metadata of
+the ice is on the phone, and it shows itself in the bytes of the two stations
+that carry metadata blocks — and not the name of a commit.
+
 | the station "Xtream Radio 1", four minutes | the stream with the eight bytes lost | the stream in order |
 |---|---|---|
 | The rebuffering | **655** events | **1** event |
