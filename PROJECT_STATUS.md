@@ -1262,7 +1262,12 @@ gave 663–677 events in four runs and the **base** of the two branches gave
 **654**. The gap between the two families of builds is between **6** and **10**
 times — six to seven on the two pure runs of four minutes and ten on the rate
 of the broken part of the mixed run of 06:13 — and the numbers never touch
-each other. The bytes of the broken stream
+each other. **The counter of the gap is the rebuffering event, and the underruns
+of the audio tell another story**: **1,042** with the build of this phase against
+**1,216**, **1,237**, **1,264** and **1,292** with the build of the phase of the
+recording — a fifth more and not six to ten times. The rule of the loop does not
+make the broken stream whole; it makes the waits rarer and the wall clock
+fuller (50 % against 43 %). The bytes of the broken stream
 are the same to the byte as the bytes of the good stream: it corrupts them, it
 does not lose them. The player is not the cause of it; the way the bytes come
 in is the same in the two builds, and the difference is in the policy of the
