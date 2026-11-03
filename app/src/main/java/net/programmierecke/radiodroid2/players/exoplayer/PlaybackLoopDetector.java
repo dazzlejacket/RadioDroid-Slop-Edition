@@ -27,7 +27,9 @@ import java.util.Deque;
  * in a loop.</p>
  *
  * <p>The class is pure Java without any Android dependency, so the behaviour
- * can be checked in a unit test.</p>
+ * can be checked in a unit test. The changes of the state come from the
+ * thread of the player and the question comes from the thread of the watch
+ * of the playback, so the methods are synchronized.</p>
  */
 public final class PlaybackLoopDetector {
 
@@ -65,7 +67,7 @@ public final class PlaybackLoopDetector {
     }
 
     /** A new stream is starting, so everything before it is forgotten. */
-    public void onStreamStarted(long nowMillis) {
+    public synchronized void onStreamStarted(long nowMillis) {
         changes.clear();
         startedAtMillis = nowMillis;
     }
@@ -76,9 +78,15 @@ public final class PlaybackLoopDetector {
      * @param nowMillis the time of the change.
      * @param ready whether the player is ready to play.
      */
-    public void onStateChanged(long nowMillis, boolean ready) {
+    public synchronized void onStateChanged(long nowMillis, boolean ready) {
         if (startedAtMillis < 0) {
             startedAtMillis = nowMillis;
+        }
+        // The changes that fell out of the window are of no use any more.
+        // Without this the list would grow for the whole time of the stream.
+        long windowStart = nowMillis - windowMillis;
+        while (!changes.isEmpty() && changes.peekFirst()[0] < windowStart) {
+            changes.removeFirst();
         }
         changes.add(new long[]{nowMillis, ready ? 1L : 0L});
     }
@@ -91,7 +99,7 @@ public final class PlaybackLoopDetector {
      * @return true when the stream cannot be played and has to be opened
      *         again.
      */
-    public boolean isLooping(long nowMillis) {
+    public synchronized boolean isLooping(long nowMillis) {
         if (startedAtMillis < 0 || changes.isEmpty()) {
             return false;
         }
@@ -106,5 +114,14 @@ public final class PlaybackLoopDetector {
         }
 
         return bufferings >= minBufferings;
+    }
+
+    /**
+     * The number of the changes that are still in the window.
+     *
+     * @return the number of the changes.
+     */
+    int getChangeCount() {
+        return changes.size();
     }
 }

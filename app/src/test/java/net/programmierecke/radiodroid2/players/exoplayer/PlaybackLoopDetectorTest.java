@@ -135,4 +135,21 @@ class PlaybackLoopDetectorTest {
         PlaybackLoopDetector detector = newDetector();
         assertFalse(detector.isLooping(60_000));
     }
+
+    /**
+     * The changes that fell out of the window are forgotten, so that the list
+     * does not grow for the whole time of the stream.
+     */
+    @Test
+    void theChangesThatFellOutOfTheWindowAreForgotten() {
+        PlaybackLoopDetector detector = newDetector();
+        detector.onStreamStarted(0);
+
+        for (long now = 1_000; now <= 120_000; now += 1_000) {
+            detector.onStateChanged(now, false);
+        }
+
+        assertTrue(detector.getChangeCount() <= 11,
+                "the list grew: " + detector.getChangeCount());
+    }
 }
