@@ -1278,6 +1278,18 @@ in is the same in the two builds, and the difference is in the policy of the
 player — the rule of the loop with the budget of the reconnects, the closing
 of the stream that is left, the gate of the request, the type of the content
 and the repair of the focus of the audio.
+**And the attribution is closed: what bounds the storm is the recovery, and not
+the closing of the stream that is left.** The base of the two branches has
+neither the closing of the socket of the abandoned connection nor the rule of the
+loop, and it is in the family of the storm — **654** events, **43 %** of the wall
+clock rendered and **0** reconnects, measured by the session of the recording at
+09:32 of the 3rd of November (`validation/phase4-recording/base-build-check-2026-11-03/`).
+Between the two commits of this branch there is a window — the tip of the branch
+was `510e4e82`, with the closing and without the rule — and the run of the night
+before (2nd of November, 02:11) was made in that window and shows the symptom at
+its worst: **1463** returns to the buffering state in the first minute and **9.2 to
+9.6** a second afterwards. The rule of the loop is what asks for the recovery.
+§8.11 of the report.
 
 **The storm is the behaviour of the base, and the repair of it arrives with the
 merge.** The phase of the recording put the base of the two branches
