@@ -1,0 +1,176 @@
+11:15:52  the check of the merged build begins
+11:15:52  the package: RadioDroid-free-debug-DEV-0.86.912-morckx-f22712e3.apk
+11:15:52  the size of the package: 17575732
+11:15:52  the sha256 of the package: C6EB8570890F950AF15957D4BFAA21F8DC48EFBE500E6D813E7F79E2DA6CD826
+11:15:52  the good server runs, pid 71172
+11:15:52  the app is stopped
+11:15:55  the merged build goes on the phone
+11:15:56  Success
+11:15:59  the package of the phone: package:/data/app/~~nuiu-SAXcnnvpLRjX-Gujw==/net.programmierecke.radiodroid2-5AGxwHmOUESVyf6R3jWoRQ==/base.apk
+11:15:59  the pull: /data/app/~~nuiu-SAXcnnvpLRjX-Gujw==/net.programmierecke.radiodroid2-5AGxwHmOUESVyf6R3jWoRQ==/base.apk: 1 file pulled, 0 skipped. 35.6 MB/s (17575732 bytes in 0.471s)
+11:15:59  the size of the package of the phone: 17575732
+11:15:59  the sha256 of the package of the phone: C6EB8570890F950AF15957D4BFAA21F8DC48EFBE500E6D813E7F79E2DA6CD826
+11:15:59  the installation: lastUpdateTime=2026-11-03 11:15:54
+11:16:00  the tunnel is now: UsbFfs tcp:8099 tcp:8099
+11:16:02  the phone is awake: mWakefulness=Awake
+11:16:02  the check of the features of the phase begins
+11:22:55  === the recording and the time shift of RadioDroid ===
+11:22:55  the device is moto g power 5G - 2024
+11:22:55  the system is Android 15
+11:22:55  === the server of the checks ===
+11:22:55      the device reaches the server through the port 8099
+11:22:55      the server answers with the interval of the metadata: 16000
+11:22:55      the first bytes of the stream: ff fb 90 00 00 00 00 00 00 00 00 00 00 00 00 00
+11:22:55    [ok] the server serves the stream with the metadata of an icy stream
+11:22:55  === the list of the favourites of the user ===
+11:22:55      the list holds 40 stations before the check
+11:22:55  === the recordings of the device ===
+11:22:55      the folder of the recordings holds 0 files now
+11:22:55  === a station with the metadata of an icy stream ===
+11:22:55      the station is already in the app, so it is not added again
+11:22:55    [ok] the station is in the app
+11:22:55  === a recording of the station ===
+11:22:55    [ok] the station plays
+11:22:55      picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\merged-build-check-2026-11-03\features\03_player.png
+11:22:55      the indicator says: None, None
+11:22:55    [FAIL] the indicator shows the time of the recording - the time is empty
+11:22:55    [FAIL] the indicator shows the size of the recording - the size is empty
+11:22:55      picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\merged-build-check-2026-11-03\features\04_recording_running.png
+11:22:55      the device holds 1 recordings: Phase_4_Icy_-_Rad_2026-11-03_11-16.mp3
+11:22:55    [ok] the recording was saved
+11:22:55    [ok] the recording could be pulled off the device
+11:22:55      Phase_4_Icy_-_Rad_2026-11-03_11-16.mp3: 1334400 bytes, 3200 frames, 83591 ms, the audio breaks at 1334400
+11:22:55    [ok] the recording is a file of mpeg audio
+11:22:55    [ok] the recording holds whole frames of audio - the audio breaks at 1334400 of 1334400 bytes
+11:22:55    [ok] the recording holds more than five seconds - 83591 ms
+11:22:55    [ok] the recording holds no metadata of the stream
+11:22:55    [ok] the name of the recording carries the extension of the audio - Phase_4_Icy_-_Rad_2026-11-03_11-16.mp3
+11:22:55  === a part of the stream out of the buffer of the time shift ===
+11:22:55      the stream plays for 75 seconds, so that the buffer holds a minute
+11:22:56      picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\merged-build-check-2026-11-03\features\05_recordings_page.png
+11:22:56      the buffer says: 03:20 in the buffer
+11:22:56    [ok] the page shows how much the buffer holds - the text is empty
+11:22:56    [ok] the buffer holds the stream that ran - the buffer is empty
+11:22:56    [ok] the action to save a part of the stream is there
+11:22:56      picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\merged-build-check-2026-11-03\features\06_save_menu.png
+11:22:56      the menu offers: Save everything in the buffer (03:31)
+11:22:56    [ok] the menu offers the lengths the buffer holds
+11:22:56      picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\merged-build-check-2026-11-03\features\07_clip_saved.png
+11:22:56      the device holds 2 recordings now
+11:22:56    [ok] the part of the stream was saved
+11:22:56      the new files are: Phase_4_Icy - 2026-11-03 - 11-20 - 3_31.mp3
+11:22:56    [ok] the part of the stream could be pulled off the device
+11:22:56      Phase_4_Icy - 2026-11-03 - 11-20 - 3_31.mp3: 5052789 bytes, 12117 frames, 316525 ms, the audio breaks at 5052789
+11:22:56    [ok] the part of the stream is a file of mpeg audio
+11:22:56    [ok] the part of the stream holds whole frames of audio - the audio breaks at 5052789 of 5052789 bytes
+11:22:56    [ok] the part of the stream holds more than thirty seconds - 316525 ms
+11:22:56  === a recording and the next station ===
+11:22:56    [FAIL] the recording starts
+11:22:56  === a recording that the death of the app cuts short ===
+11:22:56      the device holds 2 recordings and 0 files of a recording that runs
+11:22:56    [FAIL] the recording that runs has a file
+11:22:56  === a recording while the screen is off ===
+11:22:56    [ok] the station plays
+11:22:56      the indicator says None, the file of the recording holds 800640 bytes
+11:22:56      the device says: mWakefulness=Dozing
+11:22:56    [ok] the screen of the phone is off - mWakefulness=Dozing
+11:22:56      the file of the recording holds 1387776 bytes after the screen was off
+11:22:56    [ok] the recording ran while the screen was off - the size of the file did not grow
+11:22:56      the indicator cannot be read while the phone shows its lock screen, the size of the file is the proof
+11:22:56      picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\merged-build-check-2026-11-03\features\08_after_screen_off.png
+11:22:56  === the list of the favourites of the user ===
+11:22:56      the list holds 40 stations after the check
+11:22:56    [ok] the check did not change the list of the favourites of the user
+11:22:56  === the result ===
+11:22:56  these checks failed:
+11:22:56    - the indicator shows the time of the recording
+11:22:56    - the indicator shows the size of the recording
+11:22:56    - the recording starts
+11:22:56    - the recording that runs has a file
+11:22:56      report: C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\merged-build-check-2026-11-03\features\phase4-report.txt
+11:22:56  the check of the features of the phase is over
+11:22:56  the check of the saving of a part of the stream begins
+11:28:05  === the saving of a part of the stream ===
+11:28:05  --- the attempt 1 ---
+11:28:05      the app of the phone was started again, the check waits
+11:28:05    [ok] the station plays
+11:28:05      the full player did not open, the check tries again
+11:28:05  --- the attempt 2 ---
+11:28:05      the app of the phone was started again, the check waits
+11:28:05    [ok] the station plays
+11:28:05      the stream plays for 80 seconds, so that the buffer holds minutes
+11:28:05      the buffer says: 02:20 in the buffer
+11:28:05      picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\merged-build-check-2026-11-03\clip\05_recordings_page.png
+11:28:05    [ok] the page shows how much the buffer holds
+11:28:05    [ok] the action to save a part of the stream is there
+11:28:05      picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\merged-build-check-2026-11-03\clip\06_save_menu.png
+11:28:05      the menu offers: Save everything in the buffer (02:32)
+11:28:05    [ok] the menu offers the whole buffer
+11:28:05      picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\merged-build-check-2026-11-03\clip\07_clip_saved.png
+11:28:05      the device holds 4 recordings now
+11:28:05      the new files are: Phase_4_Icy - 2026-11-03 - 11-27 - 2_32.mp3
+11:28:05    [ok] the part of the stream was saved
+11:28:05    [ok] the part of the stream could be pulled off the device
+11:28:05      Phase_4_Icy - 2026-11-03 - 11-27 - 2_32.mp3: 4011957 bytes, 9621 frames, 251324 ms, the audio breaks at 4011957
+11:28:05    [ok] the part of the stream is a file of mpeg audio
+11:28:05    [ok] the part of the stream holds whole frames of audio - the audio breaks at 4011957 of 4011957 bytes
+11:28:05    [ok] the part of the stream holds more than thirty seconds - 251324 ms
+11:28:05    [ok] the part of the stream holds no metadata of the stream
+11:28:05  === the lines of the log of the app ===
+11:28:05      2026-11-03 11:25:12.113 I/RadioPlayer: The state of the player is 'PrePlaying'.
+11:28:05      2026-11-03 11:25:12.116 I/ExoPlayerWrapper: The stream is opened. url=http://<redacted>:8099/<redacted> hls=false newPlayer=true rewindBuffer=true retryTimeout=10s retryDelay=1000ms
+11:28:05      2026-11-03 11:25:12.123 I/NetworkMonitor: Network available.
+11:28:05      2026-11-03 11:25:12.406 I/PLAY: DIAG what=metadata album=Phase 4 Icy artist= confidence=low event=- freshness=verified mapping=unmapped proof=none raw_artist= raw_title=Rad rule=unsplit source=stream title=Rad
+11:28:05      2026-11-03 11:25:12.428 I/PLAY: The stream named a song. corroborated=0 title=Rad
+11:28:05      2026-11-03 11:25:14.249 I/ExoPlayerWrapper: Buffering ended after 2134 ms. playWhenReady=true
+11:28:05      2026-11-03 11:25:14.252 I/RadioPlayer: The state of the player is 'Playing'.
+11:28:05      2026-11-03 11:25:14.285 I/PLAY: MEDIASESSION title=Rad artist=null album=Phase 4 Icy displayTitle=Rad subtitle=null
+11:28:05      2026-11-03 11:25:15.773 I/PLAY: DIAG what=metadata album=Phase 4 Icy artist= confidence=low event=- freshness=verified mapping=unmapped proof=none raw_artist= raw_title=Rad rule=unsplit source=stream title=Rad
+11:28:05      2026-11-03 11:26:16.154 I/ExoPlayerWrapper: DIAG what=playback_metrics audio_underruns=0 buffering_events=1 buffering_longest_ms=2137 buffering_total_ms=2137 bytes=1681344 decoder_errors=0 duration_ms=64153 errors=0 extractor_errors=0 first_audio_ms=2365 longest_position_jump_ms=0 longest_stall_ms=0 playback_loops=0 playing_state_ms=61900 position_jumps=0 position_ms=61804 reconnect_successes=0 reconnects=0 recovery_ms=-1 rendered_progress_ms=59970 stalls=0 timestamp_discontinuities=0 transport_errors=0 unexpected_stops=0
+11:28:05      2026-11-03 11:26:16.155 I/ExoPlayerWrapper: The playback numbers (running) are in the log.
+11:28:05      2026-11-03 11:27:16.181 I/ExoPlayerWrapper: DIAG what=playback_metrics audio_underruns=0 buffering_events=1 buffering_longest_ms=2137 buffering_total_ms=2137 bytes=3255936 decoder_errors=0 duration_ms=124181 errors=0 extractor_errors=0 first_audio_ms=2365 longest_position_jump_ms=0 longest_stall_ms=0 playback_loops=0 playing_state_ms=121928 position_jumps=0 position_ms=121836 reconnect_successes=0 reconnects=0 recovery_ms=-1 rendered_progress_ms=119948 stalls=0 timestamp_discontinuities=0 transport_errors=0 unexpected_stops=0
+11:28:05      2026-11-03 11:27:16.182 I/ExoPlayerWrapper: The playback numbers (running) are in the log.
+11:28:05      2026-11-03 11:27:51.445 I/Timeshift: The part of the buffer: part-1.bin at the byte 177777, 195855 bytes belong to the clip, the file holds 373632 bytes
+11:28:05      2026-11-03 11:27:51.447 I/Timeshift: The part of the buffer: part-2.bin at the byte 0, 400320 bytes belong to the clip, the file holds 400320 bytes
+11:28:05      2026-11-03 11:27:51.448 I/Timeshift: The part of the buffer: part-3.bin at the byte 0, 400320 bytes belong to the clip, the file holds 400320 bytes
+11:28:05      2026-11-03 11:27:51.448 I/Timeshift: The part of the buffer: part-4.bin at the byte 0, 400320 bytes belong to the clip, the file holds 400320 bytes
+11:28:05      2026-11-03 11:27:51.449 I/Timeshift: The part of the buffer: part-5.bin at the byte 0, 400320 bytes belong to the clip, the file holds 400320 bytes
+11:28:05      2026-11-03 11:27:51.449 I/Timeshift: The part of the buffer: part-6.bin at the byte 0, 400320 bytes belong to the clip, the file holds 400320 bytes
+11:28:05      2026-11-03 11:27:51.449 I/Timeshift: The part of the buffer: part-7.bin at the byte 0, 400320 bytes belong to the clip, the file holds 400320 bytes
+11:28:05      2026-11-03 11:27:51.450 I/Timeshift: The part of the buffer: part-8.bin at the byte 0, 400320 bytes belong to the clip, the file holds 400320 bytes
+11:28:05      2026-11-03 11:27:51.450 I/Timeshift: The part of the buffer: part-9.bin at the byte 0, 400320 bytes belong to the clip, the file holds 400320 bytes
+11:28:05      2026-11-03 11:27:51.451 I/Timeshift: The part of the buffer: part-10.bin at the byte 0, 400320 bytes belong to the clip, the file holds 400320 bytes
+11:28:05      2026-11-03 11:27:51.451 I/Timeshift: The part of the buffer: part-11.bin at the byte 0, 213504 bytes belong to the clip, the file holds 213504 bytes
+11:28:05      2026-11-03 11:27:51.548 I/Timeshift: A part of the stream was saved: Phase_4_Icy - 2026-11-03 - 11-27 - 2:32.mp3, 4011957 bytes, 32095 kbit/s
+11:28:05      report: C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\merged-build-check-2026-11-03\clip\phase4-clip-report.txt
+11:28:05  the check of the saving of a part of the stream is over
+11:28:05  the check of the head of the time shift after a reconnect begins
+11:34:50  === the head of the time shift after a reconnect ===
+11:34:50      the package was installed at: lastUpdateTime=2026-11-03 11:15:54
+11:34:50    [ok] the screen of the phone is awake
+11:34:50    [ok] the build on the phone is the build of this phase
+11:34:50    [ok] the station plays
+11:34:50      the stream plays for 45 seconds, so that the buffer holds audio
+11:34:50      the buffer says: Nothing in the buffer yet
+11:34:50    [FAIL] the buffer of the time shift holds the stream - -1 seconds
+11:34:50      picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\merged-build-check-2026-11-03\reconnect\01_buffer_before_the_reconnect.png
+11:34:50      the server of the checks is stopped, so that the connection breaks
+11:34:50    [ok] the server of the checks is stopped
+11:34:50    [FAIL] the player noticed that the stream was gone
+11:34:50      the server of the checks is started again
+11:34:50    [ok] the server of the checks is started again
+11:34:50    [FAIL] the player opened the stream again by itself
+11:34:50  === the lines of the log of the app ===
+11:34:50  the check of the head of the time shift after a reconnect is over
+11:34:50  the copy of the broken server goes up on 8101
+11:34:54  the copy of the broken server runs, pid 68120
+11:34:54  the tunnel is now: UsbFfs tcp:8099 tcp:8101
+11:34:54  the session of the merged build begins
+11:35:24  === the session of 'Xtream Radio 1' (4.0 minutes) ===
+11:35:24  could not open the search
+11:35:24  the session of the merged build is over
+11:35:25  the copy of the broken server is stopped
+11:35:27  the app is stopped and the build of the reliability phase (0051cee9) goes back on the phone
+11:35:30  Success
+11:35:32  the tunnel is now: UsbFfs tcp:8099 tcp:8099
+11:35:32  the check is over

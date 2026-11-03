@@ -1,0 +1,182 @@
+[
+  {
+    "n": 1,
+    "seconds": 4.63,
+    "items": 53,
+    "has_button_record": false,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": ""
+  },
+  {
+    "n": 2,
+    "seconds": 4.7,
+    "items": 53,
+    "has_button_record": false,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": ""
+  },
+  {
+    "n": 3,
+    "seconds": 4.66,
+    "items": 53,
+    "has_button_record": false,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": ""
+  },
+  {
+    "n": 4,
+    "seconds": 4.6,
+    "items": 53,
+    "has_button_record": false,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": ""
+  },
+  {
+    "n": 5,
+    "seconds": 4.67,
+    "items": 53,
+    "has_button_record": false,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": ""
+  },
+  {
+    "n": 6,
+    "seconds": 4.83,
+    "items": 53,
+    "has_button_record": false,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": ""
+  },
+  {
+    "n": 7,
+    "seconds": 4.82,
+    "items": 53,
+    "has_button_record": false,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": ""
+  },
+  {
+    "n": 8,
+    "seconds": 4.98,
+    "items": 53,
+    "has_button_record": false,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": ""
+  },
+  {
+    "n": 9,
+    "seconds": 5.05,
+    "items": 53,
+    "has_button_record": false,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": ""
+  },
+  {
+    "n": 10,
+    "seconds": 4.8,
+    "items": 53,
+    "has_button_record": false,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": ""
+  },
+  {
+    "n": 11,
+    "seconds": 5.06,
+    "items": 53,
+    "has_button_record": false,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": ""
+  },
+  {
+    "n": 12,
+    "seconds": 4.91,
+    "items": 53,
+    "has_button_record": false,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": ""
+  },
+  {
+    "n": 13,
+    "seconds": 4.9,
+    "items": 53,
+    "has_button_record": false,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": ""
+  },
+  {
+    "n": 14,
+    "seconds": 5.29,
+    "items": 53,
+    "has_button_record": false,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": ""
+  },
+  {
+    "n": 15,
+    "seconds": 5.1,
+    "items": 53,
+    "has_button_record": false,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": ""
+  },
+  {
+    "n": 16,
+    "seconds": 5.18,
+    "items": 53,
+    "has_button_record": false,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": ""
+  },
+  {
+    "n": 17,
+    "seconds": 4.86,
+    "items": 53,
+    "has_button_record": false,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": ""
+  },
+  {
+    "n": 18,
+    "seconds": 5.02,
+    "items": 53,
+    "has_button_record": false,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": ""
+  },
+  {
+    "n": 19,
+    "seconds": 4.95,
+    "items": 53,
+    "has_button_record": false,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": ""
+  },
+  {
+    "n": 20,
+    "seconds": 4.77,
+    "items": 53,
+    "has_button_record": false,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": ""
+  }
+]

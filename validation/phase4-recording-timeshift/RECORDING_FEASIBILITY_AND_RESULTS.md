@@ -584,6 +584,15 @@ neither into a recording nor into the buffer of the time shift.
 buffer of the time shift is emptied. Every recording belongs to one
 station, and every part of the buffer belongs to one station.
 
+The rule needed a second half, and the check of the build of the merge found
+it: the reader of the old stream lives in a thread of its own, and it was
+still there when the station changed. It went on giving the bytes of the old
+station to the listener, and the listener put them into the buffer that had
+just been emptied — so the buffer could carry two stations, and the clip that
+was saved out of it began with the old station and went on with the new one.
+The source of a stream that does not play any more is **retired** now, and
+the player retires it before the buffer is emptied (§4.19).
+
 ### 2.7 The buffer of the time shift
 
 `recording/TimeshiftSpool.java` is a rolling buffer of the audio on the
@@ -1920,9 +1929,12 @@ the reconnects. A change that takes the storm away belongs to the base code,
 not to one of the branches, and it is not the work of this phase: the rules
 of the fork say that the playback engine is not rewritten here.
 
-The merge itself is still the decision of the owner of the workspace, and a
-merged build still wants its own pass of the unit tests of both branches and a
-build of the committed tree.
+The merge itself is still the decision of the owner of the workspace. A
+merged build wants its own pass of the unit tests of both branches and a
+build of the committed tree: **that has been done, and it is in §4.19.** The
+build of the merge ran the unit tests of both branches (1397 tests, 0
+failures), the features of this phase on the phone, and it found a defect of
+the buffer of the time shift (§2.6).
 
 The evidence is in `merged-tree-check-2026-11-03/`.
 
@@ -2072,6 +2084,99 @@ broken copy holds no request of the phone, so the stream had not begun when
 the app was stopped, and the tunnel was left as the other phase had it.
 
 The evidence is in `prefs-one-writer-2026-11-03/`.
+
+---
+
+### 4.19 The build of the merge: the features of the phase on the phone
+
+The tree that the merge of the two branches produces had been measured only on
+the broken stream (§4.15). It had never run the unit tests of the two
+branches, and it had never run the features of this phase. It has now, and
+the numbers are its own.
+
+**The tree.** `git merge-tree --write-tree feature/metadata-pipeline-audit
+feature/phase5-playback-reliability` writes the tree `8a978193`. It has
+**exactly one conflict**: `PROJECT_STATUS.md`, where both branches added their
+own section. The five files of the code merge without a conflict:
+`RadioDroidApp.java`, `StationSaveManager.java`, `ExoPlayerWrapper.java`,
+`IcyDataSource.java` and `RingBufferDataSource.java`. The conflict was
+resolved mechanically in a worktree that has no branch (the section of this
+phase, then the section of the reliability phase) — **no branch was moved, no
+merge was done, nothing was pushed**. The merge is the decision of the owner
+of the workspace.
+
+**The tests of both branches on the tree.**
+
+```
+1397 tests, 167 suites, 0 failures, 0 errors, 3 skipped
+the test files of the tree: 170 = 163 of this phase + 7 of the other phase
+lint: 0 errors, 919 warnings, 1 hint
+```
+
+**The package on the phone.** The package was pulled out of the phone and
+hashed, so that the runs belong to the build and not to a name: 17,575,732
+bytes, sha256 `c6eb8570...`, the same to the byte as the package of the
+build.
+
+**The features on the phone.**
+
+| the check | the result |
+|---|---|
+| the saving of a part of the stream | **every check passed** — the buffer held 02:20, the clip was 4,011,957 bytes with 9,621 whole frames and 251,324 ms of audio, and the log of the app carries `playback_loops`, the number of the other phase: both phases are in the build |
+| the features of the phase | 19 of 23 checks passed in the first pass, 13 of 23 in the second — every one of the failures was a **reading of the screen** |
+| the head of the time shift after a reconnect | the buffer held the stream, the player noticed that the stream was gone and opened it again by itself, **the buffer kept the audio of before the reconnect** (30 seconds before, 100 seconds after), and the part of the stream was saved and pulled off the device |
+| the storm of the broken stream | the session did not run: "could not open the search" (twice) |
+
+**The readings of the screen are slow on this phone.** Twenty readings in a
+row, with the full player open, took **15.63 seconds each**, and two of them
+complained `ERROR: could not get idle state.`; the same twenty readings in
+the state of the app that was just opened took **4.89 seconds each** and none
+complained. The windows of the checks are twenty seconds long, so one slow
+reading fills a window. The picture that the check took right after a failed
+reading shows the app with the row of the recording in front of it, with the
+time and the size in it: **the failures were the tool, not the app.**
+
+**And the check of the merge found a defect.** The clip that the second pass
+saved was **a mixture of two stations**: its first 32 bytes are a frame of
+mpeg audio of the station that played before, and from the byte 32 on it
+carries the transport stream of the station that plays now (the packets are
+188 bytes apart). The file was called ".mp3" because of its head, and it
+carries a transport stream. The inspector found one frame of 26 ms in
+1,698,988 bytes.
+
+The cause is in the code, and it is in **both** branches: `playRemote()`
+empties the buffer of the time shift when the station changes, but the reader
+of the old stream lives in a thread of its own and it was still there. It went
+on giving the bytes of the old station to the listener
+(`onDataSourceBytesRead`), and the listener put them into the buffer that had
+just been emptied. §2.6 promised the opposite: *every recording belongs to one
+station, and every part of the buffer belongs to one station.*
+
+**The fix** is the commit `0ac08143` of this branch: the source of a stream
+that does not play any more is **retired** — a retired source gives no bytes
+any more — and the player retires the source of the old station *before* the
+buffer is emptied, so that the order is right. The decision is in a plain
+class (`recording/StreamFeedGate.java`), so that it can be checked in a unit
+test: 1348 tests, 161 suites, 0 failures, 0 errors, 3 skipped, lint 0 errors.
+
+**The A/B of the repair on the phone.** The check plays the station with the
+transport stream, then the station with the mpeg audio — *without restarting
+the app*, because a restart throws the buffer away — and then saves the whole
+buffer as a clip. The same check, the same phone, the same stations:
+
+| the build | the clip | the frames of the audio |
+|---|---|---|
+| without the repair (97f1d263) | 4,017,619 bytes | **19 frames, 496 ms — the audio breaks after 7,923 bytes** |
+| with the repair (0ac08143) | 2,436,531 bytes | **5,843 frames, 152,633 ms — the audio breaks at 2,436,531 of 2,436,531 bytes** |
+
+The clip of the build without the repair begins with a frame of mpeg audio
+and goes on with the bytes of the other station, so the frames do not fit
+together. The clip of the build with the repair holds **one** station: whole
+frames from the first byte to the last one, and it is shorter, because the
+buffer was emptied when the station changed and holds the audio of the
+station that plays now only.
+
+The evidence is in `merged-build-check-2026-11-03/`.
 
 ---
 

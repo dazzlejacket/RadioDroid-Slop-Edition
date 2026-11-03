@@ -1,0 +1,182 @@
+[
+  {
+    "n": 1,
+    "seconds": 16.0,
+    "items": 49,
+    "has_button_record": true,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": ""
+  },
+  {
+    "n": 2,
+    "seconds": 13.6,
+    "items": 49,
+    "has_button_record": true,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": ""
+  },
+  {
+    "n": 3,
+    "seconds": 15.51,
+    "items": 49,
+    "has_button_record": true,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": ""
+  },
+  {
+    "n": 4,
+    "seconds": 21.58,
+    "items": 49,
+    "has_button_record": true,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": ""
+  },
+  {
+    "n": 5,
+    "seconds": 17.59,
+    "items": 49,
+    "has_button_record": true,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": ""
+  },
+  {
+    "n": 6,
+    "seconds": 14.57,
+    "items": 49,
+    "has_button_record": true,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": ""
+  },
+  {
+    "n": 7,
+    "seconds": 14.62,
+    "items": 49,
+    "has_button_record": true,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": ""
+  },
+  {
+    "n": 8,
+    "seconds": 14.53,
+    "items": 49,
+    "has_button_record": true,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": ""
+  },
+  {
+    "n": 9,
+    "seconds": 14.61,
+    "items": 49,
+    "has_button_record": true,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": ""
+  },
+  {
+    "n": 10,
+    "seconds": 14.49,
+    "items": 49,
+    "has_button_record": true,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": ""
+  },
+  {
+    "n": 11,
+    "seconds": 9.49,
+    "items": 49,
+    "has_button_record": true,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": ""
+  },
+  {
+    "n": 12,
+    "seconds": 19.66,
+    "items": 49,
+    "has_button_record": true,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": ""
+  },
+  {
+    "n": 13,
+    "seconds": 19.47,
+    "items": 49,
+    "has_button_record": true,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": "ERROR: could not get idle state."
+  },
+  {
+    "n": 14,
+    "seconds": 18.57,
+    "items": 49,
+    "has_button_record": true,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": ""
+  },
+  {
+    "n": 15,
+    "seconds": 14.61,
+    "items": 49,
+    "has_button_record": true,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": ""
+  },
+  {
+    "n": 16,
+    "seconds": 14.48,
+    "items": 49,
+    "has_button_record": true,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": ""
+  },
+  {
+    "n": 17,
+    "seconds": 14.55,
+    "items": 49,
+    "has_button_record": true,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": ""
+  },
+  {
+    "n": 18,
+    "seconds": 14.6,
+    "items": 49,
+    "has_button_record": true,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": ""
+  },
+  {
+    "n": 19,
+    "seconds": 15.43,
+    "items": 49,
+    "has_button_record": true,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": ""
+  },
+  {
+    "n": 20,
+    "seconds": 14.63,
+    "items": 49,
+    "has_button_record": true,
+    "has_recording_time": false,
+    "has_recording_size": false,
+    "dump_stderr": "ERROR: could not get idle state."
+  }
+]

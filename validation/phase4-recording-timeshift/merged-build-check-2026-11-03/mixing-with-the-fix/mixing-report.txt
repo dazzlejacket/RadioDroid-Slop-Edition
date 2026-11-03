@@ -1,0 +1,24 @@
+=== the buffer of the time shift after a change of the station ===
+    the station with the transport stream is played: Xtream Radio 1
+  [ok] the first station plays
+    the stream plays for 40 seconds
+    the station with the mpeg audio is played: Phase 4 Icy
+    the app is not restarted, so the reader of the old station is still there
+  [ok] the second station plays
+    the stream plays for 40 seconds
+    the buffer says: 01:20 in the buffer
+  [ok] the buffer of the time shift holds the stream
+    picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\merged-build-check-2026-11-03\mixing-with-the-fix\01_recordings_page.png
+  [ok] the action to save a part of the stream is there
+    picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\merged-build-check-2026-11-03\mixing-with-the-fix\02_save_menu.png
+    the menu offers: Save everything in the buffer (01:31)
+  [ok] the menu offers the whole buffer
+    picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\merged-build-check-2026-11-03\mixing-with-the-fix\03_clip_saved.png
+    the device holds 8 recordings now
+    the new files are: Phase_4_Icy - 2026-11-03 - 12-19 - 1_31.mp3
+  [ok] the part of the stream was saved
+  [ok] the part of the stream could be pulled off the device
+    Phase_4_Icy - 2026-11-03 - 12-19 - 1_31.mp3: 2436531 bytes, 5843 frames, 152633 ms, the audio breaks at 2436531
+  [ok] the clip carries one station only - it begins with a frame of audio
+  [ok] the clip carries one station only - it holds whole frames - the audio breaks at 2436531 of 2436531 bytes
+  [ok] the clip holds more than thirty seconds - 152633 ms

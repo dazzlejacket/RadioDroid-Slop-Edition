@@ -1018,7 +1018,7 @@ Evidence: [the results of the integration](../validation/integration/RESULTS.md)
 
 ## Phase 24 — The recording and the time shift (2026-11-01) ✅
 
-The recording existed. The phase found **sixteen** defects around it, and the
+The recording existed. The phase found **seventeen** defects around it, and the
 defects were fixed:
 
 1. The extension of the file was decided before the first byte of the stream
@@ -1078,10 +1078,32 @@ defects were fixed:
     the bytes met a closed stream, and the audio that had already been written
     was lost with it. The state of a recording that runs is in one place,
     `recording/RecordingState.java`.
+17. The **buffer of the time shift could carry two stations.** The buffer was
+    emptied when the station changed, but the reader of the old stream lives
+    in a thread of its own and it was still there: it went on giving the
+    bytes of the old station to the listener, and the listener put them into
+    the buffer that had just been emptied. A clip that was saved out of it
+    began with the old station and went on with the new one, and its name was
+    taken from the first one. The source of a stream that does not play any
+    more is **retired** now, and the player retires it before the buffer is
+    emptied (`recording/StreamFeedGate.java`). The defect was found by the
+    check of the build that the merge of the two branches produces.
 
 The reading of the head and the writing of the clip live in
 `recording/TimeshiftHead.java`, which has no Android dependency, so that
 both rules can be checked in a unit test.
+
+**The build that the merge of the two branches produces was measured on its
+own** (3rd of November). The tree that `git merge-tree --write-tree` writes
+has exactly one conflict (PROJECT_STATUS.md) and the five files of the code
+merge without one; the unit tests of **both** branches on that tree are 1397
+with 0 failures; the saving of a part of the stream and the head of the time
+shift after a reconnect work on it on the phone. That check found the
+seventeenth defect of the phase, and the repair is the commit `0ac08143`
+(the A/B of the repair on the phone: without it the clip of the buffer breaks
+after 7,923 of 4,017,619 bytes, with it the clip holds 5,843 whole frames
+and 152,633 ms). **The merge is still the decision of the owner of the
+workspace**; nothing was pushed and no branch was moved.
 
 The saving of a part of the stream offers only the lengths that the buffer
 really holds, and the clip begins at the beginning of a frame of the audio

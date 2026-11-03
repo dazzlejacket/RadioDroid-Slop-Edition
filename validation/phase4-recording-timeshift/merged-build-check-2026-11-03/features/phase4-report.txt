@@ -1,0 +1,73 @@
+=== the recording and the time shift of RadioDroid ===
+the device is moto g power 5G - 2024
+the system is Android 15
+=== the server of the checks ===
+    the device reaches the server through the port 8099
+    the server answers with the interval of the metadata: 16000
+    the first bytes of the stream: ff fb 90 00 00 00 00 00 00 00 00 00 00 00 00 00
+  [ok] the server serves the stream with the metadata of an icy stream
+=== the list of the favourites of the user ===
+    the list holds 40 stations before the check
+=== the recordings of the device ===
+    the folder of the recordings holds 0 files now
+=== a station with the metadata of an icy stream ===
+    the station is already in the app, so it is not added again
+  [ok] the station is in the app
+=== a recording of the station ===
+  [ok] the station plays
+    picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\merged-build-check-2026-11-03\features\03_player.png
+    the indicator says: None, None
+  [FAIL] the indicator shows the time of the recording - the time is empty
+  [FAIL] the indicator shows the size of the recording - the size is empty
+    picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\merged-build-check-2026-11-03\features\04_recording_running.png
+    the device holds 1 recordings: Phase_4_Icy_-_Rad_2026-11-03_11-16.mp3
+  [ok] the recording was saved
+  [ok] the recording could be pulled off the device
+    Phase_4_Icy_-_Rad_2026-11-03_11-16.mp3: 1334400 bytes, 3200 frames, 83591 ms, the audio breaks at 1334400
+  [ok] the recording is a file of mpeg audio
+  [ok] the recording holds whole frames of audio - the audio breaks at 1334400 of 1334400 bytes
+  [ok] the recording holds more than five seconds - 83591 ms
+  [ok] the recording holds no metadata of the stream
+  [ok] the name of the recording carries the extension of the audio - Phase_4_Icy_-_Rad_2026-11-03_11-16.mp3
+=== a part of the stream out of the buffer of the time shift ===
+    the stream plays for 75 seconds, so that the buffer holds a minute
+    picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\merged-build-check-2026-11-03\features\05_recordings_page.png
+    the buffer says: 03:20 in the buffer
+  [ok] the page shows how much the buffer holds - the text is empty
+  [ok] the buffer holds the stream that ran - the buffer is empty
+  [ok] the action to save a part of the stream is there
+    picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\merged-build-check-2026-11-03\features\06_save_menu.png
+    the menu offers: Save everything in the buffer (03:31)
+  [ok] the menu offers the lengths the buffer holds
+    picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\merged-build-check-2026-11-03\features\07_clip_saved.png
+    the device holds 2 recordings now
+  [ok] the part of the stream was saved
+    the new files are: Phase_4_Icy - 2026-11-03 - 11-20 - 3_31.mp3
+  [ok] the part of the stream could be pulled off the device
+    Phase_4_Icy - 2026-11-03 - 11-20 - 3_31.mp3: 5052789 bytes, 12117 frames, 316525 ms, the audio breaks at 5052789
+  [ok] the part of the stream is a file of mpeg audio
+  [ok] the part of the stream holds whole frames of audio - the audio breaks at 5052789 of 5052789 bytes
+  [ok] the part of the stream holds more than thirty seconds - 316525 ms
+=== a recording and the next station ===
+  [FAIL] the recording starts
+=== a recording that the death of the app cuts short ===
+    the device holds 2 recordings and 0 files of a recording that runs
+  [FAIL] the recording that runs has a file
+=== a recording while the screen is off ===
+  [ok] the station plays
+    the indicator says None, the file of the recording holds 800640 bytes
+    the device says: mWakefulness=Dozing
+  [ok] the screen of the phone is off - mWakefulness=Dozing
+    the file of the recording holds 1387776 bytes after the screen was off
+  [ok] the recording ran while the screen was off - the size of the file did not grow
+    the indicator cannot be read while the phone shows its lock screen, the size of the file is the proof
+    picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\merged-build-check-2026-11-03\features\08_after_screen_off.png
+=== the list of the favourites of the user ===
+    the list holds 40 stations after the check
+  [ok] the check did not change the list of the favourites of the user
+=== the result ===
+these checks failed:
+  - the indicator shows the time of the recording
+  - the indicator shows the size of the recording
+  - the recording starts
+  - the recording that runs has a file

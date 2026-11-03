@@ -1,0 +1,158 @@
+The merged build of the two phases on the phone - 2026-11-03
+============================================================
+
+What this folder holds
+----------------------
+
+The evidence of the build that the merge of the two branches produces: the
+tests of both branches on the merged tree, the features of the phase on the
+phone, the storm of the broken stream, and the defect that the check of the
+merge found - the buffer of the time shift could carry two stations.
+
+The tree
+--------
+
+    git -C radiodroid-modern merge-tree --write-tree \
+        feature/metadata-pipeline-audit feature/phase5-playback-reliability
+
+The tree that the merge writes is 8a978193. It has exactly one conflict:
+PROJECT_STATUS.md, where both branches added their own section. The conflict
+was resolved mechanically (the section of the recording phase, then the
+section of the reliability phase) in the commit f22712e3 of a worktree that
+has no branch. **No branch was moved, no merge was done, nothing was
+pushed.** The merge is the decision of the owner of the workspace.
+
+The five files of the code merge without a conflict:
+RadioDroidApp.java, StationSaveManager.java, ExoPlayerWrapper.java,
+IcyDataSource.java and RingBufferDataSource.java.
+
+The build
+---------
+
+    $env:JAVA_HOME = 'C:\Users\grego\.pipecast-tools\jdk\jdk-17.0.20.1+1'
+    $env:ANDROID_HOME = 'C:\Users\grego\.pipecast-tools\android-sdk'
+    & 'merged-check-worktree\gradlew.bat' -p 'merged-check-worktree' `
+        ':app:testFreeDebugUnitTest' ':app:lintFreeDebug' `
+        ':app:assembleFreeDebug' ':app:assemblePlayDebug' '--console=plain'
+
+    the unit tests of BOTH branches on the merged tree:
+        1397 tests, 167 suites, 0 failures, 0 errors, 3 skipped
+    the test files of the merged tree: 170 = 163 of the recording phase
+        + 7 that only the reliability phase has
+    lint: 0 errors, 919 warnings, 1 hint
+    RadioDroid-free-debug-DEV-0.86.912-morckx-f22712e3.apk
+        17575732 bytes, sha256 c6eb8570890f950af15957d4bfaa21f8dc48efbe500e6d813e7f79e2da6cd826
+    RadioDroid-play-debug-DEV-0.86.912-morckx-f22712e3.apk
+        18978478 bytes, sha256 6e98ad82d5c5e75e05ac285b775edda662077679f56fafefcea3a2091e2a96d1
+
+The package of the phone was pulled out and hashed, so that the runs belong
+to the build and not to a name:
+
+    the size of the package of the phone: 17575732
+    the sha256 of the package of the phone: c6eb8570...
+    the installation: lastUpdateTime=2026-11-03 11:15:54
+
+The first pass on the phone
+---------------------------
+
+    powershell -NoProfile -ExecutionPolicy Bypass -File `
+        validation\phase4-recording\merged-build-check-2026-11-03\run-merged-build-check.ps1
+
+  - the check of the saving of a part of the stream: **every check passed**.
+    The buffer held 02:20, the clip was 4011957 bytes with 9621 whole frames
+    and 251324 ms of audio, and the log of the app carries playback_loops -
+    the number of the reliability phase - so both phases are in the build.
+  - the check of the features of the phase: 19 of 23 checks passed. The four
+    that failed were readings of the screen: the indicator of the recording
+    (twice), the record button (the tap never happened) and the file of the
+    recording that runs (the consequence of the tap that never happened).
+  - the check of the head of the time shift after a reconnect: four checks
+    failed, and the picture of the phone shows an app that was not playing
+    and a buffer that was empty.
+  - the session of the storm did not run: "could not open the search".
+
+The second pass on the phone
+----------------------------
+
+    powershell -NoProfile -ExecutionPolicy Bypass -File `
+        validation\phase4-recording\merged-build-check-2026-11-03\run-merged-build-check-2.ps1
+
+  - the check of the features of the phase: 13 of 23 checks passed. The
+    check could not even change the station: the recording that ran was the
+    recording of "SiriusXM Hits 1" and not the recording of "Phase 4 Icy",
+    and the inspector of the check only knows mpeg audio, so five more checks
+    failed on the container of that file. The buffer said "04:00 in the
+    buffer", the recording grew from 773952 to 1387776 bytes while the screen
+    was off, and the list of the favourites of the user held 40 stations
+    before and after the check.
+  - the check of the head of the time shift after a reconnect: the buffer
+    held the stream (30 seconds), the player noticed that the stream was
+    gone (12 seconds), the player opened the stream again by itself, **the
+    buffer of the time shift kept the audio of before the reconnect** (30
+    seconds before, 100 seconds after), and the part of the stream was saved
+    and pulled off the device.
+  - the session of the storm did not run again: "could not open the search".
+
+The reading of the screen, on its own
+-------------------------------------
+
+    python validation\phase4-recording\merged-build-check-2026-11-03\dump-reliability.py <folder> 20
+
+  the build of the recording phase (97f1d263), the full player open:
+      20 readings, 0 empty, the mean time 15.63 s,
+      2 of them complained "ERROR: could not get idle state."
+  the merged build (f22712e3), the app freshly opened:
+      20 readings, 0 empty, the mean time 4.89 s,
+      0 of them complained
+
+  A reading of the screen on this phone takes seconds, and in the state of
+  the full player with a recording that runs it takes fifteen. The windows of
+  the checks are twenty seconds long, so one slow reading fills a window.
+  That is why the readings of the screen failed: the tool, not the app.
+
+The defect that the check of the merge found
+--------------------------------------------
+
+The clip that the second pass saved was **a mixture of two stations**:
+
+    Xtream_Radio_1 - 2026-11-03 - 11-49 - 1_51.mp3: 1698988 bytes, 1 frames,
+        26 ms, the audio breaks at 417
+
+The bytes of the file say what it is:
+
+    at      0: ff fb 90 00 00 00 00 00 00 00 00 00 00 00 00 00
+    at     32: 47 01 01 3a 07 50 00 00 04 d1 7e 76
+    at    220: 47 ...            (the packets of a transport stream are 188 bytes apart)
+
+The first 32 bytes are a frame of mpeg audio of the station that played
+before, and from the byte 32 on the file carries the transport stream of the
+station that plays now. The file was called ".mp3" because of its head, and
+it carries a transport stream.
+
+The cause is in the code, and it is in both branches:
+`playRemote()` empties the buffer of the time shift when the station
+changes, but the reader of the old stream lives in a thread of its own and
+it was still there. It went on giving the bytes of the old station to the
+listener (`onDataSourceBytesRead`), and the listener put them into the buffer
+that had just been emptied. The report of this phase promised the opposite
+(§2.6): "every recording belongs to one station, and every part of the
+buffer belongs to one station".
+
+The fix: commit 0ac08143 of the branch of the recording phase. The source of
+a stream that does not play any more is **retired** - a retired source gives
+no bytes any more - and the player retires the source of the old station
+*before* the buffer is emptied. The decision is in a plain class
+(`recording/StreamFeedGate.java`), so that it can be checked in a unit test.
+
+    1348 tests, 161 suites, 0 failures, 0 errors, 3 skipped
+    lint: 0 errors, 919 warnings, 1 hint
+    RadioDroid-free-debug-DEV-0.86.912-morckx-0ac08143.apk
+        17564900 bytes, sha256 079213fd127144433f439875d8938f1b1f8cad77a7955c58f279028eb52efde1
+
+The state that was left behind
+------------------------------
+
+The tunnel is at 8099 -> 8099, the copies of the mock server are stopped, the
+app is stopped, and the build of the reliability phase (0051cee9, sha256
+dd1c21fe...) is on the phone. The file of the preferences of the user holds
+its ten keys, and the data of the user is untouched.
