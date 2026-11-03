@@ -1443,6 +1443,16 @@ be named** (the runs of 04:17 and of 04:39 carry neither marker), so their
 rows in the table of §4 are runs of the phone and not runs of a named build
 (§4.7 of the report).
 
+**The search of the app does not work on the merged build.** The session of the
+recording found it (§4.19 of the report of the phase of the recording): the
+search of the app failed twice on that build — the two runs of the morning died
+on "could not open the search" — while the list of the history, which the app
+wrote itself, finds the station in a moment and does not restart the app. **The
+runs of the merged build use the history and not the search** (`--list History
+--match exact`), and that is how the numbers of §4.9 of the report were taken.
+It is a defect of the merged tree that the owner has to know about before the
+package goes on the phone of the user.
+
 **What the reader of the station that is left behind can still reach.** The
 check of the merged build of the session of the recording found on the 3rd of
 November a clip of the time shift that carried two stations. The cause is the
