@@ -1258,10 +1258,10 @@ rule of the phase opens the stream again three times and recovers every time.
 varies from run to run**: the same build against the same broken server gave
 **102** events, **31** jumps, **5** reconnects and **50 %** rendered in the run
 of 08:31, with the bytes the same to the byte, while the build of the recording
-gave 658–677 events in five runs and the **base** of the two branches gave
+gave 658–677 events in six runs and the **base** of the two branches gave
 **654**. The gap between the two families of builds is between **6** and **8**
 times — read on the runs of the same length: 88, 102 and 111 events of the build
-of this phase in three pure runs of four minutes against 654 to 677 in six runs
+of this phase in three pure runs of four minutes against 654 to 677 in seven runs
 of the other family (654/111 = 5.9, 677/88 = 7.7) — and the numbers never touch
 each other. The earlier "ten", which was the rate of the broken part of the mixed
 run of 06:13, is not a number of the build: the same build counts 0.43 events a
