@@ -1180,13 +1180,13 @@ have stayed silent again. The stream was opened again 4 times, the delays grew
 the user that it would try again later (`playback_loops=7`,
 `audio_underruns=316`, 0 errors, 0 stalls).
 
-The suite of the app: **1298 cases in 155 classes, 0 failures, 3 skipped**.
+The suite of the app: **1299 cases in 155 classes, 0 failures, 3 skipped**.
 The instrumented test of the car: **5 tests, OK**.
 
 The build of the phase, run on the committed state:
 
 ```
-classes=155 tests=1298 failures=0 errors=0 skipped=3
+classes=155 tests=1299 failures=0 errors=0 skipped=3
 lint: 0 errors
 RadioDroid-free-debug-DEV-0.86.912-morckx-f649c77e.apk   (17,532,947 bytes)
 RadioDroid-play-debug-DEV-0.86.912-morckx-f649c77e.apk   (18,935,996 bytes)

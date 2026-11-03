@@ -69,7 +69,7 @@ broken network or in a car.
 The whole suite of the app:
 
 ```
-classes=155 tests=1298 failures=0 errors=0 skipped=3
+classes=155 tests=1299 failures=0 errors=0 skipped=3
 ```
 
 The instrumented test of the car is
