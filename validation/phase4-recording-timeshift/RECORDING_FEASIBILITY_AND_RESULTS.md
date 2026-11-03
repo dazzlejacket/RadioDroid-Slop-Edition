@@ -2539,9 +2539,26 @@ the tips of the morning (8a978193):
     1397 tests, 167 suites, 0 failures, 0 errors, 3 skipped
 the tips after the repair (bcddb02a):
     1401 tests, 168 suites, 0 failures, 0 errors, 3 skipped
-the test files of the tree: 170 = 163 of this phase + 7 of the other phase
+the test files of the tree of the morning: 170 = 163 of this phase + 7 of the other phase
+the test files of the tree of now: 171 = 164 of this phase + 7 of the other phase
 lint: 0 errors, 919 warnings, 1 hint
 ```
+
+**And the suite was run on the tree that the merge writes, by the other phase,
+at 16:45 to 16:49 of the 3rd of November.** The tree of the tips of that
+moment was `113b5e3d`, and `git diff 113b5e3d 558fe66d -- app/` is **empty** —
+the code of the tree that the merge writes is the code of the build that was
+measured on the phone. **BUILD SUCCESSFUL in 1m 22s**, 41 tasks: **168
+suites, 1,401 tests, 0 failures, 0 errors, 3 skipped**, and the lint with **0
+errors** (920 issues: 919 warnings and one hint). The two exceptions in the
+log of the lint are not failures of the build: the quickfix of the issue
+TypographyEllipsis cannot be computed for two strings of the Portuguese
+translation. The evidence is in
+`validation/phase5-reliability/merged-tree-tests-2026-11-03/`.
+
+**The hash of that tree is a name of a moment** — the tree of the merge of the
+tips of now is another one, because the tracker of the product is a part of the
+tree. The code of `app/` does not move with it.
 
 **And the suite was run twice, by the two phases.** The phase of the
 reliability built the tree of the morning outside the workspace (`ca1be67e`) and
