@@ -1142,6 +1142,16 @@ stream that is left (`RadioRingBufferCloser`) are both called
 of them — "2 readers" does not mean two readers. The log of the mock server
 of the workspace cannot tell the connections of one check from the
 connections of another either, because two checks share one server.
+**Which of the two threads the second one is.** The base has only one of the
+two names — `git grep RadioRingBuffer 0209ef73 -- app/src/main/java` finds
+`RadioRingBufferReader` and nothing else — and it closes the connection of a
+stream that is left in the reader thread, when the read of the socket ends.
+**So the "2" of the build of the recording is two readers** — the one that plays
+and the one of the lookup that is left behind — and the hypothesis of the phase
+of the recording (the data source of the lookup leaves its reader thread
+behind) is the one that fits the code. This phase closes the connection in the
+app itself, in a thread of its own (`2224b9e6`), so the read of the socket ends
+at once and the reader ends with it.
 
 So the app writes down the life of the reader (the ring buffer is released,
 the connection of the stream is closed, the reader of the stream is finished),
