@@ -602,7 +602,8 @@ public class RingBufferDataSource implements DataSource {
         AppLog.i(TAG, "The ring buffer of the stream is released.");
         synchronized (lock) {
             lock.notifyAll();
-        }        if (readerThread != null) {
+        }
+        if (readerThread != null) {
             readerThread.interrupt();
         }
         // The reader thread is blocked in the read of the socket, and an
