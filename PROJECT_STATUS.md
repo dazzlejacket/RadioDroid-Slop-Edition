@@ -1162,13 +1162,19 @@ although the server of the station saw one connection and the log of the app
 has one "The stream is opened": there was never a second stream. The
 connections are what count, and the proxy of the phase counted them.
 
-**The same build on both sides of the broken transport stream.** The session of
-the recording played the station "Xtream Radio 1" twice with the same build,
-on the same phone, for the same four minutes: against the broken server **655**
+**The stream decides, not the player.** The session of the recording played the
+station "Xtream Radio 1" twice on the same phone, for the same four minutes:
+against the broken server **655**
 rebuffering events and **34** jumps of the position (the longest 6,418 ms),
 against the repaired server **1** event and **0** jumps, 0 errors, 0
 reconnects. The bytes of the two sessions are the same (4,213,456 and
 4,215,712): the broken stream lost no byte on the wire, it **corrupted** them.
+(The two halves were not played with the same build: the half that is in order
+is the stretch of 06:05:04 of the build of **this** phase — the three lines of
+the log of the reader are in it, and they are in no other branch — and the
+broken halves are the build of the session of the recording. The proof with the
+same build on both sides is the A/B of this phase of the 3rd of November at
+08:24 and 08:31.)
 
 **The rule was checked a third time with the build that is on the phone now**
 (`f649c77e`), against the broken server of the session of the recording: the
