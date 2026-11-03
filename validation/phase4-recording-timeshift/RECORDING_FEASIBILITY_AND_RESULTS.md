@@ -1455,6 +1455,66 @@ phone is shared, and that is the price of it.
 
 The commands are in §6.6, the evidence in `reconnect/`.
 
+### 4.13 The storm on a broken stream, and what it is **not** caused by
+
+The reliability phase measured the same broken stream with the build of this
+phase and with the build of that phase, and the difference was thirty times:
+**677** rebuffering events and 43 % of the wall clock rendered against **21**
+events and 78 %. The cause that the phase named is a line of this branch: the
+bytes of the stream are written into the spool of the time shift on the thread
+that reads the stream (`onDataSourceBytesRead` → `feedTimeshift` →
+`TimeshiftManager.append`), and that happens "also when nothing is being
+recorded".
+
+The test that settles it needs no new build. The setting
+`settings_timeshift_minutes` decides whether the spool exists at all: with `0`
+the spool is closed and the feed does nothing. The same build (97f1d263), the
+same phone, the same broken copy of the server on 8101, the same script and the
+same four minutes were run twice — once with the setting of the user (5
+minutes) and once with the setting at 0. The commands are in §6.7, the evidence
+in `storm-2026-11-03/`.
+
+| the number of the session | the time shift on (5 minutes) | the time shift off (0 minutes) |
+|---|---|---|
+| The rebuffering events | **663** | **669** |
+| The time spent buffering | 24,286 ms | 21,143 ms |
+| The audio that was rendered | 101,179 ms of 240,254 ms (42 %) | 104,650 ms of 240,244 ms (44 %) |
+| The jumps of the position | 35 (the longest 7,711 ms) | 41 (the longest 9,185 ms) |
+| The stalls, the errors, the reconnects | 0, 0, 0 | 0, 0, 0 |
+| The bytes of the stream | 4,217,968 | 4,215,712 |
+| The readers of the ring buffer | 1 | 1 |
+
+**The storm is the same with the time shift switched off.** The feed of the
+spool is therefore **not** the cause of it.
+
+With the time shift off, the live path of this branch is the live path of the
+base for this stream: the stripper of the metadata of the ice does nothing
+here (the route `/xtream/…/1.ts` of the server sends no header of the ice, so
+the machine of the stripper stands at 0), nothing was being recorded, and the
+only other change of this branch in the live path is the stop of the recording
+when the station changes. The difference to the build of the reliability phase
+lies in the area of the playback: that branch has the rule of the loop
+(`PlaybackLoopDetector`), the closing of the stream that is left (`2224b9e6`),
+the gate of the request (`PlayRequestGate`), the type of the content
+(`StreamContentType`) and the repair of the focus of the audio — and none of
+them is in this branch (the commit `f52a2efa` writes that the dex of the APK
+of this phase holds no `PlaybackLoopDetector`).
+
+The storm of a broken stream is therefore a defect of the **base**, and the
+branch of the reliability phase is the one that repairs it. What this branch
+has to say about it: the repair is not in this branch, and the merge of the two
+branches is what brings it here. A merged build wants its own build, its own
+pass of the tests and its own numbers on the phone — it has never been built,
+and the merge is the decision of the owner of the workspace.
+
+One small thing is left for the feed of the spool: it costs **3,143 ms** of
+buffering in four minutes on the broken stream (24,286 against 21,143), and
+nothing that can be measured on a stream in order (0 underruns, 1 event, 99 %
+of the wall clock rendered). The write happens on the thread that reads the
+stream, and the thread of the spool would be the better place for it. That is
+a note for the merge and not a change of this phase: the storm is not its
+fault, and the repair of the storm belongs to the branch of the playback.
+
 ---
 
 ## 5. What is not there yet
@@ -1801,3 +1861,25 @@ python scripts\phase4-reconnect-check.py validation\phase4-recording\rc7
 The check stops the server itself in the middle of the run, so that the
 connection on the phone breaks, and it starts it again. The result of the run
 is in `validation/phase4-recording-timeshift/reconnect/`.
+
+### 6.7 The storm on a broken stream, with the time shift on and off
+
+The check of §4.13. It needs the broken copy of the server on the port 8101 and
+the tunnel of the phone to it:
+
+```powershell
+python validation\phase5-reliability\stream-server-broken-ts.py
+adb install -r -d radiodroid-modern\app\build\outputs\apk\free\debug\RadioDroid-free-debug-DEV-0.86.912-morckx-97f1d263.apk
+adb reverse tcp:8099 tcp:8101
+python scripts\set-timeshift.py 0        # the app must not run
+$env:RD_SESSIONS_DIR='…\validation\phase4-recording\storm-2026-11-03\sessions-timeshift-off'
+python scripts\long-session.py --station "Xtream Radio 1" --minutes 4 --list search --match exact --tag timeshift-off
+python scripts\set-timeshift.py 5        # the setting of the user goes back
+adb reverse tcp:8099 tcp:8099
+```
+
+The scripts of the run are in `storm-2026-11-03/run-timeshift-test.ps1` and
+`storm-2026-11-03/run-timeshift-off.ps1`, the reports of the two sessions in
+`storm-2026-11-03/sessions-timeshift-on/` and
+`storm-2026-11-03/sessions-timeshift-off/`, and the log of the connections of
+the phone in `storm-2026-11-03/connections-and-threads.txt`.

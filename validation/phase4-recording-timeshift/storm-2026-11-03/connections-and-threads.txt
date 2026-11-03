@@ -1,0 +1,53 @@
+The connections to the broken server and the threads of the ring buffer
+while the build of the recording phase (97f1d263) plays the broken stream.
+
+The tunnel of the phone points at 8101 (the copy that cuts the PES into 184 bytes).
+The connections are counted on the machine: adb holds the sockets of the phone.
+The threads are read out of /proc/<pid>/task/*/comm of the app on the phone.
+The kernel cuts the name of a thread after 15 characters, so the reader of a stream
+and the thread that closes the connection of a stream that is left are counted
+under the name RadioRingBuffer.
+07:21:56  pid=11911  established->8101: 3  ->8099: 0  threads of the ring buffer: 1  threads of the app: 65
+07:22:07  pid=11911  established->8101: 3  ->8099: 0  threads of the ring buffer: 1  threads of the app: 65
+07:22:18  pid=11911  established->8101: 3  ->8099: 0  threads of the ring buffer: 1  threads of the app: 65
+07:22:28  pid=11911  established->8101: 3  ->8099: 0  threads of the ring buffer: 1  threads of the app: 64
+07:22:39  pid=11911  established->8101: 3  ->8099: 0  threads of the ring buffer: 1  threads of the app: 64
+07:22:50  pid=11911  established->8101: 3  ->8099: 0  threads of the ring buffer: 1  threads of the app: 64
+07:23:01  pid=11911  established->8101: 3  ->8099: 0  threads of the ring buffer: 1  threads of the app: 64
+07:23:12  pid=11911  established->8101: 2  ->8099: 0  threads of the ring buffer: 0  threads of the app: 2
+07:23:23  pid=  established->8101: 0  ->8099: 0  threads of the ring buffer: 0  threads of the app: 0
+07:23:33  pid=  established->8101: 0  ->8099: 0  threads of the ring buffer: 0  threads of the app: 0
+07:23:44  pid=  established->8101: 0  ->8099: 0  threads of the ring buffer: 0  threads of the app: 0
+07:23:55  pid=  established->8101: 0  ->8099: 0  threads of the ring buffer: 0  threads of the app: 0
+07:24:06  pid=  established->8101: 0  ->8099: 0  threads of the ring buffer: 0  threads of the app: 0
+07:24:17  pid=  established->8101: 0  ->8099: 0  threads of the ring buffer: 0  threads of the app: 0
+07:24:27  pid=  established->8101: 0  ->8099: 0  threads of the ring buffer: 0  threads of the app: 0
+07:24:38  pid=  established->8101: 0  ->8099: 0  threads of the ring buffer: 0  threads of the app: 0
+07:24:49  pid=  established->8101: 0  ->8099: 0  threads of the ring buffer: 0  threads of the app: 0
+07:25:00  pid=  established->8101: 0  ->8099: 0  threads of the ring buffer: 0  threads of the app: 0
+07:25:11  pid=  established->8101: 0  ->8099: 0  threads of the ring buffer: 0  threads of the app: 0
+07:25:21  pid=  established->8101: 0  ->8099: 0  threads of the ring buffer: 0  threads of the app: 0
+07:25:32  pid=  established->8101: 0  ->8099: 0  threads of the ring buffer: 0  threads of the app: 0
+07:25:42  pid=  established->8101: 0  ->8099: 0  threads of the ring buffer: 0  threads of the app: 0
+07:25:53  pid=  established->8101: 0  ->8099: 0  threads of the ring buffer: 0  threads of the app: 0
+07:26:04  pid=  established->8101: 0  ->8099: 0  threads of the ring buffer: 0  threads of the app: 0
+07:26:14  pid=  established->8101: 0  ->8099: 0  threads of the ring buffer: 0  threads of the app: 0
+07:26:25  pid=  established->8101: 0  ->8099: 0  threads of the ring buffer: 0  threads of the app: 0
+07:26:36  pid=  established->8101: 0  ->8099: 0  threads of the ring buffer: 0  threads of the app: 0
+07:26:46  pid=  established->8101: 0  ->8099: 0  threads of the ring buffer: 0  threads of the app: 0
+07:26:57  pid=  established->8101: 0  ->8099: 0  threads of the ring buffer: 0  threads of the app: 0
+07:27:07  pid=  established->8101: 0  ->8099: 0  threads of the ring buffer: 0  threads of the app: 0
+07:27:18  pid=  established->8101: 0  ->8099: 0  threads of the ring buffer: 0  threads of the app: 0
+07:27:29  pid=  established->8101: 0  ->8099: 0  threads of the ring buffer: 0  threads of the app: 0
+07:27:39  pid=  established->8101: 0  ->8099: 0  threads of the ring buffer: 0  threads of the app: 0
+07:27:50  pid=  established->8101: 0  ->8099: 0  threads of the ring buffer: 0  threads of the app: 0
+07:28:01  pid=  established->8101: 0  ->8099: 0  threads of the ring buffer: 0  threads of the app: 0
+07:28:11  pid=  established->8101: 0  ->8099: 0  threads of the ring buffer: 0  threads of the app: 0
+07:28:22  pid=  established->8101: 0  ->8099: 0  threads of the ring buffer: 0  threads of the app: 0
+07:28:33  pid=  established->8101: 0  ->8099: 0  threads of the ring buffer: 0  threads of the app: 0
+07:28:43  pid=  established->8101: 0  ->8099: 0  threads of the ring buffer: 0  threads of the app: 0
+07:28:54  pid=  established->8101: 0  ->8099: 0  threads of the ring buffer: 0  threads of the app: 0
+07:29:05  pid=  established->8101: 0  ->8099: 0  threads of the ring buffer: 0  threads of the app: 0
+07:29:15  pid=  established->8101: 0  ->8099: 0  threads of the ring buffer: 0  threads of the app: 0
+07:29:26  pid=  established->8101: 0  ->8099: 0  threads of the ring buffer: 0  threads of the app: 0
+07:29:37  pid=  established->8101: 0  ->8099: 0  threads of the ring buffer: 0  threads of the app: 0

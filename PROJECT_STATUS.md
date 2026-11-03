@@ -1198,6 +1198,20 @@ not in that branch. It is why the number of the readers of the sessions of
 this phase is the number of the threads of the ring buffer that are alive, and
 not the number of the connections.
 
+**The storm of a broken stream is not the fault of this phase.** The phase of
+the reliability measured the same broken stream with the build of this phase
+(**677** rebuffering events, 43 % of the wall clock rendered) and with the build
+of that phase (**21** events, 78 %), and it named the line of this phase that
+writes the bytes of the stream into the spool of the time shift as the cause.
+This phase has measured it: with the buffer of the time shift switched off
+(the setting `settings_timeshift_minutes` = 0 closes the spool, and no new
+build is needed for that) the storm is the same — **669** events against
+**663**, 0 errors, 0 stalls and 0 reconnects in both. The storm is the
+behaviour of the base, and the branch of the reliability repairs it
+(`PlaybackLoopDetector`, `2224b9e6`); this branch has neither. The numbers and
+the evidence: §4.13 of the report of the phase and
+`validation/phase4-recording-timeshift/storm-2026-11-03/`.
+
 Report: [the recording and the time shift](validation/phase4-recording-timeshift/RECORDING_FEASIBILITY_AND_RESULTS.md).
 Evidence: [the correction of the transport stream](validation/phase4-recording-timeshift/transport-stream-correction.txt),
 [the copy of the preferences](validation/phase4-recording-timeshift/preferences-encoding.txt),

@@ -1,0 +1,66 @@
+07:29:58  the test of the time shift begins
+07:30:02  the broken copy of the server is started, pid 50864
+07:30:02  the build of the recording phase (97f1d263) goes on the phone
+07:30:03  Success
+07:30:05  the tunnel is now: UsbFfs tcp:8099 tcp:8101
+07:30:09  the phone is awake: mWakefulness=Awake
+07:30:09  the setting of the time shift is 5 minutes (the setting of the user)
+07:30:09  session timeshift-on begins
+07:34:47  === the session of 'Xtream Radio 1' (4.0 minutes) ===
+07:34:47  === playing 'Xtream Radio 1' ===
+07:34:47        20.3 s   readers=1   threads=66   pid=13009
+07:34:47        40.6 s   readers=1   threads=64   pid=13009
+07:34:47        61.0 s   readers=1   threads=64   pid=13009
+07:34:47        81.2 s   readers=1   threads=63   pid=13009
+07:34:47       101.5 s   readers=1   threads=63   pid=13009
+07:34:47       121.7 s   readers=1   threads=63   pid=13009
+07:34:47       142.0 s   readers=1   threads=64   pid=13009
+07:34:47       162.3 s   readers=1   threads=64   pid=13009
+07:34:47       182.5 s   readers=1   threads=64   pid=13009
+07:34:47       202.8 s   readers=1   threads=63   pid=13009
+07:34:47       223.1 s   readers=1   threads=63   pid=13009
+07:34:47       240.3 s   readers=1   threads=63   pid=13009
+07:34:47       244.7 s   readers=0   threads=56   (after the stop)
+07:34:47  
+07:34:47  === the numbers of the session of 'Xtream Radio 1' ===
+07:34:47     duration_ms                240254
+07:34:47     first_audio_ms             2834
+07:34:47     playing_state_ms           216017
+07:34:47     rendered_progress_ms       101179
+07:34:47     buffering_events           663
+07:34:47     buffering_total_ms         24286
+07:34:47     stalls                     0
+07:34:48     longest_stall_ms           0
+07:34:48     errors                     0
+07:34:48     transport_errors           0
+07:34:48     reconnects                 0
+07:34:48     reconnect_successes        0
+07:34:48     recovery_ms                -1
+07:34:48     unexpected_stops           0
+07:34:48     position_jumps             35
+07:34:48     longest_position_jump_ms   7711
+07:34:48     bytes                      4217968
+07:34:48     max live readers           1
+07:34:48     radio browser questions    0
+07:34:48  
+07:34:48  the report is in C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\storm-2026-11-03\sessions-timeshift-on\timeshift-on.json
+07:34:48  session timeshift-on is over
+07:34:48  the app is stopped and the setting of the time shift is set to 0
+07:34:52  the file holds 10 keys before the write
+07:34:52  a copy of the file is in C:\Users\grego\AppData\Local\Temp\radiodroid-preferences\preferences-before-set-timeshift.xml
+07:34:52  the setting is now: 5
+07:34:52  the setting is now: 0
+07:34:52  the file holds 10 keys after the write
+07:34:52  session timeshift-off begins
+07:35:15  === the session of 'Xtream Radio 1' (4.0 minutes) ===
+07:35:15  could not open the search
+07:35:15  session timeshift-off is over
+07:35:15  the app is stopped and the setting of the time shift goes back to 5 minutes
+07:35:19  the file holds 10 keys before the write
+07:35:19  a copy of the file is in C:\Users\grego\AppData\Local\Temp\radiodroid-preferences\preferences-before-set-timeshift.xml
+07:35:19  the setting is now: 0
+07:35:19  the setting is now: 5
+07:35:19  the file holds 10 keys after the write
+07:35:19  the tunnel is now: UsbFfs tcp:8099 tcp:8099
+07:35:19  the build of the recording phase stays on the phone
+07:35:19  the test is over
