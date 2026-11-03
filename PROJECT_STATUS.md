@@ -1211,11 +1211,12 @@ and the counters say whether a run is pure — the counters of the mixture of 06
 froze at 06:15:49 (162 underruns, 21 events) while the bytes went on growing to
 4,219,096, and the two halves of the A/B give 1 event and 0 underruns against 102
 events, 1,042 underruns, 31 jumps, 5 reconnects and 26 firings of the rule of the
-loop. The map of the server logs that are on disk is in §4.7 of the report — **twelve copies** (the twelfth
-is the window of the third cell of the clean test, 14:45:33 to 14:50:02, and it was in flight when the
-map of the session of the recording was made) — and the question is a command of the workspace now:
-`python scripts\map-server-logs.py --from 08:10:00 --to 08:45:00` answers "NO copy of the log of a
-server holds the window".
+loop. The map of the server logs that are on disk is in §4.7 of the report — it is the output of the tool,
+**fourteen windows and twenty-six copies** (the same copy stands in the folder of the workspace, in the
+fork and in the worktree of the check of the merge) — and the question is a command of the workspace
+now: `python scripts\map-server-logs.py --from 08:10:00 --to 08:45:00` answers "NO copy of the log of a
+server holds the window", and `python scripts\map-server-logs.py --from 00:00:00 --to 23:59:59` names
+every copy of the day.
 
 **The rule was checked a third time with the build that was on the phone then**
 (`f649c77e`), against the broken server of the session of the recording: the
