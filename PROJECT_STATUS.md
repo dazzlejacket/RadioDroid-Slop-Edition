@@ -1210,7 +1210,17 @@ the reliability measured the same broken stream with the build of this phase
 (**677** rebuffering events, 43 % of the wall clock rendered) and with the build
 of that phase (**21** events, 78 %), and it named the line of this phase that
 writes the bytes of the stream into the spool of the time shift as the cause.
-This phase has measured it: with the buffer of the time shift switched off
+**That comparison was not a comparison of two builds on one stream**: the run
+of 06:13:45 of the other phase is a **mixed** run — 78 seconds of the broken
+stream and 161 seconds of the stream in order, because the tunnel of the phone
+was switched back at 06:15 without a word. The log of the server in order
+proves it: it holds a connection of the phone from 06:15:04 to 06:17:46, the
+app opened it at 06:15:03.733 and closed it at 06:17:45.690, and the counters
+of the app stopped at 06:15:04 (162 underruns, 21 events) while the bytes went
+on growing by a megabyte a minute. The difference of the two builds on the
+broken stream is still there — 0.27 events a second against 2.8 — but it is
+ten times, not thirty. This phase has measured the cause: with the buffer of
+the time shift switched off
 (the setting `settings_timeshift_minutes` = 0 closes the spool, and no new
 build is needed for that) the storm is the same — **669** events against
 **663**, 0 errors, 0 stalls and 0 reconnects in both. The storm is the
@@ -1219,8 +1229,18 @@ behaviour of the base, and the branch of the reliability repairs it
 the evidence: §4.13 of the report of the phase and
 `validation/phase4-recording-timeshift/storm-2026-11-03/`.
 
+**Which server answered which run of the phone** — §4.10.1 of the report of the
+phase is new, and the evidence is
+`validation/phase4-recording-timeshift/server-log-2026-11-03/`. The good half
+of the A/B is in the log of the server in order, in two pieces of 96 s and
+109 s; the broken half is nowhere in it, because the phone was on the broken
+copy; and the test of the storm is two connections of 240 s each in the log of
+the broken copy. The two halves of the A/B are pure runs and are not touched by
+the correction of the mixed run of 06:13:45.
+
 Report: [the recording and the time shift](validation/phase4-recording-timeshift/RECORDING_FEASIBILITY_AND_RESULTS.md).
-Evidence: [the correction of the transport stream](validation/phase4-recording-timeshift/transport-stream-correction.txt),
+Evidence: [the traffic of the phone in the log of the servers](validation/phase4-recording-timeshift/server-log-2026-11-03/server-log-placement.txt),
+[the correction of the transport stream](validation/phase4-recording-timeshift/transport-stream-correction.txt),
 [the copy of the preferences](validation/phase4-recording-timeshift/preferences-encoding.txt),
 [the run of the xtream route](validation/phase4-recording-timeshift/xtream/phase4-xtream-report.txt),
 [the nine sessions](validation/phase4-recording-timeshift/sessions/the-comparison.txt),
