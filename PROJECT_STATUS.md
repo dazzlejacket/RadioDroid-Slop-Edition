@@ -1319,6 +1319,34 @@ phases (its claim 40) — while their events are **676**, **102** and **97**.
 What the rule changes is how often the player has to wait and how much of the
 wall clock the audio fills, and not how often the decoder runs dry.
 
+**The clean A/B of the session of the recording, with the file every number
+comes from, and the answer in one line.** The session of the recording measured
+its own build (`97f1d263`) with one build on both sides
+(`validation/phase4-recording/clean-ab-2026-11-03/sessions/clean-ab-in-order.json`,
+`clean-ab-broken.json`, `clean-ab-2-2026-11-03/sessions/clean-ab-2-in-order.json`,
+`clean-ab-2-broken.json`): against the server in order **1** event, **0**
+underruns, **0** jumps, 0 errors, 0 stalls, 0 reconnects, **96 %** rendered and
+**1** reader; against the broken copy on 8101 **658** and **663** events,
+**1,214** and **1,223** underruns, **38** and **39** jumps, 0 errors, 0 stalls,
+**0** reconnects, **42 %** and **41 %** rendered and **1** reader.
+**The merge brings the rule of the loop and nothing else**: against the stream
+in order the two branches are the same, against the broken stream they are not
+(658 and 663 events and 0 reconnects against 102 events and 5 reconnects with
+26 times the rule), and the build of the merge gives **99** events, **5**
+reconnects, 32 times the rule and **50 %** rendered (§4.9 of the report).
+
+**And the storm is not a pile of leftover streams.** The file of the session of
+the recording
+(`validation/phase4-recording/storm-2026-11-03/connections-and-threads.txt`)
+holds, while the build of the session of the recording (`97f1d263`) plays the
+broken stream: **one** thread of the ring buffer and **three** established
+connections to the broken copy, flat, from 07:21:56 to 07:23:01, with 0
+reconnects and the reader counted at **1** in every one of the twelve
+readings. The player opens the stream once and the extractor runs dry again
+and again on that one stream. **The reader of a stream that is left behind is a
+defect of the base, and it belongs to the change of the station and not to the
+storm** — two different cases, and the base has both.
+
 **The storm is the behaviour of the base, and the repair of it arrives with the
 merge.** The phase of the recording put the base of the two branches
 (`0209ef73`) on the phone: **654** events, 26,212 ms of buffering, **0**
