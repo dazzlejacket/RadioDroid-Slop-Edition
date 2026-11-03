@@ -14,6 +14,7 @@ import androidx.media3.datasource.HttpDataSource;
 import androidx.media3.datasource.TransferListener;
 import androidx.media3.common.util.UnstableApi;
 
+import net.programmierecke.radiodroid2.logging.AppLog;
 import net.programmierecke.radiodroid2.station.live.ShoutcastInfo;
 import net.programmierecke.radiodroid2.station.live.StreamLiveInfo;
 
@@ -208,14 +209,23 @@ public class IcyDataSource implements HttpDataSource {
      * read of the socket and the connection has to be closed from another
      * thread, so that the read ends at once. The listener is not told,
      * because the reader itself tells the listener when the read fails.</p>
+     *
+     * <p>The close is written down in the log, so that the life of the
+     * connection of a stream can be followed in the log of the app: the line
+     * of the close and the line of the open belong to the same stream, and a
+     * stream that is left behind can be seen to be closed. The lines carry no
+     * name, no address and no secret of the user.</p>
      */
     public void closeConnection() {
         ResponseBody body = responseBody;
         if (body != null) {
+            AppLog.i(TAG, "The connection of the stream is closed by the app.");
             closeQuietly(body);
             if (responseBody == body) {
                 responseBody = null;
             }
+        } else {
+            AppLog.i(TAG, "There is no connection of the stream to close.");
         }
     }
 

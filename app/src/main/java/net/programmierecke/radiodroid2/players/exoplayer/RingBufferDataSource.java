@@ -31,6 +31,13 @@ import java.util.Map;
  *
  * <p>Positions are absolute byte offsets from the start of the single live connection.
  * ExoPlayer only seeks within [oldestRetainedBytePos, liveBytePos], the window we expose.
+ *
+ * <p>The life of the reader is written down in the log: the ring buffer is
+ * released, the connection of the stream is closed and the reader of the stream
+ * is finished. The check on the phone of the phase of the playback reliability
+ * could only be trusted because these three lines are there: they show that the
+ * reader of the station that is left is gone before the next station is opened.
+ * The lines carry no name, no address and no secret of the user.
  */
 @UnstableApi
 public class RingBufferDataSource implements DataSource {
@@ -185,6 +192,7 @@ public class RingBufferDataSource implements DataSource {
                     }
                 }
             } finally {
+                AppLog.i(TAG, "The reader of the stream is finished.");
                 // This thread owns the delegate connection; close it here (off the main
                 // thread) so the SSL socket close's network I/O never runs on the caller's
                 // thread (avoids NetworkOnMainThreadException from release()).
@@ -591,10 +599,10 @@ public class RingBufferDataSource implements DataSource {
             return;
         }
         closed = true;
+        AppLog.i(TAG, "The ring buffer of the stream is released.");
         synchronized (lock) {
             lock.notifyAll();
-        }
-        if (readerThread != null) {
+        }        if (readerThread != null) {
             readerThread.interrupt();
         }
         // The reader thread is blocked in the read of the socket, and an
@@ -620,6 +628,7 @@ public class RingBufferDataSource implements DataSource {
         Thread closer = new Thread(() -> {
             try {
                 delegate.closeConnection();
+                AppLog.i(TAG, "The connection of the stream is closed.");
             } catch (Exception e) {
                 AppLog.w(TAG, "Error closing the connection of the ring buffer", e);
             }
