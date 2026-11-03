@@ -1169,7 +1169,7 @@ and at 06:09:09) hold the same numbers, because both scripts read the same
 lines of the log of the app. The rule of the phase: the window of the phone is
 asked for and given back with a word, the build that goes on the phone is
 announced before it goes on, and the tunnel of the phone is left at `adb
-reverse tcp:8099 tcp:8099`. §8.12 of the report.
+reverse tcp:8099 tcp:8099`. §8, item 12 of the report.
 
 So the app writes down the life of the reader (the ring buffer is released,
 the connection of the stream is closed, the reader of the stream is finished),
@@ -1289,7 +1289,7 @@ was `510e4e82`, with the closing and without the rule — and the run of the nig
 before (2nd of November, 02:11) was made in that window and shows the symptom at
 its worst: **1463** returns to the buffering state in the first minute and **9.2 to
 9.6** a second afterwards. The rule of the loop is what asks for the recovery.
-§8.11 of the report.
+§8, item 11 of the report.
 
 **And the clean test says it with the rest of the branch held still.** Three
 builds of the tip of the branch (`8bd4349e`), each with **one line changed**
