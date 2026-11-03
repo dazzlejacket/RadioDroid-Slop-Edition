@@ -1556,3 +1556,16 @@ record.** Three things, and what this phase checked of each of them.
   `sessions/xtream-radio-1-broken-fixed-build.json`, **102** events, **1,042**
   underruns, **5** reconnects and **50 %** rendered. Both sides name it that
   way now.
+* **The build of the run of the night of the 1st of November is known, and its
+  file is not**: `510e4e82`, the tip between the close of the socket
+  (`2224b9e6`) and the rule of the loop (`bcc5d7e3`). That run (**1,463**
+  returns to the buffering state in the first minute) is the worst of the
+  symptom that was ever measured, and it is the one run of it whose file is
+  not in the workspace. §2.5.1 of the report.
+* **The tip of the branch of the recording builds from scratch and is green**:
+  **1,348** tests in **161** suites with 0 failures, 0 errors and 3 skipped,
+  the lint with **0** errors, and the two packages carry the hash of the tip
+  in their resources. The commit that keeps the merge free of a conflict
+  (`32ecda40`) moves one member and reorders one import, and changes **no
+  behaviour**. A note for the merge — the merge, the merged build and the pass
+  of the tests on the merged tree stay with the owner. §4.9 of the report.
