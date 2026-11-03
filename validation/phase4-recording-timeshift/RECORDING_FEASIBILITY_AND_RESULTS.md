@@ -2294,6 +2294,22 @@ thread that reads the stream and the thread that starts the recording to
 agree on one place in the stream, and that belongs to the player, which this
 phase does not rewrite.
 
+### 5.6 The storm of the broken stream has no number of its own in the build of the merge
+
+The build that the merge of the two branches produces was measured on the
+phone (§4.19): the tests of both branches on it, the saving of a part of the
+stream, the head of the time shift after a reconnect. **The storm of the
+broken stream has no number of its own for that build**: the session of the
+workspace could not open the search of the app, twice, so the station was
+never played against the broken copy.
+
+The number of the tree of the morning (105 events, 50 % of the wall clock
+rendered, 5 reconnects) is the number of that tree, and the numbers of the
+builds of the two branches are the numbers of those builds (§4.14, §4.15). A
+build of its own needs a session of its own, and the session has to find the
+station first. The reading of the screen is slow on this phone (§4.19), and
+the session is the tool that reads the screen the most.
+
 ---
 
 ## 6. The commands and their results
