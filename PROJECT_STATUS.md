@@ -1259,13 +1259,17 @@ varies from run to run**: the same build against the same broken server gave
 **102** events, **31** jumps, **5** reconnects and **50 %** rendered in the run
 of 08:31, with the bytes the same to the byte, while the build of the recording
 gave 663–677 events in four runs and the **base** of the two branches gave
-**654**. The gap between the two families of builds is between **6** and **10**
-times — six to seven on the two pure runs of four minutes and ten on the rate
-of the broken part of the mixed run of 06:13 — and the numbers never touch
-each other. **The counter of the gap is the rebuffering event, and the underruns
+**654**. The gap between the two families of builds is between **6** and **8**
+times — read on the runs of the same length: 88, 102 and 111 events of the build
+of this phase in three pure runs of four minutes against 654 to 677 in five runs
+of the other family (654/111 = 5.9, 677/88 = 7.7) — and the numbers never touch
+each other. The earlier "ten", which was the rate of the broken part of the mixed
+run of 06:13, is not a number of the build: the same build counts 0.43 events a
+second in a pure run of four minutes, and not the 0.27 of those 78 seconds.
+**The counter of the gap is the rebuffering event, and the underruns
 of the audio tell another story**: **1,042** with the build of this phase against
-**1,216**, **1,237**, **1,264** and **1,292** with the build of the phase of the
-recording — a fifth more and not six to ten times. The rule of the loop does not
+**1,216**, **1,237**, **1,264** and **1,292** with the build of the phase of
+the recording — a fifth more and not six to eight times. The rule of the loop does not
 make the broken stream whole; it makes the waits rarer and the wall clock
 fuller (50 % against 43 %). The bytes of the broken stream
 are the same to the byte as the bytes of the good stream: it corrupts them, it
