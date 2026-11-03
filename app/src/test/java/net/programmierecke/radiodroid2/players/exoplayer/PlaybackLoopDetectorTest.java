@@ -203,6 +203,34 @@ class PlaybackLoopDetectorTest {
     }
 
     /**
+     * The broken transport stream as the session of the recording measured it on
+     * the 3rd of November, 03:32 (the run against the broken server on the
+     * port 8103): 17 returns to the buffering state and 199 times that the
+     * output ran dry inside 50 seconds. That rate is lower than the one of
+     * the 2nd of November, and the rule has to fire here as well - the limits
+     * come from the lowest rate that was ever measured, not from the highest.
+     */
+    @Test
+    void theBrokenStreamOfTheSecondMeasurementIsLooping() {
+        PlaybackLoopDetector detector = newDetector();
+        detector.onStreamStarted(0);
+
+        // 199 times that the output ran dry inside 50 seconds: one every 250 ms.
+        long now = 0;
+        for (int underrun = 0; underrun < 199; underrun++) {
+            now += 250;
+            detector.onAudioUnderrun(now);
+            // 17 returns to the buffering state inside the same time.
+            if (underrun % 12 == 0) {
+                detector.onStateChanged(now, false);
+                detector.onStateChanged(now + 20, true);
+            }
+        }
+
+        assertTrue(detector.isLooping(now), "the broken stream was not noticed");
+    }
+
+    /**
      * The healthy station as the phone measured it on the 2nd of November: 6
      * returns to the buffering state and 5 times that the output ran dry
      * inside 186 seconds. The rule must not fire.
