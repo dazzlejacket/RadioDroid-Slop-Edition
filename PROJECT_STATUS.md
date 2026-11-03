@@ -1461,6 +1461,15 @@ not the tip of the branch of the hour** (`app/build.gradle` writes
 that came after the commit they name: `bcc5d7e3` at 02:29:03, `f649c77e` at
 05:23:51 and `0051cee9` at 08:19:41.
 
+**The cross-check of the merge is in the file.** The file of the storm of the
+build of the merge (the process 22420 of the 3rd of November, 12:53:40) carries
+the **four** lines of the reader of this phase and the field `playback_loops`:
+the merge holds the code of this phase, and the file says so rather than an
+inference about the tree. `git grep` says the same — the four lines are in
+`f649c77e`, in `0051cee9` and in `558fe66d`, and in no commit of the branch of
+the session of the recording. A stream that ends leaves **four** lines, not
+three, and the count is a count of whole lines.
+
 **The search of the app does not work on the merged build.** The session of the
 recording found it (§4.19 of the report of the phase of the recording): the
 search of the app failed twice on that build — the two runs of the morning died
