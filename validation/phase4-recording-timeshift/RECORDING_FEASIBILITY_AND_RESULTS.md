@@ -1223,7 +1223,7 @@ python scripts\run-sessions.py --minutes 4
 The table has the two runs side by side: the run of the reliability phase on
 the left, the run of this build on the right.
 
-| the station | the kind of the stream | the time to the first audio | the stalls | the rebuffering | the errors of the stream | the reconnects | the live readers | the bytes |
+| the station | the kind of the stream | the time to the first audio | the stalls | the rebuffering | the errors of the stream | the reconnects | the threads of the ring buffer | the bytes |
 |---|---|---|---|---|---|---|---|---|
 | Classic Rewind | the channel of a satellite radio | 4.7 s / **3.6 s** | 0 / 0 | 3 / 3 | 0 / 28 | 0 / 1 | 1 / 1 | 4.74 MB / **5.20 MB** |
 | SiriusXM Hits 1 | the channel of a satellite radio | 4.6 s / **4.2 s** | 0 / 0 | 4 / **2** | 0 / 0 | 0 / 0 | 1 / 1 | 9.03 MB / **9.41 MB** |
@@ -1275,7 +1275,7 @@ build, the station.
 | The errors of the stream | 0 | 0 |
 | The reconnects | 0 | 0 |
 | The bytes | 4,213,456 | 4,215,712 |
-| The live readers | 1 | 1 |
+| The threads of the ring buffer | 1 | 1 |
 
 The player is not the cause of the underruns of a transport stream. The
 stream is.
@@ -1307,7 +1307,7 @@ only the server that the tunnel of the phone points at is different
 | The reconnects | 0 | 0 |
 | The stalls | 0 | 0 |
 | The bytes | 1,929,256 | 4,213,456 |
-| The live readers | 1 | 1 |
+| The threads of the ring buffer | 1 | 1 |
 | The time to the first audio | 2,875 ms | 2,799 ms |
 
 The bytes of the broken half are **4,213,456** — the same to the byte as the
@@ -1335,7 +1335,7 @@ The two files of the runs are
 `sessions-xtream-again/whole/xtream-radio-1.json` and
 `sessions-xtream-again/broken/xtream-radio-1.json`.
 
-### 4.11 What was lost in the middle of the run, and the two readers
+### 4.11 What was lost in the middle of the run, and the two threads of the ring buffer
 
 Two things went wrong in the first run of the nine sessions, and both are
 worth writing down.
@@ -1354,18 +1354,25 @@ another build. The six stations were therefore measured again with this
 build; the loop checks the time of the last write of the package after every
 station, so that an install in the middle cannot pass unnoticed.
 
-**The session of Grateful Dead shows two live readers** where the run of the
-reliability phase shows one. It is not a second stream: the log of the app
+**The session of Grateful Dead shows two threads of the ring buffer** where the
+run of the reliability phase shows one. It is not a second stream: the log of the app
 has **one** "The stream is opened" for the whole session, and the server of
 the station of the playlist of a server saw **one** connection for the
 session of the station of the playlist of a server (the second one in the
 log of the server was a question of the check itself). The counter of the
 check counts the threads whose name begins with "RadioRingBuffer", and the
-kernel cuts the name of a thread after fifteen characters — so the data
-source of the station lookup leaves its reader thread behind and it is
-counted as a reader. The rule of the number of the readers measures the
-threads, not the connections; with this build the two are not the same for a
-station whose link is looked up first.
+kernel cuts the name of a thread after fifteen characters — so the reader of
+a stream and the thread that closes its connection carry the same name and
+are both counted. The rule of the number of the readers measures the
+**threads**, not the connections; with this build the two are not the same.
+
+Which of the two threads the second one is — the reader of the old stream
+that stays behind, or the closer that shuts the connection — was not
+measured by this phase. The hypothesis of this phase was that the data
+source of the station lookup leaves its reader thread behind. The check of
+the reliability phase was made to settle it
+(`scripts/reader-check.py`, which reads the age of every thread of the
+process), and the answer stands in the report of that phase.
 
 ### 4.12 The head of the time shift after a reconnect
 
