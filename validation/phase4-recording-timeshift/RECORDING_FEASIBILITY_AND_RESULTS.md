@@ -572,6 +572,21 @@ The container decides the extension and the type of the file:
 A stream that belongs to none of them is **not recorded**. The app says so
 instead of writing a file that carries a lie in its name.
 
+**And the name of a recorded file is decided here, and the merge does not have
+to decide anything about it.** The name without the extension is built in
+`recording/RecordingFileNaming.java`, and that file is **the same file in the
+two branches** — the blob `8cf7becc` in `feature/metadata-pipeline-audit`, in
+`feature/phase5-playback-reliability`, in the trees of the morning and in the
+tree of the merge — so it merges without a conflict. The extension is decided
+in `recording/RecordingsManager.java`, and the tree that the merge writes
+takes that file **whole from this branch** (`git diff
+feature/metadata-pipeline-audit <the tree of the merge> -- .../recording/RecordingsManager.java`
+is empty). There the extension comes from the container that
+`AudioContainerSniffer` reads out of the bytes of the recording and not from
+the type of the stream, so a transport stream lands in a `.ts` file and a
+station of MPEG audio in a `.mp3` file. The owner of the workspace has nothing
+to decide about the name of a recorded file.
+
 ### 2.2 One place for the storage
 
 `recording/RecordingStorage.java` holds the decisions that were spread over
@@ -2384,9 +2399,14 @@ the morning (`8a978193`). The code of the two trees of the morning is the same
 (`git diff 8a978193 ca1be67e -- app/` is empty), so the two runs are two runs
 of one thing, made in two trees that carry the same program. The tree with the
 repair of the buffer of the time shift (`bcddb02a`) has **1401 tests in 168
-suites**, and the tree that the merge writes today (`4bda5589`) has the same
+suites**, and the tree that the merge writes today (`56745b48`) has the same
 code as `bcddb02a` and as the build that was measured on the phone
-(`558fe66d`).
+(`558fe66d`): `git diff 56745b48 558fe66d -- app/` is empty. **The hash of the
+tree moves with the tips of the two branches** — it was `4bda5589` before the
+documents of the afternoon — **but the code of `app/` does not move with it**,
+so the numbers that were measured on the phone belong to the code that the
+owner would ship. The conflict is still the one file of the tracker of the
+product.
 
 **The package on the phone.** The package was pulled out of the phone and
 hashed, so that the runs belong to the build and not to a name: 17,575,732
