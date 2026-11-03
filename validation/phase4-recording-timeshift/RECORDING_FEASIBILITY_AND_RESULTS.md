@@ -2095,20 +2095,25 @@ branches, and it had never run the features of this phase. It has now, and
 the numbers are its own.
 
 **The tree.** `git merge-tree --write-tree feature/metadata-pipeline-audit
-feature/phase5-playback-reliability` writes the tree `8a978193`. It has
+feature/phase5-playback-reliability` writes the tree `8a978193` for the tips
+of the morning and `bcddb02a` for the tips after the repair below. Both have
 **exactly one conflict**: `PROJECT_STATUS.md`, where both branches added their
 own section. The five files of the code merge without a conflict:
 `RadioDroidApp.java`, `StationSaveManager.java`, `ExoPlayerWrapper.java`,
-`IcyDataSource.java` and `RingBufferDataSource.java`. The conflict was
-resolved mechanically in a worktree that has no branch (the section of this
-phase, then the section of the reliability phase) — **no branch was moved, no
-merge was done, nothing was pushed**. The merge is the decision of the owner
-of the workspace.
+`IcyDataSource.java` and `RingBufferDataSource.java` — and so does the repair
+of the buffer of the time shift, which was placed where the other branch does
+not add its own. The conflict was resolved mechanically in a worktree that has
+no branch (the section of this phase, then the section of the reliability
+phase) — **no branch was moved, no merge was done, nothing was pushed**. The
+merge is the decision of the owner of the workspace.
 
 **The tests of both branches on the tree.**
 
 ```
-1397 tests, 167 suites, 0 failures, 0 errors, 3 skipped
+the tips of the morning (8a978193):
+    1397 tests, 167 suites, 0 failures, 0 errors, 3 skipped
+the tips after the repair (bcddb02a):
+    1401 tests, 168 suites, 0 failures, 0 errors, 3 skipped
 the test files of the tree: 170 = 163 of this phase + 7 of the other phase
 lint: 0 errors, 919 warnings, 1 hint
 ```

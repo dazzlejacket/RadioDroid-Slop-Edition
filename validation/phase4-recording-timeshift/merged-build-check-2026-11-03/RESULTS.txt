@@ -15,16 +15,20 @@ The tree
     git -C radiodroid-modern merge-tree --write-tree \
         feature/metadata-pipeline-audit feature/phase5-playback-reliability
 
-The tree that the merge writes is 8a978193. It has exactly one conflict:
-PROJECT_STATUS.md, where both branches added their own section. The conflict
-was resolved mechanically (the section of the recording phase, then the
-section of the reliability phase) in the commit f22712e3 of a worktree that
-has no branch. **No branch was moved, no merge was done, nothing was
-pushed.** The merge is the decision of the owner of the workspace.
+The tree that the merge writes is 8a978193 for the tips of the morning, and
+bcddb02a for the tips after the repair of the buffer of the time shift. Both
+have **exactly one conflict**: PROJECT_STATUS.md, where both branches added
+their own section. The conflict was resolved mechanically (the section of the
+recording phase, then the section of the reliability phase) in the commit
+f22712e3 (the tree of the morning) and 558fe66d (the tree with the repair)
+of a worktree that has no branch. **No branch was moved, no merge was done,
+nothing was pushed.** The merge is the decision of the owner of the
+workspace.
 
 The five files of the code merge without a conflict:
 RadioDroidApp.java, StationSaveManager.java, ExoPlayerWrapper.java,
-IcyDataSource.java and RingBufferDataSource.java.
+IcyDataSource.java and RingBufferDataSource.java. The repair of the buffer
+of the time shift was placed so that it merges without a conflict as well.
 
 The build
 ---------
@@ -36,7 +40,10 @@ The build
         ':app:assembleFreeDebug' ':app:assemblePlayDebug' '--console=plain'
 
     the unit tests of BOTH branches on the merged tree:
-        1397 tests, 167 suites, 0 failures, 0 errors, 3 skipped
+        the tips of the morning (8a978193):
+            1397 tests, 167 suites, 0 failures, 0 errors, 3 skipped
+        the tips after the repair (bcddb02a):
+            1401 tests, 168 suites, 0 failures, 0 errors, 3 skipped
     the test files of the merged tree: 170 = 163 of the recording phase
         + 7 that only the reliability phase has
     lint: 0 errors, 919 warnings, 1 hint
@@ -44,6 +51,10 @@ The build
         17575732 bytes, sha256 c6eb8570890f950af15957d4bfaa21f8dc48efbe500e6d813e7f79e2da6cd826
     RadioDroid-play-debug-DEV-0.86.912-morckx-f22712e3.apk
         18978478 bytes, sha256 6e98ad82d5c5e75e05ac285b775edda662077679f56fafefcea3a2091e2a96d1
+    RadioDroid-free-debug-DEV-0.86.912-morckx-558fe66d.apk (with the repair)
+        17576021 bytes, sha256 d3ed7574d9f2b783c2c6be1169e569881da3562fc844f8f91e0ee8a9b07b68b5
+    RadioDroid-play-debug-DEV-0.86.912-morckx-558fe66d.apk (with the repair)
+        18978766 bytes, sha256 c4c095c8e7ae30b2d8470e279396123b81334eddf66c958fa1a53c5ee9a09919
 
 The package of the phone was pulled out and hashed, so that the runs belong
 to the build and not to a name:

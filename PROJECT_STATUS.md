@@ -1096,14 +1096,17 @@ both rules can be checked in a unit test.
 **The build that the merge of the two branches produces was measured on its
 own** (3rd of November). The tree that `git merge-tree --write-tree` writes
 has exactly one conflict (PROJECT_STATUS.md) and the five files of the code
-merge without one; the unit tests of **both** branches on that tree are 1397
-with 0 failures; the saving of a part of the stream and the head of the time
-shift after a reconnect work on it on the phone. That check found the
-seventeenth defect of the phase, and the repair is the commit `0ac08143`
-(the A/B of the repair on the phone: without it the clip of the buffer breaks
-after 7,923 of 4,017,619 bytes, with it the clip holds 5,843 whole frames
-and 152,633 ms). **The merge is still the decision of the owner of the
-workspace**; nothing was pushed and no branch was moved.
+merge without one — and so does the repair of the seventeenth defect, which
+was placed where the other branch does not add its own; the unit tests of
+**both** branches on that tree are 1397 for the tips of the morning and 1401
+for the tips after the repair, with 0 failures in both; the saving of a part
+of the stream and the head of the time shift after a reconnect work on it on
+the phone. That check found the seventeenth defect of the phase, and the
+repair is the commit `0ac08143` (the A/B of the repair on the phone: without
+it the clip of the buffer breaks after 7,923 of 4,017,619 bytes, with it the
+clip holds 5,843 whole frames and 152,633 ms). **The merge is still the
+decision of the owner of the workspace**; nothing was pushed and no branch
+was moved.
 
 The saving of a part of the stream offers only the lengths that the buffer
 really holds, and the clip begins at the beginning of a frame of the audio
