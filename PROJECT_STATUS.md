@@ -1170,8 +1170,12 @@ with the stream in order.
 The experiment was made a second time on the 3rd of November, in the evening,
 with the two servers of the workspace under the control of this phase: the
 server in order on 8099 and the copy that cuts the PES into 184 bytes on
-8101. The same station, the same build, the same phone, the same four minutes —
-the run against the server in order covers the **last 110 s** of them, because
+8101. The same station, the same phone, the same four minutes — but **not the
+same build**: the half with the stream in order was measured with the build of
+the reliability phase (f649c77e) and the half with the broken stream with the
+build of this phase (97f1d263), and the marks are in the files (§4.10 of the
+report of the phase). The run against the server in order covers the **last
+110 s** of them, because
 **each of the two scripts cut the other**: the script of this phase stopped the
 app from the shell at 06:04:30 (the app resumed the station by itself at
 06:05:04) and the script of the other phase stopped the playback at 06:06:54 —

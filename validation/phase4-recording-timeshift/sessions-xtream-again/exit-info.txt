@@ -7,20 +7,36 @@ Read on the 3rd of November, 2026, at 06:41 local.
 The two runs of the session of the Xtream station were made by two scripts of the
 workspace at the same time - the script of the recording and the script of the
 reliability phase - and each of them stops the app with am force-stop before it
-opens a station. The exits show it: the app of the run of the reliability phase
-(pid 31300) was stopped from the shell at 06:04:30 (reason=10 USER REQUESTED,
-subreason=21 FORCE STOP, from a process of the shell) by the start of the
-script of the recording phase, started again as pid 31628, and it resumed the
-station by itself at 06:05:04. The numbers of the file of that run therefore
-cover the last 110 s of the four minutes, because the script of the reliability
-phase stopped the playback at 06:06:54 - its own four minutes were over. The
-run against the broken server was not disturbed: its numbers cover the whole
-four minutes.
+opens a station. The exits show it:
 
-The pids of the two files of the runs say the same thing: the file of the
-recording phase carries pid 31628 in all 13 of its readings, the file of the
-reliability phase carries pid 31300 in its first reading and pid 31628 in its
-last one. See section 4.10 of the report of the phase.
+    06:02:20.347  the app (pid 30962) is stopped from the shell - the start of the
+                   script of the reliability phase. The app comes up again as pid
+                   31300, and the station plays from 06:02:56 until 06:04:30.
+    06:04:30.464  the app (pid 31300) is stopped from the shell - the start of the
+                   script of the recording phase. The app comes up again as pid
+                   31628 and resumes the station by itself at 06:05:04.
+    06:06:54      the script of the reliability phase stops the playback - its own
+                   four minutes are over - and the playback of the run of the
+                   recording phase ends after 110 s.
+    06:11:15.305  the app (pid 31628) is stopped from the shell - the start of the
+                   second half of the A/B of the recording phase.
+
+So the numbers of the file of the recording phase cover the last 110 s of its
+four minutes, and the numbers of the file of the reliability phase cover the 97
+s of its own first part and the 110 s of the run of the recording phase - both
+scripts read the log of the same app. The pids of the two files say it: the file
+of the recording phase carries pid 31628 in all 13 of its readings, the file of
+the reliability phase carries pid 31300 in its first reading and pid 31628 in
+its last one.
+
+The BUILD on the phone in these windows was the build of the reliability phase
+(f649c77e), installed at 06:01:04; the build of the recording phase was
+installed again at 06:18:44, before the broken half. The marks are in the files:
+the metrics of the half with the stream in order carry the field
+`playback_loops` and its log carries the lines of the trace of the reader, and
+both belong only to the branch of the reliability phase; the metrics of the
+broken half carry no such field and its log carries no such line. See section
+4.10 of the report of the phase.
 
 Last Timestamp of Persistence Into Persistent Storage: 2026-11-03 06:34:30.488
           timestamp=2026-11-03 06:25:29.048 pid=1655 realUid=10507 packageUid=10507 definingUid=10507 user=0

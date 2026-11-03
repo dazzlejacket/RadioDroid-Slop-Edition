@@ -1294,12 +1294,26 @@ file of this phase** — only the second half is in the evidence
 that, the experiment was made a second time on the 3rd of November, in the
 evening, with the two servers of the workspace under the control of this
 phase: the server in order on **8099** and the copy that cuts the PES into
-184 bytes on **8101**. The phone, the build and the station are the same;
-only the server that the tunnel of the phone points at is different
+184 bytes on **8101**. The phone and the station are the same, and only the
+server that the tunnel of the phone points at is different
 (`adb reverse tcp:8099 tcp:8099` and `adb reverse tcp:8099 tcp:8101`).
+
+**The two halves of that run did not run the same build**, and the files say
+so. The half with the stream in order was measured with the build of the
+reliability phase (f649c77e), the half with the broken stream with the build
+of this phase (97f1d263). Two marks in the files decide it. The metrics of
+the half with the stream in order carry the field `playback_loops`, and that
+field exists only in the branch of the reliability phase
+(`PlaybackMetrics.java`); the metrics of the broken half do not carry it. And
+the log of the half with the stream in order carries the lines of the trace
+of the reader ("The reader of the stream is finished", "The connection of
+the stream is closed by the app."), and those lines exist only in that branch
+as well. The builds are named here because the numbers of the two halves are
+not a comparison of two servers with one build.
 
 | the station "Xtream Radio 1", the 3rd of November | the stream in order (8099) | the stream with the eight bytes lost (8101) |
 |---|---|---|
+| The build on the phone | f649c77e (the reliability phase) | **97f1d263 (this phase)** |
 | The rebuffering | **1** event (2,602 ms) | **676** events (19,608 ms) |
 | The underruns of the audio | **0** | **1,264** |
 | The jumps of the position | **0** | **36**, the longest 8,281 ms |
@@ -1309,6 +1323,20 @@ only the server that the tunnel of the phone points at is different
 | The bytes | 1,929,256 | 4,213,456 |
 | The threads of the ring buffer | 1 | 1 |
 | The time to the first audio | 2,875 ms | 2,799 ms |
+
+**The comparison with one build on each side.** The table above has two
+builds in it, so the numbers of its two halves are not compared here. The
+pairs with one build each are these:
+
+| the build | the stream in order | the stream with the eight bytes lost |
+|---|---|---|
+| **97f1d263** (this phase) | **1** event, **0** underruns — the run of 03:26 of §4.9, with the stripper of the metadata of the ice on the phone (the bytes of the two stations that carry metadata blocks are the proof) | **676** events, **1,264** underruns, **36** jumps — the run of 06:22 |
+| **f649c77e** (the reliability phase) | **1** event, **0** underruns — the run of 06:04 | **21** to **24** events, **162** to **180** underruns — the runs of the reliability phase |
+
+So the broken stream makes the storm on **both** builds, and what the builds
+differ in is the count of the storm: the rule of the loop of the reliability
+phase bounds it, and the recording code of this phase does not touch it
+(§4.13 measures that).
 
 The bytes of the broken half are **4,213,456** — the same to the byte as the
 bytes of the first measurement of the broken half, the one that was made
