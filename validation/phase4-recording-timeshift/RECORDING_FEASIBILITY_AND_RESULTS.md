@@ -1118,6 +1118,15 @@ The reader says the difference on the same file:
 | 1,260 frames that do not fit | **0 frames that do not fit** |
 | `the result: the stream is broken` | `the result: the stream is whole` |
 
+The same defect was measured **from the other side** by the worktree of Phase 5,
+which read the stream of the broken server over plain HTTP, without the app in
+between: the frame headers of the PES arrive **401, 401, 401, 393 bytes apart**
+where a frame of the station is 417 bytes, so 88 bytes are lost in every packet
+of PES. The packets themselves stay perfect — the sync byte is there, the clock
+of the program never goes backwards and the audio arrives at 1x realtime — which
+is why a look at the packets alone does not see the defect, and a look at the
+frames does.
+
 And the playback of the app changes with it, because the player had nothing
 but noise to decode:
 
