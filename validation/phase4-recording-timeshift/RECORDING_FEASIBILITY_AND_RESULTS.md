@@ -1451,6 +1451,23 @@ not a comparison of two servers with one build.
 | The threads of the ring buffer | 1 | 1 |
 | The time to the first audio | 2,875 ms | 2,799 ms |
 
+**The times of this section are the clock of the device, and that is the clock
+of this machine.** The exits of the system, the lines of the log and the
+scripts of the sessions all carry the same clock, and it was measured at five
+places of the day: the test of the time shift began at **07:29:58** on the
+machine and the app wrote its first line at **07:34:11** on the device; the
+check of the rule of the loop began at **09:08:02** on the machine and the
+app of the process 21175 wrote at **09:10:32** on the device; the package of
+the second clean A/B went on the phone at **10:05:41** on the machine and the
+device recorded `lastUpdateTime=2026-11-03 10:05:40`; the storm in the build
+of the merge put its package on the phone at **12:50:41** on the machine and
+the device recorded the same second; and the force-stop at the end of that
+window stands at **12:55:14.635** in the exits and at **12:55:15** in the
+script. The table above can therefore be read against the times of the
+scripts of both phases, and the readings of the other phase — "the process
+21175, started at 09:08", "the package was updated at 09:42:19" — are the
+same clock and not a different one.
+
 **The comparison with one build on each side.** The table above has two
 builds in it, so the numbers of its two halves are not compared here. The
 pairs with one build each are these:
