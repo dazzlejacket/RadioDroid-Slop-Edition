@@ -1313,6 +1313,21 @@ of this phase (97f1d263).** The A/B with **one build on both sides** is §4.16
 and §4.17: 1 rebuffering event and 96 % of the wall clock rendered against
 the server in order, 658 and 663 events against the broken copy.
 
+**The process and the build are two different things, and the exits of the
+system tell them apart.** Every entry of that file is the **end** of a
+process, and the reason of the entry says what ended it: `reason=16 (PACKAGE
+UPDATED)` is an **installation** — the package on the phone was replaced — and
+`reason=10 (USER REQUESTED) subreason=21 (FORCE STOP)` is a stop from the
+shell. The entry of **06:01:04** (`reason=16`, pid 30553) is therefore an
+**installation**, and it is the installation of the build of the reliability
+phase: it replaced the package of this phase of 05:57:03. The script of this
+phase installed nothing that night, so **the app of the session of this phase
+(pid 31628) carried the build of the other phase**. The build of the broken
+half is the one of this phase again, and its own file proves it: the app of
+that half (pid 1655) carries neither the field `playback_loops` nor the lines
+of the trace of the reader, and the installation that put it there is the
+entry of **06:18:44**.
+
 | the station "Xtream Radio 1", four minutes | the stream with the eight bytes lost | the stream in order |
 |---|---|---|
 | The rebuffering | **655** events | **1** event |
@@ -1522,8 +1537,9 @@ the middle of the second half of this phase, and its `adb logcat -c` took
 the lines of that run with it. The run of 06:12:40 of this phase is
 therefore lost, and **this phase has no "whole" half of that A/B of its
 own**: the file `sessions-xtream-again/whole/xtream-radio-1.json` carries
-the 46 lines of the log of the process **31628** of the other phase (between
-06:04:39 and 06:09:04) and the numbers of that run — 110,050 ms, 1,929,256
+the 46 lines of the log of the process **31628** — the app of the session of
+this phase, running the build of the other phase (f649c77e) — between
+06:04:39 and 06:09:04, and the numbers of that run — 110,050 ms, 1,929,256
 bytes, the first audio after 2,875 ms, the numbers of
 `validation/phase5-reliability/sessions/xtream-radio-1-my-build.json` — and
 its readings show the reader of the stream at 101.3 s and **0 from 121.6 s
@@ -1531,7 +1547,7 @@ on**, so the 110 s of the metrics are the second part of a run that was cut
 and not the tail of a run in which the app was still looking for the link of
 the station. The reading of this phase was the same before the other phase
 wrote it down — it comes from the exits of the system and the pids of the
-two files (§4.10) — and it is now confirmed by the other phase.
+two files (§4.10) — and it is now confirmed by the other phase (§4.10.2).
 
 **The rule of the turns of the phone is written down in the workspace**
 (`AGENTS.md`, rule 20): the phone is shared state, a turn is announced
@@ -1544,6 +1560,45 @@ is over. That is why the run of 06:13:45 of the other phase went against
 the broken copy even though the tunnel was switched in the middle of a
 foreign half. The clean A/B of §4.16 is the first run of this phase that
 stands under that rule from end to end.
+
+### 4.10.2 The other phase has read the same files, and the two trackers say the same thing now
+
+The phase of the reliability read the same three files of that evening and
+wrote its own reading down (§4.7 of its report; the commits `1a2c8d8`,
+`50af8a9` and `2d75e33` of the workspace, `a32c755d` and `adb2986f` of its
+branch). Its report carries the sentence this section has come to, with the
+names of the two phases exchanged. In the words of this report:
+
+> The stretch of 06:05:04 to 06:06:54 was played with the **build of the
+> reliability phase** (f649c77e) — the process was the one of the session of
+> this phase, the build was the one of the other phase — and it was cut in
+> two at 06:04:30 by the force-stop of the script of the session of **this**
+> phase, while the playback of **this** phase was stopped at 06:06:54 by the
+> end of the window of the script of the **other** phase.
+
+**The two files describe one playback, read twice.** The script of the other
+phase wrote its file at 06:06:59 and the script of this phase wrote its own
+at 06:09:09, and both read the lines of the log of the app between 06:04:39
+and 06:06:54: 110,050 ms, 1,929,256 bytes, the first audio after 2,875 ms,
+**1** buffering event of 2,602 ms, 0 underruns, 0 errors, 0 stalls and **1**
+reader. The pids say the same: 31300 and then 31628 in the file of the other
+phase — its own app and then the app that this phase started — and 31628 in
+all 13 readings of this phase.
+
+**And the numbers of that stretch come out a second time.** The four minutes
+of 08:24 of the 3rd of November, with the package `0051cee9` that the
+reliability phase delivers, against the same server in order: **1** buffering
+event of 2,584 ms, 0 underruns, 0 errors, 0 stalls, 0 jumps of the position,
+0 reconnects, **1** reader and 4,217,968 bytes — 17,558 bytes a second
+against the 17,530 of the stretch. So the sentence "the numbers of the
+stretch belong to the build of the reliability phase" is true **twice**
+(§4.7 of the report of the other phase, its table of the two runs).
+
+**What this does not change.** The two halves of the A/B of this phase are
+pure runs, the clean A/B of §4.16 and §4.17 has one build on both sides, and
+the number of the storm of the broken stream was measured with one build on
+one stream in every case. The attribution of the stretch of 06:05 touches
+none of them.
 
 ### 4.11 What was lost in the middle of the run, and the two threads of the ring buffer
 

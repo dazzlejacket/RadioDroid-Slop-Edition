@@ -1220,6 +1220,29 @@ other phase, which held the port 8099 from 03:04:30, and its numbers were
 never written into a file of this phase; the two files of the new runs are in
 the evidence of the phase.
 
+**The attribution of the stretch of 06:05 is settled, and the two phases
+write it the same way now.** The process and the build are two different
+things: the entries of the exits are the ends of the processes,
+`reason=16 (PACKAGE UPDATED)` is an installation and `reason=10 subreason=21
+(FORCE STOP)` is a stop from the shell. The entry of **06:01:04** is an
+installation — the one of the build of the reliability phase (f649c77e), which
+replaced the package of this phase of 05:57:03 — and the script of this phase
+installed nothing that night, so the app of the session of this phase (pid
+31628) **ran the build of the other phase**. The stretch of 06:05:04 to
+06:06:54 was therefore played with f649c77e, and it was cut in two at 06:04:30
+by the force-stop of the script of the session of this phase (the run of the
+other phase was cut after 96 s), while the playback of this phase was stopped
+at 06:06:54 by the end of the window of the script of the other phase. The
+two files of it read **one** playback twice, and the build of the broken half
+is the one of this phase again — the app of that half (pid 1655) carries
+neither `playback_loops` nor the lines of the trace of the reader, and the
+installation of 06:18:44 put it there. The phase of the reliability has
+confirmed the reading of the same three files (§4.7 of its report), and the
+numbers of that stretch come out a second time with the package `0051cee9`
+(the four minutes of 08:24: 1 buffering event of 2,584 ms, 0 underruns, 0
+errors, 0 stalls, 0 jumps of the position, 0 reconnects, 1 reader, 4,217,968
+bytes). §4.10.2 of the report of the phase.
+
 **A defect of the build of this phase was found by the check of the reader of
 the ring buffer**, which the phase of the reliability made for itself
 (`scripts/reader-check.py`, the 3rd of November, in the evening): while a
