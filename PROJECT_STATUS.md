@@ -1664,3 +1664,12 @@ two phases together and it is the build the decision of the owner is about.
 The package was pulled out of the phone again and hashed: 17,576,021 bytes,
 sha256 `d3ed7574…`. The rows of the history are 332 and not 331: the app
 wrote the station that the window played. §4.22 of the report of the phase.
+
+**And the window that the other phase took at 14:27 was made with the tree
+without the repair.** The file that was on the phone then is the prototype of
+the tree of the morning (`f22712e3`, 17,575,732 bytes, sha256 `c6eb8570…`),
+not the tree that the merge would produce (`558fe66d`, 17,576,021 bytes, sha256
+`d3ed7574…`): the two trees differ in `app/` by five files and 170 lines. The
+numbers of that window stand — the repair is on the path of a change of
+station and of nothing else — but the name of the build belongs to the run
+and not to the moment. §4.19 of the report of the phase.

@@ -406,7 +406,11 @@ number that carries the effect of the stripper. **The counters of the app
 come from an app that two scripts drove**, so they are the counters of a
 shared session, exactly like the run of 06:01 to 06:09 (claim 27). The
 measurement on **Classic Rewind** and on **Xtream Radio 1** is still open, and
-it is the window that the other phase took at 14:27 for it.
+it is the window that the other phase took at 14:27 for it. **That window was
+made with the prototype of the tree of the morning** (`f22712e3`, the tree
+without the repair of the buffer, the package of 17,575,732 bytes with the
+sha256 `c6eb8570...`): the file that was on the phone then is not the file of
+the tree that the merge would produce (§4.19).
 
 The proof on the device: the recording of the first runs was **shorter than the
 stream it recorded**, and the walk of the frames found the break at the first
@@ -2535,8 +2539,21 @@ conflict is the one file of the tracker of the product, and nothing in `app/`.
 
 **The package on the phone.** The package was pulled out of the phone and
 hashed, so that the runs belong to the build and not to a name: 17,575,732
-bytes, sha256 `c6eb8570...`, the same to the byte as the package of the
-build.
+bytes, sha256 `c6eb8570...` — the same to the byte as the package of the
+prototype of the morning (`f22712e3`), which was on the phone at 11:15:54.
+**The tree with the repair is a different file**: 17,576,021 bytes, sha256
+`d3ed7574...`, the package of `558fe66d`; it went on the phone at 12:50:41
+for the storm and at 15:43:28 for the window of §4.22.
+
+**And the window that the other phase took at 14:27 was made with the
+prototype of the morning**, the file of `f22712e3` — the tree without the
+repair. The numbers of that window stand, and the reason is in the code: the
+repair is on the path of a **change of station** and of nothing else
+(`ExoPlayerWrapper.java`: `retireDataSource()` stands in the branch
+`if (!streamUrl.equals(this.streamUrl))`), and the window played one station
+for four minutes. What does not stand is the name: the file that was on the
+phone at 14:27 is not the file of the tree that the merge would produce, and
+the two trees differ in `app/` by five files and 170 lines.
 
 **The features on the phone.**
 
