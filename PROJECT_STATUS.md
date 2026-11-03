@@ -1195,8 +1195,10 @@ station "Xtream Radio 1" twice on the same phone, for the same four minutes:
 against the broken server **655**
 rebuffering events and **34** jumps of the position (the longest 6,418 ms),
 against the repaired server **1** event and **0** jumps, 0 errors, 0
-reconnects. The bytes of the two sessions are the same (4,213,456 and
-4,215,712): the broken stream lost no byte on the wire, it **corrupted** them.
+reconnects. The two sessions carried the same volume of bytes on the wire
+(4,213,456 against 4,215,712 — 2,256 bytes or 0.05 % apart, at the same rate
+of 17.5 kB a second): the broken stream lost no byte on the wire, it
+**corrupted** them.
 (The two halves were not played with the same build: the half that is in order
 is the stretch of 06:05:04 of the build of **this** phase — the three lines of
 the log of the reader are in it, and they are in no other branch — and the
