@@ -1208,15 +1208,26 @@ position, **0** errors, **0** reconnects, **0** stalls, **1** live reader and
 recording against the repaired server. The first attempt of that run was cut
 short after 73 s by a stop that came from outside the app while the other
 session was measuring on the same phone; the app gave the reader up and
-closed the connection in 35 ms, and the run is kept as it was. Against
-the broken server — the copy that cuts the payload of the packets into 184
-bytes instead of 176 — the same build gives 162 underruns, 21 rebuffering
+closed the connection in 35 ms, and the run is kept as it was. The build that
+the phase delivers (`0051cee9`) played the same station the same way on the
+3rd of November at 08:24: **0** underruns, **1** rebuffering event of 2,584 ms,
+**0** jumps, **0** errors, **0** reconnects, **0** stalls, **1** live reader,
+**4,217,968** bytes and **96 %** of the wall clock rendered.
+
+Against the broken server — the copy that cuts the payload of the packets into
+184 bytes instead of 176 — the same build gives 162 underruns, 21 rebuffering
 events and 7 jumps in four minutes, and the rule of the phase opens the stream
-again three times and recovers every time. The bytes of the broken stream are
-the same to the byte as the bytes of the good stream: it corrupts them, it
-does not lose them. What the count of the underruns of a broken stream depends
-on is not known yet; the symptom is the same in every run of it, and the
-player is not the cause of it.
+again three times and recovers every time. **The symptom of the broken stream
+varies from run to run**: the same build against the same broken server gave
+**102** events, **31** jumps, **5** reconnects and **50 %** rendered in the run
+of 08:31, with the bytes the same to the byte, while the build of the recording
+gave 663–677 events in four runs. The gap between the two builds is between
+**6** and **30** times and the numbers never touch each other. The bytes of the
+broken stream are the same to the byte as the bytes of the good stream: it
+corrupts them, it does not lose them. The player is not the cause of it; the
+way the bytes come in is the same in the two builds, and the difference is in
+the policy of the player — the rule of the loop with the budget of the
+reconnects.
 
 **The key `proxySettings` of the file of the preferences is not a loss of
 data, and the file was not written by the scripts of this phase.** Every copy
