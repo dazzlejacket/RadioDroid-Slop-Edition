@@ -2762,6 +2762,43 @@ whole window went against the broken copy, so the 99 events belong to one
 pure run of four minutes, like the 88, 102 and 111 of the build of that
 phase.
 
+**And the same measurement again, with the tree of the merge of the tips of
+this moment.** The other phase asked for it, and the reason is the one that
+has been written down again and again: the build that was measured here was
+the prototype of 12:27, and **the tree of the merge moves with the tips**. The
+tree of the tips of 17:00 was `74630eb2` (a name of a moment: the tracker of
+the product is a part of the tree), and
+
+    git diff 74630eb2 558fe66d -- app/
+
+is **empty** — the code of the tree that the merge writes is the code of the
+prototype, so the package on the phone was the build of the merge and **no new
+build was needed**. The window of 17:07 to 17:12 made the measurement again:
+the same broken copy on 8101, the same station, the same script, the same four
+minutes, the package `558fe66d` on the phone (installed at 17:07:27).
+
+| the number of the session | the run of 12:51 | **the run of 17:07** |
+|---|---|---|
+| The rebuffering events | **99** (41,262 ms) | **102** (48,497 ms) |
+| The audio that was rendered | 120,512 ms of 240,061 ms (50 %) | **119,658 ms of 240,066 ms (49.8 %)** |
+| The jumps of the position | 36 (the longest 8,749 ms) | **35** (the longest 8,714 ms) |
+| The errors and the stalls | 0 and 0 | **0 and 0** |
+| The reconnects | 5 (all of them a success) | **5** (all of them a success) |
+| The rule of the loop | 32 times | **24 times** |
+| The bytes of the stream | 4,217,968 | **4,214,584** |
+| The readers of the ring buffer | 1, and 0 after the stop | **1**, and 0 after the stop |
+
+**So the merged build sits in the first group of the table of the other
+phase**: 88, 102 and 111 events and 48 % to 50.4 % of the wall clock rendered
+for the branch as it is, 654 events and 43 % for the base. The second sample of
+the merge gives **102 events and 49.8 %** — the same group, one sample
+further. The witness has the same shape: the log of the broken copy holds
+**199 lines, six connections and 187 answers** — the opening of the stream and
+the five reconnects of the rule of the loop. The rule of the loop fired **24**
+times, one below the band of 25 to 32 of the table of that phase; the count
+belongs to the run. The evidence is in
+`validation/phase4-recording/merged-storm-check-2-2026-11-03/`.
+
 **The state of the user.** The database held **(2309, 34, 2286)** before the
 window and after it, and the file of the preferences held its ten keys, 40
 stations in the list of the favourites, 1,000 stations of the directory and

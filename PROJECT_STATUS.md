@@ -1523,7 +1523,22 @@ of the wall clock rendered (50 %)**, 1 reader of the ring buffer in every
 reading and 0 after the stop. The same kind of number as the tree of the
 morning (105) — the difference of six events is the variation of the symptom,
 not a change of the build. **The merge softens the storm, it does not take
-it away.** The state of the user was measured before and after: the database
+it away.**
+
+**And the same measurement again at 17:07, with the tree of the merge of the
+tips of that moment.** The tree moves with the tips, the code does not:
+`git diff 74630eb2 558fe66d -- app/` is empty, so the package on the phone was
+the build of the merge and no new build was needed. The same broken copy on
+8101, the same station, the same script, the same four minutes: **102**
+rebuffering events (48,497 ms), **35** jumps of the position, 0 errors, 0
+stalls, **5** reconnects that all succeeded, the rule of the loop **24** times,
+**119,658 ms of 240,066 ms of the wall clock rendered (49.8 %)**, 1 reader of
+the ring buffer; the log of the broken copy holds 199 lines, six connections
+and 187 answers. **The merged build sits in the first group** — 88, 102 and 111
+events and 48 % to 50.4 % for the branch as it is, 654 events and 43 % for the
+base. §4.20 of the report of the phase.
+
+The state of the user was measured before and after: the database
 held (2309, 34, 2286) and the file of the preferences its ten keys, 40
 favourites, 1,000 stations of the directory and 14 of the history; **no
 setting of the user was touched**. The phone was handed back with the app
