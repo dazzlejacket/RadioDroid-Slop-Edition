@@ -1571,3 +1571,11 @@ record.** Three things, and what this phase checked of each of them.
   (`32ecda40`) moves one member and reorders one import, and changes **no
   behaviour**. A note for the merge — the merge, the merged build and the pass
   of the tests on the merged tree stay with the owner. §4.9 of the report.
+* **The check of the reader of the station that is left behind, on the
+  delivered package, on the phone** (the window of the 3rd of November, 16:31
+  to 16:33): one thread of the ring buffer while the first station plays, one
+  thread 8 s and 30 s after the change of the station — and it is a thread
+  with **another number**, so the reader of the old station is gone — and zero
+  after the stop of the playback; the old connection is closed by the app and
+  the old reader is finished **6 ms** after the change. **The claim 15 of the
+  session of the recording needs no correction.** §2.7 of the report.
