@@ -1665,7 +1665,11 @@ The package was pulled out of the phone again and hashed: 17,576,021 bytes,
 sha256 `d3ed7574…`. **It was on the phone from 16:16:01 until 16:31:04**, when
 the other phase took it for the check of the reader of the station that is left
 behind and put its delivered package on it (`0051cee9`, 17,532,948 bytes, sha256
-`dd1c21fe…`, pulled off the device and hashed). The rows of the history are 332
+`dd1c21fe…`, pulled off the device and hashed). **Since 16:41:24 the build of
+the merge is on the phone again**, at the request of that phase: it asked that
+the phone carry the prototype of the tree of the merge again after its window,
+and it does — the package was pulled out of the phone again and hashed:
+17,576,021 bytes, sha256 `d3ed7574…`. The rows of the history are 332
 and not 331: the app wrote the station that the window played. §4.22 of the
 report of the phase.
 
