@@ -1356,6 +1356,45 @@ created, and a capture holds what the log of the device still has. In the
 whole workspace the line stands **once**: in the log of the device of the
 check of the merge, at 11:51:02.
 
+**The build of a run is in the run itself.** The build of the phase of the
+reliability writes **four** lines when it ends a stream — "The ring buffer of
+the stream is released.", "The connection of the stream is closed by the
+app.", "The connection of the stream is closed." and "The reader of the
+stream is finished." — and the build of this branch writes none of them
+(`git grep` finds them in `f649c77e`, in `0051cee9` and in the tree of the
+merge `558fe66d`, and in **no** commit of this branch: `97f1d263` and
+`2b7678f8` give nothing). The file of a run therefore says which build made
+it, and no inference is needed:
+
+| the file | the window | the lines | the build |
+|---|---|---|---|
+| `sessions-xtream-again/whole/xtream-radio-1.json` (this phase) | 06:04:39 – 06:09:04 | **4** | the reliability phase |
+| `sessions-xtream-again/broken/xtream-radio-1.json` (this phase) | 06:22:54 – 06:23:05 | 0 | this phase |
+| `sessions/xtream-radio-1-my-build.json` (the other phase) | 06:04:32 – 06:06:54 | **4** | the reliability phase |
+| `sessions/xtream-radio-1-good-interrupted.json` (the other phase) | 06:56:51 – 07:00:51 | **4** | the reliability phase |
+| `sessions/xtream-radio-1-clean.json` (the other phase) | 06:14:10 – 06:17:45 | 16 (four streams ended) | the reliability phase |
+| `sessions/xtream-radio-1-good.json` (the other phase) | 07:05:36 – 07:09:56 | **4** | the reliability phase |
+| `sessions/xtream-radio-1-good-fixed-build.json` (the other phase) | 08:25:40 – 08:30:12 | **4** | the reliability phase |
+| `sessions/xtream-radio-1-broken-fixed-build.json` (the other phase) | 08:33:26 – 08:34:20 | **4** | the reliability phase |
+| `sessions/clean-ab-in-order.json` (this phase) | 09:56:52 – 10:01:25 | 0 | this phase |
+| `sessions/clean-ab-2-in-order.json` (this phase) | 10:06:08 – 10:10:22 | 0 | this phase |
+| `sessions-corrected/xtream-radio-1.json` (this phase) | 03:26:19 – 03:30:48 | 0 | this phase |
+| `merged-storm-check-2026-11-03/sessions-merged-storm/merged-storm.json` (this phase) | 12:53:40 – 12:54:29 | **4** | the build of the merge |
+
+The count is a count of whole lines, and the line "The connection of the
+stream is closed by the app." holds the text of the line "The connection of
+the stream is closed." — the script
+`validation/phase4-recording/count-end-lines.py` walks both folders of the
+workspace and prints the table. The last row is the cross-check of the merge:
+the build of the merge writes the lines of the reliability phase, because it
+holds its code.
+
+**What the absence of the lines does not say.** It says that the run was not
+made by the build of the reliability phase. That the runs of this phase were
+made by the build of this phase is proved the other way round: by the record
+of the installations of the phone, and by the stripper of the metadata of the
+ice (the bytes of the two stations that carry metadata blocks, §4.9).
+
 | the station "Xtream Radio 1", four minutes | the stream with the eight bytes lost | the stream in order |
 |---|---|---|
 | The rebuffering | **655** events | **1** event |

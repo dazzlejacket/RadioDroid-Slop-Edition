@@ -1236,7 +1236,9 @@ things: the entries of the exits are the ends of the processes,
 (FORCE STOP)` is a stop from the shell. The entry of **06:01:04** is an
 installation — the one of the build of the reliability phase (f649c77e), which
 replaced the package of this phase of 05:57:03 — and the script of this phase
-installed nothing that night, so the app of the session of this phase (pid
+installed nothing between 05:57:03 and that stretch (the next installation of
+this phase was at 06:18:44, after the broken half had been measured) — so the
+app of the session of this phase (pid
 31628) **ran the build of the other phase**. The stretch of 06:05:04 to
 06:06:54 was therefore played with f649c77e, and it was cut in two at 06:04:30
 by the force-stop of the script of the session of this phase (the run of the
@@ -1251,6 +1253,23 @@ numbers of that stretch come out a second time with the package `0051cee9`
 (the four minutes of 08:24: 1 buffering event of 2,584 ms, 0 underruns, 0
 errors, 0 stalls, 0 jumps of the position, 0 reconnects, 1 reader, 4,217,968
 bytes). §4.10.2 of the report of the phase.
+
+**The build of a run is in the file of the run.** The build of the phase of the
+reliability writes **four** lines when it ends a stream — "The ring buffer of
+the stream is released.", "The connection of the stream is closed by the app.",
+"The connection of the stream is closed." and "The reader of the stream is
+finished." — and the build of this phase writes none of them: `git grep` finds
+them in `f649c77e`, in `0051cee9` and in the tree of the merge `558fe66d`, and
+in **no** commit of this branch. The file of a run says therefore which build
+made it, without any inference: the file of the half in order of the evening
+(`sessions-xtream-again/whole/xtream-radio-1.json`, 06:04:39 – 06:09:04)
+carries the four lines → the build of the reliability phase; the file of the
+broken half (`sessions-xtream-again/broken/xtream-radio-1.json`, 06:22:54 –
+06:23:05) carries none → the build of this phase. The script that counts them
+in both folders of the workspace is
+`validation/phase4-recording/count-end-lines.py`, and the file of the storm of
+the build of the merge (12:53:40) carries them too, because the merge holds
+the code of the reliability phase. §4.10 of the report of the phase.
 
 **A defect of the build of this phase was found by the check of the reader of
 the ring buffer**, which the phase of the reliability made for itself
