@@ -1538,6 +1538,26 @@ and 187 answers. **The merged build sits in the first group** — 88, 102 and 11
 events and 48 % to 50.4 % for the branch as it is, 654 events and 43 % for the
 base. §4.20 of the report of the phase.
 
+**The four failures of the window of 11:15 were the tool of the workspace and
+not the build.** The other phase named the defect: the result of `uiautomator
+dump` was not looked at, and the file of the last dump was not removed before
+the dump, so a failed dump left the screen of an earlier moment on the phone
+and the tool read it as if it were the screen of now. The cause was measured
+on the phone: **no process holds the service of the dump**, the kill finds
+nothing to kill, no wait helps, and the message of the failure stands on
+**stderr** while the stdout of a failed dump is empty. The state that fails is
+the phone that dozes, and it has two shapes: the dump answers "null root
+node" and writes no file, or it succeeds and shows the lock screen (seventeen
+nodes, not one text) — which the tool reads as a screen without the wanted
+text. The cure is the same for both: the screen has to be awake. **The fix is
+now in the tool** (`scripts/ui.py`, `dump_root()`, and the five other copies
+call it), with the console in UTF-8 so that a text of the screen cannot stop
+the report. In the failing state the fixed tool reads the screen of now: 37
+lines, the texts and their bounds, exit code 0. The window of 11:15 carried
+the **merge of 11:00** (`f22712e3`, without the repair of the buffer), so its
+numbers carry that name; the numbers of the storm are the numbers of
+`558fe66d`. §4.23 of the report of the phase.
+
 The state of the user was measured before and after: the database
 held (2309, 34, 2286) and the file of the preferences its ten keys, 40
 favourites, 1,000 stations of the directory and 14 of the history; **no

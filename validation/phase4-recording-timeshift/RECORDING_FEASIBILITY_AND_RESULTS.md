@@ -2717,14 +2717,20 @@ repair.
 ### 4.20 The storm of the broken stream in the build of the merge
 
 The storm was the one number of the build of the merge that was missing
-(§5.6): the session of the workspace could not open the search of the app on
-this build, twice, so the station was never played against the broken copy.
-The session ran a third time with the **list of the history** instead of the
-search — the search is the slow part of the tool on this phone (§4.19), the
-history is not — and the station played against the broken copy for four
-minutes on the build of the merge with the repair of the buffer (558fe66d,
-the free package of 17,576,021 bytes, sha256 `d3ed7574...`, the same file as
-the package of the build).
+(§5.6): the session of the workspace could not open the search of the app,
+twice, so the station was never played against the broken copy. **Those two
+failures were readings of the screen and not the build** (§4.23): the dump of
+the screen fails on a phone that dozes, and the tool read the screen of an
+earlier moment as if it were the screen of now. **The phone carried the merge
+of 11:00 then** (`f22712e3`, 17,575,732 bytes, sha256 `c6eb8570…`, the package
+that was pulled off the device at 11:15:54) — the tree without the repair of
+the buffer; the package with the repair came at 12:50:41, and the number was
+measured after it. The session ran a third time with the **list of the
+history** instead of the search — the search is the slow part of the tool on
+this phone (§4.19), the history is not — and the station played against the
+broken copy for four minutes on the build of the merge with the repair of the
+buffer (558fe66d, the free package of 17,576,021 bytes, sha256 `d3ed7574...`,
+the same file as the package of the build).
 
 | the number of the session | the base 0209ef73 | this phase 97f1d263 | the reliability phase 0051cee9 | the tree of the morning 9091e949 | **the build of the merge 558fe66d** |
 |---|---|---|---|---|---|
@@ -3056,12 +3062,90 @@ an earlier moment on the phone and the tool reads it as if it were now) are
 window in `validation/phase4-recording/merged-window-2026-11-03/uifix.py`,
 which is imported before the check, so that the check binds the fixed reading
 of the screen; the scripts of the workspace were not touched while the window
-of the other phase ran with them.
+of the other phase ran with them. **The fix is now in the tool itself**, with
+the cause of the failure measured on the phone (§4.23).
 
 The evidence is in `validation/phase4-recording/merged-window-2026-11-03/`
 (the log of the window, the report of the clip, the file of the recording of
 the transport stream, the file of the session of the storm, the two packages
 that were pulled off the phone and the copy of the file of the preferences).
+
+### 4.23 The reading of the screen: the tool, not the build
+
+The other phase named the defect of the tool of the workspace and the shape of
+the four failures: the result of `uiautomator dump` is not looked at, and the
+file of the last dump is not removed before the dump. A failed dump therefore
+leaves the file of an earlier dump on the phone, the `cat` reads it, and the
+tool reads **the screen of an earlier moment** as if it were the screen of now
+— without an error. The button of the recording was "not found", the indicator
+was empty, `open_drawer()` found no "RadioDroid" and `open_search()` had no
+field, and the check of the reconnect measured an app that never played.
+
+**The cause was measured on the phone, and it is not a stuck service.** The
+phone was mine, and the measurement is in
+`validation/phase4-recording/ui-dump-service-2026-11-03/`:
+
+| the question | the measurement | the answer |
+|---|---|---|
+| Is a service of the dump held by a process? | `ps -A` before, during and after the failure | **no** — no process holds it |
+| Does `adb shell pkill -f uiautomator` clear it? | the kill, then the dump after 1 s, 3 s, 8 s and 20 s | **nothing to kill** (exit 1) and the dump still fails |
+| Does waiting help? | the same four dumps | **no** |
+| What does the dump answer? | the two streams read apart | **`ERROR: null root node returned by UiTestAutomationBridge.` on stderr**, and the stdout of the failed dump is **empty** |
+| Is the dark display the cause? | the phone left alone for three minutes with the display off (`mScreenState=OFF`) | **no** — the dump works for minutes in that state |
+| What is the state that fails? | `dumpsys power` and `dumpsys display` with every dump | **the phone that dozes** (`mWakefulness=Dozing`) — and there the dump has **two** shapes |
+
+The two shapes of the failure are the two halves of the four failures:
+
+1. **the dump fails** — "null root node", the file is not written, and the
+   reading of the tool is empty (or, before the removal of the file, the
+   screen of an earlier moment);
+2. **the dump succeeds and shows the lock screen** — the tree of the dozing
+   phone is `com.android.systemui:id/legacy_window_root`: **17 nodes and not
+   one text**. The tool reads that as a screen without the wanted text, and it
+   says so without an error.
+
+The cure is the same for both: **the screen has to be awake**. The tool of the
+workspace already had `wake_screen()`; the reading of the screen did not use
+it.
+
+**The fix is in one place, and the other five copies use it.** `scripts/ui.py`
+got `dump_root()`, which is the single decision:
+
+* the screen is woken up before the dump when it dozes,
+* the file of the dump is removed before the dump,
+* the result of the dump is looked at **on stdout and on stderr** — the
+  message of the failure stands on stderr and the stdout of a failed dump is
+  empty, so a check of stdout alone never sees the failure,
+* a dump that fails is tried again with the screen awake, and a read that
+  fails is reported as a failure instead of being an empty screen.
+
+The five other copies of the reading (`ibero-check.py`, `integration-check.py`
+— twice, `phase13-ui-check.py` — three times, `phase3-check.py` — twice and
+`player-check.py`) call `dump_root()` now, and the driver of PowerShell
+(`scripts/ui.ps1`) reads the two streams and wakes the screen as well. The
+removal of the file of the dump was already there since 16:01 (the commit
+`5cf76b2` of the workspace); what was missing was the look at the result of
+the dump and the wake.
+
+**And a second defect of the tool, found by the test of the fix.** The console
+of Windows is cp1252, and a text of the screen can hold a character that it
+cannot encode — the narrow no-break space of the file manager, U+202F. The
+tool stopped in the middle of the report with a `UnicodeEncodeError`. The
+console is now UTF-8, and it is set in `scripts/ui.py` at the import, so that
+every tool that reads the screen has it.
+
+**The test of the fix.** In the failing state (the phone dozing, the display
+off), the reading of the tool gave nothing: the dump answered "null root
+node" and wrote no file, or it wrote the lock screen with its seventeen nodes
+and not one text. **The tool of the workspace reads the screen of now in the
+same state: 37 lines of the screen**, with the texts and their bounds, and
+the exit code 0. The commands and their results are in
+`validation/phase4-recording/ui-dump-service-2026-11-03/`.
+
+**What this says about the four failures.** They were the tool, and the
+builds of the two windows were the merge of 11:00 (`f22712e3`, without the
+repair of the buffer) and the build with the repair (`558fe66d`). The numbers
+of the storm (§4.20) are the numbers of `558fe66d`, and they stand.
 
 ---
 
@@ -3179,9 +3263,11 @@ phase does not rewrite.
 The storm of the broken stream has a number of its own in the build of the
 merge now (§4.20): **99** rebuffering events, 50 % of the wall clock
 rendered, five reconnects that all succeeded. The session of the workspace
-could not open the search of the app on this build, twice, and the number was
-missing for a while; the session ran a third time with the list of the
-history and the number is there.
+could not open the search of the app, twice, and the number was missing for a
+while; **the two failures were readings of the screen and not the build**
+(§4.23), and the build on the phone then was the merge of 11:00
+(`f22712e3`), not the build with the repair. The session ran a third time
+with the list of the history and the number is there.
 
 **What is not claimed: that the merge takes the storm away.** It softens it —
 99 events and 50 % of the wall clock rendered against the 654 events and the
