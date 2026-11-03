@@ -1147,11 +1147,15 @@ two names — `git grep RadioRingBuffer 0209ef73 -- app/src/main/java` finds
 `RadioRingBufferReader` and nothing else — and it closes the connection of a
 stream that is left in the reader thread, when the read of the socket ends.
 **So the "2" of the build of the recording is two readers** — the one that plays
-and the one of the lookup that is left behind — and the hypothesis of the phase
-of the recording (the data source of the lookup leaves its reader thread
-behind) is the one that fits the code. This phase closes the connection in the
-app itself, in a thread of its own (`2224b9e6`), so the read of the socket ends
-at once and the reader ends with it.
+and the one of the station that is left behind. **Which one it is, the phase of
+the recording measured on the 3rd of November at 06:52** with the build
+`97f1d263`: after a change of the station the reader of the old station is
+still there 8 s and 45 s after the change and after the playback is stopped,
+and the old connection is not closed either (the server saw the requests of the
+old stream go on for 87 s after the change and after the stop) — the lookup of
+a link is not the cause, **a change of the station is**. This phase closes the
+connection in the app itself, in a thread of its own (`2224b9e6`), so the read
+of the socket ends at once and the reader ends with it.
 
 **One phone, one session, one build.** The window of the 3rd of November shows
 what two sessions on one phone do to each other. The script of this phase
