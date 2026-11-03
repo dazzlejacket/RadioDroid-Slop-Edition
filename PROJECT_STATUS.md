@@ -1158,7 +1158,7 @@ what two sessions on one phone do to each other. The script of this phase
 installed its package (`f649c77e`) at 06:01:04, force-stopped the app at
 06:02:20 and opened the station at 06:02:54; the script of the session of the
 recording force-stopped the app at **06:04:30** — which cut the run of this
-phase after 97 s — and opened its own station at 06:05:04, on the build of
+phase after 96 s — and opened its own station at 06:05:04, on the build of
 this phase; the end of the window of the script of this phase stopped that
 playback at **06:06:54**. The two files of the stretch (written at 06:06:59
 and at 06:09:09) hold the same numbers, because both scripts read the same
