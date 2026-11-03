@@ -1,0 +1,179 @@
+{
+  "station": "Xtream Radio 1",
+  "search_term": "Xtream Radio 1",
+  "match": "exact",
+  "list": "search",
+  "tag": "clean-ab-2-in-order",
+  "requested_minutes": 4.0,
+  "measured_seconds": 244.6,
+  "metrics": {
+    "what": "playback_metrics",
+    "audio_underruns": "0",
+    "buffering_events": "1",
+    "buffering_longest_ms": "2601",
+    "buffering_total_ms": "2601",
+    "bytes": "4215712",
+    "decoder_errors": "0",
+    "duration_ms": "240218",
+    "errors": "0",
+    "extractor_errors": "0",
+    "first_audio_ms": "2864",
+    "longest_position_jump_ms": "0",
+    "longest_stall_ms": "0",
+    "playing_state_ms": "237458",
+    "position_jumps": "0",
+    "position_ms": "235304",
+    "reconnect_successes": "0",
+    "reconnects": "0",
+    "recovery_ms": "-1",
+    "rendered_progress_ms": "231427",
+    "stalls": "0",
+    "timestamp_discontinuities": "0",
+    "transport_errors": "0",
+    "unexpected_stops": "0"
+  },
+  "radio_browser": {},
+  "readings": [
+    {
+      "at_seconds": 20.3,
+      "readers": 1,
+      "threads": 65,
+      "pid": "26434"
+    },
+    {
+      "at_seconds": 40.6,
+      "readers": 1,
+      "threads": 64,
+      "pid": "26434"
+    },
+    {
+      "at_seconds": 60.9,
+      "readers": 1,
+      "threads": 64,
+      "pid": "26434"
+    },
+    {
+      "at_seconds": 81.1,
+      "readers": 1,
+      "threads": 63,
+      "pid": "26434"
+    },
+    {
+      "at_seconds": 101.4,
+      "readers": 1,
+      "threads": 63,
+      "pid": "26434"
+    },
+    {
+      "at_seconds": 121.7,
+      "readers": 1,
+      "threads": 63,
+      "pid": "26434"
+    },
+    {
+      "at_seconds": 141.9,
+      "readers": 1,
+      "threads": 64,
+      "pid": "26434"
+    },
+    {
+      "at_seconds": 162.2,
+      "readers": 1,
+      "threads": 64,
+      "pid": "26434"
+    },
+    {
+      "at_seconds": 182.5,
+      "readers": 1,
+      "threads": 64,
+      "pid": "26434"
+    },
+    {
+      "at_seconds": 202.8,
+      "readers": 1,
+      "threads": 63,
+      "pid": "26434"
+    },
+    {
+      "at_seconds": 223.0,
+      "readers": 1,
+      "threads": 63,
+      "pid": "26434"
+    },
+    {
+      "at_seconds": 240.3,
+      "readers": 1,
+      "threads": 63,
+      "pid": "26434"
+    },
+    {
+      "at_seconds": 244.6,
+      "readers": 0,
+      "threads": 56,
+      "pid": "26434",
+      "after_stop": true
+    }
+  ],
+  "max_readers": 1,
+  "counts": {
+    "radio_browser_questions": 0,
+    "downloads": 0,
+    "errors": 0,
+    "reconnect_lines": 0,
+    "recovery_lines": 0,
+    "metadata_lines": 1,
+    "stall_lines": 0
+  },
+  "error_lines": [],
+  "reconnect_lines": [],
+  "stall_lines": [],
+  "metadata_lines": [
+    "11-03 10:06:24.597 I/PLAY    (26434): MEDIASESSION title=null artist=null album=Xtream Radio 1 displayTitle=null subtitle=null"
+  ],
+  "download_lines": [],
+  "stream_lines": [
+    "11-03 10:06:21.984 I/ExoPlayerWrapper(26434): The stream is opened. url=http://127.0.0.1:8099/xtream/live/radiodroid/secret/1.ts hls=false newPlayer=true rewindBuffer=true retryTimeout=10s retryDelay=1000ms"
+  ],
+  "radio_browser_lines": [],
+  "all_lines": [
+    "11-03 10:06:08.420 I/ImeTracker(26434): net.programmierecke.radiodroid2:aa4ee9e1: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false",
+    "11-03 10:06:08.420 I/ImeTracker(26434): net.programmierecke.radiodroid2:aa4ee9e1: onFailed at PHASE_CLIENT_VIEW_SERVED",
+    "11-03 10:06:08.464 I/ImeTracker(26434): net.programmierecke.radiodroid2:df46570: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false",
+    "11-03 10:06:08.465 I/ImeTracker(26434): net.programmierecke.radiodroid2:df46570: onFailed at PHASE_CLIENT_VIEW_SERVED",
+    "11-03 10:06:14.910 I/ImeTracker(26434): net.programmierecke.radiodroid2:98ab7f4a: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser true",
+    "11-03 10:06:15.032 W/InteractionJankMonitor(26434): Initializing without READ_DEVICE_CONFIG permission. enabled=false, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=net.programmierecke.radiodroid2",
+    "11-03 10:06:15.329 I/ImeTracker(26434): net.programmierecke.radiodroid2:98ab7f4a: onShown",
+    "11-03 10:06:21.753 D/PLAY    (26434): acquiring audio focus.",
+    "11-03 10:06:21.758 D/PLAY    (26434): enabling media session.",
+    "11-03 10:06:21.763 D/PLAY    (26434): acquiring wake lock and wifi lock.",
+    "11-03 10:06:21.870 I/ExoPlayerImpl(26434): Init c6fe800 [AndroidXMedia3/1.11.0] [cancunn, moto g power 5G - 2024, motorola, 35]",
+    "11-03 10:06:21.975 I/ExoPlayerWrapper(26434): Buffering started. playWhenReady=false",
+    "11-03 10:06:21.980 I/ExoPlayerWrapper(26434): Buffering started. playWhenReady=true",
+    "11-03 10:06:21.984 I/ExoPlayerWrapper(26434): The stream is opened. url=http://127.0.0.1:8099/xtream/live/radiodroid/secret/1.ts hls=false newPlayer=true rewindBuffer=true retryTimeout=10s retryDelay=1000ms",
+    "11-03 10:06:22.207 D/RadioDroidBrowser(26434): Setting list style for playables",
+    "11-03 10:06:24.576 I/ExoPlayerWrapper(26434): Buffering ended after 2596 ms. playWhenReady=true",
+    "11-03 10:06:24.581 D/PLAY    (26434): Open audio effect control session, session id=1505",
+    "11-03 10:06:24.597 I/PLAY    (26434): MEDIASESSION title=null artist=null album=Xtream Radio 1 displayTitle=null subtitle=null",
+    "11-03 10:06:38.169 I/PLAY    (26434): METADATA_DISCOVERY result=no-fresh-exact-match",
+    "11-03 10:06:52.255 D/RadioDroid(26434): PAUSED",
+    "11-03 10:07:26.034 I/ExoPlayerWrapper(26434): DIAG what=playback_metrics audio_underruns=0 buffering_events=1 buffering_longest_ms=2601 buffering_total_ms=2601 bytes=1124240 decoder_errors=0 duration_ms=64209 errors=0 extractor_errors=0 first_audio_ms=2864 longest_position_jump_ms=0 longest_stall_ms=0 playing_state_ms=61449 position_jumps=0 position_ms=61206 reconnect_successes=0 reconnects=0 recovery_ms=-1 rendered_progress_ms=58724 stalls=0 timestamp_discontinuities=0 transport_errors=0 unexpected_stops=0",
+    "11-03 10:07:26.039 I/ExoPlayerWrapper(26434): The playback numbers (running) are in the log.",
+    "11-03 10:08:26.084 I/ExoPlayerWrapper(26434): DIAG what=playback_metrics audio_underruns=0 buffering_events=1 buffering_longest_ms=2601 buffering_total_ms=2601 bytes=2179296 decoder_errors=0 duration_ms=124260 errors=0 extractor_errors=0 first_audio_ms=2864 longest_position_jump_ms=0 longest_stall_ms=0 playing_state_ms=121500 position_jumps=0 position_ms=121295 reconnect_successes=0 reconnects=0 recovery_ms=-1 rendered_progress_ms=118281 stalls=0 timestamp_discontinuities=0 transport_errors=0 unexpected_stops=0",
+    "11-03 10:08:26.092 I/ExoPlayerWrapper(26434): The playback numbers (running) are in the log.",
+    "11-03 10:09:26.158 I/ExoPlayerWrapper(26434): DIAG what=playback_metrics audio_underruns=0 buffering_events=1 buffering_longest_ms=2601 buffering_total_ms=2601 bytes=3234352 decoder_errors=0 duration_ms=184334 errors=0 extractor_errors=0 first_audio_ms=2864 longest_position_jump_ms=0 longest_stall_ms=0 playing_state_ms=181574 position_jumps=0 position_ms=181350 reconnect_successes=0 reconnects=0 recovery_ms=-1 rendered_progress_ms=177855 stalls=0 timestamp_discontinuities=0 transport_errors=0 unexpected_stops=0",
+    "11-03 10:09:26.163 I/ExoPlayerWrapper(26434): The playback numbers (running) are in the log.",
+    "11-03 10:10:22.007 D/PLAY    (26434): stopping playback.",
+    "11-03 10:10:22.007 D/PLAY    (26434): releasing audio focus.",
+    "11-03 10:10:22.012 D/PLAY    (26434): disabling media session.",
+    "11-03 10:10:22.015 D/PLAY    (26434): releasing wake lock and wifi lock.",
+    "11-03 10:10:22.030 I/ExoPlayerWrapper(26434): Stop: the player is stopped and released.",
+    "11-03 10:10:22.039 I/ExoPlayerWrapper(26434): DIAG what=playback_metrics audio_underruns=0 buffering_events=1 buffering_longest_ms=2601 buffering_total_ms=2601 bytes=4215712 decoder_errors=0 duration_ms=240218 errors=0 extractor_errors=0 first_audio_ms=2864 longest_position_jump_ms=0 longest_stall_ms=0 playing_state_ms=237458 position_jumps=0 position_ms=235304 reconnect_successes=0 reconnects=0 recovery_ms=-1 rendered_progress_ms=231427 stalls=0 timestamp_discontinuities=0 transport_errors=0 unexpected_stops=0",
+    "11-03 10:10:22.042 I/ExoPlayerWrapper(26434): The playback numbers (stopped) are in the log.",
+    "11-03 10:10:22.051 I/ExoPlayerWrapper(26434): Player is idle. playWhenReady=true",
+    "11-03 10:10:22.055 I/ExoPlayerImpl(26434): Release c6fe800 [AndroidXMedia3/1.11.0] [cancunn, moto g power 5G - 2024, motorola, 35] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor]",
+    "11-03 10:10:22.114 D/PLAY    (26434): Close audio effect control session, session id=1505",
+    "11-03 10:10:22.117 D/PLAY    (26434): stopping playback.",
+    "11-03 10:10:22.117 D/PLAY    (26434): releasing audio focus.",
+    "11-03 10:10:22.119 D/PLAY    (26434): releasing wake lock and wifi lock."
+  ]
+}

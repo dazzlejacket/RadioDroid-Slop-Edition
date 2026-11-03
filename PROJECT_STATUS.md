@@ -1308,3 +1308,14 @@ a second): **the broken stream loses no byte, it corrupts them.**
 
 Evidence: [the clean A/B](../validation/phase4-recording/clean-ab-2026-11-03/RESULTS.txt),
 §4.16 of the report of the phase.
+
+**And a second time, in the order of the other phase** (the half in order
+first, then the broken half): the half in order gives **1** rebuffering event
+of 2,601 ms, **0** underruns, **0** jumps and 96 % of the wall clock rendered,
+the broken half **663** rebuffering events, **1,223** underruns, 39 jumps and
+41 %. The order of the halves changes nothing — the two measurements of the
+broken half are 663 and 658 events, the two of the half in order are 1 event
+and 0 jumps. The rule of the turns of the phone is now **rule 20 of
+`AGENTS.md`**. Evidence:
+[the second A/B](../validation/phase4-recording/clean-ab-2-2026-11-03/RESULTS.txt),
+§4.17 of the report of the phase.

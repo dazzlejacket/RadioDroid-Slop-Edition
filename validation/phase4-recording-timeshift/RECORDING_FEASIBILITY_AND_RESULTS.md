@@ -1461,6 +1461,36 @@ holds no `adb reverse`) — so it was done by hand, by one of the two phases,
 without a word. The rule stands: whoever switches the tunnel says so, and it
 is left at 8099 → 8099 at the end of every turn.
 
+**And the collision of 06:13:08 was the fault of the other phase.** The
+reliability phase has written it down itself (§8.12 of its report and the
+commit `09af9e6` of the workspace): its installation at 06:13:08 landed in
+the middle of the second half of this phase, and its `adb logcat -c` took
+the lines of that run with it. The run of 06:12:40 of this phase is
+therefore lost, and **this phase has no "whole" half of that A/B of its
+own**: the file `sessions-xtream-again/whole/xtream-radio-1.json` carries
+the 46 lines of the log of the process **31628** of the other phase (between
+06:04:39 and 06:09:04) and the numbers of that run — 110,050 ms, 1,929,256
+bytes, the first audio after 2,875 ms, the numbers of
+`validation/phase5-reliability/sessions/xtream-radio-1-my-build.json` — and
+its readings show the reader of the stream at 101.3 s and **0 from 121.6 s
+on**, so the 110 s of the metrics are the second part of a run that was cut
+and not the tail of a run in which the app was still looking for the link of
+the station. The reading of this phase was the same before the other phase
+wrote it down — it comes from the exits of the system and the pids of the
+two files (§4.10) — and it is now confirmed by the other phase.
+
+**The rule of the turns of the phone is written down in the workspace**
+(`AGENTS.md`, rule 20): the phone is shared state, a turn is announced
+before it starts and given back with a word when it is over, the tunnel is
+left at 8099 → 8099 at the end of every turn, an installation in a foreign
+turn cuts that run, and a change of the tunnel does **not** break a
+connection that is already open — a session that starts in the middle of a
+foreign turn inherits that stream and has to be started again after the turn
+is over. That is why the run of 06:13:45 of the other phase went against
+the broken copy even though the tunnel was switched in the middle of a
+foreign half. The clean A/B of §4.16 is the first run of this phase that
+stands under that rule from end to end.
+
 ### 4.11 What was lost in the middle of the run, and the two threads of the ring buffer
 
 Two things went wrong in the first run of the nine sessions, and both are
@@ -1856,6 +1886,39 @@ the other runs of this phase, next to the 654 of the base (§4.14) and next
 to the 111 of the build of the reliability phase (§4.14).
 
 The evidence is in `clean-ab-2026-11-03/`.
+
+### 4.17 The A/B again, in the order of the other phase
+
+The first clean A/B of §4.16 ran the broken half first and the half in order
+second. The other phase asked for the order the other way round — the half in
+order first, then the broken half — so that the table of its report reads in
+that order. Both halves of §4.16 are pure runs with a witness in the log of
+the server that answered them, so the order is not a condition of the
+numbers; this run is the pair in that order, and it is a second, independent
+measurement of the same thing.
+
+| the number of the session | the transport stream in order (8099) | the broken transport stream (8101) |
+|---|---|---|
+| The duration of the run | 240,218 ms | 240,207 ms |
+| The time to the first audio | 2,864 ms | 2,876 ms |
+| The rebuffering events | **1** | **663** |
+| The time spent buffering | 2,601 ms | 24,104 ms |
+| The underruns | **0** | **1,223** |
+| The audio that was rendered | 231,427 ms (96 %) | 98,931 ms (41 %) |
+| The jumps of the position | 0 | 39 (the longest 8,184 ms) |
+| The stalls, the errors, the reconnects | 0, 0, 0 | 0, 0, 0 |
+| The bytes of the stream | 4,215,712 | 4,215,712 |
+| The readers of the ring buffer | 1 | 1 |
+
+**The order of the halves changes nothing.** The broken half of this run (663
+events, 1,223 underruns, 41 %) and the broken half of §4.16 (658 events,
+1,214 underruns, 42 %) are the same measurement, and so are the halves in
+order (1 event, 0 underruns, 0 jumps, 96 %).
+
+The witnesses are the logs of the two servers again: `good-server-log.txt`
+(10:06:10 – 10:10:24) and `broken-copy-log.txt` (10:10:34 – 10:15:09).
+
+The evidence is in `clean-ab-2-2026-11-03/`.
 
 ---
 

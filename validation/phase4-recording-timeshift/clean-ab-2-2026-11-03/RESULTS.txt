@@ -1,0 +1,98 @@
+The A/B of this phase, the second time, in the order of the other phase
+3rd of November 2026 - the phase of the recording
+
+WHY IT WAS DONE A SECOND TIME
+    The first clean A/B of this phase (clean-ab-2026-11-03, 09:51 - 10:01)
+    ran the broken half first and the half in order second. The other phase
+    asked for the order the other way round - the half in order first, then
+    the broken half - so that the table of its report reads in that order.
+
+    Both halves of the first A/B are pure runs with a witness in the log of
+    the server that answered them, so the order is not a condition of the
+    numbers. This run is the pair in the order of the other phase, and it is
+    a second, independent measurement of the same thing.
+
+THE BUILD
+    The build of this phase: 97f1d263, the package of the phase.
+        RadioDroid-free-debug-DEV-0.86.912-morckx-97f1d263.apk
+        17,564,498 bytes
+        sha256 E454ABC3F60B76A156CBF115E88DE324CF45BAD57BE42BB0289BD243CB84BBFD
+
+THE RUN
+        powershell -NoProfile -ExecutionPolicy Bypass -File run-clean-ab-2.ps1
+
+    10:05:37  the broken copy of the server is started on 8101 (pid 3736)
+    10:05:41  the build of this phase goes on the phone
+    10:05:45  the tunnel: 8099 -> 8099
+    10:05:48  the half in order begins
+    10:10:27  the half in order is over
+    10:10:30  the tunnel: 8099 -> 8101
+    10:10:34  the broken half begins
+    10:15:12  the broken half is over
+    10:15:15  the tunnel: 8099 -> 8099
+    10:15:17  the broken copy of the server is stopped
+
+    The same station, the same four minutes per half, the same script.
+    Nothing else touched the phone in the window and no setting of the user
+    was touched.
+
+THE TWO HALVES
+
+    the transport stream in order (8099)     the broken transport stream (8101)
+    duration_ms                240218        duration_ms                240207
+    first_audio_ms             2864          first_audio_ms             2876
+    playing_state_ms           237458        playing_state_ms           216119
+    rendered_progress_ms       231427        rendered_progress_ms       98931
+      (96 % of the wall clock)                 (41 % of the wall clock)
+    buffering_events           1             buffering_events           663
+    buffering_total_ms         2601          buffering_total_ms         24104
+    audio_underruns            0             audio_underruns            1223
+    position_jumps             0             position_jumps             39
+      (the longest 0 ms)                      (the longest 8184 ms)
+    stalls                     0             stalls                     0
+    errors                     0             errors                     0
+    transport_errors           0             transport_errors           0
+    reconnects                 0             reconnects                 0
+    unexpected_stops           0             unexpected_stops           0
+    bytes                      4215712       bytes                      4215712
+    live readers               1             live readers               1
+
+THE READING
+    The same build plays a stream in order without a hole: **1** buffering
+    event of 2,601 ms in four minutes, **0** underruns, **0** jumps of the
+    position, 0 errors and 96 % of the wall clock rendered. The same build
+    against the broken copy: **663** rebuffering events, **1,223** underruns,
+    39 jumps of the position and 41 % of the wall clock rendered.
+
+    **The order of the halves changes nothing.** The broken half of this run
+    (663 events, 1,223 underruns, 41 %) and the broken half of the first one
+    (658 events, 1,214 underruns, 42 %) are the same measurement, and so are
+    the halves in order (1 event, 0 underruns, 0 jumps, 96 %).
+
+    The number of the broken half belongs next to the 676 and the 663 and
+    669 of the other runs of this phase, next to the 654 of the base and next
+    to the 111 of the build of the reliability phase.
+
+THE WITNESSES
+    good-server-log.txt    the traffic of the phone in the log of the server
+                           in order (10:06:10 - 10:10:24): one connection of
+                           the station.
+    broken-copy-log.txt    the traffic of the phone in the log of the broken
+                           copy (10:10:34 - 10:15:09): the same route, the
+                           same connection.
+    The log of the broken copy holds the traffic of this run and of nothing
+    before it: that copy removes its log at every start, which is why the
+    other phase set STREAM_SERVER_LOG to keep a run.
+
+THE END STATE
+    The phone carries the build of this phase (97f1d263, 17,564,498 bytes),
+    the app is stopped, the tunnel is 8099 -> 8099, the broken copy of the
+    server on 8101 is stopped, and no setting of the user was touched.
+
+THE FILES
+    run-clean-ab-2.ps1          the script of the run
+    run-clean-ab-2.txt          the log of the run
+    sessions/clean-ab-2-in-order.json  the report of the half in order
+    sessions/clean-ab-2-broken.json    the report of the broken half
+    good-server-log.txt         the log of the server in order
+    broken-copy-log.txt         the log of the broken copy
