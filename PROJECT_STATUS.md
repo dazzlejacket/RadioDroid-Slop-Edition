@@ -1346,5 +1346,9 @@ same time and the scripts that open a list of the app failed. `scripts/ui.py`
 knows both layouts now; the scripts that look for the rows of the drawer by
 hand still know the old id only.
 
+**The rule of the base for the metadata of an icy stream loses the bytes of the audio, and this phase has checked it in the code and in a program of its own** (§4.9 of the report). The rule of the base skips the bytes of a metadata block with `canSkip` without lowering the count of the bytes that are still to be skipped, so a read of the connection that ends inside a metadata block costs the stream the bytes of the audio: in **216 of 300** cuts of the same stream the rule of the base loses bytes, and the rule of the stripper of the phase of the recording loses none. The rule of the base is in this branch as well, and the package that this phase delivers has it; the merge is what brings the fix.
+
+**The tree that the merge would produce** (`ca1be67e`, computed with `git merge-tree --write-tree`, unpacked outside the workspace and built there — no branch was moved, nothing was committed, no merge was done) **builds and its whole unit test suite is green: 167 classes, 1397 tests, 0 failures, 0 errors, 3 skipped**. Its measurement on the stations that carry metadata blocks is **open**: it collided with the window of the session of the recording and was thrown away, and the two failures of that check at 11:22:55 are very probably the result of the installation of this phase.
+
 Report: [the results of the phase](validation/phase5-reliability/RESULTS.md).
 Evidence: [the report of the phase](../validation/phase5-reliability/RADIO_RELIABILITY_RESULTS.md).
