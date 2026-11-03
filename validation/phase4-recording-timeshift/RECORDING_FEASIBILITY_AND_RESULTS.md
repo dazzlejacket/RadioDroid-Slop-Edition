@@ -1698,6 +1698,114 @@ stream, and the thread of the spool would be the better place for it. That is
 a note for the merge and not a change of this phase: the storm is not its
 fault, and the repair of the storm belongs to the branch of the playback.
 
+### 4.14 The third point: the base on the phone
+
+The storm of the broken stream follows the build — 663 rebuffering events
+with the build of this phase, 111 with the build of the reliability phase.
+The base of the two branches (0209ef73) had never been on the phone, so the
+third point of the comparison was missing. Without it, the reading "the storm
+is the behaviour of the base" is an argument from the source code and not a
+measurement. It is now a measurement.
+
+The base was built in a worktree of its own, outside the workspace
+(`git worktree add --detach` — no branch moved, nothing committed), and the
+package carries the commit of the base in its resources:
+`RadioDroid-free-debug-DEV-0.86.912-morckx-0209ef73.apk`, 17,521,581 bytes,
+sha256 `F091302CD031D6BF…` — "0209ef73" is in the package, "97f1d263" is
+not. The same station, the same broken copy on 8101, the same four minutes,
+the same script, the tunnel at 8099 → 8101, and no setting of the user
+touched.
+
+| the number of the session | the base 0209ef73 | this phase 97f1d263 (spool on) | this phase 97f1d263 (spool off) | the reliability phase 0051cee9 |
+|---|---|---|---|---|
+| The rebuffering events | **654** | **663** | **669** | **111** |
+| The time spent buffering | 26,212 ms | 24,286 ms | 21,143 ms | 46,780 ms |
+| The audio that was rendered | 103,572 ms of 240,318 ms (43 %) | 101,179 ms of 240,254 ms (42 %) | 104,650 ms of 240,244 ms (43 %) | 121,163 ms of 240,224 ms (50 %) |
+| The underruns | 1,216 | 1,237 | 1,292 | 1,045 |
+| The jumps of the position | 36 (the longest 8,656 ms) | 35 (the longest 7,711 ms) | 41 (the longest 9,185 ms) | 40 (the longest 9,950 ms) |
+| The reconnects | 0 | 0 | 0 | 5 (every one of them a success) |
+| The rule of the loop | — | — | — | 27 times |
+| The bytes of the stream | 4,217,968 | 4,217,968 | 4,215,712 | 4,221,728 |
+| The readers of the ring buffer | 1 | 1 | 1 | 1 |
+
+**The base and this phase are the same.** 654 against 663 and 669 events,
+43 % against 42 % and 43 % of the wall clock rendered, 0 reconnects in all
+three runs, the same number of bytes, one reader of the ring buffer in all
+of them. **The recording code of this phase adds nothing to the storm** — the
+feed of the spool, the stripper of the metadata of the ice and the stop of
+the recording at the change of the station are not in its path.
+
+**The build of the reliability phase is the one that is different**, and the
+way it differs is worth naming: it spends *more* time in the buffering
+(46,780 ms against 26,212 ms), but the gaps are longer and far rarer — a
+sixth of the number of the events — and it renders eight points more of the
+wall clock, because the stream that is opened again plays.
+
+So the storm is the behaviour of the base, and the rule of the loop of the
+reliability phase is what bounds it. The cause that the reliability phase
+named — the feed of the spool of the time shift — was refuted by the A/B of
+the spool (§4.13), and the phase of the reliability has retracted it (outer
+`6bf59d2`, inner `46bed2dc`); its own reading of the spool parts on the
+phone is in `validation/phase5-reliability/spool-parts-after-the-two-runs.txt`
+— the parts carry the times 07:30:57 to 07:34:42, and nothing was written in
+the run with the spool switched off.
+
+The evidence is in `base-build-check-2026-11-03/`.
+
+### 4.15 The tree that the merge would produce, on the phone
+
+The question the owner of the workspace has to decide with is not "does the
+merge work" — that is a question of the text of the code, and §4.14 says
+what the code holds. It is: **does the rule of the loop of the reliability
+phase repair the storm on top of the recording code of this phase**, or does
+the recording code get in the way of the repair? Until now nobody had put
+both on the phone.
+
+The tree that `git merge-tree --write-tree` wrote into the object store
+(9091e949907f42279a9ba0d4965b77e6a56b3d93) was unpacked with `git archive`
+into a folder outside the workspace and built there. **No branch was moved,
+nothing was committed, and no merge was done** — the merge itself is the
+decision of the owner of the workspace and stays open. The package holds
+both features, and the proof is in the dex of the package itself:
+`PlaybackLoopDetector` and `playback_loops` (the reliability phase),
+`IcyFrameStripper`, `TimeshiftSpool` and `TimeshiftManager` (the recording
+phase), `closeConnectionAsync` (the reliability phase) and
+`copyRecentAudioBytes` (the recording phase).
+
+The same station, the same broken copy on 8101, the same four minutes, the
+same script.
+
+| the number of the session | the base 0209ef73 | this phase 97f1d263 | the reliability phase 0051cee9 | **the merged tree 9091e949** |
+|---|---|---|---|---|
+| The rebuffering events | 654 | 663 / 669 | 111 | **105** |
+| The audio that was rendered | 103,572 ms (43 %) | 101,179 / 104,650 ms (42 % / 43 %) | 121,163 ms (50 %) | **121,405 ms of 240,194 ms (50 %)** |
+| The time spent buffering | 26,212 ms | 24,286 / 21,143 ms | 46,780 ms | 44,005 ms |
+| The underruns | 1,216 | 1,237 / 1,292 | 1,045 | 1,057 |
+| The jumps of the position | 36 | 35 / 41 | 40 | 36 (the longest 8,414 ms) |
+| The reconnects | 0 | 0 / 0 | 5 (all of them a success) | **5 (all of them a success)** |
+| The rule of the loop | — | — | 27 times | **25 times** |
+| The bytes of the stream | 4,217,968 | 4,217,968 / 4,215,712 | 4,221,728 | 4,220,036 |
+| The readers of the ring buffer | 1 | 1 / 1 | 1 | 1 |
+
+**The merged tree behaves like the build of the reliability phase**, and not
+like the base: 105 rebuffering events against the 654 of the base, 50 % of
+the wall clock rendered against 43 %, five reconnects that all succeeded and
+25 times the rule of the loop. **The recording code of this phase does not
+get in the way of the repair.**
+
+**And the recording side works in the merged build too**: the spool of the
+time shift was fed during the whole run — the parts on the phone carry the
+times 09:38:25 to 09:42:10, 16 parts of about 264 kB, the rate of the stream
+itself.
+
+What the measurement says about the merge: the merge brings no new defect,
+and the repair of the storm arrives with it. What it does not say: the merge
+is the decision of the owner of the workspace, and a merged build still
+wants its own pass of the unit tests of both branches and a build of the
+committed tree.
+
+The evidence is in `merged-tree-check-2026-11-03/`.
+
 ---
 
 ## 5. What is not there yet

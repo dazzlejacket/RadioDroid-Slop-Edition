@@ -1,0 +1,98 @@
+The base of the two branches on the phone
+3rd of November 2026 - the phase of the recording
+
+THE QUESTION
+    The storm of the broken stream follows the build: 663 rebuffering events
+    with the build of the recording phase, 111 with the build of the
+    reliability phase. The base of the two branches (0209ef73) had never been
+    on the phone, so the third point of the comparison was missing. Without
+    it, the reading "the storm is the behaviour of the base" is an argument
+    from the source code and not a measurement.
+
+THE BUILD
+    The base was built in a worktree of its own, outside the workspace:
+
+        git -C radiodroid-modern worktree add --detach <folder> 0209ef73
+        gradlew.bat :app:assembleFreeDebug
+
+    The package carries the commit of the base in its resources:
+
+        RadioDroid-free-debug-DEV-0.86.912-morckx-0209ef73.apk
+        17,521,581 bytes
+        sha256 F091302CD031D6BFBB95649388F2DD02D32994C02B57795D8FCC3A3039DC6A32
+        "0209ef73" is in the package, "97f1d263" is not.
+
+    No branch was moved and nothing was committed: the worktree stands on a
+    detached HEAD, and the package was thrown away after the measurement.
+
+THE RUN
+        powershell -NoProfile -ExecutionPolicy Bypass -File run-base-check.ps1
+
+    The same station ("Xtream Radio 1"), the same broken copy of the server
+    on 8101, the same four minutes, the same script. The tunnel of the device
+    was 8099 -> 8101. No setting of the user was touched: the time shift
+    stayed at 5 minutes, and the favourites, the history and the stations
+    were not written.
+
+THE NUMBERS OF THE SESSION
+
+    duration_ms                240318
+    first_audio_ms             2836
+    playing_state_ms           214103
+    rendered_progress_ms       103572        (43 % of the wall clock)
+    buffering_events           654
+    buffering_total_ms         26212
+    audio_underruns            1216
+    position_jumps             36            (the longest 8656 ms)
+    stalls                     0
+    errors                     0
+    transport_errors           0
+    reconnects                 0
+    unexpected_stops           0
+    bytes                      4217968
+    live readers               1
+
+THE FOUR RUNS ON THE BROKEN STREAM, ONE PHONE, ONE STATION, ONE SCRIPT
+
+    run                              rendered   events   buffering   underruns  jumps  reconnects  loops
+    base 0209ef73                   103572      654      26212       1216      36      0          -
+    recording 97f1d263 (spool on)   101179      663      24286       1237      35      0          -
+    recording 97f1d263 (spool off)  104650      669      21143       1292      41      0          -
+    reliability 0051cee9            121163      111      46780       1045      40      5 (5 ok)  27
+
+THE READING
+    The base and the build of the recording phase are the same: 654 against
+    663 and 669 events, 43 % against 42 % and 43 % of the wall clock rendered,
+    0 reconnects in all three runs, the same number of bytes, one reader of
+    the ring buffer in all of them. **The recording code of this phase adds
+    nothing to the storm** - the feed of the spool, the stripper of the
+    metadata of the ice and the stop of the recording at the change of the
+    station are not in the path of the storm.
+
+    The build of the reliability phase is the one that is different: 111
+    events (a sixth of the number of the base), 50 % of the wall clock
+    rendered, 5 reconnects that all succeeded and 27 times the rule of the
+    loop. It spends more time in the buffering (46,780 ms against 26,212 ms),
+    but the gaps are longer and far rarer, and the stream that is opened
+    again plays.
+
+    **The storm is therefore the behaviour of the base, and the rule of the
+    loop of the reliability phase is what bounds it.** The cause that the
+    reliability phase named - the feed of the spool of the time shift - was
+    refuted by the A/B of the spool, and the phase of the reliability has
+    retracted it (outer 6bf59d2, inner 46bed2dc). The two phases agree on
+    that, and the evidence of the retraction is in
+    validation/phase5-reliability/spool-parts-after-the-two-runs.txt: the
+    parts of the spool on the phone carry the times 07:30:57 to 07:34:42 and
+    nothing was written in the run with the spool switched off.
+
+THE END STATE
+    The build of the recording phase (97f1d263) is on the phone, the tunnel
+    is 8099 -> 8099, the broken copy of the server on 8101 is stopped, and
+    the setting of the user is at 5 minutes.
+
+THE FILES
+    run-base-check.ps1        the script of the run
+    run-base-check.txt        the log of the run
+    sessions/base-build.json  the report of the session
+    app-log-at-the-end.txt    the log of the app at the end of the run

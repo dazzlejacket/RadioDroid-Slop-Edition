@@ -1,0 +1,117 @@
+The tree that the merge would produce, on the phone
+3rd of November 2026 - the phase of the recording
+
+THE QUESTION
+    The storm of the broken stream follows the build. The base and the build
+    of the recording phase are the same (654 against 663 and 669
+    rebuffering events, see base-build-check-2026-11-03/), and the build of
+    the reliability phase is the one that is different (111 events, 50 % of
+    the wall clock rendered, 5 reconnects).
+
+    The question the owner of the workspace has to decide with is: does the
+    rule of the loop of the reliability phase repair the storm **on top of
+    the recording code of this phase** - or does the recording code get in
+    the way of the repair? Until now nobody had put both on the phone.
+
+THE BUILD
+    The tree is the one that `git merge-tree --write-tree` wrote into the
+    object store (9091e949907f42279a9ba0d4965b77e6a56b3d93). It was
+    unpacked with `git archive` into a folder outside the workspace and
+    built there:
+
+        git -C radiodroid-modern archive --format=tar --output=merged-tree.tar 9091e949
+        gradlew.bat :app:assembleFreeDebug
+
+        RadioDroid-free-debug-DEV-0.86.912-morckx-No commit hash.apk
+        17,575,733 bytes
+        sha256 B4B5CBA20FB56675CBA6F96EC81A2375DE9E59983E8334F2E8C6A1E3AF7593BA
+
+    The name of the package carries no commit, because a tree has no
+    commit - that is the only difference to the packages of the branches.
+
+    The package holds both features, and the proof is in the dex of the
+    package itself:
+
+        PlaybackLoopDetector  -> true      (the reliability phase)
+        playback_loops        -> true      (the metric of the rule of the loop)
+        IcyFrameStripper      -> true      (the recording phase)
+        TimeshiftSpool        -> true      (the recording phase)
+        TimeshiftManager      -> true      (the recording phase)
+        closeConnectionAsync  -> true      (the reliability phase)
+        copyRecentAudioBytes  -> true      (the recording phase)
+
+    **No branch was moved, nothing was committed, no merge was done.** The
+    tree was unpacked into a folder outside the workspace, and the folder was
+    thrown away after the measurement. The merge itself is the decision of
+    the owner of the workspace and is still open.
+
+THE RUN
+        powershell -NoProfile -ExecutionPolicy Bypass -File run-merged-check.ps1
+
+    The same station ("Xtream Radio 1"), the same broken copy of the server
+    on 8101, the same four minutes, the same script, the tunnel at
+    8099 -> 8101. No setting of the user was touched.
+
+THE NUMBERS OF THE SESSION
+
+    duration_ms                240194
+    first_audio_ms             2853
+    playing_state_ms           196166
+    rendered_progress_ms       121405       (50 % of the wall clock)
+    buffering_events           105
+    buffering_total_ms         44005
+    audio_underruns            1057
+    position_jumps             36           (the longest 8414 ms)
+    stalls                     0
+    errors                     0
+    transport_errors           0
+    reconnects                 5            (every one of them a success)
+    playback_loops             25
+    unexpected_stops           0
+    bytes                      4220036
+    live readers               1
+
+THE FOUR RUNS ON THE BROKEN STREAM, ONE PHONE, ONE STATION, ONE SCRIPT
+
+    run                              rendered   events   reconnects  loops
+    base 0209ef73                   103572      654        0          -
+    recording 97f1d263 (spool on)   101179      663        0          -
+    recording 97f1d263 (spool off)  104650      669        0          -
+    reliability 0051cee9            121163      111        5 (5 ok)   27
+    merged tree 9091e949            121405      105        5 (5 ok)   25
+
+THE READING
+    **The merged tree behaves like the build of the reliability phase**, and
+    not like the base: 105 rebuffering events against the 654 of the base
+    and the 663 and 669 of the recording phase, 121,405 ms of 240,194 ms of
+    the wall clock rendered (50 %, against 43 % of the base), 5 reconnects
+    that all succeeded and 25 times the rule of the loop.
+
+    **The recording code of this phase does not get in the way of the
+    repair.** The rule of the loop fired 25 times in the merged build, the
+    app wrote "The audio output runs dry again and again. The stream cannot
+    be played." again and again, and the stream was opened again five times.
+
+    **And the recording side works in the merged build too**: the spool of
+    the time shift was fed during the whole run - the parts on the phone
+    carry the times 09:38:25 to 09:42:10 (see
+    spool-parts-after-the-merged-run.txt), 16 parts of about 264 kB, the
+    rate of the stream itself.
+
+    What this measurement says about the merge: the merge does not bring a
+    new defect, and the repair of the storm arrives with it. What it does
+    not say: the merge is still the decision of the owner of the workspace,
+    and a merged build still wants its own pass of the unit tests of both
+    branches and a build of the committed tree.
+
+THE END STATE
+    The build of the recording phase (97f1d263) is on the phone, the tunnel
+    is 8099 -> 8099, the broken copy of the server on 8101 is stopped, and
+    the setting of the user is at 5 minutes.
+
+THE FILES
+    run-merged-check.ps1             the script of the run
+    run-merged-check.txt             the log of the run
+    sessions/merged-tree.json        the report of the session
+    app-log-at-the-end.txt           the log of the app at the end of the run
+    spool-parts-after-the-merged-run.txt  the spool of the time shift on the phone

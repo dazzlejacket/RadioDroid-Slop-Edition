@@ -1,0 +1,900 @@
+11-03 09:40:30.078 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:30.205 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:40:30.216 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:30.239 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53143571, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:30.242 I/ExoPlayerWrapper(23718): Buffering ended after 37 ms. playWhenReady=true
+11-03 09:40:30.263 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53143594, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:30.338 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:30.474 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:30.484 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:30.600 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:30.701 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:40:30.727 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53144059, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:30.728 I/ExoPlayerWrapper(23718): Buffering ended after 28 ms. playWhenReady=true
+11-03 09:40:30.759 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53144091, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:30.760 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:30.866 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:30.871 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:30.992 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:40:30.999 I/ExoPlayerWrapper(23718): Buffering ended after 7 ms. playWhenReady=true
+11-03 09:40:31.017 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53144349, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:31.036 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53144368, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:31.037 W/ExoPlayerWrapper(23718): The audio output runs dry again and again. The stream cannot be played.
+11-03 09:40:31.038 D/ExoPlayerWrapper(23718): A recovery is already running. The failure is ignored.
+11-03 09:40:31.093 W/ndroid.systemui( 2651): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~lopHBHlvxDm__8fapMN4Yg==/net.programmierecke.radiodroid2-c24GbbeJ4mdCu9O3cXhz1A==/base.apk' with 1 weak references
+11-03 09:40:31.127 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:31.258 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:31.389 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:31.502 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:40:31.529 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53144861, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:31.530 I/ExoPlayerWrapper(23718): Buffering ended after 28 ms. playWhenReady=true
+11-03 09:40:31.534 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:31.549 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53144881, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:31.649 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:31.781 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:40:31.786 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:31.802 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53145134, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:31.804 I/ExoPlayerWrapper(23718): Buffering ended after 23 ms. playWhenReady=true
+11-03 09:40:31.824 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53145155, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:31.825 E/NotificationService( 1891): Package enqueue rate is 5.8527184. Shedding 0|net.programmierecke.radiodroid2|1|null|10507. package=net.programmierecke.radiodroid2
+11-03 09:40:31.902 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:32.039 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:32.171 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:32.303 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:32.432 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:32.562 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:32.689 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:32.692 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:32.829 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:32.956 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:33.091 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:33.213 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:33.344 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:33.475 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:33.610 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:33.741 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:40:33.748 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:33.769 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53147101, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:33.770 I/ExoPlayerWrapper(23718): Buffering ended after 29 ms. playWhenReady=true
+11-03 09:40:33.790 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53147121, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:33.864 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:34.003 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:34.128 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:34.264 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:34.390 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:34.518 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:34.655 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:34.786 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:34.914 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:35.039 W/ExoPlayerWrapper(23718): The audio output runs dry again and again. The stream cannot be played.
+11-03 09:40:35.042 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:35.045 D/ExoPlayerWrapper(23718): A recovery is already running. The failure is ignored.
+11-03 09:40:35.179 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:35.308 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:35.440 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:35.571 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:35.701 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:35.821 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:35.830 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:35.961 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:36.081 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:36.129 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:36.352 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:36.479 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:36.607 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:40:36.614 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:36.638 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53149969, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:36.639 I/ExoPlayerWrapper(23718): Buffering ended after 32 ms. playWhenReady=true
+11-03 09:40:36.657 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53149989, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:36.740 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:36.884 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:37.128 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:40:37.138 I/ExoPlayerWrapper(23718): Buffering ended after 11 ms. playWhenReady=true
+11-03 09:40:37.157 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53150489, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:37.158 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:37.177 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53150509, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:37.394 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:37.655 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:37.916 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:38.045 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:38.183 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:38.311 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:38.439 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:38.568 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:38.705 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:38.834 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:38.945 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:40:38.973 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53152305, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:38.976 I/ExoPlayerWrapper(23718): Buffering ended after 31 ms. playWhenReady=true
+11-03 09:40:38.978 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:38.998 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53152329, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:39.082 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:39.092 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:39.229 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:39.348 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:39.485 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:39.612 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:39.750 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:39.878 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:40.006 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:40.132 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:40.268 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:40.404 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:40.531 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:40.660 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:40.795 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:40.924 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:41.043 W/ExoPlayerWrapper(23718): The audio output runs dry again and again. The stream cannot be played.
+11-03 09:40:41.046 D/ExoPlayerWrapper(23718): A recovery is already running. The failure is ignored.
+11-03 09:40:41.048 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:41.187 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:41.292 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:40:41.321 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53154652, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:41.322 I/ExoPlayerWrapper(23718): Buffering ended after 31 ms. playWhenReady=true
+11-03 09:40:41.325 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:41.346 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53154678, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:41.440 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:41.568 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:41.703 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:41.829 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:41.970 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:42.097 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:42.223 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:42.273 W/ndroid.systemui( 2651): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~lopHBHlvxDm__8fapMN4Yg==/net.programmierecke.radiodroid2-c24GbbeJ4mdCu9O3cXhz1A==/base.apk' with 1 weak references
+11-03 09:40:42.357 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:42.497 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:42.590 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:40:42.619 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53155951, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:42.621 I/ExoPlayerWrapper(23718): Buffering ended after 31 ms. playWhenReady=true
+11-03 09:40:42.645 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53155977, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:42.646 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:42.745 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:42.886 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:43.008 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:43.147 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:43.262 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:40:43.292 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53156624, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:43.294 I/ExoPlayerWrapper(23718): Buffering ended after 32 ms. playWhenReady=true
+11-03 09:40:43.298 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:43.317 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53156649, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:43.404 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:43.406 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:43.665 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:43.925 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:44.058 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:44.192 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:44.321 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:44.449 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:44.585 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:44.714 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:44.885 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:40:44.894 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:44.900 I/ExoPlayerWrapper(23718): Buffering ended after 15 ms. playWhenReady=true
+11-03 09:40:44.919 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53158251, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:44.936 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53158267, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:44.961 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:45.047 W/ExoPlayerWrapper(23718): The audio output runs dry again and again. The stream cannot be played.
+11-03 09:40:45.048 D/ExoPlayerWrapper(23718): A recovery is already running. The failure is ignored.
+11-03 09:40:45.094 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:45.206 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:40:45.235 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53158567, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:45.237 I/ExoPlayerWrapper(23718): Buffering ended after 31 ms. playWhenReady=true
+11-03 09:40:45.240 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:45.258 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53158590, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:45.360 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:45.361 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:45.496 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:45.624 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:45.752 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:45.877 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:45.887 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:46.014 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:46.143 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:46.271 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:46.409 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:40:46.416 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:46.437 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53159769, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:46.439 I/ExoPlayerWrapper(23718): Buffering ended after 31 ms. playWhenReady=true
+11-03 09:40:46.459 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53159790, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:46.540 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:46.544 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:46.668 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:40:46.689 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53160021, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:46.690 I/ExoPlayerWrapper(23718): Buffering ended after 22 ms. playWhenReady=true
+11-03 09:40:46.697 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:46.717 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53160048, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:46.793 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:46.937 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:47.060 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:47.193 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:47.317 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:47.452 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:47.580 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:47.712 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:47.841 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:47.976 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:48.110 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:48.238 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:48.366 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:48.493 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:48.632 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:48.760 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:48.890 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:49.018 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:49.049 W/ExoPlayerWrapper(23718): The audio output runs dry again and again. The stream cannot be played.
+11-03 09:40:49.052 D/ExoPlayerWrapper(23718): A recovery is already running. The failure is ignored.
+11-03 09:40:49.157 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:49.287 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:49.418 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:49.549 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:49.670 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:49.801 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:49.939 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:50.199 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:50.329 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:50.459 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:50.589 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:50.722 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:50.852 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:50.980 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:51.108 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:40:51.116 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:51.123 I/ExoPlayerWrapper(23718): Buffering ended after 15 ms. playWhenReady=true
+11-03 09:40:51.143 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53164474, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:51.160 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53164492, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:51.235 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:51.360 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:40:51.388 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53164720, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:51.390 I/ExoPlayerWrapper(23718): Buffering ended after 30 ms. playWhenReady=true
+11-03 09:40:51.392 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:51.407 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53164739, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:51.492 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:51.632 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:51.761 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:51.887 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:52.023 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:52.158 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:52.246 W/ndroid.systemui( 2651): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~lopHBHlvxDm__8fapMN4Yg==/net.programmierecke.radiodroid2-c24GbbeJ4mdCu9O3cXhz1A==/base.apk' with 1 weak references
+11-03 09:40:52.285 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:52.413 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:52.550 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:52.677 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:52.805 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:52.937 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:53.066 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:53.201 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:53.328 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:53.464 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:53.583 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:53.719 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:53.847 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:53.898 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:54.117 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:54.249 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:54.379 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:54.509 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:54.638 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:54.769 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:54.899 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:55.024 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:55.054 W/ExoPlayerWrapper(23718): The audio output runs dry again and again. The stream cannot be played.
+11-03 09:40:55.058 D/ExoPlayerWrapper(23718): A recovery is already running. The failure is ignored.
+11-03 09:40:55.162 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:55.292 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:55.422 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:55.551 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:55.678 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:55.810 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:55.942 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:56.070 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:56.200 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:56.329 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:56.339 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:56.593 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:56.862 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:40:56.871 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:56.875 I/ExoPlayerWrapper(23718): Buffering ended after 13 ms. playWhenReady=true
+11-03 09:40:56.897 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53170229, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:56.911 D/addPss  ( 1891): tracker=ProcessState{3989378 net.programmierecke.radiodroid2/10507 pkg=net.programmierecke.radiodroid2}
+11-03 09:40:56.916 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53170248, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:57.120 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:57.247 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:57.374 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:57.503 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:57.512 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:57.629 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:40:57.665 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53170997, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:57.670 I/ExoPlayerWrapper(23718): Buffering ended after 41 ms. playWhenReady=true
+11-03 09:40:57.675 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:57.676 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:57.693 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53171025, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:40:57.903 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:58.030 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:58.160 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:58.289 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:58.417 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:58.428 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:58.560 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:58.691 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:58.820 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:59.076 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:59.344 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:59.599 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:59.728 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:59.857 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:40:59.986 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:00.123 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:41:00.134 I/ExoPlayerWrapper(23718): Buffering ended after 11 ms. playWhenReady=true
+11-03 09:41:00.138 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:00.155 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53173487, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:00.176 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53173508, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:00.254 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:00.257 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:00.389 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:00.507 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:00.648 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:00.778 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:00.906 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:00.979 I/ExoPlayerWrapper(23718): The stream is opened again. url=http://127.0.0.1:8099/xtream/live/radiodroid/secret/1.ts
+11-03 09:41:00.993 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:41:01.022 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53174353, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:03.605 I/ExoPlayerWrapper(23718): Buffering ended after 2612 ms. playWhenReady=true
+11-03 09:41:03.638 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53176970, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:07.466 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:07.595 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:07.725 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:07.856 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:07.982 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:08.119 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:08.251 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:08.345 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:41:08.377 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53181709, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:08.378 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:13.539 I/ExoPlayerWrapper(23718): Buffering ended after 5194 ms. playWhenReady=true
+11-03 09:41:13.576 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53186907, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:17.074 I/ExoPlayerWrapper(23718): DIAG what=playback_metrics audio_underruns=681 buffering_events=73 buffering_longest_ms=5380 buffering_total_ms=43088 bytes=3272892 decoder_errors=0 duration_ms=186327 errors=0 extractor_errors=0 first_audio_ms=2853 longest_position_jump_ms=8414 longest_stall_ms=0 playback_loops=16 playing_state_ms=143167 position_jumps=26 position_ms=7711 reconnect_successes=5 reconnects=5 recovery_ms=-1 rendered_progress_ms=88456 stalls=0 timestamp_discontinuities=0 transport_errors=0 unexpected_stops=0
+11-03 09:41:17.080 I/ExoPlayerWrapper(23718): The playback numbers (running) are in the log.
+11-03 09:41:21.311 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:21.437 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:21.569 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:21.684 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:41:21.716 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53195047, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:21.717 I/ExoPlayerWrapper(23718): Buffering ended after 33 ms. playWhenReady=true
+11-03 09:41:21.721 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:21.736 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53195068, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:21.828 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:21.965 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:22.091 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:22.221 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:22.349 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:22.477 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:22.613 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:22.741 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:22.868 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:23.004 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:23.135 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:23.265 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:23.393 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:23.396 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:23.535 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:23.654 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:23.794 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:23.912 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:24.046 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:24.179 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:24.295 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:41:24.328 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53197659, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:24.329 I/ExoPlayerWrapper(23718): Buffering ended after 34 ms. playWhenReady=true
+11-03 09:41:24.333 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:24.350 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53197682, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:24.435 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:24.573 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:24.575 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:24.743 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:24.747 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:24.964 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:25.088 W/ExoPlayerWrapper(23718): The audio output runs dry again and again. The stream cannot be played.
+11-03 09:41:25.094 W/ExoPlayerWrapper(23718): The stream failed and the attempts are used up. Trying again later.
+11-03 09:41:25.096 I/ExoPlayerWrapper(23718): Trying again in 120000 ms (attempt 6).
+11-03 09:41:25.221 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:25.295 W/ndroid.systemui( 2651): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~lopHBHlvxDm__8fapMN4Yg==/net.programmierecke.radiodroid2-c24GbbeJ4mdCu9O3cXhz1A==/base.apk' with 1 weak references
+11-03 09:41:25.352 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:25.488 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:25.609 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:25.744 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:41:25.752 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:25.775 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53199107, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:25.777 I/ExoPlayerWrapper(23718): Buffering ended after 33 ms. playWhenReady=true
+11-03 09:41:25.795 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53199127, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:25.873 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:26.008 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:26.135 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:26.140 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:26.261 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:26.398 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:26.512 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:41:26.541 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53199873, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:26.542 I/ExoPlayerWrapper(23718): Buffering ended after 30 ms. playWhenReady=true
+11-03 09:41:26.546 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:26.547 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:26.564 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53199896, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:26.786 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:41:26.812 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53200144, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:26.812 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:26.815 I/ExoPlayerWrapper(23718): Buffering ended after 29 ms. playWhenReady=true
+11-03 09:41:26.817 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:26.835 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53200167, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:26.924 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:27.049 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:27.184 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:27.315 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:27.441 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:27.579 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:27.820 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:41:27.846 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53201178, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:27.848 I/ExoPlayerWrapper(23718): Buffering ended after 28 ms. playWhenReady=true
+11-03 09:41:27.852 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:27.870 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53201201, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:28.101 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:28.223 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:28.358 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:28.488 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:28.613 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:28.665 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:29.016 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:29.143 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:29.242 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:41:29.275 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53202607, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:29.278 I/ExoPlayerWrapper(23718): Buffering ended after 36 ms. playWhenReady=true
+11-03 09:41:29.281 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:29.302 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53202633, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:29.400 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:29.537 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:29.540 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:29.796 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:29.933 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:30.060 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:30.174 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:41:30.184 I/ExoPlayerWrapper(23718): Buffering ended after 11 ms. playWhenReady=true
+11-03 09:41:30.205 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53203537, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:30.207 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:30.224 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53203556, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:30.314 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:30.452 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:30.577 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:30.714 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:30.841 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:30.968 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:31.092 W/ExoPlayerWrapper(23718): The audio output runs dry again and again. The stream cannot be played.
+11-03 09:41:31.095 D/ExoPlayerWrapper(23718): A recovery is already running. The failure is ignored.
+11-03 09:41:31.106 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:31.235 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:31.366 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:31.494 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:31.623 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:31.751 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:31.885 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:32.022 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:32.150 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:32.243 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:41:32.269 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53205601, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:32.272 I/ExoPlayerWrapper(23718): Buffering ended after 29 ms. playWhenReady=true
+11-03 09:41:32.293 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53205625, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:32.294 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:32.295 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:32.408 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:32.519 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:41:32.541 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53205873, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:32.543 I/ExoPlayerWrapper(23718): Buffering ended after 24 ms. playWhenReady=true
+11-03 09:41:32.548 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:32.566 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53205898, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:32.567 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:32.670 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:32.798 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:32.933 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:33.070 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:33.315 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:33.324 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:33.386 W/ndroid.systemui( 2651): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~lopHBHlvxDm__8fapMN4Yg==/net.programmierecke.radiodroid2-c24GbbeJ4mdCu9O3cXhz1A==/base.apk' with 1 weak references
+11-03 09:41:33.588 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:33.719 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:33.846 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:41:33.877 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53207209, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:33.878 I/ExoPlayerWrapper(23718): Buffering ended after 32 ms. playWhenReady=true
+11-03 09:41:33.881 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:33.898 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53207230, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:33.969 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:34.121 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:34.238 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:34.370 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:34.494 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:34.497 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:34.626 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:34.756 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:34.897 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:34.991 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:41:35.021 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53208353, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:35.023 I/ExoPlayerWrapper(23718): Buffering ended after 33 ms. playWhenReady=true
+11-03 09:41:35.046 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53208378, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:35.047 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:35.096 W/ExoPlayerWrapper(23718): The audio output runs dry again and again. The stream cannot be played.
+11-03 09:41:35.097 D/ExoPlayerWrapper(23718): A recovery is already running. The failure is ignored.
+11-03 09:41:35.143 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:35.194 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:35.284 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:35.409 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:35.547 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:35.675 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:35.802 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:35.842 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:36.068 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:36.325 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:36.420 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:41:36.450 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53209782, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:36.451 I/ExoPlayerWrapper(23718): Buffering ended after 31 ms. playWhenReady=true
+11-03 09:41:36.472 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53209804, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:36.473 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:36.708 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:41:36.728 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53210060, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:36.730 I/ExoPlayerWrapper(23718): Buffering ended after 22 ms. playWhenReady=true
+11-03 09:41:36.733 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:36.752 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53210083, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:36.978 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:37.108 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:37.239 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:37.375 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:37.544 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:37.629 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:37.760 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:37.854 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:41:37.884 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53211216, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:37.886 I/ExoPlayerWrapper(23718): Buffering ended after 32 ms. playWhenReady=true
+11-03 09:41:37.907 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53211239, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:37.912 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:38.025 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:38.148 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:38.153 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:38.292 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:38.420 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:38.424 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:38.547 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:38.671 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:38.806 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:38.945 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:39.099 W/ExoPlayerWrapper(23718): The audio output runs dry again and again. The stream cannot be played.
+11-03 09:41:39.102 D/ExoPlayerWrapper(23718): A recovery is already running. The failure is ignored.
+11-03 09:41:39.201 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:39.457 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:39.722 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:39.856 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:39.979 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:40.120 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:40.238 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:40.376 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:40.504 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:40.633 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:40.771 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:40.898 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:41.026 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:41.159 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:41.289 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:41.427 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:41.555 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:41.683 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:41.805 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:41.815 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:41.946 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:42.050 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:41:42.078 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53215410, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:42.080 I/ExoPlayerWrapper(23718): Buffering ended after 30 ms. playWhenReady=true
+11-03 09:41:42.083 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:42.101 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53215432, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:42.122 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:42.334 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:41:42.353 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53215685, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:42.354 I/ExoPlayerWrapper(23718): Buffering ended after 20 ms. playWhenReady=true
+11-03 09:41:42.356 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:42.373 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53215705, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:42.469 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:42.594 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:42.724 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:42.856 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:42.985 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:43.113 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:43.122 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:43.383 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:43.511 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:43.638 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:43.775 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:43.903 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:44.034 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:44.162 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:44.288 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:44.423 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:44.558 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:44.691 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:44.816 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:44.947 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:45.075 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:45.105 W/ExoPlayerWrapper(23718): The audio output runs dry again and again. The stream cannot be played.
+11-03 09:41:45.109 D/ExoPlayerWrapper(23718): A recovery is already running. The failure is ignored.
+11-03 09:41:45.212 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:45.342 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:45.345 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:45.447 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:41:45.477 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53218809, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:45.479 I/ExoPlayerWrapper(23718): Buffering ended after 32 ms. playWhenReady=true
+11-03 09:41:45.498 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53218830, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:45.594 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:45.599 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:45.855 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:46.120 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:46.253 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:46.254 W/ndroid.systemui( 2651): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~lopHBHlvxDm__8fapMN4Yg==/net.programmierecke.radiodroid2-c24GbbeJ4mdCu9O3cXhz1A==/base.apk' with 1 weak references
+11-03 09:41:46.293 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:46.513 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:46.645 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:46.774 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:46.889 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:41:46.916 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53220248, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:46.917 I/ExoPlayerWrapper(23718): Buffering ended after 28 ms. playWhenReady=true
+11-03 09:41:46.921 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:46.937 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53220268, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:47.034 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:47.174 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:47.298 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:47.427 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:47.554 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:47.563 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:47.689 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:47.815 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:47.949 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:48.087 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:48.214 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:48.345 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:48.471 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:48.607 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:41:48.614 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:48.618 I/ExoPlayerWrapper(23718): Buffering ended after 11 ms. playWhenReady=true
+11-03 09:41:48.639 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53221971, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:48.655 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53221987, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:48.739 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:48.872 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:48.988 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:49.111 W/ExoPlayerWrapper(23718): The audio output runs dry again and again. The stream cannot be played.
+11-03 09:41:49.112 D/ExoPlayerWrapper(23718): A recovery is already running. The failure is ignored.
+11-03 09:41:49.123 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:49.259 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:49.387 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:49.522 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:49.647 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:41:49.654 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:49.676 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53223008, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:49.678 I/ExoPlayerWrapper(23718): Buffering ended after 31 ms. playWhenReady=true
+11-03 09:41:49.700 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53223032, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:49.779 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:49.905 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:50.038 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:50.174 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:50.304 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:50.396 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:41:50.424 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53223755, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:50.428 I/ExoPlayerWrapper(23718): Buffering ended after 31 ms. playWhenReady=true
+11-03 09:41:50.450 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53223782, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:50.451 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:50.565 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:50.690 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:50.820 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:50.957 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:51.087 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:51.215 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:51.342 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:51.475 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:51.607 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:51.737 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:51.871 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:51.994 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:52.003 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:52.263 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:52.524 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:41:52.534 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:52.561 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53225893, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:52.562 I/ExoPlayerWrapper(23718): Buffering ended after 38 ms. playWhenReady=true
+11-03 09:41:52.582 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53225914, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:52.786 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:52.915 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:53.050 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:53.176 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:53.314 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:53.438 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:53.567 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:53.696 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:53.834 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:53.961 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:54.088 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:54.137 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:54.221 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:54.357 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:54.483 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:54.613 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:54.742 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:54.872 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:55.000 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:55.114 W/ExoPlayerWrapper(23718): The audio output runs dry again and again. The stream cannot be played.
+11-03 09:41:55.118 D/ExoPlayerWrapper(23718): A recovery is already running. The failure is ignored.
+11-03 09:41:55.137 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:55.314 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:55.529 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:55.655 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:55.793 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:55.908 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:41:55.916 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:55.938 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53229270, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:55.939 I/ExoPlayerWrapper(23718): Buffering ended after 31 ms. playWhenReady=true
+11-03 09:41:55.957 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53229289, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:41:56.044 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:56.185 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:56.302 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:56.435 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:56.570 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:56.707 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:56.833 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:56.836 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:56.960 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:57.091 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:57.222 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:57.350 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:57.493 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:57.620 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:57.750 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:57.881 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:58.010 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:58.137 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:58.274 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:58.401 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:58.535 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:58.662 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:58.788 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:58.927 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:59.056 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:59.122 W/ExoPlayerWrapper(23718): The audio output runs dry again and again. The stream cannot be played.
+11-03 09:41:59.125 D/ExoPlayerWrapper(23718): A recovery is already running. The failure is ignored.
+11-03 09:41:59.186 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:59.315 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:59.445 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:59.572 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:59.711 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:59.840 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:41:59.971 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:00.101 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:00.231 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:42:00.239 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:00.261 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53233593, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:42:00.263 I/ExoPlayerWrapper(23718): Buffering ended after 32 ms. playWhenReady=true
+11-03 09:42:00.282 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53233614, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:42:00.361 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:00.492 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:00.616 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:00.742 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:42:00.769 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53234101, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:42:00.772 I/ExoPlayerWrapper(23718): Buffering ended after 29 ms. playWhenReady=true
+11-03 09:42:00.774 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:00.789 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53234121, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:42:00.884 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:01.016 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:01.143 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:01.270 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:01.407 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:01.490 W/ndroid.systemui( 2651): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~lopHBHlvxDm__8fapMN4Yg==/net.programmierecke.radiodroid2-c24GbbeJ4mdCu9O3cXhz1A==/base.apk' with 1 weak references
+11-03 09:42:01.537 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:01.798 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:02.055 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:02.192 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:02.318 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:02.449 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:02.576 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:02.705 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:02.842 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:02.973 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:03.102 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:03.232 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:03.362 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:03.486 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:03.495 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:03.624 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:03.763 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:03.890 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:04.019 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:04.149 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:04.276 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:04.411 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:04.450 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:04.641 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:42:04.671 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53238002, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:42:04.673 I/ExoPlayerWrapper(23718): Buffering ended after 32 ms. playWhenReady=true
+11-03 09:42:04.676 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:04.692 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53238023, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:42:04.704 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:04.933 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:05.061 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:05.126 W/ExoPlayerWrapper(23718): The audio output runs dry again and again. The stream cannot be played.
+11-03 09:42:05.127 D/ExoPlayerWrapper(23718): A recovery is already running. The failure is ignored.
+11-03 09:42:05.189 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:05.322 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:05.453 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:05.494 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:05.714 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:05.842 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:05.980 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:06.110 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:06.226 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:42:06.253 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53239585, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:42:06.255 I/ExoPlayerWrapper(23718): Buffering ended after 29 ms. playWhenReady=true
+11-03 09:42:06.258 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:06.275 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53239607, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:42:06.368 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:06.499 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:42:06.517 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53239849, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:42:06.519 I/ExoPlayerWrapper(23718): Buffering ended after 20 ms. playWhenReady=true
+11-03 09:42:06.522 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:06.540 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53239871, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:42:06.624 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:06.759 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:42:06.782 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53240114, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:42:06.783 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:06.787 I/ExoPlayerWrapper(23718): Buffering ended after 28 ms. playWhenReady=true
+11-03 09:42:06.808 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53240140, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:42:06.885 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:06.998 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:42:07.023 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53240355, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:42:07.025 I/ExoPlayerWrapper(23718): Buffering ended after 27 ms. playWhenReady=true
+11-03 09:42:07.050 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53240382, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:42:07.051 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:07.147 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:07.283 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:07.412 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:07.550 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:07.671 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:07.807 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:08.059 I/ExoPlayerWrapper(23718): Buffering started. playWhenReady=true
+11-03 09:42:08.088 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=BUFFERING(6), position=-1, buffered position=0, speed=1.0, updated=53241420, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:42:08.090 I/ExoPlayerWrapper(23718): Buffering ended after 31 ms. playWhenReady=true
+11-03 09:42:08.093 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:08.111 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53241443, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:42:08.334 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:08.591 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:08.717 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:08.857 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:08.982 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:09.115 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:09.244 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:09.369 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:09.499 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:09.637 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:09.767 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:09.898 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:10.028 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:10.156 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:10.285 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:10.288 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:10.417 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:10.555 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:10.677 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:10.826 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:10.887 D/MediaSessionService( 1891): Sending KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_MEDIA_STOP, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=53244219000000, downTime=53244219000000, deviceId=-1, source=0x101, displayId=-1 } to net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0)
+11-03 09:42:10.889 I/MediaSessionService( 1891): tempAllowlistTargetPkgIfPossible callingPackage:com.android.shell targetPackage:net.programmierecke.radiodroid2 reason:action=ACTION_DOWN;code=KEYCODE_MEDIA_STOP [WIU] [FGS]
+11-03 09:42:10.894 D/MediaSessionService( 1891): Sending KeyEvent { action=ACTION_UP, keyCode=KEYCODE_MEDIA_STOP, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=53244219000000, downTime=53244219000000, deviceId=-1, source=0x101, displayId=-1 } to net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0)
+11-03 09:42:10.894 I/MediaSessionService( 1891): tempAllowlistTargetPkgIfPossible callingPackage:com.android.shell targetPackage:net.programmierecke.radiodroid2 reason:action=ACTION_UP;code=KEYCODE_MEDIA_STOP [WIU] [FGS]
+11-03 09:42:10.900 I/MediaFocusControl( 1891): abandonAudioFocus() from uid/pid 10507/23718 clientId=android.media.AudioManager@7f9a79cnet.programmierecke.radiodroid2.service.PlayerService$6@50615a5
+11-03 09:42:10.900 I/MediaFocusControl( 1891): removeFocusStackEntry client:android.media.AudioManager@7f9a79cnet.programmierecke.radiodroid2.service.PlayerService$6@50615a5
+11-03 09:42:10.902 D/MediaSessionService( 1891): onSessionActiveStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53241443, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+11-03 09:42:10.922 I/ExoPlayerWrapper(23718): Stop: the player is stopped and released.
+11-03 09:42:10.939 D/NotificationMediaManager( 2651): Not dismissing 0|net.programmierecke.radiodroid2|1|null|10507 because it was removed by the system
+11-03 09:42:10.941 I/ExoPlayerWrapper(23718): DIAG what=playback_metrics audio_underruns=1057 buffering_events=105 buffering_longest_ms=5380 buffering_total_ms=44005 bytes=4220036 decoder_errors=0 duration_ms=240194 errors=0 extractor_errors=0 first_audio_ms=2853 longest_position_jump_ms=8414 longest_stall_ms=0 playback_loops=25 playing_state_ms=196166 position_jumps=36 position_ms=40812 reconnect_successes=5 reconnects=5 recovery_ms=-1 rendered_progress_ms=121405 stalls=0 timestamp_discontinuities=0 transport_errors=0 unexpected_stops=0
+11-03 09:42:10.945 I/ExoPlayerWrapper(23718): The playback numbers (stopped) are in the log.
+11-03 09:42:10.952 I/ExoPlayerWrapper(23718): Player is idle. playWhenReady=true
+11-03 09:42:10.956 I/ExoPlayerImpl(23718): Release 9154132 [AndroidXMedia3/1.11.0] [cancunn, moto g power 5G - 2024, motorola, 35] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor]
+11-03 09:42:10.992 W/ExoPlayerWrapper(23718): The audio output ran dry.
+11-03 09:42:11.007 I/MediaFocusControl( 1891): abandonAudioFocus() from uid/pid 10507/23718 clientId=android.media.AudioManager@7f9a79cnet.programmierecke.radiodroid2.service.PlayerService$6@50615a5
+11-03 09:42:11.007 I/MediaFocusControl( 1891): removeFocusStackEntry client:android.media.AudioManager@7f9a79cnet.programmierecke.radiodroid2.service.PlayerService$6@50615a5
+11-03 09:42:11.012 D/MediaSessionService( 1891): onSessionPlaybackStateChanged: record=net.programmierecke.radiodroid2/net.programmierecke.radiodroid2/206 (userId=0) playbackState=PlaybackState {state=NONE(0), position=-1, buffered position=0, speed=1.0, updated=53244343, actions=3637, custom actions=[], active item id=-1, error=null}

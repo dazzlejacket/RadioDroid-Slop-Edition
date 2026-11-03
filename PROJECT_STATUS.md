@@ -1264,3 +1264,30 @@ only 20 seconds played after the reconnect. The time that the player needs to
 notice that the stream is gone was **56 seconds** in one run and **2 seconds**
 in another; the tunnel of adb can hold the socket open, so the number is an
 open question for the reliability phase and not a measurement of the app.
+
+**The storm of a broken stream, measured on the base and on the tree of the
+merge.** The phase of the reliability had named the feed of the bytes of the
+stream into the spool of the time shift as the cause of the storm; the A/B
+of the spool refuted it (663 events with the spool on, 669 with it off), and
+the phase of the reliability has retracted it (outer `6bf59d2`, inner
+`46bed2dc`). The base of the two branches (0209ef73) had never been on the
+phone, so the reading "the storm is the behaviour of the base" was an
+argument from the source code — it is now a measurement: the base gives
+**654** rebuffering events and 43 % of the wall clock rendered, the build of
+this phase gives 663 and 669 and 42 % and 43 %, and the build of the
+reliability phase gives 111 and 50 %. **The recording code of this phase adds
+nothing to the storm.**
+
+The other direction: the tree that the merge would produce (9091e949) was
+built in a folder outside the workspace — **no branch was moved, nothing was
+committed, no merge was done** — and put on the phone with the same script
+against the same broken copy: **105** rebuffering events, **121,405 ms of
+240,194 ms of the wall clock rendered (50 %)**, **5** reconnects that all
+succeeded, 25 times the rule of the loop, and the spool of the time shift
+fed during the whole run (09:38:25 to 09:42:10). **The repair of the storm
+arrives with the merge, and the recording code does not get in its way.** The
+merge itself is still the decision of the owner of the workspace.
+
+Evidence: [the base on the phone](../validation/phase4-recording/base-build-check-2026-11-03/RESULTS.txt),
+[the tree of the merge on the phone](../validation/phase4-recording/merged-tree-check-2026-11-03/RESULTS.txt),
+§4.14 and §4.15 of the report of the phase.

@@ -1,0 +1,52 @@
+09:37:29  the check of the merged tree begins
+09:37:30  the broken copy of the server runs already, pid 11988
+09:37:30  the build of the merged tree goes on the phone: RadioDroid-free-debug-DEV-0.86.912-morckx-No commit hash.apk
+09:37:30  the sha256 of the package: B4B5CBA20FB56675CBA6F96EC81A2375DE9E59983E8334F2E8C6A1E3AF7593BA
+09:37:31  Success
+09:37:34  the package of the phone: package:/data/app/~~lopHBHlvxDm__8fapMN4Yg==/net.programmierecke.radiodroid2-c24GbbeJ4mdCu9O3cXhz1A==/base.apk
+09:37:34  the tunnel is now: UsbFfs tcp:8099 tcp:8101
+09:37:37  the phone is awake: mWakefulness=Awake
+09:37:37  the session of the merged tree begins
+09:42:16  === the session of 'Xtream Radio 1' (4.0 minutes) ===
+09:42:16  === playing 'Xtream Radio 1' ===
+09:42:16        20.3 s   readers=1   threads=66   pid=23718
+09:42:16        40.6 s   readers=1   threads=65   pid=23718
+09:42:16        60.9 s   readers=1   threads=65   pid=23718
+09:42:16        81.2 s   readers=1   threads=64   pid=23718
+09:42:16       101.4 s   readers=1   threads=64   pid=23718
+09:42:16       121.7 s   readers=1   threads=64   pid=23718
+09:42:16       141.9 s   readers=1   threads=64   pid=23718
+09:42:16       162.2 s   readers=1   threads=64   pid=23718
+09:42:16       182.5 s   readers=1   threads=64   pid=23718
+09:42:16       202.7 s   readers=1   threads=64   pid=23718
+09:42:16       223.0 s   readers=1   threads=64   pid=23718
+09:42:16       240.3 s   readers=1   threads=63   pid=23718
+09:42:16       244.6 s   readers=0   threads=56   (after the stop)
+09:42:16  
+09:42:16  === the numbers of the session of 'Xtream Radio 1' ===
+09:42:16     duration_ms                240194
+09:42:16     first_audio_ms             2853
+09:42:16     playing_state_ms           196166
+09:42:16     rendered_progress_ms       121405
+09:42:16     buffering_events           105
+09:42:16     buffering_total_ms         44005
+09:42:16     stalls                     0
+09:42:16     longest_stall_ms           0
+09:42:16     errors                     0
+09:42:16     transport_errors           0
+09:42:16     reconnects                 5
+09:42:16     reconnect_successes        5
+09:42:16     recovery_ms                -1
+09:42:16     unexpected_stops           0
+09:42:16     position_jumps             36
+09:42:16     longest_position_jump_ms   8414
+09:42:16     bytes                      4220036
+09:42:16     max live readers           1
+09:42:16     radio browser questions    0
+09:42:16  
+09:42:16  the report is in C:\Users\grego\Documents\Codex Projects\RadioDroid\validation\phase4-recording\merged-tree-check-2026-11-03\sessions\merged-tree.json
+09:42:16  the session of the merged tree is over
+09:42:17  the app is stopped and the build of the recording phase (97f1d263) goes back on the phone
+09:42:20  Success
+09:42:22  the tunnel is now: UsbFfs tcp:8099 tcp:8099
+09:42:22  the check is over
