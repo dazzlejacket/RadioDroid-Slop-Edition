@@ -1503,8 +1503,10 @@ committed, no merge was done** — and put on the phone with the same script
 against the same broken copy: **105** rebuffering events, **121,405 ms of
 240,194 ms of the wall clock rendered (50 %)**, **5** reconnects that all
 succeeded, 25 times the rule of the loop, and the spool of the time shift
-fed during the whole run (09:38:25 to 09:42:10). **The repair of the storm
-arrives with the merge, and the recording code does not get in its way.** The
+fed during the whole run (09:38:25 to 09:42:10). **The merge brings the rule
+of the loop, which bounds the storm, and the recording code does not get in its
+way**; the storm itself is a property of the base that both branches share
+(§4.13.1). The
 merge itself is still the decision of the owner of the workspace.
 
 **The storm has a number of its own in the build of the merge now.** The
@@ -1654,6 +1656,11 @@ it is the code of the tree of the merge of the tips of the moment,
   of 240,081 ms rendered (**50.5 %**), 4,216,840 bytes, 1 reader — with the
   spool closed. With the spool open the same build gave 99 events and 50 %.
   **The spool of the time shift is not the cause of the storm here either.**
+* **The build of the merge against a station of the satellite radio**:
+  "SiriusXM Hits 1", four minutes, the session of the other phase of 16:58 —
+  1 rebuffering event of 4,348 ms, 0 underruns, 0 jumps, 0 reconnects, 0 times
+  the rule, 229,380 ms of 240,016 ms rendered (**95.6 %**), 1 reader, 0 errors,
+  0 stalls.
 
 The state of the user is the same before and after the window: 2,309 stations,
 2,286 imported, 34 favourites, 331 rows of the history, ten keys in the file of

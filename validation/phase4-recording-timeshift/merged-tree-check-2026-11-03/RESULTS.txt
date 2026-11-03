@@ -115,3 +115,16 @@ THE FILES
     sessions/merged-tree.json        the report of the session
     app-log-at-the-end.txt           the log of the app at the end of the run
     spool-parts-after-the-merged-run.txt  the spool of the time shift on the phone
+
+A NOTE, ADDED ON THE 3RD OF NOVEMBER 2026
+    The sentence above that says "the repair of the storm arrives with it"
+    was too strong, and the text above it is left as it was written on the
+    morning. What the three builds of the clean test of the other phase
+    measured later that day is more precise: the rule of the loop is what
+    bounds the storm (97 rebuffering events with the rule alone against 676
+    with the rule switched off), and the close of the socket does not bound
+    it (102 events with the close switched off). The storm itself is a
+    property of the base that both branches share - the base gives 654
+    events - and what the merge brings is the rule of the loop, which
+    softens the storm. Section 4.13.1 of the report of the phase and claim
+    44 of the record of the phase carry the measurement.

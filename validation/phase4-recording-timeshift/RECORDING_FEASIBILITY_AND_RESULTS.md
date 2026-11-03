@@ -2044,7 +2044,9 @@ nothing that can be measured on a stream in order (0 underruns, 1 event, 99 %
 of the wall clock rendered). The write happens on the thread that reads the
 stream, and the thread of the spool would be the better place for it. That is
 a note for the merge and not a change of this phase: the storm is not its
-fault, and the repair of the storm belongs to the branch of the playback.
+fault, and what bounds the storm is the rule of the loop of the branch of the
+playback — the storm itself is a property of the base that both branches share
+(§4.13.1).
 
 ### 4.13.1 Which counter carries the difference between the two builds, and which does not
 
@@ -2965,6 +2967,16 @@ events are one sample below the band and not a new family. And the bytes of
 the four minutes are 4,216,840 — the band of the tip (4,217,968 to
 4,221,728) and not the 18,257,244 of the build whose ring buffer is released
 before a new stream (§4.13.1).
+
+**And the build of the merge against a station of the satellite radio.** The
+other phase played "SiriusXM Hits 1" for four minutes with the package
+`558fe66d` on the phone (installed at 16:41:24; the file of the session:
+`validation/phase5-reliability/sessions/siriusxm-hits-1-merged-tree.json`,
+16:58:54): **1** rebuffering event of 4,348 ms, **0** underruns, **0** jumps of
+the position, **0** reconnects, **0** times the rule, 229,380 ms of 240,016 ms
+of the wall clock rendered (**95.6 %**), **1** reader of the ring buffer, 0
+errors and 0 stalls. The station comes out of the internet and not out of the
+mock server of the workspace, and the tunnel was at 8099 → 8099.
 
 **The state of the user after the window.** The data of the user is the same
 before and after: **2,309** stations, **2,286** imported, **34** favourites,
