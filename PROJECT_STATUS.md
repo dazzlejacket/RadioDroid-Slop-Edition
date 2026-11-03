@@ -1426,5 +1426,20 @@ is the package with sha256 `d3ed7574…`.
 
 **The tree that the merge would produce was measured on a station that carries metadata blocks** (§4.9 of the report). The package of the merged build that was on the phone — the prototype of the session of the recording (`f22712e3`) — holds the **same code** as the tree `ca1be67e` of this phase (`git diff ca1be67e f22712e3 -- app/` is empty), and this phase installed nothing for the measurement. On SiriusXM Hits 1 the tree gives **10,278,712 bytes in 231.2 s (44.4 kB/s) with 1 rebuffering event, 0 stalls, 0 errors, 0 jumps and 97 % rendered**, against 9,029,456 bytes in 240.2 s (37.6 kB/s) with the branch of this phase and 9,414,668 bytes in 240.2 s (39.2 kB/s) with the branch of the phase of the recording: the audio that the rule of the base throws away at every metadata block is kept. The two other stations were measured afterwards, in the window of 12:32 to 12:41 of the 3rd of November, with the prototype of the merge of the session of the recording (`558fe66d`, the tree of the merge with the repair of the buffer, sha256 `d3ed7574...`, byte for byte the package that was installed): **"Xtream Radio 1" gives 1 rebuffering event, 0 underruns, 0 reconnects, 0 jumps, 0 errors, 4,213,456 bytes and 96 % rendered with 1 reader** - and the log of the server holds one connection of 240 s for it - and **"Classic Rewind" gives 3 events, 26 errors, 1 reconnect that succeeded, 4,596,788 bytes and 94 % rendered**: the errors are the I/O of the internet host of that station, the app reconnected after 1,000 ms and carried on, as the build of the phase of the recording did on the same station.
 
+**What the reader of the station that is left behind can still reach.** The
+check of the merged build of the session of the recording found on the 3rd of
+November a clip of the time shift that carried two stations. The cause is the
+reader of the old stream: it lives in a thread of its own, and the listener of
+the old stream is still attached when the station changes. **The symptom needs
+the buffer of the time shift, and this branch has none** (`git ls-tree
+feature/phase5-playback-reliability -- app/src/main/java | grep -i timeshift`
+gives nothing). **The cause is in this branch as well**, and its consequence is
+the recording: `playRemote()` of this branch does not stop the recording at the
+change of the station, and the bytes of the old stream go to the listener of
+the recording. The window is short here — the reader of the old station is gone
+7 ms after the change — but it is not zero. The branch of the recording stops
+the recording and retires the source of the old stream before the buffer is
+emptied, and the merge has both halves in that order (§2.7 of the report).
+
 Report: [the results of the phase](validation/phase5-reliability/RESULTS.md).
 Evidence: [the report of the phase](../validation/phase5-reliability/RADIO_RELIABILITY_RESULTS.md).
