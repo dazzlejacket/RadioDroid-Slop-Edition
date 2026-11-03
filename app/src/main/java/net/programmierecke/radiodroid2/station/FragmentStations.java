@@ -27,6 +27,7 @@ import net.programmierecke.radiodroid2.RadioDroidApp;
 import net.programmierecke.radiodroid2.StationSaveManager;
 import net.programmierecke.radiodroid2.Utils;
 import net.programmierecke.radiodroid2.interfaces.IFragmentSearchable;
+import net.programmierecke.radiodroid2.radiobrowser.DirectoryList;
 import net.programmierecke.radiodroid2.utils.CustomFilter;
 
 import java.util.ArrayList;
@@ -73,8 +74,14 @@ public class FragmentStations extends FragmentBase implements IFragmentSearchabl
 
         ArrayList<DataRadioStation> filteredStationsList = new ArrayList<>();
         List<DataRadioStation> radioStations = DataRadioStation.DecodeJson(getUrlResult());
-        queue.clear();
-        queue.addAll(radioStations);
+        if (DirectoryList.replacesTheSavedList(radioStations.size())) {
+            queue.replaceTheList(radioStations);
+        } else {
+            // The answer of the radio browser is empty: the mirror is down or
+            // the question was not answered. The list that was saved stays, so
+            // that the app has a directory when the network is not there.
+            AppLog.w(TAG, "the answer of the radio browser is empty, the saved list stays.");
+        }
 
         if (BuildConfig.DEBUG) AppLog.d(TAG, "station count:" + radioStations.size());
 
