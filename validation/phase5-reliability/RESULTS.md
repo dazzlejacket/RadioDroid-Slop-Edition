@@ -28,6 +28,7 @@ The full report with every measurement is in the workspace of the phases:
 | `e3fb2472` | Keep the copy of the directory of the radio browser: the screen of the stations wrote an empty list over it and then wrote nothing, so the copy was lost. |
 | `be54d7ec` | The correction of the record of the phase. |
 | `bcc5d7e3` | The player notices a stream that it cannot play: a stream whose bytes arrive but cannot be decoded made the player go back to buffering 9 times a second, for ever. |
+| `2bbac68e` | The detector of the loop is safe against the two threads that use it, and its list of the changes does not grow for the whole time of a stream. |
 
 ## 2. The new rules, in plain Java
 
@@ -56,13 +57,13 @@ broken network or in a car.
 | `radiobrowser/DirectoryListTest` | 2 |
 | `players/PlayRequestGateTest` | 5 |
 | `players/exoplayer/StreamContentTypeTest` | 4 |
-| `players/exoplayer/PlaybackLoopDetectorTest` | 6 |
+| `players/exoplayer/PlaybackLoopDetectorTest` | 7 |
 | `service/AutoFolderContentTest` | 7 |
 
 The whole suite of the app:
 
 ```
-classes=155 tests=1293 failures=0 errors=0 skipped=3
+classes=155 tests=1294 failures=0 errors=0 skipped=3
 ```
 
 The instrumented test of the car is

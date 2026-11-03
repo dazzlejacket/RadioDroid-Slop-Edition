@@ -1115,9 +1115,9 @@ the buffering state: when they are dense (20 inside 10 seconds), the stream
 cannot be played and it is opened again. The decision belongs to the
 reconnect controller, which owns the attempt budget and the backoff, so the
 loop cannot run for ever and the user learns that the station does not play.
-The rule is a plain class with six cases in a unit test.
+The rule is a plain class with seven cases in a unit test.
 
-The suite of the app: **1293 cases in 155 classes, 0 failures, 3 skipped**.
+The suite of the app: **1294 cases in 155 classes, 0 failures, 3 skipped**.
 The instrumented test of the car: **5 tests, OK**.
 
 Report: [the results of the phase](validation/phase5-reliability/RESULTS.md).
