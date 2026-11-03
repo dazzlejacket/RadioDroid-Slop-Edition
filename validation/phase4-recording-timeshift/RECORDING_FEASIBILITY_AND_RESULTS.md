@@ -2078,7 +2078,24 @@ metadata), the read of the ring buffer line for line and the 16 kB of the
 thread that reads the stream. **Only the rule of the loop shows itself in the
 session**: 5 reconnects that all succeeded and 25 to 27 times the rule,
 against 0 reconnects and 0 times the rule in every run of the base and of the
-build of this phase. A change that takes the storm away belongs to the base
+build of this phase.
+
+**And the phase of the reliability has closed the question of which of the two
+changes of that path is the one that bounds the storm.** Between the close of
+the socket (`2224b9e6`, the 1st of November, 21:01) and the rule of the loop
+(`bcc5d7e3`, the 3rd of November, 02:29) there is a window in which the branch
+had the close and not the rule: the tip of it was `510e4e82` (the 1st of
+November, 22:00), and `git grep` finds `closeConnectionAsync` in it and no
+`PlaybackLoopDetector`. The run of the night before (the 2nd of November, 02:11
+– 02:15) was made in that window and shows the symptom at its worst there:
+**1,463** returns to the buffering state in the first minute and 9.2 to 9.6 a
+second afterwards. **The close of the socket did not bound the storm — what the
+phase of the reliability adds to that path is the recovery, and the rule of the
+loop is what asks for it.** The file of that run is not in the workspace; its
+numbers stand in the table of the report of the phase of the reliability (the
+commit `698020e` of the workspace).
+
+A change that takes the storm away belongs to the base
 code, not to one of the branches, and it is not the work of this phase: the
 rules of the fork say that the playback engine is not rewritten here.
 

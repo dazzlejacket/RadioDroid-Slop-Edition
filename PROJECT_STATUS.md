@@ -1297,7 +1297,16 @@ of the reliability phase — the rule of the loop, the closing of the stream
 that is left, the gate of the request and the type of the content — and
 **only the rule shows itself in the session**: 5 reconnects that all
 succeeded and 25 to 27 times the rule, against 0 reconnects and 0 times the
-rule in every run of the base and of the build of this phase.
+rule in every run of the base and of the build of this phase. The phase of the
+reliability has closed the question of which of the two changes of that path
+bounds the storm: between the close of the socket (`2224b9e6`, the 1st of
+November, 21:01) and the rule of the loop (`bcc5d7e3`, the 3rd of November,
+02:29) there is a window with the close and without the rule (the tip of it
+was `510e4e82`), and the run of the night before was made in it — **1,463**
+returns to the buffering state in the first minute, the worst of the symptom
+that was ever measured. **What that phase adds to the path is the recovery,
+and the rule of the loop is what asks for it** (the commit `698020e` of the
+workspace).
 
 **And the number of a single run is not the number of a build.** The 111
 events and the 40 jumps of the run of this phase of 09:08 and the 102 events
