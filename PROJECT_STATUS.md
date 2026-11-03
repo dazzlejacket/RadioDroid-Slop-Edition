@@ -1252,14 +1252,17 @@ the phase delivers (`0051cee9`) played the same station the same way on the
 
 Against the broken server — the copy that cuts the payload of the packets into
 184 bytes instead of 176 — the same build gives 162 underruns, 21 rebuffering
-events and 7 jumps in four minutes, and the rule of the phase opens the stream
-again three times and recovers every time. **The symptom of the broken stream
+events and 7 jumps in the **78 s** that it had against that server, and the
+rule of the phase opens the stream again three times and recovers every time.
+**The symptom of the broken stream
 varies from run to run**: the same build against the same broken server gave
 **102** events, **31** jumps, **5** reconnects and **50 %** rendered in the run
 of 08:31, with the bytes the same to the byte, while the build of the recording
 gave 663–677 events in four runs and the **base** of the two branches gave
-**654**. The gap between the two families of builds is between **6** and **30**
-times and the numbers never touch each other. The bytes of the broken stream
+**654**. The gap between the two families of builds is between **6** and **10**
+times — six to seven on the two pure runs of four minutes and ten on the rate
+of the broken part of the mixed run of 06:13 — and the numbers never touch
+each other. The bytes of the broken stream
 are the same to the byte as the bytes of the good stream: it corrupts them, it
 does not lose them. The player is not the cause of it; the way the bytes come
 in is the same in the two builds, and the difference is in the policy of the
@@ -1333,9 +1336,10 @@ the report says: **one** thread of the ring buffer while a station plays,
 **one** with **another number** after the change of the station, **none** after
 the stop. The broken transport stream gives **88** rebuffering events,
 **38** jumps of the position, **5** reconnects that all succeeded, 0 errors,
-0 stalls and **48 %** of the wall clock rendered — the third sample of this
-build on the broken stream (21 events at 06:13, 102 at 08:31, 88 now, and 111
-measured by the session of the recording). The data of the user was the same
+0 stalls and **48 %** of the wall clock rendered — the second sample of this
+build on the broken stream (102 at 08:31, 88 now, and 111
+measured by the session of the recording; the run of 06:13 is a **mixed** run
+and is not a sample of four minutes). The data of the user was the same
 before and after: 2,309 stations, 34 favourites, 2,286 imported, 323 rows of
 the history and the ten keys of the file of the preferences.
 
