@@ -1647,6 +1647,17 @@ branches is what brings it here. A merged build wants its own build, its own
 pass of the tests and its own numbers on the phone — it has never been built,
 and the merge is the decision of the owner of the workspace.
 
+**What the merge costs, read without doing it.** `git merge-tree --write-tree`
+writes the tree of the merge into the object store and prints the files it
+touches; it moves no branch and changes no working tree. It touches **six**
+files, and the only conflict is the tracker of the product: the five files of
+the code — `RadioDroidApp.java`, `StationSaveManager.java`,
+`ExoPlayerWrapper.java`, `IcyDataSource.java` and `RingBufferDataSource.java`
+— merge without a word of conflict, so the stripper of the metadata of the ice
+and the rule of the loop do not collide in the text. The merged tree would hold
+both of them and the whole package of the recording. The evidence is in
+`merge-2026-11-03/merge-tree.txt`.
+
 **How far that repair goes.** The log of the run of 05:39:06 to 05:42:08 of
 the reliability phase (`validation/phase5-reliability/sessions/loop-rule-final-build.log`,
 read out here) has the rule of the loop at work against the broken stream: the

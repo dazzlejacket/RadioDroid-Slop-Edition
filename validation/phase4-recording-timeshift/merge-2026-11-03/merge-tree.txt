@@ -1,0 +1,45 @@
+What the merge of the two branches of the workspace costs
+3rd of November 2026 - the phase of the recording
+
+THE COMMAND
+    git -C radiodroid-modern merge-tree --write-tree \
+        feature/metadata-pipeline-audit feature/phase5-playback-reliability
+
+merge-tree writes the tree of the merge into the object store and prints the
+files it touches. It moves no branch and changes no working tree, so it is
+a reading of the merge and not the merge itself.
+
+WHAT IT TOUCHES: six files, and ONE conflict
+
+    PROJECT_STATUS.md                                          CONFLICT
+    app/src/main/java/net/programmierecke/radiodroid2/RadioDroidApp.java
+    app/src/main/java/net/programmierecke/radiodroid2/StationSaveManager.java
+    app/src/main/java/net/programmierecke/radiodroid2/players/exoplayer/ExoPlayerWrapper.java
+    app/src/main/java/net/programmierecke/radiodroid2/players/exoplayer/IcyDataSource.java
+    app/src/main/java/net/programmierecke/radiodroid2/players/exoplayer/RingBufferDataSource.java
+
+The only conflict is the tracker of the product, which both phases wrote
+into. The five files of the code merge without a word of conflict - the
+stripper of the metadata of the ice of the recording phase and the rule of
+the loop of the reliability phase do not collide in the text.
+
+The tree that the merge would produce: 9091e949907f42279a9ba0d4965b77e6a56b3d93
+
+WHAT THE MERGED TREE WOULD HOLD
+
+Both features are in it: the players of the merged tree hold
+IcyFrameStripper.java (the recording phase) and PlaybackLoopDetector.java
+(the reliability phase) and StreamContentType.java (the reliability phase),
+and the whole package of the recording (AudioContainer, AudioContainerSniffer,
+MpegFrameAligner, RecordingHead, RecordingJournal, RecordingMediaKind,
+RecordingProgress, RecordingState, TimeshiftSpool and the rest) is in it.
+
+WHAT IT STILL WANTS
+
+A clean merge is not a merged build. Both phases say the same: the merge
+wants its own build, its own pass of the unit tests of both branches and its
+own numbers on the phone - the storm of the broken stream with the rule of
+the loop, the recording of a transport stream, the nine stations and the time
+shift on and off. The evidence of the two phases belongs to two different
+builds and cannot be carried over. The merge itself is the decision of the
+owner of the workspace.
