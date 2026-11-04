@@ -30,7 +30,7 @@ public class BootReceiver extends BroadcastReceiver {
         executor.execute(() -> {
             try {
                 radioDroidApp.getRecordingScheduleManager().armAll(
-                        radioDroidApp.getScheduledRecordingRepository().getEnabled(),
+                        radioDroidApp.getScheduledRecordingRepository().getAll(),
                         System.currentTimeMillis());
             } catch (Exception failure) {
                 AppLog.w("BootReceiver", "The schedules could not be armed again: "

@@ -15,6 +15,7 @@ import net.programmierecke.radiodroid2.station.live.metadata.IcyMetadataParser;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.HashMap;
 import java.util.Map;
 
 import okhttp3.OkHttpClient;
@@ -496,9 +497,22 @@ public class SilentStreamCapture implements Recordable {
         return isRunning();
     }
 
+    /**
+     * The words that the name of the file of the recording is built of.
+     *
+     * <p>The name of the file is written when the recording begins, and the
+     * station has usually not said anything at that moment. The name
+     * therefore carries the station and the time, and the song of the
+     * recording is in the timeline of the recording - not in its name.</p>
+     */
     @Override
     public Map<String, String> getRecordNameFormattingArgs() {
-        return null;
+        final Map<String, String> args = new HashMap<>();
+        args.put("station", stationName);
+        final StreamLiveInfo info = liveInfo;
+        args.put("artist", (info != null && info.getArtist() != null) ? info.getArtist() : "");
+        args.put("track", (info != null && info.getTrack() != null) ? info.getTrack() : "");
+        return args;
     }
 
     @Override

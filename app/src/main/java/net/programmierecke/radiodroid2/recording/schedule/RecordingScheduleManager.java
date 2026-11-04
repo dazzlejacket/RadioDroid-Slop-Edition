@@ -136,14 +136,22 @@ public class RecordingScheduleManager {
     }
 
     /**
-     * Arms the alarm of every schedule that is on.
+     * Arms the alarm of every schedule that is on, and throws the alarm of
+     * every schedule that is off away.
      *
-     * @param schedules the schedules of the user.
+     * <p>The alarms are armed again when the phone starts and when the time
+     * zone of the phone changes. A schedule that is switched off must not
+     * keep its alarm then: the alarm would wake the phone in the middle of
+     * the night for a recording that nobody wants.</p>
+     *
+     * @param schedules the schedules of the user, the ones that are on and
+     *                   the ones that are off.
      * @param now       the moment of the question.
      */
     public void armAll(@NonNull List<ScheduledRecording> schedules, long now) {
         for (ScheduledRecording schedule : schedules) {
             if (!schedule.enabled || !schedule.isUsable()) {
+                cancel(schedule);
                 continue;
             }
             arm(schedule, nextFireAt(schedule, now));
