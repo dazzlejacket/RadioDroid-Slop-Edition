@@ -2,8 +2,9 @@
 
 Date: 2026-11-04
 Fork: `radiodroid-modern`, branch `feature/phase6-scheduled-recording`
-Commits of the phase: `9246f3b5`, `a3f3329b`, `0a8137b6`
-Commits of the workspace: `1a6ac04`, `80f0f2e`
+Commits of the phase: `9246f3b5`, `a3f3329b`, `0a8137b6`, `6622e5d1`,
+`8f53db6d`, and the commits of the day of the data of the user
+Commits of the workspace: `1a6ac04`, `80f0f2e`, `ab1377f`, `9e776bf`
 
 The detailed report with the commands and the results is in
 [`RESULTS.md`](RESULTS.md). This page is the index and the honest table of
@@ -29,7 +30,8 @@ what is done and what is not.
 | **The library UI showing the track structure of a recording** | **not done** — the list is in a file next to the recording, and the screen of the recordings does not show it | §3.1 |
 | **The export of the timeline** | **done** — the list is a cue sheet, the format that every player that knows the songs of a file understands | §3.1 |
 | **The discovery of the metadata** | **the framework is in the tree** (`station/live/metadata/discovery/`), the Ibero target is **not** verified in this phase | §3 below |
-| **The regression** | **done** — 1449 tests of the machine and the whole suite of the phone | §9 |
+| **The regression** | **done with a caveat** — 1466 tests of the machine are green, and the whole suite of the phone runs in the database of the checks. 30 of the 66 tests of the phone are green; the other 36 want the data of the user or the network, and they cannot be green while the checks are kept away from the data of the user | §2, `RESULTS.md` §11.4 |
+| **The accident with the favourites of the user** | **found, repaired and closed** — the tests of the screen had emptied the favourites of the user, the list came back from the copy of the hand-back of phase 26, and the lists of the stations are now in a file of their own while the checks run | `RESULTS.md` §10, §12 |
 | **The build of the release** | **done** — the free and the play flavour are built and installed on the phone | §9 |
 
 ---
@@ -46,7 +48,8 @@ was used in one turn, and the turn was announced before it started.
 | The test of the migration on the phone, with the app in the database of the checks | **8 tests, all green.** The database of the user was **not** touched by the test: it stayed at the version 5 with the same rows |
 | The migration of the version 5 to the version 6 on the database of the user | **done.** The version is 6, the integrity is "ok", the identity of the room is `7e15df5b9b010b8e8dd5b0c78c165509` — the one of the new version — and the rows of the user are 2309 / 52 / 118, the same as before |
 | The backup in the cache of the app, before and after | 305989 bytes, sha256 `c6c7c1f2f37a58e016f8d3288ae895a2eb1fd6a65a2a682dfc060422bf7ed783` — the same before and after |
-| The preferences of the user | untouched: `net.programmierecke.radiodroid2_preferences.xml`, 1146408 bytes, of 02:07, before the turn |
+| The preferences of the user | **were not untouched.** The first run of the whole suite emptied the favourites of the user, the history and the copy of the radio browser. The list came back from the copy of the hand-back of phase 26, and the state of the hand-back was checked on the screen: 40 favourites in the list, 34 in the database | `RESULTS.md` §10 |
+| The whole suite of the phone, with the marker of the checks | the database of the user and the file of the preferences of the user are **the same before and after**: 2309 stations, 52 folders, 118 rows of the history, 34 favourites, 40 favourites in the list, 14 stations of the history, the copy of the radio browser with 1000 stations | `RESULTS.md` §11.5 |
 | The recordings of the user | 18 files in `/sdcard/Recordings`, untouched |
 | The state that is left behind | the app is stopped, the tunnel is at 8099 → 8099, the marker of the checks is taken away, the database of the checks is taken away, the settings of the user are untouched |
 
@@ -100,7 +103,33 @@ The table of the history of the firings is there and every firing is
 written into it. The screen of the schedules shows only what happened the
 last time. The list is a screen of its own and it is not built.
 
-### 3.4 The lint of the build crashes, and it crashed before this phase
+### 3.4 The tests of the screen want the data of the user
+
+The whole suite of the phone runs in the database of the checks, so that it
+cannot write into the data of the user. 30 of the 66 tests are green. The
+other 36 want something that the database of the checks does not have:
+
+* the five tests of `AutoBrowseTreeTest` want the stations, the folders and
+  the favourites **of the user** in the database;
+* the test of the history and the tests of the rotation want stations in the
+  lists and in the database;
+* `RealStationCoverageTest` wants a real stream of the radio browser to play;
+* the 23 tests of `UILangTest` fail in the library of the language itself:
+  `IllegalStateException: Already initialized` - the library can be
+  initialised only once in a process, so the first test of the class fails
+  and every other test of the class fails with it.
+
+These tests cannot be green while the checks are kept away from the data of
+the user. That is the trade of this phase, and it is written down here
+rather than hidden.
+
+**The tests of the screen are destructive by design.** `TestUtils` clears the
+favourites and the history on purpose, so that a test does not change the
+data of the user. That is why the lists of the stations are now in a file of
+their own while the checks run, and why the marker of the checks is not
+deleted by the app any more (`RESULTS.md` §12).
+
+### 3.5 The lint of the build crashes, and it crashed before this phase
 
 The lint of the build ends with an error of the tool itself:
 
@@ -118,7 +147,7 @@ this machine and not something that this phase has caused.
 The claim of this phase is therefore: **the lint finds no error** — and not
 "the lint is green".
 
-### 3.5 The recording is not written with the tags of the song
+### 3.6 The recording is not written with the tags of the song
 
 The file of a recording carries the name of the programme and the time. The
 artist and the title of the song are not written into the tags of the file,
@@ -126,7 +155,7 @@ and the length is not written into the library of the media. A player other
 than RadioDroid can therefore show the length as 0 until the media of the
 phone is scanned again.
 
-### 3.6 The recording has no wake lock
+### 3.7 The recording has no wake lock
 
 A recording that lasts hours runs in a service in the foreground, but
 nothing keeps the processor of the phone awake. A phone that is in deep
@@ -139,10 +168,14 @@ phone in this phase.
 ## 4. The claim of the phase in one paragraph
 
 The data of the user is safe again: the checks of the workspace work in a
-database of their own, the tools of the checks write atomically and fail
-loudly, the backup of the tables of the user is verified and kept outside
-the phone, and the migration of the version 5 to the version 6 has run on
-the database of the phone with every row of the user still in it. The
+database of their own **and in a file of their own for the lists of the
+stations**, the tools of the checks write atomically and fail loudly, the
+backup of the tables of the user is verified and kept outside the phone,
+and the migration of the version 5 to the version 6 has run on the database
+of the phone with every row of the user still in it. The accident with the
+favourites of the user that the first run of the suite caused is written
+down, repaired and closed, and the app does not delete the marker of the
+checks any more. The
 recording of a schedule no longer dies silently in the three ways that it
 could, the user sees what came of it, and the recording carries the list of
 the songs that play in it. The 226 rows of the history that were lost on

@@ -467,13 +467,401 @@ defects of the app:**
    same class of accident as the one of the 3rd of November, and it is in
    the tests of the app.
 
-The second point is why the suite was run in two steps: first in the
+The second point is why the suite is run in two steps: first in the
 database of the checks, where nothing of the user can be touched, and then
 against the database of the user with a **verified copy of it taken before
 the run** (§11).
+
+**What the first run of the suite cost.** The first run of the whole suite
+happened before the marker of the checks was put on the phone, and it ran
+against the database of the user. The tests of the screen cleared the
+favourites and the history of the user, and the app put the empty list into
+the database of the user as well. The damage was found by the reading of the
+state of the phone after the run, and not by the tests themselves:
+
+```
+the file of the preferences
+    before the run:  1146408 bytes, 45 keys
+    after the run:    114478 bytes, 46 keys
+
+the key "favourites"   before: 40 entries   after: 5 entries
+                                  ("Test Station 0" ... "Test Station 4")
+the key "history"      before: 14 entries   after: 0 entries
+the key "default"      before: 1089958 bytes
+                       after:  107429 bytes
+                       (the copy of the radio browser, replaced by the
+                        100 stations of the mock server of the check)
+
+the database of the user
+    the stations with favourite=1:  before: 34    after: 0
+```
+
+The rows of the database of the user were **not** lost: the stations, the
+folders and the 118 rows of the history were all there. What was lost was the
+list of the favourites and the list of the stations that were played last,
+because they live in the preferences of the app, and the tests of the screen
+write them there.
+
+**How the data of the user came back.** The copy of the preferences of the
+hand-back of phase 26 was in the workspace the whole time:
+
+```
+radiodroid-modern/validation/phase26-final-integration/device-state/
+    preferences-final.xml
+```
+
+It was checked against the copy of the database of the user **before**
+anything was written: all the **34** favourites that the database held at the
+hand-back are in the list of the copy, and the copy holds six more that were
+never in the database of the user (they have no address of the stream, so the
+app never put them into it). The list of the copy is the list of the
+hand-back, with 40 entries.
+
+The copy was taken through a pipeline of Windows, so its lines end with CR LF.
+With LF - the form that the app writes - the copy is **1146929 bytes**, which
+is exactly the size that the hand-back of phase 26 recorded. The copy is
+therefore the file of the phone of that moment, byte for byte.
+
+`scripts/prefs-restore-from-copy.py` puts the file back: it stops the app,
+takes the lines of the copy back to LF, keeps the keys that the copy does
+not have (`settings_prerecord_seconds`, a setting of the fork that the app
+wrote after the copy was taken), writes the file atomically and checks the
+keys of the file afterwards.
+
+```
+python scripts/prefs-restore-from-copy.py \
+    radiodroid-modern/validation/phase26-final-integration/device-state/preferences-final.xml --write
+
+    the copy
+        1146929 bytes, sha256 7300ac071c8aba5d7534859e5db9fc0831002e2a2cd09369b94407d5e0769ac1
+        the keys: 45
+    the file of the phone
+        114478 bytes, sha256 f1fef4a1ba603bedec60e05afcaa445b9c7595c51aaa7c4545ddf70151fe2d63
+        the keys: 46
+    the keys that the copy does not have and that are kept: settings_prerecord_seconds
+    the file would be 1146986 bytes
+    ...
+    the file of the phone now holds 46 keys
+    every key of the copy is in the file again
+```
+
+**What the phone holds afterwards:**
+
+```
+the database of the user
+    the stations                    2309
+    the folders                      52
+    the rows of the history         118
+    the favourites                   34
+
+the file of the preferences
+    the favourites   40 entries
+    the history      14 entries
+
+the screen of the favourites: all the 40 entries are there, from
+"Recovery Reset" to "Ibero 90.9 Integration"
+```
+
+The names of the list of the copy and the names of the list of the phone are
+the same, and the 34 favourites of the database are a part of them: the state
+of the hand-back of phase 26, unchanged.
 
 ---
 
 ## 11. The commands and the results
 
-_(filled in at the end of the phase)_
+Every command of the phase and what it answered. The commands of the sections
+above are repeated here with their result, so that the claims can be read
+again without the phone.
+
+### 11.1 The code of the fork
+
+```
+gradlew :app:testFreeDebugUnitTest
+    1466 tests, 0 failures, 0 errors, 3 skipped
+```
+
+```
+gradlew :app:assembleFreeDebug :app:assemblePlayDebug :app:assembleFreeDebugAndroidTest
+    BUILD SUCCESSFUL
+```
+
+```
+gradlew :app:lintFreeDebug
+    the analysis of the lint finds no error:
+        0 errors, 924 warnings, 1 hint
+    the tool itself fails:
+        java.lang.NoSuchMethodError: 'void com.android.tools.lint.checks.infrastructure.ReplaceStringBuilder.range()'
+        at com.android.tools.lint.checks.infrastructure.AndroidLintWorkAction.kt:103
+    the same failure on the unmodified HEAD 151d2f95, in a worktree of its own
+```
+
+The claim of this phase is therefore "the lint finds no error", and not "the
+lint is green": the tool of the lint crashes on this machine, and it crashed
+before the phase as well.
+
+### 11.2 The tools of the checks
+
+```
+python scripts/db-state.py
+    the file of the phone, the tables, the identity of the room, the rows of
+    the user
+```
+
+```
+python scripts/verify-backup.py --expect-sha256 c6c7c1f2f37a58e016f8d3288ae895a2eb1fd6a65a2a682dfc060422bf7ed783
+    the backup in the cache of the app is byte for byte the copy of the disk
+    305989 bytes, sha256 c6c7c1f2f37a58e016f8d3288ae895a2eb1fd6a65a2a682dfc060422bf7ed783
+```
+
+```
+python scripts/dry-run-migration.py
+    the copy of the real database of the user, taken read only out of the
+    phone, was migrated with the statements of the app itself
+    PASSED
+```
+
+```
+python scripts/prefs-restore-from-copy.py \
+    radiodroid-modern/validation/phase26-final-integration/device-state/preferences-final.xml --write
+    the file of the phone now holds 46 keys
+    every key of the copy is in the file again
+```
+
+```
+python scripts/restore-database.py \
+    C:\Users\grego\RadioDroid-backups\radio_droid_database-before-phase6.sqlite
+    the database of the phone is the copy of the disk
+```
+
+### 11.3 The phone: the migration
+
+```
+adb install -r RadioDroid-free-debug-DEV-0.86.912-morckx-8f53db6d.apk
+adb shell run-as net.programmierecke.radiodroid2 touch files/the_database_of_the_checks
+adb shell am instrument -w -e class net.programmierecke.radiodroid2.database.MigrationTest \
+    net.programmierecke.radiodroid2.test/net.programmierecke.radiodroid2.tests.CustomTestRunner
+    OK (8 tests)
+    the database of the user was at the version 5 before the run and at the
+    version 5 after it
+```
+
+```
+adb shell rm files/the_database_of_the_checks
+adb shell am start -n net.programmierecke.radiodroid2/.ActivityMain
+    the app migrated the database of the user from the version 5 to the
+    version 6 by itself:
+        user_version 6, integrity ok,
+        the identity of the room 7e15df5b9b010b8e8dd5b0c78c165509,
+        2309 stations, 52 folders, 118 rows of the history
+```
+
+### 11.4 The phone: the whole suite of the tests
+
+```
+adb shell run-as net.programmierecke.radiodroid2 touch files/the_database_of_the_checks
+adb shell am instrument -w \
+    net.programmierecole.radiodroid2.test/net.programmierecke.radiodroid2.tests.CustomTestRunner
+```
+
+The run of the whole suite, with the marker of the checks on the phone. The
+run took 234 seconds. **60 of the 66 tests finished**; the app crashed in the
+fourth test of the rotation, and the crash took the classes that come after
+it with it. Those classes were run afterwards, one by one, so that no test is
+missing from the table.
+
+```
+CLASS                            TESTS   GREEN   FAILED   NOTE
+MigrationTest                          8       8        0
+StationFtsDatabaseTest                 6       6        0
+ImportIdentityContractTest             4       4        0
+IcyDataSourceContractTest              2       2        0
+MetadataDiscoveryContractTest          3       3        0
+PlaylistImportExportTest               1       1        0
+UIFavouritesFragmentTest               2       2        0
+UIStationListsTest                     2       2        0   run on its own
+UIStationTagsTest                      1       1        0   run on its own
+NetworkMonitorContractTest             1       1        0   run on its own
+AutoBrowseTreeTest                     5       1        4
+RealStationCoverageTest                1       0        1
+UIHistoryFragmentTest                  2       1        1
+UILangTest                            23       0       23
+UIRotationTest                         5       2        3   one crash, one wrong thread
+-----------------------------------------------------------------
+the tests                             66      34       32
+```
+
+**Why the tests failed, and whether it is the fault of the phase:**
+
+* **AutoBrowseTreeTest (4)** - the test wants the stations, the folders and
+  the favourites **of the user** in the database. In the database of the
+  checks there are none, so the test has nothing to walk through.
+* **RealStationCoverageTest (1)** - the test wants a real stream of the
+  radio browser to play. The phone had no answer from the radio browser in
+  this run, so the coverage was empty. The test says so itself: "At least
+  one real audio stream must render; empty coverage is not a pass".
+* **UILangTest (23)** - the library of the language cannot be initialised
+  twice in one process: `java.lang.IllegalStateException: Already
+  initialized` at `com.yariksoffice.lingver.Lingver$Companion.init`. The
+  first test of the class fails, and every other test of the class fails
+  with it, because the library stays initialised for the rest of the
+  process. This is a defect of the test, not of the app.
+* **UIHistoryFragmentTest (1)** - the test wants stations in the list of the
+  history.
+* **UIRotationTest (3)** - one test of the class is **the crash of §11.6**,
+  one is the wrong thread of the test itself (`CalledFromWrongThreadException:
+  Only the original thread that created a view hierarchy can touch its
+  views. Expected: main Calling: Instr: CustomTestRunner` - the test turns
+  the screen from the thread of the instrumentation), and one wants stations
+  in the screen.
+
+The tests of the migration, of the contract of the data, of the import, of
+the list of the screen of the favourites and of the lists of the screen are
+green. The tests that need the data of the user are not green, and they
+cannot be green while the checks are kept away from the data of the user.
+That is the trade of this phase, and it is written down here rather than
+hidden.
+
+### 11.5 The state of the user after the run
+
+```
+                                 before the run    after the run
+the stations of the database              2309           2309
+the folders of the database                52             52
+the rows of the history                   118            118
+the stations with favourite=1              34             34
+the favourites of the preferences          40             40
+the history of the preferences             14             14
+the copy of the radio browser         1000 stations   1000 stations
+the file of the preferences          1146986 bytes   1146986 bytes
+```
+
+The database of the user and the file of the preferences of the user are the
+same before and after the run of the whole suite. The log of the run is in
+`validation/phase6-scheduled-recording/instrumented-suite-2026-11-04.log` of
+the workspace, and the output of the runner is in
+`instrumented-suite-2026-11-04.txt` next to this file.
+
+### 11.6 The crash of the rotation of the screen
+
+The run of the whole suite was taken by a crash of the app in the fourth
+test of the rotation:
+
+```
+java.lang.IndexOutOfBoundsException: Inconsistency detected. Invalid view
+holder adapter positionStationViewHolder{position=2 id=-1, oldPos=-1, pLpos:-1
+scrap [attachedScrap] tmpDetached no parent}
+    at androidx.recyclerview.widget.RecyclerView$Recycler.validateViewHolderForOffsetPosition(RecyclerView.java:6686)
+    at androidx.recyclerview.widget.RecyclerView$Recycler.tryGetViewHolderForPositionByDeadline(RecyclerView.java:6892)
+    at androidx.recyclerview.widget.RecyclerView$Recycler.getViewForPosition(RecyclerView.java:6853)
+    at androidx.recyclerview.widget.RecyclerView$LinearLayoutManager$LayoutState.next(LinearLayoutManager.java:2422)
+    at androidx.recyclerview.widget.RecyclerView$LinearLayoutManager.layoutChunk(LinearLayoutManager.java:1722)
+    at androidx.recyclerview.widget.RecyclerView$RecyclerView.dispatchLayout(RecyclerView.java:4737)
+```
+
+**The cause that was found and fixed:** the adapter of the screen of the
+stations held the **live** list of the manager of the favourites and of the
+history. That list is changed in place when a station is added, and the
+recycler was told nothing of it. The adapter keeps a copy of the list now
+(`ItemAdapterStation.updateList` → `StationListLookup.copyForTheScreen`), and
+the place of a station in the list is looked up in a class without Android
+(`StationListLookup.indexOfStationUuid`), so that the lookup cannot read the
+list twice and find it of another length than it was.
+
+**The cause that was not fixed in this phase:** the notification of the list
+while the recycler is laying out. The crash is still there, and it is the
+reason that the run was taken by the crash. It is a defect of the app and
+not of the checks, and it is written down here rather than hidden.
+
+---
+
+## 12. The lists of the stations are in a file of their own while the checks run
+
+The accident of §10 showed that the second file of the database is not
+enough. The favourites of the user and the stations that were played last
+live in the **preferences** of the app, and the tests of the screen write
+them there. The lists of the stations are therefore kept apart in the same
+way as the database.
+
+### 12.1 What was changed
+
+* `DatabaseSelection` holds the decision. `theChecksAreRunning(File)` looks
+  at the marker file, `preferencesOfTheLists(boolean)` gives the name of the
+  file that holds the lists while the checks run - `null` for the
+  preferences of the app itself - and `isScratchOfTheApp(String)` says which
+  files of the app the app may delete when it starts.
+* `StationSaveManager` opens that file instead of the preferences of the
+  app, when the checks run. The three lists are read and written there and
+  nowhere else, so the change is in one place.
+* `RadioDroidDatabase` reads the same marker through the same decision, so
+  that the marker is looked at in one place only.
+* `ActivityMain` does not delete the marker of the checks when it empties
+  the files of the app at the start.
+
+Without the marker the app behaves exactly as before: the decision gives
+`null`, and the preferences of the app are opened. The install of the user
+is not changed by this.
+
+### 12.2 The second defect: the app deleted the marker itself
+
+The first attempt to keep the lists apart did not hold. The lists of the
+favourites and of the history went into the file of the checks, but the copy
+of the radio browser still went into the preferences of the user. The reason
+was found in the log of the run:
+
+```
+11-04 10:19:38.795 15969 16243 D SAVE    : Saved station count: 100
+```
+
+and in the files of the app:
+
+```
+files/
+    (empty)
+```
+
+`ActivityMain` empties the files of the app at the start - they are the
+scratch space of the app, and a playlist that is written there is scratch.
+**The marker of the checks was one of the files that were deleted.** The app
+went back to the database and to the preferences of the user in the middle of
+the run: the managers that were made at the start of the app had already
+read the marker, and the screen of the radio browser, which was opened later,
+did not find it any more.
+
+That is why the marker of the checks is not scratch any more
+(`DatabaseSelection.isScratchOfTheApp`), and why it is read in one place
+only.
+
+### 12.3 The check in the unit test
+
+```
+gradlew :app:testFreeDebugUnitTest
+    1466 tests, 0 failures, 0 errors, 3 skipped
+
+    the tests of DatabaseSelectionTest
+        theChecksDoNotRunWithoutTheMarker
+        theChecksRunWithTheMarker
+        theListsAreInThePreferencesOfTheAppWithoutTheChecks
+        theListsAreInAFileOfTheirOwnWhileTheChecksRun
+        theFileOfTheListsOfTheChecksIsItsOwn
+        theMarkerOfTheChecksIsNotScratch
+        theOtherFilesAreScratch
+
+    the tests of StationListLookupTest
+        thePlaceOfAStationIsFound
+        theFirstStationIsAtTheFront
+        aStationThatIsNotInTheListHasNoPlace
+        anEmptyListHasNoPlace
+        anEmptyListDoesNotThrow
+        aListWithANullDoesNotThrow
+        aListThatIsNotThereHasNoPlace
+        anIdentifierThatIsNotThereHasNoPlace
+        theScreenHoldsACopyOfTheList
+        theCopyOfAnEmptyListIsEmpty
+```
+
+### 12.4 What the run of the suite did to the data of the user
+
+The numbers are in §11.5: the database of the user and the file of the
+preferences of the user are the same before and after the run of the whole
+suite.

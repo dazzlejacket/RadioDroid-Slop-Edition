@@ -2922,3 +2922,94 @@ version 5 with the same rows while the test ran.
    without the changes of this phase and happens there in the same way.
 5. **The recording has no wake lock.** The effect on a recording of hours
    was not measured.
+
+---
+
+## 28. The day of the data of the user: the accident with the favourites, and the lists in a file of their own
+
+The first run of the whole suite of the phone ran against the database of the
+user, and the tests of the screen cleared the favourites and the history of
+the user. The rows of the database were not touched, but the lists of the
+stations live in the **preferences** of the app, and those were emptied
+there. The copy of the radio browser was replaced by the stations of the mock
+server of the check.
+
+The data of the user came back from the copy of the hand-back of phase 26,
+which was in the workspace the whole time. The copy was checked against the
+copy of the database of the user **before** anything was written: all the 34
+favourites that the database held at the hand-back are in the list of the
+copy. With LF at the end of its lines the copy is 1 146 929 bytes, which is
+exactly the size that the hand-back recorded. The state of the hand-back was
+checked afterwards on the screen of the phone: all the 40 entries of the list
+are there, and the database holds the 34 favourites.
+
+### 28.1 The lists of the stations are in a file of their own while the checks run
+
+The second file of the database was not enough: the favourites of the user
+and the stations that were played last live in the preferences of the app.
+While the checks of the workspace run, the lists of the stations now live in
+a file of their own, `radiodroid_stations_of_the_checks`, and the
+preferences of the app are not touched.
+
+The decision is in `DatabaseSelection`, so that the marker of the checks is
+read in one place only and can be checked in a unit test, and
+`StationSaveManager` opens the file.
+
+### 28.2 The app deleted the marker of the checks itself
+
+The first attempt did not hold, and the reason is worth writing down.
+`ActivityMain` empties the files of the app at the start - they are the
+scratch space of the app - and **the marker of the checks was one of the
+files that were deleted**. The app went back to the database and to the
+preferences of the user in the middle of the run: the managers that were made
+at the start of the app had already read the marker, and the screen of the
+radio browser, which was opened later, did not find it any more.
+
+The marker is not scratch any more (`DatabaseSelection.isScratchOfTheApp`).
+
+### 28.3 Two crashes of the app that the run of the suite found
+
+* `ItemAdapterStation.notifyChangedByStationUuid` read the list of the
+  screen twice - once for the length and once for the station. The list is
+  put in place again while the screen is alive, and a list that is read twice
+  can be of one length in the check and of another length in the access:
+  `IndexOutOfBoundsException`. The place of the station is now looked up in
+  `StationListLookup`, a class without Android.
+* The adapter of the screen held the **live** list of the manager of the
+  favourites and of the history. That list is changed in place when a station
+  is added, and the recycler was told nothing of it: "Inconsistency detected.
+  Invalid view holder adapter position". The adapter keeps a copy now.
+
+A third crash is **not** fixed: the notification of the list while the
+recycler is laying out. It takes the run of the whole suite with it, and it
+is written down in `validation/phase6-scheduled-recording/RESULTS.md` §11.6.
+
+### 28.4 The state of the user after the run of the whole suite
+
+| | before the run | after the run |
+|---|---|---|
+| the stations of the database | 2 309 | **2 309** |
+| the folders of the database | 52 | **52** |
+| the rows of the history | 118 | **118** |
+| the stations with `favourite=1` | 34 | **34** |
+| the favourites of the preferences | 40 | **40** |
+| the history of the preferences | 14 | **14** |
+| the copy of the radio browser | 1 000 stations | **1 000 stations** |
+
+The whole suite of the phone: 66 tests, **34 green, 32 failed**. The tests
+that failed want the data of the user or the network, and they cannot be
+green while the checks are kept away from the data of the user. The list of
+the failures and the reason of each of them is in
+`validation/phase6-scheduled-recording/RESULTS.md` §11.4.
+
+### 28.5 What is left
+
+1. **The crash of the rotation of the screen** - the notification of the list
+   while the recycler is laying out. It takes the run of the suite with it.
+2. **The tests of the screen want the data of the user.** They cannot be
+   green while the checks are kept away from it.
+3. **The recording has no timeline of the songs on the screen**, the screen
+   of the schedules shows no list of the firings, the Ibero target was not
+   measured again, the lint of the build crashes in the tool itself, and the
+   recording has no wake lock. These five are the ones of §27.5, and they are
+   still open.

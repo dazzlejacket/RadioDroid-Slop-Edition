@@ -1,0 +1,2447 @@
+
+
+
+net.programmierecke.radiodroid2.database.MigrationTest:........
+
+net.programmierecke.radiodroid2.database.StationFtsDatabaseTest:......
+
+net.programmierecke.radiodroid2.importing.ImportIdentityContractTest:....
+
+net.programmierecke.radiodroid2.players.exoplayer.IcyDataSourceContractTest:..
+
+net.programmierecke.radiodroid2.service.AutoBrowseTreeTest:
+
+Error in theStationsOfTheUserAreReachableThroughTheFolders(net.programmierecke.radiodroid2.service.AutoBrowseTreeTest):
+
+java.lang.AssertionError: the stations of the user are out of reach in the car
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at net.programmierecke.radiodroid2.service.AutoBrowseTreeTest.theStationsOfTheUserAreReachableThroughTheFolders(AutoBrowseTreeTest.java:358)
+
+
+
+Error in theListsOfTheCarHaveAName(net.programmierecke.radiodroid2.service.AutoBrowseTreeTest):
+
+java.lang.AssertionError: the list __GENRES__ is empty
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at org.junit.Assert.assertFalse(Assert.java:65)
+
+	at net.programmierecke.radiodroid2.service.AutoBrowseTreeTest.theListsOfTheCarHaveAName(AutoBrowseTreeTest.java:382)
+
+.
+
+Error in theFoldersOfTheUserAreNodesOfTheirOwn(net.programmierecke.radiodroid2.service.AutoBrowseTreeTest):
+
+java.lang.AssertionError: the folders of the user hold no node
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at net.programmierecke.radiodroid2.service.AutoBrowseTreeTest.theFoldersOfTheUserAreNodesOfTheirOwn(AutoBrowseTreeTest.java:307)
+
+
+
+Error in theTreeOfTheCarHasTheListsOfTheUser(net.programmierecke.radiodroid2.service.AutoBrowseTreeTest):
+
+java.lang.AssertionError: the list of the imported stations holds no station
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at net.programmierecke.radiodroid2.service.AutoBrowseTreeTest.theTreeOfTheCarHasTheListsOfTheUser(AutoBrowseTreeTest.java:212)
+
+
+
+net.programmierecke.radiodroid2.station.live.metadata.discovery.MetadataDiscoveryContractTest:...
+
+net.programmierecke.radiodroid2.station.live.metadata.discovery.RealStationCoverageTest:{"station":"Viqui Radio","family":"azuracast","stream":"https:\/\/www.viquiradio.cat\/listen\/viquiradio\/viquiradio.mp3","played_position_ms":0,"audio_started":false,"player_errors":0,"native_title":"","native_artist":"","external_candidate_received":false,"external_title":"","external_artist":"","source_event_stamp":0,"requires_audio_identity":false,"external_audio_corroborated_and_session_published":false,"stable_delay_ms":-1}
+
+{"station":"ViPS Radio","family":"azuracast","stream":"https:\/\/azuracast.streams.gr\/listen\/vipsradio\/radio.mp3","played_position_ms":0,"audio_started":false,"player_errors":0,"native_title":"","native_artist":"","external_candidate_received":false,"external_title":"","external_artist":"","source_event_stamp":0,"requires_audio_identity":false,"external_audio_corroborated_and_session_published":false,"stable_delay_ms":-1}
+
+{"station":"MansionNET Radio","family":"azuracast","stream":"https:\/\/radio.inthemansion.com\/listen\/mansionnet\/radio.mp3","played_position_ms":0,"audio_started":false,"player_errors":0,"native_title":"","native_artist":"","external_candidate_received":false,"external_title":"","external_artist":"","source_event_stamp":0,"requires_audio_identity":false,"external_audio_corroborated_and_session_published":false,"stable_delay_ms":-1}
+
+{"station":"Sillylaird Radio","family":"icecast","stream":"https:\/\/radio.sillylaird.ca\/stream","played_position_ms":0,"audio_started":false,"player_errors":0,"native_title":"","native_artist":"","external_candidate_received":false,"external_title":"","external_artist":"","source_event_stamp":0,"requires_audio_identity":false,"external_audio_corroborated_and_session_published":false,"stable_delay_ms":-1}
+
+{"station":"Arabesk FM","family":"shoutcast","stream":"http:\/\/yayin.arabeskfm.biz:8042\/stream","played_position_ms":0,"audio_started":false,"player_errors":0,"native_title":"","native_artist":"","external_candidate_received":false,"external_title":"","external_artist":"","source_event_stamp":0,"requires_audio_identity":false,"external_audio_corroborated_and_session_published":false,"stable_delay_ms":-1}
+
+{"station":"LFM","family":"infomaniak","stream":"https:\/\/lausannefm.ice.infomaniak.ch\/lausannefm-high.mp3","played_position_ms":0,"audio_started":false,"player_errors":0,"native_title":"","native_artist":"","external_candidate_received":false,"external_title":"","external_artist":"","source_event_stamp":0,"requires_audio_identity":false,"external_audio_corroborated_and_session_published":false,"stable_delay_ms":-1}
+
+{"station":"One FM","family":"infomaniak","stream":"https:\/\/onefm.ice.infomaniak.ch\/onefm-high.mp3","played_position_ms":0,"audio_started":false,"player_errors":0,"native_title":"","native_artist":"","external_candidate_received":false,"external_title":"","external_artist":"","source_event_stamp":0,"requires_audio_identity":false,"external_audio_corroborated_and_session_published":false,"stable_delay_ms":-1}
+
+{"station":"Ibero 90.9 (negative own mount)","family":"icecast","stream":"http:\/\/noasrv.caster.fm:10182\/live","played_position_ms":0,"audio_started":false,"player_errors":0,"native_title":"","native_artist":"","external_candidate_received":false,"external_title":"","external_artist":"","source_event_stamp":0,"requires_audio_identity":false,"external_audio_corroborated_and_session_published":false,"stable_delay_ms":-1}
+
+{"station":"Caster shared-host AutoDJ (unnamed mount)","family":"icecast","stream":"https:\/\/noasrv.caster.fm:10182\/autodj","played_position_ms":0,"audio_started":false,"player_errors":0,"native_title":"","native_artist":"","external_candidate_received":false,"external_title":"","external_artist":"","source_event_stamp":0,"requires_audio_identity":false,"external_audio_corroborated_and_session_published":false,"stable_delay_ms":-1}
+
+
+
+Error in measureActualCoverageWithoutStationRegistry(net.programmierecke.radiodroid2.station.live.metadata.discovery.RealStationCoverageTest):
+
+java.lang.AssertionError: At least one real audio stream must render; empty coverage is not a pass
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at net.programmierecke.radiodroid2.station.live.metadata.discovery.RealStationCoverageTest.measureActualCoverageWithoutStationRegistry(RealStationCoverageTest.java:161)
+
+
+
+net.programmierecke.radiodroid2.tests.PlaylistImportExportTest:.
+
+net.programmierecke.radiodroid2.tests.UIFavouritesFragmentTest:
+
+net.programmierecke.radiodroid2.tests.UIFavouritesFragmentTest:..
+
+net.programmierecke.radiodroid2.tests.UIHistoryFragmentTest:
+
+Error in stationsRecyclerHistory_ShouldRecycleItems[orientation=1](net.programmierecke.radiodroid2.tests.UIHistoryFragmentTest):
+
+android.view.ViewRootImpl$CalledFromWrongThreadException: Only the original thread that created a view hierarchy can touch its views. Expected: main Calling: Instr: net.programmierecke.radiodroid2.tests.CustomTestRunner
+
+	at android.view.ViewRootImpl.checkThread(ViewRootImpl.java:11565)
+
+	at android.view.ViewRootImpl.requestLayout(ViewRootImpl.java:2681)
+
+	at android.view.View.requestLayout(View.java:28140)
+
+	at android.view.View.requestLayout(View.java:28140)
+
+	at android.view.View.requestLayout(View.java:28140)
+
+	at android.view.View.requestLayout(View.java:28140)
+
+	at android.view.View.requestLayout(View.java:28140)
+
+	at android.view.View.requestLayout(View.java:28140)
+
+	at android.view.View.requestLayout(View.java:28140)
+
+	at androidx.drawerlayout.widget.DrawerLayout.requestLayout(DrawerLayout.java:1353)
+
+	at android.view.View.requestLayout(View.java:28140)
+
+	at android.view.View.requestLayout(View.java:28140)
+
+	at android.view.View.requestLayout(View.java:28140)
+
+	at android.view.View.requestLayout(View.java:28140)
+
+	at android.view.View.requestLayout(View.java:28140)
+
+	at androidx.recyclerview.widget.RecyclerView.requestLayout(RecyclerView.java:5019)
+
+	at androidx.recyclerview.widget.RecyclerView$RecyclerViewDataObserver.onChanged(RecyclerView.java:6161)
+
+	at androidx.recyclerview.widget.RecyclerView$AdapterDataObservable.notifyChanged(RecyclerView.java:13380)
+
+	at androidx.recyclerview.widget.RecyclerView$Adapter.notifyDataSetChanged(RecyclerView.java:8200)
+
+	at net.programmierecke.radiodroid2.station.ItemAdapterStation.notifyStationsChanged(ItemAdapterStation.java:269)
+
+	at net.programmierecke.radiodroid2.station.ItemAdapterStation.updateList(ItemAdapterStation.java:258)
+
+	at net.programmierecke.radiodroid2.FragmentHistory.RefreshListGui(FragmentHistory.java:62)
+
+	at net.programmierecke.radiodroid2.FragmentHistory.update(FragmentHistory.java:222)
+
+	at java.util.Observable.notifyObservers(Observable.java:177)
+
+	at java.util.Observable.notifyObservers(Observable.java:129)
+
+	at net.programmierecke.radiodroid2.StationSaveManager.clear(StationSaveManager.java:321)
+
+	at net.programmierecke.radiodroid2.tests.utils.TestUtils.populateHistory(TestUtils.java:71)
+
+	at net.programmierecke.radiodroid2.tests.UIHistoryFragmentTest.setUp(UIHistoryFragmentTest.java:76)
+
+.
+
+net.programmierecke.radiodroid2.tests.UILangTest:
+
+Error in application_ShouldNotCrash_WithLanguage[locale=en](net.programmierecke.radiodroid2.tests.UILangTest):
+
+android.view.ViewRootImpl$CalledFromWrongThreadException: Only the original thread that created a view hierarchy can touch its views. Expected: main Calling: Instr: net.programmierecke.radiodroid2.tests.CustomTestRunner
+
+	at android.view.ViewRootImpl.checkThread(ViewRootImpl.java:11565)
+
+	at android.view.ViewRootImpl.requestLayout(ViewRootImpl.java:2681)
+
+	at android.view.View.requestLayout(View.java:28140)
+
+	at android.view.View.requestLayout(View.java:28140)
+
+	at android.view.View.requestLayout(View.java:28140)
+
+	at android.view.View.requestLayout(View.java:28140)
+
+	at android.view.View.requestLayout(View.java:28140)
+
+	at android.view.View.requestLayout(View.java:28140)
+
+	at android.view.View.requestLayout(View.java:28140)
+
+	at androidx.drawerlayout.widget.DrawerLayout.requestLayout(DrawerLayout.java:1353)
+
+	at android.view.View.requestLayout(View.java:28140)
+
+	at android.view.View.requestLayout(View.java:28140)
+
+	at android.view.View.requestLayout(View.java:28140)
+
+	at android.view.View.requestLayout(View.java:28140)
+
+	at android.view.View.requestLayout(View.java:28140)
+
+	at androidx.recyclerview.widget.RecyclerView.requestLayout(RecyclerView.java:5019)
+
+	at androidx.recyclerview.widget.RecyclerView$RecyclerViewDataObserver.onChanged(RecyclerView.java:6161)
+
+	at androidx.recyclerview.widget.RecyclerView$AdapterDataObservable.notifyChanged(RecyclerView.java:13380)
+
+	at androidx.recyclerview.widget.RecyclerView$Adapter.notifyDataSetChanged(RecyclerView.java:8200)
+
+	at net.programmierecke.radiodroid2.station.ItemAdapterStation.notifyStationsChanged(ItemAdapterStation.java:269)
+
+	at net.programmierecke.radiodroid2.station.ItemAdapterStation.updateList(ItemAdapterStation.java:258)
+
+	at net.programmierecke.radiodroid2.FragmentHistory.RefreshListGui(FragmentHistory.java:62)
+
+	at net.programmierecke.radiodroid2.FragmentHistory.update(FragmentHistory.java:222)
+
+	at java.util.Observable.notifyObservers(Observable.java:177)
+
+	at java.util.Observable.notifyObservers(Observable.java:129)
+
+	at net.programmierecke.radiodroid2.StationSaveManager.clear(StationSaveManager.java:321)
+
+	at net.programmierecke.radiodroid2.tests.utils.TestUtils.populateHistory(TestUtils.java:71)
+
+	at net.programmierecke.radiodroid2.tests.UILangTest.setUp(UILangTest.java:101)
+
+
+
+Error in application_ShouldNotCrash_WithLanguage[locale=ca](net.programmierecke.radiodroid2.tests.UILangTest):
+
+java.lang.IllegalStateException: Already initialized
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:192)
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:182)
+
+	at com.yariksoffice.lingver.Lingver.init(Unknown Source:2)
+
+	at net.programmierecke.radiodroid2.tests.UILangTest$1.beforeActivityLaunched(UILangTest.java:50)
+
+	at androidx.test.rule.ActivityTestRule.launchActivity(ActivityTestRule.java:351)
+
+	at androidx.test.rule.ActivityTestRule$ActivityStatement.evaluate(ActivityTestRule.java:520)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+
+	at net.programmierecke.radiodroid2.tests.CustomTestRunner.onStart(CustomTestRunner.java:48)
+
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2599)
+
+
+
+Error in application_ShouldNotCrash_WithLanguage[locale=cs](net.programmierecke.radiodroid2.tests.UILangTest):
+
+java.lang.IllegalStateException: Already initialized
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:192)
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:182)
+
+	at com.yariksoffice.lingver.Lingver.init(Unknown Source:2)
+
+	at net.programmierecke.radiodroid2.tests.UILangTest$1.beforeActivityLaunched(UILangTest.java:50)
+
+	at androidx.test.rule.ActivityTestRule.launchActivity(ActivityTestRule.java:351)
+
+	at androidx.test.rule.ActivityTestRule$ActivityStatement.evaluate(ActivityTestRule.java:520)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+
+	at net.programmierecke.radiodroid2.tests.CustomTestRunner.onStart(CustomTestRunner.java:48)
+
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2599)
+
+
+
+Error in application_ShouldNotCrash_WithLanguage[locale=da](net.programmierecke.radiodroid2.tests.UILangTest):
+
+java.lang.IllegalStateException: Already initialized
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:192)
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:182)
+
+	at com.yariksoffice.lingver.Lingver.init(Unknown Source:2)
+
+	at net.programmierecke.radiodroid2.tests.UILangTest$1.beforeActivityLaunched(UILangTest.java:50)
+
+	at androidx.test.rule.ActivityTestRule.launchActivity(ActivityTestRule.java:351)
+
+	at androidx.test.rule.ActivityTestRule$ActivityStatement.evaluate(ActivityTestRule.java:520)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+
+	at net.programmierecke.radiodroid2.tests.CustomTestRunner.onStart(CustomTestRunner.java:48)
+
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2599)
+
+
+
+Error in application_ShouldNotCrash_WithLanguage[locale=de](net.programmierecke.radiodroid2.tests.UILangTest):
+
+java.lang.IllegalStateException: Already initialized
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:192)
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:182)
+
+	at com.yariksoffice.lingver.Lingver.init(Unknown Source:2)
+
+	at net.programmierecke.radiodroid2.tests.UILangTest$1.beforeActivityLaunched(UILangTest.java:50)
+
+	at androidx.test.rule.ActivityTestRule.launchActivity(ActivityTestRule.java:351)
+
+	at androidx.test.rule.ActivityTestRule$ActivityStatement.evaluate(ActivityTestRule.java:520)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+
+	at net.programmierecke.radiodroid2.tests.CustomTestRunner.onStart(CustomTestRunner.java:48)
+
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2599)
+
+
+
+Error in application_ShouldNotCrash_WithLanguage[locale=el](net.programmierecke.radiodroid2.tests.UILangTest):
+
+java.lang.IllegalStateException: Already initialized
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:192)
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:182)
+
+	at com.yariksoffice.lingver.Lingver.init(Unknown Source:2)
+
+	at net.programmierecke.radiodroid2.tests.UILangTest$1.beforeActivityLaunched(UILangTest.java:50)
+
+	at androidx.test.rule.ActivityTestRule.launchActivity(ActivityTestRule.java:351)
+
+	at androidx.test.rule.ActivityTestRule$ActivityStatement.evaluate(ActivityTestRule.java:520)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+
+	at net.programmierecke.radiodroid2.tests.CustomTestRunner.onStart(CustomTestRunner.java:48)
+
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2599)
+
+
+
+Error in application_ShouldNotCrash_WithLanguage[locale=eo](net.programmierecke.radiodroid2.tests.UILangTest):
+
+java.lang.IllegalStateException: Already initialized
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:192)
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:182)
+
+	at com.yariksoffice.lingver.Lingver.init(Unknown Source:2)
+
+	at net.programmierecke.radiodroid2.tests.UILangTest$1.beforeActivityLaunched(UILangTest.java:50)
+
+	at androidx.test.rule.ActivityTestRule.launchActivity(ActivityTestRule.java:351)
+
+	at androidx.test.rule.ActivityTestRule$ActivityStatement.evaluate(ActivityTestRule.java:520)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+
+	at net.programmierecke.radiodroid2.tests.CustomTestRunner.onStart(CustomTestRunner.java:48)
+
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2599)
+
+
+
+Error in application_ShouldNotCrash_WithLanguage[locale=es](net.programmierecke.radiodroid2.tests.UILangTest):
+
+java.lang.IllegalStateException: Already initialized
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:192)
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:182)
+
+	at com.yariksoffice.lingver.Lingver.init(Unknown Source:2)
+
+	at net.programmierecke.radiodroid2.tests.UILangTest$1.beforeActivityLaunched(UILangTest.java:50)
+
+	at androidx.test.rule.ActivityTestRule.launchActivity(ActivityTestRule.java:351)
+
+	at androidx.test.rule.ActivityTestRule$ActivityStatement.evaluate(ActivityTestRule.java:520)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+
+	at net.programmierecke.radiodroid2.tests.CustomTestRunner.onStart(CustomTestRunner.java:48)
+
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2599)
+
+
+
+Error in application_ShouldNotCrash_WithLanguage[locale=fi](net.programmierecke.radiodroid2.tests.UILangTest):
+
+java.lang.IllegalStateException: Already initialized
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:192)
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:182)
+
+	at com.yariksoffice.lingver.Lingver.init(Unknown Source:2)
+
+	at net.programmierecke.radiodroid2.tests.UILangTest$1.beforeActivityLaunched(UILangTest.java:50)
+
+	at androidx.test.rule.ActivityTestRule.launchActivity(ActivityTestRule.java:351)
+
+	at androidx.test.rule.ActivityTestRule$ActivityStatement.evaluate(ActivityTestRule.java:520)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+
+	at net.programmierecke.radiodroid2.tests.CustomTestRunner.onStart(CustomTestRunner.java:48)
+
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2599)
+
+
+
+Error in application_ShouldNotCrash_WithLanguage[locale=fr](net.programmierecke.radiodroid2.tests.UILangTest):
+
+java.lang.IllegalStateException: Already initialized
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:192)
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:182)
+
+	at com.yariksoffice.lingver.Lingver.init(Unknown Source:2)
+
+	at net.programmierecke.radiodroid2.tests.UILangTest$1.beforeActivityLaunched(UILangTest.java:50)
+
+	at androidx.test.rule.ActivityTestRule.launchActivity(ActivityTestRule.java:351)
+
+	at androidx.test.rule.ActivityTestRule$ActivityStatement.evaluate(ActivityTestRule.java:520)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+
+	at net.programmierecke.radiodroid2.tests.CustomTestRunner.onStart(CustomTestRunner.java:48)
+
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2599)
+
+
+
+Error in application_ShouldNotCrash_WithLanguage[locale=gl](net.programmierecke.radiodroid2.tests.UILangTest):
+
+java.lang.IllegalStateException: Already initialized
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:192)
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:182)
+
+	at com.yariksoffice.lingver.Lingver.init(Unknown Source:2)
+
+	at net.programmierecke.radiodroid2.tests.UILangTest$1.beforeActivityLaunched(UILangTest.java:50)
+
+	at androidx.test.rule.ActivityTestRule.launchActivity(ActivityTestRule.java:351)
+
+	at androidx.test.rule.ActivityTestRule$ActivityStatement.evaluate(ActivityTestRule.java:520)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+
+	at net.programmierecke.radiodroid2.tests.CustomTestRunner.onStart(CustomTestRunner.java:48)
+
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2599)
+
+
+
+Error in application_ShouldNotCrash_WithLanguage[locale=hu](net.programmierecke.radiodroid2.tests.UILangTest):
+
+java.lang.IllegalStateException: Already initialized
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:192)
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:182)
+
+	at com.yariksoffice.lingver.Lingver.init(Unknown Source:2)
+
+	at net.programmierecke.radiodroid2.tests.UILangTest$1.beforeActivityLaunched(UILangTest.java:50)
+
+	at androidx.test.rule.ActivityTestRule.launchActivity(ActivityTestRule.java:351)
+
+	at androidx.test.rule.ActivityTestRule$ActivityStatement.evaluate(ActivityTestRule.java:520)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+
+	at net.programmierecke.radiodroid2.tests.CustomTestRunner.onStart(CustomTestRunner.java:48)
+
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2599)
+
+
+
+Error in application_ShouldNotCrash_WithLanguage[locale=id](net.programmierecke.radiodroid2.tests.UILangTest):
+
+java.lang.IllegalStateException: Already initialized
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:192)
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:182)
+
+	at com.yariksoffice.lingver.Lingver.init(Unknown Source:2)
+
+	at net.programmierecke.radiodroid2.tests.UILangTest$1.beforeActivityLaunched(UILangTest.java:50)
+
+	at androidx.test.rule.ActivityTestRule.launchActivity(ActivityTestRule.java:351)
+
+	at androidx.test.rule.ActivityTestRule$ActivityStatement.evaluate(ActivityTestRule.java:520)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+
+	at net.programmierecke.radiodroid2.tests.CustomTestRunner.onStart(CustomTestRunner.java:48)
+
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2599)
+
+
+
+Error in application_ShouldNotCrash_WithLanguage[locale=it](net.programmierecke.radiodroid2.tests.UILangTest):
+
+java.lang.IllegalStateException: Already initialized
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:192)
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:182)
+
+	at com.yariksoffice.lingver.Lingver.init(Unknown Source:2)
+
+	at net.programmierecke.radiodroid2.tests.UILangTest$1.beforeActivityLaunched(UILangTest.java:50)
+
+	at androidx.test.rule.ActivityTestRule.launchActivity(ActivityTestRule.java:351)
+
+	at androidx.test.rule.ActivityTestRule$ActivityStatement.evaluate(ActivityTestRule.java:520)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+
+	at net.programmierecke.radiodroid2.tests.CustomTestRunner.onStart(CustomTestRunner.java:48)
+
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2599)
+
+
+
+Error in application_ShouldNotCrash_WithLanguage[locale=nb](net.programmierecke.radiodroid2.tests.UILangTest):
+
+java.lang.IllegalStateException: Already initialized
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:192)
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:182)
+
+	at com.yariksoffice.lingver.Lingver.init(Unknown Source:2)
+
+	at net.programmierecke.radiodroid2.tests.UILangTest$1.beforeActivityLaunched(UILangTest.java:50)
+
+	at androidx.test.rule.ActivityTestRule.launchActivity(ActivityTestRule.java:351)
+
+	at androidx.test.rule.ActivityTestRule$ActivityStatement.evaluate(ActivityTestRule.java:520)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+
+	at net.programmierecke.radiodroid2.tests.CustomTestRunner.onStart(CustomTestRunner.java:48)
+
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2599)
+
+
+
+Error in application_ShouldNotCrash_WithLanguage[locale=nl](net.programmierecke.radiodroid2.tests.UILangTest):
+
+java.lang.IllegalStateException: Already initialized
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:192)
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:182)
+
+	at com.yariksoffice.lingver.Lingver.init(Unknown Source:2)
+
+	at net.programmierecke.radiodroid2.tests.UILangTest$1.beforeActivityLaunched(UILangTest.java:50)
+
+	at androidx.test.rule.ActivityTestRule.launchActivity(ActivityTestRule.java:351)
+
+	at androidx.test.rule.ActivityTestRule$ActivityStatement.evaluate(ActivityTestRule.java:520)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+
+	at net.programmierecke.radiodroid2.tests.CustomTestRunner.onStart(CustomTestRunner.java:48)
+
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2599)
+
+
+
+Error in application_ShouldNotCrash_WithLanguage[locale=nn](net.programmierecke.radiodroid2.tests.UILangTest):
+
+java.lang.IllegalStateException: Already initialized
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:192)
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:182)
+
+	at com.yariksoffice.lingver.Lingver.init(Unknown Source:2)
+
+	at net.programmierecke.radiodroid2.tests.UILangTest$1.beforeActivityLaunched(UILangTest.java:50)
+
+	at androidx.test.rule.ActivityTestRule.launchActivity(ActivityTestRule.java:351)
+
+	at androidx.test.rule.ActivityTestRule$ActivityStatement.evaluate(ActivityTestRule.java:520)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+
+	at net.programmierecke.radiodroid2.tests.CustomTestRunner.onStart(CustomTestRunner.java:48)
+
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2599)
+
+
+
+Error in application_ShouldNotCrash_WithLanguage[locale=pl](net.programmierecke.radiodroid2.tests.UILangTest):
+
+java.lang.IllegalStateException: Already initialized
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:192)
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:182)
+
+	at com.yariksoffice.lingver.Lingver.init(Unknown Source:2)
+
+	at net.programmierecke.radiodroid2.tests.UILangTest$1.beforeActivityLaunched(UILangTest.java:50)
+
+	at androidx.test.rule.ActivityTestRule.launchActivity(ActivityTestRule.java:351)
+
+	at androidx.test.rule.ActivityTestRule$ActivityStatement.evaluate(ActivityTestRule.java:520)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+
+	at net.programmierecke.radiodroid2.tests.CustomTestRunner.onStart(CustomTestRunner.java:48)
+
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2599)
+
+
+
+Error in application_ShouldNotCrash_WithLanguage[locale=pt_BR](net.programmierecke.radiodroid2.tests.UILangTest):
+
+java.lang.IllegalStateException: Already initialized
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:192)
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:182)
+
+	at com.yariksoffice.lingver.Lingver.init(Unknown Source:2)
+
+	at net.programmierecke.radiodroid2.tests.UILangTest$1.beforeActivityLaunched(UILangTest.java:50)
+
+	at androidx.test.rule.ActivityTestRule.launchActivity(ActivityTestRule.java:351)
+
+	at androidx.test.rule.ActivityTestRule$ActivityStatement.evaluate(ActivityTestRule.java:520)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+
+	at net.programmierecke.radiodroid2.tests.CustomTestRunner.onStart(CustomTestRunner.java:48)
+
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2599)
+
+
+
+Error in application_ShouldNotCrash_WithLanguage[locale=ru](net.programmierecke.radiodroid2.tests.UILangTest):
+
+java.lang.IllegalStateException: Already initialized
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:192)
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:182)
+
+	at com.yariksoffice.lingver.Lingver.init(Unknown Source:2)
+
+	at net.programmierecke.radiodroid2.tests.UILangTest$1.beforeActivityLaunched(UILangTest.java:50)
+
+	at androidx.test.rule.ActivityTestRule.launchActivity(ActivityTestRule.java:351)
+
+	at androidx.test.rule.ActivityTestRule$ActivityStatement.evaluate(ActivityTestRule.java:520)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+
+	at net.programmierecke.radiodroid2.tests.CustomTestRunner.onStart(CustomTestRunner.java:48)
+
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2599)
+
+
+
+Error in application_ShouldNotCrash_WithLanguage[locale=sk](net.programmierecke.radiodroid2.tests.UILangTest):
+
+java.lang.IllegalStateException: Already initialized
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:192)
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:182)
+
+	at com.yariksoffice.lingver.Lingver.init(Unknown Source:2)
+
+	at net.programmierecke.radiodroid2.tests.UILangTest$1.beforeActivityLaunched(UILangTest.java:50)
+
+	at androidx.test.rule.ActivityTestRule.launchActivity(ActivityTestRule.java:351)
+
+	at androidx.test.rule.ActivityTestRule$ActivityStatement.evaluate(ActivityTestRule.java:520)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+
+	at net.programmierecke.radiodroid2.tests.CustomTestRunner.onStart(CustomTestRunner.java:48)
+
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2599)
+
+
+
+Error in application_ShouldNotCrash_WithLanguage[locale=tr](net.programmierecke.radiodroid2.tests.UILangTest):
+
+java.lang.IllegalStateException: Already initialized
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:192)
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:182)
+
+	at com.yariksoffice.lingver.Lingver.init(Unknown Source:2)
+
+	at net.programmierecke.radiodroid2.tests.UILangTest$1.beforeActivityLaunched(UILangTest.java:50)
+
+	at androidx.test.rule.ActivityTestRule.launchActivity(ActivityTestRule.java:351)
+
+	at androidx.test.rule.ActivityTestRule$ActivityStatement.evaluate(ActivityTestRule.java:520)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+
+	at net.programmierecke.radiodroid2.tests.CustomTestRunner.onStart(CustomTestRunner.java:48)
+
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2599)
+
+
+
+Error in application_ShouldNotCrash_WithLanguage[locale=zh_CN](net.programmierecke.radiodroid2.tests.UILangTest):
+
+java.lang.IllegalStateException: Already initialized
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:192)
+
+	at com.yariksoffice.lingver.Lingver$Companion.init(Lingver.kt:182)
+
+	at com.yariksoffice.lingver.Lingver.init(Unknown Source:2)
+
+	at net.programmierecke.radiodroid2.tests.UILangTest$1.beforeActivityLaunched(UILangTest.java:50)
+
+	at androidx.test.rule.ActivityTestRule.launchActivity(ActivityTestRule.java:351)
+
+	at androidx.test.rule.ActivityTestRule$ActivityStatement.evaluate(ActivityTestRule.java:520)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+
+	at net.programmierecke.radiodroid2.tests.CustomTestRunner.onStart(CustomTestRunner.java:48)
+
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2599)
+
+
+
+net.programmierecke.radiodroid2.tests.UIPlaybackTest:
+
+net.programmierecke.radiodroid2.tests.UIPlaybackTest:
+
+net.programmierecke.radiodroid2.tests.UIRotationTest:.
+
+Error in settingsFragment_ShouldNotCrash_WhenScreenRotated(net.programmierecke.radiodroid2.tests.UIRotationTest):
+
+android.view.ViewRootImpl$CalledFromWrongThreadException: Only the original thread that created a view hierarchy can touch its views. Expected: main Calling: Instr: net.programmierecke.radiodroid2.tests.CustomTestRunner
+
+	at android.view.ViewRootImpl.checkThread(ViewRootImpl.java:11565)
+
+	at android.view.ViewRootImpl.requestLayout(ViewRootImpl.java:2681)
+
+	at android.view.View.requestLayout(View.java:28140)
+
+	at android.view.View.requestLayout(View.java:28140)
+
+	at android.view.View.requestLayout(View.java:28140)
+
+	at android.view.View.requestLayout(View.java:28140)
+
+	at android.view.View.requestLayout(View.java:28140)
+
+	at android.view.View.requestLayout(View.java:28140)
+
+	at android.view.View.requestLayout(View.java:28140)
+
+	at androidx.drawerlayout.widget.DrawerLayout.requestLayout(DrawerLayout.java:1353)
+
+	at android.view.View.requestLayout(View.java:28140)
+
+	at android.view.View.requestLayout(View.java:28140)
+
+	at android.view.View.requestLayout(View.java:28140)
+
+	at android.view.View.requestLayout(View.java:28140)
+
+	at android.view.View.requestLayout(View.java:28140)
+
+	at androidx.recyclerview.widget.RecyclerView.requestLayout(RecyclerView.java:5019)
+
+	at androidx.recyclerview.widget.RecyclerView$RecyclerViewDataObserver.onChanged(RecyclerView.java:6161)
+
+	at androidx.recyclerview.widget.RecyclerView$AdapterDataObservable.notifyChanged(RecyclerView.java:13380)
+
+	at androidx.recyclerview.widget.RecyclerView$Adapter.notifyDataSetChanged(RecyclerView.java:8200)
+
+	at net.programmierecke.radiodroid2.station.ItemAdapterStation.notifyStationsChanged(ItemAdapterStation.java:269)
+
+	at net.programmierecke.radiodroid2.station.ItemAdapterStation.updateList(ItemAdapterStation.java:258)
+
+	at net.programmierecke.radiodroid2.FragmentHistory.RefreshListGui(FragmentHistory.java:62)
+
+	at net.programmierecke.radiodroid2.FragmentHistory.update(FragmentHistory.java:222)
+
+	at java.util.Observable.notifyObservers(Observable.java:177)
+
+	at java.util.Observable.notifyObservers(Observable.java:129)
+
+	at net.programmierecke.radiodroid2.StationSaveManager.clear(StationSaveManager.java:321)
+
+	at net.programmierecke.radiodroid2.tests.utils.TestUtils.populateHistory(TestUtils.java:71)
+
+	at net.programmierecke.radiodroid2.tests.UIRotationTest.setUp(UIRotationTest.java:48)
+
+.
+
+Process crashed while executing historyFragment_ShouldNotCrash_WhenScreenRotated(net.programmierecke.radiodroid2.tests.UIRotationTest):
+
+java.lang.IndexOutOfBoundsException: Inconsistency detected. Invalid view holder adapter positionStationViewHolder{b6d4364 position=2 id=-1, oldPos=-1, pLpos:-1 scrap [attachedScrap] tmpDetached no parent} androidx.recyclerview.widget.RecyclerView{2b04103 VFED.V... ......ID 0,0-1080,1803 #7f0a02a6 app:id/recyclerViewStations}, adapter:net.programmierecke.radiodroid2.station.ItemAdapterStation@a5ccca, layout:androidx.recyclerview.widget.LinearLayoutManager@42cc880, context:net.programmierecke.radiodroid2.ActivityMain@9c54fd8
+
+	at androidx.recyclerview.widget.RecyclerView$Recycler.validateViewHolderForOffsetPosition(RecyclerView.java:6686)
+
+	at androidx.recyclerview.widget.RecyclerView$Recycler.tryGetViewHolderForPositionByDeadline(RecyclerView.java:6892)
+
+	at androidx.recyclerview.widget.RecyclerView$Recycler.getViewForPosition(RecyclerView.java:6853)
+
+	at androidx.recyclerview.widget.RecyclerView$Recycler.getViewForPosition(RecyclerView.java:6849)
+
+	at androidx.recyclerview.widget.LinearLayoutManager$LayoutState.next(LinearLayoutManager.java:2422)
+
+	at androidx.recyclerview.widget.LinearLayoutManager.layoutChunk(LinearLayoutManager.java:1722)
+
+	at androidx.recyclerview.widget.LinearLayoutManager.fill(LinearLayoutManager.java:1682)
+
+	at androidx.recyclerview.widget.LinearLayoutManager.onLayoutChildren(LinearLayoutManager.java:747)
+
+	at androidx.recyclerview.widget.RecyclerView.dispatchLayoutStep2(RecyclerView.java:4737)
+
+	at androidx.recyclerview.widget.RecyclerView.dispatchLayout(RecyclerView.java:4459)
+
+	at androidx.recyclerview.widget.RecyclerView.onLayout(RecyclerView.java:5011)
+
+	at android.view.View.layout(View.java:25484)
+
+	at android.view.ViewGroup.layout(ViewGroup.java:6441)
+
+	at android.widget.FrameLayout.layoutChildren(FrameLayout.java:332)
+
+	at android.widget.FrameLayout.onLayout(FrameLayout.java:270)
+
+	at android.view.View.layout(View.java:25484)
+
+	at android.view.ViewGroup.layout(ViewGroup.java:6441)
+
+	at androidx.swiperefreshlayout.widget.SwipeRefreshLayout.onLayout(SwipeRefreshLayout.java:625)
+
+	at android.view.View.layout(View.java:25484)
+
+	at android.view.ViewGroup.layout(ViewGroup.java:6441)
+
+	at android.widget.FrameLayout.layoutChildren(FrameLayout.java:332)
+
+	at android.widget.FrameLayout.onLayout(FrameLayout.java:270)
+
+	at android.view.View.layout(View.java:25484)
+
+	at android.view.ViewGroup.layout(ViewGroup.java:6441)
+
+	at com.google.android.material.appbar.HeaderScrollingViewBehavior.layoutChild(HeaderScrollingViewBehavior.java:145)
+
+	at com.google.android.material.appbar.ViewOffsetBehavior.onLayoutChild(ViewOffsetBehavior.java:43)
+
+	at com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior.onLayoutChild(AppBarLayout.java:2461)
+
+	at androidx.coordinatorlayout.widget.CoordinatorLayout.onLayout(CoordinatorLayout.java:918)
+
+	at android.view.View.layout(View.java:25484)
+
+	at android.view.ViewGroup.layout(ViewGroup.java:6441)
+
+	at androidx.drawerlayout.widget.DrawerLayout.onLayout(DrawerLayout.java:1263)
+
+	at android.view.View.layout(View.java:25484)
+
+	at android.view.ViewGroup.layout(ViewGroup.java:6441)
+
+	at android.widget.LinearLayout.setChildFrame(LinearLayout.java:1891)
+
+	at android.widget.LinearLayout.layoutVertical(LinearLayout.java:1729)
+
+	at android.widget.LinearLayout.onLayout(LinearLayout.java:1638)
+
+	at android.view.View.layout(View.java:25484)
+
+	at android.view.ViewGroup.layout(ViewGroup.java:6441)
+
+	at android.widget.FrameLayout.layoutChildren(FrameLayout.java:332)
+
+	at android.widget.FrameLayout.onLayout(FrameLayout.java:270)
+
+	at android.view.View.layout(View.java:25484)
+
+	at android.view.ViewGroup.layout(ViewGroup.java:6441)
+
+	at android.widget.LinearLayout.setChildFrame(LinearLayout.java:1891)
+
+	at android.widget.LinearLayout.layoutVertical(LinearLayout.java:1729)
+
+	at android.widget.LinearLayout.onLayout(LinearLayout.java:1638)
+
+	at android.view.View.layout(View.java:25484)
+
+	at android.view.ViewGroup.layout(ViewGroup.java:6441)
+
+	at android.widget.FrameLayout.layoutChildren(FrameLayout.java:332)
+
+	at android.widget.FrameLayout.onLayout(FrameLayout.java:270)
+
+	at android.view.View.layout(View.java:25484)
+
+	at android.view.ViewGroup.layout(ViewGroup.java:6441)
+
+	at android.widget.LinearLayout.setChildFrame(LinearLayout.java:1891)
+
+	at android.widget.LinearLayout.layoutVertical(LinearLayout.java:1729)
+
+	at android.widget.LinearLayout.onLayout(LinearLayout.java:1638)
+
+	at android.view.View.layout(View.java:25484)
+
+	at android.view.ViewGroup.layout(ViewGroup.java:6441)
+
+	at android.widget.FrameLayout.layoutChildren(FrameLayout.java:332)
+
+	at android.widget.FrameLayout.onLayout(FrameLayout.java:270)
+
+	at com.android.internal.policy.DecorView.onLayout(DecorView.java:779)
+
+	at android.view.View.layout(View.java:25484)
+
+	at android.view.ViewGroup.layout(ViewGroup.java:6441)
+
+	at android.view.ViewRootImpl.performLayout(ViewRootImpl.java:5214)
+
+	at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:4329)
+
+	at android.view.ViewRootImpl.doTraversal(ViewRootImpl.java:3155)
+
+	at android.view.ViewRootImpl$TraversalRunnable.run(ViewRootImpl.java:10833)
+
+	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1406)
+
+	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1415)
+
+	at android.view.Choreographer.doCallbacks(Choreographer.java:1015)
+
+	at android.view.Choreographer.doFrame(Choreographer.java:945)
+
+	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:1389)
+
+	at android.os.Handler.handleCallback(Handler.java:1001)
+
+	at android.os.Handler.dispatchMessage(Handler.java:105)
+
+	at android.os.Looper.loopOnce(Looper.java:268)
+
+	at android.os.Looper.loop(Looper.java:384)
+
+	at android.app.ActivityThread.main(ActivityThread.java:8921)
+
+	at java.lang.reflect.Method.invoke(Native Method)
+
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:907)
+
+INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+
+INSTRUMENTATION_CODE: 0
+
+
+--- the output on stderr ---
+
+the log is 2584629 bytes
