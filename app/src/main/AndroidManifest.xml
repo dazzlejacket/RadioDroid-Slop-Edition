@@ -120,6 +120,17 @@
             </intent-filter>
         </service>
 
+        <!--
+            The service of a scheduled recording. It runs in the foreground
+            with the type of the media playback, because it holds a media
+            stream of the station and writes it into a file, and the system
+            must not stop it while it runs.
+        -->
+        <service
+            android:name="net.programmierecke.radiodroid2.recording.schedule.ScheduledRecordingService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
         <service
             android:name="net.programmierecke.radiodroid2.service.RadioDroidBrowserService"
             android:exported="true"
@@ -138,6 +149,19 @@
             </intent-filter>
         </receiver>
 
+        <!--
+            The receiver of the alarm of a scheduled recording. The alarm is
+            set by the app itself, so the receiver is not exported.
+        -->
+        <receiver
+            android:name="net.programmierecke.radiodroid2.recording.schedule.ScheduleAlarmReceiver"
+            android:exported="false"
+            android:enabled="true">
+            <intent-filter>
+                <action android:name="net.programmierecke.radiodroid2.action.SCHEDULE_FIRED" />
+            </intent-filter>
+        </receiver>
+
         <receiver
             android:name="androidx.media.session.MediaButtonReceiver"
             android:exported="true">
@@ -153,6 +177,12 @@
             android:enabled="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <!--
+                    The clock of the phone and the time zone change the
+                    moment at which a schedule of the recording fires.
+                -->
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
             </intent-filter>
         </receiver>
 

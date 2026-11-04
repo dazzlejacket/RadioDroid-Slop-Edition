@@ -575,6 +575,8 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
             f = new FragmentHistory();
         } else if (selectedMenuItem == R.id.nav_item_alarm) {
             f = new FragmentAlarm();
+        } else if (selectedMenuItem == R.id.nav_item_scheduled_recordings) {
+            f = new FragmentScheduledRecordings();
         } else if (selectedMenuItem == R.id.nav_item_import) {
             f = new FragmentImport();
         } else if (selectedMenuItem == R.id.nav_item_add_station) {
@@ -1035,6 +1037,8 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         } else if (selectedMenuItem == R.id.nav_item_alarm) {
             menuItemAddAlarm.setVisible(true);
             myToolbar.setTitle(R.string.nav_item_alarm);
+        } else if (selectedMenuItem == R.id.nav_item_scheduled_recordings) {
+            myToolbar.setTitle(R.string.nav_item_scheduled_recordings);
         } else if (selectedMenuItem == R.id.nav_item_import) {
             myToolbar.setTitle(R.string.nav_item_import);
         } else if (selectedMenuItem == R.id.nav_item_add_station) {
@@ -1864,6 +1868,8 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
                 return R.id.nav_item_history;
             } else if (currentFragment instanceof FragmentAlarm) {
                 return R.id.nav_item_alarm;
+            } else if (currentFragment instanceof FragmentScheduledRecordings) {
+                return R.id.nav_item_scheduled_recordings;
             } else if (currentFragment instanceof FragmentImport) {
                 return R.id.nav_item_import;
             } else if (currentFragment instanceof FragmentAddStation) {

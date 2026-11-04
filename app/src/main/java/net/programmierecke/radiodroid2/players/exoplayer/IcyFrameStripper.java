@@ -39,6 +39,28 @@ public final class IcyFrameStripper {
         void onAudio(@NonNull byte[] data, int offset, int length) throws IOException;
     }
 
+    /**
+     * Receives the metadata of the stream.
+     *
+     * <p>The metadata is not audio, so it does not go into a file of a
+     * recording. A capture of a stream wants to know it nevertheless: the
+     * name of the song that plays at a place of the recording is the
+     * metadata that the stream sent at that place.</p>
+     */
+    public interface MetadataSink {
+        /**
+         * Takes the metadata block of the stream.
+         *
+         * @param data   the bytes of the block, without the byte that says
+         *               how long the block is. The padding of the block is
+         *               still in it, and the parser of the metadata takes it
+         *               away.
+         * @param length how many bytes the block has.
+         * @throws IOException when the block could not be taken.
+         */
+        void onMetadata(@NonNull byte[] data, int length) throws IOException;
+    }
+
     /** The state of the machine: it is in the audio of the stream. */
     private static final int STATE_AUDIO = 0;
 
@@ -50,16 +72,35 @@ public final class IcyFrameStripper {
 
     private final int metaint;
 
+    /** Where the metadata of the stream is given, when anybody wants it. */
+    private final MetadataSink metadataSink;
+
+    /** The bytes of the metadata block that is being read at the moment. */
+    private final byte[] metadataBuffer = new byte[255 * 16];
+
     private int state = STATE_AUDIO;
     private int audioRemaining;
     private int metadataRemaining;
+    private int metadataLength;
 
     /**
      * @param metaint how many bytes of audio lie between two metadata frames.
      *                Zero means that the stream carries no metadata.
      */
     public IcyFrameStripper(int metaint) {
+        this(metaint, null);
+    }
+
+    /**
+     * @param metaint      how many bytes of audio lie between two metadata
+     *                     frames. Zero means that the stream carries no
+     *                     metadata.
+     * @param metadataSink where the metadata of the stream is given, or
+     *                     {@code null} when nobody wants it.
+     */
+    public IcyFrameStripper(int metaint, MetadataSink metadataSink) {
         this.metaint = Math.max(0, metaint);
+        this.metadataSink = metadataSink;
         this.audioRemaining = this.metaint;
     }
 
@@ -142,6 +183,7 @@ public final class IcyFrameStripper {
                     // metadata has. The byte itself is not audio either.
                     final int blocks = data[index] & 0xFF;
                     metadataRemaining = blocks * 16;
+                    metadataLength = 0;
                     index++;
                     remaining--;
                     state = (metadataRemaining > 0) ? STATE_METADATA : STATE_AUDIO;
@@ -152,12 +194,23 @@ public final class IcyFrameStripper {
                 }
                 case STATE_METADATA: {
                     final int take = Math.min(remaining, metadataRemaining);
+                    if (metadataSink != null && take > 0) {
+                        // The bytes of the block are kept, so that they can be
+                        // given away when the block is complete. The block is
+                        // at most 255 blocks of sixteen bytes long.
+                        System.arraycopy(data, index, metadataBuffer, metadataLength, take);
+                        metadataLength += take;
+                    }
                     metadataRemaining -= take;
                     index += take;
                     remaining -= take;
                     if (metadataRemaining == 0) {
                         state = STATE_AUDIO;
                         audioRemaining = metaint;
+                        if (metadataSink != null && metadataLength > 0) {
+                            metadataSink.onMetadata(metadataBuffer, metadataLength);
+                        }
+                        metadataLength = 0;
                     }
                     break;
                 }

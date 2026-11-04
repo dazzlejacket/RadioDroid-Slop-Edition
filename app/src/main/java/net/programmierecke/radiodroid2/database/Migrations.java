@@ -81,7 +81,7 @@ public final class Migrations {
     /** All migrations of the database, in the order in which they run. */
     @NonNull
     public static Migration[] all() {
-        return new Migration[]{MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4};
+        return new Migration[]{MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5};
     }
 
     /**
@@ -95,6 +95,50 @@ public final class Migrations {
                     + "`sortOrder` INTEGER NOT NULL, "
                     + "`createdAt` INTEGER NOT NULL, "
                     + "PRIMARY KEY(`id`))";
+
+    /**
+     * The table that holds the schedules of the recording.
+     *
+     * <p>The table is new in the version 5. It holds nothing of the user
+     * that was there before, so the migration only adds the table and its
+     * index - the stations, the folders and the history of the user are not
+     * touched at all.</p>
+     */
+    public static final String CREATE_SCHEDULED_RECORDINGS_TABLE =
+            "CREATE TABLE IF NOT EXISTS `scheduled_recordings` ("
+                    + "`uid` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, "
+                    + "`stationUuid` TEXT NOT NULL, "
+                    + "`stationName` TEXT NOT NULL, "
+                    + "`streamUrl` TEXT NOT NULL, "
+                    + "`title` TEXT NOT NULL, "
+                    + "`kind` INTEGER NOT NULL, "
+                    + "`startMinuteOfDay` INTEGER NOT NULL, "
+                    + "`durationMinutes` INTEGER NOT NULL, "
+                    + "`daysOfWeek` INTEGER NOT NULL, "
+                    + "`oneTimeAt` INTEGER NOT NULL, "
+                    + "`enabled` INTEGER NOT NULL, "
+                    + "`paddingBeforeSeconds` INTEGER NOT NULL, "
+                    + "`paddingAfterSeconds` INTEGER NOT NULL, "
+                    + "`createdAt` INTEGER NOT NULL, "
+                    + "`lastResult` INTEGER NOT NULL, "
+                    + "`lastStartedAt` INTEGER NOT NULL, "
+                    + "`lastRecordingName` TEXT NOT NULL, "
+                    + "`inProgress` INTEGER NOT NULL)";
+
+    /**
+     * Adds the schedules of the recording.
+     *
+     * <p>Nothing of the user is touched: the table is new and empty. The
+     * statement is the statement of the schema that Room wrote into
+     * `app/schemas/.../5.json`, word for word, so that the check of the
+     * schema of the room does not find a difference.</p>
+     */
+    public static final Migration MIGRATION_4_5 = new Migration(4, 5) {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase database) {
+            database.execSQL(CREATE_SCHEDULED_RECORDINGS_TABLE);
+        }
+    };
 
     /**
      * The statements that add the fields of the imported stations.

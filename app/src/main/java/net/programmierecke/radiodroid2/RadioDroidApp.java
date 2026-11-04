@@ -23,6 +23,8 @@ import net.programmierecke.radiodroid2.station.live.metadata.TrackMetadataSearch
 import net.programmierecke.radiodroid2.proxy.ProxySettings;
 import net.programmierecke.radiodroid2.recording.RecordingsManager;
 import net.programmierecke.radiodroid2.recording.TimeshiftManager;
+import net.programmierecke.radiodroid2.recording.schedule.RecordingScheduleManager;
+import net.programmierecke.radiodroid2.recording.schedule.ScheduledRecordingRepository;
 import net.programmierecke.radiodroid2.utils.AppEqualizer;
 import net.programmierecke.radiodroid2.utils.TvChannelManager;
 
@@ -46,6 +48,9 @@ public class RadioDroidApp extends Application {
     private FallbackStationsManager fallbackStationsManager;
     private RadioAlarmManager alarmManager;
     private TvChannelManager tvChannelManager;
+
+    private ScheduledRecordingRepository scheduledRecordingRepository;
+    private RecordingScheduleManager recordingScheduleManager;
 
     private TrackHistoryRepository trackHistoryRepository;
 
@@ -128,6 +133,8 @@ public class RadioDroidApp extends Application {
         recordingsManager = new RecordingsManager(this);
         timeshiftManager = new TimeshiftManager(this);
         alarmManager = new RadioAlarmManager(this);
+        scheduledRecordingRepository = new ScheduledRecordingRepository(this);
+        recordingScheduleManager = new RecordingScheduleManager(this);
 
         UiModeManager uiModeManager = (UiModeManager) getSystemService(UI_MODE_SERVICE);
         if (uiModeManager.getCurrentModeType() == Configuration.UI_MODE_TYPE_TELEVISION) {
@@ -236,6 +243,20 @@ public class RadioDroidApp extends Application {
 
     public RadioAlarmManager getAlarmManager() {
         return alarmManager;
+    }
+
+    /**
+     * The schedules of the recording, in the database of the app.
+     */
+    public ScheduledRecordingRepository getScheduledRecordingRepository() {
+        return scheduledRecordingRepository;
+    }
+
+    /**
+     * The alarms of the scheduled recordings.
+     */
+    public RecordingScheduleManager getRecordingScheduleManager() {
+        return recordingScheduleManager;
     }
 
     public TrackHistoryRepository getTrackHistoryRepository() {

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The screen of the scheduled recordings. -->
+    <string name="nav_item_scheduled_recordings">Scheduled recordings</string>
+    <string name="schedule_empty">No recording is scheduled yet. Press the button to schedule one.</string>
+    <string name="schedule_add">Add a recording</string>
+    <string name="schedule_station">The station</string>
+    <string name="schedule_time">The time of the day</string>
+    <string name="schedule_duration">The length in minutes</string>
+    <string name="schedule_repeat">How it repeats</string>
+    <string name="schedule_repeat_once">Only once</string>
+    <string name="schedule_repeat_daily">Every day</string>
+    <string name="schedule_repeat_weekly">On the days of the week</string>
+    <string name="schedule_days">The days of the week</string>
+    <string name="schedule_enabled">The recording is armed</string>
+    <string name="schedule_save">Save</string>
+    <string name="schedule_delete">Delete</string>
+    <string name="schedule_cancel">Cancel</string>
+    <string name="schedule_next">Next: %s</string>
+    <string name="schedule_never">Next: not planned</string>
+    <string name="schedule_daily_at">Every day at %s</string>
+    <string name="schedule_weekly_at">Every %s at %s</string>
+    <string name="schedule_once_at">On %s at %s</string>
+    <plurals name="schedule_length">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
+    <string name="schedule_inactive">Switched off</string>
+    <string name="schedule_result_recorded">The last recording was made.</string>
+    <string name="schedule_result_skipped">The last recording was missed: the alarm came too late.</string>
+    <string name="schedule_result_deferred">The last recording was put back: another recording was running.</string>
+    <string name="schedule_result_incomplete">The last recording has a gap: the stream broke.</string>
+    <string name="schedule_result_failed">The last recording failed.</string>
+    <string name="schedule_result_none">The recording has not begun yet.</string>
+    <string name="schedule_no_station">There is no station in the list of the favourites. Add one, and then schedule a recording of it.</string>
+    <string name="schedule_saved">The recording is scheduled.</string>
+    <string name="schedule_deleted">The recording is not scheduled any more.</string>
+    <string name="schedule_error_no_duration">The length of the recording must be at least one minute.</string>
+    <string name="schedule_error_no_day">Choose at least one day of the week.</string>
+    <string name="schedule_error_hls">This station sends a playlist (HLS) and not a stream of audio. It cannot be recorded yet.</string>
+    <string name="schedule_inexact_warning">The app may not set exact alarms, so a recording can begin a few minutes late.</string>
+    <string name="schedule_notifications_off">The notifications of the app are switched off, so a recording cannot show its state.</string>
+
+    <!-- The notification of a recording that the app makes by itself. -->
+    <string name="schedule_recording_notification_title">Recording</string>
+    <string name="schedule_recording_notification_stop">Stop</string>
+    <string name="schedule_recording_channel">Scheduled recordings</string>
+    <string name="schedule_recording_channel_description">The notification of a recording that the app makes by itself.</string>
+</resources>

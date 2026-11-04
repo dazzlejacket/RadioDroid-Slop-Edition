@@ -19,6 +19,8 @@ import net.programmierecke.radiodroid2.database.station.StationFolderDao;
 import net.programmierecke.radiodroid2.database.station.StationFts;
 import net.programmierecke.radiodroid2.history.TrackHistoryDao;
 import net.programmierecke.radiodroid2.history.TrackHistoryEntry;
+import net.programmierecke.radiodroid2.recording.schedule.ScheduledRecording;
+import net.programmierecke.radiodroid2.recording.schedule.ScheduledRecordingDao;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -33,12 +35,13 @@ import static net.programmierecke.radiodroid2.history.TrackHistoryEntry.MAX_UNKN
  *
  * <p>Version 1 held the track history, version 2 added the local station
  * database, version 3 added the folders that group the favourites and
- * version 4 added the fields of the imported stations. The migrations
+ * version 4 added the fields of the imported stations. Version 5 added the
+ * table of the scheduled recordings. The migrations
  * between them are written by hand and the destructive fallback is switched
  * off, so an upgrade keeps the history of the user. A schema change without
  * a migration fails loudly instead of losing data.</p>
  */
-@Database(entities = {TrackHistoryEntry.class, StationEntity.class, StationFolder.class}, version = 4)
+@Database(entities = {TrackHistoryEntry.class, StationEntity.class, StationFolder.class, ScheduledRecording.class}, version = 5)
 @TypeConverters({Converters.class})
 public abstract class RadioDroidDatabase extends RoomDatabase {
 
@@ -52,6 +55,8 @@ public abstract class RadioDroidDatabase extends RoomDatabase {
     public abstract StationDao stationDao();
 
     public abstract StationFolderDao stationFolderDao();
+
+    public abstract ScheduledRecordingDao scheduledRecordingDao();
 
     private static volatile RadioDroidDatabase INSTANCE;
 
