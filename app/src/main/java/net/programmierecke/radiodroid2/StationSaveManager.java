@@ -20,6 +20,7 @@ import androidx.annotation.Nullable;
 import androidx.collection.ArraySet;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
+import net.programmierecke.radiodroid2.database.DatabaseSelection;
 import net.programmierecke.radiodroid2.station.DataRadioStation;
 import net.programmierecke.radiodroid2.station.StationNameMatcher;
 
@@ -54,6 +55,17 @@ public class StationSaveManager extends Observable {
     List<DataRadioStation> listStations = new ArrayList<DataRadioStation>();
 
     /**
+     * The preferences that hold the lists of the stations.
+     *
+     * <p>While the checks of the workspace run, the lists live in a file of
+     * their own. The tests of the screen clear the favourites and the history
+     * on purpose and replace the copy of the radio browser by the stations of
+     * the test - in the preferences of the app they would destroy the data of
+     * the user.</p>
+     */
+    private final SharedPreferences preferencesOfTheLists;
+
+    /**
      * The station list is written from a single background thread. A single
      * thread keeps the writes in order, so a slower write can never overwrite
      * a newer one.
@@ -68,7 +80,29 @@ public class StationSaveManager extends Observable {
 
     public StationSaveManager(Context ctx) {
         this.context = ctx;
+        this.preferencesOfTheLists = openThePreferencesOfTheLists(ctx);
         Load();
+    }
+
+    /**
+     * The preferences that hold the lists of the stations.
+     *
+     * <p>The decision which file that is lives in
+     * {@link net.programmierecke.radiodroid2.database.DatabaseSelection}, so
+     * that it can be checked in a unit test and so that the marker of the
+     * checks is read in one place only.</p>
+     *
+     * @param context the context of the app.
+     * @return the preferences that hold the lists.
+     */
+    private static SharedPreferences openThePreferencesOfTheLists(Context context) {
+        final boolean theChecksAreRunning = DatabaseSelection.theChecksAreRunning(
+                context.getFilesDir());
+        final String name = DatabaseSelection.preferencesOfTheLists(theChecksAreRunning);
+        if (name == null) {
+            return PreferenceManager.getDefaultSharedPreferences(context);
+        }
+        return context.getSharedPreferences(name, Context.MODE_PRIVATE);
     }
 
     /**
@@ -367,7 +401,7 @@ public class StationSaveManager extends Observable {
     void Load() {
         listStations.clear();
 
-        SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(context);
+        SharedPreferences sharedPref = preferencesOfTheLists;
         String str = sharedPref.getString(getSaveId(), null);
         if (str != null) {
             List<DataRadioStation> arr = DataRadioStation.DecodeJson(str);
@@ -416,7 +450,7 @@ public class StationSaveManager extends Observable {
                 arr.put(station.toJson());
             }
 
-            SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(context);
+            SharedPreferences sharedPref = preferencesOfTheLists;
             SharedPreferences.Editor editor = sharedPref.edit();
             String str = arr.toString();
             if (BuildConfig.DEBUG) {

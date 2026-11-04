@@ -107,8 +107,8 @@ public abstract class RadioDroidDatabase extends RoomDatabase {
      */
     @NonNull
     private static String theNameOfTheDatabase(@NonNull Context context) {
-        final File marker = new File(context.getFilesDir(), DatabaseSelection.MARKER_FILE_OF_THE_CHECKS);
-        final boolean useTheDatabaseOfTheChecks = marker.exists();
+        final boolean useTheDatabaseOfTheChecks =
+                DatabaseSelection.theChecksAreRunning(context.getFilesDir());
         if (useTheDatabaseOfTheChecks) {
             AppLog.i(TAG, "The app works in the database of the checks, the database of the user is left alone.");
         }

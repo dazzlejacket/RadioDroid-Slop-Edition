@@ -1,9 +1,17 @@
 package net.programmierecke.radiodroid2.database;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+import java.io.File;
+import java.io.IOException;
 
 /**
  * Which database file the app is to work in.
@@ -54,5 +62,74 @@ class DatabaseSelectionTest {
     @Test
     void theNameOfTheDatabaseOfTheUserDoesNotChange() {
         assertEquals("radio_droid_database", DatabaseSelection.DATABASE_OF_THE_USER);
+    }
+
+    /**
+     * Without the marker file the checks of the workspace do not run, and the
+     * app works in the files of the user.
+     */
+    @Test
+    void theChecksDoNotRunWithoutTheMarker(@TempDir File files) {
+        assertFalse(DatabaseSelection.theChecksAreRunning(files));
+    }
+
+    /**
+     * With the marker file the checks of the workspace run.
+     */
+    @Test
+    void theChecksRunWithTheMarker(@TempDir File files) throws IOException {
+        assertTrue(new File(files, DatabaseSelection.MARKER_FILE_OF_THE_CHECKS).createNewFile());
+        assertTrue(DatabaseSelection.theChecksAreRunning(files));
+    }
+
+    /**
+     * The lists of the stations are in the preferences of the app itself when
+     * the checks of the workspace do not run.
+     */
+    @Test
+    void theListsAreInThePreferencesOfTheAppWithoutTheChecks() {
+        assertNull(DatabaseSelection.preferencesOfTheLists(false));
+    }
+
+    /**
+     * The lists of the stations are in a file of their own while the checks of
+     * the workspace run, so that the tests of the screen cannot empty the
+     * favourites of the user.
+     */
+    @Test
+    void theListsAreInAFileOfTheirOwnWhileTheChecksRun() {
+        assertEquals("radiodroid_stations_of_the_checks",
+                DatabaseSelection.preferencesOfTheLists(true));
+    }
+
+    /**
+     * The file of the lists of the checks is not the file of the preferences
+     * of the app.
+     */
+    @Test
+    void theFileOfTheListsOfTheChecksIsItsOwn() {
+        assertNotNull(DatabaseSelection.preferencesOfTheLists(true));
+        assertNotEquals("net.programmierecke.radiodroid2_preferences",
+                DatabaseSelection.preferencesOfTheLists(true));
+    }
+
+    /**
+     * The marker of the checks must not be deleted when the app starts: it
+     * says which files the app is to work in, and the app would go back to
+     * the files of the user without it.
+     */
+    @Test
+    void theMarkerOfTheChecksIsNotScratch() {
+        assertFalse(DatabaseSelection.isScratchOfTheApp(
+                DatabaseSelection.MARKER_FILE_OF_THE_CHECKS));
+    }
+
+    /**
+     * The other files of the files of the app are scratch and may be deleted.
+     */
+    @Test
+    void theOtherFilesAreScratch() {
+        assertTrue(DatabaseSelection.isScratchOfTheApp("test_playlist.m3u"));
+        assertTrue(DatabaseSelection.isScratchOfTheApp("profileInstalled"));
     }
 }

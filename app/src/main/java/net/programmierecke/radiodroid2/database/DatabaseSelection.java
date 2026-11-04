@@ -1,9 +1,12 @@
 package net.programmierecke.radiodroid2.database;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+import java.io.File;
 
 /**
- * Which database file the app is to work in.
+ * Which files the app is to work in.
  *
  * <p>The app keeps two kinds of database apart:</p>
  *
@@ -25,9 +28,18 @@ import androidx.annotation.NonNull;
  * lost before the check could clean up after itself. A check that cannot
  * write into the database of the user cannot destroy it.</p>
  *
- * <p>This class holds the decision and nothing else, so that it can be
- * checked in a unit test without an Android device. The file that says which
- * database is to be used is read by {@link RadioDroidDatabase}.</p>
+ * <p>The lists of the stations - the favourites, the stations that were played
+ * last and the copy of the directory of the radio browser - are kept apart in
+ * the same way. They live in the preferences of the app, and the tests of the
+ * screen clear the first two on purpose and replace the third by the stations
+ * of the test. While the checks run, they live in a file of their own, so that
+ * the data of the user is not touched there either.</p>
+ *
+ * <p>This class holds the decisions and nothing else, so that they can be
+ * checked in a unit test without an Android device. The marker file that says
+ * which files are to be used is read here, and the files are opened by
+ * {@link RadioDroidDatabase} and by
+ * {@link net.programmierecke.radiodroid2.StationSaveManager}.</p>
  */
 public final class DatabaseSelection {
 
@@ -47,8 +59,66 @@ public final class DatabaseSelection {
      */
     public static final String MARKER_FILE_OF_THE_CHECKS = "the_database_of_the_checks";
 
+    /**
+     * The name of the file of the preferences that holds the lists of the
+     * stations while the checks of the workspace run.
+     *
+     * <p>The lists are the favourites of the user, the stations that were
+     * played last and the copy of the directory of the radio browser. The
+     * tests of the screen clear the first two on purpose and replace the
+     * third by the stations of the test, so that in the preferences of the app
+     * they would destroy the data of the user.</p>
+     */
+    public static final String PREFERENCES_OF_THE_CHECKS = "radiodroid_stations_of_the_checks";
+
     private DatabaseSelection() {
         // A class of decisions, not of things.
+    }
+
+    /**
+     * Whether the checks of the workspace run.
+     *
+     * <p>The marker file in the files of the app says it. The check only
+     * looks at the folder that is given to it, so that it can be checked in a
+     * unit test without a phone - and so that the marker is read in one place
+     * only.</p>
+     *
+     * @param filesDir the files of the app.
+     * @return whether the checks of the workspace run.
+     */
+    public static boolean theChecksAreRunning(@NonNull File filesDir) {
+        return new File(filesDir, MARKER_FILE_OF_THE_CHECKS).exists();
+    }
+
+    /**
+     * The name of the file of the preferences that holds the lists of the
+     * stations.
+     *
+     * @param useTheListsOfTheChecks whether the checks of the workspace run.
+     * @return the name of the file, or {@code null} when the lists are in the
+     * preferences of the app itself.
+     */
+    @Nullable
+    public static String preferencesOfTheLists(boolean useTheListsOfTheChecks) {
+        return useTheListsOfTheChecks ? PREFERENCES_OF_THE_CHECKS : null;
+    }
+
+    /**
+     * Whether the file of the files of the app is scratch that the app may
+     * delete when it starts.
+     *
+     * <p>The files of the app are the scratch space of the app - a playlist
+     * that is written there is scratch - and the app empties them at the
+     * start. The marker of the checks is not scratch: it says which files the
+     * app is to work in, and it has to survive the start of the app. If it
+     * were deleted, the app would go back to the database and to the
+     * preferences of the user in the middle of a run of the checks.</p>
+     *
+     * @param name the name of the file.
+     * @return whether the file may be deleted when the app starts.
+     */
+    public static boolean isScratchOfTheApp(@NonNull String name) {
+        return !MARKER_FILE_OF_THE_CHECKS.equals(name);
     }
 
     /**

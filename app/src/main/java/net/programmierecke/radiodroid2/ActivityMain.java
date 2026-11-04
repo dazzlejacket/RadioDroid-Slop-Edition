@@ -21,6 +21,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.provider.OpenableColumns;
 import android.text.TextUtils;
+import net.programmierecke.radiodroid2.database.DatabaseSelection;
 import net.programmierecke.radiodroid2.logging.AppLog;
 import android.view.KeyEvent;
 import android.view.Menu;
@@ -287,6 +288,14 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
 
                 String[] children = dir.list();
                 for (String aChildren : children) {
+                    if (!DatabaseSelection.isScratchOfTheApp(aChildren)) {
+                        // The marker of the checks says which files the app is to
+                        // work in. It must survive the start of the app: if it
+                        // were deleted here, the app would go back to the
+                        // database and to the preferences of the user in the
+                        // middle of a run of the checks of the workspace.
+                        continue;
+                    }
                     if (BuildConfig.DEBUG) {
                         AppLog.d(TAG, "delete file:" + aChildren);
                     }
