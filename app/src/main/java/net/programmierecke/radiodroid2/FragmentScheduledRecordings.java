@@ -1,5 +1,6 @@
 package net.programmierecke.radiodroid2;
 
+import android.app.DatePickerDialog;
 import android.app.TimePickerDialog;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -32,6 +33,7 @@ import net.programmierecke.radiodroid2.recording.schedule.ScheduleResult;
 import net.programmierecke.radiodroid2.recording.schedule.ScheduleText;
 import net.programmierecke.radiodroid2.recording.schedule.ScheduledRecording;
 import net.programmierecke.radiodroid2.recording.schedule.ScheduledRecordingRepository;
+import net.programmierecke.radiodroid2.recording.schedule.ScheduledRecordingService;
 import net.programmierecke.radiodroid2.station.DataRadioStation;
 
 import java.text.SimpleDateFormat;
@@ -145,7 +147,13 @@ public class FragmentScheduledRecordings extends Fragment {
                 .inflate(R.layout.dialog_schedule_edit, null, false);
         final Spinner stationSpinner = view.findViewById(R.id.spinnerStation);
         final Button timeButton = view.findViewById(R.id.buttonTime);
+        final Button dateButton = view.findViewById(R.id.buttonDate);
+        final TextView dateLabel = view.findViewById(R.id.textViewDateLabel);
+        final EditText title = view.findViewById(R.id.editTextTitle);
         final EditText duration = view.findViewById(R.id.editTextDuration);
+        final EditText paddingBefore = view.findViewById(R.id.editTextPaddingBefore);
+        final EditText paddingAfter = view.findViewById(R.id.editTextPaddingAfter);
+        final Button recordNow = view.findViewById(R.id.buttonRecordNow);
         final Spinner repeatSpinner = view.findViewById(R.id.spinnerRepeat);
         final CheckBox[] days = new CheckBox[]{
                 view.findViewById(R.id.checkDay1), view.findViewById(R.id.checkDay2),
@@ -208,8 +216,83 @@ public class FragmentScheduledRecordings extends Fragment {
                     timeButton.setText(timeFormat.format(minutesToDate(minuteOfDay[0])));
                 }, minuteOfDay[0] / 60, minuteOfDay[0] % 60, true).show());
 
+        // The day of a recording that happens only once.
+        final Calendar[] day = new Calendar[]{Calendar.getInstance()};
+        if (schedule != null && schedule.oneTimeAt > 0L) {
+            day[0].setTimeInMillis(schedule.oneTimeAt);
+        }
+        final SimpleDateFormat dateFormat =
+                new SimpleDateFormat("dd.MM.yyyy", Locale.getDefault());
+        dateButton.setText(dateFormat.format(day[0].getTime()));
+        dateButton.setOnClickListener(v -> new DatePickerDialog(requireContext(),
+                (viewOfPicker, year, month, dayOfMonth) -> {
+                    final Calendar chosen = Calendar.getInstance();
+                    chosen.set(year, month, dayOfMonth, 0, 0, 0);
+                    chosen.set(Calendar.MILLISECOND, 0);
+                    day[0] = chosen;
+                    dateButton.setText(dateFormat.format(day[0].getTime()));
+                }, day[0].get(Calendar.YEAR), day[0].get(Calendar.MONTH),
+                day[0].get(Calendar.DAY_OF_MONTH)).show());
+
+        // The day of the week is only asked for when the recording repeats on
+        // the days of the week, and the day of the month only when it
+        // happens once.
+        repeatSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View viewOfSpinner, int position,
+                                       long id) {
+                final boolean once = (position == 0);
+                final boolean weekly = (position == 2);
+                dateButton.setVisibility(once ? View.VISIBLE : View.GONE);
+                dateLabel.setVisibility(once ? View.VISIBLE : View.GONE);
+                for (CheckBox checkBox : days) {
+                    checkBox.setVisibility(weekly ? View.VISIBLE : View.GONE);
+                }
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+                // The spinner always has a choice.
+            }
+        });
+
+        // A recording that begins at once, without a schedule.
+        recordNow.setOnClickListener(v -> {
+            final int position = stationSpinner.getSelectedItemPosition();
+            if (position < 0 || position >= favourites.size()) {
+                return;
+            }
+            final DataRadioStation station = favourites.get(position);
+            if (station.Hls) {
+                Toast.makeText(getContext(), R.string.schedule_error_hls, Toast.LENGTH_LONG).show();
+                return;
+            }
+            int minutes = 60;
+            try {
+                minutes = Integer.parseInt(duration.getText().toString().trim());
+            } catch (NumberFormatException notANumber) {
+                minutes = 60;
+            }
+            if (minutes <= 0) {
+                minutes = 60;
+            }
+            ScheduledRecordingService.startRecording(requireContext(),
+                    ScheduledRecordingService.NO_SCHEDULE,
+                    station.Name == null ? "" : station.Name,
+                    station.StreamUrl == null ? "" : station.StreamUrl,
+                    minutes * 60L * 1000L,
+                    title.getText().toString().trim());
+            Toast.makeText(getContext(), R.string.schedule_record_now_started,
+                    Toast.LENGTH_SHORT).show();
+        });
+
         if (schedule != null) {
             duration.setText(String.format(Locale.getDefault(), "%d", schedule.durationMinutes));
+            title.setText(schedule.title);
+            paddingBefore.setText(String.format(Locale.getDefault(), "%d",
+                    schedule.paddingBeforeSeconds));
+            paddingAfter.setText(String.format(Locale.getDefault(), "%d",
+                    schedule.paddingAfterSeconds));
             repeatSpinner.setSelection(schedule.getKind() == ScheduleKind.ONE_TIME ? 0
                     : (schedule.getKind() == ScheduleKind.DAILY ? 1 : 2));
             enabled.setChecked(schedule.enabled);
@@ -219,6 +302,8 @@ public class FragmentScheduledRecordings extends Fragment {
             }
         } else {
             duration.setText(String.format(Locale.getDefault(), "%d", 60));
+            paddingBefore.setText("0");
+            paddingAfter.setText("0");
             repeatSpinner.setSelection(1);
             enabled.setChecked(true);
         }
@@ -249,8 +334,36 @@ public class FragmentScheduledRecordings extends Fragment {
                         }
                     }
                     final int kind = repeatSpinner.getSelectedItemPosition();
+                    long oneTimeAt = 0L;
+                    if (kind == 0) {
+                        final Calendar when = Calendar.getInstance();
+                        when.setTimeInMillis(day[0].getTimeInMillis());
+                        when.set(Calendar.HOUR_OF_DAY, minuteOfDay[0] / 60);
+                        when.set(Calendar.MINUTE, minuteOfDay[0] % 60);
+                        when.set(Calendar.SECOND, 0);
+                        when.set(Calendar.MILLISECOND, 0);
+                        oneTimeAt = when.getTimeInMillis();
+                        if (oneTimeAt <= System.currentTimeMillis()) {
+                            Toast.makeText(getContext(), R.string.schedule_error_past,
+                                    Toast.LENGTH_LONG).show();
+                            return;
+                        }
+                    }
+                    int before = 0;
+                    int after = 0;
+                    try {
+                        before = Integer.parseInt(paddingBefore.getText().toString().trim());
+                    } catch (NumberFormatException notANumber) {
+                        before = 0;
+                    }
+                    try {
+                        after = Integer.parseInt(paddingAfter.getText().toString().trim());
+                    } catch (NumberFormatException notANumber) {
+                        after = 0;
+                    }
                     save(schedule, station, minuteOfDay[0], length, kind, mask,
-                            enabled.isChecked());
+                            enabled.isChecked(), title.getText().toString().trim(),
+                            before, after, oneTimeAt);
                 })
                 .setNegativeButton(R.string.schedule_cancel, null);
         if (schedule != null) {
@@ -279,7 +392,8 @@ public class FragmentScheduledRecordings extends Fragment {
      * Writes a schedule and arms its alarm.
      */
     private void save(@Nullable ScheduledRecording schedule, @NonNull DataRadioStation station,
-                      int minuteOfDay, int length, int kind, int daysMask, boolean isEnabled) {
+                      int minuteOfDay, int length, int kind, int daysMask, boolean isEnabled,
+                      @NonNull String title, int paddingBefore, int paddingAfter, long oneTimeAt) {
         if (length <= 0) {
             Toast.makeText(getContext(), R.string.schedule_error_no_duration,
                     Toast.LENGTH_LONG).show();
@@ -296,14 +410,18 @@ public class FragmentScheduledRecordings extends Fragment {
             target.stationUuid = station.StationUuid == null ? "" : station.StationUuid;
             target.stationName = station.Name == null ? "" : station.Name;
             target.streamUrl = station.StreamUrl == null ? "" : station.StreamUrl;
+            target.title = title;
             target.startMinuteOfDay = minuteOfDay;
             target.durationMinutes = length;
             target.daysOfWeek = daysMask;
             target.enabled = isEnabled;
+            target.paddingBeforeSeconds = Math.max(0, paddingBefore);
+            target.paddingAfterSeconds = Math.max(0, paddingAfter);
             if (kind == 0) {
                 target.setKind(ScheduleKind.ONE_TIME);
-                target.oneTimeAt = ScheduleOccurrence.nextTimeOfDay(minuteOfDay,
-                        System.currentTimeMillis(), TimeZone.getDefault());
+                target.oneTimeAt = (oneTimeAt > 0L) ? oneTimeAt
+                        : ScheduleOccurrence.nextTimeOfDay(minuteOfDay,
+                                System.currentTimeMillis(), TimeZone.getDefault());
             } else if (kind == 1) {
                 target.setKind(ScheduleKind.DAILY);
                 target.oneTimeAt = 0L;
@@ -411,8 +529,12 @@ public class FragmentScheduledRecordings extends Fragment {
         }
 
         void bind(@NonNull ScheduledRecording schedule) {
-            station.setText(schedule.stationName);
-            when.setText(describe(schedule));
+            // The name that the user gave to the recording stands above the
+            // name of the station, when there is one.
+            final boolean named = schedule.title != null && !schedule.title.isEmpty();
+            station.setText(named ? schedule.title : schedule.stationName);
+            when.setText(named ? schedule.stationName + " · " + describe(schedule)
+                    : describe(schedule));
             state.setText(describeTheResult(schedule));
             if (!schedule.enabled) {
                 state.setText(getString(R.string.schedule_inactive));

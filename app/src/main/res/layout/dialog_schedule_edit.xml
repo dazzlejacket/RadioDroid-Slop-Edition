@@ -33,6 +33,19 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
+            android:labelFor="@id/editTextTitle"
+            android:text="@string/schedule_title_of_recording" />
+
+        <EditText
+            android:id="@+id/editTextTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textCapWords" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
             android:labelFor="@id/buttonTime"
             android:text="@string/schedule_time" />
 
@@ -41,6 +54,22 @@
             style="?android:attr/borderlessButtonStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content" />
+
+        <!-- The day of a recording that happens only once. -->
+        <TextView
+            android:id="@+id/textViewDateLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:labelFor="@id/buttonDate"
+            android:text="@string/schedule_date"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/buttonDate"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone" />
 
         <TextView
             android:layout_width="match_parent"
@@ -51,6 +80,32 @@
 
         <EditText
             android:id="@+id/editTextDuration"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="number" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:labelFor="@id/editTextPaddingBefore"
+            android:text="@string/schedule_padding_before" />
+
+        <EditText
+            android:id="@+id/editTextPaddingBefore"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="number" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:labelFor="@id/editTextPaddingAfter"
+            android:text="@string/schedule_padding_after" />
+
+        <EditText
+            android:id="@+id/editTextPaddingAfter"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:inputType="number" />
@@ -127,5 +182,13 @@
             android:layout_marginTop="12dp"
             android:checked="true"
             android:text="@string/schedule_enabled" />
+
+        <!-- A recording that begins at once, without a schedule. -->
+        <Button
+            android:id="@+id/buttonRecordNow"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/schedule_record_now" />
     </LinearLayout>
 </ScrollView>

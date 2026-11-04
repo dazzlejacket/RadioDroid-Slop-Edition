@@ -70,18 +70,30 @@ public class ScheduledRecordingService extends Service {
     /** How long the recording runs, in milliseconds. */
     public static final String EXTRA_DURATION_MILLIS = "durationMillis";
 
+    /** The name that the user gave to the recording, if any. */
+    public static final String EXTRA_TITLE = "title";
+
+    /** The number of the schedule that is recorded, or -1 for a recording
+     *  that the user starts by hand. */
+    public static final int NO_SCHEDULE = -1;
+
     private final Handler handler = new Handler(Looper.getMainLooper());
 
     private SilentStreamCapture capture;
     private int scheduleUid = -1;
     private volatile boolean stopping;
     private volatile boolean failed;
+    private String stationName = "";
+    private String programName = "";
+    private long endsAt;
 
     /**
      * Starts a recording of a schedule.
      *
      * @param context         the context of the app.
-     * @param scheduleUid     the number of the schedule.
+     * @param scheduleUid     the number of the schedule, or
+     *                        {@link #NO_SCHEDULE} for a recording that the
+     *                        user starts by hand.
      * @param stationName     the name of the station.
      * @param streamUrl       the address of the stream of the station.
      * @param durationMillis  how long the recording runs.
@@ -89,12 +101,32 @@ public class ScheduledRecordingService extends Service {
     public static void startRecording(@NonNull Context context, int scheduleUid,
                                       @NonNull String stationName, @NonNull String streamUrl,
                                       long durationMillis) {
+        startRecording(context, scheduleUid, stationName, streamUrl, durationMillis, "");
+    }
+
+    /**
+     * Starts a recording of a schedule, with the name that the user gave to
+     * it.
+     *
+     * @param context         the context of the app.
+     * @param scheduleUid     the number of the schedule, or
+     *                        {@link #NO_SCHEDULE} for a recording that the
+     *                        user starts by hand.
+     * @param stationName     the name of the station.
+     * @param streamUrl       the address of the stream of the station.
+     * @param durationMillis  how long the recording runs.
+     * @param title           the name of the recording, may be empty.
+     */
+    public static void startRecording(@NonNull Context context, int scheduleUid,
+                                      @NonNull String stationName, @NonNull String streamUrl,
+                                      long durationMillis, @NonNull String title) {
         final Intent intent = new Intent(context, ScheduledRecordingService.class);
         intent.setAction(ACTION_START);
         intent.putExtra(EXTRA_SCHEDULE_UID, scheduleUid);
         intent.putExtra(EXTRA_STATION_NAME, stationName);
         intent.putExtra(EXTRA_STREAM_URL, streamUrl);
         intent.putExtra(EXTRA_DURATION_MILLIS, durationMillis);
+        intent.putExtra(EXTRA_TITLE, title);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             context.startForegroundService(intent);
         } else {
@@ -124,21 +156,27 @@ public class ScheduledRecordingService extends Service {
             return START_NOT_STICKY;
         }
 
-        final int uid = (intent != null) ? intent.getIntExtra(EXTRA_SCHEDULE_UID, -1) : -1;
+        final int uid = (intent != null) ? intent.getIntExtra(EXTRA_SCHEDULE_UID, NO_SCHEDULE) : NO_SCHEDULE;
         final String stationName = (intent != null)
                 ? intent.getStringExtra(EXTRA_STATION_NAME) : null;
         final String streamUrl = (intent != null)
                 ? intent.getStringExtra(EXTRA_STREAM_URL) : null;
         final long duration = (intent != null)
                 ? intent.getLongExtra(EXTRA_DURATION_MILLIS, 0L) : 0L;
+        final String title = (intent != null) ? intent.getStringExtra(EXTRA_TITLE) : null;
 
-        if (uid < 0 || stationName == null || streamUrl == null || streamUrl.isEmpty()) {
+        if (stationName == null || streamUrl == null || streamUrl.isEmpty()) {
             AppLog.w(TAG, "The recording was started without a station.");
             stopSelf();
             return START_NOT_STICKY;
         }
 
-        startForeground(NOTIFICATION_ID, buildNotification(stationName));
+        this.stationName = stationName;
+        this.programName = (title == null) ? "" : title;
+        this.endsAt = System.currentTimeMillis() + Math.max(0L, duration);
+
+        startForeground(NOTIFICATION_ID, buildNotification());
+        handler.postDelayed(this::refreshTheNotification, 15000L);
         beginRecording(uid, stationName, streamUrl, duration);
         return START_STICKY;
     }
@@ -263,22 +301,60 @@ public class ScheduledRecordingService extends Service {
 
     /**
      * The notification of the recording.
+     *
+     * <p>The notification says how much of the recording is left, so that
+     * the user knows that the phone is busy and how long it will be.</p>
      */
-    private Notification buildNotification(@NonNull String stationName) {
+    private Notification buildNotification() {
         final Intent stop = new Intent(this, ScheduledRecordingService.class);
         stop.setAction(ACTION_STOP);
         final PendingIntent stopIntent = PendingIntent.getService(this, 0, stop,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
+        final String title = programName.isEmpty()
+                ? getString(R.string.schedule_recording_notification_title) : programName;
+
         return new NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_ID)
-                .setContentTitle(getString(R.string.schedule_recording_notification_title))
-                .setContentText(stationName)
+                .setContentTitle(title)
+                .setContentText(stationName + " · " + theRemainingTime())
                 .setSmallIcon(R.drawable.ic_play_arrow_white_24dp)
                 .setOngoing(true)
+                .setOnlyAlertOnce(true)
                 .setPriority(NotificationCompat.PRIORITY_LOW)
                 .addAction(0, getString(R.string.schedule_recording_notification_stop),
                         stopIntent)
                 .build();
+    }
+
+    /**
+     * How much of the recording is left, as the user reads it.
+     */
+    @NonNull
+    private String theRemainingTime() {
+        final long left = endsAt - System.currentTimeMillis();
+        if (left <= 0L) {
+            return getString(R.string.schedule_recording_notification_ending);
+        }
+        final long seconds = (left + 999L) / 1000L;
+        final long minutes = seconds / 60L;
+        return getString(R.string.schedule_recording_notification_left,
+                Long.toString(minutes), Long.toString(seconds % 60L));
+    }
+
+    /**
+     * Writes the notification again, so that it shows the time that is
+     * left.
+     */
+    private void refreshTheNotification() {
+        if (stopping) {
+            return;
+        }
+        final NotificationManager manager =
+                (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+        if (manager != null) {
+            manager.notify(NOTIFICATION_ID, buildNotification());
+        }
+        handler.postDelayed(this::refreshTheNotification, 15000L);
     }
 
     /**

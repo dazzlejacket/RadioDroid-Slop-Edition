@@ -37,9 +37,18 @@
     <string name="schedule_deleted">The recording is not scheduled any more.</string>
     <string name="schedule_error_no_duration">The length of the recording must be at least one minute.</string>
     <string name="schedule_error_no_day">Choose at least one day of the week.</string>
+    <string name="schedule_error_past">The day of the recording is in the past.</string>
     <string name="schedule_error_hls">This station sends a playlist (HLS) and not a stream of audio. It cannot be recorded yet.</string>
     <string name="schedule_inexact_warning">The app may not set exact alarms, so a recording can begin a few minutes late.</string>
     <string name="schedule_notifications_off">The notifications of the app are switched off, so a recording cannot show its state.</string>
+    <string name="schedule_recording_notification_ending">the last moment</string>
+    <string name="schedule_recording_notification_left">%1$s:%2$s left</string>
+    <string name="schedule_title_of_recording">The name of the recording</string>
+    <string name="schedule_date">The day</string>
+    <string name="schedule_padding_before">The seconds before the show</string>
+    <string name="schedule_padding_after">The seconds after the show</string>
+    <string name="schedule_record_now">Record now</string>
+    <string name="schedule_record_now_started">The recording begins.</string>
 
     <!-- The notification of a recording that the app makes by itself. -->
     <string name="schedule_recording_notification_title">Recording</string>
