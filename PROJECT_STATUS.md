@@ -2783,3 +2783,142 @@ milestone needs and that this phase has measured:
 What the milestone has to build: a recording that runs for hours needs a
 list of the songs of the recording with the time of each of them, and the
 metadata of a stream is only as good as the stream that sends it.
+
+## Phase 27 — The scheduled recording: the data safety of the checks and the reliability of the recording (2026-11-04) ✅
+
+The evidence of the phase is in `validation/phase6-scheduled-recording/`:
+[`RESULTS.md`](validation/phase6-scheduled-recording/RESULTS.md) holds the
+commands and the results of every claim, and
+[`PHASE6_FINAL_RESULTS.md`](validation/phase6-scheduled-recording/PHASE6_FINAL_RESULTS.md)
+holds the table of what is done and what is not.
+
+The folder is called `phase6-scheduled-recording` after the task that the
+phase answered; the number of the phase in this document is 27, because the
+phases of the fork were counted to 26 by the integration of the recording
+phase and the reliability phase.
+
+The commits of the phase are `9246f3b5`, `a3f3329b` and `0a8137b6`.
+
+### 27.1 The data of the user is safe again
+
+A check of the workspace writes into the app of the phone, and the database
+of the app is the database of the user. On the 3rd of November 2026 a check
+wrote about a thousand rows of a synthetic history into it, and the app
+pushed 226 rows of the real history out of the table (§26.6).
+
+The app works now in a **second file** when the marker of the checks is
+there (`files/the_database_of_the_checks`), and the decision is in a class
+of its own without Android (`database/DatabaseSelection.java`), so that it
+can be checked in a unit test. The checks of the workspace can therefore
+never write into the data of the user.
+
+The server of the test changed the name of the song in **every** block of
+metadata, and a block of metadata comes every second. The name changes now
+every three minutes — the length of a song — and the length can be given
+with `--song-seconds` or with `STREAM_SONG_SECONDS`.
+
+The tools of the checks write through a temporary name and a rename, read
+the copy back and compare it with the original, and stop with an error when
+they cannot do what they were asked. Two of them did not work at all before
+(`push-db.py` and `remove-test-stations.py` stopped with an
+`AttributeError`); both work now and both have a dry run.
+
+**The backup of the tables of the user is never a scratch space any more.**
+`scripts/verify-backup.py` copies it out of the phone, proves that the copy
+is the same file with the size and with the hash, and writes the copy
+outside the app and outside the repository. The backup is 305 989 bytes with
+the hash `c6c7c1f2f37a58e016f8d3288ae895a2eb1fd6a65a2a682dfc060422bf7ed783`,
+the same before and after the phase.
+
+### 27.2 A tool that told a lie
+
+The tool that reads the database of the phone left the write ahead log of
+an earlier run in the folder of its copy and never wrote over it, because
+the log of the phone was empty. SQLite applies the frames of the log that
+lies next to a database to that database, so the log of the run of the 3rd of
+November was applied to the file of the 4th of November and a schedule that
+had been deleted came back. The tool reported a schedule of the recording
+that fires every day at 02:07, and the row was taken for a fact.
+
+**The database of the phone holds no schedule at all.** The tool empties
+its folder before every run now, and it names the tables as they are called
+in the database.
+
+### 27.3 The recording of a schedule no longer dies silently
+
+Three defects of the code are closed:
+
+1. **The flag `inProgress` was never cleared** when the service of a
+   recording was killed. Every schedule of the user was then put back every
+   five minutes and never recorded again. The flag is cleared when the app
+   starts, when the phone was started and when the time of the phone
+   changed.
+2. **The service returned `START_STICKY`** and promised in its own
+   documentation that the recording would go on when the system starts it
+   again. A sticky restart brings no intent back. The service asks now for
+   `START_REDELIVER_INTENT` and takes the recording up where it stopped.
+3. **The app fell back to an inexact alarm** when it may not set exact
+   alarms, and Android 12 refused the service in the background with an
+   exception that nobody saw. The app uses the alarm of the alarm clock of
+   the system now — the same way that the alarm clock of the app does — and
+   a recording that the system refuses is written into the schedule as a
+   failure.
+
+The user sees more as well: a recording that is stopped with the button of
+the notification has a result of its own, the name of the file of the
+recording is kept in the schedule, the name that the user gave to the
+programme is in the name of the file, and the screen says that a recording
+runs at the moment.
+
+### 27.4 The database of the app has a version 6, and it has run on the phone
+
+The version 6 adds the table `scheduled_recording_runs` — the history of
+the firings of the schedules — and touches nothing else.
+
+The migration was checked three ways before the build went on the phone:
+
+* a new test of the machine (`MigrationChainTest`) builds the schema of the
+  version 1 out of the schema that the room exported, runs every migration
+  of the app on it in a real SQLite and compares the result with the schema
+  that the room exported for the version 6 — with the rows of the user in it;
+* a test of the phone (`MigrationTest`) runs the same chain and opens the
+  upgraded file with the room itself — **8 tests, all green**;
+* `scripts/dry-run-migration.py` runs the statements of the migration on a
+  copy of the database of the phone, read only, and compares the copy with
+  the schema of the room.
+
+After that the build went on the phone and the database of the user made the
+migration itself:
+
+| | before | after |
+|---|---|---|
+| the version of the schema | 5 | **6** |
+| the identity of the room | `d7f0ba70d596fbdd60aa51e876041792` | **`7e15df5b9b010b8e8dd5b0c78c165509`** |
+| the integrity | ok | **ok** |
+| the stations | 2 309 | **2 309** |
+| the folders | 52 | **52** |
+| the rows of the history | 118 | **118** |
+
+The test of the phone ran with the app in the database of the checks, and
+the database of the user was not touched by the test: it stayed at the
+version 5 with the same rows while the test ran.
+
+### 27.5 What is left
+
+1. **The recording has no timeline of the songs.** The metadata of the
+   station is read by the capture and thrown away. There is no list of the
+   songs on the screen, none in the file and nothing to export. The
+   arithmetic of a timeline and of its alignment is in the tree
+   (`ExternalSongTimeline`, `ExternalTimelineAligner`,
+   `ExternalTimingVerifier`, `AudioSongBoundaryDetector`); the wiring is
+   not.
+2. **The screen of the schedules shows no list of the firings.** The table
+   is there and every firing is written into it; the screen is not built.
+3. **The Ibero target was not measured again** in this phase. The framework
+   of the discovery is in the tree; the evidence of the Ibero stations is in
+   `validation/generalized-discovery/`.
+4. **The lint of the build crashes in the tool itself**, after the analysis
+   has finished with **0 errors**. The crash was checked on the tree
+   without the changes of this phase and happens there in the same way.
+5. **The recording has no wake lock.** The effect on a recording of hours
+   was not measured.
