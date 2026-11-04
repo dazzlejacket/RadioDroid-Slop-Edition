@@ -387,6 +387,19 @@ public class RecordingsManager {
                                        long timestamp) {
         final StreamLiveInfo liveInfo = recordable.getRecordLiveInfo();
 
+        // A recording of a schedule can carry the name that the user gave
+        // to the programme. That name belongs in the name of the file, so
+        // that the file of a show can be found again by the name of the
+        // show. The format of the settings is not used for it, because the
+        // format of the settings is the format of the user.
+        final String program = formattingArgs.get("program");
+        if (program != null && !program.trim().isEmpty()) {
+            return RecordingFileNaming.buildNameOfAProgram(program,
+                    (liveInfo != null) ? liveInfo.getArtist() : null,
+                    (liveInfo != null) ? liveInfo.getTrack() : null,
+                    timestamp);
+        }
+
         if (liveInfo != null && liveInfo.hasArtistAndTrack()) {
             final String stationName = formattingArgs.get("station");
 

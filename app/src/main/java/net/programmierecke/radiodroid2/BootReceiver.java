@@ -29,6 +29,12 @@ public class BootReceiver extends BroadcastReceiver {
         final Executor executor = radioDroidApp.getScheduledRecordingRepository().getExecutor();
         executor.execute(() -> {
             try {
+                // A recording that was running when the phone was stopped
+                // left the flag of its schedule behind. The flag is cleared,
+                // so that the schedule is not put back every five minutes
+                // and never records again.
+                radioDroidApp.getScheduledRecordingRepository()
+                        .clearTheFlagsOfTheRecordingsThatDoNotRun();
                 radioDroidApp.getRecordingScheduleManager().armAll(
                         radioDroidApp.getScheduledRecordingRepository().getAll(),
                         System.currentTimeMillis());

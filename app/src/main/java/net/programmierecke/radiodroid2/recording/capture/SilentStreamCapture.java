@@ -124,6 +124,9 @@ public class SilentStreamCapture implements Recordable {
     private final OkHttpClient httpClient;
     private final ReconnectController reconnectController;
 
+    /** The name of the programme that the user gave to the recording. */
+    private volatile String programName = "";
+
     private volatile boolean stopped;
     private volatile boolean running;
     private volatile State state = State.IDLE;
@@ -149,6 +152,16 @@ public class SilentStreamCapture implements Recordable {
     /** Gives the capture the context of the app. */
     public void setAppContext(@NonNull android.content.Context context) {
         this.appContext = context.getApplicationContext();
+    }
+
+    /**
+     * Gives the capture the name of the programme that the user gave.
+     *
+     * <p>The name belongs in the name of the file of the recording, so that
+     * the file of a show can be found again by the name of the show.</p>
+     */
+    public void setProgramName(@Nullable String name) {
+        this.programName = (name == null) ? "" : name;
     }
 
     /**
@@ -509,6 +522,7 @@ public class SilentStreamCapture implements Recordable {
     public Map<String, String> getRecordNameFormattingArgs() {
         final Map<String, String> args = new HashMap<>();
         args.put("station", stationName);
+        args.put("program", programName);
         final StreamLiveInfo info = liveInfo;
         args.put("artist", (info != null && info.getArtist() != null) ? info.getArtist() : "");
         args.put("track", (info != null && info.getTrack() != null) ? info.getTrack() : "");

@@ -7,6 +7,7 @@ import android.content.Intent;
 import android.os.Build;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import net.programmierecke.radiodroid2.logging.AppLog;
 
@@ -28,6 +29,9 @@ import java.util.TimeZone;
 public class RecordingScheduleManager {
 
     private static final String TAG = "RecordingSchedule";
+
+    /** The number of the intent that opens the app for the alarm clock. */
+    private static final int REQUEST_CODE_OF_THE_ICON = 0x51c4;
 
     /** The action of the broadcast that the alarm sends. */
     public static final String ACTION_SCHEDULE_FIRED =
@@ -121,9 +125,18 @@ public class RecordingScheduleManager {
                 AppLog.d(TAG, "The alarm of the schedule " + schedule.uid
                         + " is exact, at " + at);
             } else {
-                // The app may not set exact alarms. The alarm is then inexact
-                // and can be late by a few minutes, and the screen says so.
-                alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, intent);
+                // The app may not set exact alarms. The alarm is then the
+                // alarm of the alarm clock of the system, which may be late
+                // by a few minutes, and the screen says so.
+                //
+                // The alarm of the alarm clock is used on purpose: Android 12
+                // and later do not let the app start a service in the
+                // background, and the only alarms that are allowed to do it
+                // are the exact ones and the ones of the alarm clock. An
+                // inexact alarm would be refused, and the recording would be
+                // lost without a word. The alarm clock of the system shows
+                // its icon in the status bar while the alarm waits.
+                setTheAlarmOfTheAlarmClock(at, intent);
                 AppLog.w(TAG, "The alarm of the schedule " + schedule.uid
                         + " is inexact, the app may not set exact alarms.");
             }
@@ -131,7 +144,7 @@ public class RecordingScheduleManager {
             // The right was taken away while the app was running.
             AppLog.w(TAG, "The alarm of the schedule " + schedule.uid + " was denied: "
                     + denied.getMessage());
-            alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, intent);
+            setTheAlarmOfTheAlarmClock(at, intent);
         }
     }
 
@@ -168,6 +181,45 @@ public class RecordingScheduleManager {
         final PendingIntent intent = pendingIntent(schedule.uid, 0L, 0L);
         alarmManager.cancel(intent);
         intent.cancel();
+    }
+
+    /**
+     * Sets the alarm of the alarm clock of the system.
+     *
+     * <p>The alarm of the alarm clock is one of the few alarms that may
+     * start a service in the background, so a recording that is armed this
+     * way is not refused by Android 12 and later. The intent that the system
+     * shows opens the app - the intent of the alarm itself would start the
+     * recording a second time when the user taps the icon of the alarm.</p>
+     *
+     * @param at     the moment at which the alarm fires.
+     * @param intent the intent of the alarm.
+     */
+    private void setTheAlarmOfTheAlarmClock(long at, @NonNull PendingIntent intent) {
+        if (alarmManager == null) {
+            return;
+        }
+        final AlarmManager.AlarmClockInfo info =
+                new AlarmManager.AlarmClockInfo(at, theIntentThatOpensTheApp());
+        alarmManager.setAlarmClock(info, intent);
+    }
+
+    /**
+     * The intent that the system shows when the alarm of the alarm clock
+     * fires.
+     *
+     * @return the intent, or {@code null} when the app has no launch intent.
+     */
+    @Nullable
+    private PendingIntent theIntentThatOpensTheApp() {
+        final Intent launch = context.getPackageManager()
+                .getLaunchIntentForPackage(context.getPackageName());
+        if (launch == null) {
+            return null;
+        }
+        launch.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        return PendingIntent.getActivity(context, REQUEST_CODE_OF_THE_ICON, launch,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
     /**

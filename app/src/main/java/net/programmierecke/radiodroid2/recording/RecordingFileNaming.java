@@ -82,6 +82,54 @@ public final class RecordingFileNaming {
     }
 
     /**
+     * Builds the name of a recording file of a programme that the user named.
+     *
+     * <p>The name of the programme comes first, so that the file of a show
+     * can be found again by the name of the show. The artist and the track
+     * are added when the station reported them.</p>
+     *
+     * @param programName  the name of the programme that the user gave.
+     * @param artist       the artist of the track, or {@code null}.
+     * @param track        the title of the track, or {@code null}.
+     * @param timestamp    the time of the recording.
+     * @return the name of the file, without a file extension.
+     */
+    @NonNull
+    public static String buildNameOfAProgram(@Nullable String programName, @Nullable String artist,
+                                             @Nullable String track, long timestamp) {
+        final String programPart = clean(programName);
+        final String artistPart = clean(artist);
+        final String trackPart = clean(track);
+
+        StringBuilder builder = new StringBuilder();
+        if (!programPart.isEmpty()) {
+            builder.append(programPart);
+        }
+        if (!artistPart.isEmpty()) {
+            appendPart(builder, artistPart);
+        }
+        if (!trackPart.isEmpty()) {
+            appendPart(builder, trackPart);
+        }
+        if (builder.length() == 0) {
+            builder.append("RadioDroid");
+        }
+
+        String stamp = new SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.US).format(new Date(timestamp));
+        return trimToLimit(builder + " (" + stamp + ")");
+    }
+
+    /**
+     * Adds a part to a name, with the sign that separates the parts.
+     */
+    private static void appendPart(@NonNull StringBuilder builder, @NonNull String part) {
+        if (builder.length() > 0) {
+            builder.append(" - ");
+        }
+        builder.append(part);
+    }
+
+    /**
      * Removes the characters that a file name must not carry.
      */
     @NonNull

@@ -26,7 +26,10 @@ public enum ScheduleResult {
     INCOMPLETE(4),
 
     /** The recording could not be begun at all. */
-    FAILED(5);
+    FAILED(5),
+
+    /** The user stopped the recording with the button of the notification. */
+    CANCELLED(6);
 
     private final int code;
 

@@ -150,6 +150,26 @@ public class RadioDroidApp extends Application {
 
         trackMetadataSearcher = new TrackMetadataSearcher(httpClient);
 
+        // A recording that was interrupted by the system leaves the flag of
+        // its schedule behind, and every schedule of the user would then be
+        // put back every five minutes and never record again. The flag is
+        // cleared here: a recording that runs keeps the process of the app
+        // alive, so at the moment the app starts no recording of a schedule
+        // can run.
+        scheduledRecordingRepository.getExecutor().execute(() -> {
+            try {
+                final int cleared = scheduledRecordingRepository
+                        .clearTheFlagsOfTheRecordingsThatDoNotRun();
+                if (cleared > 0) {
+                    AppLog.i("RadioDroidApp", "The flags of " + cleared
+                            + " schedules of the recording were left behind and are cleared.");
+                }
+            } catch (Exception failure) {
+                AppLog.w("RadioDroidApp", "The flags of the schedules of the recording "
+                        + "could not be cleared: " + failure.getMessage());
+            }
+        });
+
         recordingsManager.updateRecordingsList();
     }
 

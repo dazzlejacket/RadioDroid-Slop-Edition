@@ -19,7 +19,7 @@
     <string name="schedule_next">Next: %s</string>
     <string name="schedule_never">Next: not planned</string>
     <string name="schedule_daily_at">Every day at %s</string>
-    <string name="schedule_weekly_at">Every %s at %s</string>
+    <string name="schedule_weekly_at">Every %1$s at %2$s</string>
     <string name="schedule_once_at">On %s at %s</string>
     <plurals name="schedule_length">
         <item quantity="one">%d minute</item>
@@ -31,7 +31,10 @@
     <string name="schedule_result_deferred">The last recording was put back: another recording was running.</string>
     <string name="schedule_result_incomplete">The last recording has a gap: the stream broke.</string>
     <string name="schedule_result_failed">The last recording failed.</string>
+    <string name="schedule_result_cancelled">The last recording was stopped by hand.</string>
     <string name="schedule_result_none">The recording has not begun yet.</string>
+    <string name="schedule_recording_now">The recording runs at the moment.</string>
+    <string name="schedule_last_file">The file: %s</string>
     <string name="schedule_no_station">There is no station in the list of the favourites. Add one, and then schedule a recording of it.</string>
     <string name="schedule_saved">The recording is scheduled.</string>
     <string name="schedule_deleted">The recording is not scheduled any more.</string>

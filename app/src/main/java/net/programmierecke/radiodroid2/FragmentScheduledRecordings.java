@@ -535,11 +535,27 @@ public class FragmentScheduledRecordings extends Fragment {
             station.setText(named ? schedule.title : schedule.stationName);
             when.setText(named ? schedule.stationName + " · " + describe(schedule)
                     : describe(schedule));
-            state.setText(describeTheResult(schedule));
-            if (!schedule.enabled) {
-                state.setText(getString(R.string.schedule_inactive));
+
+            // A recording that runs at the moment is the first thing that
+            // the user wants to see, so it stands where the result of the
+            // last recording stands.
+            if (schedule.inProgress) {
+                state.setText(R.string.schedule_recording_now);
+            } else {
+                state.setText(describeTheResult(schedule));
+                if (!schedule.enabled) {
+                    state.setText(getString(R.string.schedule_inactive));
+                }
             }
+
             next.setText(describeTheNextFiring(schedule));
+
+            // The file of the last recording, so that the user can find the
+            // show of a schedule again.
+            if (schedule.lastRecordingName != null && !schedule.lastRecordingName.isEmpty()) {
+                next.setText(next.getText() + "\n"
+                        + getString(R.string.schedule_last_file, schedule.lastRecordingName));
+            }
         }
     }
 
@@ -597,6 +613,8 @@ public class FragmentScheduledRecordings extends Fragment {
                 return getString(R.string.schedule_result_incomplete);
             case FAILED:
                 return getString(R.string.schedule_result_failed);
+            case CANCELLED:
+                return getString(R.string.schedule_result_cancelled);
             case NONE:
             default:
                 return getString(R.string.schedule_result_none);

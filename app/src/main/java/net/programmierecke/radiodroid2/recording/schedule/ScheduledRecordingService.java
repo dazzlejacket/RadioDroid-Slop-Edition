@@ -20,6 +20,7 @@ import net.programmierecke.radiodroid2.R;
 import net.programmierecke.radiodroid2.RadioDroidApp;
 import net.programmierecke.radiodroid2.logging.AppLog;
 import net.programmierecke.radiodroid2.recording.Recordable;
+import net.programmierecke.radiodroid2.recording.RunningRecordingInfo;
 import net.programmierecke.radiodroid2.recording.capture.SilentStreamCapture;
 
 import java.util.Map;
@@ -83,9 +84,10 @@ public class ScheduledRecordingService extends Service {
     private int scheduleUid = -1;
     private volatile boolean stopping;
     private volatile boolean failed;
+    private volatile boolean cancelledByUser;
+    private volatile long endsAt;
     private String stationName = "";
     private String programName = "";
-    private long endsAt;
 
     /**
      * Starts a recording of a schedule.
@@ -128,10 +130,67 @@ public class ScheduledRecordingService extends Service {
         intent.putExtra(EXTRA_DURATION_MILLIS, durationMillis);
         intent.putExtra(EXTRA_TITLE, title);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            context.startForegroundService(intent);
+            try {
+                context.startForegroundService(intent);
+            } catch (Exception failure) {
+                // Android 12 and later do not let the app start a service in
+                // the background, and the alarm of the schedule is not always
+                // one of the cases that are allowed. The recording would be
+                // lost without a word, so the schedule is told that it
+                // failed and the user sees it.
+                AppLog.e(TAG, "The recording of the schedule " + scheduleUid
+                        + " could not be started: " + failure.getMessage());
+                markTheScheduleAsFailed(context, scheduleUid, stationName, title);
+            }
         } else {
             context.startService(intent);
         }
+    }
+
+    /**
+     * Tells the schedule that its recording could not be started at all.
+     *
+     * <p>The work runs on the thread of the database, so that the screen of
+     * the schedules does not wait for it.</p>
+     */
+    private static void markTheScheduleAsFailed(@NonNull Context context, int scheduleUid,
+                                                @NonNull String stationName, @NonNull String title) {
+        if (scheduleUid < 0) {
+            return;
+        }
+        final RadioDroidApp app = (RadioDroidApp) context.getApplicationContext();
+        app.getScheduledRecordingRepository().getExecutor().execute(() -> {
+            final ScheduledRecording schedule =
+                    app.getScheduledRecordingRepository().getById(scheduleUid);
+            if (schedule == null) {
+                return;
+            }
+            schedule.inProgress = false;
+            schedule.setLastResult(ScheduleResult.FAILED);
+            schedule.lastStartedAt = System.currentTimeMillis();
+            app.getScheduledRecordingRepository().update(schedule);
+            app.getScheduledRecordingRepository().addRun(aRun(schedule, ScheduleResult.FAILED,
+                    System.currentTimeMillis(), ""));
+        });
+    }
+
+    /**
+     * A row of the history of the schedules.
+     */
+    @NonNull
+    private static ScheduledRecordingRun aRun(@NonNull ScheduledRecording schedule,
+                                              @NonNull ScheduleResult result,
+                                              long endedAt, @NonNull String recordingName) {
+        final ScheduledRecordingRun run = new ScheduledRecordingRun();
+        run.scheduleUid = schedule.uid;
+        run.stationName = schedule.stationName;
+        run.title = schedule.title;
+        run.setKind(schedule.getKind());
+        run.setResult(result);
+        run.startedAt = schedule.lastStartedAt;
+        run.endedAt = endedAt;
+        run.recordingName = recordingName;
+        return run;
     }
 
     /** Stops the recording that runs. */
@@ -152,6 +211,7 @@ public class ScheduledRecordingService extends Service {
         createNotificationChannel();
 
         if (intent != null && ACTION_STOP.equals(intent.getAction())) {
+            cancelledByUser = true;
             stopTheRecording();
             return START_NOT_STICKY;
         }
@@ -175,23 +235,63 @@ public class ScheduledRecordingService extends Service {
         this.programName = (title == null) ? "" : title;
         this.endsAt = System.currentTimeMillis() + Math.max(0L, duration);
 
+        // The notification is shown at once. After startForegroundService the
+        // system gives the app only a few seconds to call startForeground, and
+        // the recording has to be prepared on another thread.
         startForeground(NOTIFICATION_ID, buildNotification());
         handler.postDelayed(this::refreshTheNotification, 15000L);
         beginRecording(uid, stationName, streamUrl, duration);
-        return START_STICKY;
+
+        // The intent is given back when the system starts the service again.
+        // The service then takes the recording up where it stopped, instead
+        // of beginning it a second time.
+        return START_REDELIVER_INTENT;
     }
 
     /**
      * Begins the recording of a station.
+     *
+     * <p>When the system killed the service and starts it again, the
+     * recording is taken up where it stopped: the flag of the schedule says
+     * that a recording runs, and the moment at which it began says how much
+     * of it is left. Without that, the recording would run for the whole
+     * time a second time.</p>
      */
     private void beginRecording(int uid, @NonNull String stationName,
                                 @NonNull String streamUrl, long durationMillis) {
         final RadioDroidApp app = (RadioDroidApp) getApplication();
         final Executor executor = app.getScheduledRecordingRepository().getExecutor();
         executor.execute(() -> {
+            final ScheduledRecordingRepository repository = app.getScheduledRecordingRepository();
+            final ScheduledRecording schedule = (uid >= 0) ? repository.getById(uid) : null;
+
+            final boolean resuming = (schedule != null) && schedule.inProgress;
+            final long now = System.currentTimeMillis();
+            final long anchor = resuming ? schedule.lastStartedAt : now;
+            final long remaining = RecordingRunTiming.remainingMillis(anchor, durationMillis, now);
+
+            if (remaining <= 0L) {
+                // The recording was over while the service was away.
+                AppLog.w(TAG, "The recording of the schedule " + uid
+                        + " was over before the service came back.");
+                handler.post(() -> stopTheRecording());
+                return;
+            }
+
+            this.endsAt = RecordingRunTiming.endsAtMillis(anchor, durationMillis);
+            markTheRecordingBegins(uid, anchor, resuming);
+
+            synchronized (ScheduledRecordingService.this) {
+                if (stopping) {
+                    // The recording was stopped while it was being prepared.
+                    return;
+                }
+            }
+
             final SilentStreamCapture newCapture = new SilentStreamCapture(streamUrl,
                     stationName, app.getHttpClient());
             newCapture.setAppContext(ScheduledRecordingService.this);
+            newCapture.setProgramName(programName);
             newCapture.setListener(new SilentStreamCapture.Listener() {
                 @Override
                 public void onCaptureState(@NonNull SilentStreamCapture.State state) {
@@ -223,15 +323,21 @@ public class ScheduledRecordingService extends Service {
             });
 
             synchronized (ScheduledRecordingService.this) {
+                if (stopping) {
+                    // The recording was stopped while it was being prepared.
+                    // The capture that was made in the meantime is thrown
+                    // away, so that it does not go on in the background.
+                    newCapture.stop();
+                    return;
+                }
                 scheduleUid = uid;
                 capture = newCapture;
             }
-            markTheSchedule(uid, true, ScheduleResult.NONE);
 
             final Recordable recordable = newCapture;
             app.getRecordingsManager().record(ScheduledRecordingService.this, recordable);
 
-            handler.postDelayed(() -> stopTheRecording(), Math.max(1000L, durationMillis));
+            handler.postDelayed(() -> stopTheRecording(), remaining);
         });
     }
 
@@ -251,27 +357,52 @@ public class ScheduledRecordingService extends Service {
         final int uid = scheduleUid;
         if (current != null) {
             final RadioDroidApp app = (RadioDroidApp) getApplication();
+            // The name of the file is asked for before the recording is
+            // stopped, because the manager forgets it at that moment.
+            final String recordingName = theNameOfTheFileOfTheRecording(app, current);
             app.getRecordingsManager().stopRecording(current);
             current.stop();
             final ScheduleResult result;
-            if (failed) {
+            if (cancelledByUser) {
+                result = ScheduleResult.CANCELLED;
+            } else if (failed) {
                 result = ScheduleResult.FAILED;
             } else if (current.getGapCount() > 0) {
                 result = ScheduleResult.INCOMPLETE;
             } else {
                 result = ScheduleResult.RECORDED;
             }
-            markTheSchedule(uid, false, result);
+            markTheRecordingEnded(uid, result, recordingName);
         }
         stopForeground(true);
         stopSelf();
     }
 
     /**
-     * Writes the flag of the schedule that says that a recording runs, and
-     * what the recording was.
+     * The name of the file that the recording is written into.
+     *
+     * @return the name of the file, or an empty string when the recording
+     *         did not make a file.
      */
-    private void markTheSchedule(int uid, boolean running, @NonNull ScheduleResult result) {
+    @NonNull
+    private static String theNameOfTheFileOfTheRecording(@NonNull RadioDroidApp app,
+                                                         @NonNull SilentStreamCapture recordable) {
+        try {
+            final RunningRecordingInfo info = app.getRecordingsManager().getRecordingInfo(recordable);
+            if (info != null && info.getFileName() != null) {
+                return info.getFileName();
+            }
+        } catch (Exception failure) {
+            AppLog.w(TAG, "The name of the file of the recording is not known: "
+                    + failure.getMessage());
+        }
+        return "";
+    }
+
+    /**
+     * Writes the flag of the schedule that says that a recording runs.
+     */
+    private void markTheRecordingBegins(int uid, long startedAt, boolean resuming) {
         if (uid < 0) {
             return;
         }
@@ -282,14 +413,39 @@ public class ScheduledRecordingService extends Service {
             if (schedule == null) {
                 return;
             }
-            schedule.inProgress = running;
-            if (running) {
-                schedule.lastStartedAt = System.currentTimeMillis();
-                schedule.setLastResult(ScheduleResult.NONE);
-            } else {
-                schedule.setLastResult(result);
+            schedule.inProgress = true;
+            if (!resuming) {
+                // A recording that is taken up again keeps the moment at
+                // which it began the first time.
+                schedule.lastStartedAt = startedAt;
             }
+            schedule.setLastResult(ScheduleResult.NONE);
             app.getScheduledRecordingRepository().update(schedule);
+        });
+    }
+
+    /**
+     * Writes what came of the recording into the schedule and into the
+     * history of the schedules.
+     */
+    private void markTheRecordingEnded(int uid, @NonNull ScheduleResult result,
+                                       @NonNull String recordingName) {
+        if (uid < 0) {
+            return;
+        }
+        final RadioDroidApp app = (RadioDroidApp) getApplication();
+        app.getScheduledRecordingRepository().getExecutor().execute(() -> {
+            final ScheduledRecording schedule =
+                    app.getScheduledRecordingRepository().getById(uid);
+            if (schedule == null) {
+                return;
+            }
+            schedule.inProgress = false;
+            schedule.setLastResult(result);
+            schedule.lastRecordingName = recordingName;
+            app.getScheduledRecordingRepository().update(schedule);
+            app.getScheduledRecordingRepository().addRun(aRun(schedule, result,
+                    System.currentTimeMillis(), recordingName));
         });
     }
 
