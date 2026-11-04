@@ -244,6 +244,124 @@ public class MigrationTest {
         database.close();
     }
 
+    /**
+     * The upgrade from version 5 to version 6 adds the history of the
+     * schedules and keeps the schedules that are already there.
+     */
+    @Test
+    public void migrateFrom5To6AddsTheHistoryOfTheSchedules() throws IOException {
+        SupportSQLiteDatabase database = helper.createDatabase(TEST_DATABASE, 5);
+        database.execSQL("INSERT INTO scheduled_recordings "
+                + "(stationUuid, stationName, streamUrl, title, kind, startMinuteOfDay, durationMinutes, "
+                + "daysOfWeek, oneTimeAt, enabled, paddingBeforeSeconds, paddingAfterSeconds, createdAt, "
+                + "lastResult, lastStartedAt, lastRecordingName, inProgress) VALUES "
+                + "('uuid-1', 'Radio', 'http://example.org/s', 'Show', 1, 480, 60, 127, 0, 1, 0, 0, 0, 0, 0, '', 0)");
+        database.close();
+
+        database = helper.runMigrationsAndValidate(TEST_DATABASE, 6, true,
+                Migrations.MIGRATION_5_6);
+
+        // The schedules of the user are still there.
+        assertEquals(1, countRows(database, "scheduled_recordings"));
+        // The new table exists and is empty.
+        assertEquals(0, countRows(database, "scheduled_recording_runs"));
+
+        // A firing of a schedule can be written into the new table and read
+        // again.
+        database.execSQL("INSERT INTO scheduled_recording_runs "
+                + "(scheduleUid, stationName, title, kind, result, startedAt, endedAt, recordingName) "
+                + "VALUES (1, 'Radio', 'Show', 1, 1, 1000, 2000, 'file.mp3')");
+        assertEquals(1, countRows(database, "scheduled_recording_runs"));
+
+        database.close();
+    }
+
+    /**
+     * The whole chain of the migrations, from the version 1 to the newest
+     * version, keeps the data of the user.
+     *
+     * <p>The chain is the way that a phone that has the version 1 reaches
+     * the newest version. A step that throws the rows of the user away is
+     * the accident that this test is for.</p>
+     */
+    @Test
+    public void theWholeChainKeepsTheHistoryAndTheStations() throws IOException {
+        Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        context.deleteDatabase(TEST_DATABASE);
+
+        SQLiteDatabase legacy = SQLiteDatabase.openOrCreateDatabase(
+                context.getDatabasePath(TEST_DATABASE), null);
+        legacy.execSQL(CREATE_TRACK_HISTORY_V1);
+        legacy.execSQL("INSERT INTO track_history "
+                + "(station_uuid, station_icon_url, track, artist, title, art_url, start_time, end_time) "
+                + "VALUES ('uuid-1', '', 'Money', 'Pink Floyd', 'Money', '', 0, 413000), "
+                + "('uuid-2', '', 'Radio', 'Radiohead', 'Weird Fishes', '', 414000, 700000)");
+        legacy.setVersion(1);
+        legacy.close();
+
+        SupportSQLiteDatabase database = helper.runMigrationsAndValidate(TEST_DATABASE, 6, true,
+                Migrations.MIGRATION_1_2, Migrations.MIGRATION_2_3, Migrations.MIGRATION_3_4,
+                Migrations.MIGRATION_4_5, Migrations.MIGRATION_5_6);
+
+        // Both rows of the history of the user are still there.
+        assertEquals(2, countRows(database, "track_history"));
+        // The tables of the new versions are there.
+        assertEquals(0, countRows(database, "stations"));
+        assertEquals(0, countRows(database, "station_folders"));
+        assertEquals(0, countRows(database, "scheduled_recordings"));
+        assertEquals(0, countRows(database, "scheduled_recording_runs"));
+
+        database.close();
+    }
+
+    /**
+     * The database that was upgraded can be opened again, and room opens it
+     * without a word.
+     *
+     * <p>Room checks the identity of the schema of the file when it opens
+     * it. A migration that leaves a schema behind that room does not expect
+     * is found out at this moment - and on a phone of the user it would mean
+     * that the app does not start at all.</p>
+     */
+    @Test
+    public void theUpgradedDatabaseCanBeOpenedAgainByRoom() throws IOException {
+        Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        context.deleteDatabase(TEST_DATABASE);
+
+        SupportSQLiteDatabase database = helper.createDatabase(TEST_DATABASE, 4);
+        database.execSQL("INSERT INTO track_history "
+                + "(station_uuid, station_icon_url, track, artist, title, art_url, start_time, end_time) "
+                + "VALUES ('uuid-1', '', 'Money', 'Pink Floyd', 'Money', '', 0, 413000)");
+        database.close();
+
+        database = helper.runMigrationsAndValidate(TEST_DATABASE, 6, true,
+                Migrations.MIGRATION_4_5, Migrations.MIGRATION_5_6);
+        database.close();
+
+        // The file is opened again, and this time with room itself.
+        RadioDroidDatabase reopened = RadioDroidDatabase
+                .builder(context, TEST_DATABASE)
+                .build();
+        try {
+            assertNotNull(reopened.scheduledRecordingDao().getAll());
+            assertNotNull(reopened.scheduledRecordingRunDao().getAll());
+            // The row of the history of the user is still there.
+            assertEquals(1, countRowsOfRoom(reopened, "track_history"));
+        } finally {
+            reopened.close();
+        }
+    }
+
+    private int countRowsOfRoom(RadioDroidDatabase database, String table) {
+        android.database.Cursor cursor = database.query("SELECT COUNT(*) FROM " + table);
+        try {
+            assertTrue(cursor.moveToFirst());
+            return cursor.getInt(0);
+        } finally {
+            cursor.close();
+        }
+    }
+
     private int countRows(SupportSQLiteDatabase database, String table) {
         android.database.Cursor cursor = database.query("SELECT COUNT(*) FROM " + table);
         try {
@@ -272,7 +390,7 @@ public class MigrationTest {
                 "android_metadata", "sqlite_sequence", "room_master_table", "track_history",
                 "stations", "station_folders", "station_fts", "station_fts_content",
                 "station_fts_segments", "station_fts_segdir", "station_fts_docsize", "station_fts_stat",
-                "scheduled_recordings"));
+                "scheduled_recordings", "scheduled_recording_runs"));
         try (android.database.Cursor tables = database.query("SELECT name FROM sqlite_master WHERE type='table'")) {
             while (tables.moveToNext()) {
                 assertTrue("Unexpected table: " + tables.getString(0), allowed.contains(tables.getString(0)));

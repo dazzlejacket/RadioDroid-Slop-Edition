@@ -54,6 +54,27 @@ public final class Migrations {
                     + "`sortOrder` INTEGER NOT NULL)";
 
     /**
+     * The statements that turn the schema of the version 1 into the schema
+     * of the version 2.
+     *
+     * <p>They live here, so that the migration of the room and the test that
+     * runs the whole chain against a real SQLite use the same statements.</p>
+     */
+    public static final String[] MIGRATION_1_2_STATEMENTS = {
+            CREATE_STATIONS_TABLE,
+            "CREATE UNIQUE INDEX IF NOT EXISTS `index_stations_stationUuid` ON `stations` (`stationUuid`)",
+            "CREATE INDEX IF NOT EXISTS `index_stations_name` ON `stations` (`name`)",
+            "CREATE INDEX IF NOT EXISTS `index_stations_country` ON `stations` (`country`)",
+            "CREATE INDEX IF NOT EXISTS `index_stations_tags` ON `stations` (`tags`)",
+            "CREATE INDEX IF NOT EXISTS `index_stations_favourite` ON `stations` (`favourite`)",
+            "CREATE INDEX IF NOT EXISTS `index_stations_folderId` ON `stations` (`folderId`)",
+            // The full text index is a virtual table. It must not get a
+            // CREATE INDEX of its own - SQLite rejects that with "virtual
+            // tables may not be indexed" and the start of the app fails.
+            StationFts.CREATE
+    };
+
+    /**
      * Adds the local station database to the schema of version 1.
      *
      * <p>The track history of version 1 is not touched at all - only new
@@ -62,26 +83,16 @@ public final class Migrations {
     public static final Migration MIGRATION_1_2 = new Migration(1, 2) {
         @Override
         public void migrate(@NonNull SupportSQLiteDatabase database) {
-            database.execSQL(CREATE_STATIONS_TABLE);
-
-            database.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_stations_stationUuid` ON `stations` (`stationUuid`)");
-            database.execSQL("CREATE INDEX IF NOT EXISTS `index_stations_name` ON `stations` (`name`)");
-            database.execSQL("CREATE INDEX IF NOT EXISTS `index_stations_country` ON `stations` (`country`)");
-            database.execSQL("CREATE INDEX IF NOT EXISTS `index_stations_tags` ON `stations` (`tags`)");
-            database.execSQL("CREATE INDEX IF NOT EXISTS `index_stations_favourite` ON `stations` (`favourite`)");
-            database.execSQL("CREATE INDEX IF NOT EXISTS `index_stations_folderId` ON `stations` (`folderId`)");
-
-            // The full text index is a virtual table. It must not get a
-            // CREATE INDEX of its own - SQLite rejects that with "virtual
-            // tables may not be indexed" and the start of the app fails.
-            database.execSQL(StationFts.CREATE);
+            for (String statement : MIGRATION_1_2_STATEMENTS) {
+                database.execSQL(statement);
+            }
         }
     };
 
     /** All migrations of the database, in the order in which they run. */
     @NonNull
     public static Migration[] all() {
-        return new Migration[]{MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5};
+        return new Migration[]{MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6};
     }
 
     /**
@@ -134,17 +145,80 @@ public final class Migrations {
                     + "`inProgress` INTEGER NOT NULL)";
 
     /**
+     * The statements that turn the schema of the version 4 into the schema
+     * of the version 5.
+     */
+    public static final String[] MIGRATION_4_5_STATEMENTS = {
+            CREATE_SCHEDULED_RECORDINGS_TABLE
+    };
+
+    /**
      * Adds the schedules of the recording.
      *
      * <p>Nothing of the user is touched: the table is new and empty. The
-     * statement is the statement of the schema that Room wrote into
+     * statement is the statement of the schema that Room writes into
      * `app/schemas/.../5.json`, word for word, so that the check of the
      * schema of the room does not find a difference.</p>
      */
     public static final Migration MIGRATION_4_5 = new Migration(4, 5) {
         @Override
         public void migrate(@NonNull SupportSQLiteDatabase database) {
-            database.execSQL(CREATE_SCHEDULED_RECORDINGS_TABLE);
+            for (String statement : MIGRATION_4_5_STATEMENTS) {
+                database.execSQL(statement);
+            }
+        }
+    };
+
+    /**
+     * The table that holds the history of the schedules.
+     *
+     * <p>The table is new in the version 6. It holds nothing of the user that
+     * was there before, so the migration only adds the table - the
+     * schedules, the stations, the folders and the history of the user are
+     * not touched at all.</p>
+     *
+     * <p>The statement is the statement of the schema that Room writes into
+     * `app/schemas/.../6.json`, word for word. Room checks the table that a
+     * migration leaves behind against the schema of the entity, and it
+     * refuses to open the database when a single column differs - not even
+     * in the "NOT NULL" of a text. The test `MigrationSchemaTest` holds the
+     * two statements together, so that a change of one of them without the
+     * other is seen at once.</p>
+     */
+    public static final String CREATE_SCHEDULED_RECORDING_RUNS_TABLE =
+            "CREATE TABLE IF NOT EXISTS `scheduled_recording_runs` ("
+                    + "`uid` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, "
+                    + "`scheduleUid` INTEGER NOT NULL, "
+                    + "`stationName` TEXT, "
+                    + "`title` TEXT, "
+                    + "`kind` INTEGER NOT NULL, "
+                    + "`result` INTEGER NOT NULL, "
+                    + "`startedAt` INTEGER NOT NULL, "
+                    + "`endedAt` INTEGER NOT NULL, "
+                    + "`recordingName` TEXT)";
+
+    /**
+     * The statements that turn the schema of the version 5 into the schema
+     * of the version 6.
+     */
+    public static final String[] MIGRATION_5_6_STATEMENTS = {
+            CREATE_SCHEDULED_RECORDING_RUNS_TABLE
+    };
+
+    /**
+     * Adds the history of the schedules.
+     *
+     * <p>Nothing of the user is touched: the table is new and empty. The
+     * statement is the statement of the schema that Room writes into
+     * `app/schemas/.../6.json`, word for word, so that the check of the
+     * schema of the room does not find a difference.</p>
+     */
+    public static final Migration MIGRATION_5_6 = new Migration(5, 6) {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase database) {
+            for (String statement : MIGRATION_5_6_STATEMENTS) {
+                database.execSQL(statement);
+            }
         }
     };
 
@@ -163,6 +237,16 @@ public final class Migrations {
     };
 
     /**
+     * The statements that turn the schema of the version 2 into the schema
+     * of the version 3.
+     */
+    public static final String[] MIGRATION_2_3_STATEMENTS = {
+            CREATE_FOLDERS_TABLE,
+            "CREATE INDEX IF NOT EXISTS `index_station_folders_parentId` ON `station_folders` (`parentId`)",
+            "CREATE INDEX IF NOT EXISTS `index_station_folders_sortOrder` ON `station_folders` (`sortOrder`)"
+    };
+
+    /**
      * Adds the folders that group the favourites.
      *
      * <p>The stations of the version 2 have no folder, so they stay at the
@@ -172,10 +256,9 @@ public final class Migrations {
     public static final Migration MIGRATION_2_3 = new Migration(2, 3) {
         @Override
         public void migrate(@NonNull SupportSQLiteDatabase database) {
-            database.execSQL(CREATE_FOLDERS_TABLE);
-
-            database.execSQL("CREATE INDEX IF NOT EXISTS `index_station_folders_parentId` ON `station_folders` (`parentId`)");
-            database.execSQL("CREATE INDEX IF NOT EXISTS `index_station_folders_sortOrder` ON `station_folders` (`sortOrder`)");
+            for (String statement : MIGRATION_2_3_STATEMENTS) {
+                database.execSQL(statement);
+            }
         }
     };
 

@@ -21,6 +21,8 @@ import net.programmierecke.radiodroid2.history.TrackHistoryDao;
 import net.programmierecke.radiodroid2.history.TrackHistoryEntry;
 import net.programmierecke.radiodroid2.recording.schedule.ScheduledRecording;
 import net.programmierecke.radiodroid2.recording.schedule.ScheduledRecordingDao;
+import net.programmierecke.radiodroid2.recording.schedule.ScheduledRecordingRun;
+import net.programmierecke.radiodroid2.recording.schedule.ScheduledRecordingRunDao;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -36,19 +38,17 @@ import static net.programmierecke.radiodroid2.history.TrackHistoryEntry.MAX_UNKN
  * <p>Version 1 held the track history, version 2 added the local station
  * database, version 3 added the folders that group the favourites and
  * version 4 added the fields of the imported stations. Version 5 added the
- * table of the scheduled recordings. The migrations
+ * table of the scheduled recordings and version 6 the table of the history
+ * of the schedules. The migrations
  * between them are written by hand and the destructive fallback is switched
  * off, so an upgrade keeps the history of the user. A schema change without
  * a migration fails loudly instead of losing data.</p>
  */
-@Database(entities = {TrackHistoryEntry.class, StationEntity.class, StationFolder.class, ScheduledRecording.class}, version = 5)
+@Database(entities = {TrackHistoryEntry.class, StationEntity.class, StationFolder.class, ScheduledRecording.class, ScheduledRecordingRun.class}, version = 6)
 @TypeConverters({Converters.class})
 public abstract class RadioDroidDatabase extends RoomDatabase {
 
     private static final String TAG = "RadioDroidDatabase";
-
-    /** The name of the database file of the app. */
-    private static final String DATABASE_NAME = "radio_droid_database";
 
     public abstract TrackHistoryDao songHistoryDao();
 
@@ -57,6 +57,8 @@ public abstract class RadioDroidDatabase extends RoomDatabase {
     public abstract StationFolderDao stationFolderDao();
 
     public abstract ScheduledRecordingDao scheduledRecordingDao();
+
+    public abstract ScheduledRecordingRunDao scheduledRecordingRunDao();
 
     private static volatile RadioDroidDatabase INSTANCE;
 
@@ -67,8 +69,9 @@ public abstract class RadioDroidDatabase extends RoomDatabase {
             synchronized (RadioDroidDatabase.class) {
                 if (INSTANCE == null) {
                     Context applicationContext = context.getApplicationContext();
-                    removeEmptyLeftoverDatabase(applicationContext);
-                    INSTANCE = builder(applicationContext, DATABASE_NAME).build();
+                    final String name = theNameOfTheDatabase(applicationContext);
+                    removeEmptyLeftoverDatabase(applicationContext, name);
+                    INSTANCE = builder(applicationContext, name).build();
                 }
             }
         }
@@ -94,6 +97,25 @@ public abstract class RadioDroidDatabase extends RoomDatabase {
     }
 
     /**
+     * The name of the database file that the app is to work in.
+     *
+     * <p>Normally it is the database of the user. When the marker file of
+     * the checks is there, the app works in the second file instead, and the
+     * checks of the workspace can never write into the data of the user.
+     * The decision itself is in {@link DatabaseSelection}, so that it can be
+     * checked in a unit test.</p>
+     */
+    @NonNull
+    private static String theNameOfTheDatabase(@NonNull Context context) {
+        final File marker = new File(context.getFilesDir(), DatabaseSelection.MARKER_FILE_OF_THE_CHECKS);
+        final boolean useTheDatabaseOfTheChecks = marker.exists();
+        if (useTheDatabaseOfTheChecks) {
+            AppLog.i(TAG, "The app works in the database of the checks, the database of the user is left alone.");
+        }
+        return DatabaseSelection.databaseName(useTheDatabaseOfTheChecks);
+    }
+
+    /**
      * Removes a database file that a start left behind.
      *
      * <p>A start that was interrupted while the database was created can leave
@@ -104,8 +126,8 @@ public abstract class RadioDroidDatabase extends RoomDatabase {
      * that nothing is lost. A database that holds the track history or the
      * stations is never touched.</p>
      */
-    private static void removeEmptyLeftoverDatabase(@NonNull Context context) {
-        File file = context.getDatabasePath(DATABASE_NAME);
+    private static void removeEmptyLeftoverDatabase(@NonNull Context context, @NonNull String name) {
+        File file = context.getDatabasePath(name);
         if (!file.exists()) {
             return;
         }
@@ -128,7 +150,7 @@ public abstract class RadioDroidDatabase extends RoomDatabase {
             return;
         }
         AppLog.w(TAG, "Removing the database file of an interrupted start, it holds no data of the user.");
-        context.deleteDatabase(DATABASE_NAME);
+        context.deleteDatabase(name);
     }
 
     /** The names of the tables of a database file. */

@@ -65,6 +65,40 @@ public class ScheduledRecordingRepository {
         database.scheduledRecordingDao().delete(recording);
     }
 
+    /**
+     * Clears the flag of the schedules that say that a recording runs.
+     *
+     * <p>See {@link ScheduledRecordingDao#clearTheFlagsOfTheRecordingsThatDoNotRun()}.
+     * The call is made when the app starts, when the phone was started and
+     * when the time of the phone changed.</p>
+     *
+     * @return the number of the flags that were cleared.
+     */
+    public int clearTheFlagsOfTheRecordingsThatDoNotRun() {
+        return database.scheduledRecordingDao().clearTheFlagsOfTheRecordingsThatDoNotRun();
+    }
+
+    /** Every firing of every schedule, the newest first. */
+    @NonNull
+    public List<ScheduledRecordingRun> getRuns() {
+        return database.scheduledRecordingRunDao().getAll();
+    }
+
+    /** The firings of one schedule, the newest first. */
+    @NonNull
+    public List<ScheduledRecordingRun> getRuns(int scheduleUid) {
+        return database.scheduledRecordingRunDao().getBySchedule(scheduleUid);
+    }
+
+    /**
+     * Writes a firing into the history of the schedules.
+     *
+     * @param run the firing.
+     */
+    public void addRun(@NonNull ScheduledRecordingRun run) {
+        database.scheduledRecordingRunDao().insert(run);
+    }
+
     /** The executor that the queries of the database run on. */
     @NonNull
     public Executor getExecutor() {
