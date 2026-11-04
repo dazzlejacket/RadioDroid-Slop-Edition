@@ -1671,3 +1671,28 @@ record.** Three things, and what this phase checked of each of them.
   uninstalled, nothing cleared) and the deliverable was put back at the end: the
   app is stopped, the tunnel is at **8099 → 8099**, **8099** is the pid **45660**,
   and the data of the user is untouched. §4.9 of the report.
+* **The clean test on the tree of the merge: the rule of the loop is what
+  bounds the storm there as well.** The two windows of the 3rd of November, 19:26
+  to 19:37 and 19:55 to 20:03, put the tree of the merge (`558fe66d`) on the
+  phone with one line changed per build (the package pulled off the phone and
+  hashed before every run) and played the station "Xtream Radio 1" against the
+  broken copy of the server for four minutes. With the **rule of the loop
+  switched off** the merged code falls into the storm as well: **674** events of
+  buffering, **1,207** underruns, **43.8 %** of the wall clock rendered, **0**
+  reconnects and **0** times the rule — against the 99 to 105 events and the
+  50 % of the merged tip itself. With the **close of the socket switched off**
+  the merged code stays the tip: **91** events, **1,007** underruns, **5**
+  reconnects that all succeeded, **27** times the rule of the loop and **50.1 %**
+  rendered — the numbers of the tip (88 to 111 events, 1,042 to 1,045
+  underruns, 48 % to 50.4 %) and of the branch of this phase without the close
+  (102 events, 1,009 underruns, 49.6 %). So the attribution is the same on the
+  merged tree: **the rule of the loop is what bounds the storm, and the close of
+  the socket is not**. The merge takes the storm away neither by itself nor by
+  replacing the rule of the loop — a note for the owner of the merge. The second
+  cell of the first window was served by a foreign server on the port 8101 and
+  is void; the cell was run again on a free port, and the tool of the cell now
+  refuses a port that is not free and proves afterwards that the broken copy of
+  the server served the session. The hand-back left the package of the session
+  of the recording on the phone byte for byte (sha256 `d3ed7574…`), the app
+  stopped, the tunnel at **8099 → 8099**, **8099** the pid **45660**, and the
+  data of the user untouched. §4.10 of the report.
