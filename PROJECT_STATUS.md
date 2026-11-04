@@ -2550,3 +2550,236 @@ record.** Three things, and what this phase checked of each of them.
   of the recording on the phone byte for byte (sha256 `d3ed7574…`), the app
   stopped, the tunnel at **8099 → 8099**, **8099** the pid **45660**, and the
   data of the user untouched. §4.10 of the report.
+
+
+---
+
+## Phase 26 — The integration of the recording phase and the reliability phase (2026-11-03 / 2026-11-04) ✅
+
+The task of this phase: integrate the two closed phases — the recording and
+the time shift (phase 24) and the reliability of the playback (phase 25) —
+validate the combined application on a real device, settle the question of
+the pre recording that phase 24 could not settle, verify the recording and
+the metadata of a stream together, and write a report of readiness for the
+release. **No feature was added: the only change of the code is the merge
+itself.**
+
+### 26.1 The merge
+
+| | |
+|---|---|
+| the branch | `integration/phase4-phase5-2026-11-03` |
+| the commit of the merge | `1e7c7a5a8e5c8a66d91ee6d6ae975f83d4eb070a` |
+| the parents | `e29f4b93` (phase 24) and `3d942d44` (phase 25) |
+| the tree | `1e0c90c666f4520f9b85beb3fc1343ea546d70e7` |
+| the tree of `app/` | `d369c768b8608bd1ea84082e49129597ef774eb9` |
+| the evidence | `validation/phase26-final-integration/` |
+
+The tree of `app/` of the merge is the tree of `app/` of the reference tree
+`558fe66d`, the tree that was measured on the phone in the windows of the
+3rd of November:
+
+```
+git rev-parse '558fe66d:app'   ->  d369c768b8608bd1ea84082e49129597ef774eb9
+git rev-parse '1e7c7a5a:app'   ->  d369c768b8608bd1ea84082e49129597ef774eb9
+```
+
+Seventeen paths differ between the tree of the merge and the reference tree:
+the tracker of this file, the evidence of phase 24 and the evidence of
+phase 25. **Not one line of the code of the app differs** — the product code
+of the merge is byte for byte the code that was measured.
+
+The only conflict of the merge was this tracker, and it was settled as the
+**union** of the two sections of the phases, so that neither phase loses a
+line of its own record. The reference tree `558fe66d` is a prototype on a
+line of its own, so the identity between it and the merge is the identity of
+the **tree**, not of the history.
+
+### 26.2 The build and the tests
+
+The build was made from the commit of the merge, so that the package carries
+the commit of the merge in it:
+
+```
+& 'radiodroid-modern\gradlew.bat' -p 'radiodroid-modern' clean \
+    ':app:testFreeDebugUnitTest' ':app:lintFreeDebug' \
+    ':app:assembleFreeDebug' ':app:assemblePlayDebug' '--console=plain'
+```
+
+**BUILD SUCCESSFUL in 59 s**, 98 tasks executed, **168 suites with 1 401
+tests, 0 failures, 0 errors, 3 skipped**, and the lint with **920 issues and
+0 errors** (919 warnings and one hint).
+
+The packages of the merge:
+
+| the flavour | the file | the size | the sha256 |
+|---|---|---|---|
+| free | `RadioDroid-free-debug-DEV-0.86.912-morckx-1e7c7a5a.apk` | 17 576 013 B | `fba881c65c2b53c4d4af352fed2b7b6b9e2ce3a3c3247bf950562bd8708bbb3a` |
+| play | `RadioDroid-play-debug-DEV-0.86.912-morckx-1e7c7a5a.apk` | 18 978 761 B | `a7f021182e898d3d457e5c051a858b3fa450fb5c21e7e71c1aa22a5619326c4d` |
+
+The `base.apk` of the package that was on the phone has the sha256 of the
+free package, and the resource `GIT_HASH` of the app says `1e7c7a5a`.
+
+### 26.3 The checks on the phone
+
+The sweep of the screens — the search, the favourites, the imported stations,
+the folders, the player, the small player, the notification, the media
+session — ended with **0 checks failed**. The other checks of the phase:
+
+| the check | the result |
+|---|---|
+| the change of the station during the playback | one reader before, one reader after, **none** after the stop — the reader of the old stream is gone before the next station is opened |
+| the focus of the audio | `FOCUS_LOSS_TRANSIENT` → *"Pause for a moment: the player stays alive"* → the reader of the ring buffer stays **1** → the playback continues at the same place → `AUDIO_BECOMING_NOISY` is received |
+| the recovery after an interruption of the connection | *"The stream failed and there is no network. Waiting for the network."* → *"The stream is opened again"* → the player plays again |
+| the metadata of an icy stream | the app takes the title and the artist apart: `title=My Name Is Prince artist=Prince` |
+| the metadata of xmplaylist | `METADATA_DISCOVERY source=third-party proof=third-party-name`, and the session then shows `title=Coming Up Roses artist=Harry Styles` |
+| a station whose stream says nothing | the session shows the name of the station and **no song** — no song of an outside service takes the place of a missing one |
+
+**A defect of the tool of the workspace was found by these checks**: the
+`logcat -c` of the phone does not clear the log, so the tool read the lines
+of the station before it as the lines of the station after it. The app was
+right and the tool was wrong. The tool now tells the lines of a station
+apart by their time.
+
+### 26.4 The question of the pre recording, settled
+
+Phase 24 measured about six seconds of extra material with a setting of ten
+seconds, and its own log says why: the reading of the screen of the player
+paused the playback, and **the pause empties the ring buffer**. The copy is
+bounded by the bytes that the ring buffer still holds.
+
+The procedure of this phase reads **nothing** of the screen between the
+moment the ring buffer is full and the moment the recording stops: the size
+of the file is read by the phone itself, in a loop that runs on the phone.
+The copy is written into the file in one piece, so the size of the file
+**jumps** by the whole of it, and the jump is the copy in bytes. The audio
+of a mpeg layer 3 file at 128 kbit/s runs at 15 966 bytes per second
+(417 bytes and 26.1224 ms a frame), and the measurement is exact:
+
+| the setting | the copy | the audio of the copy | the file | the whole frames | the decoder |
+|---|---|---|---|---|---|
+| 0 s | 0 bytes | 0 ms | 1 949 058 B, 122 096 ms | yes | no error |
+| 10 s | 175 912 B | **11 019 ms** | 657 192 B, 41 168 ms | yes | no error |
+| 20 s | 320 673 B | **20 088 ms** | 827 745 B, 51 853 ms | yes | no error |
+
+**The answer: the setting of ten seconds does what it says, and it puts
+between ten and eleven seconds in front of the recording.** The copy begins
+at the beginning of an audio segment of the stream, so that the metadata of
+the stream can still be found while the bytes are read
+(`RingBufferDataSource.copyRecentAudioBytes`), and the segment of the stream
+of the workspace is 16 000 bytes long. The six seconds of the old measurement
+were the ring buffer that the reading of the screen had emptied.
+
+### 26.5 The recording and the metadata of a stream together
+
+A copy of the stream server of the workspace was added
+(`scripts/stream-server-changing-metadata.py`, port 8105, its own tunnel)
+that sends the same audio in the same pace, but with the name of the song
+changed **every second**. The station was added through the screen of the
+app itself. A recording of 100 seconds against that station:
+
+* the file holds **whole frames from the first byte to the last**, and the
+  bytes of the file are the audio of the stream byte for byte — the metadata
+  of the stream is in no place of the file,
+* the log holds **108 lines** of the media session and **108 different songs**
+  during the recording, and every line carries a title and an artist of its
+  own (`title='Track 006' artist='Artist 006'`),
+* the row of the media store says `album=Recordings` — the folder — and
+  `artist=<unknown>`: **the name of the station is in no field of the
+  recording**,
+* the name of the file carries the artist and the title of the song:
+  `Artist 006 - Track 006 (2026-11-04_00-08-07).mp3`,
+* the file holds 1 138 ms more than the wall clock of the recording: the
+  player had already received that audio when the recording began,
+* the first line of the session comes 450 ms after the beginning of the
+  recording, and 102 of the lines lie inside the time of the recording.
+
+The first run of this check found a defect in the **mock of the workspace**:
+the mock sent the same block of 16 000 bytes again and again, so that the
+block ended in the middle of a frame, and the recording wrote exactly what
+the stream sent. The mock was corrected, and the second run holds whole
+frames. **A mock of the workspace has to be checked against a real stream
+before it is used to measure something.**
+
+### 26.6 The data of the user
+
+The data of the user was read before and after the phase:
+
+| | the fingerprint of the beginning | the fingerprint of the end |
+|---|---|---|
+| the stations | 2 309 | **2 309** |
+| the favourites | 34 | **34** |
+| the imported | 2 286 | **2 286** |
+| the digest of the stations | `bc049ddea7c0c66f` | **`bc049ddea7c0c66f`** |
+| the folders | 0 | **0** |
+| the digest of the folders | `e3b0c44298fc1c14` | **`e3b0c44298fc1c14`** |
+| the rows of the history | 341 | 118 |
+
+**The stations, the favourites, the imported stations and the folders of the
+user are exactly as they were.** The file of the preferences is **not** byte
+for byte the file of the beginning, and the reason is the app itself: it
+writes the default values of its settings into the file when the screen of
+the settings is opened, and the checks of the phase opened it. The file
+holds 35 keys more. **No key of the user was lost**, the two lists of the
+user are the same (40 favourites, 14 stations played last), and the one key
+that this phase wrote by hand — the setting of the pre recording — was taken
+out again.
+
+**The rows of the history are not the same, and this is a loss.** The table
+of the history holds at most 1 000 rows (`TrackHistoryEntry.
+MAX_HISTORY_ITEMS_IN_TABLE`) and the app prunes the oldest rows when there
+are more. The app writes a row for every song that plays, and the station
+of the test of this phase changes its song **every second** — so the checks
+wrote 997 rows for that one station and **the app pushed 226 rows of the
+user out of the table**. The copy of the database in the cache of the app
+(the backup of the tables of the user of the 31st of October) still held 115
+rows; they were put back (`scripts/repair-history-from-backup.py`) and the
+rows of the test station were taken out. **The 226 rows that are between the
+backup and the beginning of the phase are gone, and there is no copy of them
+in the workspace.** The lesson: a station of a test whose song changes every
+second fills the history of the user, and the limit of that table is a thing
+that a check of the metadata has to know about.
+
+### 26.7 What is left
+
+1. **The storm on the broken transport stream is smaller, but it is there.**
+   The merge takes the storm of the broken copy of "Xtream Radio 1" down by
+   a factor of six to eight (654 to 677 events against 99, 102 and 105), but
+   964 to 1 145 underruns remain. The broken copy corrupts the bytes on the
+   wire; the merge cannot repair them.
+2. **The pre recording is the setting plus up to one metadata interval.**
+3. **A recording is not the wall clock** — it holds the audio that the player
+   had already received, and a recording that is stopped can end in the
+   middle of a frame.
+4. **The screen of the player cannot be read while the playback runs** — a
+   station that changes its song every second writes the screen every second,
+   and a screen that is written never comes to rest.
+5. **The rows of the history of the user**: 226 rows were pushed out of the
+   table by the app itself, 115 of them were put back from the backup of the
+   31st of October, and 226 are lost (§26.6).
+6. Only the **free flavour** was measured on the phone; the play flavour was
+   built and hashed, but not installed.
+
+### 26.8 The next milestone
+
+**Scheduled recording on the phone alone**: a recording that runs at a time
+that the user names, with the audio saved on the phone, the metadata of the
+song synchronized with it, the playback of the recording without a network,
+and a list of the tracks of a recording that can be walked through. No
+recording on a server, no cloud, no recording on a desktop and no
+synchronization between devices.
+
+This phase prepares it and does not begin it. The three things that the
+milestone needs and that this phase has measured:
+
+1. the recording writes the audio of the stream without the metadata of the
+   stream in its body, and the file is whole,
+2. the metadata of the stream arrives with the time of the system, and the
+   recording carries the time of its start, so that the song that plays at
+   a place of the recording can be found afterwards,
+3. the name of the file of a recording carries the artist and the title of
+   the song, and the name of the station is in no field of it.
+
+What the milestone has to build: a recording that runs for hours needs a
+list of the songs of the recording with the time of each of them, and the
+metadata of a stream is only as good as the stream that sends it.

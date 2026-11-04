@@ -1,0 +1,33 @@
+{
+  "station": "Phase 26 Icy",
+  "plays": true,
+  "position_before": null,
+  "stream_opened": 1,
+  "readers_before": 1,
+  "paused_for_the_focus": true,
+  "focus_lines": [
+    "11-03 23:22:39.178 D/PLAY    (16145): acquiring audio focus.",
+    "xoPlayerWrapper(16145): The stream is opened. url=http://127.0.0.1:8105/stream/icy hls=false newPlayer=true rewindBuffer=true retryTimeout=10s retryDelay=1000ms",
+    "11-03 23:23:05.112 I/PLAY    (16145): The audio focus changed. Change: -2, action: PAUSE_TRANSIENT, isPlaying: true",
+    "11-03 23:23:05.115 I/PLAY    (16145): The audio focus is lost for a moment, the playback is paused.",
+    "11-03 23:23:05.116 I/PLAY    (16145): The playback is paused. Reason: FOCUS_LOSS_TRANSIENT",
+    "11-03 23:23:05.123 I/RadioPlayer(16145): The playback is paused for a moment, because the audio focus was lost.",
+    "11-03 23:23:05.124 I/ExoPlayerWrapper(16145): Pause for a moment: the player stays alive, so the playback continues at the same place."
+  ],
+  "position_during_the_pause": null,
+  "readers_during_the_pause": 1,
+  "plays_again": true,
+  "position_after": null,
+  "focus_back_lines": [
+    "11-03 23:23:05.116 I/PLAY    (16145): The playback is paused. Reason: FOCUS_LOSS_TRANSIENT",
+    "11-03 23:23:05.123 I/RadioPlayer(16145): The playback is paused for a moment, because the audio focus was lost.",
+    "11-03 23:23:05.124 I/ExoPlayerWrapper(16145): Pause for a moment: the player stays alive, so the playback continues at the same place.",
+    "11-03 23:23:21.199 I/PLAY    (16145): The audio focus changed. Change: 1, action: RESUME, isPlaying: false",
+    "11-03 23:23:21.199 I/PLAY    (16145): The audio focus is gained, the playback continues.",
+    "11-03 23:23:21.200 I/PLAY    (16145): The playback continues. The reason of the pause was 'FOCUS_LOSS_TRANSIENT'.",
+    "11-03 23:23:21.200 I/PLAY    (16145): The player is still alive, so the playback continues at the same place.",
+    "11-03 23:23:21.207 I/ExoPlayerWrapper(16145): The audio focus is back, the playback continues at the same place."
+  ],
+  "readers_after": 1,
+  "the_route_message": "Broadcasting: Intent { act=android.media.AUDIO_BECOMING_NOISY flg=0x400000 }\r\n | ger$Stub.onTransact(IActivityManager.java:5812)\r\n\tat com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2934)\r\n\tat android.os.Binder.execTransactInternal(Binder.java:1532)\r\n\tat android.os.Binder.execTransact(Binder.java:1465)"
+}

@@ -1,0 +1,13 @@
+{
+  "station": "Exclusively Prince",
+  "file": "Prince - Purple Music (2026-11-03_22-35-36).mp3",
+  "bytes": 2093557,
+  "frames": 5009,
+  "millis": 130847,
+  "broken_at": 2093557,
+  "wall_millis": 121928,
+  "events": [],
+  "media_store_rows": [
+    "Row: 73 _id=1000004619, _display_name=Prince - Purple Music (2026-11-03_22-35-36).mp3, relative_path=Music/Recordings/, is_pending=0, album=Recordings, artist=<unknown>, title=Prince - Purple Music (2026-11-03_22-35-36), date_added=1793763336"
+  ]
+}

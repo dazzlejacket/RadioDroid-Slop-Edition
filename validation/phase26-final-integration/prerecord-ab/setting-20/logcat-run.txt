@@ -1,0 +1,1455 @@
+--------- beginning of main
+11-03 22:19:58.160 I/bluetooth( 2807): [storage_module.cc(137)] SaveImmediately: Finish rename old config to backup name
+11-03 22:19:58.177 I/bluetooth( 2807): [storage_module.cc(152)] SaveImmediately: Finish SaveImmediately
+11-03 22:19:58.617 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:-1
+11-03 22:19:58.632 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:19:58.648 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:19:58.681 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:19:58.705 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=0.97 dur=1026.66 max=1026.66 min=1026.66
+11-03 22:19:58.715 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:19:58.716 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=1.68 dur=1789.42 max=1025.20 min=31.18
+11-03 22:19:58.716 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:1.676677,dur:1789.25,max:1025.09,min:30.90  
+11-03 22:19:59.617 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:-1
+11-03 22:19:59.637 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:19:59.648 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:19:59.682 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:19:59.715 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:19:59.835 D/RadioPlayer(26488): buffered 3098 ms.
+--------- beginning of system
+11-03 22:20:00.005 V/KeyguardStatusViewController( 2651): onTimeChanged
+11-03 22:20:00.076 I/BufferQueueProducer( 1297): [StatusBar#92](this:0xb4000070ea179db0,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=0.05 dur=20415.11 max=20415.11 min=20415.11
+11-03 22:20:00.087 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=1.46 dur=1371.17 max=998.95 min=372.22
+11-03 22:20:00.088 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:1.458494,dur:1371.28,max:998.86,min:372.41  
+11-03 22:20:00.618 I/libPerfCtl( 1237): xgfGetFPS pid:2651 fps:-1
+11-03 22:20:00.618 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:-1
+11-03 22:20:00.708 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=1.00 dur=2003.62 max=1003.65 min=999.97
+11-03 22:20:01.618 I/libPerfCtl( 1237): xgfGetFPS pid:2651 fps:-1
+11-03 22:20:01.618 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:-1
+11-03 22:20:01.646 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:01.648 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:01.681 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:01.715 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:01.715 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=1.23 dur=1628.52 max=998.14 min=630.38
+11-03 22:20:01.716 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:1.228179,dur:1628.43,max:998.39,min:630.04  
+11-03 22:20:01.837 D/RadioPlayer(26488): buffered 2817 ms.
+11-03 22:20:01.951 W/AOSP-MdnsDiscoveryManag(25111): Error while decoding multicast packet (2635): 1 [CONTEXT service_id=168 ]
+11-03 22:20:01.953 W/AOSP-MdnsDiscoveryManag(25111): Error while decoding multicast packet (2636): 1 [CONTEXT service_id=168 ]
+11-03 22:20:02.480 D/BatteryService( 1891): uevent={POWER_SUPPLY_VOLTAGE_NOW=4438000, POWER_SUPPLY_VBUS_PRESENT=true, POWER_SUPPLY_TYPE=Battery, POWER_SUPPLY_HEALTH=Good, POWER_SUPPLY_TECHNOLOGY=Li-ion, POWER_SUPPLY_CHARGE_FULL_DESIGN=4997000, POWER_SUPPLY_CONSTANT_CHARGE_VOLTAGE=4500, SEQNUM=25099, POWER_SUPPLY_STATUS=Full, POWER_SUPPLY_CYCLE_COUNT=15, POWER_SUPPLY_CAPACITY=100, DEVPATH=/devices/platform/11b20000.i2c/i2c-5/5-0034/11b20000.i2c:mt6375@34:mtk_gauge/power_supply/battery, POWER_SUPPLY_CHARGE_RATE=Turbo, POWER_SUPPLY_CURRENT_AVG=-8200, POWER_SUPPLY_CAPACITY_LEVEL=Full, POWER_SUPPLY_CURRENT_NOW=0, POWER_SUPPLY_PRESENT=1, POWER_SUPPLY_POWER_WATT=15, POWER_SUPPLY_CHARGE_FULL=5025700, POWER_SUPPLY_TIME_TO_FULL_NOW=0, SUBSYSTEM=power_supply, POWER_SUPPLY_TEMP=310, ACTION=change, POWER_SUPPLY_AGE=100, POWER_SUPPLY_NAME=battery, POWER_SUPPLY_LPD_PRESENT=false, POWER_SUPPLY_CHARGE_COUNTER=5025700}
+11-03 22:20:02.482 D/BatteryService( 1891): uevent={POWER_SUPPLY_VOLTAGE_NOW=4438000, POWER_SUPPLY_VBUS_PRESENT=true, POWER_SUPPLY_TYPE=Battery, POWER_SUPPLY_HEALTH=Good, POWER_SUPPLY_TECHNOLOGY=Li-ion, POWER_SUPPLY_CHARGE_FULL_DESIGN=4997000, POWER_SUPPLY_CONSTANT_CHARGE_VOLTAGE=4500, SEQNUM=25099, POWER_SUPPLY_STATUS=Full, POWER_SUPPLY_CYCLE_COUNT=15, POWER_SUPPLY_CAPACITY=100, DEVPATH=/devices/platform/11b20000.i2c/i2c-5/5-0034/11b20000.i2c:mt6375@34:mtk_gauge/power_supply/battery, POWER_SUPPLY_CHARGE_RATE=Turbo, POWER_SUPPLY_CURRENT_AVG=-8200, POWER_SUPPLY_CAPACITY_LEVEL=Full, POWER_SUPPLY_CURRENT_NOW=0, POWER_SUPPLY_PRESENT=1, POWER_SUPPLY_POWER_WATT=15, POWER_SUPPLY_CHARGE_FULL=5025700, POWER_SUPPLY_TIME_TO_FULL_NOW=0, SUBSYSTEM=power_supply, POWER_SUPPLY_TEMP=310, ACTION=change, POWER_SUPPLY_AGE=100, POWER_SUPPLY_NAME=battery, POWER_SUPPLY_LPD_PRESENT=false, POWER_SUPPLY_CHARGE_COUNTER=5025700}
+11-03 22:20:02.501 D/PowerUI ( 2651): can't show warning due to - plugged: true status unknown: false
+11-03 22:20:02.502 V/UiModeManager( 1891): updateLocked: null action, mDockState=0, category=null
+11-03 22:20:02.503 D/UiModeManager( 1891): updateConfigurationLocked: mDockState=0; mCarMode=false; mNightMode=com.android.server.UiModeManagerService$1@defdbdf; mNightModeCustomType=-1; uiMode=33
+11-03 22:20:02.620 I/libPerfCtl( 1237): xgfGetFPS pid:2651 fps:-1
+11-03 22:20:02.650 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:02.681 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:02.682 I/FPSGO   ( 1387): fpsgo_boost_sched_idle_prefer:1
+11-03 22:20:02.682 I/mtkpower_client( 1387): perf_lock_acq, hdl:0, dur:0, num:2, tid:1387
+11-03 22:20:02.684 I/mtkpower_client( 1387): ret_hdl:50317
+11-03 22:20:02.684 I/FPSGO   ( 1387): perfLockAcq hdl:50317
+11-03 22:20:02.684 I/FPSGO   ( 1387): fpsgo_boost_sched_rate_ns:0
+11-03 22:20:02.684 I/mtkpower_client( 1387): perf_lock_acq, hdl:0, dur:0, num:12, tid:1387
+11-03 22:20:02.684 I/libPowerHal( 1237): [perfLockAcq] idx:0 hdl:50317 hint:-1 pid:1387 duration:0 lock_user:fpsgo => ret_hdl:50317
+11-03 22:20:02.685 I/libPowerHal( 1237): [PE] fpsgo update cmd:1404500 param:1
+11-03 22:20:02.686 I/mtkpower_client( 1387): ret_hdl:50318
+11-03 22:20:02.686 I/FPSGO   ( 1387): perfLockAcq hdl:50318
+11-03 22:20:02.686 I/libPowerHal( 1237): cmdSetting - unknown cmd:1438500, scmd:(null) ,param_1:0
+11-03 22:20:02.686 I/libPowerHal( 1237): cmdSetting - unknown cmd:1438800, scmd:(null) ,param_1:0
+11-03 22:20:02.686 I/libPowerHal( 1237): [perfLockAcq] idx:2 hdl:50318 hint:-1 pid:1387 duration:0 lock_user:fpsgo => ret_hdl:50318
+11-03 22:20:02.707 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=1.00 dur=1998.95 max=1002.46 min=996.49
+11-03 22:20:02.715 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:02.719 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=1.00 dur=1003.44 max=1003.44 min=1003.44
+11-03 22:20:02.720 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:0.996496,dur:1003.52,max:1003.52,min:1003.52  
+11-03 22:20:02.747 I/mtkpower_client( 1387): perf_lock_acq, hdl:0, dur:30000, num:2, tid:1387
+11-03 22:20:02.748 I/mtkpower_client( 1387): ret_hdl:50319
+11-03 22:20:02.749 I/libPowerHal( 1237): [perfLockAcq] idx:3 hdl:50319 hint:-1 pid:1387 duration:30000 lock_user:fpsgo => ret_hdl:50319
+11-03 22:20:02.750 I/libPowerHal( 1237): [PE] fpsgo update cmd:1408300, param:100
+11-03 22:20:02.851 D/BufferPoolAccessor2.0(26488): bufferpool2 0xb400007dcd7d03e8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 1362/1367 (recycle/alloc) - 8/2730 (fetch/transfer)
+11-03 22:20:02.854 D/BufferPoolAccessor2.0( 1584): bufferpool2 0xb40000721aa17278 : 3(13824 size) total buffers - 1(4608 size) used buffers - 1363/1366 (recycle/alloc) - 3/1365 (fetch/transfer)
+11-03 22:20:02.993 D/WidgetApplication( 4070): updateExistWidget: android.intent.action.BATTERY_CHANGED
+11-03 22:20:03.269 I/NearbyMediums(25111): No BLE Fast/GATT advertisements found in the latest cycle.
+11-03 22:20:03.270 I/NearbyMediums(25111): Current Tracked Scanning Clients are : {NearbyConnections.EnvironmentMonitor, NearbySharing, NearbyConnections.TxAdvertisement}
+11-03 22:20:03.653 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:03.670 I/mtkpower_client( 1387): perf_lock_rel, hdl:50319, tid:1387
+11-03 22:20:03.671 I/libPowerHal( 1237): [perfLockRel] hdl:50319, idx:3
+11-03 22:20:03.671 I/libPowerHal( 1237): [PD] fpsgo update cmd:1408300 param:0
+11-03 22:20:03.681 I/libPerfCtl( 1237): xgfGetFPS pid:2651 fps:-1
+11-03 22:20:03.681 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:-1
+11-03 22:20:03.682 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:03.708 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=1.00 dur=1000.52 max=1000.52 min=1000.52
+11-03 22:20:03.715 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:03.737 I/mtkpower_client( 1387): perf_lock_acq, hdl:0, dur:30000, num:2, tid:1387
+11-03 22:20:03.738 I/mtkpower_client( 1387): ret_hdl:50320
+11-03 22:20:03.739 I/libPowerHal( 1237): [perfLockAcq] idx:3 hdl:50320 hint:-1 pid:1387 duration:30000 lock_user:fpsgo => ret_hdl:50320
+11-03 22:20:03.740 I/libPowerHal( 1237): [PE] fpsgo update cmd:1408300, param:100
+11-03 22:20:03.838 D/RadioPlayer(26488): buffered 2489 ms.
+11-03 22:20:04.042 D/PipelineWatcher(26488): [0xb400007d1d8bd858] pipelineFull: too many frames in pipeline (4)
+11-03 22:20:04.127 D/PipelineWatcher(26488): [0xb400007d1d8bd858] pipelineFull: too many frames in pipeline (4)
+11-03 22:20:04.256 D/PipelineWatcher(26488): [0xb400007d1d8bd858] pipelineFull: too many frames in pipeline (4)
+11-03 22:20:04.258 D/PipelineWatcher(26488): [0xb400007d1d8bd858] pipelineFull: too many frames in pipeline (4)
+11-03 22:20:04.654 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:04.671 I/mtkpower_client( 1387): perf_lock_rel, hdl:50320, tid:1387
+11-03 22:20:04.672 I/libPowerHal( 1237): [perfLockRel] hdl:50320, idx:3
+11-03 22:20:04.672 I/libPowerHal( 1237): [PD] fpsgo update cmd:1408300 param:0
+11-03 22:20:04.681 I/libPerfCtl( 1237): xgfGetFPS pid:2651 fps:-1
+11-03 22:20:04.682 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:04.682 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:-1
+11-03 22:20:04.708 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=1.00 dur=1000.57 max=1000.57 min=1000.57
+11-03 22:20:04.715 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:04.719 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=1.00 dur=2000.44 max=1000.69 min=999.75
+11-03 22:20:04.720 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:0.999740,dur:2000.52,max:1000.95,min:999.57  
+11-03 22:20:04.737 I/mtkpower_client( 1387): perf_lock_acq, hdl:0, dur:30000, num:2, tid:1387
+11-03 22:20:04.738 I/mtkpower_client( 1387): ret_hdl:50321
+11-03 22:20:04.738 I/libPowerHal( 1237): [perfLockAcq] idx:3 hdl:50321 hint:-1 pid:1387 duration:30000 lock_user:fpsgo => ret_hdl:50321
+11-03 22:20:04.740 I/libPowerHal( 1237): [PE] fpsgo update cmd:1408300, param:100
+11-03 22:20:05.658 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:05.682 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:05.682 I/libPerfCtl( 1237): xgfGetFPS pid:2651 fps:-1
+11-03 22:20:05.682 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:-1
+11-03 22:20:05.689 I/mtkpower_client( 1387): perf_lock_rel, hdl:50321, tid:1387
+11-03 22:20:05.689 I/FPSGO   ( 1387): fpsgo_boost_sched_idle_prefer:0
+11-03 22:20:05.690 I/mtkpower_client( 1387): perf_lock_rel, hdl:50317, tid:1387
+11-03 22:20:05.690 I/libPowerHal( 1237): [perfLockRel] hdl:50321, idx:3
+11-03 22:20:05.690 I/libPowerHal( 1237): [PD] fpsgo update cmd:1408300 param:0
+11-03 22:20:05.693 I/FPSGO   ( 1387): perfLockRel hdl:50317
+11-03 22:20:05.694 I/FPSGO   ( 1387): fpsgo_boost_sched_rate_ns:-1
+11-03 22:20:05.694 I/mtkpower_client( 1387): perf_lock_rel, hdl:50318, tid:1387
+11-03 22:20:05.694 I/libPowerHal( 1237): [perfLockRel] hdl:50317, idx:0
+11-03 22:20:05.694 I/libPowerHal( 1237): [PD] fpsgo update cmd:1404500 param:0
+11-03 22:20:05.695 I/FPSGO   ( 1387): perfLockRel hdl:50318
+11-03 22:20:05.695 I/libPowerHal( 1237): [perfLockRel] hdl:50318, idx:2
+11-03 22:20:05.715 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:05.738 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=0.97 dur=1029.45 max=1029.45 min=1029.45
+11-03 22:20:05.748 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:05.749 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=0.97 dur=1029.44 max=1029.44 min=1029.44
+11-03 22:20:05.750 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:0.971500,dur:1029.34,max:1029.34,min:1029.34  
+11-03 22:20:05.839 D/RadioPlayer(26488): buffered 2156 ms.
+11-03 22:20:06.662 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:06.682 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:06.682 I/libPerfCtl( 1237): xgfGetFPS pid:2651 fps:-1
+11-03 22:20:06.682 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:-1
+11-03 22:20:06.715 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:06.738 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=1.00 dur=1000.20 max=1000.20 min=1000.20
+11-03 22:20:06.749 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=1.00 dur=1000.15 max=1000.15 min=1000.15
+11-03 22:20:06.750 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:0.999886,dur:1000.11,max:1000.11,min:1000.11  
+11-03 22:20:06.969 W/AOSP-MdnsDiscoveryManag(25111): Error while decoding multicast packet (2639): 1 [CONTEXT service_id=168 ]
+11-03 22:20:06.970 W/AOSP-MdnsDiscoveryManag(25111): Error while decoding multicast packet (2640): 1 [CONTEXT service_id=168 ]
+11-03 22:20:07.667 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:07.682 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:07.683 I/libPerfCtl( 1237): xgfGetFPS pid:2651 fps:-1
+11-03 22:20:07.683 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:-1
+11-03 22:20:07.715 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:07.841 D/RadioPlayer(26488): buffered 3104 ms.
+11-03 22:20:08.099 D/BufferPoolAccessor2.0(26488): bufferpool2 0xb400007dcd7d03e8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 1562/1567 (recycle/alloc) - 8/3130 (fetch/transfer)
+11-03 22:20:08.106 D/BufferPoolAccessor2.0( 1584): bufferpool2 0xb40000721aa17278 : 3(13824 size) total buffers - 1(4608 size) used buffers - 1563/1566 (recycle/alloc) - 3/1565 (fetch/transfer)
+11-03 22:20:08.671 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:08.682 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:08.683 I/libPerfCtl( 1237): xgfGetFPS pid:2651 fps:-1
+11-03 22:20:08.683 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:-1
+11-03 22:20:08.715 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:08.734 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=1.00 dur=1996.41 max=999.86 min=996.54
+11-03 22:20:08.745 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=1.00 dur=1996.05 max=999.85 min=996.20
+11-03 22:20:08.746 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:1.001962,dur:1996.08,max:999.60,min:996.49  
+11-03 22:20:09.676 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:09.681 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:09.684 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:-1
+11-03 22:20:09.715 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:09.738 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=1.00 dur=1003.62 max=1003.62 min=1003.62
+11-03 22:20:09.748 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=1.00 dur=1003.28 max=1003.28 min=1003.28
+11-03 22:20:09.748 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:09.749 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:0.996912,dur:1003.10,max:1003.10,min:1003.10  
+11-03 22:20:09.843 D/RadioPlayer(26488): buffered 3119 ms.
+11-03 22:20:10.190 D/BoundBrokerSvc(25111): onUnbind: Intent { act=com.google.android.gms.findmydevice.spot.service.locationreport.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+11-03 22:20:10.663 D/ccci_mdinit( 1313): (1):monitor_time_update_thread round:3288 ########
+11-03 22:20:10.682 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:10.684 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:-1
+11-03 22:20:10.715 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:11.680 W/AOSP-MdnsDiscoveryManag(25111): Error while decoding multicast packet (2645): 1 [CONTEXT service_id=168 ]
+11-03 22:20:11.681 W/AOSP-MdnsDiscoveryManag(25111): Error while decoding multicast packet (2646): 1 [CONTEXT service_id=168 ]
+11-03 22:20:11.683 W/AOSP-MdnsDiscoveryManag(25111): Error while decoding multicast packet (2648): 1 [CONTEXT service_id=168 ]
+11-03 22:20:11.684 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:-1
+11-03 22:20:11.686 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:11.715 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:11.731 I/AOSP-MdnsDiscoveryManag(25111): (REDACTED) %s
+11-03 22:20:11.732 I/AOSP-MdnsDiscoveryManag(25111): (REDACTED) %s
+11-03 22:20:11.732 I/AOSP-MdnsDiscoveryManag(25111): (REDACTED) %s
+11-03 22:20:11.733 I/AOSP-MdnsDiscoveryManag(25111): (REDACTED) %s
+11-03 22:20:11.734 I/AOSP-MdnsDiscoveryManag(25111): (REDACTED) %s
+11-03 22:20:11.734 W/AOSP-MdnsDiscoveryManag(25111): Error while decoding multicast packet (2650): 1 [CONTEXT service_id=168 ]
+11-03 22:20:11.736 W/AOSP-MdnsDiscoveryManag(25111): Error while decoding multicast packet (2651): 1 [CONTEXT service_id=168 ]
+11-03 22:20:11.748 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:11.764 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=0.99 dur=2026.15 max=1032.18 min=993.98
+11-03 22:20:11.775 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=0.99 dur=2026.94 max=1032.74 min=994.20
+11-03 22:20:11.776 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:0.986581,dur:2027.20,max:1032.75,min:994.46  
+11-03 22:20:11.786 I/AOSP-MdnsDiscoveryManag(25111): (REDACTED) %s
+11-03 22:20:11.787 I/AOSP-MdnsDiscoveryManag(25111): (REDACTED) %s
+11-03 22:20:11.787 I/AOSP-MdnsDiscoveryManag(25111): (REDACTED) %s
+11-03 22:20:11.788 I/AOSP-MdnsDiscoveryManag(25111): (REDACTED) %s
+11-03 22:20:11.788 I/AOSP-MdnsDiscoveryManag(25111): (REDACTED) %s
+11-03 22:20:11.789 I/AOSP-MdnsDiscoveryManag(25111): (REDACTED) %s
+11-03 22:20:11.789 I/AOSP-MdnsDiscoveryManag(25111): (REDACTED) %s
+11-03 22:20:11.790 I/AOSP-MdnsDiscoveryManag(25111): (REDACTED) %s
+11-03 22:20:11.791 I/AOSP-MdnsDiscoveryManag(25111): (REDACTED) %s
+11-03 22:20:11.791 I/AOSP-MdnsDiscoveryManag(25111): (REDACTED) %s
+11-03 22:20:11.792 I/AOSP-MdnsDiscoveryManag(25111): (REDACTED) %s
+11-03 22:20:11.792 I/AOSP-MdnsDiscoveryManag(25111): (REDACTED) %s
+11-03 22:20:11.844 D/RadioPlayer(26488): buffered 2842 ms.
+11-03 22:20:11.986 W/AOSP-MdnsDiscoveryManag(25111): Error while decoding multicast packet (2656): 1 [CONTEXT service_id=168 ]
+11-03 22:20:11.987 W/AOSP-MdnsDiscoveryManag(25111): Error while decoding multicast packet (2657): 1 [CONTEXT service_id=168 ]
+11-03 22:20:12.293 I/motorola.hardware.sarwifi-srv( 1228): Wifi setting SAR Scenario id=0
+11-03 22:20:12.293 I/motorola.hardware.sarwifi-srv( 1228): Wifi set SAR Scenario id=0
+11-03 22:20:12.585 D/PowerUI ( 2651): can't show warning due to - plugged: true status unknown: false
+11-03 22:20:12.587 V/UiModeManager( 1891): updateLocked: null action, mDockState=0, category=null
+11-03 22:20:12.587 D/UiModeManager( 1891): updateConfigurationLocked: mDockState=0; mCarMode=false; mNightMode=com.android.server.UiModeManagerService$1@defdbdf; mNightModeCustomType=-1; uiMode=33
+11-03 22:20:12.692 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:12.715 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:12.738 I/FPSGO   ( 1387): fpsgo_boost_sched_idle_prefer:1
+11-03 22:20:12.738 I/mtkpower_client( 1387): perf_lock_acq, hdl:0, dur:0, num:2, tid:1387
+11-03 22:20:12.739 I/mtkpower_client( 1387): ret_hdl:50322
+11-03 22:20:12.739 I/FPSGO   ( 1387): perfLockAcq hdl:50322
+11-03 22:20:12.739 I/FPSGO   ( 1387): fpsgo_boost_sched_rate_ns:0
+11-03 22:20:12.739 I/mtkpower_client( 1387): perf_lock_acq, hdl:0, dur:0, num:12, tid:1387
+11-03 22:20:12.739 I/libPowerHal( 1237): [perfLockAcq] idx:0 hdl:50322 hint:-1 pid:1387 duration:0 lock_user:fpsgo => ret_hdl:50322
+11-03 22:20:12.740 I/libPowerHal( 1237): [PE] fpsgo update cmd:1404500 param:1
+11-03 22:20:12.740 I/mtkpower_client( 1387): ret_hdl:50323
+11-03 22:20:12.741 I/FPSGO   ( 1387): perfLockAcq hdl:50323
+11-03 22:20:12.741 I/libPowerHal( 1237): cmdSetting - unknown cmd:1438500, scmd:(null) ,param_1:0
+11-03 22:20:12.741 I/libPowerHal( 1237): cmdSetting - unknown cmd:1438800, scmd:(null) ,param_1:0
+11-03 22:20:12.741 I/libPowerHal( 1237): [perfLockAcq] idx:2 hdl:50323 hint:-1 pid:1387 duration:0 lock_user:fpsgo => ret_hdl:50323
+11-03 22:20:12.748 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:12.778 I/motorola.hardware.sarwifi-srv( 1228): Wifi setting SAR Scenario id=59
+11-03 22:20:12.778 I/motorola.hardware.sarwifi-srv( 1228): Wifi set SAR Scenario id=59
+11-03 22:20:12.803 I/mtkpower_client( 1387): perf_lock_acq, hdl:0, dur:30000, num:2, tid:1387
+11-03 22:20:12.805 I/mtkpower_client( 1387): ret_hdl:50324
+11-03 22:20:12.805 I/libPowerHal( 1237): [perfLockAcq] idx:3 hdl:50324 hint:-1 pid:1387 duration:30000 lock_user:fpsgo => ret_hdl:50324
+11-03 22:20:12.806 I/libPowerHal( 1237): [PE] fpsgo update cmd:1408300, param:100
+11-03 22:20:13.085 D/WidgetApplication( 4070): updateExistWidget: android.intent.action.BATTERY_CHANGED
+11-03 22:20:13.274 I/NearbyMediums(25111): No BLE Fast/GATT advertisements found in the latest cycle.
+11-03 22:20:13.275 I/NearbyMediums(25111): Current Tracked Scanning Clients are : {NearbyConnections.EnvironmentMonitor, NearbySharing, NearbyConnections.TxAdvertisement}
+11-03 22:20:13.347 D/BufferPoolAccessor2.0(26488): bufferpool2 0xb400007dcd7d03e8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 1763/1768 (recycle/alloc) - 8/3532 (fetch/transfer)
+11-03 22:20:13.350 D/BufferPoolAccessor2.0( 1584): bufferpool2 0xb40000721aa17278 : 3(13824 size) total buffers - 1(4608 size) used buffers - 1764/1767 (recycle/alloc) - 3/1766 (fetch/transfer)
+11-03 22:20:13.695 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:13.716 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:13.724 I/mtkpower_client( 1387): perf_lock_rel, hdl:50324, tid:1387
+11-03 22:20:13.724 I/libPowerHal( 1237): [perfLockRel] hdl:50324, idx:3
+11-03 22:20:13.725 I/libPowerHal( 1237): [PD] fpsgo update cmd:1408300 param:0
+11-03 22:20:13.737 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:-1
+11-03 22:20:13.748 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:13.762 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=1.00 dur=1998.07 max=999.06 min=999.01
+11-03 22:20:13.774 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=1.00 dur=1998.93 max=1001.30 min=997.63
+11-03 22:20:13.775 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:1.000501,dur:1999.00,max:1001.56,min:997.44  
+11-03 22:20:13.791 I/mtkpower_client( 1387): perf_lock_acq, hdl:0, dur:30000, num:2, tid:1387
+11-03 22:20:13.793 I/mtkpower_client( 1387): ret_hdl:50325
+11-03 22:20:13.793 I/libPowerHal( 1237): [perfLockAcq] idx:3 hdl:50325 hint:-1 pid:1387 duration:30000 lock_user:fpsgo => ret_hdl:50325
+11-03 22:20:13.794 I/libPowerHal( 1237): [PE] fpsgo update cmd:1408300, param:100
+11-03 22:20:13.847 D/RadioPlayer(26488): buffered 2505 ms.
+11-03 22:20:13.933 W/AOSP-MdnsDiscoveryManag(25111): Error while decoding multicast packet (2658): 1 [CONTEXT service_id=168 ]
+11-03 22:20:14.699 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:14.715 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:14.726 I/mtkpower_client( 1387): perf_lock_rel, hdl:50325, tid:1387
+11-03 22:20:14.728 I/libPowerHal( 1237): [perfLockRel] hdl:50325, idx:3
+11-03 22:20:14.728 I/libPowerHal( 1237): [PD] fpsgo update cmd:1408300 param:0
+11-03 22:20:14.738 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:-1
+11-03 22:20:14.748 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:14.766 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=1.00 dur=1003.72 max=1003.72 min=1003.72
+11-03 22:20:14.776 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=1.00 dur=1002.30 max=1002.30 min=1002.30
+11-03 22:20:14.777 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:0.997763,dur:1002.24,max:1002.24,min:1002.24  
+11-03 22:20:14.793 I/mtkpower_client( 1387): perf_lock_acq, hdl:0, dur:30000, num:2, tid:1387
+11-03 22:20:14.794 I/mtkpower_client( 1387): ret_hdl:50326
+11-03 22:20:14.795 I/libPowerHal( 1237): [perfLockAcq] idx:3 hdl:50326 hint:-1 pid:1387 duration:30000 lock_user:fpsgo => ret_hdl:50326
+11-03 22:20:14.796 I/libPowerHal( 1237): [PE] fpsgo update cmd:1408300, param:100
+11-03 22:20:15.278 I/NetworkScheduler.Stats(25111): (REDACTED) Task %s/%s started execution. cause:%s exec_start_elapsed_seconds: %s
+11-03 22:20:15.279 I/NetworkScheduler.Stats(25111): (REDACTED) Task %s/%s started execution. cause:%s exec_start_elapsed_seconds: %s
+11-03 22:20:15.286 I/NetworkScheduler.Stats(25111): (REDACTED) Task %s/%s finished executing. cause:%s result: %s elapsed_millis: %s uptime_millis: %s exec_start_elapsed_seconds: %s
+11-03 22:20:15.302 I/NetworkScheduler.Stats(25111): (REDACTED) Task %s/%s finished executing. cause:%s result: %s elapsed_millis: %s uptime_millis: %s exec_start_elapsed_seconds: %s
+11-03 22:20:15.632 I/bt_btif_dm( 2807): btif_dm.cc:537 get_cod: remote_cod=0x00001f00
+11-03 22:20:15.645 D/BoundBrokerSvc(25111): onRebind: Intent { act=com.google.android.gms.findmydevice.spot.service.locationreport.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+11-03 22:20:15.696 I/NearbyDiscovery(25111): (REDACTED) DiscoveryService onStartCommand action: %s, startId: %d
+11-03 22:20:15.696 I/NearbyDiscovery(25111): FastPairApiHandler: trigger firmware update check [CONTEXT service_id=265 ]
+11-03 22:20:15.697 I/NearbyDiscovery(25111): (REDACTED) FastPairApiHandler: Send result, package=(%s), requestType=(%s), status=(%s)
+11-03 22:20:15.700 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:15.715 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:15.720 I/mtkpower_client( 1387): perf_lock_rel, hdl:50326, tid:1387
+11-03 22:20:15.721 I/libPowerHal( 1237): [perfLockRel] hdl:50326, idx:3
+11-03 22:20:15.721 I/libPowerHal( 1237): [PD] fpsgo update cmd:1408300 param:0
+11-03 22:20:15.738 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:-1
+11-03 22:20:15.748 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:15.787 I/mtkpower_client( 1387): perf_lock_acq, hdl:0, dur:30000, num:2, tid:1387
+11-03 22:20:15.789 I/mtkpower_client( 1387): ret_hdl:50327
+11-03 22:20:15.789 I/libPowerHal( 1237): [perfLockAcq] idx:3 hdl:50327 hint:-1 pid:1387 duration:30000 lock_user:fpsgo => ret_hdl:50327
+11-03 22:20:15.791 I/libPowerHal( 1237): [PE] fpsgo update cmd:1408300, param:100
+11-03 22:20:15.847 D/RadioPlayer(26488): buffered 2181 ms.
+11-03 22:20:16.703 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:16.715 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:16.721 I/mtkpower_client( 1387): perf_lock_rel, hdl:50327, tid:1387
+11-03 22:20:16.722 I/libPowerHal( 1237): [perfLockRel] hdl:50327, idx:3
+11-03 22:20:16.722 I/libPowerHal( 1237): [PD] fpsgo update cmd:1408300 param:0
+11-03 22:20:16.738 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:-1
+11-03 22:20:16.748 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:16.759 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=1.00 dur=1993.29 max=999.04 min=994.25
+11-03 22:20:16.770 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=1.00 dur=1993.36 max=998.53 min=994.83
+11-03 22:20:16.771 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:1.003334,dur:1993.35,max:998.77,min:994.59  
+11-03 22:20:16.788 I/mtkpower_client( 1387): perf_lock_acq, hdl:0, dur:30000, num:2, tid:1387
+11-03 22:20:16.789 I/mtkpower_client( 1387): ret_hdl:50328
+11-03 22:20:16.790 I/libPowerHal( 1237): [perfLockAcq] idx:3 hdl:50328 hint:-1 pid:1387 duration:30000 lock_user:fpsgo => ret_hdl:50328
+11-03 22:20:16.791 I/libPowerHal( 1237): [PE] fpsgo update cmd:1408300, param:100
+11-03 22:20:16.904 W/AOSP-MdnsDiscoveryManag(25111): Error while decoding multicast packet (2661): 1 [CONTEXT service_id=168 ]
+11-03 22:20:17.005 W/AOSP-MdnsDiscoveryManag(25111): Error while decoding multicast packet (2662): 1 [CONTEXT service_id=168 ]
+11-03 22:20:17.210 I/bt_btif_dm( 2807): btif_dm.cc:537 get_cod: remote_cod=0x00001f00
+11-03 22:20:17.234 I/NearbyDiscovery(25111): (REDACTED) DiscoveryService onStartCommand action: %s, startId: %d
+11-03 22:20:17.236 I/NearbyDiscovery(25111): FastPairApiHandler: trigger firmware update check [CONTEXT service_id=265 ]
+11-03 22:20:17.238 I/NearbyDiscovery(25111): (REDACTED) FastPairApiHandler: Send result, package=(%s), requestType=(%s), status=(%s)
+11-03 22:20:17.706 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:17.715 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:17.719 I/mtkpower_client( 1387): perf_lock_rel, hdl:50328, tid:1387
+11-03 22:20:17.720 I/libPowerHal( 1237): [perfLockRel] hdl:50328, idx:3
+11-03 22:20:17.720 I/libPowerHal( 1237): [PD] fpsgo update cmd:1408300 param:0
+11-03 22:20:17.739 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:-1
+11-03 22:20:17.748 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:17.786 I/mtkpower_client( 1387): perf_lock_acq, hdl:0, dur:30000, num:2, tid:1387
+11-03 22:20:17.787 I/mtkpower_client( 1387): ret_hdl:50329
+11-03 22:20:17.787 I/libPowerHal( 1237): [perfLockAcq] idx:3 hdl:50329 hint:-1 pid:1387 duration:30000 lock_user:fpsgo => ret_hdl:50329
+11-03 22:20:17.788 I/libPowerHal( 1237): [PE] fpsgo update cmd:1408300, param:100
+11-03 22:20:17.848 D/RadioPlayer(26488): buffered 3128 ms.
+11-03 22:20:18.547 D/BufferPoolAccessor2.0(26488): bufferpool2 0xb400007dcd7d03e8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 1963/1968 (recycle/alloc) - 8/3932 (fetch/transfer)
+11-03 22:20:18.550 D/BufferPoolAccessor2.0( 1584): bufferpool2 0xb40000721aa17278 : 3(13824 size) total buffers - 1(4608 size) used buffers - 1964/1967 (recycle/alloc) - 3/1966 (fetch/transfer)
+11-03 22:20:18.633 I/bluetooth( 2807): [storage_module.cc(137)] SaveImmediately: Finish rename old config to backup name
+11-03 22:20:18.657 I/bluetooth( 2807): [storage_module.cc(152)] SaveImmediately: Finish SaveImmediately
+11-03 22:20:18.707 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:18.715 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:18.717 I/mtkpower_client( 1387): perf_lock_rel, hdl:50329, tid:1387
+11-03 22:20:18.717 I/libPowerHal( 1237): [perfLockRel] hdl:50329, idx:3
+11-03 22:20:18.718 I/libPowerHal( 1237): [PD] fpsgo update cmd:1408300 param:0
+11-03 22:20:18.739 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:-1
+11-03 22:20:18.748 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:18.757 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=1.00 dur=1997.64 max=999.02 min=998.62
+11-03 22:20:18.768 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=1.00 dur=1998.26 max=1000.14 min=998.12
+11-03 22:20:18.769 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:1.000869,dur:1998.26,max:1000.37,min:997.89  
+11-03 22:20:18.783 I/mtkpower_client( 1387): perf_lock_acq, hdl:0, dur:30000, num:2, tid:1387
+11-03 22:20:18.785 I/mtkpower_client( 1387): ret_hdl:50330
+11-03 22:20:18.785 I/libPowerHal( 1237): [perfLockAcq] idx:3 hdl:50330 hint:-1 pid:1387 duration:30000 lock_user:fpsgo => ret_hdl:50330
+11-03 22:20:18.786 I/libPowerHal( 1237): [PE] fpsgo update cmd:1408300, param:100
+11-03 22:20:19.212 I/bt_btif_dm( 2807): btif_dm.cc:537 get_cod: remote_cod=0x00001f00
+11-03 22:20:19.360 W/AOSP-MdnsDiscoveryManag(25111): Error while decoding multicast packet (2663): 1 [CONTEXT service_id=168 ]
+11-03 22:20:19.710 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:19.715 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:19.739 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:-1
+11-03 22:20:19.748 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:19.748 I/mtkpower_client( 1387): perf_lock_rel, hdl:50330, tid:1387
+11-03 22:20:19.749 I/libPowerHal( 1237): [perfLockRel] hdl:50330, idx:3
+11-03 22:20:19.749 I/libPowerHal( 1237): [PD] fpsgo update cmd:1408300 param:0
+11-03 22:20:19.782 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:19.805 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=0.95 dur=1047.79 max=1047.79 min=1047.79
+11-03 22:20:19.815 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=0.96 dur=1046.81 max=1046.81 min=1046.81
+11-03 22:20:19.815 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:19.816 I/mtkpower_client( 1387): perf_lock_acq, hdl:0, dur:30000, num:2, tid:1387
+11-03 22:20:19.816 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:0.955204,dur:1046.90,max:1046.90,min:1046.90  
+11-03 22:20:19.817 I/mtkpower_client( 1387): ret_hdl:50331
+11-03 22:20:19.817 I/libPowerHal( 1237): [perfLockAcq] idx:3 hdl:50331 hint:-1 pid:1387 duration:30000 lock_user:fpsgo => ret_hdl:50331
+11-03 22:20:19.818 I/libPowerHal( 1237): [PE] fpsgo update cmd:1408300, param:100
+11-03 22:20:19.848 D/RadioPlayer(26488): buffered 3142 ms.
+11-03 22:20:20.713 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:20.715 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:20.722 I/mtkpower_client( 1387): perf_lock_rel, hdl:50331, tid:1387
+11-03 22:20:20.723 I/libPowerHal( 1237): [perfLockRel] hdl:50331, idx:3
+11-03 22:20:20.724 I/libPowerHal( 1237): [PD] fpsgo update cmd:1408300 param:0
+11-03 22:20:20.739 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:-1
+11-03 22:20:20.748 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:20.789 I/mtkpower_client( 1387): perf_lock_acq, hdl:0, dur:30000, num:2, tid:1387
+11-03 22:20:20.790 I/mtkpower_client( 1387): ret_hdl:50332
+11-03 22:20:20.791 I/libPowerHal( 1237): [perfLockAcq] idx:3 hdl:50332 hint:-1 pid:1387 duration:30000 lock_user:fpsgo => ret_hdl:50332
+11-03 22:20:20.792 I/libPowerHal( 1237): [PE] fpsgo update cmd:1408300, param:100
+11-03 22:20:21.044 I/motorola.hardware.sarwifi-srv( 1228): Wifi setting SAR Scenario id=0
+11-03 22:20:21.044 I/motorola.hardware.sarwifi-srv( 1228): Wifi set SAR Scenario id=0
+11-03 22:20:21.516 I/motorola.hardware.sarwifi-srv( 1228): Wifi setting SAR Scenario id=59
+11-03 22:20:21.517 I/motorola.hardware.sarwifi-srv( 1228): Wifi set SAR Scenario id=59
+11-03 22:20:21.714 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:21.714 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:21.740 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:-1
+11-03 22:20:21.747 I/mtkpower_client( 1387): perf_lock_rel, hdl:50332, tid:1387
+11-03 22:20:21.748 I/libPowerHal( 1237): [perfLockRel] hdl:50332, idx:3
+11-03 22:20:21.748 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:21.748 I/libPowerHal( 1237): [PD] fpsgo update cmd:1408300 param:0
+11-03 22:20:21.782 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:21.805 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=1.00 dur=1999.96 max=1042.12 min=957.84
+11-03 22:20:21.814 I/mtkpower_client( 1387): perf_lock_acq, hdl:0, dur:30000, num:2, tid:1387
+11-03 22:20:21.815 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=1.00 dur=1999.91 max=1041.60 min=958.31
+11-03 22:20:21.815 I/mtkpower_client( 1387): ret_hdl:50333
+11-03 22:20:21.815 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:21.815 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:1.000164,dur:1999.67,max:1041.72,min:957.95  
+11-03 22:20:21.816 I/libPowerHal( 1237): [perfLockAcq] idx:3 hdl:50333 hint:-1 pid:1387 duration:30000 lock_user:fpsgo => ret_hdl:50333
+11-03 22:20:21.816 I/libPowerHal( 1237): [PE] fpsgo update cmd:1408300, param:100
+11-03 22:20:21.848 D/RadioPlayer(26488): buffered 2863 ms.
+11-03 22:20:21.857 D/WiFiBlocklistController( 1891): Wifi onCapabilitiesChanged
+11-03 22:20:21.857 D/WiFiBlocklistController( 1891): Default net onCapabilitiesChanged
+11-03 22:20:21.857 D/WiFiBlocklistController( 1891): updateDefaultNet:100
+11-03 22:20:21.857 D/WiFiBlocklistController( 1891): mayUpdateNotification: shouldShow=false,UidsBlocked=false, net info=net:100,ifName=wlan0,securityType=2,isDefault=true,ssid="Verizon_Q43LWK",notificationId=0
+11-03 22:20:21.862 I/ModemStats( 3959): [DataStallDetectService] onCapabilitiesChanged networkCapabilities=[ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED LinkUpBandwidth>=12000Kbps LinkDnBandwidth>=60000Kbps TransportInfo: <SSID: <unknown ssid>, BSSID: 02:00:00:00:00:00, MAC: 02:00:00:00:00:00, IP: /192.168.68.53, Security type: 2, Supplicant state: COMPLETED, Wi-Fi standard: 11ac, RSSI: -57, Link speed: 351Mbps, Tx Link speed: 351Mbps, Max Supported Tx Link speed: 433Mbps, Rx Link speed: 6Mbps, Max Supported Rx Link speed: 433Mbps, Frequency: 5200MHz, Net ID: -1, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: -1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none><none>MLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>> SignalStrength: -57 UnderlyingNetworks: Null]
+11-03 22:20:21.862 I/ModemStats( 3959): [DataStallDetectService] onCapabilitiesChanged NET_CAPABILITY_VALIDATED=true
+11-03 22:20:21.862 I/ModemStats( 3959): [DataStallDetectService] onCapabilitiesChanged mDataStallManager.mDataStallInstance=null
+11-03 22:20:21.862 I/ModemStats( 3959): [DataStallDetectService] onCapabilitiesChanged mDataStallSmart5gManager.mDataStallInstance=null
+11-03 22:20:21.863 I/NullBinder(25111): NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl, calling uid: 1000, calling pid: 0
+11-03 22:20:21.863 W/Binder  (25111): reply too large data on java level: InterfaceDescriptor = null, code = 1
+11-03 22:20:21.863 W/gle.android.gms(25111): Large reply transaction of 1056768 bytes, interface descriptor , code 1
+11-03 22:20:21.870 I/MagicTether(25111): (REDACTED) [ActiveNetworkTracker] setActiveNetwork: %s
+11-03 22:20:21.870 I/MagicTether(25111): (REDACTED) [TetherService] onActiveNetworkChanged: network=%s isLost=%s
+11-03 22:20:21.870 I/MagicTether(25111): [WifiConnectionHandler] Ignoring getWifiConfigurationByNetworkId when checking connected state [CONTEXT service_id=276 ]
+11-03 22:20:21.871 I/MagicTether(25111): [WifiConnectionHandler] No networkId set, can't be connected. [CONTEXT service_id=276 ]
+11-03 22:20:21.871 D/HTTPDNS ( 6723): Network onCapabilitiesChanged(100)
+11-03 22:20:21.872 I/MagicTether(25111): (REDACTED) [TetherService] TRANSPORT_CELLULAR [%s], TRANSPORT_ETHERNET [%s], TRANSPORT_WIFI [%s]
+11-03 22:20:21.872 I/MagicTether(25111): (REDACTED) [TetherService] setRoles hasActiveNetworkConnection=%s canActiveNetworkBeTethered=%s isConnectedToInstantTether=%s isWifiEnabled=%s isHosting=%s
+11-03 22:20:21.874 D/ConnectivityService( 1891): NetReassign [no changes] [c 0] [a 0] [i 2]
+11-03 22:20:21.875 D/TopOnAdsLog( 6723): onCapabilitiesChanged 0
+11-03 22:20:21.876 D/TopOnAdsLog( 6723): ----initCustomData---- hasHuawei=1, hasMtg=1 : {isRadical=0, hasShareitSplash=1, hasMtg=1, hasShareit=1, hasHuawei13468=1, hasHuawei=1, hasMTGBidding=1, hasBannerIAD=1, isPlugin=1, hasBigo=1, hasVungleNative=1, hasUnity=1, use_vpn=0, hasMax=1, hasPangleNew=1, hasOnline=1, hasInmobi=1, model=moto g power 5G - 2024, hasVungle=1, hasPubnative=1, hasTopOn=1, hasShareitBanner=1, hasYandex=1}
+11-03 22:20:21.877 I/NearbyMediums(25111): Wifi changed new SSID: "Verizon_Q43LWK"
+11-03 22:20:21.877 I/NearbyMediums(25111): WifiLanConnectivityInfo is not changed, skip notify.
+11-03 22:20:21.880 I/MagicTether(25111): (REDACTED) [LaunchUtils] Instant Wifi for status account: name: %s | type: %s | isLaunched: %s
+11-03 22:20:21.881 I/MagicTether(25111): (REDACTED) [TidepoolFeatureStatusManager] isInstantHotspotEnabled=%s
+11-03 22:20:21.881 I/MagicTether(25111): (REDACTED) [TidepoolFeatureStatusManager] isInstantWifiEnabled=%s
+11-03 22:20:21.882 I/MagicTether(25111): (REDACTED) [TetherService] startNearbyClientRole: start: %s isInstantHotspotEnabled: %s isInstantWifiEnabled: %s
+11-03 22:20:21.882 I/MagicTether(25111): [TetherService] Stopping Nearby client role [CONTEXT service_id=276 ]
+11-03 22:20:21.882 I/MagicTether(25111): [ClientTetherRole] Client role already stopped [CONTEXT service_id=276 ]
+11-03 22:20:21.884 I/MagicTether(25111): (REDACTED) [LaunchUtils] Instant Wifi for status account: name: %s | type: %s | isLaunched: %s
+11-03 22:20:21.885 I/MagicTether(25111): (REDACTED) [TidepoolFeatureStatusManager] isInstantHotspotEnabled=%s
+11-03 22:20:21.885 I/MagicTether(25111): (REDACTED) [TidepoolFeatureStatusManager] isInstantWifiEnabled=%s
+11-03 22:20:21.885 I/MagicTether(25111): (REDACTED) [TetherService] startNearbyHostRole: start: %s isInstantHotspotEnabled: %s isInstantWifiEnabled: %s
+11-03 22:20:21.886 I/MagicTether(25111): (REDACTED) [TidepoolFeatureStatusManager] isInstantHotspotEnabled=%s
+11-03 22:20:21.886 I/MagicTether(25111): [HostTetherRole] Nearby host role already started [CONTEXT service_id=276 ]
+11-03 22:20:21.921 W/AOSP-MdnsDiscoveryManag(25111): Error while decoding multicast packet (2665): 1 [CONTEXT service_id=168 ]
+11-03 22:20:21.923 W/AOSP-MdnsDiscoveryManag(25111): Error while decoding multicast packet (2666): 1 [CONTEXT service_id=168 ]
+11-03 22:20:22.214 I/bluetooth( 2807): [storage_module.cc(137)] SaveImmediately: Finish rename old config to backup name
+11-03 22:20:22.235 I/bluetooth( 2807): [storage_module.cc(152)] SaveImmediately: Finish SaveImmediately
+11-03 22:20:22.368 I/NearbySharing(25111): Network state changed: NetworkState(isRestricted=false, isOnline=true, isCongested=false, isMetered=false, isWifiConnected=true)
+11-03 22:20:22.512 D/BatteryService( 1891): uevent={POWER_SUPPLY_VOLTAGE_NOW=4446000, POWER_SUPPLY_VBUS_PRESENT=true, POWER_SUPPLY_TYPE=Battery, POWER_SUPPLY_HEALTH=Good, POWER_SUPPLY_TECHNOLOGY=Li-ion, POWER_SUPPLY_CHARGE_FULL_DESIGN=4997000, POWER_SUPPLY_CONSTANT_CHARGE_VOLTAGE=4500, SEQNUM=25100, POWER_SUPPLY_STATUS=Full, POWER_SUPPLY_CYCLE_COUNT=15, POWER_SUPPLY_CAPACITY=100, DEVPATH=/devices/platform/11b20000.i2c/i2c-5/5-0034/11b20000.i2c:mt6375@34:mtk_gauge/power_supply/battery, POWER_SUPPLY_CHARGE_RATE=Turbo, POWER_SUPPLY_CURRENT_AVG=-600, POWER_SUPPLY_CAPACITY_LEVEL=Full, POWER_SUPPLY_CURRENT_NOW=0, POWER_SUPPLY_PRESENT=1, POWER_SUPPLY_POWER_WATT=15, POWER_SUPPLY_CHARGE_FULL=5025700, POWER_SUPPLY_TIME_TO_FULL_NOW=0, SUBSYSTEM=power_supply, POWER_SUPPLY_TEMP=310, ACTION=change, POWER_SUPPLY_AGE=100, POWER_SUPPLY_NAME=battery, POWER_SUPPLY_LPD_PRESENT=false, POWER_SUPPLY_CHARGE_COUNTER=5025700}
+11-03 22:20:22.514 D/BatteryService( 1891): uevent={POWER_SUPPLY_VOLTAGE_NOW=4446000, POWER_SUPPLY_VBUS_PRESENT=true, POWER_SUPPLY_TYPE=Battery, POWER_SUPPLY_HEALTH=Good, POWER_SUPPLY_TECHNOLOGY=Li-ion, POWER_SUPPLY_CHARGE_FULL_DESIGN=4997000, POWER_SUPPLY_CONSTANT_CHARGE_VOLTAGE=4500, SEQNUM=25100, POWER_SUPPLY_STATUS=Full, POWER_SUPPLY_CYCLE_COUNT=15, POWER_SUPPLY_CAPACITY=100, DEVPATH=/devices/platform/11b20000.i2c/i2c-5/5-0034/11b20000.i2c:mt6375@34:mtk_gauge/power_supply/battery, POWER_SUPPLY_CHARGE_RATE=Turbo, POWER_SUPPLY_CURRENT_AVG=-600, POWER_SUPPLY_CAPACITY_LEVEL=Full, POWER_SUPPLY_CURRENT_NOW=0, POWER_SUPPLY_PRESENT=1, POWER_SUPPLY_POWER_WATT=15, POWER_SUPPLY_CHARGE_FULL=5025700, POWER_SUPPLY_TIME_TO_FULL_NOW=0, SUBSYSTEM=power_supply, POWER_SUPPLY_TEMP=310, ACTION=change, POWER_SUPPLY_AGE=100, POWER_SUPPLY_NAME=battery, POWER_SUPPLY_LPD_PRESENT=false, POWER_SUPPLY_CHARGE_COUNTER=5025700}
+11-03 22:20:22.531 V/UiModeManager( 1891): updateLocked: null action, mDockState=0, category=null
+11-03 22:20:22.531 D/PowerUI ( 2651): can't show warning due to - plugged: true status unknown: false
+11-03 22:20:22.531 D/UiModeManager( 1891): updateConfigurationLocked: mDockState=0; mCarMode=false; mNightMode=com.android.server.UiModeManagerService$1@defdbdf; mNightModeCustomType=-1; uiMode=33
+11-03 22:20:22.539 D/PowerUI ( 2651): can't show warning due to - plugged: true status unknown: false
+11-03 22:20:22.542 V/UiModeManager( 1891): updateLocked: null action, mDockState=0, category=null
+11-03 22:20:22.542 D/UiModeManager( 1891): updateConfigurationLocked: mDockState=0; mCarMode=false; mNightMode=com.android.server.UiModeManagerService$1@defdbdf; mNightModeCustomType=-1; uiMode=33
+11-03 22:20:22.718 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:22.740 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:-1
+11-03 22:20:22.746 I/mtkpower_client( 1387): perf_lock_rel, hdl:50333, tid:1387
+11-03 22:20:22.747 I/libPowerHal( 1237): [perfLockRel] hdl:50333, idx:3
+11-03 22:20:22.747 I/libPowerHal( 1237): [PD] fpsgo update cmd:1408300 param:0
+11-03 22:20:22.748 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:22.782 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:22.813 I/mtkpower_client( 1387): perf_lock_acq, hdl:0, dur:30000, num:2, tid:1387
+11-03 22:20:22.815 I/mtkpower_client( 1387): ret_hdl:50334
+11-03 22:20:22.816 I/libPowerHal( 1237): [perfLockAcq] idx:3 hdl:50334 hint:-1 pid:1387 duration:30000 lock_user:fpsgo => ret_hdl:50334
+11-03 22:20:22.817 I/libPowerHal( 1237): [PE] fpsgo update cmd:1408300, param:100
+11-03 22:20:23.037 D/WidgetApplication( 4070): updateExistWidget: android.intent.action.BATTERY_CHANGED
+11-03 22:20:23.277 I/NearbyMediums(25111): No BLE Fast/GATT advertisements found in the latest cycle.
+11-03 22:20:23.277 I/NearbyMediums(25111): Current Tracked Scanning Clients are : {NearbyConnections.EnvironmentMonitor, NearbySharing, NearbyConnections.TxAdvertisement}
+11-03 22:20:23.664 I/motorola.hardware.sarwifi-srv( 1228): Wifi setting SAR Scenario id=0
+11-03 22:20:23.664 I/motorola.hardware.sarwifi-srv( 1228): Wifi set SAR Scenario id=0
+11-03 22:20:23.720 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:23.741 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:-1
+11-03 22:20:23.744 I/mtkpower_client( 1387): perf_lock_rel, hdl:50334, tid:1387
+11-03 22:20:23.745 I/libPowerHal( 1237): [perfLockRel] hdl:50334, idx:3
+11-03 22:20:23.745 I/libPowerHal( 1237): [PD] fpsgo update cmd:1408300 param:0
+11-03 22:20:23.748 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:23.782 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:23.785 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=1.01 dur=1980.15 max=998.82 min=981.32
+11-03 22:20:23.794 D/BufferPoolAccessor2.0(26488): bufferpool2 0xb400007dcd7d03e8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 2163/2168 (recycle/alloc) - 8/4332 (fetch/transfer)
+11-03 22:20:23.794 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=1.01 dur=1978.99 max=997.81 min=981.19
+11-03 22:20:23.795 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:1.010575,dur:1979.07,max:997.96,min:981.11  
+11-03 22:20:23.799 D/BufferPoolAccessor2.0( 1584): bufferpool2 0xb40000721aa17278 : 3(13824 size) total buffers - 1(4608 size) used buffers - 2164/2167 (recycle/alloc) - 3/2166 (fetch/transfer)
+11-03 22:20:23.811 I/mtkpower_client( 1387): perf_lock_acq, hdl:0, dur:30000, num:2, tid:1387
+11-03 22:20:23.813 I/mtkpower_client( 1387): ret_hdl:50335
+11-03 22:20:23.813 I/libPowerHal( 1237): [perfLockAcq] idx:3 hdl:50335 hint:-1 pid:1387 duration:30000 lock_user:fpsgo => ret_hdl:50335
+11-03 22:20:23.814 I/libPowerHal( 1237): [PE] fpsgo update cmd:1408300, param:100
+11-03 22:20:23.850 D/RadioPlayer(26488): buffered 2532 ms.
+11-03 22:20:24.425 I/motorola.hardware.sarwifi-srv( 1228): Wifi setting SAR Scenario id=59
+11-03 22:20:24.425 I/motorola.hardware.sarwifi-srv( 1228): Wifi set SAR Scenario id=59
+11-03 22:20:24.722 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:24.741 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:-1
+11-03 22:20:24.743 I/mtkpower_client( 1387): perf_lock_rel, hdl:50335, tid:1387
+11-03 22:20:24.744 I/libPowerHal( 1237): [perfLockRel] hdl:50335, idx:3
+11-03 22:20:24.745 I/libPowerHal( 1237): [PD] fpsgo update cmd:1408300 param:0
+11-03 22:20:24.748 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:24.782 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:24.794 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=1.00 dur=1000.07 max=1000.07 min=1000.07
+11-03 22:20:24.811 I/mtkpower_client( 1387): perf_lock_acq, hdl:0, dur:30000, num:2, tid:1387
+11-03 22:20:24.812 I/mtkpower_client( 1387): ret_hdl:50336
+11-03 22:20:24.813 I/libPowerHal( 1237): [perfLockAcq] idx:3 hdl:50336 hint:-1 pid:1387 duration:30000 lock_user:fpsgo => ret_hdl:50336
+11-03 22:20:24.814 I/libPowerHal( 1237): [PE] fpsgo update cmd:1408300, param:100
+11-03 22:20:25.227 I/bt_btif_dm( 2807): btif_dm.cc:537 get_cod: remote_cod=0x00001f00
+11-03 22:20:25.278 I/NearbyDiscovery(25111): (REDACTED) DiscoveryService onStartCommand action: %s, startId: %d
+11-03 22:20:25.279 I/NearbyDiscovery(25111): FastPairApiHandler: trigger firmware update check [CONTEXT service_id=265 ]
+11-03 22:20:25.281 I/NearbyDiscovery(25111): (REDACTED) FastPairApiHandler: Send result, package=(%s), requestType=(%s), status=(%s)
+11-03 22:20:25.284 I/GmscoreIpa(25111): Starting mediastore instant index [CONTEXT service_id=255 ]
+11-03 22:20:25.726 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:25.741 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:-1
+11-03 22:20:25.745 I/mtkpower_client( 1387): perf_lock_rel, hdl:50336, tid:1387
+11-03 22:20:25.745 I/libPowerHal( 1237): [perfLockRel] hdl:50336, idx:3
+11-03 22:20:25.745 I/libPowerHal( 1237): [PD] fpsgo update cmd:1408300 param:0
+11-03 22:20:25.748 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:25.782 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:25.783 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=1.00 dur=1998.22 max=999.16 min=999.05
+11-03 22:20:25.792 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:1.001180,dur:1997.64,max:999.96,min:997.68  
+11-03 22:20:25.812 I/mtkpower_client( 1387): perf_lock_acq, hdl:0, dur:30000, num:2, tid:1387
+11-03 22:20:25.814 I/libPowerHal( 1237): [perfLockAcq] idx:3 hdl:50337 hint:-1 pid:1387 duration:30000 lock_user:fpsgo => ret_hdl:50337
+11-03 22:20:25.814 I/mtkpower_client( 1387): ret_hdl:50337
+11-03 22:20:25.815 I/libPowerHal( 1237): [PE] fpsgo update cmd:1408300, param:100
+11-03 22:20:25.850 D/RadioPlayer(26488): buffered 2210 ms.
+11-03 22:20:26.729 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:26.741 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:-1
+11-03 22:20:26.746 I/mtkpower_client( 1387): perf_lock_rel, hdl:50337, tid:1387
+11-03 22:20:26.747 I/libPowerHal( 1237): [perfLockRel] hdl:50337, idx:3
+11-03 22:20:26.747 I/libPowerHal( 1237): [PD] fpsgo update cmd:1408300 param:0
+11-03 22:20:26.748 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:26.782 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:26.793 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=1.00 dur=1998.88 max=1001.01 min=997.87
+11-03 22:20:26.793 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:0.998712,dur:1001.29,max:1001.29,min:1001.29  
+11-03 22:20:26.812 I/mtkpower_client( 1387): perf_lock_acq, hdl:0, dur:30000, num:2, tid:1387
+11-03 22:20:26.814 I/mtkpower_client( 1387): ret_hdl:50338
+11-03 22:20:26.814 I/libPowerHal( 1237): [perfLockAcq] idx:3 hdl:50338 hint:-1 pid:1387 duration:30000 lock_user:fpsgo => ret_hdl:50338
+11-03 22:20:26.816 I/libPowerHal( 1237): [PE] fpsgo update cmd:1408300, param:100
+11-03 22:20:26.940 W/AOSP-MdnsDiscoveryManag(25111): Error while decoding multicast packet (2667): 1 [CONTEXT service_id=168 ]
+11-03 22:20:26.942 W/AOSP-MdnsDiscoveryManag(25111): Error while decoding multicast packet (2668): 1 [CONTEXT service_id=168 ]
+11-03 22:20:27.313 I/libPowerHal( 1237): perfUserScnCheckAll
+11-03 22:20:27.313 I/libPowerHal( 1237): perfScnDumpAll cmd:0
+11-03 22:20:27.314 I/libPowerHal( 1237): ========================
+11-03 22:20:27.314 I/libPowerHal( 1237): fpsgo - freq:-1, -1, HL:-1, -1
+11-03 22:20:27.314 I/libPowerHal( 1237): fpsgo - freq:-1, -1, HL:-1, -1
+11-03 22:20:27.314 I/libPowerHal( 1237): fpsgo - gpu freq min:-1, max:-1, scn_action:0
+11-03 22:20:27.314 I/libPowerHal( 1237): fpsgo cmd:1404500 param:1
+11-03 22:20:27.314 I/libPowerHal( 1237): system_server - freq:-1, -1, HL:-1, -1
+11-03 22:20:27.314 I/libPowerHal( 1237): system_server - freq:-1, -1, HL:-1, -1
+11-03 22:20:27.314 I/libPowerHal( 1237): system_server - gpu freq min:-1, max:-1, scn_action:3
+11-03 22:20:27.314 I/libPowerHal( 1237): system_server cmd:3000000 param:15
+11-03 22:20:27.314 I/libPowerHal( 1237): fpsgo - freq:-1, -1, HL:-1, -1
+11-03 22:20:27.314 I/libPowerHal( 1237): fpsgo - freq:-1, -1, HL:-1, -1
+11-03 22:20:27.314 I/libPowerHal( 1237): fpsgo - gpu freq min:-1, max:-1, scn_action:0
+11-03 22:20:27.314 I/libPowerHal( 1237): fpsgo - freq:-1, -1, HL:-1, -1
+11-03 22:20:27.314 I/libPowerHal( 1237): fpsgo - freq:-1, -1, HL:-1, -1
+11-03 22:20:27.314 I/libPowerHal( 1237): fpsgo - gpu freq min:-1, max:-1, scn_action:0
+11-03 22:20:27.314 I/libPowerHal( 1237): ========================
+11-03 22:20:27.730 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:27.742 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:-1
+11-03 22:20:27.742 I/mtkpower_client( 1387): perf_lock_rel, hdl:50338, tid:1387
+11-03 22:20:27.743 I/libPowerHal( 1237): [perfLockRel] hdl:50338, idx:3
+11-03 22:20:27.744 I/libPowerHal( 1237): [PD] fpsgo update cmd:1408300 param:0
+11-03 22:20:27.748 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:27.768 D/ActivityManager( 1891): unfreezing ProcessRecord{222a91d 28150:com.android.settings/1000}, reason = shouldNotFreeze_allowlist, adj = 900, adjType = cch-act, adjSource = null
+11-03 22:20:27.770 D/ActivityManager( 1891): sync unfroze 28150 com.android.settings for 10
+11-03 22:20:27.771 D/ActivityManager( 1891): unfreezing ProcessRecord{a57e211 7546:com.android.keychain/1000}, reason = shouldNotFreeze_allowlist, adj = 925, adjType = cch-empty, adjSource = null
+11-03 22:20:27.772 D/ActivityManager( 1891): sync unfroze 7546 com.android.keychain for 10
+11-03 22:20:27.780 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=1.00 dur=1996.92 max=999.00 min=997.92
+11-03 22:20:27.780 E/JobScheduler.JobStatus( 1891): App com.google.android.apps.chromecast.app became active but still in NEVER bucket
+11-03 22:20:27.781 E/JobScheduler.JobStatus( 1891): App com.google.android.apps.chromecast.app became active but still in NEVER bucket
+11-03 22:20:27.781 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:27.781 E/JobScheduler.JobStatus( 1891): App com.google.android.apps.chromecast.app became active but still in NEVER bucket
+11-03 22:20:27.782 E/JobScheduler.JobStatus( 1891): App com.google.android.apps.chromecast.app became active but still in NEVER bucket
+11-03 22:20:27.783 E/JobScheduler.JobStatus( 1891): App com.google.android.apps.chromecast.app became active but still in NEVER bucket
+11-03 22:20:27.808 I/mtkpower_client( 1387): perf_lock_acq, hdl:0, dur:30000, num:2, tid:1387
+11-03 22:20:27.809 I/libPowerHal( 1237): [perfLockAcq] idx:3 hdl:50339 hint:-1 pid:1387 duration:30000 lock_user:fpsgo => ret_hdl:50339
+11-03 22:20:27.809 I/libPowerHal( 1237): [PE] fpsgo update cmd:1408300, param:100
+11-03 22:20:27.810 I/mtkpower_client( 1387): ret_hdl:50339
+11-03 22:20:27.851 D/RadioPlayer(26488): buffered 3165 ms.
+11-03 22:20:28.228 I/bluetooth( 2807): [storage_module.cc(137)] SaveImmediately: Finish rename old config to backup name
+11-03 22:20:28.269 I/bluetooth( 2807): [storage_module.cc(152)] SaveImmediately: Finish SaveImmediately
+11-03 22:20:28.733 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:28.742 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:-1
+11-03 22:20:28.749 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:28.775 I/mtkpower_client( 1387): perf_lock_rel, hdl:50339, tid:1387
+11-03 22:20:28.777 I/libPowerHal( 1237): [perfLockRel] hdl:50339, idx:3
+11-03 22:20:28.777 I/libPowerHal( 1237): [PD] fpsgo update cmd:1408300 param:0
+11-03 22:20:28.781 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:28.813 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=0.97 dur=1032.96 max=1032.96 min=1032.96
+11-03 22:20:28.815 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:28.823 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=0.98 dur=2030.70 max=1035.27 min=995.43
+11-03 22:20:28.824 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:0.984876,dur:2030.71,max:1035.61,min:995.10  
+11-03 22:20:28.842 I/mtkpower_client( 1387): perf_lock_acq, hdl:0, dur:30000, num:2, tid:1387
+11-03 22:20:28.843 I/mtkpower_client( 1387): ret_hdl:50340
+11-03 22:20:28.844 I/libPowerHal( 1237): [perfLockAcq] idx:3 hdl:50340 hint:-1 pid:1387 duration:30000 lock_user:fpsgo => ret_hdl:50340
+11-03 22:20:28.845 I/libPowerHal( 1237): [PE] fpsgo update cmd:1408300, param:100
+11-03 22:20:29.043 D/BufferPoolAccessor2.0(26488): bufferpool2 0xb400007dcd7d03e8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 2364/2369 (recycle/alloc) - 8/4734 (fetch/transfer)
+11-03 22:20:29.047 D/BufferPoolAccessor2.0( 1584): bufferpool2 0xb40000721aa17278 : 3(13824 size) total buffers - 1(4608 size) used buffers - 2365/2368 (recycle/alloc) - 3/2367 (fetch/transfer)
+11-03 22:20:29.735 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:29.742 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:-1
+11-03 22:20:29.748 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:29.769 I/ExoPlayerWrapper(26488): DIAG what=playback_metrics audio_underruns=0 buffering_events=1 buffering_longest_ms=2111 buffering_total_ms=2111 bytes=1040000 decoder_errors=0 duration_ms=64171 errors=0 extractor_errors=0 first_audio_ms=2328 longest_position_jump_ms=0 longest_stall_ms=0 playback_loops=0 playing_state_ms=61951 position_jumps=0 position_ms=61866 reconnect_successes=0 reconnects=0 recovery_ms=-1 rendered_progress_ms=59991 stalls=0 timestamp_discontinuities=0 transport_errors=0 unexpected_stops=0
+11-03 22:20:29.773 I/ExoPlayerWrapper(26488): The playback numbers (running) are in the log.
+11-03 22:20:29.773 I/mtkpower_client( 1387): perf_lock_rel, hdl:50340, tid:1387
+11-03 22:20:29.774 I/libPowerHal( 1237): [perfLockRel] hdl:50340, idx:3
+11-03 22:20:29.775 I/libPowerHal( 1237): [PD] fpsgo update cmd:1408300 param:0
+11-03 22:20:29.782 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:29.815 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:29.840 I/mtkpower_client( 1387): perf_lock_acq, hdl:0, dur:30000, num:2, tid:1387
+11-03 22:20:29.841 I/mtkpower_client( 1387): ret_hdl:50341
+11-03 22:20:29.842 I/libPowerHal( 1237): [perfLockAcq] idx:3 hdl:50341 hint:-1 pid:1387 duration:30000 lock_user:fpsgo => ret_hdl:50341
+11-03 22:20:29.843 I/libPowerHal( 1237): [PE] fpsgo update cmd:1408300, param:100
+11-03 22:20:29.852 D/RadioPlayer(26488): buffered 3175 ms.
+11-03 22:20:30.738 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:30.748 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:30.775 I/mtkpower_client( 1387): perf_lock_rel, hdl:50341, tid:1387
+11-03 22:20:30.777 I/libPowerHal( 1237): [perfLockRel] hdl:50341, idx:3
+11-03 22:20:30.777 I/libPowerHal( 1237): [PD] fpsgo update cmd:1408300 param:0
+11-03 22:20:30.781 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:30.813 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=1.00 dur=2000.54 max=1001.36 min=999.18
+11-03 22:20:30.815 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:30.824 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=1.00 dur=2000.69 max=1001.56 min=999.13
+11-03 22:20:30.825 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:0.999638,dur:2000.72,max:1001.73,min:999.00  
+11-03 22:20:30.841 I/mtkpower_client( 1387): perf_lock_acq, hdl:0, dur:30000, num:2, tid:1387
+11-03 22:20:30.842 I/mtkpower_client( 1387): ret_hdl:50342
+11-03 22:20:30.843 I/libPowerHal( 1237): [perfLockAcq] idx:3 hdl:50342 hint:-1 pid:1387 duration:30000 lock_user:fpsgo => ret_hdl:50342
+11-03 22:20:30.844 I/libPowerHal( 1237): [PE] fpsgo update cmd:1408300, param:100
+11-03 22:20:31.657 I/bt_btif_dm( 2807): btif_dm.cc:537 get_cod: remote_cod=0x00001f00
+11-03 22:20:31.703 I/NearbyDiscovery(25111): (REDACTED) DiscoveryService onStartCommand action: %s, startId: %d
+11-03 22:20:31.706 I/NearbyDiscovery(25111): FastPairApiHandler: trigger firmware update check [CONTEXT service_id=265 ]
+11-03 22:20:31.708 I/NearbyDiscovery(25111): (REDACTED) FastPairApiHandler: Send result, package=(%s), requestType=(%s), status=(%s)
+11-03 22:20:31.739 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:31.748 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:31.773 I/mtkpower_client( 1387): perf_lock_rel, hdl:50342, tid:1387
+11-03 22:20:31.774 I/libPowerHal( 1237): [perfLockRel] hdl:50342, idx:3
+11-03 22:20:31.774 I/libPowerHal( 1237): [PD] fpsgo update cmd:1408300 param:0
+11-03 22:20:31.776 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:-1
+11-03 22:20:31.781 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:31.819 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:31.838 I/mtkpower_client( 1387): perf_lock_acq, hdl:0, dur:30000, num:2, tid:1387
+11-03 22:20:31.840 I/mtkpower_client( 1387): ret_hdl:50343
+11-03 22:20:31.841 I/libPowerHal( 1237): [perfLockAcq] idx:3 hdl:50343 hint:-1 pid:1387 duration:30000 lock_user:fpsgo => ret_hdl:50343
+11-03 22:20:31.841 I/libPowerHal( 1237): [PE] fpsgo update cmd:1408300, param:100
+11-03 22:20:31.853 D/RadioPlayer(26488): buffered 2889 ms.
+11-03 22:20:31.954 W/AOSP-MdnsDiscoveryManag(25111): Error while decoding multicast packet (2671): 1 [CONTEXT service_id=168 ]
+11-03 22:20:31.956 W/AOSP-MdnsDiscoveryManag(25111): Error while decoding multicast packet (2672): 1 [CONTEXT service_id=168 ]
+11-03 22:20:32.744 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:32.748 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:32.770 I/mtkpower_client( 1387): perf_lock_rel, hdl:50343, tid:1387
+11-03 22:20:32.770 I/libPowerHal( 1237): [perfLockRel] hdl:50343, idx:3
+11-03 22:20:32.770 I/libPowerHal( 1237): [PD] fpsgo update cmd:1408300 param:0
+11-03 22:20:32.776 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:-1
+11-03 22:20:32.781 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:32.810 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=1.00 dur=1996.81 max=1000.43 min=996.38
+11-03 22:20:32.815 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:32.820 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=1.00 dur=1996.25 max=1000.98 min=995.27
+11-03 22:20:32.821 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:1.001878,dur:1996.25,max:1001.37,min:994.88  
+11-03 22:20:32.836 I/mtkpower_client( 1387): perf_lock_acq, hdl:0, dur:30000, num:2, tid:1387
+11-03 22:20:32.837 I/mtkpower_client( 1387): ret_hdl:50344
+11-03 22:20:32.838 I/libPowerHal( 1237): [perfLockAcq] idx:3 hdl:50344 hint:-1 pid:1387 duration:30000 lock_user:fpsgo => ret_hdl:50344
+11-03 22:20:32.839 I/libPowerHal( 1237): [PE] fpsgo update cmd:1408300, param:100
+11-03 22:20:33.245 I/bt_btif_dm( 2807): btif_dm.cc:537 get_cod: remote_cod=0x00001f00
+11-03 22:20:33.269 I/NearbyDiscovery(25111): (REDACTED) DiscoveryService onStartCommand action: %s, startId: %d
+11-03 22:20:33.270 I/NearbyDiscovery(25111): FastPairApiHandler: trigger firmware update check [CONTEXT service_id=265 ]
+11-03 22:20:33.271 I/NearbyDiscovery(25111): (REDACTED) FastPairApiHandler: Send result, package=(%s), requestType=(%s), status=(%s)
+11-03 22:20:33.278 I/NearbyMediums(25111): No BLE Fast/GATT advertisements found in the latest cycle.
+11-03 22:20:33.279 I/NearbyMediums(25111): Current Tracked Scanning Clients are : {NearbyConnections.EnvironmentMonitor, NearbySharing, NearbyConnections.TxAdvertisement}
+11-03 22:20:33.746 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:33.748 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:33.768 I/mtkpower_client( 1387): perf_lock_rel, hdl:50344, tid:1387
+11-03 22:20:33.770 I/libPowerHal( 1237): [perfLockRel] hdl:50344, idx:3
+11-03 22:20:33.770 I/libPowerHal( 1237): [PD] fpsgo update cmd:1408300 param:0
+11-03 22:20:33.776 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:-1
+11-03 22:20:33.782 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:33.815 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:33.835 I/mtkpower_client( 1387): perf_lock_acq, hdl:0, dur:30000, num:2, tid:1387
+11-03 22:20:33.837 I/libPowerHal( 1237): [perfLockAcq] idx:3 hdl:50345 hint:-1 pid:1387 duration:30000 lock_user:fpsgo => ret_hdl:50345
+11-03 22:20:33.837 I/mtkpower_client( 1387): ret_hdl:50345
+11-03 22:20:33.837 I/libPowerHal( 1237): [PE] fpsgo update cmd:1408300, param:100
+11-03 22:20:33.852 D/RadioPlayer(26488): buffered 2565 ms.
+11-03 22:20:34.130 W/BoostOptController( 1891): not supported hint: 114
+11-03 22:20:34.130 V/PowerManager( 1891): wakeUp time=98747463 reason=WAKE_REASON_WAKE_KEY details=android.policy:KEY by (android) callers=com.android.server.policy.WindowWakeUpPolicy.wakeUp:249 com.android.server.policy.WindowWakeUpPolicy.wakeUpFromKey:129 com.android.server.policy.PhoneWindowManager.wakeUpFromWakeKey:7734 
+11-03 22:20:34.132 V/PowerManager( 1891): wakeUp time=98747463 reason=WAKE_REASON_WAKE_KEY details=android.policy:KEY by (android) callers=com.android.server.policy.WindowWakeUpPolicy.wakeUp:249 com.android.server.policy.WindowWakeUpPolicy.wakeUpFromKey:129 com.android.server.policy.PhoneWindowManager.wakeUpFromWakeKey:7734 
+11-03 22:20:34.290 D/BufferPoolAccessor2.0(26488): bufferpool2 0xb400007dcd7d03e8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 2565/2570 (recycle/alloc) - 8/5136 (fetch/transfer)
+11-03 22:20:34.293 D/BufferPoolAccessor2.0( 1584): bufferpool2 0xb40000721aa17278 : 3(13824 size) total buffers - 1(4608 size) used buffers - 2566/2569 (recycle/alloc) - 3/2568 (fetch/transfer)
+11-03 22:20:34.379 D/PipelineWatcher(26488): [0xb400007d1d8bd858] pipelineFull: too many frames in pipeline (4)
+11-03 22:20:34.658 I/bluetooth( 2807): [storage_module.cc(137)] SaveImmediately: Finish rename old config to backup name
+11-03 22:20:34.680 I/bluetooth( 2807): [storage_module.cc(152)] SaveImmediately: Finish SaveImmediately
+11-03 22:20:34.747 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:34.748 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:34.768 I/mtkpower_client( 1387): perf_lock_rel, hdl:50345, tid:1387
+11-03 22:20:34.769 I/libPowerHal( 1237): [perfLockRel] hdl:50345, idx:3
+11-03 22:20:34.769 I/libPowerHal( 1237): [PD] fpsgo update cmd:1408300 param:0
+11-03 22:20:34.776 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:-1
+11-03 22:20:34.781 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:34.804 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=1.00 dur=1993.62 max=997.89 min=995.73
+11-03 22:20:34.809 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=1.01 dur=1989.07 max=996.42 min=992.65
+11-03 22:20:34.810 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:1.005589,dur:1988.88,max:995.99,min:992.89  
+11-03 22:20:34.835 I/mtkpower_client( 1387): perf_lock_acq, hdl:0, dur:30000, num:2, tid:1387
+11-03 22:20:34.837 I/mtkpower_client( 1387): ret_hdl:50346
+11-03 22:20:34.837 I/libPowerHal( 1237): [perfLockAcq] idx:3 hdl:50346 hint:-1 pid:1387 duration:30000 lock_user:fpsgo => ret_hdl:50346
+11-03 22:20:34.838 I/libPowerHal( 1237): [PE] fpsgo update cmd:1408300, param:100
+11-03 22:20:35.570 W/BpBinder(26887): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+11-03 22:20:35.570 W/ProcessState(26887): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+11-03 22:20:35.750 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:35.765 I/mtkpower_client( 1387): perf_lock_rel, hdl:50346, tid:1387
+11-03 22:20:35.765 I/libPowerHal( 1237): [perfLockRel] hdl:50346, idx:3
+11-03 22:20:35.765 I/libPowerHal( 1237): [PD] fpsgo update cmd:1408300 param:0
+11-03 22:20:35.777 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:-1
+11-03 22:20:35.781 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:20:35.806 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=1.00 dur=1001.59 max=1001.59 min=1001.59
+11-03 22:20:35.813 I/ActivityManager( 1891): Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-03 22:20:35.813 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=1.00 dur=1004.18 max=1004.18 min=1004.18
+11-03 22:20:35.814 I/ActivityManager( 1891): Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-03 22:20:35.814 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:0.996144,dur:1003.87,max:1003.87,min:1003.87  
+11-03 22:20:35.817 W/JobInfo ( 1891): Job 'com.google.android.providers.media.module/com.android.providers.media.MediaService#-300' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+11-03 22:20:35.825 I/ActivityManager( 1891): Broadcast completed: result=0
+11-03 22:20:35.830 I/MediaProvider( 3830): Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+11-03 22:20:35.831 I/mtkpower_client( 1387): perf_lock_acq, hdl:0, dur:30000, num:2, tid:1387
+11-03 22:20:35.833 I/mtkpower_client( 1387): ret_hdl:50347
+11-03 22:20:35.833 I/libPowerHal( 1237): [perfLockAcq] idx:3 hdl:50347 hint:-1 pid:1387 duration:30000 lock_user:fpsgo => ret_hdl:50347
+11-03 22:20:35.834 I/libPowerHal( 1237): [PE] fpsgo update cmd:1408300, param:100
+11-03 22:20:35.834 W/libc    (26887): Access denied finding property "vendor.product.pvr.debug_level"
+11-03 22:20:35.834 E/IMGSRV  (26887): :2755: GrallocUnregisterBuffer: Cannot free a locked buffer (ID=345610)
+11-03 22:20:35.834 W/libc    (26887): Access denied finding property "vendor.product.pvr.debug_level"
+11-03 22:20:35.834 E/IMGSRV  (26887): :67: freeBuffer: Failed to unregister native handle
+11-03 22:20:35.834 E/Gralloc4(26887): freeBuffer(0xb40000724a095210) failed with 2
+11-03 22:20:35.853 D/RadioPlayer(26488): buffered 2240 ms.
+11-03 22:20:35.857 I/MediaProvider( 3830): End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+11-03 22:20:35.874 I/NetworkScheduler.Stats(25111): (REDACTED) Task %s/%s started execution. cause:%s exec_start_elapsed_seconds: %s
+11-03 22:20:35.878 I/NetworkScheduler.Stats(25111): (REDACTED) Task %s/%s finished executing. cause:%s result: %s elapsed_millis: %s uptime_millis: %s exec_start_elapsed_seconds: %s
+11-03 22:20:35.982 I/libPowerHal( 1237): [perfLockAcq] idx:4 hdl:50348 hint:25 pid:1237 duration:10000 lock_user:mtkpower@1.0-se => ret_hdl:50348
+11-03 22:20:35.982 I/libPowerHal( 1237): [PE] MTKPOWER_HINT_APP_TOUCH update cmd:3408b00 param:1
+11-03 22:20:35.982 E/libPowerHal( 1237): [getCPUFreq] error cid:2, nClusterNum:2
+11-03 22:20:35.983 I/libPowerHal( 1237): [perfLockAcq] idx:5 hdl:50349 hint:-1 pid:1237 duration:200 lock_user:mtkpower@1.0-se => ret_hdl:50349
+11-03 22:20:35.984 I/libPowerHal( 1237): [setClusterFreq] mtkpower@1.0-se: sysfs_freq set cpu freq: 1850000 -1 2050000 -1 
+11-03 22:20:35.984 I/Scheduler( 1297): applyPolicy: UpdateRefreshRate 30 to 60 of group 0: [touch=1:1 touchBoost=1 scroll=0:0 idle=0:0]
+11-03 22:20:35.984 D/DisplayModeController( 1297): setDesiredMode 0 {mode={fps=60.00 Hz, modePtr={id=2, vsyncRate=60.00 Hz, peakRefreshRate=60.00 Hz}}, emitEvent=true, force=false}
+11-03 22:20:35.985 D/Scheduler( 1297): MtkOverrideDuration: update vsync 60
+11-03 22:20:35.985 D/Scheduler( 1297): MtkOverrideDuration: reset override duration
+11-03 22:20:35.985 I/PowerHalWrapper( 1297): updateFps(): 60
+11-03 22:20:35.985 D/SurfaceFlinger( 1297): calculateTimeoutTime, triggerInterval = 2 sec + 999999692 nsec
+11-03 22:20:35.986 I/libPowerHal( 1237): [perfLockRel] hdl:50348, idx:4
+11-03 22:20:35.986 I/libPowerHal( 1237): [PD] MTKPOWER_HINT_APP_TOUCH update cmd:3408b00 param:0
+11-03 22:20:35.987 I/SurfaceFlinger( 1297): initiateDisplayModeChanges changing active mode from 3(30.00 Hz:0) to 2(60.00 Hz:0) for display 0
+11-03 22:20:35.988 I/hwcomposer( 1167): [HWC] (0) displaySetActiveConfig config:2  
+11-03 22:20:35.988 I/SurfaceFlinger( 1297): initiateDisplayModeChanges active mode changed to 2(60.00 Hz) for display 0. mBrightnessDimingCnt=0
+11-03 22:20:35.998 I/SurfaceFlinger( 1297): setDesiredDisplayModeSpecs: calling_process=system_server
+11-03 22:20:35.998 I/SurfaceFlinger( 1297): setDesiredDisplayModeSpecs: policy={defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[30.00 Hz, 120.00 Hz], render=[30.00 Hz, 120.00 Hz]}, appRequestRanges={physical=[0.00 Hz, 120.00 Hz], render=[0.00 Hz, 120.00 Hz]} idleScreenConfig=nullptr}
+11-03 22:20:35.998 D/SurfaceFlinger( 1297): setDesiredDisplayModeSpecs[30~120]: by process 1891 uid 1000 for display 0
+11-03 22:20:35.998 D/RefreshRateSelector( 1297): constructAvailableRefreshRates: {defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[30.00 Hz, 120.00 Hz], render=[30.00 Hz, 120.00 Hz]}, appRequestRanges={physical=[0.00 Hz, 120.00 Hz], render=[0.00 Hz, 120.00 Hz]} idleScreenConfig=nullptr} 
+11-03 22:20:35.998 D/RefreshRateSelector( 1297): primary render rates: {fps=30.00 Hz, modePtr={id=3, vsyncRate=30.00 Hz, peakRefreshRate=30.00 Hz}} {fps=40.00 Hz, modePtr={id=0, vsyncRate=120.00 Hz, peakRefreshRate=120.00 Hz}} {fps=45.00 Hz, modePtr={id=1, vsyncRate=90.00 Hz, peakRefreshRate=90.00 Hz}} {fps=60.00 Hz, modePtr={id=2, vsyncRate=60.00 Hz, peakRefreshRate=60.00 Hz}} {fps=90.00 Hz, modePtr={id=1, vsyncRate=90.00 Hz, peakRefreshRate=90.00 Hz}} {fps=120.00 Hz, modePtr={id=0, vsyncRate=120.00 Hz, peakRefreshRate=120.00 Hz}} , isVrrDevice? 0
+11-03 22:20:35.998 D/RefreshRateSelector( 1297): app request render rates: {fps=30.00 Hz, modePtr={id=3, vsyncRate=30.00 Hz, peakRefreshRate=30.00 Hz}} {fps=40.00 Hz, modePtr={id=0, vsyncRate=120.00 Hz, peakRefreshRate=120.00 Hz}} {fps=45.00 Hz, modePtr={id=1, vsyncRate=90.00 Hz, peakRefreshRate=90.00 Hz}} {fps=60.00 Hz, modePtr={id=2, vsyncRate=60.00 Hz, peakRefreshRate=60.00 Hz}} {fps=90.00 Hz, modePtr={id=1, vsyncRate=90.00 Hz, peakRefreshRate=90.00 Hz}} {fps=120.00 Hz, modePtr={id=0, vsyncRate=120.00 Hz, peakRefreshRate=120.00 Hz}} , isVrrDevice? 0
+11-03 22:20:35.998 I/RefreshRateSelector( 1297): constructAvailableRefreshRates: Found m90HzRefreshRateModeOpt at index 1
+11-03 22:20:35.998 I/RefreshRateSelector( 1297): constructAvailableRefreshRates: Found m60HzRefreshRateModeOpt at index 2
+11-03 22:20:35.998 I/RefreshRateSelector( 1297): constructAvailableRefreshRates: Found m90HzRefreshRateModeOpt at index 1
+11-03 22:20:35.998 D/RefreshRateSelector( 1297): Special render rates: 
+11-03 22:20:35.998 D/RefreshRateSelector( 1297): found  TouchBoostRefreshRate: {fps=90.00 Hz, modePtr={id=1, vsyncRate=90.00 Hz, peakRefreshRate=90.00 Hz}}
+11-03 22:20:35.998 D/RefreshRateSelector( 1297): found  ScrollBoostRefreshRate: {fps=120.00 Hz, modePtr={id=0, vsyncRate=120.00 Hz, peakRefreshRate=120.00 Hz}}
+11-03 22:20:35.998 D/RefreshRateSelector( 1297): [90:120:0]: mTouchBoostRefreshRateAvailable=1, mScrollBoostRefreshRateAvailable=1, mTouchOnBlankNotBoostRefreshRateAvailable=0
+11-03 22:20:35.998 I/RefreshRateSelector( 1297): Display 0 policy changed
+11-03 22:20:35.998 I/RefreshRateSelector( 1297): Previous: {defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[30.00 Hz, 120.00 Hz], render=[30.00 Hz, 60.00 Hz]}, appRequestRanges={physical=[0.00 Hz, 120.00 Hz], render=[0.00 Hz, 120.00 Hz]} idleScreenConfig=nullptr}
+11-03 22:20:35.998 I/RefreshRateSelector( 1297): Current:  DisplayManagerPolicy{defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[30.00 Hz, 120.00 Hz], render=[30.00 Hz, 120.00 Hz]}, appRequestRanges={physical=[0.00 Hz, 120.00 Hz], render=[0.00 Hz, 120.00 Hz]} idleScreenConfig=nullptr}
+11-03 22:20:35.998 I/RefreshRateSelector( 1297): 3 mode changes were performed under the previous policy
+11-03 22:20:35.998 D/SurfaceFlinger( 1297): Setting desired display mode specs: {defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[30.00 Hz, 120.00 Hz], render=[30.00 Hz, 120.00 Hz]}, appRequestRanges={physical=[0.00 Hz, 120.00 Hz], render=[0.00 Hz, 120.00 Hz]} idleScreenConfig=nullptr} for display 0
+11-03 22:20:35.998 I/SurfaceFlinger( 1297): Switching to Scheduler preferred mode 1 (90.00 Hz) for display 0
+11-03 22:20:35.998 D/DisplayModeController( 1297): setDesiredMode 0 {mode={fps=90.00 Hz, modePtr={id=1, vsyncRate=90.00 Hz, peakRefreshRate=90.00 Hz}}, emitEvent=true, force=false}
+11-03 22:20:36.017 I/mtkpower_client( 1387): perf_lock_rel, hdl:50347, tid:1387
+11-03 22:20:36.017 I/libPowerHal( 1237): [perfLockRel] hdl:50349, idx:5
+11-03 22:20:36.018 I/libPowerHal( 1237): [setClusterFreq] mtkpower@1.0-se: sysfs_freq set cpu freq: -1 -1 -1 -1 
+11-03 22:20:36.019 I/libPowerHal( 1237): [perfLockRel] hdl:50347, idx:3
+11-03 22:20:36.019 I/libPowerHal( 1237): [PD] fpsgo update cmd:1408300 param:0
+11-03 22:20:36.021 I/PowerHalWrapper( 1297): updateFps(): 60
+11-03 22:20:36.022 I/SurfaceFlinger( 1297): initiateDisplayModeChanges changing active mode from 2(60.00 Hz:0) to 1(90.00 Hz:0) for display 0
+11-03 22:20:36.022 I/DisplayDeviceRepository( 1891): Display device changed render timings: "Built-in Screen", renderFrameRate=60.000004, presentationDeadlineNanos=28600000, appVsyncOffsetNanos=8400000
+11-03 22:20:36.022 I/hwcomposer( 1167): [HWC] (0) displaySetActiveConfig config:1  
+11-03 22:20:36.022 I/SurfaceFlinger( 1297): initiateDisplayModeChanges active mode changed to 1(90.00 Hz) for display 0. mBrightnessDimingCnt=0
+11-03 22:20:36.024 D/BrightnessThermalClamper( 1891): Thermal status observer already started
+11-03 22:20:36.024 D/AudioSystem( 1891): +setParameters(): screen_state=on 
+11-03 22:20:36.026 D/AudioALSAHardware( 1158): +setParameters(): screen_state=on
+11-03 22:20:36.026 D/AudioALSAStreamOut( 1158): +setScreenState(), flag 2, mode 1
+11-03 22:20:36.026 D/AudioALSAStreamOut( 1158): +setScreenState(), flag 8, mode 1
+11-03 22:20:36.030 D/DisplayManagerService( 1891): Ignore redundant display event 0/2 to 10456/6371
+11-03 22:20:36.030 D/DisplayManagerService( 1891): Ignore redundant display event 0/2 to 10410/7792
+11-03 22:20:36.030 D/DisplayManagerService( 1891): Ignore redundant display event 0/2 to 10431/18386
+11-03 22:20:36.030 D/DisplayManagerService( 1891): Ignore redundant display event 0/2 to 10479/20023
+11-03 22:20:36.031 D/MCLOG   ( 9098): [BrightnessTrigger] onDisplayChanged displayId = 0
+11-03 22:20:36.032 D/DisplayManagerService( 1891): Ignore redundant display event 0/2 to 10279/26244
+11-03 22:20:36.033 D/AudioUtility( 1158): power_hal_hint - custPowerHint 38, data 0
+11-03 22:20:36.033 D/AudioALSAPlaybackHandlerNormal( 1158): setScreenState(), flag = 0x8, mode = 1, sample_rate(source/target) = 48000/48000, buffer_size(source/target) = 16384/32768, device_support_hifi = 0
+11-03 22:20:36.033 D/AudioALSAPlaybackHandlerNormal( 1158): setScreenState(), flag = 8, rate = 2048, mInterrupt = 0.042667, mode = 1, sample_rate(target) = 48000, buffer_size = 16384, channel = 2, format = 4, reduceInterruptSize = 1024
+11-03 22:20:36.033 D/AudioALSAStreamOut( 1158): +setScreenState(), flag 4, mode 1
+11-03 22:20:36.033 D/AudioALSAStreamOut( 1158): +setScreenState(), flag 32768, mode 1
+11-03 22:20:36.033 D/AudioALSAStreamOut( 1158): +setScreenState(), flag 65536, mode 1
+11-03 22:20:36.034 D/AudioALSAHardware( 1158): -setParameters(): screen_state=on
+11-03 22:20:36.034 W/BTAudioHw( 1158): adev_set_parameterserror paremeter : : ParamsMap=[key: 'screen_state' value: 'on'
+11-03 22:20:36.034 W/BTAudioHw( 1158): ]
+11-03 22:20:36.036 D/MCLOG   ( 9098): [BrightnessManager] displayId = 0 brightness = 0.02815198 nit = 20.147238 level = br1
+11-03 22:20:36.044 W/MediaProvider( 3830): isAppCloneUserPair for user 0: false
+11-03 22:20:36.054 D/Scheduler( 1297): MtkOverrideDuration: update vsync 90
+11-03 22:20:36.054 D/Scheduler( 1297): MtkOverrideDuration: reset override duration
+11-03 22:20:36.054 I/PowerHalWrapper( 1297): updateFps(): 90
+11-03 22:20:36.054 I/DisplayDeviceRepository( 1891): Display device changed render timings: "Built-in Screen", renderFrameRate=90.0, presentationDeadlineNanos=24777778, appVsyncOffsetNanos=-8000000
+11-03 22:20:36.055 I/SurfaceFlinger( 1297): initiateDisplayModeChanges changing active mode from 1(90.00 Hz:0) to 1(90.00 Hz:0) for display 0
+11-03 22:20:36.055 I/PowerHalWrapper( 1297): updateFps(): 90
+11-03 22:20:36.055 D/BrightnessThermalClamper( 1891): Thermal status observer already started
+11-03 22:20:36.056 D/AudioSystem( 1891): +setParameters(): screen_state=on 
+11-03 22:20:36.056 D/DisplayManagerService( 1891): Ignore redundant display event 0/2 to 10456/6371
+11-03 22:20:36.056 D/DisplayManagerService( 1891): Ignore redundant display event 0/2 to 10410/7792
+11-03 22:20:36.056 D/DisplayManagerService( 1891): Ignore redundant display event 0/2 to 10431/18386
+11-03 22:20:36.056 D/MediaProvider( 3830): Open with FUSE. FilePath: /storage/emulated/0/Music/Recordings/.pending-1794367236-Phase_4_Icy_-_Rad_2026-11-03_22-20.mp3. Uid: 10507. Media Capabilities Uid: 0. ShouldRedact: false. ShouldTranscode: false
+11-03 22:20:36.056 D/DisplayManagerService( 1891): Ignore redundant display event 0/2 to 10479/20023
+11-03 22:20:36.056 D/DisplayManagerService( 1891): Ignore redundant display event 0/2 to 10279/26244
+11-03 22:20:36.057 D/MCLOG   ( 9098): [BrightnessTrigger] onDisplayChanged displayId = 0
+11-03 22:20:36.057 D/AudioALSAHardware( 1158): +setParameters(): screen_state=on
+11-03 22:20:36.058 D/AudioALSAStreamOut( 1158): +setScreenState(), flag 2, mode 1
+11-03 22:20:36.058 D/AudioALSAStreamOut( 1158): +setScreenState(), flag 8, mode 1
+11-03 22:20:36.059 D/MCLOG   ( 9098): [BrightnessManager] displayId = 0 brightness = 0.02815198 nit = 20.147238 level = br1
+11-03 22:20:36.070 I/NetworkScheduler.Stats(25111): (REDACTED) Task %s/%s started execution. cause:%s exec_start_elapsed_seconds: %s
+11-03 22:20:36.074 I/NetworkScheduler.Stats(25111): (REDACTED) Task %s/%s finished executing. cause:%s result: %s elapsed_millis: %s uptime_millis: %s exec_start_elapsed_seconds: %s
+11-03 22:20:36.075 D/AudioUtility( 1158): power_hal_hint - custPowerHint 38, data 0
+11-03 22:20:36.075 D/AudioALSAPlaybackHandlerNormal( 1158): setScreenState(), flag = 0x8, mode = 1, sample_rate(source/target) = 48000/48000, buffer_size(source/target) = 16384/32768, device_support_hifi = 0
+11-03 22:20:36.075 D/AudioALSAPlaybackHandlerNormal( 1158): setScreenState(), flag = 8, rate = 2048, mInterrupt = 0.042667, mode = 1, sample_rate(target) = 48000, buffer_size = 16384, channel = 2, format = 4, reduceInterruptSize = 1024
+11-03 22:20:36.076 D/AudioALSAStreamOut( 1158): +setScreenState(), flag 4, mode 1
+11-03 22:20:36.076 D/AudioALSAStreamOut( 1158): +setScreenState(), flag 32768, mode 1
+11-03 22:20:36.076 D/AudioALSAStreamOut( 1158): +setScreenState(), flag 65536, mode 1
+11-03 22:20:36.076 D/AudioALSAHardware( 1158): -setParameters(): screen_state=on
+11-03 22:20:36.076 W/BTAudioHw( 1158): adev_set_parameterserror paremeter : : ParamsMap=[key: 'screen_state' value: 'on'
+11-03 22:20:36.076 W/BTAudioHw( 1158): ]
+11-03 22:20:36.703 D/power@timer( 1237): [mtkPowerTimer] visRead:0
+11-03 22:20:36.777 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:82
+11-03 22:20:36.777 I/libPowerHal( 1237): [updateFPS] pid(26488) : -1 => 90
+11-03 22:20:36.778 I/libPowerHal( 1237): [perfNotifyAppState] pack:net.programmierecke.radiodroid2, act:net.programmierecke.radiodroid2.ActivityMain, state:5, pid:26488, uid:10507, fps:90
+11-03 22:20:36.778 I/UxUtility( 1237): notifyForegroundApp pack:net.programmierecke.radiodroid2, uid:10507
+11-03 22:20:36.778 I/TouchUtility( 1237): notifyAppState error = NULL
+11-03 22:20:36.812 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=65.54 dur=1006.96 max=215.53 min=10.70
+11-03 22:20:36.817 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=66.75 dur=1003.80 max=178.53 min=8.46
+11-03 22:20:36.817 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:66.760094,dur:1003.59,max:178.44,min:8.37  
+11-03 22:20:36.974 W/AOSP-MdnsDiscoveryManag(25111): Error while decoding multicast packet (2675): 1 [CONTEXT service_id=168 ]
+11-03 22:20:36.975 W/AOSP-MdnsDiscoveryManag(25111): Error while decoding multicast packet (2676): 1 [CONTEXT service_id=168 ]
+11-03 22:20:37.504 I/SurfaceFlinger( 1297): setDesiredDisplayModeSpecs: calling_process=system_server
+11-03 22:20:37.510 I/SurfaceFlinger( 1297): setDesiredDisplayModeSpecs: policy={defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[30.00 Hz, 120.00 Hz], render=[30.00 Hz, 60.00 Hz]}, appRequestRanges={physical=[0.00 Hz, 120.00 Hz], render=[0.00 Hz, 120.00 Hz]} idleScreenConfig=nullptr}
+11-03 22:20:37.511 D/SurfaceFlinger( 1297): setDesiredDisplayModeSpecs[30~120]: by process 1891 uid 1000 for display 0
+11-03 22:20:37.511 D/RefreshRateSelector( 1297): constructAvailableRefreshRates: {defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[30.00 Hz, 120.00 Hz], render=[30.00 Hz, 60.00 Hz]}, appRequestRanges={physical=[0.00 Hz, 120.00 Hz], render=[0.00 Hz, 120.00 Hz]} idleScreenConfig=nullptr} 
+11-03 22:20:37.511 D/RefreshRateSelector( 1297): primary render rates: {fps=30.00 Hz, modePtr={id=3, vsyncRate=30.00 Hz, peakRefreshRate=30.00 Hz}} {fps=40.00 Hz, modePtr={id=0, vsyncRate=120.00 Hz, peakRefreshRate=120.00 Hz}} {fps=45.00 Hz, modePtr={id=1, vsyncRate=90.00 Hz, peakRefreshRate=90.00 Hz}} {fps=60.00 Hz, modePtr={id=2, vsyncRate=60.00 Hz, peakRefreshRate=60.00 Hz}} , isVrrDevice? 0
+11-03 22:20:37.511 D/RefreshRateSelector( 1297): app request render rates: {fps=30.00 Hz, modePtr={id=3, vsyncRate=30.00 Hz, peakRefreshRate=30.00 Hz}} {fps=40.00 Hz, modePtr={id=0, vsyncRate=120.00 Hz, peakRefreshRate=120.00 Hz}} {fps=45.00 Hz, modePtr={id=1, vsyncRate=90.00 Hz, peakRefreshRate=90.00 Hz}} {fps=60.00 Hz, modePtr={id=2, vsyncRate=60.00 Hz, peakRefreshRate=60.00 Hz}} {fps=90.00 Hz, modePtr={id=1, vsyncRate=90.00 Hz, peakRefreshRate=90.00 Hz}} {fps=120.00 Hz, modePtr={id=0, vsyncRate=120.00 Hz, peakRefreshRate=120.00 Hz}} , isVrrDevice? 0
+11-03 22:20:37.511 I/RefreshRateSelector( 1297): constructAvailableRefreshRates: Found m90HzRefreshRateModeOpt at index 1
+11-03 22:20:37.511 I/RefreshRateSelector( 1297): constructAvailableRefreshRates: Found m60HzRefreshRateModeOpt at index 2
+11-03 22:20:37.511 D/RefreshRateSelector( 1297): Special render rates: 
+11-03 22:20:37.511 D/RefreshRateSelector( 1297): [90:120:0]: mTouchBoostRefreshRateAvailable=0, mScrollBoostRefreshRateAvailable=0, mTouchOnBlankNotBoostRefreshRateAvailable=0
+11-03 22:20:37.511 I/RefreshRateSelector( 1297): Display 0 policy changed
+11-03 22:20:37.511 I/RefreshRateSelector( 1297): Previous: {defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[30.00 Hz, 120.00 Hz], render=[30.00 Hz, 120.00 Hz]}, appRequestRanges={physical=[0.00 Hz, 120.00 Hz], render=[0.00 Hz, 120.00 Hz]} idleScreenConfig=nullptr}
+11-03 22:20:37.511 I/RefreshRateSelector( 1297): Current:  DisplayManagerPolicy{defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[30.00 Hz, 120.00 Hz], render=[30.00 Hz, 60.00 Hz]}, appRequestRanges={physical=[0.00 Hz, 120.00 Hz], render=[0.00 Hz, 120.00 Hz]} idleScreenConfig=nullptr}
+11-03 22:20:37.511 I/RefreshRateSelector( 1297): 1 mode changes were performed under the previous policy
+11-03 22:20:37.511 D/SurfaceFlinger( 1297): Setting desired display mode specs: {defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[30.00 Hz, 120.00 Hz], render=[30.00 Hz, 60.00 Hz]}, appRequestRanges={physical=[0.00 Hz, 120.00 Hz], render=[0.00 Hz, 120.00 Hz]} idleScreenConfig=nullptr} for display 0
+11-03 22:20:37.511 I/SurfaceFlinger( 1297): Switching to Scheduler preferred mode 2 (60.00 Hz) for display 0
+11-03 22:20:37.511 D/DisplayModeController( 1297): setDesiredMode 0 {mode={fps=60.00 Hz, modePtr={id=2, vsyncRate=60.00 Hz, peakRefreshRate=60.00 Hz}}, emitEvent=true, force=false}
+11-03 22:20:37.511 D/Scheduler( 1297): MtkOverrideDuration: update vsync 60
+11-03 22:20:37.511 D/Scheduler( 1297): MtkOverrideDuration: reset override duration
+11-03 22:20:37.511 I/PowerHalWrapper( 1297): updateFps(): 60
+11-03 22:20:37.513 I/SurfaceFlinger( 1297): initiateDisplayModeChanges changing active mode from 1(90.00 Hz:0) to 2(60.00 Hz:0) for display 0
+11-03 22:20:37.513 I/hwcomposer( 1167): [HWC] (0) displaySetActiveConfig config:2  
+11-03 22:20:37.514 I/SurfaceFlinger( 1297): initiateDisplayModeChanges active mode changed to 2(60.00 Hz) for display 0. mBrightnessDimingCnt=0
+11-03 22:20:37.521 I/PowerHalWrapper( 1297): updateFps(): 60
+11-03 22:20:37.522 I/DisplayDeviceRepository( 1891): Display device changed render timings: "Built-in Screen", renderFrameRate=60.000004, presentationDeadlineNanos=28600000, appVsyncOffsetNanos=8400000
+11-03 22:20:37.523 I/SurfaceFlinger( 1297): initiateDisplayModeChanges changing active mode from 2(60.00 Hz:0) to 2(60.00 Hz:0) for display 0
+11-03 22:20:37.523 I/PowerHalWrapper( 1297): updateFps(): 60
+11-03 22:20:37.525 D/BrightnessThermalClamper( 1891): Thermal status observer already started
+11-03 22:20:37.529 D/AudioSystem( 1891): +setParameters(): screen_state=on 
+11-03 22:20:37.531 D/AudioALSAHardware( 1158): +setParameters(): screen_state=on
+11-03 22:20:37.531 D/AudioALSAStreamOut( 1158): +setScreenState(), flag 2, mode 1
+11-03 22:20:37.531 D/AudioALSAStreamOut( 1158): +setScreenState(), flag 8, mode 1
+11-03 22:20:37.532 D/DisplayManagerService( 1891): Ignore redundant display event 0/2 to 10456/6371
+11-03 22:20:37.533 D/DisplayManagerService( 1891): Ignore redundant display event 0/2 to 10410/7792
+11-03 22:20:37.533 D/DisplayManagerService( 1891): Ignore redundant display event 0/2 to 10431/18386
+11-03 22:20:37.533 D/DisplayManagerService( 1891): Ignore redundant display event 0/2 to 10479/20023
+11-03 22:20:37.533 D/DisplayManagerService( 1891): Ignore redundant display event 0/2 to 10279/26244
+11-03 22:20:37.537 D/MCLOG   ( 9098): [BrightnessTrigger] onDisplayChanged displayId = 0
+11-03 22:20:37.540 D/MCLOG   ( 9098): [BrightnessManager] displayId = 0 brightness = 0.02815198 nit = 20.147238 level = br1
+11-03 22:20:37.569 D/AudioUtility( 1158): power_hal_hint - custPowerHint 38, data 0
+11-03 22:20:37.569 D/AudioALSAPlaybackHandlerNormal( 1158): setScreenState(), flag = 0x8, mode = 1, sample_rate(source/target) = 48000/48000, buffer_size(source/target) = 16384/32768, device_support_hifi = 0
+11-03 22:20:37.569 D/AudioALSAPlaybackHandlerNormal( 1158): setScreenState(), flag = 8, rate = 2048, mInterrupt = 0.042667, mode = 1, sample_rate(target) = 48000, buffer_size = 16384, channel = 2, format = 4, reduceInterruptSize = 1024
+11-03 22:20:37.569 D/AudioALSAStreamOut( 1158): +setScreenState(), flag 4, mode 1
+11-03 22:20:37.570 D/AudioALSAStreamOut( 1158): +setScreenState(), flag 32768, mode 1
+11-03 22:20:37.570 D/AudioALSAStreamOut( 1158): +setScreenState(), flag 65536, mode 1
+11-03 22:20:37.570 D/AudioALSAHardware( 1158): -setParameters(): screen_state=on
+11-03 22:20:37.571 W/BTAudioHw( 1158): adev_set_parameterserror paremeter : : ParamsMap=[key: 'screen_state' value: 'on'
+11-03 22:20:37.571 W/BTAudioHw( 1158): ]
+11-03 22:20:37.777 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:84
+11-03 22:20:37.825 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=81.99 dur=1012.29 max=23.00 min=8.93
+11-03 22:20:37.833 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=81.68 dur=1016.16 max=24.61 min=6.47
+11-03 22:20:37.834 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:81.644379,dur:1016.60,max:24.70,min:6.43  
+11-03 22:20:37.862 D/RadioPlayer(26488): buffered 3152 ms.
+11-03 22:20:38.777 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:60
+11-03 22:20:38.777 I/libPowerHal( 1237): [updateFPS] pid(26488) : 90 => 60
+11-03 22:20:38.778 I/libPowerHal( 1237): [perfNotifyAppState] pack:net.programmierecke.radiodroid2, act:net.programmierecke.radiodroid2.ActivityMain, state:5, pid:26488, uid:10507, fps:60
+11-03 22:20:38.778 I/UxUtility( 1237): notifyForegroundApp pack:net.programmierecke.radiodroid2, uid:10507
+11-03 22:20:38.778 I/TouchUtility( 1237): notifyAppState error = NULL
+11-03 22:20:38.839 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=60.14 dur=1014.36 max=17.64 min=15.63
+11-03 22:20:38.849 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=60.07 dur=1015.49 max=21.15 min=12.87
+11-03 22:20:38.850 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:60.055187,dur:1015.73,max:21.28,min:12.82  
+11-03 22:20:39.500 D/BufferPoolAccessor2.0(26488): bufferpool2 0xb400007dcd7d03e8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 2765/2770 (recycle/alloc) - 8/5536 (fetch/transfer)
+11-03 22:20:39.504 D/BufferPoolAccessor2.0( 1584): bufferpool2 0xb40000721aa17278 : 3(13824 size) total buffers - 1(4608 size) used buffers - 2766/2769 (recycle/alloc) - 3/2768 (fetch/transfer)
+11-03 22:20:39.673 I/bt_btif_dm( 2807): btif_dm.cc:537 get_cod: remote_cod=0x00001f00
+11-03 22:20:39.704 I/NearbyDiscovery(25111): (REDACTED) DiscoveryService onStartCommand action: %s, startId: %d
+11-03 22:20:39.706 I/NearbyDiscovery(25111): FastPairApiHandler: trigger firmware update check [CONTEXT service_id=265 ]
+11-03 22:20:39.708 I/NearbyDiscovery(25111): (REDACTED) FastPairApiHandler: Send result, package=(%s), requestType=(%s), status=(%s)
+11-03 22:20:39.778 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:60
+11-03 22:20:39.854 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=60.13 dur=1014.53 max=17.38 min=15.88
+11-03 22:20:39.862 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=60.24 dur=1012.64 max=20.74 min=13.04
+11-03 22:20:39.862 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:60.246883,dur:1012.50,max:21.18,min:12.94  
+11-03 22:20:39.875 D/RadioPlayer(26488): buffered 3157 ms.
+11-03 22:20:40.691 D/ccci_mdinit( 1313): (1):monitor_time_update_thread round:3289 ########
+11-03 22:20:40.778 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:60
+11-03 22:20:40.868 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=60.14 dur=1014.26 max=17.84 min=15.61
+11-03 22:20:40.875 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=60.21 dur=1013.09 max=20.81 min=13.02
+11-03 22:20:40.876 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:60.207760,dur:1013.16,max:20.72,min:12.81  
+11-03 22:20:41.257 I/bt_btif_dm( 2807): btif_dm.cc:537 get_cod: remote_cod=0x00001f00
+11-03 22:20:41.279 I/NearbyDiscovery(25111): (REDACTED) DiscoveryService onStartCommand action: %s, startId: %d
+11-03 22:20:41.281 I/NearbyDiscovery(25111): FastPairApiHandler: trigger firmware update check [CONTEXT service_id=265 ]
+11-03 22:20:41.284 I/NearbyDiscovery(25111): (REDACTED) FastPairApiHandler: Send result, package=(%s), requestType=(%s), status=(%s)
+11-03 22:20:41.778 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:60
+11-03 22:20:41.882 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=60.13 dur=1014.42 max=17.53 min=16.05
+11-03 22:20:41.887 D/RadioPlayer(26488): buffered 2890 ms.
+11-03 22:20:41.889 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=60.12 dur=1014.63 max=20.50 min=14.30
+11-03 22:20:41.890 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:60.131676,dur:1014.44,max:20.70,min:13.92  
+11-03 22:20:41.990 W/AOSP-MdnsDiscoveryManag(25111): Error while decoding multicast packet (2681): 1 [CONTEXT service_id=168 ]
+11-03 22:20:41.991 W/AOSP-MdnsDiscoveryManag(25111): Error while decoding multicast packet (2682): 1 [CONTEXT service_id=168 ]
+11-03 22:20:42.091 I/motorola.hardware.sarwifi-srv( 1228): Wifi setting SAR Scenario id=0
+11-03 22:20:42.091 I/motorola.hardware.sarwifi-srv( 1228): Wifi set SAR Scenario id=0
+11-03 22:20:42.544 D/BatteryService( 1891): uevent={POWER_SUPPLY_VOLTAGE_NOW=4445000, POWER_SUPPLY_VBUS_PRESENT=true, POWER_SUPPLY_TYPE=Battery, POWER_SUPPLY_HEALTH=Good, POWER_SUPPLY_TECHNOLOGY=Li-ion, POWER_SUPPLY_CHARGE_FULL_DESIGN=4997000, POWER_SUPPLY_CONSTANT_CHARGE_VOLTAGE=4500, SEQNUM=25101, POWER_SUPPLY_STATUS=Full, POWER_SUPPLY_CYCLE_COUNT=15, POWER_SUPPLY_CAPACITY=100, DEVPATH=/devices/platform/11b20000.i2c/i2c-5/5-0034/11b20000.i2c:mt6375@34:mtk_gauge/power_supply/battery, POWER_SUPPLY_CHARGE_RATE=Turbo, POWER_SUPPLY_CURRENT_AVG=-4200, POWER_SUPPLY_CAPACITY_LEVEL=Full, POWER_SUPPLY_CURRENT_NOW=1800, POWER_SUPPLY_PRESENT=1, POWER_SUPPLY_POWER_WATT=15, POWER_SUPPLY_CHARGE_FULL=5025700, POWER_SUPPLY_TIME_TO_FULL_NOW=0, SUBSYSTEM=power_supply, POWER_SUPPLY_TEMP=310, ACTION=change, POWER_SUPPLY_AGE=100, POWER_SUPPLY_NAME=battery, POWER_SUPPLY_LPD_PRESENT=false, POWER_SUPPLY_CHARGE_COUNTER=5025700}
+11-03 22:20:42.545 D/BatteryService( 1891): uevent={POWER_SUPPLY_VOLTAGE_NOW=4445000, POWER_SUPPLY_VBUS_PRESENT=true, POWER_SUPPLY_TYPE=Battery, POWER_SUPPLY_HEALTH=Good, POWER_SUPPLY_TECHNOLOGY=Li-ion, POWER_SUPPLY_CHARGE_FULL_DESIGN=4997000, POWER_SUPPLY_CONSTANT_CHARGE_VOLTAGE=4500, SEQNUM=25101, POWER_SUPPLY_STATUS=Full, POWER_SUPPLY_CYCLE_COUNT=15, POWER_SUPPLY_CAPACITY=100, DEVPATH=/devices/platform/11b20000.i2c/i2c-5/5-0034/11b20000.i2c:mt6375@34:mtk_gauge/power_supply/battery, POWER_SUPPLY_CHARGE_RATE=Turbo, POWER_SUPPLY_CURRENT_AVG=-4200, POWER_SUPPLY_CAPACITY_LEVEL=Full, POWER_SUPPLY_CURRENT_NOW=1800, POWER_SUPPLY_PRESENT=1, POWER_SUPPLY_POWER_WATT=15, POWER_SUPPLY_CHARGE_FULL=5025700, POWER_SUPPLY_TIME_TO_FULL_NOW=0, SUBSYSTEM=power_supply, POWER_SUPPLY_TEMP=310, ACTION=change, POWER_SUPPLY_AGE=100, POWER_SUPPLY_NAME=battery, POWER_SUPPLY_LPD_PRESENT=false, POWER_SUPPLY_CHARGE_COUNTER=5025700}
+11-03 22:20:42.553 D/PowerUI ( 2651): can't show warning due to - plugged: true status unknown: false
+11-03 22:20:42.558 V/UiModeManager( 1891): updateLocked: null action, mDockState=0, category=null
+11-03 22:20:42.558 D/UiModeManager( 1891): updateConfigurationLocked: mDockState=0; mCarMode=false; mNightMode=com.android.server.UiModeManagerService$1@defdbdf; mNightModeCustomType=-1; uiMode=33
+11-03 22:20:42.564 V/UiModeManager( 1891): updateLocked: null action, mDockState=0, category=null
+11-03 22:20:42.565 D/UiModeManager( 1891): updateConfigurationLocked: mDockState=0; mCarMode=false; mNightMode=com.android.server.UiModeManagerService$1@defdbdf; mNightModeCustomType=-1; uiMode=33
+11-03 22:20:42.568 D/PowerUI ( 2651): can't show warning due to - plugged: true status unknown: false
+11-03 22:20:42.572 V/UiModeManager( 1891): updateLocked: null action, mDockState=0, category=null
+11-03 22:20:42.572 D/PowerUI ( 2651): can't show warning due to - plugged: true status unknown: false
+11-03 22:20:42.572 D/UiModeManager( 1891): updateConfigurationLocked: mDockState=0; mCarMode=false; mNightMode=com.android.server.UiModeManagerService$1@defdbdf; mNightModeCustomType=-1; uiMode=33
+11-03 22:20:42.573 I/motorola.hardware.sarwifi-srv( 1228): Wifi setting SAR Scenario id=59
+11-03 22:20:42.573 I/motorola.hardware.sarwifi-srv( 1228): Wifi set SAR Scenario id=59
+11-03 22:20:42.675 I/bluetooth( 2807): [storage_module.cc(137)] SaveImmediately: Finish rename old config to backup name
+11-03 22:20:42.715 I/bluetooth( 2807): [storage_module.cc(152)] SaveImmediately: Finish SaveImmediately
+11-03 22:20:42.778 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:60
+11-03 22:20:42.897 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=60.10 dur=1014.97 max=17.39 min=15.95
+11-03 22:20:42.906 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=60.01 dur=1016.56 max=20.37 min=11.98
+11-03 22:20:42.907 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:59.992115,dur:1016.80,max:20.41,min:11.79  
+11-03 22:20:43.069 D/WidgetApplication( 4070): updateExistWidget: android.intent.action.BATTERY_CHANGED
+11-03 22:20:43.088 D/WidgetUtil( 4070): width--->208
+11-03 22:20:43.088 D/AdaptWidgetUtil( 4070): isSmallWidget: 202.09886,244.85056,10dp=25.72998
+11-03 22:20:43.090 D/WidgetUtil( 4070): width--->208
+11-03 22:20:43.099 D/WeatherApi( 4070): isOWeather: true
+11-03 22:20:43.099 D/WeatherApi( 4070): isOWeather: true
+11-03 22:20:43.099 D/WeatherApi( 4070): isOWeatherUniversal: false
+11-03 22:20:43.110 D/WeatherApi( 4070): isOWeather: true
+11-03 22:20:43.110 D/WeatherApi( 4070): isOWeather: true
+11-03 22:20:43.110 D/WeatherApi( 4070): isOWeatherUniversal: false
+11-03 22:20:43.116 D/AppWidgetServiceImpl( 1891): Trying to notify widget update for package com.motorola.timeweatherwidget with widget id: 2
+11-03 22:20:43.281 I/NearbyMediums(25111): No BLE Fast/GATT advertisements found in the latest cycle.
+11-03 22:20:43.281 I/NearbyMediums(25111): Current Tracked Scanning Clients are : {NearbyConnections.EnvironmentMonitor, NearbySharing, NearbyConnections.TxAdvertisement}
+11-03 22:20:43.778 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:60
+11-03 22:20:43.900 D/RadioPlayer(26488): buffered 2548 ms.
+11-03 22:20:43.912 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=60.12 dur=1014.71 max=17.33 min=15.98
+11-03 22:20:43.921 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=60.10 dur=1015.03 max=21.33 min=12.70
+11-03 22:20:43.922 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:60.106689,dur:1014.86,max:21.59,min:12.46  
+11-03 22:20:44.748 D/BufferPoolAccessor2.0(26488): bufferpool2 0xb400007dcd7d03e8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 2965/2970 (recycle/alloc) - 8/5936 (fetch/transfer)
+11-03 22:20:44.754 D/BufferPoolAccessor2.0( 1584): bufferpool2 0xb40000721aa17278 : 3(13824 size) total buffers - 1(4608 size) used buffers - 2966/2969 (recycle/alloc) - 3/2968 (fetch/transfer)
+11-03 22:20:44.779 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:60
+11-03 22:20:44.926 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=60.14 dur=1014.27 max=17.22 min=15.97
+11-03 22:20:44.935 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=60.15 dur=1014.10 max=20.30 min=13.06
+11-03 22:20:44.936 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:60.157310,dur:1014.01,max:20.40,min:12.75  
+11-03 22:20:45.779 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:60
+11-03 22:20:45.909 D/RadioPlayer(26488): buffered 2212 ms.
+11-03 22:20:45.941 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=60.12 dur=1014.65 max=17.45 min=15.91
+11-03 22:20:45.950 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=60.07 dur=1015.45 max=21.12 min=13.15
+11-03 22:20:45.951 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:60.053574,dur:1015.76,max:21.25,min:12.93  
+11-03 22:20:46.779 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:60
+11-03 22:20:46.955 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=60.12 dur=1014.56 max=17.54 min=15.24
+11-03 22:20:46.964 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=60.19 dur=1013.50 max=20.29 min=13.30
+11-03 22:20:46.965 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:60.204033,dur:1013.22,max:20.51,min:12.78  
+11-03 22:20:47.008 W/AOSP-MdnsDiscoveryManag(25111): Error while decoding multicast packet (2683): 1 [CONTEXT service_id=168 ]
+11-03 22:20:47.011 W/AOSP-MdnsDiscoveryManag(25111): Error while decoding multicast packet (2684): 1 [CONTEXT service_id=168 ]
+11-03 22:20:47.779 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:60
+11-03 22:20:47.827 D/ActivityManager( 1891): freezing 28150 com.android.settings, reason = oom_cached
+11-03 22:20:47.831 D/ActivityManager( 1891): freezing 7546 com.android.keychain, reason = oom_cached
+11-03 22:20:47.933 D/RadioPlayer(26488): buffered 3114 ms.
+11-03 22:20:47.970 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=60.13 dur=1014.46 max=17.56 min=15.76
+11-03 22:20:47.979 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=60.11 dur=1014.82 max=20.27 min=11.36
+11-03 22:20:47.980 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:60.103947,dur:1014.91,max:20.33,min:11.22  
+11-03 22:20:48.106 I/motorola.hardware.sarwifi-srv( 1228): Wifi setting SAR Scenario id=0
+11-03 22:20:48.106 I/motorola.hardware.sarwifi-srv( 1228): Wifi set SAR Scenario id=0
+11-03 22:20:48.592 I/motorola.hardware.sarwifi-srv( 1228): Wifi setting SAR Scenario id=59
+11-03 22:20:48.592 I/motorola.hardware.sarwifi-srv( 1228): Wifi set SAR Scenario id=59
+11-03 22:20:48.780 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:60
+11-03 22:20:48.984 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=60.14 dur=1014.30 max=17.43 min=15.98
+11-03 22:20:48.991 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=60.26 dur=1012.34 max=21.79 min=13.65
+11-03 22:20:48.992 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:60.267483,dur:1012.15,max:22.10,min:13.44  
+11-03 22:20:49.780 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:60
+11-03 22:20:49.943 D/RadioPlayer(26488): buffered 3120 ms.
+11-03 22:20:49.987 D/BufferPoolAccessor2.0(26488): bufferpool2 0xb400007dcd7d03e8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 3166/3171 (recycle/alloc) - 8/6338 (fetch/transfer)
+11-03 22:20:49.992 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=59.96 dur=1000.62 max=20.52 min=12.44
+11-03 22:20:49.992 D/BufferPoolAccessor2.0( 1584): bufferpool2 0xb40000721aa17278 : 3(13824 size) total buffers - 1(4608 size) used buffers - 3167/3170 (recycle/alloc) - 3/3169 (fetch/transfer)
+11-03 22:20:49.992 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:59.957588,dur:1000.71,max:20.57,min:12.33  
+11-03 22:20:49.999 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=60.11 dur=1014.79 max=17.42 min=15.92
+11-03 22:20:50.780 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:59
+11-03 22:20:51.003 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=60.29 dur=1011.70 max=20.71 min=12.22
+11-03 22:20:51.004 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:60.299252,dur:1011.62,max:20.92,min:12.12  
+11-03 22:20:51.013 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=60.13 dur=1014.39 max=17.30 min=15.95
+11-03 22:20:51.310 I/gle.android.gms(25111): Explicit concurrent mark compact GC freed 18MB AllocSpace bytes, 22(552KB) LOS objects, 74% free, 32MB/128MB, paused 788us,4.931ms total 180.951ms
+11-03 22:20:51.780 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:60
+11-03 22:20:51.949 D/RadioPlayer(26488): buffered 2863 ms.
+11-03 22:20:52.020 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=60.01 dur=1016.46 max=21.02 min=11.58
+11-03 22:20:52.021 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:59.989441,dur:1016.85,max:21.29,min:11.35  
+11-03 22:20:52.025 W/AOSP-MdnsDiscoveryManag(25111): Error while decoding multicast packet (2685): 1 [CONTEXT service_id=168 ]
+11-03 22:20:52.026 W/AOSP-MdnsDiscoveryManag(25111): Error while decoding multicast packet (2686): 1 [CONTEXT service_id=168 ]
+11-03 22:20:52.028 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=60.12 dur=1014.71 max=17.36 min=15.85
+11-03 22:20:52.123 I/bt_btif_dm( 2807): btif_dm.cc:537 get_cod: remote_cod=0x00001f00
+11-03 22:20:52.164 I/NearbyDiscovery(25111): (REDACTED) DiscoveryService onStartCommand action: %s, startId: %d
+11-03 22:20:52.165 I/NearbyDiscovery(25111): FastPairApiHandler: trigger firmware update check [CONTEXT service_id=265 ]
+11-03 22:20:52.169 I/NearbyDiscovery(25111): (REDACTED) FastPairApiHandler: Send result, package=(%s), requestType=(%s), status=(%s)
+11-03 22:20:52.780 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:60
+11-03 22:20:53.033 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=60.18 dur=1013.56 max=21.60 min=12.24
+11-03 22:20:53.034 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:60.192657,dur:1013.41,max:21.63,min:12.19  
+11-03 22:20:53.042 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=60.14 dur=1014.24 max=17.34 min=15.91
+11-03 22:20:53.283 I/NearbyMediums(25111): No BLE Fast/GATT advertisements found in the latest cycle.
+11-03 22:20:53.283 I/NearbyMediums(25111): Current Tracked Scanning Clients are : {NearbyConnections.EnvironmentMonitor, NearbySharing, NearbyConnections.TxAdvertisement}
+11-03 22:20:53.349 I/motorola.hardware.sarwifi-srv( 1228): Wifi setting SAR Scenario id=0
+11-03 22:20:53.349 I/motorola.hardware.sarwifi-srv( 1228): Wifi set SAR Scenario id=0
+11-03 22:20:53.781 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:60
+11-03 22:20:53.963 D/RadioPlayer(26488): buffered 2513 ms.
+11-03 22:20:54.048 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=60.11 dur=1014.75 max=19.81 min=12.53
+11-03 22:20:54.049 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:60.125977,dur:1014.54,max:19.97,min:12.27  
+11-03 22:20:54.057 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=60.11 dur=1014.78 max=17.50 min=15.89
+11-03 22:20:54.317 I/motorola.hardware.sarwifi-srv( 1228): Wifi setting SAR Scenario id=59
+11-03 22:20:54.317 I/motorola.hardware.sarwifi-srv( 1228): Wifi set SAR Scenario id=59
+11-03 22:20:54.782 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:60
+11-03 22:20:55.062 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=60.15 dur=1014.12 max=22.38 min=11.32
+11-03 22:20:55.063 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:60.154537,dur:1014.05,max:22.48,min:11.13  
+11-03 22:20:55.071 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=60.14 dur=1014.32 max=17.32 min=15.96
+11-03 22:20:55.124 I/bluetooth( 2807): [storage_module.cc(137)] SaveImmediately: Finish rename old config to backup name
+11-03 22:20:55.140 I/bluetooth( 2807): [storage_module.cc(152)] SaveImmediately: Finish SaveImmediately
+11-03 22:20:55.235 D/BufferPoolAccessor2.0(26488): bufferpool2 0xb400007dcd7d03e8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 3367/3372 (recycle/alloc) - 8/6740 (fetch/transfer)
+11-03 22:20:55.238 D/BufferPoolAccessor2.0( 1584): bufferpool2 0xb40000721aa17278 : 3(13824 size) total buffers - 1(4608 size) used buffers - 3368/3371 (recycle/alloc) - 3/3370 (fetch/transfer)
+11-03 22:20:55.782 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:60
+11-03 22:20:55.887 I/NetworkScheduler.Stats(25111): (REDACTED) Task %s/%s started execution. cause:%s exec_start_elapsed_seconds: %s
+11-03 22:20:55.891 I/NetworkScheduler.Stats(25111): (REDACTED) Task %s/%s finished executing. cause:%s result: %s elapsed_millis: %s uptime_millis: %s exec_start_elapsed_seconds: %s
+11-03 22:20:55.975 D/RadioPlayer(26488): buffered 2174 ms.
+11-03 22:20:56.078 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=60.07 dur=1015.42 max=22.39 min=11.76
+11-03 22:20:56.078 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:60.070751,dur:1015.47,max:22.67,min:11.52  
+11-03 22:20:56.086 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=60.12 dur=1014.63 max=17.53 min=15.76
+11-03 22:20:56.782 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:60
+11-03 22:20:57.043 W/AOSP-MdnsDiscoveryManag(25111): Error while decoding multicast packet (2687): 1 [CONTEXT service_id=168 ]
+11-03 22:20:57.046 W/AOSP-MdnsDiscoveryManag(25111): Error while decoding multicast packet (2688): 1 [CONTEXT service_id=168 ]
+11-03 22:20:57.090 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=60.27 dur=1012.15 max=20.77 min=11.89
+11-03 22:20:57.090 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:60.269516,dur:1012.12,max:21.07,min:11.64  
+11-03 22:20:57.101 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=60.12 dur=1014.71 max=17.19 min=16.10
+11-03 22:20:57.289 I/bt_btif_dm( 2807): btif_dm.cc:537 get_cod: remote_cod=0x00001f00
+11-03 22:20:57.321 I/NearbyDiscovery(25111): (REDACTED) DiscoveryService onStartCommand action: %s, startId: %d
+11-03 22:20:57.322 I/NearbyDiscovery(25111): FastPairApiHandler: trigger firmware update check [CONTEXT service_id=265 ]
+11-03 22:20:57.323 I/NearbyDiscovery(25111): (REDACTED) FastPairApiHandler: Send result, package=(%s), requestType=(%s), status=(%s)
+11-03 22:20:57.782 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:60
+11-03 22:20:57.988 D/RadioPlayer(26488): buffered 3084 ms.
+11-03 22:20:58.107 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=59.96 dur=1017.29 max=19.61 min=12.95
+11-03 22:20:58.108 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:59.964157,dur:1017.27,max:19.71,min:12.80  
+11-03 22:20:58.115 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=60.13 dur=1014.39 max=17.54 min=15.68
+11-03 22:20:58.783 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:60
+11-03 22:20:58.992 W/AOSP-MdnsDiscoveryManag(25111): Error while decoding multicast packet (2689): 1 [CONTEXT service_id=168 ]
+11-03 22:20:59.122 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=60.11 dur=1014.77 max=19.84 min=13.25
+11-03 22:20:59.123 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:60.099575,dur:1014.98,max:19.95,min:13.16  
+11-03 22:20:59.130 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=60.12 dur=1014.67 max=17.49 min=15.83
+11-03 22:20:59.783 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:60
+11-03 22:21:00.001 D/RadioPlayer(26488): buffered 3088 ms.
+11-03 22:21:00.008 V/KeyguardStatusViewController( 2651): onTimeChanged
+11-03 22:21:00.062 I/BufferQueueProducer( 1297): [StatusBar#92](this:0xb4000070ea179db0,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=0.02 dur=59985.92 max=59985.92 min=59985.92
+11-03 22:21:00.136 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=60.14 dur=1014.38 max=22.53 min=11.27
+11-03 22:21:00.137 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:60.140728,dur:1014.29,max:22.75,min:11.28  
+11-03 22:21:00.139 I/bt_btif_dm( 2807): btif_dm.cc:537 get_cod: remote_cod=0x00001f00
+11-03 22:21:00.145 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=60.11 dur=1014.86 max=17.44 min=15.58
+11-03 22:21:00.165 I/NearbyDiscovery(25111): (REDACTED) DiscoveryService onStartCommand action: %s, startId: %d
+11-03 22:21:00.166 I/NearbyDiscovery(25111): FastPairApiHandler: trigger firmware update check [CONTEXT service_id=265 ]
+11-03 22:21:00.168 I/NearbyDiscovery(25111): (REDACTED) FastPairApiHandler: Send result, package=(%s), requestType=(%s), status=(%s)
+11-03 22:21:00.290 I/bluetooth( 2807): [storage_module.cc(137)] SaveImmediately: Finish rename old config to backup name
+11-03 22:21:00.306 I/bluetooth( 2807): [storage_module.cc(152)] SaveImmediately: Finish SaveImmediately
+11-03 22:21:00.448 D/BufferPoolAccessor2.0(26488): bufferpool2 0xb400007dcd7d03e8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 3567/3572 (recycle/alloc) - 8/7140 (fetch/transfer)
+11-03 22:21:00.453 D/BufferPoolAccessor2.0( 1584): bufferpool2 0xb40000721aa17278 : 3(13824 size) total buffers - 1(4608 size) used buffers - 3568/3571 (recycle/alloc) - 3/3570 (fetch/transfer)
+11-03 22:21:00.783 I/libPerfCtl( 1237): xgfGetFPS pid:2651 fps:-1
+11-03 22:21:00.783 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:60
+11-03 22:21:01.150 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=60.17 dur=1013.78 max=20.84 min=11.56
+11-03 22:21:01.151 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:60.163784,dur:1013.90,max:20.88,min:11.64  
+11-03 22:21:01.159 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=60.12 dur=1014.57 max=17.35 min=15.96
+11-03 22:21:01.210 I/PhenotypeProcessReaper( 4904): Memory state is: 200
+11-03 22:21:01.783 I/libPerfCtl( 1237): xgfGetFPS pid:2651 fps:-1
+11-03 22:21:01.784 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:60
+11-03 22:21:02.014 D/RadioPlayer(26488): buffered 2822 ms.
+11-03 22:21:02.061 W/AOSP-MdnsDiscoveryManag(25111): Error while decoding multicast packet (2692): 1 [CONTEXT service_id=168 ]
+11-03 22:21:02.062 W/AOSP-MdnsDiscoveryManag(25111): Error while decoding multicast packet (2693): 1 [CONTEXT service_id=168 ]
+11-03 22:21:02.165 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=60.08 dur=1015.33 max=21.92 min=11.33
+11-03 22:21:02.166 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:60.082150,dur:1015.28,max:22.02,min:11.29  
+11-03 22:21:02.174 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=60.12 dur=1014.61 max=17.24 min=15.99
+11-03 22:21:02.572 D/BatteryService( 1891): uevent={POWER_SUPPLY_VOLTAGE_NOW=4446000, POWER_SUPPLY_VBUS_PRESENT=true, POWER_SUPPLY_TYPE=Battery, POWER_SUPPLY_HEALTH=Good, POWER_SUPPLY_TECHNOLOGY=Li-ion, POWER_SUPPLY_CHARGE_FULL_DESIGN=4997000, POWER_SUPPLY_CONSTANT_CHARGE_VOLTAGE=4500, SEQNUM=25102, POWER_SUPPLY_STATUS=Full, POWER_SUPPLY_CYCLE_COUNT=15, POWER_SUPPLY_CAPACITY=100, DEVPATH=/devices/platform/11b20000.i2c/i2c-5/5-0034/11b20000.i2c:mt6375@34:mtk_gauge/power_supply/battery, POWER_SUPPLY_CHARGE_RATE=Turbo, POWER_SUPPLY_CURRENT_AVG=-12500, POWER_SUPPLY_CAPACITY_LEVEL=Full, POWER_SUPPLY_CURRENT_NOW=-600, POWER_SUPPLY_PRESENT=1, POWER_SUPPLY_POWER_WATT=15, POWER_SUPPLY_CHARGE_FULL=5025700, POWER_SUPPLY_TIME_TO_FULL_NOW=0, SUBSYSTEM=power_supply, POWER_SUPPLY_TEMP=310, ACTION=change, POWER_SUPPLY_AGE=100, POWER_SUPPLY_NAME=battery, POWER_SUPPLY_LPD_PRESENT=false, POWER_SUPPLY_CHARGE_COUNTER=5025700}
+11-03 22:21:02.573 D/BatteryService( 1891): uevent={POWER_SUPPLY_VOLTAGE_NOW=4446000, POWER_SUPPLY_VBUS_PRESENT=true, POWER_SUPPLY_TYPE=Battery, POWER_SUPPLY_HEALTH=Good, POWER_SUPPLY_TECHNOLOGY=Li-ion, POWER_SUPPLY_CHARGE_FULL_DESIGN=4997000, POWER_SUPPLY_CONSTANT_CHARGE_VOLTAGE=4500, SEQNUM=25102, POWER_SUPPLY_STATUS=Full, POWER_SUPPLY_CYCLE_COUNT=15, POWER_SUPPLY_CAPACITY=100, DEVPATH=/devices/platform/11b20000.i2c/i2c-5/5-0034/11b20000.i2c:mt6375@34:mtk_gauge/power_supply/battery, POWER_SUPPLY_CHARGE_RATE=Turbo, POWER_SUPPLY_CURRENT_AVG=-12500, POWER_SUPPLY_CAPACITY_LEVEL=Full, POWER_SUPPLY_CURRENT_NOW=-600, POWER_SUPPLY_PRESENT=1, POWER_SUPPLY_POWER_WATT=15, POWER_SUPPLY_CHARGE_FULL=5025700, POWER_SUPPLY_TIME_TO_FULL_NOW=0, SUBSYSTEM=power_supply, POWER_SUPPLY_TEMP=310, ACTION=change, POWER_SUPPLY_AGE=100, POWER_SUPPLY_NAME=battery, POWER_SUPPLY_LPD_PRESENT=false, POWER_SUPPLY_CHARGE_COUNTER=5025700}
+11-03 22:21:02.582 D/PowerUI ( 2651): can't show warning due to - plugged: true status unknown: false
+11-03 22:21:02.590 V/UiModeManager( 1891): updateLocked: null action, mDockState=0, category=null
+11-03 22:21:02.591 D/UiModeManager( 1891): updateConfigurationLocked: mDockState=0; mCarMode=false; mNightMode=com.android.server.UiModeManagerService$1@defdbdf; mNightModeCustomType=-1; uiMode=33
+11-03 22:21:02.591 D/PowerUI ( 2651): can't show warning due to - plugged: true status unknown: false
+11-03 22:21:02.598 V/UiModeManager( 1891): updateLocked: null action, mDockState=0, category=null
+11-03 22:21:02.599 D/UiModeManager( 1891): updateConfigurationLocked: mDockState=0; mCarMode=false; mNightMode=com.android.server.UiModeManagerService$1@defdbdf; mNightModeCustomType=-1; uiMode=33
+11-03 22:21:02.605 D/PowerUI ( 2651): can't show warning due to - plugged: true status unknown: false
+11-03 22:21:02.608 V/UiModeManager( 1891): updateLocked: null action, mDockState=0, category=null
+11-03 22:21:02.608 D/UiModeManager( 1891): updateConfigurationLocked: mDockState=0; mCarMode=false; mNightMode=com.android.server.UiModeManagerService$1@defdbdf; mNightModeCustomType=-1; uiMode=33
+11-03 22:21:02.784 I/libPerfCtl( 1237): xgfGetFPS pid:2651 fps:-1
+11-03 22:21:02.784 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:60
+11-03 22:21:03.105 D/WidgetApplication( 4070): updateExistWidget: android.intent.action.BATTERY_CHANGED
+11-03 22:21:03.180 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=60.15 dur=1014.14 max=20.81 min=12.29
+11-03 22:21:03.180 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:60.148758,dur:1014.15,max:20.81,min:12.24  
+11-03 22:21:03.188 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=60.14 dur=1014.35 max=17.25 min=15.79
+11-03 22:21:03.284 I/NearbyMediums(25111): No BLE Fast/GATT advertisements found in the latest cycle.
+11-03 22:21:03.285 I/NearbyMediums(25111): Current Tracked Scanning Clients are : {NearbyConnections.EnvironmentMonitor, NearbySharing, NearbyConnections.TxAdvertisement}
+11-03 22:21:03.784 I/libPerfCtl( 1237): xgfGetFPS pid:2651 fps:-1
+11-03 22:21:03.784 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:60
+11-03 22:21:04.025 D/RadioPlayer(26488): buffered 2482 ms.
+11-03 22:21:04.193 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=60.18 dur=1013.64 max=23.09 min=12.00
+11-03 22:21:04.194 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:60.175064,dur:1013.71,max:23.38,min:11.91  
+11-03 22:21:04.203 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=60.13 dur=1014.55 max=17.57 min=15.76
+11-03 22:21:04.784 I/libPerfCtl( 1237): xgfGetFPS pid:2651 fps:-1
+11-03 22:21:04.784 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:60
+11-03 22:21:05.208 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=60.09 dur=1015.17 max=21.42 min=12.14
+11-03 22:21:05.209 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:60.099323,dur:1014.99,max:21.62,min:11.93  
+11-03 22:21:05.217 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=60.13 dur=1014.52 max=17.51 min=15.95
+11-03 22:21:05.307 I/bt_btif_dm( 2807): btif_dm.cc:537 get_cod: remote_cod=0x00001f00
+11-03 22:21:05.320 D/TrafficStats( 6723): tagSocket(170) with statsTag=0xffffffff, statsUid=-1
+11-03 22:21:05.336 I/NearbyDiscovery(25111): (REDACTED) DiscoveryService onStartCommand action: %s, startId: %d
+11-03 22:21:05.337 I/NearbyDiscovery(25111): FastPairApiHandler: trigger firmware update check [CONTEXT service_id=265 ]
+11-03 22:21:05.338 I/NearbyDiscovery(25111): (REDACTED) FastPairApiHandler: Send result, package=(%s), requestType=(%s), status=(%s)
+11-03 22:21:05.696 D/BufferPoolAccessor2.0(26488): bufferpool2 0xb400007dcd7d03e8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 3767/3772 (recycle/alloc) - 8/7540 (fetch/transfer)
+11-03 22:21:05.701 D/BufferPoolAccessor2.0( 1584): bufferpool2 0xb40000721aa17278 : 3(13824 size) total buffers - 1(4608 size) used buffers - 3768/3771 (recycle/alloc) - 3/3770 (fetch/transfer)
+11-03 22:21:05.774 I/motorola.hardware.sarwifi-srv( 1228): Wifi setting SAR Scenario id=0
+11-03 22:21:05.774 I/motorola.hardware.sarwifi-srv( 1228): Wifi set SAR Scenario id=0
+11-03 22:21:05.784 I/libPerfCtl( 1237): xgfGetFPS pid:2651 fps:-1
+11-03 22:21:05.784 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:60
+11-03 22:21:05.893 I/GmscoreIpa(25111): Starting mediastore instant index [CONTEXT service_id=255 ]
+11-03 22:21:05.915 W/BoostOptController( 1891): not supported hint: 114
+11-03 22:21:05.915 V/PowerManager( 1891): wakeUp time=98779247 reason=WAKE_REASON_WAKE_KEY details=android.policy:KEY by (android) callers=com.android.server.policy.WindowWakeUpPolicy.wakeUp:249 com.android.server.policy.WindowWakeUpPolicy.wakeUpFromKey:129 com.android.server.policy.PhoneWindowManager.wakeUpFromWakeKey:7734 
+11-03 22:21:05.916 V/PowerManager( 1891): wakeUp time=98779247 reason=WAKE_REASON_WAKE_KEY details=android.policy:KEY by (android) callers=com.android.server.policy.WindowWakeUpPolicy.wakeUp:249 com.android.server.policy.WindowWakeUpPolicy.wakeUpFromKey:129 com.android.server.policy.PhoneWindowManager.wakeUpFromWakeKey:7734 
+11-03 22:21:06.039 D/RadioPlayer(26488): buffered 2145 ms.
+11-03 22:21:06.223 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=60.14 dur=1014.22 max=22.26 min=13.02
+11-03 22:21:06.223 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:60.144012,dur:1014.23,max:22.46,min:12.96  
+11-03 22:21:06.232 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=60.11 dur=1014.85 max=17.52 min=15.80
+11-03 22:21:06.784 I/libPerfCtl( 1237): xgfGetFPS pid:2651 fps:-1
+11-03 22:21:06.784 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:60
+11-03 22:21:06.850 D/PipelineWatcher(26488): [0xb400007d1d8bd858] pipelineFull: too many frames in pipeline (4)
+11-03 22:21:07.032 I/motorola.hardware.sarwifi-srv( 1228): Wifi setting SAR Scenario id=59
+11-03 22:21:07.032 I/motorola.hardware.sarwifi-srv( 1228): Wifi set SAR Scenario id=59
+11-03 22:21:07.078 W/AOSP-MdnsDiscoveryManag(25111): Error while decoding multicast packet (2696): 1 [CONTEXT service_id=168 ]
+11-03 22:21:07.080 W/AOSP-MdnsDiscoveryManag(25111): Error while decoding multicast packet (2697): 1 [CONTEXT service_id=168 ]
+11-03 22:21:07.237 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=60.13 dur=1014.49 max=20.90 min=12.94
+11-03 22:21:07.238 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:60.132484,dur:1014.43,max:21.01,min:12.78  
+11-03 22:21:07.246 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=60.15 dur=1014.18 max=17.60 min=15.64
+11-03 22:21:07.267 I/libPowerHal( 1237): [perfLockAcq] idx:3 hdl:50350 hint:25 pid:1237 duration:10000 lock_user:mtkpower@1.0-se => ret_hdl:50350
+11-03 22:21:07.268 D/SurfaceFlinger( 1297): calculateTimeoutTime, triggerInterval = 2 sec + 999999461 nsec
+11-03 22:21:07.268 I/libPowerHal( 1237): [PE] MTKPOWER_HINT_APP_TOUCH update cmd:3408b00 param:1
+11-03 22:21:07.270 I/libPowerHal( 1237): [perfLockRel] hdl:50350, idx:3
+11-03 22:21:07.270 I/libPowerHal( 1237): [PD] MTKPOWER_HINT_APP_TOUCH update cmd:3408b00 param:0
+11-03 22:21:07.286 I/SurfaceFlinger( 1297): setDesiredDisplayModeSpecs: calling_process=system_server
+11-03 22:21:07.292 I/SurfaceFlinger( 1297): setDesiredDisplayModeSpecs: policy={defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[30.00 Hz, 120.00 Hz], render=[30.00 Hz, 120.00 Hz]}, appRequestRanges={physical=[0.00 Hz, 120.00 Hz], render=[0.00 Hz, 120.00 Hz]} idleScreenConfig=nullptr}
+11-03 22:21:07.292 D/SurfaceFlinger( 1297): setDesiredDisplayModeSpecs[30~120]: by process 1891 uid 1000 for display 0
+11-03 22:21:07.292 D/RefreshRateSelector( 1297): constructAvailableRefreshRates: {defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[30.00 Hz, 120.00 Hz], render=[30.00 Hz, 120.00 Hz]}, appRequestRanges={physical=[0.00 Hz, 120.00 Hz], render=[0.00 Hz, 120.00 Hz]} idleScreenConfig=nullptr} 
+11-03 22:21:07.292 D/RefreshRateSelector( 1297): primary render rates: {fps=30.00 Hz, modePtr={id=3, vsyncRate=30.00 Hz, peakRefreshRate=30.00 Hz}} {fps=40.00 Hz, modePtr={id=0, vsyncRate=120.00 Hz, peakRefreshRate=120.00 Hz}} {fps=45.00 Hz, modePtr={id=1, vsyncRate=90.00 Hz, peakRefreshRate=90.00 Hz}} {fps=60.00 Hz, modePtr={id=2, vsyncRate=60.00 Hz, peakRefreshRate=60.00 Hz}} {fps=90.00 Hz, modePtr={id=1, vsyncRate=90.00 Hz, peakRefreshRate=90.00 Hz}} {fps=120.00 Hz, modePtr={id=0, vsyncRate=120.00 Hz, peakRefreshRate=120.00 Hz}} , isVrrDevice? 0
+11-03 22:21:07.292 D/RefreshRateSelector( 1297): app request render rates: {fps=30.00 Hz, modePtr={id=3, vsyncRate=30.00 Hz, peakRefreshRate=30.00 Hz}} {fps=40.00 Hz, modePtr={id=0, vsyncRate=120.00 Hz, peakRefreshRate=120.00 Hz}} {fps=45.00 Hz, modePtr={id=1, vsyncRate=90.00 Hz, peakRefreshRate=90.00 Hz}} {fps=60.00 Hz, modePtr={id=2, vsyncRate=60.00 Hz, peakRefreshRate=60.00 Hz}} {fps=90.00 Hz, modePtr={id=1, vsyncRate=90.00 Hz, peakRefreshRate=90.00 Hz}} {fps=120.00 Hz, modePtr={id=0, vsyncRate=120.00 Hz, peakRefreshRate=120.00 Hz}} , isVrrDevice? 0
+11-03 22:21:07.292 I/RefreshRateSelector( 1297): constructAvailableRefreshRates: Found m90HzRefreshRateModeOpt at index 1
+11-03 22:21:07.292 I/RefreshRateSelector( 1297): constructAvailableRefreshRates: Found m60HzRefreshRateModeOpt at index 2
+11-03 22:21:07.292 I/RefreshRateSelector( 1297): constructAvailableRefreshRates: Found m90HzRefreshRateModeOpt at index 1
+11-03 22:21:07.292 D/RefreshRateSelector( 1297): Special render rates: 
+11-03 22:21:07.292 D/RefreshRateSelector( 1297): found  TouchBoostRefreshRate: {fps=90.00 Hz, modePtr={id=1, vsyncRate=90.00 Hz, peakRefreshRate=90.00 Hz}}
+11-03 22:21:07.292 D/RefreshRateSelector( 1297): found  ScrollBoostRefreshRate: {fps=120.00 Hz, modePtr={id=0, vsyncRate=120.00 Hz, peakRefreshRate=120.00 Hz}}
+11-03 22:21:07.292 D/RefreshRateSelector( 1297): [90:120:0]: mTouchBoostRefreshRateAvailable=1, mScrollBoostRefreshRateAvailable=1, mTouchOnBlankNotBoostRefreshRateAvailable=0
+11-03 22:21:07.292 I/RefreshRateSelector( 1297): Display 0 policy changed
+11-03 22:21:07.292 I/RefreshRateSelector( 1297): Previous: {defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[30.00 Hz, 120.00 Hz], render=[30.00 Hz, 60.00 Hz]}, appRequestRanges={physical=[0.00 Hz, 120.00 Hz], render=[0.00 Hz, 120.00 Hz]} idleScreenConfig=nullptr}
+11-03 22:21:07.292 I/RefreshRateSelector( 1297): Current:  DisplayManagerPolicy{defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[30.00 Hz, 120.00 Hz], render=[30.00 Hz, 120.00 Hz]}, appRequestRanges={physical=[0.00 Hz, 120.00 Hz], render=[0.00 Hz, 120.00 Hz]} idleScreenConfig=nullptr}
+11-03 22:21:07.292 I/RefreshRateSelector( 1297): 1 mode changes were performed under the previous policy
+11-03 22:21:07.292 D/SurfaceFlinger( 1297): Setting desired display mode specs: {defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[30.00 Hz, 120.00 Hz], render=[30.00 Hz, 120.00 Hz]}, appRequestRanges={physical=[0.00 Hz, 120.00 Hz], render=[0.00 Hz, 120.00 Hz]} idleScreenConfig=nullptr} for display 0
+11-03 22:21:07.292 I/SurfaceFlinger( 1297): Switching to Scheduler preferred mode 1 (90.00 Hz) for display 0
+11-03 22:21:07.292 D/DisplayModeController( 1297): setDesiredMode 0 {mode={fps=90.00 Hz, modePtr={id=1, vsyncRate=90.00 Hz, peakRefreshRate=90.00 Hz}}, emitEvent=true, force=false}
+11-03 22:21:07.293 D/Scheduler( 1297): MtkOverrideDuration: update vsync 90
+11-03 22:21:07.293 D/Scheduler( 1297): MtkOverrideDuration: reset override duration
+11-03 22:21:07.293 I/PowerHalWrapper( 1297): updateFps(): 90
+11-03 22:21:07.301 I/SurfaceFlinger( 1297): initiateDisplayModeChanges changing active mode from 2(60.00 Hz:0) to 1(90.00 Hz:0) for display 0
+11-03 22:21:07.301 I/hwcomposer( 1167): [HWC] (0) displaySetActiveConfig config:1  
+11-03 22:21:07.301 I/SurfaceFlinger( 1297): initiateDisplayModeChanges active mode changed to 1(90.00 Hz) for display 0. mBrightnessDimingCnt=0
+11-03 22:21:07.307 D/MediaProvider( 3830): Moving /storage/emulated/0/Music/Recordings/.pending-1794367236-Phase_4_Icy_-_Rad_2026-11-03_22-20.mp3 to /storage/emulated/0/Music/Recordings/Phase_4_Icy_-_Rad_2026-11-03_22-20.mp3
+11-03 22:21:07.317 I/PowerHalWrapper( 1297): updateFps(): 90
+11-03 22:21:07.318 I/DisplayDeviceRepository( 1891): Display device changed render timings: "Built-in Screen", renderFrameRate=90.0, presentationDeadlineNanos=24777778, appVsyncOffsetNanos=-8000000
+11-03 22:21:07.319 I/SurfaceFlinger( 1297): initiateDisplayModeChanges changing active mode from 1(90.00 Hz:0) to 1(90.00 Hz:0) for display 0
+11-03 22:21:07.319 I/PowerHalWrapper( 1297): updateFps(): 90
+11-03 22:21:07.322 D/AudioSystem( 1891): +setParameters(): screen_state=on 
+11-03 22:21:07.323 D/DisplayManagerService( 1891): Ignore redundant display event 0/2 to 10456/6371
+11-03 22:21:07.324 D/DisplayManagerService( 1891): Ignore redundant display event 0/2 to 10410/7792
+11-03 22:21:07.325 D/AudioALSAHardware( 1158): +setParameters(): screen_state=on
+11-03 22:21:07.325 D/BrightnessThermalClamper( 1891): Thermal status observer already started
+11-03 22:21:07.325 D/MCLOG   ( 9098): [BrightnessTrigger] onDisplayChanged displayId = 0
+11-03 22:21:07.325 I/PlayerServiceFileSource( 1547): StagefrightMetadataRetriever::setDataSource(FD URL suppressed)
+11-03 22:21:07.326 D/StagefrightMetadataRetriever( 1547): setDataSource(13, 0, 827745)
+11-03 22:21:07.326 D/AudioALSAStreamOut( 1158): +setScreenState(), flag 2, mode 1
+11-03 22:21:07.326 D/AudioALSAStreamOut( 1158): +setScreenState(), flag 8, mode 1
+11-03 22:21:07.326 D/MCLOG   ( 9098): [BrightnessManager] displayId = 0 brightness = 0.02815198 nit = 20.147238 level = br1
+11-03 22:21:07.327 D/DisplayManagerService( 1891): Ignore redundant display event 0/2 to 10431/18386
+11-03 22:21:07.327 D/DisplayManagerService( 1891): Ignore redundant display event 0/2 to 10479/20023
+11-03 22:21:07.327 D/DisplayManagerService( 1891): Ignore redundant display event 0/2 to 10279/26244
+11-03 22:21:07.346 W/MediaProvider( 3830): Ignoring mutation of date_expires from net.programmierecke.radiodroid2
+11-03 22:21:07.347 I/UriTaskContentObserver(25111): (REDACTED) Throttling content uri change event for %s
+11-03 22:21:07.348 I/UriTaskContentObserver(25111): (REDACTED) Throttling content uri change event for %s
+11-03 22:21:07.349 D/MediaProvider( 3830): Identical paths /storage/emulated/0/Music/Recordings/Phase_4_Icy_-_Rad_2026-11-03_22-20.mp3; not moving
+11-03 22:21:07.350 D/AudioUtility( 1158): power_hal_hint - custPowerHint 38, data 0
+11-03 22:21:07.350 D/AudioALSAPlaybackHandlerNormal( 1158): setScreenState(), flag = 0x8, mode = 1, sample_rate(source/target) = 48000/48000, buffer_size(source/target) = 16384/32768, device_support_hifi = 0
+11-03 22:21:07.350 D/AudioALSAPlaybackHandlerNormal( 1158): setScreenState(), flag = 8, rate = 2048, mInterrupt = 0.042667, mode = 1, sample_rate(target) = 48000, buffer_size = 16384, channel = 2, format = 4, reduceInterruptSize = 1024
+11-03 22:21:07.350 D/AudioALSAStreamOut( 1158): +setScreenState(), flag 4, mode 1
+11-03 22:21:07.350 D/AudioALSAStreamOut( 1158): +setScreenState(), flag 32768, mode 1
+11-03 22:21:07.350 D/AudioALSAStreamOut( 1158): +setScreenState(), flag 65536, mode 1
+11-03 22:21:07.351 D/AudioALSAHardware( 1158): -setParameters(): screen_state=on
+11-03 22:21:07.351 I/NetworkScheduler.Stats(25111): (REDACTED) Task %s/%s started execution. cause:%s exec_start_elapsed_seconds: %s
+11-03 22:21:07.351 W/BTAudioHw( 1158): adev_set_parameterserror paremeter : : ParamsMap=[key: 'screen_state' value: 'on'
+11-03 22:21:07.351 W/BTAudioHw( 1158): ]
+11-03 22:21:07.353 I/UriTaskContentObserver(25111): (REDACTED) Throttling content uri change event for %s
+11-03 22:21:07.353 I/UriTaskContentObserver(25111): (REDACTED) Throttling content uri change event for %s
+11-03 22:21:07.355 I/NetworkScheduler.Stats(25111): (REDACTED) Task %s/%s finished executing. cause:%s result: %s elapsed_millis: %s uptime_millis: %s exec_start_elapsed_seconds: %s
+11-03 22:21:07.357 I/PlayerServiceFileSource( 1547): StagefrightMetadataRetriever::setDataSource(FD URL suppressed)
+11-03 22:21:07.357 D/StagefrightMetadataRetriever( 1547): setDataSource(13, 0, 827745)
+11-03 22:21:07.374 D/Recordings(26488): Updating recordings list
+11-03 22:21:07.396 D/Recordings(26488): Updating recordings list
+11-03 22:21:07.688 I/mtkpower_client( 1387): perf_lock_acq, hdl:0, dur:30000, num:2, tid:1387
+11-03 22:21:07.690 I/mtkpower_client( 1387): ret_hdl:50351
+11-03 22:21:07.691 I/libPowerHal( 1237): [perfLockAcq] idx:3 hdl:50351 hint:-1 pid:1387 duration:30000 lock_user:fpsgo => ret_hdl:50351
+11-03 22:21:07.691 I/mtkpower_client( 1387): perf_lock_rel, hdl:50351, tid:1387
+11-03 22:21:07.692 I/libPowerHal( 1237): [PE] fpsgo update cmd:1408300, param:100
+11-03 22:21:07.693 I/libPowerHal( 1237): [perfLockRel] hdl:50351, idx:3
+11-03 22:21:07.694 I/libPowerHal( 1237): [PD] fpsgo update cmd:1408300 param:0
+11-03 22:21:07.704 I/mtkpower_client( 1387): perf_lock_acq, hdl:0, dur:30000, num:2, tid:1387
+11-03 22:21:07.705 I/mtkpower_client( 1387): ret_hdl:50352
+11-03 22:21:07.705 I/libPowerHal( 1237): [perfLockAcq] idx:3 hdl:50352 hint:-1 pid:1387 duration:30000 lock_user:fpsgo => ret_hdl:50352
+11-03 22:21:07.705 I/mtkpower_client( 1387): perf_lock_rel, hdl:50352, tid:1387
+11-03 22:21:07.706 I/libPowerHal( 1237): [PE] fpsgo update cmd:1408300, param:100
+11-03 22:21:07.707 I/libPowerHal( 1237): [perfLockRel] hdl:50352, idx:3
+11-03 22:21:07.707 I/libPowerHal( 1237): [PD] fpsgo update cmd:1408300 param:0
+11-03 22:21:07.785 I/libPerfCtl( 1237): xgfGetFPS pid:2651 fps:-1
+11-03 22:21:07.785 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:70
+11-03 22:21:07.785 I/libPowerHal( 1237): [updateFPS] pid(26488) : 60 => 90
+11-03 22:21:07.786 I/libPowerHal( 1237): [perfNotifyAppState] pack:net.programmierecke.radiodroid2, act:net.programmierecke.radiodroid2.ActivityMain, state:5, pid:26488, uid:10507, fps:90
+11-03 22:21:07.786 I/UxUtility( 1237): notifyForegroundApp pack:net.programmierecke.radiodroid2, uid:10507
+11-03 22:21:07.787 I/TouchUtility( 1237): notifyAppState error = NULL
+11-03 22:21:08.040 D/RadioPlayer(26488): buffered 3064 ms.
+11-03 22:21:08.156 I/bt_btif_dm( 2807): btif_dm.cc:537 get_cod: remote_cod=0x00001f00
+11-03 22:21:08.176 I/NearbyDiscovery(25111): (REDACTED) DiscoveryService onStartCommand action: %s, startId: %d
+11-03 22:21:08.177 I/NearbyDiscovery(25111): FastPairApiHandler: trigger firmware update check [CONTEXT service_id=265 ]
+11-03 22:21:08.180 I/NearbyDiscovery(25111): (REDACTED) FastPairApiHandler: Send result, package=(%s), requestType=(%s), status=(%s)
+11-03 22:21:08.237 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=79.99 dur=1000.15 max=24.14 min=8.21
+11-03 22:21:08.238 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:79.991486,dur:1000.11,max:24.29,min:8.18  
+11-03 22:21:08.308 I/bluetooth( 2807): [storage_module.cc(137)] SaveImmediately: Finish rename old config to backup name
+11-03 22:21:08.327 I/bluetooth( 2807): [storage_module.cc(152)] SaveImmediately: Finish SaveImmediately
+11-03 22:21:08.407 I/mtkpower_client( 1387): perf_lock_acq, hdl:0, dur:30000, num:2, tid:1387
+11-03 22:21:08.408 I/mtkpower_client( 1387): ret_hdl:50353
+11-03 22:21:08.409 I/libPowerHal( 1237): [perfLockAcq] idx:3 hdl:50353 hint:-1 pid:1387 duration:30000 lock_user:fpsgo => ret_hdl:50353
+11-03 22:21:08.410 I/libPowerHal( 1237): [PE] fpsgo update cmd:1408300, param:100
+11-03 22:21:08.785 I/libPerfCtl( 1237): xgfGetFPS pid:2651 fps:-1
+11-03 22:21:08.786 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:80
+11-03 22:21:08.786 I/SurfaceFlinger( 1297): setDesiredDisplayModeSpecs: calling_process=system_server
+11-03 22:21:08.787 I/SurfaceFlinger( 1297): setDesiredDisplayModeSpecs: policy={defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[30.00 Hz, 120.00 Hz], render=[30.00 Hz, 60.00 Hz]}, appRequestRanges={physical=[0.00 Hz, 120.00 Hz], render=[0.00 Hz, 120.00 Hz]} idleScreenConfig=nullptr}
+11-03 22:21:08.787 D/SurfaceFlinger( 1297): setDesiredDisplayModeSpecs[30~120]: by process 1891 uid 1000 for display 0
+11-03 22:21:08.787 D/RefreshRateSelector( 1297): constructAvailableRefreshRates: {defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[30.00 Hz, 120.00 Hz], render=[30.00 Hz, 60.00 Hz]}, appRequestRanges={physical=[0.00 Hz, 120.00 Hz], render=[0.00 Hz, 120.00 Hz]} idleScreenConfig=nullptr} 
+11-03 22:21:08.787 D/RefreshRateSelector( 1297): primary render rates: {fps=30.00 Hz, modePtr={id=3, vsyncRate=30.00 Hz, peakRefreshRate=30.00 Hz}} {fps=40.00 Hz, modePtr={id=0, vsyncRate=120.00 Hz, peakRefreshRate=120.00 Hz}} {fps=45.00 Hz, modePtr={id=1, vsyncRate=90.00 Hz, peakRefreshRate=90.00 Hz}} {fps=60.00 Hz, modePtr={id=2, vsyncRate=60.00 Hz, peakRefreshRate=60.00 Hz}} , isVrrDevice? 0
+11-03 22:21:08.787 D/RefreshRateSelector( 1297): app request render rates: {fps=30.00 Hz, modePtr={id=3, vsyncRate=30.00 Hz, peakRefreshRate=30.00 Hz}} {fps=40.00 Hz, modePtr={id=0, vsyncRate=120.00 Hz, peakRefreshRate=120.00 Hz}} {fps=45.00 Hz, modePtr={id=1, vsyncRate=90.00 Hz, peakRefreshRate=90.00 Hz}} {fps=60.00 Hz, modePtr={id=2, vsyncRate=60.00 Hz, peakRefreshRate=60.00 Hz}} {fps=90.00 Hz, modePtr={id=1, vsyncRate=90.00 Hz, peakRefreshRate=90.00 Hz}} {fps=120.00 Hz, modePtr={id=0, vsyncRate=120.00 Hz, peakRefreshRate=120.00 Hz}} , isVrrDevice? 0
+11-03 22:21:08.787 I/RefreshRateSelector( 1297): constructAvailableRefreshRates: Found m90HzRefreshRateModeOpt at index 1
+11-03 22:21:08.787 I/RefreshRateSelector( 1297): constructAvailableRefreshRates: Found m60HzRefreshRateModeOpt at index 2
+11-03 22:21:08.787 D/RefreshRateSelector( 1297): Special render rates: 
+11-03 22:21:08.787 D/RefreshRateSelector( 1297): [90:120:0]: mTouchBoostRefreshRateAvailable=0, mScrollBoostRefreshRateAvailable=0, mTouchOnBlankNotBoostRefreshRateAvailable=0
+11-03 22:21:08.787 I/RefreshRateSelector( 1297): Display 0 policy changed
+11-03 22:21:08.787 I/RefreshRateSelector( 1297): Previous: {defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[30.00 Hz, 120.00 Hz], render=[30.00 Hz, 120.00 Hz]}, appRequestRanges={physical=[0.00 Hz, 120.00 Hz], render=[0.00 Hz, 120.00 Hz]} idleScreenConfig=nullptr}
+11-03 22:21:08.787 I/RefreshRateSelector( 1297): Current:  DisplayManagerPolicy{defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[30.00 Hz, 120.00 Hz], render=[30.00 Hz, 60.00 Hz]}, appRequestRanges={physical=[0.00 Hz, 120.00 Hz], render=[0.00 Hz, 120.00 Hz]} idleScreenConfig=nullptr}
+11-03 22:21:08.787 I/RefreshRateSelector( 1297): 1 mode changes were performed under the previous policy
+11-03 22:21:08.787 D/SurfaceFlinger( 1297): Setting desired display mode specs: {defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[30.00 Hz, 120.00 Hz], render=[30.00 Hz, 60.00 Hz]}, appRequestRanges={physical=[0.00 Hz, 120.00 Hz], render=[0.00 Hz, 120.00 Hz]} idleScreenConfig=nullptr} for display 0
+11-03 22:21:08.787 I/SurfaceFlinger( 1297): Switching to Scheduler preferred mode 2 (60.00 Hz) for display 0
+11-03 22:21:08.787 D/DisplayModeController( 1297): setDesiredMode 0 {mode={fps=60.00 Hz, modePtr={id=2, vsyncRate=60.00 Hz, peakRefreshRate=60.00 Hz}}, emitEvent=true, force=false}
+11-03 22:21:08.788 D/Scheduler( 1297): MtkOverrideDuration: update vsync 60
+11-03 22:21:08.788 D/Scheduler( 1297): MtkOverrideDuration: reset override duration
+11-03 22:21:08.788 I/PowerHalWrapper( 1297): updateFps(): 60
+11-03 22:21:08.788 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:21:08.792 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:21:08.797 I/SurfaceFlinger( 1297): initiateDisplayModeChanges changing active mode from 1(90.00 Hz:0) to 2(60.00 Hz:0) for display 0
+11-03 22:21:08.797 I/hwcomposer( 1167): [HWC] (0) displaySetActiveConfig config:2  
+11-03 22:21:08.797 I/SurfaceFlinger( 1297): initiateDisplayModeChanges active mode changed to 2(60.00 Hz) for display 0. mBrightnessDimingCnt=0
+11-03 22:21:08.804 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:21:08.806 I/PowerHalWrapper( 1297): updateFps(): 60
+11-03 22:21:08.807 I/SurfaceFlinger( 1297): initiateDisplayModeChanges changing active mode from 2(60.00 Hz:0) to 2(60.00 Hz:0) for display 0
+11-03 22:21:08.807 I/PowerHalWrapper( 1297): updateFps(): 60
+11-03 22:21:08.808 I/DisplayDeviceRepository( 1891): Display device changed render timings: "Built-in Screen", renderFrameRate=60.000004, presentationDeadlineNanos=28600000, appVsyncOffsetNanos=8400000
+11-03 22:21:08.810 D/BrightnessThermalClamper( 1891): Thermal status observer already started
+11-03 22:21:08.810 D/AudioSystem( 1891): +setParameters(): screen_state=on 
+11-03 22:21:08.811 D/DisplayManagerService( 1891): Ignore redundant display event 0/2 to 10456/6371
+11-03 22:21:08.811 D/DisplayManagerService( 1891): Ignore redundant display event 0/2 to 10410/7792
+11-03 22:21:08.811 D/DisplayManagerService( 1891): Ignore redundant display event 0/2 to 10431/18386
+11-03 22:21:08.811 D/DisplayManagerService( 1891): Ignore redundant display event 0/2 to 10479/20023
+11-03 22:21:08.811 D/DisplayManagerService( 1891): Ignore redundant display event 0/2 to 10279/26244
+11-03 22:21:08.813 D/MCLOG   ( 9098): [BrightnessTrigger] onDisplayChanged displayId = 0
+11-03 22:21:08.813 D/AudioALSAHardware( 1158): +setParameters(): screen_state=on
+11-03 22:21:08.814 D/AudioALSAStreamOut( 1158): +setScreenState(), flag 2, mode 1
+11-03 22:21:08.815 D/AudioALSAStreamOut( 1158): +setScreenState(), flag 8, mode 1
+11-03 22:21:08.815 D/MCLOG   ( 9098): [BrightnessManager] displayId = 0 brightness = 0.02815198 nit = 20.147238 level = br1
+11-03 22:21:08.819 I/AlarmManager(25111): setExactAndAllowWhileIdle [name: FcmRetry type: 2 triggerAtMillis: 98902151]
+11-03 22:21:08.828 D/ActivityManager( 1891): unfreezing ProcessRecord{9c38c4 9846:com.google.android.googlequicksearchbox:googleapp/u0a303}, reason = unfreezeTemporarily, adj = 925, adjType = cch-empty, adjSource = null
+11-03 22:21:08.829 D/ActivityManager( 1891): sync unfroze 9846 com.google.android.googlequicksearchbox:googleapp for 3
+11-03 22:21:08.832 D/ActivityManager( 1891): unfreezing ProcessRecord{a698e68 15692:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a303i56}, reason = shouldNotFreeze_service_3: ProcessRecord{9c38c4 9846:com.google.android.googlequicksearchbox:googleapp/u0a303}, adj = 925, adjType = cch-empty, adjSource = null
+11-03 22:21:08.833 D/ActivityManager( 1891): sync unfroze 15692 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 for 3
+11-03 22:21:08.841 D/addPss  ( 1891): tracker=ProcessState{b8ff7b2 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/10303 pkg=com.google.android.googlequicksearchbox}
+11-03 22:21:08.843 D/AudioUtility( 1158): power_hal_hint - custPowerHint 38, data 0
+11-03 22:21:08.843 D/AudioALSAPlaybackHandlerNormal( 1158): setScreenState(), flag = 0x8, mode = 1, sample_rate(source/target) = 48000/48000, buffer_size(source/target) = 16384/32768, device_support_hifi = 0
+11-03 22:21:08.844 D/AudioALSAPlaybackHandlerNormal( 1158): setScreenState(), flag = 8, rate = 2048, mInterrupt = 0.042667, mode = 1, sample_rate(target) = 48000, buffer_size = 16384, channel = 2, format = 4, reduceInterruptSize = 1024
+11-03 22:21:08.844 D/AudioALSAStreamOut( 1158): +setScreenState(), flag 4, mode 1
+11-03 22:21:08.844 D/AudioALSAStreamOut( 1158): +setScreenState(), flag 32768, mode 1
+11-03 22:21:08.844 D/AudioALSAStreamOut( 1158): +setScreenState(), flag 65536, mode 1
+11-03 22:21:08.844 D/AudioALSAHardware( 1158): -setParameters(): screen_state=on
+11-03 22:21:08.844 W/BTAudioHw( 1158): adev_set_parameterserror paremeter : : ParamsMap=[key: 'screen_state' value: 'on'
+11-03 22:21:08.844 W/BTAudioHw( 1158): ]
+11-03 22:21:08.850 D/BoundBrokerSvc(25111): onUnbind: Intent { act=com.google.android.gms.clearcut.sampler.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentDirectBootAwareApiService }
+11-03 22:21:08.889 E/FirebaseMessaging( 9846): Default FirebaseApp has not been initialized. Skip logging event to GA.
+11-03 22:21:08.890 I/FirebaseMessaging( 9846): FirebaseApp has not being initialized. Device might be in direct boot mode. Skip exporting delivery metrics to Big Query
+11-03 22:21:08.904 D/BoundBrokerSvc(25111): onRebind: Intent { act=com.google.android.gms.clearcut.sampler.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentDirectBootAwareApiService }
+11-03 22:21:08.931 I/fadm    ( 9846): SNo/Geller payload detected and no Gemini payload, yielding to default pipeline.
+11-03 22:21:08.933 I/crib    ( 9846): Chime Filter is invoked.
+11-03 22:21:08.937 I/cqma    ( 9846): (REDACTED) Count changed: counts=%s, shown=%s
+11-03 22:21:08.944 D/WM-SystemJobScheduler( 9846): Scheduling work ID fea271c9-c51a-4f5f-aa08-de921ab79668 (androidx.work.multiprocess.RemoteListenableDelegatingWorker), Job ID 9284
+11-03 22:21:08.946 I/WM-GreedyScheduler( 9846): Ignoring schedule request in a secondary process
+11-03 22:21:08.958 I/crib    ( 9846): Notification was not filtered.
+11-03 22:21:08.964 I/fadm    ( 9846): SNo/Geller payload detected and no Gemini payload, yielding to default pipeline.
+11-03 22:21:08.985 I/GnpSdk  ( 9846): (REDACTED) Setting channel Id: '%s'
+11-03 22:21:08.986 I/fadm    ( 9846): SNo/Geller payload detected and no Gemini payload, yielding to default pipeline.
+11-03 22:21:08.989 W/elmo    ( 9846): (REDACTED) No URL params found for model mode: %s (entrypoint: %s)
+11-03 22:21:08.990 W/elmo    ( 9846): (REDACTED) No URL params found for model mode: %s (entrypoint: %s)
+11-03 22:21:08.992 I/fadm    ( 9846): SNo/Geller payload detected and no Gemini payload, yielding to default pipeline.
+11-03 22:21:09.025 I/GnpSdk  ( 9846): (REDACTED) Setting channel Id: '%s'
+11-03 22:21:09.027 I/fadm    ( 9846): SNo/Geller payload detected and no Gemini payload, yielding to default pipeline.
+11-03 22:21:09.029 W/elmo    ( 9846): (REDACTED) No URL params found for model mode: %s (entrypoint: %s)
+11-03 22:21:09.029 W/elmo    ( 9846): (REDACTED) No URL params found for model mode: %s (entrypoint: %s)
+11-03 22:21:09.031 I/fadm    ( 9846): SNo/Geller payload detected and no Gemini payload, yielding to default pipeline.
+11-03 22:21:09.032 I/fadm    ( 9846): SNo/Geller payload detected and no Gemini payload, yielding to default pipeline.
+11-03 22:21:09.049 I/fadm    ( 9846): SNo/Geller payload detected and no Gemini payload, yielding to default pipeline.
+11-03 22:21:09.050 I/fadm    ( 9846): SNo/Geller payload detected and no Gemini payload, yielding to default pipeline.
+11-03 22:21:09.081 D/WM-Processor( 9846): Processor cancelling fea271c9-c51a-4f5f-aa08-de921ab79668
+11-03 22:21:09.081 D/WM-Processor( 9846): WorkerWrapper could not be found for fea271c9-c51a-4f5f-aa08-de921ab79668
+11-03 22:21:09.086 D/WM-SystemJobScheduler( 9846): Cancelling work ID fea271c9-c51a-4f5f-aa08-de921ab79668, Job ID 9284
+11-03 22:21:09.093 I/WM-GreedyScheduler( 9846): Ignoring schedule request in non-main process
+11-03 22:21:09.102 I/WM-GreedyScheduler( 9846): Ignoring schedule request in a secondary process
+11-03 22:21:09.104 I/GnpSdk  ( 9846): Message handled by GNP Firebase handler.
+11-03 22:21:09.128 I/exxo    ( 9846): Received an intent for GNP, won't process
+11-03 22:21:09.133 D/ActivityManager( 1891): unfreezing ProcessRecord{67bb749 27303:com.google.android.googlequicksearchbox:search/u0a303}, reason = unfreezeTemporarily, adj = 925, adjType = cch-empty, adjSource = null
+11-03 22:21:09.135 D/ActivityManager( 1891): sync unfroze 27303 com.google.android.googlequicksearchbox:search for 3
+11-03 22:21:09.158 I/exxo    (27303): Received an intent for GNP, won't process
+11-03 22:21:09.239 I/mtkpower_client( 1387): perf_lock_rel, hdl:50353, tid:1387
+11-03 22:21:09.240 I/libPowerHal( 1237): [perfLockRel] hdl:50353, idx:3
+11-03 22:21:09.240 I/libPowerHal( 1237): [PD] fpsgo update cmd:1408300 param:0
+11-03 22:21:09.244 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=40.56 dur=1997.22 max=1000.37 min=10.66
+11-03 22:21:09.251 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=3.94 dur=1014.17 max=553.95 min=9.28
+11-03 22:21:09.252 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:3.943321,dur:1014.37,max:554.06,min:9.20  
+11-03 22:21:09.261 I/motorola.hardware.sarwifi-srv( 1228): Wifi setting SAR Scenario id=0
+11-03 22:21:09.261 I/motorola.hardware.sarwifi-srv( 1228): Wifi set SAR Scenario id=0
+11-03 22:21:09.272 I/mtkpower_client( 1387): perf_lock_acq, hdl:0, dur:30000, num:2, tid:1387
+11-03 22:21:09.274 I/libPowerHal( 1237): [perfLockAcq] idx:3 hdl:50354 hint:-1 pid:1387 duration:30000 lock_user:fpsgo => ret_hdl:50354
+11-03 22:21:09.274 I/libPowerHal( 1237): [PE] fpsgo update cmd:1408300, param:100
+11-03 22:21:09.276 I/mtkpower_client( 1387): ret_hdl:50354
+11-03 22:21:09.786 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:-1
+11-03 22:21:09.786 I/libPowerHal( 1237): [updateFPS] pid(26488) : 90 => -1
+11-03 22:21:09.787 I/libPowerHal( 1237): [perfNotifyAppState] pack:net.programmierecke.radiodroid2, act:net.programmierecke.radiodroid2.ActivityMain, state:5, pid:26488, uid:10507, fps:-1
+11-03 22:21:09.788 I/UxUtility( 1237): notifyForegroundApp pack:net.programmierecke.radiodroid2, uid:10507
+11-03 22:21:09.788 I/TouchUtility( 1237): notifyAppState error = NULL
+11-03 22:21:10.042 D/RadioPlayer(26488): buffered 3053 ms.
+11-03 22:21:10.241 I/mtkpower_client( 1387): perf_lock_rel, hdl:50354, tid:1387
+11-03 22:21:10.242 I/libPowerHal( 1237): [perfLockRel] hdl:50354, idx:3
+11-03 22:21:10.242 I/libPowerHal( 1237): [PD] fpsgo update cmd:1408300 param:0
+11-03 22:21:10.247 I/motorola.hardware.sarwifi-srv( 1228): Wifi setting SAR Scenario id=59
+11-03 22:21:10.247 I/motorola.hardware.sarwifi-srv( 1228): Wifi set SAR Scenario id=59
+11-03 22:21:10.268 I/Scheduler( 1297): applyPolicy: UpdateRefreshRate 60 to 30 of group 0: [touch=0:0 touchBoost=0 scroll=0:0 idle=1:1]
+11-03 22:21:10.269 D/DisplayModeController( 1297): setDesiredMode 0 {mode={fps=30.00 Hz, modePtr={id=3, vsyncRate=30.00 Hz, peakRefreshRate=30.00 Hz}}, emitEvent=false, force=false}
+11-03 22:21:10.269 D/Scheduler( 1297): MtkOverrideDuration: update vsync 30
+11-03 22:21:10.269 D/Scheduler( 1297): MtkOverrideDuration: reset override duration
+11-03 22:21:10.269 I/PowerHalWrapper( 1297): updateFps(): 30
+11-03 22:21:10.271 I/SurfaceFlinger( 1297): initiateDisplayModeChanges changing active mode from 2(60.00 Hz:0) to 3(30.00 Hz:0) for display 0
+11-03 22:21:10.272 I/hwcomposer( 1167): [HWC] (0) displaySetActiveConfig config:3  
+11-03 22:21:10.272 I/mtkpower_client( 1387): perf_lock_acq, hdl:0, dur:30000, num:2, tid:1387
+11-03 22:21:10.272 I/SurfaceFlinger( 1297): initiateDisplayModeChanges active mode changed to 3(30.00 Hz) for display 0. mBrightnessDimingCnt=0
+11-03 22:21:10.273 I/mtkpower_client( 1387): ret_hdl:50355
+11-03 22:21:10.273 I/libPowerHal( 1237): [perfLockAcq] idx:3 hdl:50355 hint:-1 pid:1387 duration:30000 lock_user:fpsgo => ret_hdl:50355
+11-03 22:21:10.274 I/libPowerHal( 1237): [PE] fpsgo update cmd:1408300, param:100
+11-03 22:21:10.281 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=1.94 dur=1029.59 max=997.97 min=31.62
+11-03 22:21:10.282 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:1.942429,dur:1029.64,max:997.88,min:31.76  
+11-03 22:21:10.283 I/PowerHalWrapper( 1297): updateFps(): 30
+11-03 22:21:10.284 I/SurfaceFlinger( 1297): initiateDisplayModeChanges changing active mode from 3(30.00 Hz:0) to 3(30.00 Hz:0) for display 0
+11-03 22:21:10.284 I/PowerHalWrapper( 1297): updateFps(): 30
+11-03 22:21:10.497 W/BpBinder(28245): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+11-03 22:21:10.497 W/ProcessState(28245): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+11-03 22:21:10.722 D/ccci_mdinit( 1313): (1):monitor_time_update_thread round:3290 ########
+11-03 22:21:10.786 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:-1
+11-03 22:21:10.796 I/ActivityManager( 1891): Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+11-03 22:21:10.797 I/ActivityManager( 1891): Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+11-03 22:21:10.800 W/JobInfo ( 1891): Job 'com.google.android.providers.media.module/com.android.providers.media.MediaService#-300' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+11-03 22:21:10.810 I/ActivityManager( 1891): Broadcast completed: result=0
+11-03 22:21:10.815 I/MediaProvider( 3830): Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+11-03 22:21:10.816 I/motorola.hardware.sarwifi-srv( 1228): Wifi setting SAR Scenario id=0
+11-03 22:21:10.816 I/motorola.hardware.sarwifi-srv( 1228): Wifi set SAR Scenario id=0
+11-03 22:21:10.818 W/libc    (28245): Access denied finding property "vendor.product.pvr.debug_level"
+11-03 22:21:10.818 E/IMGSRV  (28245): :2755: GrallocUnregisterBuffer: Cannot free a locked buffer (ID=347618)
+11-03 22:21:10.819 W/libc    (28245): Access denied finding property "vendor.product.pvr.debug_level"
+11-03 22:21:10.819 E/IMGSRV  (28245): :67: freeBuffer: Failed to unregister native handle
+11-03 22:21:10.819 E/Gralloc4(28245): freeBuffer(0xb400007647fd3c70) failed with 2
+11-03 22:21:10.832 I/MediaProvider( 3830): End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+11-03 22:21:10.947 D/BufferPoolAccessor2.0(26488): bufferpool2 0xb400007dcd7d03e8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 3968/3973 (recycle/alloc) - 8/7942 (fetch/transfer)
+11-03 22:21:10.950 D/BufferPoolAccessor2.0( 1584): bufferpool2 0xb40000721aa17278 : 3(13824 size) total buffers - 1(4608 size) used buffers - 3969/3972 (recycle/alloc) - 3/3971 (fetch/transfer)
+11-03 22:21:11.218 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:21:11.248 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:21:11.252 I/mtkpower_client( 1387): perf_lock_rel, hdl:50355, tid:1387
+11-03 22:21:11.253 I/libPowerHal( 1237): [perfLockRel] hdl:50355, idx:3
+11-03 22:21:11.254 I/libPowerHal( 1237): [PD] fpsgo update cmd:1408300 param:0
+11-03 22:21:11.259 I/Scheduler( 1297): applyPolicy: UpdateRefreshRate 30 to 60 of group 0: [touch=0:0 touchBoost=0 scroll=0:0 idle=0:0]
+11-03 22:21:11.260 D/DisplayModeController( 1297): setDesiredMode 0 {mode={fps=60.00 Hz, modePtr={id=2, vsyncRate=60.00 Hz, peakRefreshRate=60.00 Hz}}, emitEvent=true, force=false}
+11-03 22:21:11.260 D/Scheduler( 1297): MtkOverrideDuration: update vsync 60
+11-03 22:21:11.260 D/Scheduler( 1297): MtkOverrideDuration: reset override duration
+11-03 22:21:11.261 I/PowerHalWrapper( 1297): updateFps(): 60
+11-03 22:21:11.282 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:21:11.303 I/mtkpower_client( 1387): perf_lock_acq, hdl:0, dur:30000, num:2, tid:1387
+11-03 22:21:11.304 I/mtkpower_client( 1387): ret_hdl:50356
+11-03 22:21:11.305 I/libPowerHal( 1237): [perfLockAcq] idx:3 hdl:50356 hint:-1 pid:1387 duration:30000 lock_user:fpsgo => ret_hdl:50356
+11-03 22:21:11.306 I/libPowerHal( 1237): [PE] fpsgo update cmd:1408300, param:100
+11-03 22:21:11.309 I/BufferQueueProducer( 1297): [net.programmierecke.radiodroid2/net.programmierecke.radiodroid2.ActivityMain#11214](this:0xb4000070ea19c950,id:-1,api:0,p:-1,c:1297) queueBuffer: fps=0.97 dur=2065.50 max=1067.25 min=998.24
+11-03 22:21:11.311 I/Scheduler( 1297): applyPolicy: UpdateRefreshRate 60 to 30 of group 0: [touch=0:0 touchBoost=0 scroll=0:0 idle=0:0]
+11-03 22:21:11.311 D/DisplayModeController( 1297): setDesiredMode 0 {mode={fps=30.00 Hz, modePtr={id=3, vsyncRate=30.00 Hz, peakRefreshRate=30.00 Hz}}, emitEvent=true, force=false}
+11-03 22:21:11.311 I/SurfaceFlinger( 1297): initiateDisplayModeChanges changing active mode from 3(30.00 Hz:0) to 3(30.00 Hz:0) for display 0
+11-03 22:21:11.311 D/Scheduler( 1297): MtkOverrideDuration: update vsync 30
+11-03 22:21:11.311 D/Scheduler( 1297): MtkOverrideDuration: reset override duration
+11-03 22:21:11.311 I/PowerHalWrapper( 1297): updateFps(): 30
+11-03 22:21:11.315 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:21:11.318 I/BufferQueueProducer( 1297): [FramebufferSurface](this:0xb400007229f6c790,id:-1,api:1,p:1297,c:1297) queueBuffer: fps=1.93 dur=1036.54 max=1028.49 min=8.06
+11-03 22:21:11.318 I/hwcomposer( 1167): [HWCDisplay] [Display_0 (type:1)] fps:1.929493,dur:1036.54,max:1028.75,min:7.79  
+11-03 22:21:11.788 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:-1
+11-03 22:21:11.894 I/motorola.hardware.sarwifi-srv( 1228): Wifi setting SAR Scenario id=59
+11-03 22:21:11.894 I/motorola.hardware.sarwifi-srv( 1228): Wifi set SAR Scenario id=59
+11-03 22:21:12.042 D/RadioPlayer(26488): buffered 2828 ms.
+11-03 22:21:12.096 W/AOSP-MdnsDiscoveryManag(25111): Error while decoding multicast packet (2698): 1 [CONTEXT service_id=168 ]
+11-03 22:21:12.098 W/AOSP-MdnsDiscoveryManag(25111): Error while decoding multicast packet (2699): 1 [CONTEXT service_id=168 ]
+11-03 22:21:12.219 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:21:12.249 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:21:12.253 I/mtkpower_client( 1387): perf_lock_rel, hdl:50356, tid:1387
+11-03 22:21:12.254 I/libPowerHal( 1237): [perfLockRel] hdl:50356, idx:3
+11-03 22:21:12.254 I/libPowerHal( 1237): [PD] fpsgo update cmd:1408300 param:0
+11-03 22:21:12.261 I/DisplayDeviceRepository( 1891): Display device changed render timings: "Built-in Screen", renderFrameRate=30.000002, presentationDeadlineNanos=45266666, appVsyncOffsetNanos=8400000
+11-03 22:21:12.267 D/BrightnessThermalClamper( 1891): Thermal status observer already started
+11-03 22:21:12.267 D/AudioSystem( 1891): +setParameters(): screen_state=on 
+11-03 22:21:12.269 D/DisplayManagerService( 1891): Ignore redundant display event 0/2 to 10456/6371
+11-03 22:21:12.270 D/DisplayManagerService( 1891): Ignore redundant display event 0/2 to 10410/7792
+11-03 22:21:12.271 D/DisplayManagerService( 1891): Ignore redundant display event 0/2 to 10431/18386
+11-03 22:21:12.271 D/DisplayManagerService( 1891): Ignore redundant display event 0/2 to 10479/20023
+11-03 22:21:12.271 D/DisplayManagerService( 1891): Ignore redundant display event 0/2 to 10279/26244
+11-03 22:21:12.274 D/AudioALSAHardware( 1158): +setParameters(): screen_state=on
+11-03 22:21:12.274 D/MCLOG   ( 9098): [BrightnessTrigger] onDisplayChanged displayId = 0
+11-03 22:21:12.274 D/AudioALSAStreamOut( 1158): +setScreenState(), flag 2, mode 1
+11-03 22:21:12.274 D/AudioALSAStreamOut( 1158): +setScreenState(), flag 8, mode 1
+11-03 22:21:12.278 D/MCLOG   ( 9098): [BrightnessManager] displayId = 0 brightness = 0.02815198 nit = 20.147238 level = br1
+11-03 22:21:12.281 I/hwcomposer( 1167): [DRMDEV] (0) failed to waitNextVsync: -1  
+11-03 22:21:12.300 D/AudioUtility( 1158): power_hal_hint - custPowerHint 38, data 0
+11-03 22:21:12.300 D/AudioALSAPlaybackHandlerNormal( 1158): setScreenState(), flag = 0x8, mode = 1, sample_rate(source/target) = 48000/48000, buffer_size(source/target) = 16384/32768, device_support_hifi = 0
+11-03 22:21:12.301 D/AudioALSAPlaybackHandlerNormal( 1158): setScreenState(), flag = 8, rate = 2048, mInterrupt = 0.042667, mode = 1, sample_rate(target) = 48000, buffer_size = 16384, channel = 2, format = 4, reduceInterruptSize = 1024
+11-03 22:21:12.301 D/AudioALSAStreamOut( 1158): +setScreenState(), flag 4, mode 1
+11-03 22:21:12.301 D/AudioALSAStreamOut( 1158): +setScreenState(), flag 32768, mode 1
+11-03 22:21:12.301 D/AudioALSAStreamOut( 1158): +setScreenState(), flag 65536, mode 1
+11-03 22:21:12.301 D/AudioALSAHardware( 1158): -setParameters(): screen_state=on
+11-03 22:21:12.303 W/BTAudioHw( 1158): adev_set_parameterserror paremeter : : ParamsMap=[key: 'screen_state' value: 'on'
+11-03 22:21:12.303 W/BTAudioHw( 1158): ]
+11-03 22:21:12.320 I/mtkpower_client( 1387): perf_lock_acq, hdl:0, dur:30000, num:2, tid:1387
+11-03 22:21:12.322 I/libPowerHal( 1237): [perfLockAcq] idx:3 hdl:50357 hint:-1 pid:1387 duration:30000 lock_user:fpsgo => ret_hdl:50357
+11-03 22:21:12.322 I/mtkpower_client( 1387): ret_hdl:50357
+11-03 22:21:12.323 I/libPowerHal( 1237): [PE] fpsgo update cmd:1408300, param:100
+11-03 22:21:12.584 D/PowerUI ( 2651): can't show warning due to - plugged: true status unknown: false
+11-03 22:21:12.588 V/UiModeManager( 1891): updateLocked: null action, mDockState=0, category=null
+11-03 22:21:12.588 D/UiModeManager( 1891): updateConfigurationLocked: mDockState=0; mCarMode=false; mNightMode=com.android.server.UiModeManagerService$1@defdbdf; mNightModeCustomType=-1; uiMode=33
+11-03 22:21:12.788 I/libPerfCtl( 1237): xgfGetFPS pid:26488 fps:-1
+11-03 22:21:13.085 D/WidgetApplication( 4070): updateExistWidget: android.intent.action.BATTERY_CHANGED

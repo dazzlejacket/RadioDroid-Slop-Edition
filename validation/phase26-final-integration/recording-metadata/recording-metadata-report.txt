@@ -1,0 +1,25 @@
+=== the recording and the metadata of a stream ===
+    the station: Exclusively Prince
+    the recording runs for 100 seconds
+  [ok] the station plays
+    the recording ran 121.9 s
+    the new files of the recordings: Prince - Purple Music (2026-11-03_22-35-36).mp3
+  [ok] the recording was saved
+  [ok] the recording could be pulled off the device
+  [ok] the recording is a file of mpeg audio
+  [ok] the recording holds whole frames of audio, from the first byte to the last - the audio breaks at 2093557 of 2093557 bytes
+  [ok] the recording holds no metadata of the stream in its body
+  [FAIL] the length of the recording is the length of the wall clock - the file holds 130847 ms, the wall clock says 121928 ms
+    the name of the file: Prince - Purple Music (2026-11-03_22-35-36).mp3
+    the row of MediaStore: Row: 73 _id=1000004619, _display_name=Prince - Purple Music (2026-11-03_22-35-36).mp3, relative_path=Music/Recordings/, is_pending=0, album=Recordings, artist=<unknown>, title=Prince - Purple Music (2026-11-03_22-35-36), date_added=1793763336
+  [ok] the name of the station is not the album of the recording - the album of the recording is 'Recordings'
+    the log holds 0 lines of the media session
+    the log holds 0 different songs
+  [FAIL] the metadata of the stream changed while the recording ran - the log holds 0 different songs
+  [FAIL] the artist and the title of the song are two things and not one text - no line of the log carries an artist and a title of its own
+  [FAIL] the metadata of the stream is in the log
+these checks failed:
+  - the length of the recording is the length of the wall clock
+  - the metadata of the stream changed while the recording ran
+  - the artist and the title of the song are two things and not one text
+  - the metadata of the stream is in the log

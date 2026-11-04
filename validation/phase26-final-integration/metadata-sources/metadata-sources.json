@@ -1,0 +1,85 @@
+{
+  "Exclusively Prince": {
+    "discoveries": [],
+    "sessions": [
+      {
+        "title": "My Name Is Prince",
+        "artist": "Prince",
+        "album": "Exclusively Prince",
+        "displayTitle": "My Name Is Prince",
+        "subtitle": "Prince",
+        "line": "11-03 22:28:13.534 I/PLAY    (29551): MEDIASESSION title=My Name Is Prince artist=Prince album=Exclusively Prince displayTitle=My Name Is Prince subtitle=Prince"
+      },
+      {
+        "title": "My Name Is Prince",
+        "artist": "Prince",
+        "album": "Exclusively Prince",
+        "displayTitle": "My Name Is Prince",
+        "subtitle": "Prince",
+        "line": "11-03 22:30:53.847 I/PLAY    (30104): MEDIASESSION title=My Name Is Prince artist=Prince album=Exclusively Prince displayTitle=My Name Is Prince subtitle=Prince"
+      }
+    ]
+  },
+  "SiriusXM Hits 1": {
+    "discoveries": [
+      {
+        "source": "third-party",
+        "proof": "third-party-name",
+        "line": "11-03 22:32:22.484 I/PLAY    (30496): METADATA_DISCOVERY source=third-party proof=third-party-name start=2026-11-03 22:30:24"
+      }
+    ],
+    "sessions": [
+      {
+        "title": "null",
+        "artist": "null",
+        "album": "SiriusXM Hits 1",
+        "displayTitle": "null",
+        "subtitle": "null",
+        "line": "11-03 22:32:08.926 I/PLAY    (30496): MEDIASESSION title=null artist=null album=SiriusXM Hits 1 displayTitle=null subtitle=null"
+      },
+      {
+        "title": "Coming Up Roses",
+        "artist": "Harry Styles",
+        "album": "SiriusXM Hits 1",
+        "displayTitle": "Coming Up Roses",
+        "subtitle": "Harry Styles",
+        "line": "11-03 22:32:26.424 I/PLAY    (30496): MEDIASESSION title=Coming Up Roses artist=Harry Styles album=SiriusXM Hits 1 displayTitle=Coming Up Roses subtitle=Harry Styles"
+      }
+    ]
+  },
+  "Grateful Dead": {
+    "discoveries": [
+      {
+        "source": "third-party",
+        "proof": "third-party-name",
+        "line": "11-03 22:32:22.484 I/PLAY    (30496): METADATA_DISCOVERY source=third-party proof=third-party-name start=2026-11-03 22:30:24"
+      }
+    ],
+    "sessions": [
+      {
+        "title": "null",
+        "artist": "null",
+        "album": "SiriusXM Hits 1",
+        "displayTitle": "null",
+        "subtitle": "null",
+        "line": "11-03 22:32:08.926 I/PLAY    (30496): MEDIASESSION title=null artist=null album=SiriusXM Hits 1 displayTitle=null subtitle=null"
+      },
+      {
+        "title": "Coming Up Roses",
+        "artist": "Harry Styles",
+        "album": "SiriusXM Hits 1",
+        "displayTitle": "Coming Up Roses",
+        "subtitle": "Harry Styles",
+        "line": "11-03 22:32:26.424 I/PLAY    (30496): MEDIASESSION title=Coming Up Roses artist=Harry Styles album=SiriusXM Hits 1 displayTitle=Coming Up Roses subtitle=Harry Styles"
+      },
+      {
+        "title": "null",
+        "artist": "null",
+        "album": "Grateful Dead",
+        "displayTitle": "null",
+        "subtitle": "null",
+        "line": "11-03 22:33:19.346 I/PLAY    (30833): MEDIASESSION title=null artist=null album=Grateful Dead displayTitle=null subtitle=null"
+      }
+    ]
+  }
+}

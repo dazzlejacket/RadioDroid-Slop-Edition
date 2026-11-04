@@ -1,0 +1,25 @@
+=== where the metadata of a station comes from ===
+=== Exclusively Prince ===
+  [ok] the station Exclusively Prince plays
+    11-04 00:10:20.630 I/PLAY    (25611): MEDIASESSION title=Paisley Park artist=Prince album=Exclusively Prince displayTitle=Paisley Park subtitle=Prince
+=== SiriusXM Hits 1 ===
+  [ok] the station SiriusXM Hits 1 plays
+    11-04 00:11:49.470 I/PLAY    (25909): METADATA_DISCOVERY source=third-party proof=third-party-name start=2026-11-04 00:09:44
+    11-04 00:11:35.581 I/PLAY    (25909): MEDIASESSION title=null artist=null album=SiriusXM Hits 1 displayTitle=null subtitle=null
+    11-04 00:11:53.351 I/PLAY    (25909): MEDIASESSION title=Make Me Love You artist=Nickelback album=SiriusXM Hits 1 displayTitle=Make Me Love You subtitle=Nickelback
+=== Grateful Dead ===
+  [ok] the station Grateful Dead plays
+    11-04 00:12:45.682 I/PLAY    (26403): MEDIASESSION title=Drums artist=Grateful Dead album=Grateful Dead displayTitle=Drums subtitle=Grateful Dead
+=== the rules ===
+  [ok] the station that sends its metadata gives an artist of its own - the log holds 1 lines of the media session
+  [ok] the artist and the title of the song are two things - title='Paisley Park' artist='Prince'
+  [ok] the name of the station is not the artist of the song - the artist is 'Prince'
+    the sources that the log names for SiriusXM Hits 1: third-party
+    the proofs that the log names for SiriusXM Hits 1: third-party-name
+  [ok] the app asks a service outside of the station for the song of a channel - the sources are: third-party
+  [ok] the answer of the service is marked as a hint and not as the song that plays now - the proofs are: third-party-name
+  [ok] the song of the channel has an artist and a title of its own - the log holds 2 lines of the media session
+    no source was found
+  [ok] the station that says nothing has a line of its own in the log - the log holds 1 lines of the station
+  [ok] a station whose stream says nothing shows no song of an outside service - the session shows: 
+every check passed

@@ -1,0 +1,18 @@
+{
+  "setting": 20,
+  "file": "Phase_4_Icy_-_Rad_2026-11-03_22-20.mp3",
+  "bytes": 827745,
+  "frames": 1985,
+  "millis": 51853,
+  "broken_at": 827745,
+  "problems": [],
+  "wall_millis": 29897,
+  "first_size": 320673,
+  "last_size": 801057,
+  "seam_bytes": 320673,
+  "seam_millis": 17906,
+  "live_target_bytes": 480000,
+  "live_bytes_per_second": 17907.962497461147,
+  "pre_record_millis": 21956,
+  "path": "C:\\Users\\grego\\Documents\\Codex Projects\\RadioDroid\\radiodroid-modern\\validation\\phase26-final-integration\\prerecord-ab\\setting-20\\Phase_4_Icy_-_Rad_2026-11-03_22-20.mp3"
+}

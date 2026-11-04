@@ -1,0 +1,50 @@
+=== the app starts ===
+  [ok] the app is running
+  picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\radiodroid-modern\validation\phase26-final-integration\device-check\screens\01_home.png
+=== a station plays ===
+  the station 'Exclusively Prince' plays
+  [ok] the media session says PLAYING
+=== the row of the mini player ===
+  [ok] the row of the mini player is on the screen
+  the row says 'Exclusively Prince'
+  [ok] the row names the station
+  the row says about the song 'I Wish U Heaven - Prince'
+  the button says 'Pause'
+  picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\radiodroid-modern\validation\phase26-final-integration\device-check\screens\02_mini_player.png
+=== the full player ===
+  [ok] the full player gives the song a line of its own
+  [ok] the full player gives the artist a line of its own
+  [ok] the full player shows the state of the stream
+  the song line says 'I Wish U Heaven'
+  the artist line says 'Prince' (visible=[20,330][1060,384])
+  the state line says 'Playing'
+  [ok] the state of the stream is one of the three states - it says 'Playing'
+  picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\radiodroid-modern\validation\phase26-final-integration\device-check\screens\03_full_player.png
+=== the notification and the media session ===
+  the session carries the title 'I Wish U Heaven' and the artist 'Prince'
+  [ok] the media session carries a title
+  [ok] the notification of the app is there
+=== the stations that were imported ===
+  [ok] the imported stations are on their screen - 10 rows, 0 covers
+  the first row is 'Unwell Music'
+  picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\radiodroid-modern\validation\phase26-final-integration\device-check\screens\04_imported_stations.png
+=== the favourites ===
+  [ok] the favourites are on their screen - 10 rows, 0 covers
+  picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\radiodroid-modern\validation\phase26-final-integration\device-check\screens\05_favorites.png
+=== the folders ===
+  [ok] the screen of the folders opens
+  picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\radiodroid-modern\validation\phase26-final-integration\device-check\screens\06_folders.png
+=== the screen that adds a station ===
+  [ok] the screen that adds a station opens
+  the fields of the screen: ['addStationUrlLayout', 'addStationUrl']
+  picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\radiodroid-modern\validation\phase26-final-integration\device-check\screens\07_add_station.png
+=== the search ===
+  [ok] the search finds stations - 9 rows, 0 covers
+  the search found '90s on 9 Top 500'
+  picture: C:\Users\grego\Documents\Codex Projects\RadioDroid\radiodroid-modern\validation\phase26-final-integration\device-check\screens\08_search.png
+=== the search for the songs of a station ===
+  the log holds 0 lines of METADATA_DISCOVERY
+    11-03 21:39:29.442  7729  7729 I PLAY    : MEDIASESSION title=The Ballad Of Dorothy Parker artist=Prince album=Exclusively Prince displayTitle=The Ballad Of Dorothy Parker subtitle=Prince
+=== the log of the app ===
+  [ok] there is no FATAL EXCEPTION in the log - 0 fatals
+  [ok] there is no error of the player in the log - 0 errors

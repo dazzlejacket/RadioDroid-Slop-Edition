@@ -1,0 +1,55 @@
+{
+  "Exclusively Prince": {
+    "discoveries": [],
+    "sessions": [
+      {
+        "title": "Paisley Park",
+        "artist": "Prince",
+        "album": "Exclusively Prince",
+        "displayTitle": "Paisley Park",
+        "subtitle": "Prince",
+        "line": "11-04 00:10:20.630 I/PLAY    (25611): MEDIASESSION title=Paisley Park artist=Prince album=Exclusively Prince displayTitle=Paisley Park subtitle=Prince"
+      }
+    ]
+  },
+  "SiriusXM Hits 1": {
+    "discoveries": [
+      {
+        "source": "third-party",
+        "proof": "third-party-name",
+        "line": "11-04 00:11:49.470 I/PLAY    (25909): METADATA_DISCOVERY source=third-party proof=third-party-name start=2026-11-04 00:09:44"
+      }
+    ],
+    "sessions": [
+      {
+        "title": "null",
+        "artist": "null",
+        "album": "SiriusXM Hits 1",
+        "displayTitle": "null",
+        "subtitle": "null",
+        "line": "11-04 00:11:35.581 I/PLAY    (25909): MEDIASESSION title=null artist=null album=SiriusXM Hits 1 displayTitle=null subtitle=null"
+      },
+      {
+        "title": "Make Me Love You",
+        "artist": "Nickelback",
+        "album": "SiriusXM Hits 1",
+        "displayTitle": "Make Me Love You",
+        "subtitle": "Nickelback",
+        "line": "11-04 00:11:53.351 I/PLAY    (25909): MEDIASESSION title=Make Me Love You artist=Nickelback album=SiriusXM Hits 1 displayTitle=Make Me Love You subtitle=Nickelback"
+      }
+    ]
+  },
+  "Grateful Dead": {
+    "discoveries": [],
+    "sessions": [
+      {
+        "title": "Drums",
+        "artist": "Grateful Dead",
+        "album": "Grateful Dead",
+        "displayTitle": "Drums",
+        "subtitle": "Grateful Dead",
+        "line": "11-04 00:12:45.682 I/PLAY    (26403): MEDIASESSION title=Drums artist=Grateful Dead album=Grateful Dead displayTitle=Drums subtitle=Grateful Dead"
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+=== where the metadata of a station comes from ===
+=== Exclusively Prince ===
+  [ok] the station Exclusively Prince plays
+    11-03 22:28:13.534 I/PLAY    (29551): MEDIASESSION title=My Name Is Prince artist=Prince album=Exclusively Prince displayTitle=My Name Is Prince subtitle=Prince
+    11-03 22:30:53.847 I/PLAY    (30104): MEDIASESSION title=My Name Is Prince artist=Prince album=Exclusively Prince displayTitle=My Name Is Prince subtitle=Prince
+=== SiriusXM Hits 1 ===
+  [ok] the station SiriusXM Hits 1 plays
+    11-03 22:32:22.484 I/PLAY    (30496): METADATA_DISCOVERY source=third-party proof=third-party-name start=2026-11-03 22:30:24
+    11-03 22:32:08.926 I/PLAY    (30496): MEDIASESSION title=null artist=null album=SiriusXM Hits 1 displayTitle=null subtitle=null
+    11-03 22:32:26.424 I/PLAY    (30496): MEDIASESSION title=Coming Up Roses artist=Harry Styles album=SiriusXM Hits 1 displayTitle=Coming Up Roses subtitle=Harry Styles
+=== Grateful Dead ===
+  [ok] the station Grateful Dead plays
+    11-03 22:32:22.484 I/PLAY    (30496): METADATA_DISCOVERY source=third-party proof=third-party-name start=2026-11-03 22:30:24
+    11-03 22:32:08.926 I/PLAY    (30496): MEDIASESSION title=null artist=null album=SiriusXM Hits 1 displayTitle=null subtitle=null
+    11-03 22:32:26.424 I/PLAY    (30496): MEDIASESSION title=Coming Up Roses artist=Harry Styles album=SiriusXM Hits 1 displayTitle=Coming Up Roses subtitle=Harry Styles
+    11-03 22:33:19.346 I/PLAY    (30833): MEDIASESSION title=null artist=null album=Grateful Dead displayTitle=null subtitle=null
+=== the rules ===
+  [ok] the station that sends its metadata gives an artist of its own - the log holds 2 lines of the media session
+  [ok] the artist and the title of the song are two things - title='My Name Is Prince' artist='Prince'
+  [ok] the name of the station is not the artist of the song - the artist is 'Prince'
+    the sources that the log names for SiriusXM Hits 1: third-party
+    the proofs that the log names for SiriusXM Hits 1: third-party-name
+  [ok] the app asks a service outside of the station for the song of a channel - the sources are: third-party
+  [ok] the answer of the service is marked as a hint and not as the song that plays now - the proofs are: third-party-name
+  [ok] the song of the channel has an artist and a title of its own - the log holds 2 lines of the media session
+    the sources that the log names for Grateful Dead: third-party
+  [FAIL] a station whose stream says nothing shows no song of an outside service - the session shows: null, Harry Styles, null
+these checks failed:
+  - a station whose stream says nothing shows no song of an outside service

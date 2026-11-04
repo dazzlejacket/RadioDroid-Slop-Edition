@@ -1,0 +1,28 @@
+=== the A/B of the pre recording ===
+    the station: Phase 4 Icy
+    the server: http://127.0.0.1:8099
+=== the run with the setting at 10 s ===
+  [ok] the setting was written through the screen of the settings of the app - the value was written by the app
+    the file of the preferences holds: '10'
+  [ok] the app reads the setting 10 - the file holds '10'
+  [ok] the station plays
+    the button of the recording lies at 106,2120
+  [ok] the button of the recording was found
+    the stream runs for 35 seconds, so that the ring buffer is full
+  [ok] the stream still plays before the recording - state=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=98375008, actions=3635, custom actions=[Action:mName='Rewind 15 seconds, mIcon=2131231358, mExtras=null], active item id=-1, error=null}
+    the copy of the ring buffer holds 175912 bytes
+    the phone took 269 samples of the size of the file
+    the file of the recording grew from 175912 to 655912 bytes
+    the live stream grew at 15451 bytes/s
+    the new files of the recordings: Phase_4_Icy_-_Rad_2026-11-03_22-15.mp3
+  [ok] the recording could be pulled off the device
+    the copy of the ring buffer holds 11385 ms of audio
+  [ok] the file holds the copy of the ring buffer and the live part - the file holds 41168 ms, the copy plus the live part should be 42450 ms
+=== the numbers of the run ===
+    the setting: 10 s
+    the file: Phase_4_Icy_-_Rad_2026-11-03_22-15.mp3
+    the length of the file: 41168 ms (1576 frames, 657192 bytes)
+    the copy of the ring buffer: 175912 bytes, 11385 ms
+    the live part of the file: 480000 bytes
+    the recording ran 29706 ms of the wall clock
+every check passed

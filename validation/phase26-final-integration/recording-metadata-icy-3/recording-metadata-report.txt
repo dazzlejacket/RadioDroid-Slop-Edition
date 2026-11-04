@@ -1,0 +1,34 @@
+=== the recording and the metadata of a stream ===
+    the station: Phase 26 Icy
+    the recording runs for 100 seconds
+  [ok] the station plays
+    the button of the recording lies at 133,2120
+    the recording ran 102.1 s
+    the new files of the recordings: Artist 006 - Track 006 (2026-11-04_00-08-07).mp3
+  [ok] the recording was saved
+  [ok] the recording could be pulled off the device
+  [ok] the recording is a file of mpeg audio
+  [ok] the recording holds whole frames of audio, from the first byte to the last - the audio breaks at 1647984 of 1647872 bytes
+  [ok] the recording holds no metadata of the stream in its body
+    the file holds 1138 ms more than the wall clock of the recording
+  [ok] the recording holds the audio of the whole time of the recording - the file holds 103235 ms, the wall clock says 102096 ms
+  [ok] the recording holds not much more than the wall clock - the file holds 103235 ms, the wall clock says 102096 ms
+    the name of the file: Artist 006 - Track 006 (2026-11-04_00-08-07).mp3
+    the row of MediaStore: Row: 76 _id=1000004633, _display_name=Artist 006 - Track 006 (2026-11-04_00-08-07).mp3, relative_path=Music/Recordings/, is_pending=0, album=Recordings, artist=<unknown>, title=Artist 006 - Track 006 (2026-11-04_00-08-07), date_added=1793768888
+  [ok] the name of the station is not the album of the recording - the album of the recording is 'Recordings'
+    the log holds 108 lines of the media session
+      11-4 0:8:7.450  title='Track 007' artist='Artist 007' album=''
+      11-4 0:8:8.461  title='Track 008' artist='Artist 008' album=''
+      11-4 0:8:9.476  title='Track 009' artist='Artist 009' album=''
+      ...
+      11-4 0:9:52.693  title='Track 112' artist='Artist 112' album=''
+      11-4 0:9:53.681  title='Track 113' artist='Artist 113' album=''
+      11-4 0:9:54.697  title='Track 114' artist='Artist 114' album=''
+    the log holds 108 different songs
+  [ok] the metadata of the stream changed while the recording ran - the log holds 108 different songs
+  [ok] the artist and the title of the song are two things and not one text - no line of the log carries an artist and a title of its own
+    the events of the metadata span 107247 ms of the wall clock
+  [ok] the first metadata of the stream comes with the recording - the first event is 450 ms after the beginning of the recording
+    102 of the events lie inside the time of the recording
+  [ok] the metadata of the stream runs during the whole of the recording - 102 events in 102096 ms of the recording
+every check passed
