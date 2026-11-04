@@ -3128,12 +3128,13 @@ the same file as the package of the window, to the byte. **It was on the phone
 from 16:16:01 until 16:31:04**, when the other phase took it for the check of
 the reader of the station that is left behind and put its delivered package on
 it (`0051cee9`, 17,532,948 bytes, sha256 `dd1c21fe…`, pulled off the device and
-hashed). **Since 16:41:24 the build of the merge is on the phone again**, at the
-request of that phase: it asked that the phone carry the prototype of the tree
-of the merge again after its window, and it does — the package was pulled out
-of the phone again and hashed: 17,576,021 bytes, sha256 `d3ed7574…`, the same
-file to the byte. The app is stopped, the tunnel is at 8099 → 8099 and 8101 is
-free.
+hashed). **The build of the merge is on the phone since 20:00:35** (the record
+of the installation: `dumpsys package net.programmierecke.radiodroid2` says
+`lastUpdateTime=2026-11-03 20:00:35`), and the package that was pulled off
+the device at 20:38 carries the commit **558fe66d** in its resources — read out
+with the tool of the phase, `read-the-commit.py`. The app is **stopped** (no
+pid), the tunnel is at **8099 → 8099**, only **8099** listens (pid **74492**
+since 20:35:02, the paced code of the server) and 8100, 8101 and 8102 are free.
 
 **A note on the tool of the screen.** The four failures of the other phase
 (`dump()` in `scripts/ui.py` ignores the result of `uiautomator dump` and does
