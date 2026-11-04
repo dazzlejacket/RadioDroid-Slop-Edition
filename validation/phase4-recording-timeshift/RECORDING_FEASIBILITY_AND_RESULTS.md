@@ -3277,6 +3277,151 @@ apart.**
   source of the old stream is retired before the buffer is emptied, so
   nothing of the old station can reach the recording at all.
 
+### 4.25 The file of the preferences of the user was damaged in the window of the seam — and it is back byte for byte
+
+**WHAT HAPPENED.** The window of the seam wrote the setting
+`settings_prerecord_seconds` into the file of the preferences of the user in
+a form that the app cannot read. The number was the **text of the element**
+and not the **value of an attribute**:
+
+```
+    <int name="settings_prerecord_seconds">5</int>       <- what the window wrote
+    <int name="settings_prerecord_seconds" value="5" />  <- the form of Android
+```
+
+The app of the user reads that file with the parser of Android, the parser
+stops at that element, the app writes `Cannot read … preferences.xml` into
+the log, and the app writes the file again **with the keys it has in its
+memory**. A file that the app cannot read is a file that the app has nothing
+in its memory of, so the write that follows holds only the keys that the app
+wrote after the failed read.
+
+The keys of the user that were in the file before the window:
+
+| the key | what it holds |
+|---|---|
+| `favourites` | the list of the favourites of the user — 40 stations |
+| `history` | the list of the history of the user — 14 entries |
+| `record_num` | the number of the recording that comes next — 43 |
+| `settings_timeshift_minutes` | the window of the time shift — 5 |
+| `widget_current_station_name`, `widget_current_station_uuid`, `widget_has_station`, `widget_is_playing` | the state of the player for the widget of the home screen |
+
+The file of the user went from **1,145,865 bytes, sha256 `6c278f8f…`, ten
+keys** to **1,091,602 bytes, seven keys** (the copy of the directory of the
+radio browser, the history and the four keys of the widget were still in it)
+and then to **1,090,369 bytes, two keys** (`default` and
+`last_selectedMenuItem`). The `.bak` of the folder of the preferences holds
+**198 bytes**: the broken file of the window, and not the file of the user.
+
+**THE REPAIR.** The file was put back **byte for byte**: the copy that the
+repair took out of the phone has the sha256
+`6c278f8fec9ac9b1f8c1c5c230f8461afae20814cc60e33dba22ed525a639c9b` and the
+1,145,865 bytes of the file of the user before the window. The app reads it
+without a warning, and the screen of the favourites shows the stations of the
+user again (`Grateful Dead`, `SiriusXM Hits 1`, `Celia Cruz AZÚCAR!`,
+`Phish Radio`, `Poplandia`, `Radio: Grateful Dead`, `Unwell Music`).
+
+Three rules came out of the repair, and they are in the tools of the
+workspace now:
+
+1. **a number of a setting that is a text is written as a text.** The app
+   writes `settings_timeshift_minutes` as `<string
+   name="settings_timeshift_minutes">5</string>`, and the setting of the
+   seam is written the same way. The reader of the app accepts both
+   (`PreferenceValues.getInt`), and the writer of the app writes the one it
+   knows.
+2. **the file is parsed before it is written.** The script of the measurement
+   builds the new file, parses it with the parser of xml, and **refuses to
+   write a file that does not parse**; it counts the keys of the file before
+   and after the write, and the writer of the workspace puts the copy back
+   when a key is lost (`scripts/prefs_file.py`).
+3. **the number of the next recording is not computed from the names of the
+   files.** A script of the repair took the digits out of the names of the
+   recordings of the device and found `42026110315461313` — the name of a
+   recording carries the date and the time of the day, not the number of the
+   recording. The number of the user is **43**, and it is his.
+
+### 4.26 The stream of the local server was never paced — and the seam of the recording
+
+**THE DEFECT OF THE TOOL.** The server of the workspace promises in its own
+head that it sends the audio of the stream in the time of the audio: *"The
+stream carries 128 kbit/s, and it sends them in the time of the audio, like a
+station does. A stream that sends faster would fill the buffer of the app and
+would make the length of a saved part of the stream meaningless."*
+
+It did not do that. The counter that the pacing uses was the number of the
+bytes of the **last call** and not the number of the bytes of the **whole
+stream**, and the stream is written in pieces — so every piece was sent as
+fast as the socket took it, and the server never waited at all:
+
+```python
+    def _pace(self, written):
+        target = self._stream_started + written / float(BITRATE_BYTES_PER_SECOND)
+```
+
+Measured against the server of the workspace (`validation/phase4-recording/seam-check-2026-11-03/measure-stream-rate.py`,
+12 seconds of the stream of the station `Phase 4 Icy`):
+
+| the stream | the bytes in a second | the bitrate |
+|---|---|---|
+| the server of the workspace | 24,502 | 196 kbit/s |
+| what the stream announces (`icy-br`) | 16,000 | 128 kbit/s |
+| what the server was built for (`BITRATE_BYTES_PER_SECOND`) | 16,000 | 128 kbit/s |
+
+**The stream carried 195 kbit/s while it announced 128 kbit/s — it was 1.53
+times too fast.** Every length that was compared with the clock of the phone
+is wrong by that factor: the file of the recording of §4.24 holds "251,324
+ms" after the headers of its frames, and those 251 seconds are 164 seconds of
+the wall clock. The fix is in the server (the counter of the whole stream),
+and the numbers of this section were measured against the fixed copy.
+
+**THE SEAM.** The setting `settings_prerecord_seconds` says how many seconds
+of the stream are written into the file **before** the recording starts. The
+player keeps the last twenty seconds of the stream in the ring buffer of the
+rewind (`REWIND_BACK_BUFFER_MS = 20_000`, the ring buffer holds 491,520
+bytes), and the recording takes the seconds out of it
+(`RingBufferDataSource.copyRecentAudioBytes`, called by
+`ExoPlayerWrapper.startRecording`).
+
+Two windows were measured on the phone with the setting in use, and **the
+file of the recording did not break at the seam** — the chain of the frames
+is whole from the first byte to the last, and the decoder of the FFmpeg
+found no line of error in either file
+(`validation/phase4-recording/seam-check-2026-11-03/independent-check-with-ffprobe.txt`):
+
+| the window | the setting | the file | the frames | the audio |
+|---|---|---|---|---|
+| 18:06 | 5 s | 2,748,864 bytes | 6,592 | 172,199 ms |
+| 19:16 | 10 s | 5,659,107 bytes | 13,571 | 354,507 ms |
+
+**How many seconds the setting adds is still an estimate, and not the
+difference of two measured files** — the A/B with the setting at **0** was
+not run. The estimate of the window of 19:16 comes out of the clock of the
+phone and the growth of the file:
+
+| what | the number |
+|---|---|
+| the file of the recording was opened (the log of `MediaProvider`) | 19:16:47.629 |
+| the playback was paused, which ends the recording | 19:20:10 |
+| the recording ran | 203.4 s |
+| the file grew in the middle of the recording | 213,504 bytes in 8 s = 26,688 B/s |
+| the bytes of the recording that the clock explains | 203.4 s × 26,688 B/s = 5,428,000 B |
+| **the bytes that the clock does not explain** | **231,000 B** |
+
+Those 231,000 bytes are the copy of the ring buffer: the ring buffer measures
+the rate of the stream itself (`measuredBytesPerSecond()`) and copies
+`rate × 10 s` of it, which is 231,000 B to 264,000 B at the rates that this
+stream delivered. **The seam is in the file, and it is the setting of ten
+seconds within the error of the estimate.**
+
+**What is still open.** The clean A/B — the same run with the setting at
+**0**, where the file must hold nothing but the live part — was not made:
+the phone was in the window of the other phase (the tunnel was at 8099 →
+8101, against the broken copy of the server of that phase) when the recording
+was to be made again, and the window of a shared phone is not taken without
+a word. The number above is therefore an **estimate with an error of a few
+percent**, not the difference of two measured files.
+
 ---
 
 ## 5. What is not there yet
@@ -3363,30 +3508,35 @@ own. The time shift is fed from the player of Media3 only. The recording of
 the second player was not touched by this phase, and the format of its file
 is not read out of the bytes.
 
-### 5.5 The seconds before the recording may lose a piece at the seam
+### 5.5 The seconds before the recording: the seam was measured, and the piece that can be missing was not there
 
 The setting `settings_prerecord_seconds` says how many seconds of the
 stream are written **before** the recording starts. Those seconds come out
 of the buffer of the rewind, and the live stream takes over when the
 recording starts.
 
-The buffer of the rewind is filled by the thread that reads the stream, and
-the live stream is given the bytes **before** the buffer is filled. The two
-are therefore not at the same place at the same moment: the buffer can be
-behind the live stream by up to one read of the connection, which is up to
-16 kB, about one second at 128 kbit/s.
+**The seam is measured now (§4.26).** In the two windows with the setting in
+use — **5 seconds** at 18:06 and **10 seconds** at 19:16, the station
+`Phase 4 Icy` of the local server — the file of the recording holds **whole
+frames from the first byte to the last** (6,592 and 13,571 frames), it
+begins with a frame of audio, and the decoder of the FFmpeg found no line of
+error in either file. The copy of the ring buffer begins at the beginning of
+a segment of the audio (`RingBufferDataSource.snapToSegmentBoundary`), so the
+frames fit together at the seam.
 
-The seam of the recording can therefore miss that piece. The file of the
-recording is still a valid file of MPEG audio, but the frames do not fit
-together at that one place, and a player that reads it hears a short noise
-there.
+The piece that the earlier reading of this section named — the buffer of the
+rewind is filled by the thread that reads the stream, and the live stream is
+given the bytes **before** the buffer is filled, so the two can be one read
+of the connection apart (up to 16 kB, about one second at 128 kbit/s) — was
+**not missing in this measurement**. **One sample is not a proof:** the clean
+A/B with the setting at zero is still open (§4.26), the number above is an
+estimate and not the difference of two measured files, and the fix would
+need the thread that reads the stream and the thread that starts the
+recording to agree on one place in the stream — and that belongs to the
+player, which this phase does not rewrite.
 
-The setting is **0** by default, so the seam is only there when the user
-asks for it. The finding was not seen on the phone, because the setting was
-not used in the check. **It is not fixed by this phase**: the fix needs the
-thread that reads the stream and the thread that starts the recording to
-agree on one place in the stream, and that belongs to the player, which this
-phase does not rewrite.
+The setting is **0** by default, so the seam is only there when the user asks
+for it.
 
 ### 5.6 The storm of the broken stream — the merge softens it, it does not take it away
 

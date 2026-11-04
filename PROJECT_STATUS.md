@@ -1765,3 +1765,35 @@ not the tree that the merge would produce (`558fe66d`, 17,576,021 bytes, sha256
 numbers of that window stand — the repair is on the path of a change of
 station and of nothing else — but the name of the build belongs to the run
 and not to the moment. §4.19 of the report of the phase.
+
+**The seam of the recording was measured, and the file of the preferences of
+the user was damaged by the measurement and put back byte for byte.** The
+window of the seam wrote the setting `settings_prerecord_seconds` into the
+file of the preferences in a form that the app cannot read — the number as
+the **text of the element** and not as the **value of an attribute** — and
+the app, which cannot read the file, wrote it again with the keys it had in
+its memory: the favourites, the history, the number of the next recording,
+the window of the time shift and the four keys of the widget were gone. The
+file was put back **byte for byte** (1,145,865 bytes, sha256 `6c278f8f…`, ten
+keys, 40 favourites, 14 entries of the history, `record_num` 43,
+`settings_timeshift_minutes` "5"), and the app reads it without a warning.
+§4.25 of the report of the phase.
+
+With the setting in use — 5 seconds in the window of 18:06 and 10 seconds in
+the window of 19:16 — **the file of the recording did not break at the
+seam**: the chain of the frames is whole from the first byte to the last and
+the decoder of the FFmpeg found no line of error in either file. How many
+seconds the setting adds to the file is still an estimate (about 231,000
+bytes that the clock of the phone does not explain), because the A/B with the
+setting at 0 was not run: the phone was in the window of the other phase.
+§4.26 and §5.5 of the report of the phase.
+
+**And the server of the workspace was never paced.** It promises in its own
+head to send the audio "in the time of the audio, like a station does", and
+it sent **195 kbit/s while it announced 128 kbit/s** — the counter that the
+pacing uses was the number of the bytes of the last call, and the stream is
+written in pieces. Every length that was compared with the clock of the phone
+is wrong by that factor: the "251,324 ms" of the clip of §4.24 are 164
+seconds of the wall clock. The fix is in `scripts/stream-server.py` of the
+workspace; **the server that runs on 8099 is still the old one** and has to
+be restarted before the next measurement against it.
