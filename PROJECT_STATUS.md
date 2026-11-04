@@ -1546,6 +1546,22 @@ runs of the merged build use the history and not the search** (`--list History
 It is a defect of the merged tree that the owner has to know about before the
 package goes on the phone of the user.
 
+> **Corrected at 20:49 of the 3rd of November: the cause was the tool, not the
+> merged tree, and the search was measured on the merged build afterwards.**
+> `is_drawer_entry()` of `scripts/ui.py` took the five buttons of the navigation
+> bar for the rows of the drawer, so `open_drawer()` returned True without
+> opening anything and `find_drawer_item()` found a button that does not carry
+> the name "Search". The tool tells the two apart since the commit `96ea71e` of
+> 14:14:02. **The search of the app was measured on the merged build at
+> 20:49: the search opens, the field of the search is there, the row of the
+> station is found** — the package on the phone was the merged build `558fe66d`
+> (17,576,021 bytes, sha256 `d3ed7574…`, installed at 20:00:35, the commit read
+> out of its resources). The evidence is in
+> `validation/phase5-reliability/merged-search-check-2026-11-03/` and the
+> measurement is §4.11 of the report of the phase. The runs of the merged build
+> use the history because of the tool of the measurement, and not because of a
+> defect of the tree.
+
 **What the reader of the station that is left behind can still reach.** The
 check of the merged build of the session of the recording found on the 3rd of
 November a clip of the time shift that carried two stations. **The A/B of the
