@@ -18,10 +18,14 @@ import androidx.core.app.NotificationCompat;
 
 import net.programmierecke.radiodroid2.R;
 import net.programmierecke.radiodroid2.RadioDroidApp;
+import net.programmierecke.radiodroid2.Utils;
 import net.programmierecke.radiodroid2.logging.AppLog;
 import net.programmierecke.radiodroid2.recording.Recordable;
+import net.programmierecke.radiodroid2.recording.RecordingStorage;
+import net.programmierecke.radiodroid2.recording.RecordingTimeline;
 import net.programmierecke.radiodroid2.recording.RunningRecordingInfo;
 import net.programmierecke.radiodroid2.recording.capture.SilentStreamCapture;
+import net.programmierecke.radiodroid2.station.live.StreamLiveInfo;
 
 import java.util.Map;
 import java.util.concurrent.Executor;
@@ -86,8 +90,12 @@ public class ScheduledRecordingService extends Service {
     private volatile boolean failed;
     private volatile boolean cancelledByUser;
     private volatile long endsAt;
+    private volatile long recordingStartedAt;
     private String stationName = "";
     private String programName = "";
+
+    /** The songs of the recording, and the moment at which each of them begins. */
+    private final RecordingTimeline timeline = new RecordingTimeline();
 
     /**
      * Starts a recording of a schedule.
@@ -279,6 +287,7 @@ public class ScheduledRecordingService extends Service {
             }
 
             this.endsAt = RecordingRunTiming.endsAtMillis(anchor, durationMillis);
+            this.recordingStartedAt = anchor;
             markTheRecordingBegins(uid, anchor, resuming);
 
             synchronized (ScheduledRecordingService.this) {
@@ -307,7 +316,15 @@ public class ScheduledRecordingService extends Service {
                 @Override
                 public void onCaptureMetadata(@NonNull Map<String, String> metadata,
                                               long atMillis) {
-                    AppLog.d(TAG, "The station sent the metadata of the recording.");
+                    // The station says the name of the song again and again.
+                    // Only the change of the name is a new song, and the
+                    // timeline keeps one row per song.
+                    final StreamLiveInfo info = new StreamLiveInfo(metadata,
+                            Utils.getMetadataSeparators(ScheduledRecordingService.this));
+                    final long offset = atMillis - recordingStartedAt;
+                    if (timeline.add(offset, info.getArtist(), info.getTrack())) {
+                        AppLog.d(TAG, "The recording has a new song: " + info.getTrack());
+                    }
                 }
 
                 @Override
@@ -362,6 +379,7 @@ public class ScheduledRecordingService extends Service {
             final String recordingName = theNameOfTheFileOfTheRecording(app, current);
             app.getRecordingsManager().stopRecording(current);
             current.stop();
+            writeTheTimelineOfTheRecording(recordingName);
             final ScheduleResult result;
             if (cancelledByUser) {
                 result = ScheduleResult.CANCELLED;
@@ -422,6 +440,33 @@ public class ScheduledRecordingService extends Service {
             schedule.setLastResult(ScheduleResult.NONE);
             app.getScheduledRecordingRepository().update(schedule);
         });
+    }
+
+    /**
+     * Writes the list of the songs of the recording next to the recording.
+     *
+     * <p>The list is written as a cue sheet, the way that a player that
+     * knows the songs of a file is told about them. The file of the
+     * recording stays as it is, and the songs are in a file of their own
+     * next to it.</p>
+     *
+     * <p>A recording without a song has no cue sheet: there is nothing to
+     * write. A station that sends no metadata is not a fault of the
+     * recording.</p>
+     *
+     * @param recordingName the name of the file of the recording.
+     */
+    private void writeTheTimelineOfTheRecording(@NonNull String recordingName) {
+        if (timeline.isEmpty() || recordingName.isEmpty()) {
+            return;
+        }
+        final String name = recordingName.endsWith(".cue")
+                ? recordingName : recordingName + ".cue";
+        final boolean written = RecordingStorage.writeASideCarFile(this, name,
+                "text/plain", timeline.toCueSheet(recordingName));
+        if (written) {
+            AppLog.d(TAG, "The list of the songs of the recording is written into " + name);
+        }
     }
 
     /**

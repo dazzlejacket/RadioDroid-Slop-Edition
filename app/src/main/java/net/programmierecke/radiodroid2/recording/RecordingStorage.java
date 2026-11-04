@@ -23,6 +23,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.LinkedHashSet;
 import java.util.Set;
@@ -512,6 +513,49 @@ public final class RecordingStorage {
             return;
         }
         journalOf(context).remember(target.uri.toString());
+    }
+
+    /**
+     * Writes a file next to a recording.
+     *
+     * <p>The list of the songs of a recording is written into a file of its
+     * own, next to the file of the recording. The file goes through the
+     * media of the system like every other file of the app, so that the user
+     * finds it in the folder of the recordings, and the entry is finished at
+     * once, so that the other apps see it.</p>
+     *
+     * <p>A file that cannot be written is not a reason to lose the
+     * recording: the error is written into the log, the entry is thrown
+     * away, and the recording itself is kept.</p>
+     *
+     * @param context  the context of the app.
+     * @param fileName the name of the file, with its extension.
+     * @param mimeType the type of the file.
+     * @param text     the content of the file.
+     * @return true when the file was written.
+     */
+    public static boolean writeASideCarFile(@NonNull Context context, @NonNull String fileName,
+                                             @NonNull String mimeType, @NonNull String text) {
+        Target target = null;
+        try {
+            target = create(context, fileName, mimeType);
+            final OutputStream stream = target.stream;
+            if (stream == null) {
+                throw new IOException("the file could not be opened: " + fileName);
+            }
+            stream.write(text.getBytes(StandardCharsets.UTF_8));
+            stream.flush();
+            stream.close();
+            finalizeEntry(context, target);
+            return true;
+        } catch (IOException | RuntimeException failure) {
+            AppLog.w(TAG, "The file next to the recording could not be written: "
+                    + failure.getMessage());
+            if (target != null) {
+                discardEntry(context, target);
+            }
+            return false;
+        }
     }
 
     /**

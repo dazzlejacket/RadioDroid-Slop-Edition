@@ -613,9 +613,15 @@ public class RecordingsManager {
             // Only the files that are finished are shown. A recording that
             // failed leaves an entry that is still marked as pending, and
             // that entry is not a recording.
+            //
+            // Only the files that carry sound are shown as well. The list of
+            // the songs of a recording lies next to the recording in the
+            // folder, and it is a text file - it is not a recording.
             String selection = "(" + MediaStore.MediaColumns.RELATIVE_PATH + " LIKE ?)"
                     + " AND (" + MediaStore.MediaColumns.IS_PENDING + " = 0"
-                    + " OR " + MediaStore.MediaColumns.IS_PENDING + " IS NULL)";
+                    + " OR " + MediaStore.MediaColumns.IS_PENDING + " IS NULL)"
+                    + " AND (" + MediaStore.MediaColumns.MIME_TYPE + " LIKE 'audio/%'"
+                    + " OR " + MediaStore.MediaColumns.MIME_TYPE + " LIKE 'video/%')";
 
             String sortOrder = MediaStore.MediaColumns.DATE_MODIFIED + " DESC";
 
