@@ -205,6 +205,45 @@ public class MigrationTest {
         database.close();
     }
 
+    /**
+     * The upgrade from version 4 to version 5 adds the schedules of the
+     * recording and keeps the stations and the history.
+     *
+     * <p>The table of the schedules is new and empty, and the statement of
+     * the migration has to be the statement of the entity - room refuses to
+     * open the database when a single column differs. The check of room
+     * itself is the point of this test.</p>
+     */
+    @Test
+    public void migrateFrom4To5AddsTheSchedules() throws IOException {
+        SupportSQLiteDatabase database = helper.createDatabase(TEST_DATABASE, 4);
+        database.execSQL("INSERT INTO stations "
+                + "(stationUuid, name, streamUrl, homePageUrl, iconUrl, country, countryCode, state, "
+                + "tags, language, codec, bitrate, clickCount, votes, working, hls, latitude, longitude, "
+                + "hasGeoInfo, lastPlayedAt, addedAt, favourite, sortOrder) "
+                + "VALUES ('uuid-1', 'Radio', 'http://example.org/s', '', '', 'Germany', 'de', '', "
+                + "'pop', 'german', 'MP3', 128, 10, 1, 1, 0, 0.0, 0.0, 0, 0, 0, 1, 0)");
+        database.close();
+
+        database = helper.runMigrationsAndValidate(TEST_DATABASE, 5, true,
+                Migrations.MIGRATION_4_5);
+
+        // The stations of the user are still there.
+        assertEquals(1, countRows(database, "stations"));
+        // The new table exists and is empty.
+        assertEquals(0, countRows(database, "scheduled_recordings"));
+
+        // A schedule can be written into the new table and read again.
+        database.execSQL("INSERT INTO scheduled_recordings "
+                + "(stationUuid, stationName, streamUrl, title, kind, startMinuteOfDay, durationMinutes, "
+                + "daysOfWeek, oneTimeAt, enabled, paddingBeforeSeconds, paddingAfterSeconds, createdAt, "
+                + "lastResult, lastStartedAt, lastRecordingName, inProgress) VALUES "
+                + "('uuid-1', 'Radio', 'http://example.org/s', '', 1, 480, 60, 127, 0, 1, 0, 0, 0, 0, 0, '', 0)");
+        assertEquals(1, countRows(database, "scheduled_recordings"));
+
+        database.close();
+    }
+
     private int countRows(SupportSQLiteDatabase database, String table) {
         android.database.Cursor cursor = database.query("SELECT COUNT(*) FROM " + table);
         try {
@@ -232,7 +271,8 @@ public class MigrationTest {
         java.util.Set<String> allowed = new java.util.HashSet<>(java.util.Arrays.asList(
                 "android_metadata", "sqlite_sequence", "room_master_table", "track_history",
                 "stations", "station_folders", "station_fts", "station_fts_content",
-                "station_fts_segments", "station_fts_segdir", "station_fts_docsize", "station_fts_stat"));
+                "station_fts_segments", "station_fts_segdir", "station_fts_docsize", "station_fts_stat",
+                "scheduled_recordings"));
         try (android.database.Cursor tables = database.query("SELECT name FROM sqlite_master WHERE type='table'")) {
             while (tables.moveToNext()) {
                 assertTrue("Unexpected table: " + tables.getString(0), allowed.contains(tables.getString(0)));

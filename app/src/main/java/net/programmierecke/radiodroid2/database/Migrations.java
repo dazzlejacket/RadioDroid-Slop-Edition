@@ -100,17 +100,25 @@ public final class Migrations {
      * The table that holds the schedules of the recording.
      *
      * <p>The table is new in the version 5. It holds nothing of the user
-     * that was there before, so the migration only adds the table and its
-     * index - the stations, the folders and the history of the user are not
-     * touched at all.</p>
+     * that was there before, so the migration only adds the table - the
+     * stations, the folders and the history of the user are not touched at
+     * all.</p>
+     *
+     * <p>The statement is the statement of the schema that Room wrote into
+     * `app/schemas/.../5.json`, word for word. Room checks the table that
+     * a migration leaves behind against the schema of the entity, and it
+     * refuses to open the database when a single column differs - not even
+     * in the "NOT NULL" of a text. The test
+     * `MigrationSchemaTest` holds the two statements together, so that a
+     * change of one of them without the other is seen at once.</p>
      */
     public static final String CREATE_SCHEDULED_RECORDINGS_TABLE =
             "CREATE TABLE IF NOT EXISTS `scheduled_recordings` ("
                     + "`uid` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, "
-                    + "`stationUuid` TEXT NOT NULL, "
-                    + "`stationName` TEXT NOT NULL, "
-                    + "`streamUrl` TEXT NOT NULL, "
-                    + "`title` TEXT NOT NULL, "
+                    + "`stationUuid` TEXT, "
+                    + "`stationName` TEXT, "
+                    + "`streamUrl` TEXT, "
+                    + "`title` TEXT, "
                     + "`kind` INTEGER NOT NULL, "
                     + "`startMinuteOfDay` INTEGER NOT NULL, "
                     + "`durationMinutes` INTEGER NOT NULL, "
@@ -122,7 +130,7 @@ public final class Migrations {
                     + "`createdAt` INTEGER NOT NULL, "
                     + "`lastResult` INTEGER NOT NULL, "
                     + "`lastStartedAt` INTEGER NOT NULL, "
-                    + "`lastRecordingName` TEXT NOT NULL, "
+                    + "`lastRecordingName` TEXT, "
                     + "`inProgress` INTEGER NOT NULL)";
 
     /**
