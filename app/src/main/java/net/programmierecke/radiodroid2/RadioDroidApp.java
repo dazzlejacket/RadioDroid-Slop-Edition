@@ -58,6 +58,16 @@ public class RadioDroidApp extends Application {
     private ConnectionPool connectionPool;
     private OkHttpClient httpClient;
 
+    /**
+     * The client of the radio browser, built from the client of the app.
+     */
+    private OkHttpClient radioBrowserHttpClient;
+
+    /**
+     * The deadline of one question to the radio browser.
+     */
+    private static final long RADIO_BROWSER_CALL_TIMEOUT_SECONDS = 30L;
+
     private Interceptor testsInterceptor;
 
     public class UserAgentInterceptor implements Interceptor {
@@ -148,6 +158,33 @@ public class RadioDroidApp extends Application {
                 .addInterceptor(new UserAgentInterceptor(userAgent()));
 
         httpClient = builder.build();
+        // The client of the radio browser is built from the client of the
+        // app, so it has to be built again as well.
+        radioBrowserHttpClient = null;
+    }
+
+    /**
+     * The client of the radio browser.
+     *
+     * <p>The questions of the radio browser are short: a list of stations or
+     * the information about one station. A question that takes longer than
+     * that is a question to a server that is in trouble, and the client of
+     * the radio browser gets a deadline for the whole question, so that such
+     * a question cannot hold the app for ever.</p>
+     *
+     * <p>The deadline is not put into the client of the app itself: the
+     * client of the app is also the client of the streams, and a stream is
+     * read for hours. A deadline there would end every stream.</p>
+     *
+     * @return the client of the radio browser.
+     */
+    public OkHttpClient getRadioBrowserHttpClient() {
+        if (radioBrowserHttpClient == null) {
+            radioBrowserHttpClient = httpClient.newBuilder()
+                    .callTimeout(RADIO_BROWSER_CALL_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+                    .build();
+        }
+        return radioBrowserHttpClient;
     }
 
     /**

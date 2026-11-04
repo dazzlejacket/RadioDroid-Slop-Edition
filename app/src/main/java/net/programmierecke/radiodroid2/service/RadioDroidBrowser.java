@@ -481,21 +481,52 @@ public class RadioDroidBrowser {
         result.detach();
 
         networkExecutor.execute(() -> {
-            List<DataRadioStation> stations = new ArrayList<>();
+            List<MediaBrowserCompat.MediaItem> items = new ArrayList<>();
             try {
                 FolderManager folderManager = new FolderManager(radioDroidApp);
+
+                // The folders inside of this one are nodes of their own. Without
+                // them a folder that only holds folders looks empty, and the
+                // user can never walk deeper into the tree - the folder
+                // "Imported Playlists" was a dead end in the car.
+                List<AutoFolderContent.Row> childFolders = new ArrayList<>();
+                for (StationFolder folder : folderManager.getChildren(folderId)) {
+                    childFolders.add(AutoFolderContent.folderRow(folder.id, folder.name));
+                }
+
+                // The stations that are in this folder.
+                List<DataRadioStation> stations = new ArrayList<>();
                 for (StationEntity entity : folderManager.getStations(
                         folderId.isEmpty() ? null : folderId)) {
                     stations.add(entity.toStation());
+                }
+
+                if (stations.isEmpty() && folderId.isEmpty()) {
+                    stations.addAll(readFavourites());
+                }
+
+                List<AutoFolderContent.Row> stationRows = new ArrayList<>();
+                for (DataRadioStation station : stations) {
+                    stationRows.add(AutoFolderContent.stationRow(station.StationUuid, station.Name));
+                }
+
+                for (AutoFolderContent.Row row : AutoFolderContent.rowsOf(childFolders, stationRows)) {
+                    if (row.kind() == AutoFolderContent.Kind.FOLDER) {
+                        items.add(BrowserItemFactory.toBrowserItem(BrowserItemFactory.browsableItem(
+                                row.mediaId(), row.name(), null)));
+                    }
+                }
+
+                if (!stations.isEmpty()) {
+                    registry.putAll(stations);
+                    items.addAll(buildStationItems(stations));
                 }
             } catch (Exception e) {
                 AppLog.e(TAG, "Could not load the stations of the folder: " + e.getMessage());
             }
 
-            if (stations.isEmpty() && folderId.isEmpty()) {
-                stations.addAll(readFavourites());
-            }
-            deliverStations(cacheKey, stations, result);
+            cache.put(cacheKey, new BrowseResult(items));
+            sendResult(result, items);
         });
     }
 

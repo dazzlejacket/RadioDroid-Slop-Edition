@@ -14,6 +14,7 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import androidx.preference.PreferenceManager;
 
 import java.util.HashMap;
+import java.util.Map;
 
 import okhttp3.OkHttpClient;
 
@@ -92,12 +93,18 @@ public class FragmentBase extends Fragment {
         SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(getContext());
         final boolean show_broken = sharedPref.getBoolean("show_broken", false);
 
+        final Map<String, String> p = new HashMap<>();
+        p.put("hidebroken", ""+(!show_broken));
+
         if (BuildConfig.DEBUG) {
             AppLog.d(TAG, "Download relativeUrl:" + relativeUrl);
         }
 
         if (TextUtils.isGraphic(relativeUrl)) {
-            String cache = Utils.getCacheFile(getActivity(), relativeUrl);
+            // The kept answer is under the path of the question and under its
+            // parameters, the same name that the answer is written with.
+            String cache = Utils.getCacheFile(getActivity(),
+                    Utils.radioBrowserCacheKey(relativeUrl, p));
             if (cache == null || forceUpdate) {
                 if (getContext() != null && displayProgress) {
                     LocalBroadcastManager.getInstance(getContext()).sendBroadcast(new Intent(ActivityMain.ACTION_SHOW_LOADING));
@@ -109,8 +116,6 @@ public class FragmentBase extends Fragment {
                 task = new AsyncTask<Void, Void, String>() {
                     @Override
                     protected String doInBackground(Void... params) {
-                        HashMap<String, String> p = new HashMap<String, String>();
-                        p.put("hidebroken", ""+(!show_broken));
                         return Utils.downloadFeedRelative(httpClient, getActivity(), relativeUrl, forceUpdate, p);
                     }
 

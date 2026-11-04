@@ -22,7 +22,7 @@ public class RadioDataSourceFactory implements DataSource.Factory {
     // The most recently created ring buffer, so the player can release() it on stop.
     // ProgressiveMediaSource creates one DataSource per media period, which for our live
     // single-item playback is effectively one instance per playRemote().
-    private RingBufferDataSource lastRingBuffer;
+    private volatile RingBufferDataSource lastRingBuffer;
 
     // The most recently created source of the bytes, so that it can be retired
     // when another station is played.
@@ -74,5 +74,22 @@ public class RadioDataSourceFactory implements DataSource.Factory {
     @Nullable
     public RingBufferDataSource getRingBuffer() {
         return lastRingBuffer;
+    }
+
+    /**
+     * Closes the ring buffer and forgets it.
+     *
+     * <p>The factory does not know the ring buffer of the stream that was
+     * closed, so the reader thread of that stream and its connection to the
+     * server would stay alive until the timeout of the read is over.</p>
+     */
+    public void releaseRingBuffer() {
+        RingBufferDataSource ringBuffer = lastRingBuffer;
+        if (ringBuffer != null) {
+            ringBuffer.release();
+            if (lastRingBuffer == ringBuffer) {
+                lastRingBuffer = null;
+            }
+        }
     }
 }

@@ -15,6 +15,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.text.TextUtils;
 import net.programmierecke.radiodroid2.logging.AppLog;
+import net.programmierecke.radiodroid2.logging.Diagnostics;
 import android.util.TypedValue;
 import android.webkit.MimeTypeMap;
 
@@ -35,6 +36,10 @@ import com.mikepenz.iconics.typeface.IIcon;
 import net.programmierecke.radiodroid2.players.PlayStationTask;
 import net.programmierecke.radiodroid2.players.selector.PlayerSelectorDialog;
 import net.programmierecke.radiodroid2.players.selector.PlayerType;
+import net.programmierecke.radiodroid2.players.exoplayer.StreamContentType;
+import net.programmierecke.radiodroid2.radiobrowser.DirectoryAccess;
+import net.programmierecke.radiodroid2.radiobrowser.MirrorCircuit;
+import net.programmierecke.radiodroid2.radiobrowser.RequestGate;
 import net.programmierecke.radiodroid2.service.ConnectivityChecker;
 import net.programmierecke.radiodroid2.service.PlayerServiceUtil;
 import net.programmierecke.radiodroid2.station.DataRadioStation;
@@ -91,6 +96,24 @@ public class Utils {
     private static int loadIcons = -1;
 
     /**
+     * The tag of the lines of the radio browser in the log.
+     */
+    private static final String TAG_DOWN = "DOWN";
+
+    /**
+     * The rules of the way the radio browser is asked.
+     *
+     * <p>The object lives as long as the process, so the memory of the
+     * mirrors that did not answer is shared by every screen of the app and the
+     * questions that are already on their way are asked only once.</p>
+     */
+    private static final DirectoryAccess DIRECTORY_ACCESS = new DirectoryAccess(
+            new MirrorCircuit(),
+            new RequestGate(),
+            DirectoryAccess.DEFAULT_MAX_ATTEMPTS,
+            System::currentTimeMillis);
+
+    /**
      * The preference that holds the separators between the artist and the
      * track name.
      */
@@ -129,7 +152,35 @@ public class Utils {
         }
     }
 
+    /**
+     * How long an answer of the radio browser may be used, when the directory
+     * answered it the last time.
+     */
+    public static final long CACHE_MAX_AGE_MILLIS = 60L * 60L * 1000L;
+
+    /**
+     * How long an answer of the radio browser may be used, when the directory
+     * cannot be reached at all.
+     *
+     * <p>An answer of a week ago is a lot worse than a fresh one, but it is a
+     * lot better than an empty list. The app stays usable while the directory
+     * of the radio browser is down.</p>
+     */
+    public static final long STALE_CACHE_MAX_AGE_MILLIS = 7L * 24L * 60L * 60L * 1000L;
+
     public static String getCacheFile(Context ctx, String theURI) {
+        return getCacheFile(ctx, theURI, CACHE_MAX_AGE_MILLIS);
+    }
+
+    /**
+     * The kept answer of a question to the radio browser.
+     *
+     * @param ctx          the context of the app.
+     * @param theURI       the name of the file of the answer.
+     * @param maxAgeMillis how old the answer may be at most.
+     * @return the answer, or null when there is none or it is too old.
+     */
+    public static String getCacheFile(Context ctx, String theURI, long maxAgeMillis) {
         StringBuilder chaine = new StringBuilder();
         try {
             String aFileName = theURI.toLowerCase().replace("http://", "");
@@ -149,12 +200,14 @@ public class Utils {
                 AppLog.d("UTIL", "File last modified : " + lastModDate + " secs=" + secs + "  mins=" + mins + " hours=" + hours);
             }
 
-            if (hours < 1) {
+            if (millis < maxAgeMillis) {
                 FileInputStream aStream = new FileInputStream(file);
                 BufferedReader rd = new BufferedReader(new InputStreamReader(aStream));
                 String line;
                 while ((line = rd.readLine()) != null) {
-                    chaine.append(line);
+                    // The lines are kept apart, so that the answer is the same
+                    // text as the one that was written.
+                    chaine.append(line).append('\n');
                 }
                 rd.close();
                 if (BuildConfig.DEBUG) {
@@ -187,7 +240,33 @@ public class Utils {
         }
     }
 
-    private static String downloadFeed(OkHttpClient httpClient, Context ctx, String theURI, boolean forceUpdate, Map<String, String> dictParams) {
+    /**
+     * The answer of one question to one mirror, and the health of the mirror.
+     *
+     * <p>The answer and the health are two different things: a mirror that
+     * answers that it does not know a station is a healthy mirror, and only a
+     * mirror that does not answer at all is a broken mirror.</p>
+     */
+    private static final class FeedAnswer {
+
+        private final String body;
+        private final boolean broken;
+
+        FeedAnswer(String body, boolean broken) {
+            this.body = body;
+            this.broken = broken;
+        }
+
+        String getBody() {
+            return body;
+        }
+
+        boolean isBroken() {
+            return broken;
+        }
+    }
+
+    private static FeedAnswer downloadFeed(OkHttpClient httpClient, Context ctx, String theURI, boolean forceUpdate, Map<String, String> dictParams) {
         AppLog.i("DOWN", "Url=" + theURI);
         // The cache is kept under the address of the request together with
         // its parameters. Two requests for the same address with different
@@ -197,7 +276,7 @@ public class Utils {
         if (!forceUpdate) {
             String cache = getCacheFile(ctx, cacheKey);
             if (cache != null) {
-                return cache;
+                return new FeedAnswer(cache, false);
             }
         }
         AppLog.i("DOWN", "Url=" + theURI + " (not cached)");
@@ -222,23 +301,36 @@ public class Utils {
             Request request = requestBuilder.build();
             okhttp3.Response response = httpClient.newCall(request).execute();
 
-            String responseStr = response.body().string();
+            okhttp3.ResponseBody body = response.body();
+            String responseStr = body == null ? null : body.string();
 
             if (!response.isSuccessful()) {
                 AppLog.e("UTIL", "Unsuccessful response: " + response.message() + "\n" + responseStr);
-                return null;
+                // A mirror that answers with an error of the request - the
+                // station does not exist, for example - is a healthy mirror.
+                // Only a mirror that is in trouble itself is a broken one.
+                return new FeedAnswer(null, response.code() >= 500);
+            }
+
+            // An answer without any text is not an answer of the directory.
+            // The mirror is healthy, but it has nothing to say, and the empty
+            // text is not written into the cache, because it would be the
+            // answer of the next question as well.
+            if (responseStr == null || responseStr.trim().isEmpty()) {
+                AppLog.i("UTIL", "The answer of the radio browser is empty.");
+                return new FeedAnswer(null, false);
             }
 
             writeFileCache(ctx, cacheKey, responseStr);
             if (BuildConfig.DEBUG) {
                 AppLog.d("UTIL", "wrote cache file for:" + theURI);
             }
-            return responseStr;
+            return new FeedAnswer(responseStr, false);
         } catch (Exception e) {
             AppLog.e("UTIL", "downloadFeed() " + e);
+            // The mirror did not answer at all.
+            return new FeedAnswer(null, true);
         }
-
-        return null;
     }
 
     /**
@@ -256,8 +348,12 @@ public class Utils {
      */
     @NonNull
     private static String cacheKeyOf(@NonNull String theURI, @Nullable Map<String, String> dictParams) {
+        // The name of the mirror is not part of the name of the file. The
+        // answer of the directory is the same for every mirror, so it is still
+        // there when the app has to ask another one.
+        String path = pathOf(theURI);
         if (dictParams == null || dictParams.isEmpty()) {
-            return theURI;
+            return path;
         }
         // The order of the parameters must not change the name, otherwise the
         // same request would be cached under several names.
@@ -269,7 +365,43 @@ public class Utils {
             plain.append(name).append('=').append(value == null ? "" : value).append('\n');
         }
         long hash = plain.toString().hashCode() & 0xffffffffL;
-        return theURI + "#" + Long.toHexString(hash);
+        return path + "#" + Long.toHexString(hash);
+    }
+
+    /**
+     * The path of an address, without the scheme and without the host.
+     *
+     * @param theURI the address.
+     * @return the path of the address.
+     */
+    @NonNull
+    private static String pathOf(@NonNull String theURI) {
+        int schemeEnd = theURI.indexOf("://");
+        if (schemeEnd < 0) {
+            return theURI;
+        }
+        String withoutHost = theURI.substring(schemeEnd + 3);
+        int slash = withoutHost.indexOf('/');
+        return slash < 0 ? "" : withoutHost.substring(slash + 1);
+    }
+
+    /**
+     * The name under which the answer of a question to the radio browser is
+     * kept in the cache.
+     *
+     * <p>The name holds the path of the question and the parameters of the
+     * question, but not the name of the mirror. The answer of the directory
+     * is the same for every mirror, so it is still there when the app has to
+     * ask another one.</p>
+     *
+     * @param theRelativeUri the path of the question.
+     * @param dictParams     the parameters of the question, may be null.
+     * @return the name of the file of the answer.
+     */
+    @NonNull
+    public static String radioBrowserCacheKey(@NonNull String theRelativeUri,
+                                              @Nullable Map<String, String> dictParams) {
+        return cacheKeyOf(theRelativeUri, dictParams);
     }
 
     /**
@@ -295,38 +427,118 @@ public class Utils {
         return builder.build();
     }
 
+    /**
+     * Asks the radio browser for something.
+     *
+     * <p>The mirrors are asked one after the other. A mirror that did not
+     * answer is remembered and is not asked again for a while, so a broken
+     * mirror is not hammered with every single question of the app. When no
+     * mirror answers, the answer of the last time is used, so the app stays
+     * usable while the directory of the radio browser is down.</p>
+     *
+     * @param httpClient    the client of the app.
+     * @param ctx           the context of the app.
+     * @param theRelativeUri the path of the question.
+     * @param forceUpdate   true when the answer of the cache may not be used.
+     * @param dictParams    the parameters of the question, may be null.
+     * @return the answer of the directory, or null when it could not be
+     *         reached and there is no kept answer either.
+     */
     public static String downloadFeedRelative(OkHttpClient httpClient, Context ctx, String theRelativeUri, boolean forceUpdate, Map<String, String> dictParams) {
+        // The questions of the radio browser are short, so they get a deadline
+        // for the whole question. The client of the app has no such deadline,
+        // because it is also the client of the streams, and a stream is read
+        // for hours.
+        final OkHttpClient client = radioBrowserClient(httpClient, ctx);
+
         // try current server for download
-        String currentServer = RadioBrowserServerManager.getCurrentServer(httpClient, ctx);
+        String currentServer = RadioBrowserServerManager.getCurrentServer(client, ctx);
         if (currentServer == null) {
             return null;
         }
 
-        String endpoint = RadioBrowserServerManager.constructEndpoint(currentServer, theRelativeUri);
-        String result = downloadFeed(httpClient, ctx, endpoint, forceUpdate, dictParams);
-        if (result != null) {
-            return result;
-        }
-
-        // get a list of all servers
-        String[] serverList = RadioBrowserServerManager.getServerList(false, httpClient, ctx);
-
-        // try all other servers for download
-        for (String newServer : serverList) {
-            if (newServer.equals(currentServer)) {
-                continue;
-            }
-
-            endpoint = RadioBrowserServerManager.constructEndpoint(newServer, theRelativeUri);
-            result = downloadFeed(httpClient, ctx, endpoint, forceUpdate, dictParams);
-            if (result != null) {
-                // set the working server as new current server
-                RadioBrowserServerManager.setCurrentServer(newServer);
-                return result;
+        // The mirrors that may be asked. The mirror that worked the last time
+        // comes first, so that the app stays on a mirror that answers.
+        List<String> mirrors = new ArrayList<>();
+        mirrors.add(currentServer);
+        for (String server : RadioBrowserServerManager.getServerList(false, client, ctx)) {
+            if (server != null && !server.equals(currentServer)) {
+                mirrors.add(server);
             }
         }
 
-        return null;
+        // The name of the file of the answer does not hold the name of the
+        // mirror, so the answer of the last time is found for every mirror.
+        final String cacheKey = cacheKeyOf(theRelativeUri, dictParams);
+
+        DirectoryAccess.Answer answer = DIRECTORY_ACCESS.ask(cacheKey, mirrors,
+                mirror -> {
+                    String endpoint = RadioBrowserServerManager.constructEndpoint(mirror, theRelativeUri);
+                    FeedAnswer feed = downloadFeed(client, ctx, endpoint, forceUpdate, dictParams);
+                    return new DirectoryAccess.Result(feed.getBody(), feed.isBroken());
+                },
+                () -> getCacheFile(ctx, cacheKey, STALE_CACHE_MAX_AGE_MILLIS));
+
+        if (answer == null) {
+            reportDirectory("radio_browser", mirrors.size(), 0, 0, false);
+            return null;
+        }
+
+        if (answer.getMirror() != null) {
+            // set the working server as new current server
+            RadioBrowserServerManager.setCurrentServer(answer.getMirror());
+        }
+        if (answer.isFromCache()) {
+            AppLog.w(TAG_DOWN, "the radio browser could not be reached, the answer of the last time is used");
+        }
+        reportDirectory("radio_browser", mirrors.size(), answer.getAttempts(),
+                answer.getFailures(), answer.isFromCache());
+        return answer.getBody();
+    }
+
+    /**
+     * The client of the radio browser.
+     *
+     * <p>A question to the radio browser is short: a list of stations or the
+     * information about one station. The client of the radio browser gets a
+     * deadline for the whole question, so that a question to a server that is
+     * in trouble cannot hold the app for ever. The client of the app has no
+     * such deadline, because it is also the client of the streams and a
+     * stream is read for hours.</p>
+     *
+     * @param httpClient the client that was given.
+     * @param ctx        the context of the app, may be null.
+     * @return the client of the radio browser.
+     */
+    @NonNull
+    private static OkHttpClient radioBrowserClient(@NonNull OkHttpClient httpClient,
+                                                   @Nullable Context ctx) {
+        if (ctx != null) {
+            Context application = ctx.getApplicationContext();
+            if (application instanceof RadioDroidApp) {
+                return ((RadioDroidApp) application).getRadioBrowserHttpClient();
+            }
+        }
+        return httpClient;
+    }
+
+    /**
+     * Writes the numbers of a question to the radio browser into the log.
+     *
+     * @param what      the name of the event.
+     * @param mirrors   how many mirrors the app knows.
+     * @param attempts  how many mirrors were asked.
+     * @param failures  how many mirrors did not answer.
+     * @param fromCache whether the answer came from the cache of the app.
+     */
+    private static void reportDirectory(String what, int mirrors, int attempts,
+                                        int failures, boolean fromCache) {
+        Map<String, Object> values = new HashMap<>();
+        values.put("mirrors", mirrors);
+        values.put("attempts", attempts);
+        values.put("failures", failures);
+        values.put("cached", fromCache ? 1 : 0);
+        Diagnostics.summary(TAG_DOWN, what, values);
     }
 
     /**
@@ -390,7 +602,7 @@ public class Utils {
     @Deprecated
     public static DataRadioStation getStationById(OkHttpClient httpClient, Context ctx, String stationId) {
         AppLog.w("UTIL", "Search by id:" + stationId);
-        String result = Utils.downloadFeed(httpClient, ctx, "json/stations/byid/" + stationId, true, null);
+        String result = Utils.downloadFeed(httpClient, ctx, "json/stations/byid/" + stationId, true, null).getBody();
         if (result != null) {
             try {
                 List<DataRadioStation> list = DataRadioStation.DecodeJson(result);
@@ -857,12 +1069,15 @@ public class Utils {
     }
 
     public static String getMimeType(String url, String defaultMimeType) {
-        String type = defaultMimeType;
         String extension = MimeTypeMap.getFileExtensionFromUrl(url);
-        if (extension != null) {
-            type = MimeTypeMap.getSingleton().getMimeTypeFromExtension(extension);
+        String typeFromExtension = null;
+        if (extension != null && !extension.isEmpty()) {
+            typeFromExtension = MimeTypeMap.getSingleton().getMimeTypeFromExtension(extension);
         }
-        return type;
+        // An address without an extension must keep the type that the caller
+        // gave. Without it the player gets no type at all and refuses to open
+        // the stream.
+        return StreamContentType.choose(typeFromExtension, defaultMimeType);
     }
 
     public static OkHttpClient.Builder enableTls12OnPreLollipop(OkHttpClient.Builder client) {

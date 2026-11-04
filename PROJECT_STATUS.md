@@ -1853,3 +1853,700 @@ is wrong by that factor: the "251,324 ms" of the clip of §4.24 are 164
 seconds of the wall clock. The fix is in `scripts/stream-server.py` of the
 workspace; **the server that runs on 8099 is still the old one** and has to
 be restarted before the next measurement against it.
+
+## Phase 25 — The reliability of the playback and the car (2026-11-01) ✅
+
+The task was to make the features of the earlier phases reliable during long
+playback, during the change of the station, in the car of the user and behind
+the app. No broad redesign.
+
+**The radio browser.** The directory of the radio browser has **one** mirror,
+and a mirror that does not answer costs the whole timeout of the client —
+20 seconds per question, paid again and again, because the app kept no
+memory of a mirror that had failed. The phase gave the radio browser a
+memory of the mirrors that did not answer, a bound of the attempts, the
+deduplication of the questions that run at the same time, and the answer of
+the last time when the directory cannot be reached. The rules live in the
+plain classes `radiobrowser/MirrorCircuit`, `radiobrowser/RequestGate` and
+`radiobrowser/DirectoryAccess`.
+
+**A second defect of the radio browser, found by the pass over the earlier
+phases.** The screen of the stations emptied the copy of the directory that
+the app keeps under the key `default`: it called `clear()`, which writes the
+list that is there, and then `addAll()`, which writes nothing. The copy of
+the 661 kB directory was measured empty (`[]`) for 27 minutes while the
+mirror was reachable, and a restart of the app in that window turns the
+empty copy into a permanent loss. The rule is now in the plain class
+`radiobrowser/DirectoryList`, and the new list is written in one go with
+`StationSaveManager.replaceTheList()`, so that the copy of the directory
+survives the opening of the screen and an outage.
+
+**The playback.** Five defects were found: the ring buffer of the stream that
+was left was never closed, so its reader thread and its connection to the
+server stayed alive until the timeout of the read was over; the lookup of the
+link of a station that was left was never stopped and could open its station
+later; an address without an extension lost the type of the stream; a loss of
+the audio focus for a moment threw the stream away, so the playback started
+again from the beginning; and a stream whose bytes arrive but cannot be
+decoded made the player go back to buffering again and again, for ever. All
+five were corrected in place. **The engine of the playback (ExoPlayer and the
+ring buffer) was not rewritten**, and the retry budget of the reconnect
+controller was not touched.
+
+**The car of the user.** The check of the tree of the car on the phone found
+a defect: a folder that holds folders was an **empty page**, so the user
+could not reach one single imported station through the folders of the car.
+The rule of what a folder shows now lives in the plain class
+`service/AutoFolderContent`. The walk through the folders finds **51 nodes
+and 2286 stations** — the imported stations of the user.
+
+**The data of the user was at risk once, and it was put back.** The app was
+never uninstalled and never cleared, and the instrumented tests were run
+**without** the test orchestrator (which runs `pm clear`). But on the 1st of
+November the file of the preferences of the app held **exactly one key**: the
+copy of the directory of the radio browser. The list of the favourites, the
+list of the history and every setting of the user were gone from it. On the
+2nd of November the key `favourites` was in the file again, but it held a
+list of one station, and the copy of the list in the database was reduced to
+that one station as well — the database only holds a copy, and the app
+writes the flags of the database from the list.
+
+The way the file loses its keys is known: the app reads the file when it
+starts and writes the **whole** map of the settings back when a list
+changes, so a file that is read while it is empty leaves the app with an
+empty map, and the next write of the app persists only the key that it had
+set in the meantime. The scripts of the workspace that write the file as a
+whole did it with `cat SRC > FILE`, which truncates the file first and
+writes the 1.1 MB afterwards: if the app is started in that window, it reads
+the empty file. The scripts of this phase write the file atomically
+(`cat SRC > FILE.tmp && mv FILE.tmp FILE`) and check the keys after every
+write. **Which check did it cannot be said.**
+
+The list was put back from the walk through the tree of the car of the 1st of
+November (41 stations, with their addresses out of the database of the
+phone); the app says `Saved station count: 42` and the database holds 36
+stations with the flag. The repair put the copy of the directory of the
+radio browser back as well, which the defect of the paragraph above had
+emptied.
+
+**The underruns of a transport stream are the fault of the server, not of the
+player.** A station that carries a real MPEG-TS produced 224 underruns in
+57 s, 60 buffering events and 4 reconnects, and the cause was put on the
+player. The stream of the mock server of the checks, read over plain HTTP
+without the app in between, loses **8 bytes in every packet**: the field of
+the clock of the program takes 8 bytes out of the packet, but the PES is cut
+into chunks of 184 bytes instead of the 176 that the packet has. The frames
+of the station arrive **401 bytes apart instead of 417**, so a decoder cannot
+decode them and the player starves. The clock of the program is **behind**
+the wall clock (25,077 ms against 25,128 ms), so the hypothesis that the
+clock runs ahead of the bytes is disproved. The fix belongs to the server of
+the checks: the PES has to be cut into chunks of 176 bytes.
+
+**A stream that the player cannot play is noticed now.** While the transport
+stream of the checks was broken, the player went back to the buffering state
+again and again and the output ran dry again and again, and the playback never
+came out of it: there was no error, the bytes did arrive, and the player was
+ready now and then, so it never waited long enough for the check of a player
+that waits for data to fire. The user heard gaps and no explanation, for ever.
+The new rule `players/exoplayer/PlaybackLoopDetector` counts two signs of such
+a stream: the returns to the buffering state and the times the audio output
+ran dry. When they are dense (8 returns or 30 underruns inside 30 seconds),
+the stream cannot be played and it is opened again. The decision belongs to
+the reconnect controller, which owns the attempt budget and the backoff, so the
+loop cannot run for ever and the user learns that the station does not play.
+The rule is a plain class with ten cases in a unit test, two of them with the
+numbers that the phone measured.
+
+**The rule was checked on the phone, and the phone found a defect in it.** The
+first limit of the rule (20 returns inside 10 seconds) came from one run of
+the broken stream, in which the player went back to buffering 9.2 times a
+second. The rate of the same stream is not a constant: in another run it was
+0.61 times a second, so the rule stayed silent while the radio was silent.
+The limits come now from the lowest rate that was ever measured, and the
+times that the output ran dry became a second sign, because the two signs do
+not always come together. With the corrected rule the phone opens the broken
+stream again four times, the delays grow from 1,000 ms over 2,000 ms and
+4,000 ms to 8,000 ms, and then the app tells the user that it will try again
+later. The run was made twice with the same result.
+
+**The reader of the station that is left behind: measured, and it was not a
+defect.** The brief asks for exactly one active playback session and for no
+reader of the old stream that survives the change of the station or the stop.
+That cannot be read out of the log of the app alone: the kernel cuts the name
+of a thread after 15 characters, so the thread that reads from the network
+(`RadioRingBufferReader`) and the thread that closes the connection of the
+stream that is left (`RadioRingBufferCloser`) are both called
+`RadioRingBuffer`, and the counter of the readers of the session counts both
+of them — "2 readers" does not mean two readers. The log of the mock server
+of the workspace cannot tell the connections of one check from the
+connections of another either, because two checks share one server.
+**Which of the two threads the second one is.** The base has only one of the
+two names — `git grep RadioRingBuffer 0209ef73 -- app/src/main/java` finds
+`RadioRingBufferReader` and nothing else — and it closes the connection of a
+stream that is left in the reader thread, when the read of the socket ends.
+**So the "2" of the build of the recording is two readers** — the one that plays
+and the one of the station that is left behind. **Which one it is, the phase of
+the recording measured on the 3rd of November at 06:52** with the build
+`97f1d263`: after a change of the station the reader of the old station is
+still there 8 s and 45 s after the change and after the playback is stopped,
+and the old connection is not closed either (the server saw the requests of the
+old stream go on for 87 s after the change and after the stop) — the lookup of
+a link is not the cause, **a change of the station is**. This phase closes the
+connection in the app itself, in a thread of its own (`2224b9e6`), so the read
+of the socket ends at once and the reader ends with it.
+
+**One phone, one session, one build.** The window of the 3rd of November shows
+what two sessions on one phone do to each other. The script of this phase
+installed its package (`f649c77e`) at 06:01:04, force-stopped the app at
+06:02:20 and opened the station at 06:02:54; the script of the session of the
+recording force-stopped the app at **06:04:30** — which cut the run of this
+phase after 96 s — and opened its own station at 06:05:04, on the build of
+this phase; the end of the window of the script of this phase stopped that
+playback at **06:06:54**. The two files of the stretch (written at 06:06:59
+and at 06:09:09) hold the same numbers, because both scripts read the same
+lines of the log of the app. The rule of the phase: the window of the phone is
+asked for and given back with a word, the build that goes on the phone is
+announced before it goes on, and the tunnel of the phone is left at `adb
+reverse tcp:8099 tcp:8099`. §8, item 12 of the report.
+
+So the app writes down the life of the reader (the ring buffer is released,
+the connection of the stream is closed, the reader of the stream is finished),
+and the phase measured it with a proxy of its own that writes down every
+connection of the phone. **While a station plays there is one thread of the
+ring buffer; after the change of the station there is still one, but it is a
+thread with another number — the reader of the old station is gone.** The app
+releases the ring buffer, closes the connection and ends the reader in 7 ms,
+before the next station is opened, and the proxy sees the old connection
+closed on the wire. After the stop of the playback there is no thread of the
+ring buffer at all. The player was not at fault, and nothing had to be
+changed in it — the measurement was.
+
+**The threads are not the connections.** In the build of the session of the
+recording a station whose link is looked up first leaves a thread of that
+lookup behind, so its counter of the readers reads 2 for the whole session,
+although the server of the station saw one connection and the log of the app
+has one "The stream is opened": there was never a second stream. The
+connections are what count, and the proxy of the phase counted them.
+
+**The stream decides, not the player.** The session of the recording played the
+station "Xtream Radio 1" twice on the same phone, for the same four minutes:
+against the broken server **655**
+rebuffering events and **34** jumps of the position (the longest 6,418 ms),
+against the repaired server **1** event and **0** jumps, 0 errors, 0
+reconnects. The two sessions carried the same volume of bytes on the wire
+(4,213,456 against 4,215,712 — 2,256 bytes or 0.05 % apart, at the same rate
+of 17.5 kB a second): the broken stream lost no byte on the wire, it
+**corrupted** them.
+(The two halves were not played with the same build: the half that is in order
+is the stretch of 06:05:04 of the build of **this** phase — the three lines of
+the log of the reader are in it, and they are in no other branch — and the
+broken halves are the build of the session of the recording. The proof with the
+same build on both sides is the A/B of this phase of the 3rd of November at
+08:24 and 08:31.) **The A/B rests on the counters of the app and not on the log of
+the server**: there is no copy of the log of the server in order for that window
+(the oldest one on disk is the one of 09:56:38 of the session of the recording),
+and the counters say whether a run is pure — the counters of the mixture of 06:13
+froze at 06:15:49 (162 underruns, 21 events) while the bytes went on growing to
+4,219,096, and the two halves of the A/B give 1 event and 0 underruns against 102
+events, 1,042 underruns, 31 jumps, 5 reconnects and 26 firings of the rule of the
+loop. The map of the server logs that are on disk is in §4.7 of the report — it is the output of the tool,
+**fourteen windows and twenty-six copies** (the same copy stands in the folder of the workspace, in the
+fork and in the worktree of the check of the merge) — and the question is a command of the workspace
+now: `python scripts\map-server-logs.py --from 08:10:00 --to 08:45:00` answers "NO copy of the log of a
+server holds the window", and `python scripts\map-server-logs.py --from 00:00:00 --to 23:59:59` names
+every copy of the day.
+
+**The rule was checked a third time with the build that was on the phone then**
+(`f649c77e`), against the broken server of the session of the recording: the
+rule fired **14 times, and every time because the output ran dry** — the
+buffering of that run was 0.32 times a second, below the limit of the rule on
+its own, so a rule that counted only the returns to the buffering state would
+have stayed silent again. The stream was opened again 4 times, the delays grew
+1,000 → 2,000 → 4,000 → 8,000 ms, the attempts were used up, and the app told
+the user that it would try again later (`playback_loops=7`,
+`audio_underruns=316`, 0 errors, 0 stalls).
+
+**How long the app needs to notice that a stream is gone is bounded.** When
+the socket is closed, the reader thread sees the end of the stream at once
+and the first attempt of the reconnect follows after 1,000 ms. When the
+tunnel of adb holds the socket open after the server on the host is gone,
+the notice comes with the read timeout of **30 seconds**
+(`StreamDeliveryPolicy.READ_TIMEOUT_SECONDS` = the 20 seconds of the longest
+silence of a feed plus 10 seconds of headroom), and after that the ladder of
+the attempts runs with 4 seconds of connect timeout each (1, 2, 4, 8 s). The
+56 seconds that the session of the recording measured are 30 seconds of the
+read timeout plus that ladder — not an app that does not notice.
+
+**The buffer of the time shift survives a reconnect; the ring buffer of the
+rewind does not.** The session of the recording measured the first one: the
+buffer held 01:20 before the reconnect and 03:10 after it, the head of the
+saved part is the head of the stream, and the file holds 3,800,538 bytes and
+9,114 whole frames with the seconds of before the reconnect in it. The ring
+buffer of the rewind belongs to the open connection and is gone with it; the
+buffer of the time shift belongs to the station and stays.
+
+**The build of this phase plays the stream of an Xtream server in order for
+four minutes without an underrun.** The station "Xtream Radio 1" against the
+server in order on the 3rd of November, 07:05:30 to 07:09:40, in one run:
+**0** underruns, **1** rebuffering event of 2,567 ms, **0** jumps of the
+position, **0** errors, **0** reconnects, **0** stalls, **1** live reader and
+**4,215,712** bytes — the same bytes to the byte as the run of the phase of the
+recording against the repaired server. The first attempt of that run was cut
+short after 73 s by a stop that came from outside the app while the other
+session was measuring on the same phone; the app gave the reader up and
+closed the connection in 35 ms, and the run is kept as it was. The build that
+the phase delivers (`0051cee9`) played the same station the same way on the
+3rd of November at 08:24: **0** underruns, **1** rebuffering event of 2,584 ms,
+**0** jumps, **0** errors, **0** reconnects, **0** stalls, **1** live reader,
+**4,217,968** bytes and **96 %** of the wall clock rendered.
+
+Against the broken server — the copy that cuts the payload of the packets into
+184 bytes instead of 176 — the same build gives 162 underruns, 21 rebuffering
+events and 7 jumps in the **78 s** that it had against that server, and the
+rule of the phase opens the stream again three times and recovers every time.
+**The symptom of the broken stream
+varies from run to run**: the same build against the same broken server gave
+**102** events, **31** jumps, **5** reconnects and **50 %** rendered in the run
+of 08:31, with the bytes the same to the byte, while the build of the recording
+gave 658–677 events in six runs and the **base** of the two branches gave
+**654**. The gap between the two families of builds is between **6** and **8**
+times — read on the runs of the same length: 88, 102 and 111 events of the build
+of this phase in three pure runs of four minutes against 654 to 677 in seven runs
+of the other family (654/111 = 5.9, 677/88 = 7.7) — and the numbers never touch
+each other. The earlier "ten", which was the rate of the broken part of the mixed
+run of 06:13, is not a number of the build: the same build counts 0.43 events a
+second in a pure run of four minutes, and not the 0.27 of those 78 seconds.
+**The counter of the gap is the rebuffering event, and the underruns
+of the audio tell another story**: **1,042** with the build of this phase against
+**1,216**, **1,237**, **1,264** and **1,292** with the build of the phase of
+the recording — **a fifth to a third more** (1,264 against 1,042 and 1,292
+against 955) and not six to eight times. The band of 955 to 1,292 holds for
+every build, and the three runs of the merge and of the tree of the morning
+stand at **1,145**, **964** and **1,057** underruns — all three inside the band
+and below every number of the other family, whose lowest is **1,214**. The rule
+of the loop does not make the broken stream whole; it makes the waits rarer and
+the wall clock fuller (50 % against 43 %). The bytes of the broken stream
+are the same to the byte as the bytes of the good stream: it corrupts them, it
+does not lose them. The player is not the cause of it; the way the bytes come
+in is the same in the two builds, and the difference is in the policy of the
+player — the rule of the loop with the budget of the reconnects, the closing
+of the stream that is left, the gate of the request, the type of the content
+and the repair of the focus of the audio.
+**And the attribution is closed: what bounds the storm is the recovery, and not
+the closing of the stream that is left.** The base of the two branches has
+neither the closing of the socket of the abandoned connection nor the rule of the
+loop, and it is in the family of the storm — **654** events, **43 %** of the wall
+clock rendered and **0** reconnects, measured by the session of the recording at
+09:32 of the 3rd of November (`validation/phase4-recording/base-build-check-2026-11-03/`).
+Between the two commits of this branch there is a window — the tip of the branch
+was `510e4e82`, with the closing and without the rule — and the run of the night
+before (2nd of November, 02:11) was made in that window and shows the symptom at
+its worst: **1463** returns to the buffering state in the first minute and **9.2 to
+9.6** a second afterwards. The rule of the loop is what asks for the recovery.
+§8, item 11 of the report.
+
+**And the clean test says it with the rest of the branch held still.** Three
+builds of the tip of the branch (`8bd4349e`), each with **one line changed**
+and each four minutes against the broken copy of the server on 8101: the rule
+of the loop switched off gives **676** rebuffering events, **43.1 %** of the
+wall clock rendered, **0** reconnects and **0** times the rule — the numbers
+of the base (654 events, 43 %), so the close of the socket, the gate of the
+request, the type of the content and the repair of the focus do not bound the
+storm; the close of the socket switched off gives **102** events, **49.6 %**
+rendered, **5** reconnects that all succeeded and **26** times the rule — the
+numbers of the tip itself; and the rule **alone** — the release of the ring
+buffer before a new stream and the close of the socket both off — gives
+**97** events, **51.0 %** rendered, **5** reconnects and **30** times the rule:
+the storm is bounded, a little better than the tip. **So the rule of the loop
+is what bounds the storm and the two clean-ups are not.** What the clean-ups
+are worth shows in the same run: with them off the phone holds **6** live
+readers at the end instead of one and pulls **18,257,244** bytes off the wire
+in the same four minutes instead of 4,221,728. The package of each build was
+pulled out of the phone and hashed before its run; the files are in
+`validation/phase5-reliability/clean-separation-2026-11-03/` of the workspace.
+
+**And the counter of the clean test says the same.** The underruns of the three
+cells are **1,261** (the rule of the loop off), **1,009** (the close of the
+socket off) and **1,071** (the rule alone) — a fifth apart and inside the band
+of 955 to 1,292 that the session of the recording read out of the runs of both
+phases (its claim 40) — while their events are **676**, **102** and **97**.
+What the rule changes is how often the player has to wait and how much of the
+wall clock the audio fills, and not how often the decoder runs dry.
+
+**The clean A/B of the session of the recording, with the file every number
+comes from, and the answer in one line.** The session of the recording measured
+its own build (`97f1d263`) with one build on both sides
+(`validation/phase4-recording/clean-ab-2026-11-03/sessions/clean-ab-in-order.json`,
+`clean-ab-broken.json`, `clean-ab-2-2026-11-03/sessions/clean-ab-2-in-order.json`,
+`clean-ab-2-broken.json`): against the server in order **1** event, **0**
+underruns, **0** jumps, 0 errors, 0 stalls, 0 reconnects, **96 %** rendered and
+**1** reader; against the broken copy on 8101 **658** and **663** events,
+**1,214** and **1,223** underruns, **38** and **39** jumps, 0 errors, 0 stalls,
+**0** reconnects, **42 %** and **41 %** rendered and **1** reader.
+**The merge brings the rule of the loop and nothing else**: against the stream
+in order the two branches are the same, against the broken stream they are not
+(658 and 663 events and 0 reconnects against 102 events and 5 reconnects with
+26 times the rule), and the build of the merge gives **99** events, **5**
+reconnects, 32 times the rule and **50 %** rendered (§4.9 of the report).
+
+**And the storm is not a pile of leftover streams.** The file of the session of
+the recording
+(`validation/phase4-recording/storm-2026-11-03/connections-and-threads.txt`)
+holds, while the build of the session of the recording (`97f1d263`) plays the
+broken stream: **one** thread of the ring buffer and **three** established
+connections to the broken copy, flat, from 07:21:56 to 07:23:01, with 0
+reconnects and the reader counted at **1** in every one of the twelve
+readings. The player opens the stream once and the extractor runs dry again
+and again on that one stream. **The reader of a stream that is left behind is a
+defect of the base, and it belongs to the change of the station and not to the
+storm** — two different cases, and the base has both.
+
+**The storm is the behaviour of the base, and the repair of it arrives with the
+merge.** The phase of the recording put the base of the two branches
+(`0209ef73`) on the phone: **654** events, 26,212 ms of buffering, **0**
+reconnects, **43 %** of the wall clock rendered — the same as the build of the
+recording phase (663 events, 42 %; 669 events and 43 % with the spool of the
+time shift off). The recording code adds nothing to the storm. The tree that
+the merge would produce (`9091e949`), built outside the workspace without
+moving a branch, gave **105** events, 5 reconnects, 25 times the rule of the
+loop and **50 %** rendered: the recording code does not get in the way of the
+repair. What the difference between the two families of builds is, is not one
+line — but on the path of a stream that cannot be played the rule of the loop
+alone is the difference, and the clean test of §8.11 measures it.
+
+**The key `proxySettings` of the file of the preferences is not a loss of
+data, and no copy was restored by the scripts of this phase — but the outage
+check of this phase did write the file.** Every copy of the file on the machine
+was read: the only copy that ever held the key holds the dead proxy of the
+outage check of this phase, and the full copies of the preferences of the user
+(43 keys, 31.10.) never held it. A missing key means "no proxy" for the app:
+`ProxySettings.fromPreferences()` reads the key with the default `""`, Gson
+gives `null` back for it, and the app then talks to the network directly. The
+file on the phone holds **ten** keys. The check of the outage wrote the file on
+the 1st of November (the dead proxy in and out again), so the sentence that
+nothing was written by the scripts of this phase was wrong; what it wrote were
+the bytes the app had written, because the bytes went into the phone through
+the stdin of the shell of adb, and its pty takes the CR away again on that way
+(the measurement: `validation/phase5-reliability/prefs-pty-2026-11-03/`). The
+app writes the file itself whenever it saves a setting or the directory of the
+radio browser (on the 3rd of November at 03:55 and at 06:23), so the file does
+change and a sentence that said that it "did not change afterwards" would be
+wrong; what the hash of the evening proves is that the text of the file is the
+text of the copy of 01:35. The tool that could have rolled the file back
+(`scripts/check-directory-kept.py` of the workspace) was changed: the reading
+and the writing of that file now stand in one place, `scripts/prefs_file.py`.
+
+**One writer for the file of the preferences, and the merge is the moment to
+make it one.** The phase of the recording has three writers of its own
+(`scripts/set-timeshift.py`, `scripts/set-favourite-url.py`,
+`scripts/set-station-everywhere.py`), and they were given the same rules:
+pull with `adb exec-out … binary=True` without a redirection of the shell of
+Windows, write on the phone with `cat FILE > FILE.tmp && mv FILE.tmp FILE`,
+and read the file back before the app is allowed to start. Five writers of one
+file in one folder is one writer too many; the four `set-*` scripts should
+call `prefs_file.py` when the two branches are merged.
+
+The suite of the app: **1299 cases in 155 classes, 0 failures, 3 skipped**.
+The instrumented test of the car: **5 tests, OK**.
+
+The build of the phase, run on the committed state:
+
+```
+classes=155 tests=1299 failures=0 errors=0 skipped=3
+lint: 0 errors
+RadioDroid-free-debug-DEV-0.86.912-morckx-f649c77e.apk   (17,532,947 bytes)
+RadioDroid-play-debug-DEV-0.86.912-morckx-f649c77e.apk   (18,935,996 bytes)
+```
+
+The free flavour is the one that was measured on the phone (the 3rd of November, 05:25),
+installed over the build before it with `adb install -r -d`, so the data of the
+user stayed in place: 2309 stations, 34 favourites, 2286 imported, and the
+file of the preferences is UTF-8 with its 10 keys.
+
+**The package that the phase delivers was measured on the phone as well.** In
+the window of the session of the recording (the 3rd of November, 10:35 to
+10:55) the package of the deliverable (`0051cee9`) was installed over the
+package that was on the phone — `adb install -r -d`, nothing uninstalled and
+nothing cleared — and the `base.apk` that was pulled off the phone is byte for
+byte the package of the deliverable (sha256 `dd1c21fe…`, installed at
+10:37:03). With it, the reader of the station that is left behind behaves as
+the report says: **one** thread of the ring buffer while a station plays,
+**one** with **another number** after the change of the station, **none** after
+the stop. The broken transport stream gives **88** rebuffering events,
+**38** jumps of the position, **5** reconnects that all succeeded, 0 errors,
+0 stalls and **48 %** of the wall clock rendered — the second sample of this
+build on the broken stream (102 at 08:31, 88 now, and 111
+measured by the session of the recording; the run of 06:13 is a **mixed** run
+and is not a sample of four minutes). The data of the user was the same
+before and after: 2,309 stations, 34 favourites, 2,286 imported, 323 rows of
+the history and the ten keys of the file of the preferences.
+
+The check found a defect of the tool of the workspace as well, and the reading
+of this phase about it was wrong: the drawer of the app does not have two
+layouts. **The five ids `nav_item_stations`, `nav_item_starred`,
+`nav_item_history`, `nav_item_alarm` and `nav_item_settings` are the
+navigation bar at the bottom of the app** — they lie at y=2200 of 2400 in
+every state of the app, they never move, and they are in the dump with the
+drawer closed and with it open; the rows of the drawer carry the id
+`design_menu_item_text` (eleven rows, from "Stations" to "Settings") and they
+are in the dump **only while the drawer is open**. The measurement of the
+session of the recording on the phone says it, with the log of
+`scripts/drawer-check.py` and two pictures
+(`validation/phase4-recording/drawer-tool-check-2026-11-03/`, the claim 33 of
+the results of that phase); the truth was in the workspace all along, in the
+usability work of Phase 3. **The tool of this phase therefore said "the
+drawer is open" in every state of the app**, and the scripts that open a list
+of the app found the navigation bar at the bottom instead: it holds five of
+the names of the drawer ("Stations", "Favorites", "History", "Alarm",
+"Settings") and not the other six ("Add station", "Import", "Imported
+Stations", "Near me", "Folders", "Search"), which is why the checks of this
+phase worked for the history and would have failed for the search. The tool
+tells the two apart now (`is_drawer_entry()`, `is_bottom_bar_item()`,
+`is_app_chrome()`, `drawer_entries()`, `drawer_rows()`, `find_drawer_item()`,
+`wake_screen()`), and the seven scripts ask the tool instead of knowing the
+ids themselves. **No measurement of this phase depends on the way the list was
+opened** — the reader check of §2.7 and the sessions of §4 are the same
+whatever the way in. A tap on a screen that is asleep does nothing either:
+the screen of this phone sleeps after 30 seconds, and the tool wakes it now.
+
+**The rule of the base for the metadata of an icy stream loses the bytes of the audio, and this phase has checked it in the code and in a program of its own** (§4.9 of the report). The rule of the base skips the bytes of a metadata block with `canSkip` without lowering the count of the bytes that are still to be skipped, so a read of the connection that ends inside a metadata block costs the stream the bytes of the audio: in **216 of 300** cuts of the same stream the rule of the base loses bytes, and the rule of the stripper of the phase of the recording loses none. The rule of the base is in this branch as well, and the package that this phase delivers has it; the merge is what brings the fix. **The question is closed from both sides**: the phase of the recording answered it in its own phase with its own test (`IcyFrameStripperTest`) and its own measurement (§4.9 of its report) - the bytes of the nine stations of this phase are the same to the byte on four of them, **+9.6 %** on Classic Rewind and **+4.3 %** on SiriusXM Hits 1, the two streams that carry metadata blocks. **The storm on the broken transport stream is a different question**: a transport stream carries no icy metadata, so the stripper cannot be the cause of it, and the four lines that belong to it are the four of this phase (§8.11).
+
+**The tree that the merge would produce** (`ca1be67e`, computed with `git merge-tree --write-tree`, unpacked outside the workspace and built there — no branch was moved, nothing was committed, no merge was done) **builds and its whole unit test suite is green: 167 classes, 1397 tests, 0 failures, 0 errors, 3 skipped**. Its first measurement on the stations that carry metadata blocks was **thrown away**: it collided with the window of the session of the recording, and the two failures of that check at 11:22:55 are very probably the result of the installation of this phase. It was measured again in the window of 12:32 to 12:41 of the 3rd of November — the paragraph below.
+
+**The name is a name of a moment.** The tree of the merge moves with
+the tips, and the two tips moved all day: this phase computed `ca1be67e`
+in the morning, the session of the recording computed `8a978193` at
+11:00. **At 15:25 on the 3rd of November the merge of the two tips is
+`b112fdd3`** (`f85136bc` of this phase and `01435fb0` of the phase of the
+recording), and its code of `app/` is byte for byte the code of the
+prototype `558fe66d` — the package with sha256 `d3ed7574…`, 17,576,021
+bytes, still on the disk of the workspace. The tree of 11:00
+(`8a978193`) does not hold the repair of the buffer — `StreamFeedGate.java`
+is not in it — and it has 170 test files against the 171 of the merge of
+now. So "the tree that the merge would produce" names a moment and not a
+build: the build of the merge of today is the one with the repair, and it
+is the package with sha256 `d3ed7574…`.
+
+**The tree that the merge would produce was measured on a station that carries metadata blocks** (§4.9 of the report). The package of the merged build that was on the phone — the prototype of the session of the recording (`f22712e3`) — holds the **same code** as the tree `ca1be67e` of this phase (`git diff ca1be67e f22712e3 -- app/` is empty), and this phase installed nothing for the measurement. On SiriusXM Hits 1 the tree gives **10,278,712 bytes in 231.2 s (44.4 kB/s) with 1 rebuffering event, 0 stalls, 0 errors, 0 jumps and 97 % rendered**, against 9,029,456 bytes in 240.2 s (37.6 kB/s) with the branch of this phase and 9,414,668 bytes in 240.2 s (39.2 kB/s) with the branch of the phase of the recording: the audio that the rule of the base throws away at every metadata block is kept. The two other stations were measured afterwards, in the window of 12:32 to 12:41 of the 3rd of November, with the prototype of the merge of the session of the recording (`558fe66d`, the tree of the merge with the repair of the buffer, sha256 `d3ed7574...`, byte for byte the package that was installed): **"Xtream Radio 1" gives 1 rebuffering event, 0 underruns, 0 reconnects, 0 jumps, 0 errors, 4,213,456 bytes and 96 % rendered with 1 reader** - and the log of the server holds one connection of 240 s for it - and **"Classic Rewind" gives 3 events, 26 errors, 1 reconnect that succeeded, 4,596,788 bytes and 94 % rendered**: the errors are the I/O of the internet host of that station, the app reconnected after 1,000 ms and carried on, as the build of the phase of the recording did on the same station. **The third station was measured with the code of the afternoon as well**, in the window of 16:54 that the session of the recording offered: SiriusXM Hits 1, the station that carries metadata blocks, gives **9,410,344 bytes in 240.0 s (39.2 kB/s), 1 rebuffering event of 4,348 ms, 0 underruns, 0 stalls, 0 errors, 0 reconnects, 0 jumps, 0 firings of the rule of the loop, one reader through the whole run and 96 % rendered**, with the metadata of two songs ("Boston" by STELLA LEFTY, "Lavender Haze" by Taylor Swift) — **+4.2 %** of bytes against the branch of this phase and **0.05 %** away from the branch of the session of the recording. **This phase installed nothing and changed no tunnel**: the build was already on the phone (`558fe66d`, installed 16:41:24), the tunnel stayed at **8099 → 8099**, and the app was stopped at the end. The number of the morning (44.4 kB/s) did not come again, and the repair of the mixed station cannot take bytes off the wire of a single station: the column of the bytes is a lower bound in every row. **The stripper explains the +4.3 % of the branch of the recording against the branch of this phase and not the extra +9.2 % of the tree of the morning against the branch of the recording** - `IcyFrameStripper` is in `97f1d263`, `ca1be67e`, `f22712e3`, `558fe66d` and the tree of the merge, and not in the base `0209ef73`, and the tree of the afternoon carries the stripper as well and reads 0.05 % away from the branch of the recording. Evidence: `validation/phase5-reliability/merged-tree-sessions/merged-siriusxm-hits-1-2.json` and `validation/phase5-reliability/phone-state-2026-11-03-1659/state.txt`.
+
+**The build of a run is written in the file of the run.** The build of this
+phase writes **four** lines into the log of the app when it gives up a stream
+and the count of the rule of the loop into the metrics of the playback as
+`playback_loops`; the build of the phase of the recording (`97f1d263`) and the
+base (`0209ef73`) write neither (`git grep -c 'playback_loops' <rev> --
+app/src/main/java` gives 1 for `f649c77e` and `0051cee9` and no line for the
+other two). The verdict of every file of the night of the 3rd of November is
+read out of the file itself: the runs of 06:02, of 06:13, of 07:05, of 08:24
+and of 08:31 carry the markers of this phase, the run of 07:18:38 and the
+broken half of the session of the recording carry neither — so the **676** and
+the **677** events of the broken stream are the numbers of the build of the
+session of the recording, and the stretch of 06:05 is a run of the build of
+this phase, whatever script wrote the file. **Two files of the morning cannot
+be named** (the runs of 04:17 and of 04:39 carry no `playback_loops` in the
+metrics of the playback, and the trace of the reader is not judged in them),
+so their rows in the table of §4 are runs of the phone and not runs of a named
+build (§4.7 of the report).
+
+**What a capture can and cannot prove: the presence of a line is a proof, the
+absence of a line is not.** A capture holds what the log of the device still
+has, the buffer of the device rotates, and the script of the session keeps
+only the first 400 lines of the app — so the end of a run, where the app gives
+up the stream and writes the lines of the reader, is often not in the file.
+The field of the metrics is the exception that holds: the app writes the
+numbers of the playback as a map of keys, and `playback_loops` is one of them
+in every build of this branch after 02:29 of the 3rd of November, so **its
+absence in a metrics line that is in the file is a proof that the app was not
+such a build** — the line is there, the key is not. The session of the
+recording found the rule on the line of the buffer of the time shift (§4.10 of
+the report of the phase of the recording) and this phase has taken it over.
+**The hash in the resources of a package names the commit that was built, and
+not the tip of the branch of the hour** (`app/build.gradle` writes
+`git rev-parse --short HEAD`), so the attributions of this phase are of runs
+that came after the commit they name: `bcc5d7e3` at 02:29:03, `f649c77e` at
+05:23:51 and `0051cee9` at 08:19:41.
+
+**The cross-check of the merge is in the file.** The file of the storm of the
+build of the merge (the process 22420 of the 3rd of November, 12:53:40) carries
+the **four** lines of the reader of this phase and the field `playback_loops`:
+the merge holds the code of this phase, and the file says so rather than an
+inference about the tree. `git grep` says the same — the four lines are in
+`f649c77e`, in `0051cee9` and in `558fe66d`, and in no commit of the branch of
+the session of the recording. A stream that ends leaves **four** lines, not
+three, and the count is a count of whole lines.
+
+**The search of the app does not work on the merged build.** The session of the
+recording found it (§4.19 of the report of the phase of the recording): the
+search of the app failed twice on that build — the two runs of the morning died
+on "could not open the search" — while the list of the history, which the app
+wrote itself, finds the station in a moment and does not restart the app. **The
+runs of the merged build use the history and not the search** (`--list History
+--match exact`), and that is how the numbers of §4.9 of the report were taken.
+It is a defect of the merged tree that the owner has to know about before the
+package goes on the phone of the user.
+
+> **Corrected at 20:49 of the 3rd of November: the cause was the tool, not the
+> merged tree, and the search was measured on the merged build afterwards.**
+> `is_drawer_entry()` of `scripts/ui.py` took the five buttons of the navigation
+> bar for the rows of the drawer, so `open_drawer()` returned True without
+> opening anything and `find_drawer_item()` found a button that does not carry
+> the name "Search". The tool tells the two apart since the commit `96ea71e` of
+> 14:14:02. **The search of the app was measured on the merged build at
+> 20:49: the search opens, the field of the search is there, the row of the
+> station is found** — the package on the phone was the merged build `558fe66d`
+> (17,576,021 bytes, sha256 `d3ed7574…`, installed at 20:00:35, the commit read
+> out of its resources). The evidence is in
+> `validation/phase5-reliability/merged-search-check-2026-11-03/` and the
+> measurement is §4.11 of the report of the phase. The runs of the merged build
+> use the history because of the tool of the measurement, and not because of a
+> defect of the tree.
+
+**What the reader of the station that is left behind can still reach.** The
+check of the merged build of the session of the recording found on the 3rd of
+November a clip of the time shift that carried two stations. **The A/B of the
+repair of the mixed station is measured**: the clip of the new station after the
+change holds 4,017,619 bytes and **496 ms** of audio without the repair — its
+frames break at 7,923 bytes — and 2,436,531 bytes and **152,633 ms** of whole
+frames with it (§2.7 of the report). The cause is the
+reader of the old stream: it lives in a thread of its own, and the listener of
+the old stream is still attached when the station changes. **The symptom needs
+the buffer of the time shift, and this branch has none** (`git ls-tree
+feature/phase5-playback-reliability -- app/src/main/java | grep -i timeshift`
+gives nothing). **The cause is in this branch as well**, and its consequence is
+the recording: `playRemote()` of this branch does not stop the recording at the
+change of the station, and the bytes of the old stream go to the listener of
+the recording. The window is short here — the reader of the old station is gone
+7 ms after the change — but it is not zero. The branch of the recording stops
+the recording and retires the source of the old stream before the buffer is
+emptied, and the merge has both halves in that order (§2.7 of the report).
+
+Report: [the results of the phase](validation/phase5-reliability/RESULTS.md).
+Evidence: [the report of the phase](../validation/phase5-reliability/RADIO_RELIABILITY_RESULTS.md).
+
+**What came from the session of the recording after this phase wrote its
+record.** Three things, and what this phase checked of each of them.
+
+* **The size of the change of the player.** Between the base (`0209ef73`) and
+  the tip of this branch (`639b17ea`) the player is **seven** files under
+  `players/exoplayer/` and two more under `players/` — nine files, **+634**
+  lines and **-15** — and with `service/PlayerService.java` ten files on the
+  path of the playback (+651 / -17). The whole branch is **22** files of Java
+  and **+1,776** lines.
+  `git -C radiodroid-modern diff --numstat 0209ef73 639b17ea -- app/src/main/java`
+  is the command. §2.2 of the report.
+* **The price of the spool of the time shift.** With the spool on: **663**
+  events and **24,286 ms** of buffering; with it off: **669** events and
+  **21,143 ms**. The events move by **six**, inside the spread of the family
+  of that build (654 to 677 events in six runs) — so the spool is not the
+  cause of the storm. **It is a note for the merge**, and the owner of the
+  merge should have it. §4.9 of the report.
+* **One writer for the file of the preferences.** The session of the recording
+  put every writer of the file behind one script (`scripts/prefs_file.py`,
+  the commit `779d094` of the workspace): the read is byte-exact (`exec-out`)
+  and the pull reads it the same way. **The list was checked against the
+  scripts of the workspace and it is right, with two additions**:
+  `check-directory-kept.py` and `prefs-file-restore.py` write the file as
+  well, so the count is **seven** and not five; `set-station-url.py` writes
+  the database and nothing else. §7.2 and §7.7 of the report.
+* **The run of 08:31 and the run of 08:35:52 are one run** — the file
+  `sessions/xtream-radio-1-broken-fixed-build.json`, **102** events, **1,042**
+  underruns, **5** reconnects and **50 %** rendered. Both sides name it that
+  way now.
+* **The build of the run of the night of the 1st of November is known, and its
+  file is not**: `510e4e82`, the tip between the close of the socket
+  (`2224b9e6`) and the rule of the loop (`bcc5d7e3`), and the tip at the
+  moment of the run (the next commit after it is `e3fb2472` of the 2nd of
+  November at 23:20, after the run). That run (**1,463**
+  returns to the buffering state in the first minute) is the worst of the
+  symptom that was ever measured, and it is the one run of it whose file is
+  not in the workspace. §2.5.1 of the report.
+* **The tip of the branch of the recording builds from scratch and is green**:
+  **1,348** tests in **161** suites with 0 failures, 0 errors and 3 skipped,
+  the lint with **0** errors, and the two packages carry the hash of the tip
+  in their resources. The commit that keeps the merge free of a conflict
+  (`32ecda40`) moves one member and reorders one import, and changes **no
+  behaviour**. A note for the merge — the merge, the merged build and the pass
+  of the tests on the merged tree stay with the owner. §4.9 of the report.
+* **The check of the reader of the station that is left behind, on the
+  delivered package, on the phone** (the window of the 3rd of November, 16:31
+  to 16:33): one thread of the ring buffer while the first station plays, one
+  thread 8 s and 30 s after the change of the station — and it is a thread
+  with **another number**, so the reader of the old station is gone — and zero
+  after the stop of the playback; the old connection is closed by the app and
+  the old reader is finished **6 ms** after the change. **The claim 15 of the
+  session of the recording needs no correction.** §2.7 of the report.
+* **The tree of the afternoon has run its own suite — the piece the merge was
+  missing.** The two branches do not hold the same classes (**158** test files
+  in the branch of this phase, **164** in the branch of the session of the
+  recording, **171** in the tree of the merge), so the tests of the tree are
+  the only answer to that question. The tree was built and tested in the
+  worktree `merged-check-worktree` (detached at `558fe66d`, the code of the
+  tree of the merge): **BUILD SUCCESSFUL in 1m 22s**, the unit tests **168
+  suites, 1,401 tests, 0 failures, 0 errors, 3 skipped**, the lint **0 errors**
+  (919 warnings and one hint), and the packages of the tree were not touched
+  by the run. The evidence is in
+  `validation/phase5-reliability/merged-tree-tests-2026-11-03/`. The
+  measurement of the stations with metadata blocks is the measurement of the
+  **code of the morning** (`ca1be67e`), and the code of the afternoon is the
+  code of `558fe66d`, which was measured on the phone at 12:32 to 12:41 and
+  again at 16:54. §4.9 of the report.
+* **The third station with the code of the afternoon: SiriusXM Hits 1.** The
+  window of 16:54 that the session of the recording offered was used for the
+  station that carries metadata blocks, and **this phase installed nothing and
+  changed no tunnel**: the merged build with the repair of the buffer
+  (`558fe66d`) was already on the phone, the tunnel stayed at **8099 → 8099**,
+  and the app was stopped at the end of the window. The station gives
+  **9,410,344 bytes in 240.0 s (39.2 kB/s), 1 rebuffering event of 4,348 ms,
+  0 underruns, 0 stalls, 0 errors, 0 reconnects, 0 jumps, 0 firings of the
+  rule of the loop, one reader through the whole run and 96 % rendered**,
+  with the metadata of two songs — **+4.2 %** of bytes against the branch of
+  this phase and **0.05 %** away from the branch of the session of the
+  recording. The number of the morning (44.4 kB/s) did not come again, and the
+  repair of the mixed station cannot take bytes off the wire of a single
+  station: the column of the bytes is a lower bound in every row. **The phone
+  has moved on since that hand-back**: the session of the recording took it at
+  **17:07:27** for its own turn (the tunnel at **8099 → 8101**), and the state
+  that this phase handed back is the state of **17:02**. §4.9 of the
+  report.
+* **The control of the four stations: Phish Radio, with the code of the tree
+  that the merge writes.** The session of the recording named four stations for
+  the window of 14:27; three of them are measured with the code of the afternoon
+  (SiriusXM Hits 1 at 16:54, Classic Rewind and Xtream Radio 1 at 12:32 to
+  12:41) and the fourth — a station that carries no metadata of the ice — was
+  measured now with the same build. The station reads **5,806,707 bytes in 240.1 s
+  (24.2 kB/s)**, with 1 rebuffering event of 865 ms, 0 stalls, 0 errors, 0
+  reconnects, 0 jumps, 0 underruns, one reader through the whole run and **98.3 %**
+  rendered — **the same number of bytes to the byte** as the run of the 1st of
+  November with the branch of this phase. **The merge changes nothing on a station
+  that carries no metadata blocks.** The witness of the server that is in order stands beside the run of
+  12:32: **one** connection on the path of the station, 12:32:47 to 12:36:47, 240 s, 184 answers - the app
+  did not open the stream a second time in the four minutes (§4.9 of the report).
+  The package of the tree that the merge writes
+  was installed over the deliverable of this phase for the window (nothing
+  uninstalled, nothing cleared) and the deliverable was put back at the end: the
+  app is stopped, the tunnel is at **8099 → 8099**, **8099** is the pid **45660**,
+  and the data of the user is untouched. §4.9 of the report.
+* **The clean test on the tree of the merge: the rule of the loop is what
+  bounds the storm there as well.** The two windows of the 3rd of November, 19:26
+  to 19:37 and 19:55 to 20:03, put the tree of the merge (`558fe66d`) on the
+  phone with one line changed per build (the package pulled off the phone and
+  hashed before every run) and played the station "Xtream Radio 1" against the
+  broken copy of the server for four minutes. With the **rule of the loop
+  switched off** the merged code falls into the storm as well: **674** events of
+  buffering, **1,207** underruns, **43.8 %** of the wall clock rendered, **0**
+  reconnects and **0** times the rule — against the 99 to 105 events and the
+  50 % of the merged tip itself. With the **close of the socket switched off**
+  the merged code stays the tip: **91** events, **1,007** underruns, **5**
+  reconnects that all succeeded, **27** times the rule of the loop and **50.1 %**
+  rendered — the numbers of the tip (88 to 111 events, 1,042 to 1,045
+  underruns, 48 % to 50.4 %) and of the branch of this phase without the close
+  (102 events, 1,009 underruns, 49.6 %). So the attribution is the same on the
+  merged tree: **the rule of the loop is what bounds the storm, and the close of
+  the socket is not**. The merge takes the storm away neither by itself nor by
+  replacing the rule of the loop — a note for the owner of the merge. The second
+  cell of the first window was served by a foreign server on the port 8101 and
+  is void; the cell was run again on a free port, and the tool of the cell now
+  refuses a port that is not free and proves afterwards that the broken copy of
+  the server served the session. The hand-back left the package of the session
+  of the recording on the phone byte for byte (sha256 `d3ed7574…`), the app
+  stopped, the tunnel at **8099 → 8099**, **8099** the pid **45660**, and the
+  data of the user untouched. §4.10 of the report.
