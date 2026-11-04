@@ -1155,7 +1155,7 @@ from scratch from the commit of the phase. The build before the commit gave a
 bigger APK (19,747,085 and 21,479,950 bytes): that build was an incremental
 one, and no file of the program was changed between the two builds.
 
-**And the build of the tip of the branch** (`98e7742d`): from scratch,
+**And the build of the branch of 13:45** (`98e7742d`): from scratch,
 `BUILD SUCCESSFUL in 54s`, **1348 unit tests in 161 suites, 0 failures, 0
 errors, 3 skipped**, lint with **0 errors** — the two packages
 `RadioDroid-free-debug-DEV-0.86.912-morckx-98e7742d.apk` (17,564,904 bytes,
@@ -1165,6 +1165,21 @@ resources of both. Two commits of the code came after the commit of the phase:
 the repair of the mixed station (`0ac08143`) and the move of two members that
 keeps the merge free of a conflict (`32ecda40`, no change of the behaviour).
 Evidence: [the build of the tip](../validation/phase4-recording/branch-tip-build-2026-11-03/RESULTS.txt).
+
+**And the build of the tip of the branch** (`121de8ad`), on the evening of the
+3rd of November: `BUILD SUCCESSFUL in 41s` with the lint, and the tests again
+with `--rerun-tasks` (every task executed again, so the numbers are of this
+tip and not of an earlier run) in 28 s — **1348 unit tests in 161 suites, 0
+failures, 0 errors, 3 skipped**, lint with **0 errors** (919 warnings). The
+two packages carry the hash of the tip in their resources, and not only in the
+name of the file (`read-the-commit.py` reads `121de8ad` out of the
+`resources.arsc`): `RadioDroid-free-debug-DEV-0.86.912-morckx-121de8ad.apk`
+(17,564,894 bytes, sha256 `36a9f48e…`) and
+`RadioDroid-play-debug-DEV-0.86.912-morckx-121de8ad.apk` (18,967,649 bytes,
+sha256 `4f2c7388…`). **The code of `app/` is the code of `98e7742d`** — the
+commits that came after it changed the reports of the phase and the evidence,
+and no line of the program.
+Evidence: [the build of the tip of the evening](../validation/phase4-recording/branch-tip-build-2026-11-03/build-of-the-tip-121de8ad.txt).
 
 Measured on the phone: the recording of 12 seconds is **1,472 whole frames**
 of 417 bytes, and the clip of 4 minutes and 11 seconds is **9,628 whole
