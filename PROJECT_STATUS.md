@@ -1542,6 +1542,21 @@ morning (105) — the difference of six events is the variation of the symptom,
 not a change of the build. **The merge softens the storm, it does not take
 it away.**
 
+> **Corrected at 20:49 of the 3rd of November: the cause was the tool, not the
+> merged build.** `is_drawer_entry()` of `scripts/ui.py` took the five buttons
+> of the navigation bar for the rows of the drawer, so `open_drawer()` returned
+> True without opening anything and `find_drawer_item()` found a button that
+> does not carry the name "Search". The tool tells the two apart since the
+> commit `96ea71e` of 14:14:02. **The search of the app was measured on the
+> merged build afterwards: the search opens, the field of the search is there
+> and the row of the station is found** — the package on the phone was the
+> merged build `558fe66d` (17,576,021 bytes, sha256 `d3ed7574…`, installed at
+> 20:00:35). The evidence is in
+> `validation/phase5-reliability/merged-search-check-2026-11-03/` and the
+> measurement is §4.11 of the report of the phase of the reliability. The runs
+> of the merged build use the history because of the tool of the measurement,
+> and not because of a defect of the tree.
+
 **And the same measurement again at 17:07, with the tree of the merge of the
 tips of that moment.** The tree moves with the tips, the code does not:
 `git diff 74630eb2 558fe66d -- app/` is empty, so the package on the phone was
@@ -1554,6 +1569,25 @@ the ring buffer; the log of the broken copy holds 199 lines, six connections
 and 187 answers. **The merged build sits in the first group** — 88, 102 and 111
 events and 48 % to 50.4 % for the branch as it is, 654 events and 43 % for the
 base. §4.20 of the report of the phase.
+
+**And the clean test on the tree of the merge says where the storm comes
+from.** The two cells of the clean test were run on the merged tree
+(`558fe66d`) on the phone on the 3rd of November in the evening: the cell
+with the **rule of the loop switched off** gave **674** events of buffering,
+**1,207** underruns, **39** jumps of the position, **0** reconnects and
+**43.8 %** of the wall clock rendered — the same numbers as the base (654
+events, 43 %) — and the cell with the **close of the socket switched off**
+gave **91** events, **1,007** underruns, **5** reconnects that all
+succeeded, **27** times the rule of the loop and **50.1 %** rendered — the
+numbers of the tip itself. **The rule of the loop is what bounds the storm
+on the merged tree as well, and the close of the socket is not.** The files
+are in `validation/phase5-reliability/clean-test-merge-2026-11-03/` of the
+workspace, and §4.10 of the report of the phase of the reliability carries
+it. The first cell of the second run was void — the port 8101 was taken by
+another turn in the middle of the window, and the phone was served by the
+server of the workspace instead of the broken copy; the tool refuses to
+start now when the port is not free, and the incident is written down in
+`incident-port-8101.txt` of that folder.
 
 **The four failures of the window of 11:15 were the tool of the workspace and
 not the build.** The other phase named the defect: the result of `uiautomator
