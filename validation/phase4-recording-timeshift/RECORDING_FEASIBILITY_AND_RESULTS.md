@@ -3414,13 +3414,65 @@ the rate of the stream itself (`measuredBytesPerSecond()`) and copies
 stream delivered. **The seam is in the file, and it is the setting of ten
 seconds within the error of the estimate.**
 
-**What is still open.** The clean A/B — the same run with the setting at
-**0**, where the file must hold nothing but the live part — was not made:
-the phone was in the window of the other phase (the tunnel was at 8099 →
-8101, against the broken copy of the server of that phase) when the recording
-was to be made again, and the window of a shared phone is not taken without
-a word. The number above is therefore an **estimate with an error of a few
-percent**, not the difference of two measured files.
+**What was still open at this point.** The clean A/B — the same run with the
+setting at **0**, where the file must hold nothing but the live part — was
+made afterwards, and it is §4.27. The number above is therefore an
+**estimate with an error of a few percent**, not the difference of two
+measured files.
+
+### 4.27 The A/B of the seam: the setting adds what the ring buffer holds
+
+The A/B is two runs of the same kind, one with the setting at **10** and one
+with the setting at **0**, each a recording of about thirty seconds against
+the station `Phase 4 Icy`, with the stream of the **paced** server of the
+workspace (§4.26) — with a paced stream the length of the file in
+milliseconds *is* the time of the wall clock, so the file can be compared
+with the clock of the phone.
+
+| the setting | the recording ran | the file holds | the frames | the bytes | the extra |
+|---|---|---|---|---|---|
+| **10 s** | 30 s (19:42:52 → 19:43:22) | **35,108 ms** | 1,344 | 560,448 | **+5,108 ms** |
+| **0 s** | 31 s (19:46:00 → 19:46:31) | **30,093 ms** | 1,152 | 480,384 | **−907 ms** |
+
+Both files begin with a frame of audio, both are whole frames from the first
+byte to the last, and the decoder of the FFmpeg finds no error in them. The
+difference of the two runs is **6,015 ms**, and the clock of the phone has a
+resolution of one second, so the number is **6,0 s ± 1,0 s**.
+
+**The setting says ten seconds, and the file holds five. The log of the app
+says why.** The pause that the tool of the workspace needs to read the screen
+of the full player — the screen of the player is written every second, and
+the dump of it fails with "could not get idle state" — **releases the ring
+buffer**:
+
+```
+19:42:37.532 I/ExoPlayerWrapper: Pause: the player is stopped and released.
+                                The stream has to be opened again when the
+                                playback continues.
+19:42:37.573 I/RingBufferDataSource: The ring buffer of the stream is released.
+19:42:47.882 I/ExoPlayerWrapper: The stream is opened. ... rewindBuffer=true
+19:42:52                       the button of the recording is tapped
+```
+
+The stream is opened again from the beginning at 19:42:47, and the tap is at
+19:42:52: **the ring buffer held the five seconds that were played since the
+pause**, and not the twenty seconds it holds when the playback is not
+interrupted. The copy is bounded by what the buffer holds
+(`RingBufferDataSource.copyRecentAudioBytes`: `toCopy = min(rate × the
+setting, the bytes that are retained)`), so the file holds those five
+seconds — 5,108 ms — and not the ten seconds of the setting.
+
+**So the seam is the setting, as long as the ring buffer still holds that
+many seconds — and a pause of the playback empties it.** The window of 19:16
+is the other half of the proof: there the reading of the animating screen
+worked, the playback was not interrupted, the buffer held its twenty
+seconds, and the copy was the full setting (about 231,000 bytes, §4.26).
+
+The finding for the user: the setting works, and it is written into the file
+before the recording starts, and the file of the recording is whole. What the
+setting cannot promise is the number of seconds, because the number is
+bounded by the buffer of the rewind and the buffer is emptied by a pause of
+the playback.
 
 ---
 
@@ -3515,25 +3567,32 @@ stream are written **before** the recording starts. Those seconds come out
 of the buffer of the rewind, and the live stream takes over when the
 recording starts.
 
-**The seam is measured now (§4.26).** In the two windows with the setting in
-use — **5 seconds** at 18:06 and **10 seconds** at 19:16, the station
-`Phase 4 Icy` of the local server — the file of the recording holds **whole
-frames from the first byte to the last** (6,592 and 13,571 frames), it
-begins with a frame of audio, and the decoder of the FFmpeg found no line of
-error in either file. The copy of the ring buffer begins at the beginning of
-a segment of the audio (`RingBufferDataSource.snapToSegmentBoundary`), so the
+**The seam is measured now (§4.26 and §4.27).** In the three windows with the
+setting in use — **5 seconds** at 18:06, **10 seconds** at 19:16 and **10
+seconds** at 19:42 — the file of the recording holds **whole frames from the
+first byte to the last** (6,592, 13,571 and 1,344 frames), it begins with a
+frame of audio, and the decoder of the FFmpeg found no line of error in any
+of the files. The copy of the ring buffer begins at the beginning of a
+segment of the audio (`RingBufferDataSource.snapToSegmentBoundary`), so the
 frames fit together at the seam.
+
+**How many seconds the setting adds is measured too (§4.27).** The A/B of the
+two runs — the setting at 10 and the setting at 0, each a recording of about
+thirty seconds against the paced stream of the workspace — gives a difference
+of **6,0 s ± 1,0 s**, and the log of the app says why it is not the ten
+seconds of the setting: the pause that the tool needs to read the screen of
+the player **releases the ring buffer**, and the buffer held only the five
+seconds that were played since the pause. In a run without a pause before
+the recording (the window of 19:16) the copy was the full setting.
 
 The piece that the earlier reading of this section named — the buffer of the
 rewind is filled by the thread that reads the stream, and the live stream is
 given the bytes **before** the buffer is filled, so the two can be one read
 of the connection apart (up to 16 kB, about one second at 128 kbit/s) — was
-**not missing in this measurement**. **One sample is not a proof:** the clean
-A/B with the setting at zero is still open (§4.26), the number above is an
-estimate and not the difference of two measured files, and the fix would
-need the thread that reads the stream and the thread that starts the
-recording to agree on one place in the stream — and that belongs to the
-player, which this phase does not rewrite.
+**not missing in any of the measurements**. **Three samples are not a proof**,
+and the fix would need the thread that reads the stream and the thread that
+starts the recording to agree on one place in the stream — and that belongs
+to the player, which this phase does not rewrite.
 
 The setting is **0** by default, so the seam is only there when the user asks
 for it.

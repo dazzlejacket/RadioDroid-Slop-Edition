@@ -1779,14 +1779,18 @@ keys, 40 favourites, 14 entries of the history, `record_num` 43,
 `settings_timeshift_minutes` "5"), and the app reads it without a warning.
 §4.25 of the report of the phase.
 
-With the setting in use — 5 seconds in the window of 18:06 and 10 seconds in
-the window of 19:16 — **the file of the recording did not break at the
-seam**: the chain of the frames is whole from the first byte to the last and
-the decoder of the FFmpeg found no line of error in either file. How many
-seconds the setting adds to the file is still an estimate (about 231,000
-bytes that the clock of the phone does not explain), because the A/B with the
-setting at 0 was not run: the phone was in the window of the other phase.
-§4.26 and §5.5 of the report of the phase.
+With the setting in use — 5 seconds in the window of 18:06, 10 seconds in
+the window of 19:16 and 10 seconds in the window of 19:42 — **the file of the
+recording did not break at the seam**: the chain of the frames is whole from
+the first byte to the last and the decoder of the FFmpeg found no line of
+error in any of the files. **The A/B of the setting is measured too**
+(§4.27): the run with the setting at 10 holds 35,108 ms where the recording
+ran 30 s, the run with the setting at 0 holds 30,093 ms where the recording
+ran 31 s — a difference of 6,0 s ± 1,0 s. It is not the ten seconds of the
+setting, and the log of the app says why: the pause that the tool needs to
+read the screen of the player **releases the ring buffer**, and the buffer
+held only the five seconds that were played since the pause. §4.26 and §4.27
+of the report of the phase.
 
 **And the server of the workspace was never paced.** It promises in its own
 head to send the audio "in the time of the audio, like a station does", and
