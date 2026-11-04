@@ -1748,7 +1748,7 @@ without a word. The rule stands: whoever switches the tunnel says so, and it
 is left at 8099 → 8099 at the end of every turn.
 
 **And the collision of 06:13:08 was the fault of the other phase.** The
-reliability phase has written it down itself (§8.12 of its report and the
+reliability phase has written it down itself (§8, item 12 of its report and the
 commit `09af9e6` of the workspace): its installation at 06:13:08 landed in
 the middle of the second half of this phase, and its `adb logcat -c` took
 the lines of that run with it. The run of 06:12:40 of this phase is
@@ -1907,7 +1907,7 @@ branch.
 
 ### 4.12 The head of the time shift after a reconnect
 
-The report of the phase of the reliability says (§2.3 and §8.6 there): *"The
+The report of the phase of the reliability says (§2.3 and §8, item 6 there): *"The
 ring buffer of the rewind is rebuilt when a stream is opened again, so the
 rewind is lost after a reconnect."* That is right, and the correction of the
 head of a clip of this phase does not touch it: **the ring buffer of the
