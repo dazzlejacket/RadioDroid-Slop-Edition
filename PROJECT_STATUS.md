@@ -1166,19 +1166,21 @@ the repair of the mixed station (`0ac08143`) and the move of two members that
 keeps the merge free of a conflict (`32ecda40`, no change of the behaviour).
 Evidence: [the build of the tip](../validation/phase4-recording/branch-tip-build-2026-11-03/RESULTS.txt).
 
-**And the build of the tip of the branch** (`121de8ad`), on the evening of the
+**And the build of the commit `121de8ad`**, on the evening of the
 3rd of November: `BUILD SUCCESSFUL in 41s` with the lint, and the tests again
 with `--rerun-tasks` (every task executed again, so the numbers are of this
-tip and not of an earlier run) in 28 s — **1348 unit tests in 161 suites, 0
-failures, 0 errors, 3 skipped**, lint with **0 errors** (919 warnings). The
-two packages carry the hash of the tip in their resources, and not only in the
-name of the file (`read-the-commit.py` reads `121de8ad` out of the
+commit and not of an earlier run) in 28 s — **1348 unit tests in 161 suites,
+0 failures, 0 errors, 3 skipped**, lint with **0 errors** (919 warnings). The
+two packages carry the hash of the commit in their resources, and not only in
+the name of the file (`read-the-commit.py` reads `121de8ad` out of the
 `resources.arsc`): `RadioDroid-free-debug-DEV-0.86.912-morckx-121de8ad.apk`
 (17,564,894 bytes, sha256 `36a9f48e…`) and
 `RadioDroid-play-debug-DEV-0.86.912-morckx-121de8ad.apk` (18,967,649 bytes,
-sha256 `4f2c7388…`). **The code of `app/` is the code of `98e7742d`** — the
-commits that came after it changed the reports of the phase and the evidence,
-and no line of the program.
+sha256 `4f2c7388…`). **The code of `app/` is the code of the tip of the
+branch** — `git diff 98e7742d 121de8ad -- app/` is empty, and the commits
+that came after `121de8ad` touch the reports of the phase and the evidence
+and no line of the program. The name of a package belongs to the commit it
+was built from, and not to the moment.
 Evidence: [the build of the tip of the evening](../validation/phase4-recording/branch-tip-build-2026-11-03/build-of-the-tip-121de8ad.txt).
 
 Measured on the phone: the recording of 12 seconds is **1,472 whole frames**
