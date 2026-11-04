@@ -965,10 +965,11 @@ file, read the two ways: **1,146,542 bytes against 1,146,555**. (`adb push` is
 byte-exact: a file of 14 bytes with three lines came on the device with 14
 bytes and no CR.)
 
-**And which writer did that is in the scripts themselves: one of the five, not
-all of them.** Before the rule was put in one place (the commit `779d094` of
-10:49), `set-timeshift.py` read the file through the pty and **pushed** what it
-had read — that is the writer that left the CRs in the file of the user.
+**And which writer did that is in the scripts themselves: one of the five
+writers of that time, not all of them.** Before the rule was put in one place
+(the commit `779d094` of 10:49), `set-timeshift.py` read the file through the
+pty and **pushed** what it had read — that is the writer that left the CRs in
+the file of the user.
 `radio-browser-outage.py` read it through the pty as well, but it **piped** the
 bytes into the phone, so it wrote the bytes of the app back and did no harm;
 the same is true of the outage check of the other phase of the 1st of November,
@@ -1458,7 +1459,7 @@ merge `558fe66d`, and in **no** commit of this branch: `97f1d263` and
 `2b7678f8` give nothing). The file of a run therefore says which build made
 it, and no inference is needed:
 
-| the file | the window | the lines | the build |
+| the file | the window of the log in the file | the lines | the build |
 |---|---|---|---|
 | `sessions-xtream-again/whole/xtream-radio-1.json` (this phase) | 06:04:39 – 06:09:04 | **4** | the reliability phase |
 | `sessions-xtream-again/broken/xtream-radio-1.json` (this phase) | 06:22:54 – 06:23:05 | 0 | this phase |
@@ -1472,6 +1473,18 @@ it, and no inference is needed:
 | `sessions/clean-ab-2-in-order.json` (this phase) | 10:06:08 – 10:10:22 | 0 | this phase |
 | `sessions-corrected/xtream-radio-1.json` (this phase) | 03:26:19 – 03:30:48 | 0 | this phase |
 | `merged-storm-check-2026-11-03/sessions-merged-storm/merged-storm.json` (this phase) | 12:53:40 – 12:54:29 | **4** | the build of the merge |
+
+**The window of a row is the window of the log that the file holds, and not
+the window of the run.** The script of a session keeps the **first 400** lines
+of the log of the app, and the log of the device rotates, so the window of a
+row can be a slice of the run. The file
+`sessions/xtream-radio-1-broken-fixed-build.json` is the proof: its 400 lines
+run from 08:33:26 to 08:34:20 — fifty-four seconds of a run of **244.6 s** —
+and the **run** behind it is the run of **08:31 to 08:35:52** (13 readings,
+the pid 19111 in all of them). The other phase names its runs by the window of
+the run, and this table names the runs of the other phase by the file that
+holds them, so that a reader of both documents finds the same run under the
+same name.
 
 The count is a count of whole lines, and the line "The connection of the
 stream is closed by the app." holds the text of the line "The connection of
@@ -1971,13 +1984,13 @@ the broken stream gave about 27,700 ms, which is the rate of the build of this
 phase.
 
 On the broken stream alone the difference is smaller. The run of the
-reliability phase of 08:35:52 — the same four minutes of the same broken copy
-with the build of that phase, read out of the log of the phone while it ran —
-gives **102** rebuffering events, **1,042** underruns, **31** jumps of the
-position, 5 reconnects and 120,310 ms of 240,227 ms rendered (**50 %**). So
-against the **677** events and the **43 %** of the build of this phase the
-difference is about **six times** in the count of the events and seven points
-of the wall clock. The number thirty comes from the mixed run.
+reliability phase of 08:31 to 08:35:52 — the same four minutes of the same
+broken copy with the build of that phase, read out of the log of the phone
+while it ran — gives **102** rebuffering events, **1,042** underruns, **31**
+jumps of the position, 5 reconnects and 120,310 ms of 240,227 ms rendered
+(**50 %**). So against the **677** events and the **43 %** of the build of this
+phase the difference is about **six times** in the count of the events and
+seven points of the wall clock. The number thirty comes from the mixed run.
 
 The cause that the phase named is a line of this branch: the bytes of the
 stream are written into the spool of the time shift on the thread that reads
@@ -2074,7 +2087,7 @@ stalls and 0 errors. The app wrote "The audio output runs dry again and
 again. The stream cannot be played." again and again, and "The stream failed
 and the attempts are used up. Trying again later." at 09:10:44.998. The
 numbers stand next to the 102 events, 1,042 underruns and 50 % of the run of
-08:35:52 of that phase, and against the 663 events, 1,237 underruns, 0
+08:31 to 08:35:52 of that phase, and against the 663 events, 1,237 underruns, 0
 reconnects and 42 % of the build of this phase: **the rule of the loop is what
 bounds the storm**, and the recording code of this phase is not part of it.
 The evidence is in `loop-rule-check-2026-11-03/`.
@@ -2118,9 +2131,9 @@ the number of the underruns.
 
 **And the time in the buffering is not the counter either.** The build of the
 reliability phase spends **more** time in the buffering state than the base:
-**45,949 ms** against **26,212 ms** (the run of 08:35:52 against the run of
-09:32, read out of the files of the runs) — and yet it renders **more** of the
-wall clock, 50 % against 43 %. The reason is the shape of the gaps: the build
+**45,949 ms** against **26,212 ms** (the run of 08:31 to 08:35:52 against the
+run of 09:32, read out of the files of the runs) — and yet it renders **more** of
+the wall clock, 50 % against 43 %. The reason is the shape of the gaps: the build
 of the reliability phase has **102** gaps of about **450 ms**, the base
 **654** gaps of about **40 ms** — the gaps are eleven times longer and six
 times fewer. The stream that is opened again plays, and the wait before it is
@@ -2178,9 +2191,9 @@ and **they do not bound the storm**.
 
 With the close of the socket switched off, the tip of the branch **is the
 tip**: 102 events, 49.6 % rendered, 5 reconnects that all succeeded and 26
-times the rule — the same numbers as the run of 08:31 of that phase with the
-deliverable on the phone (102 events, 31 jumps, 5 reconnects, 26 times the
-rule, 50 % rendered).
+times the rule — the same numbers as the run of 08:31 to 08:35:52 of that
+phase with the deliverable on the phone (102 events, 31 jumps, 5 reconnects, 26
+times the rule, 50 % rendered).
 
 And the third build has the rule of the loop **alone** — the release of the
 ring buffer before a new stream is switched off as well — and it gives 97
@@ -2266,8 +2279,8 @@ the run with the spool switched off.
 
 **And the symptom of the broken stream varies from run to run.** The same
 build against the same broken server gave **21** events in the first 78
-seconds at 06:13 and **102** events in four minutes at 08:31 — the build of
-the reliability phase. (The run of 06:13:45 is a **mixed** run: the broken
+seconds at 06:13 and **102** events in four minutes at 08:31 to 08:35:52 — the
+build of the reliability phase. (The run of 06:13:45 is a **mixed** run: the broken
 copy for 78 s and the stream in order for 161 s, so its 78 % of the wall clock
 rendered and its 4,219,096 bytes are the numbers of the mixture and not of a
 run against one server — §4.10.1.) The build of this phase gave **658**,
@@ -2478,8 +2491,8 @@ workspace belong to it: the folder of the scripts held several writers of the
 file of the preferences of the app, and the rules of that file were in each
 of them.
 
-The list of the writers is **five**, and one of the scripts that were named
-is not one of them:
+The list of the writers that the work found is **five**, and one of the
+scripts that were named is not one of them:
 
 | the script | what it writes |
 |---|---|
@@ -2490,14 +2503,32 @@ is not one of them:
 | `restore-favourites.py` | the list of the favourites |
 | ~~`set-station-url.py`~~ | **the database and nothing else** |
 
-All five now go through `scripts/prefs_file.py`, which is the one place that
+**The folder holds nine writers today, and all nine go through
+`scripts/prefs_file.py`.** Four came to the folder after the list above was
+made, and every one of them was written against the one place from the start:
+
+| the script | what it writes | since |
+|---|---|---|
+| `check-directory-kept.py` | the dead proxy of the outage check | the 2nd of November, 23:40 — it was already in the folder when the list was made, and that list left it out |
+| `prefs-file-restore.py` | the file itself, back into the form the app writes it in | the 3rd of November, 10:49, with the one writer |
+| `prefs-restore-keys.py` | the keys that the check of the seam had lost | the 3rd of November, 19:19 (§4.25) |
+| `prefs-remove-key.py` | one key out of the file | the 3rd of November, 19:48 |
+
+So **five** is the number of the writers that the work of §2.18 found, and
+**nine** is the number of the writers of the folder now: the five,
+`check-directory-kept.py`, and the three that came with the one writer, with
+the repair of the file of the user and with the tool that takes a key out of
+it. The other phase of the workspace named the same two writers in its report
+of the 3rd of November and asked for the correction; this is it.
+
+All nine now go through `scripts/prefs_file.py`, which is the one place that
 holds the rules: the atomic write (the file is written beside the file of the
 app and moved over it), the copy that is put back when a key is lost, the
 check of the keys before and after the write, and **the reading of the file
-after the app was stopped** — two of the five did not do that, so a write of
-theirs could carry an older state of the file over what the app had written
-in the meantime. The two copies of the rule for the proxy are gone as well:
-there is one now.
+after the app was stopped** — two of the five of that time did not do that,
+so a write of theirs could carry an older state of the file over what the app
+had written in the meantime. The two copies of the rule for the proxy are
+gone as well: there is one now.
 
 The work found the defect of §2.18 — the pty of the shell of adb — and the
 file was repaired. The proof on the device, with the write of the setting of
@@ -2869,7 +2900,7 @@ This is the half of the question "what does the merge bring" that the table
 of §4.15 does not hold, because there the two builds were measured in
 different sessions.
 
-| the same build on both sides | this phase 97f1d263 (the clean A/B of 09:51 and 10:05) | the reliability phase 0051cee9 (the A/B of 08:24 and 08:31) |
+| the same build on both sides | this phase 97f1d263 (the clean A/B of 09:51 and 10:05) | the reliability phase 0051cee9 (the A/B of 08:24 and 08:31 to 08:35:52) |
 |---|---|---|
 | **Against the server in order** | **1** event (2,572 ms and 2,601 ms), **0** underruns, **0** jumps, 0 errors, 0 stalls, 0 reconnects, 231,609 and 231,427 ms of 240,316 and 240,218 ms rendered (**96 %**), 4,217,968 and 4,215,712 bytes, 1 reader | **1** event (2,584 ms), **0** underruns, **0** jumps, 0 errors, 0 stalls, 0 reconnects, 231,806 ms of 240,258 ms rendered (**96 %**), 4,217,968 bytes, 1 reader (`sessions/xtream-radio-1-good-fixed-build.json`) |
 | **Against the broken copy on 8101** | **658** and **663** events (24,589 and 24,104 ms), **1,214** and **1,223** underruns, **38** and **39** jumps, 0 errors, 0 stalls, **0** reconnects, 100,962 and 98,931 ms of 240,225 and 240,207 ms rendered (**42 %** and **41 %**), 4,215,712 bytes, 1 reader | **102** events (45,949 ms), **1,042** underruns, **31** jumps, 0 errors, 0 stalls, **5** reconnects and every one of them a success, **26** times the rule of the loop, 120,310 ms of 240,227 ms rendered (**50 %**), 4,219,096 bytes (`sessions/xtream-radio-1-broken-fixed-build.json`); and **111** events (46,780 ms), **1,045** underruns, **40** jumps, 5 reconnects, **27** times the rule, 121,163 ms of 240,224 ms rendered (**50 %**) in the run that **this** phase made against the same broken copy at 09:08 with the same build on the phone (claim 18, `loop-rule-check-2026-11-03/`); and **88** events (48,504 ms), **38** jumps, 5 reconnects and every one of them a success, 4,214,584 bytes and **48 %** rendered (115,748 ms of 239,985 ms) in the run of the other phase of the afternoon with the package that the phase delivers (the report of that phase, the commit `3e90b26` of the workspace) |
@@ -2892,14 +2923,22 @@ the other phase (10:46:33 -> 10:50:33 — six connections: the opening of the
 stream and the five reconnects of the rule of the loop, which the counters of
 the app count as `reconnects: 5`).
 
-The A/B of 08:24 and 08:31 of the other phase has **no** copy of the log of
-the server in order: nothing of the window from 08:10 to 08:45 survives, in
-the workspace or in the session logs of the runtime of the two phases. That
-A/B therefore rests on the counters of the app, and the counters are a witness
-of their own: the good half holds 1 event, 0 underruns and 0 jumps while its
-bytes grow to 4,217,968, and the broken half holds 102 events and 31 jumps. A
-counter that grows to the end belongs to a pure run, while a mixture freezes
-the counters and lets the bytes go on growing (§4.10.1).
+The A/B of 08:24 and 08:31 to 08:35:52 of the other phase has **no** copy of
+the log of the server in order: nothing of the window from 08:10 to 08:45
+survives, in the workspace or in the session logs of the runtime of the two
+phases. That A/B therefore rests on the counters of the app, and the counters
+are a witness of their own: the good half holds 1 event, 0 underruns and 0
+jumps while its bytes grow to 4,217,968, and the broken half holds 102 events
+and 31 jumps. A counter that grows to the end belongs to a pure run, while a
+mixture freezes the counters and lets the bytes go on growing (§4.10.1).
+
+**The two names of that run are one run.** The other phase names a run by the
+file that holds it, and this phase named the same run by its end ("the run of
+08:35:52") and by its start ("the run of 08:31"). Both names belong to the
+file `sessions/xtream-radio-1-broken-fixed-build.json`: **102** events, **1,042**
+underruns, **31** jumps, **5** reconnects that all succeeded, **50 %** rendered,
+244.6 s measured, the pid 19111 in all thirteen readings. Both sides can name
+it the same way: the run is **08:31 to 08:35:52**.
 
 The map is in `server-log-2026-11-03/server-log-placement.txt` of this phase.
 
@@ -2945,9 +2984,10 @@ independent check of the rule of the loop of 09:08 (claim 18): the same build
 of the reliability phase on the phone (the package was pulled out of the phone
 and hashed), the same station, the same broken copy on 8101, the same four
 minutes, the script of this phase. The 102-event run is the one of the other
-phase at 08:33. The difference in the setup is therefore the **script** and the
-hour of the day — and the counters are the app's own, so the script cannot
-explain 40 jumps against 31. The symptom varies from run to run, as it does
+phase of 08:31 to 08:35:52. The difference in the setup is therefore the
+**script** and the hour of the day — and the counters are the app's own, so the
+script cannot explain 40 jumps against 31. The symptom varies from run to run,
+as it does
 in the other family (21, 88, 102, 88 and 111) and in the other one (654 for
 the base, 658, 663 twice, 669, 676 and 677 for the build of this phase): **the
 two runs

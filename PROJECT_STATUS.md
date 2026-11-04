@@ -1656,10 +1656,11 @@ and 0 jumps. The rule of the turns of the phone is now **rule 20 of
 
 **One writer for the file of the preferences.** The scripts of the workspace
 held five writers of that file and the rules of the file were in each of
-them; all five now go through `scripts/prefs_file.py`, which holds the atomic
-write, the copy that is put back when a key is lost, the check of the keys and
-the reading of the file after the app was stopped. The work found a defect:
-two of the writers read the file through the shell of adb, whose pty adds a
+them; the folder holds **nine** writers today and all nine now go through
+`scripts/prefs_file.py`, which holds the atomic write, the copy that is put
+back when a key is lost, the check of the keys and the reading of the file
+after the app was stopped. The work found a defect: two of the five writers
+of that time read the file through the shell of adb, whose pty adds a
 byte to every line on the way out and takes the CR away again on the way in,
 so a writer that pushes what it read leaves a CR at the end of every line —
 one writer of the workspace did that, and the outage check of the other phase
