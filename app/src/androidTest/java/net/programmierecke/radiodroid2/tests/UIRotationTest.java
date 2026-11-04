@@ -15,6 +15,7 @@ import androidx.test.uiautomator.UiDevice;
 
 import net.programmierecke.radiodroid2.ActivityMain;
 import net.programmierecke.radiodroid2.R;
+import net.programmierecke.radiodroid2.tests.utils.FirstViewMatcher;
 import net.programmierecke.radiodroid2.tests.utils.TestUtils;
 import net.programmierecke.radiodroid2.tests.utils.conditionwatcher.ConditionWatcher;
 import net.programmierecke.radiodroid2.tests.utils.conditionwatcher.IsMusicPlayingCondition;
@@ -58,19 +59,19 @@ public class UIRotationTest {
 
     @Test
     public void historyFragment_ShouldNotCrash_WhenScreenRotated() {
-        onView(ViewMatchers.withId(R.id.nav_item_history)).perform(ViewActions.click());
+        onView(allOf(withId(R.id.nav_item_history), FirstViewMatcher.firstView())).perform(ViewActions.click());
         onView(isRoot()).perform(orientationLandscape());
     }
 
     @Test
     public void favouritesFragment_ShouldNotCrash_WhenScreenRotated() {
-        onView(withId(R.id.nav_item_starred)).perform(ViewActions.click());
+        onView(allOf(withId(R.id.nav_item_starred), FirstViewMatcher.firstView())).perform(ViewActions.click());
         onView(isRoot()).perform(orientationLandscape());
     }
 
     @Test
     public void settingsFragment_ShouldNotCrash_WhenScreenRotated() {
-        onView(withId(R.id.nav_item_starred)).perform(ViewActions.click());
+        onView(allOf(withId(R.id.nav_item_starred), FirstViewMatcher.firstView())).perform(ViewActions.click());
         onView(isRoot()).perform(orientationLandscape());
     }
 

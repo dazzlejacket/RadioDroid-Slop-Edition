@@ -368,7 +368,47 @@ command was run.
 
 ---
 
-## 8. The state of the user on the phone
+## 8. The songs of a recording
+
+The capture of a scheduled recording reads the metadata of the station and
+the service used to throw it away. The user had a recording of two hours and
+no way of finding the song that played at a place of it.
+
+The service keeps the songs now, with the moment at which each of them
+begins, and writes the list into a file of its own next to the recording
+when the recording ends.
+
+| where | what |
+|---|---|
+| `recording/RecordingTimeline.java` | the list of the songs and the writing of it, without Android, so that it is checked in a unit test |
+| `recording/RecordingStorage.java` | `writeASideCarFile()` — the file goes through the media of the system like every other file of the app |
+| `recording/schedule/ScheduledRecordingService.java` | the collection of the songs while the recording runs, and the writing of the list when it ends |
+| `recording/RecordingsManager.java` | the list of the recordings shows the files of sound only — the list of the songs is not a recording |
+
+The station says the name of the song again and again, in every block of
+the metadata. Only the change of the name is a new song, and the timeline
+keeps one row per song. The first song begins at the beginning of the
+recording, even when the station says its name a little later.
+
+The file is a **cue sheet**, the format that a player that knows the songs
+of a file understands:
+
+```
+REM GENRE RadioDroid
+FILE "Show (2026-11-04_02-07-00).mp3" WAVE
+  TRACK 01 AUDIO
+    TITLE "Money"
+    PERFORMER "Pink Floyd"
+    INDEX 01 00:00:00
+```
+
+**What is not done:** the screen of the app does not show the list, the
+timeline is not aligned against the beginning of the stream, and the songs
+are not written into the tags of the file.
+
+---
+
+## 9. The state of the user on the phone
 
 ```
 the rows of the user:  stations 2309, station_folders 52, track_history 118
@@ -380,6 +420,60 @@ the backup in the cache of the app: 305989 bytes,
 
 ---
 
-## 9. The commands and the results
+## 10. The tests of the screen on the phone were broken before this phase
+
+The tests of the screen of the phone (`UIFavouritesFragmentTest`,
+`UIHistoryFragmentTest`, `UILangTest`, `UIRotationTest`) clicked the entry
+of the navigation with `onView(withId(R.id.nav_item_starred))`. The
+modernisation of the interface gave the app a **bar at the bottom** that
+carries the same entries as the drawer of the navigation, so the name of an
+entry is in the screen twice and the click is not a click any more:
+
+```
+androidx.test.espresso.AmbiguousViewMatcherException:
+'view.getId() is <2131362382/net.programmierecke.radiodroid2:id/nav_item_starred>'
+matches 2 views in the hierarchy:
+- [1] BottomNavigationItemView{id=2131362382, res-name=nav_item_starred, ...}
+- [2] NavigationMenuItemView{id=2131362382, res-name=nav_item_starred, ...}
+```
+
+The defect is **not** from this phase: the bar at the bottom came with the
+modernisation of the interface, and the commits of this phase do not touch
+the navigation at all:
+
+```
+git diff --name-only 151d2f95 HEAD | grep -E 'layout|navigation|nav_'
+  (nothing)
+```
+
+The clicks now name the **first** view that carries the name, with the
+matcher that the same tests already use for the list of the stations
+(`FirstViewMatcher.firstView()`). The four files are changed, and the
+imports that the change needs are added.
+
+**Two more things that the tests of the screen need, and that are not
+defects of the app:**
+
+1. **The screen of the phone has to be on.** The phone was dozing when the
+   suite ran the first time, and every test of the screen failed with
+   `NoActivityResumedException: No activities in stage RESUMED`. The phone
+   was woken and the lock taken off, and the tests run.
+2. **The tests of the screen need the stations of the user.** They write 20
+   stations of the test into the favourites and into the history of the app
+   — and `TestUtils.populateFavourites()` begins with
+   `favouriteManager.clear()` and `populateHistory()` with
+   `historyManager.clear()`. **A run of these tests against the database of
+   the user wipes the favourites and the history of the user.** That is the
+   same class of accident as the one of the 3rd of November, and it is in
+   the tests of the app.
+
+The second point is why the suite was run in two steps: first in the
+database of the checks, where nothing of the user can be touched, and then
+against the database of the user with a **verified copy of it taken before
+the run** (§11).
+
+---
+
+## 11. The commands and the results
 
 _(filled in at the end of the phase)_

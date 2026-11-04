@@ -94,7 +94,45 @@ become a row of the history.
 
 ---
 
-## 5. Two rules of the recording
+## 5. The songs of a recording
+
+While the recording runs, the app reads the name of the song that the
+station sends and writes it down with the moment at which it begins. When
+the recording ends, the list is written into a file of its own next to the
+recording, in the folder **Recordings**:
+
+```
+Show (2026-11-04_02-07-00).mp3
+Show (2026-11-04_02-07-00).mp3.cue
+```
+
+The file is a **cue sheet** — the way that a player that knows the songs of
+a file is told about them. It looks like this:
+
+```
+REM GENRE RadioDroid
+FILE "Show (2026-11-04_02-07-00).mp3" WAVE
+  TRACK 01 AUDIO
+    TITLE "Money"
+    PERFORMER "Pink Floyd"
+    INDEX 01 00:00:00
+  TRACK 02 AUDIO
+    TITLE "Us and Them"
+    PERFORMER "Pink Floyd"
+    INDEX 01 00:03:00
+```
+
+A player that knows a cue sheet shows the songs of the recording and lets
+you go to any of them. A player that does not know one plays the recording
+as it is.
+
+A recording of a station that sends no name has no cue sheet: there would
+be nothing to write. The list of the songs is **not** a recording, and the
+app does not show it in the list of the recordings.
+
+---
+
+## 6. Two rules of the recording
 
 **One recording at a time.** When a schedule fires while another recording
 runs, the second one waits and tries again in five minutes. The app does

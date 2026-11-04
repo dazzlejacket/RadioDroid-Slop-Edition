@@ -81,7 +81,7 @@ public class UIFavouritesFragmentTest {
 
     @Test
     public void stationsRecyclerFavourites_ShouldRecycleItems() {
-        onView(ViewMatchers.withId(R.id.nav_item_starred)).perform(ViewActions.click());
+        onView(allOf(withId(R.id.nav_item_starred), FirstViewMatcher.firstView())).perform(ViewActions.click());
 
         onView(allOf((withId(R.id.recyclerViewStations)), FirstViewMatcher.firstView())).check(matches(recyclerRecycles()));
     }
@@ -90,7 +90,7 @@ public class UIFavouritesFragmentTest {
             "https://stackoverflow.com/questions/27992427/recyclerview-adapter-notifyitemmoved0-1-scrolls-screen")
     @Test
     public void stationInFavourites_ShouldBeReordered_WithDragAndDrop() {
-        onView(ViewMatchers.withId(R.id.nav_item_starred)).perform(ViewActions.click());
+        onView(allOf(withId(R.id.nav_item_starred), FirstViewMatcher.firstView())).perform(ViewActions.click());
         // 0 1 2 3 4
 
         onView(withId(R.id.recyclerViewStations)).perform(recyclerDragAndDrop(4, 0));
@@ -122,7 +122,7 @@ public class UIFavouritesFragmentTest {
             "https://stackoverflow.com/questions/27992427/recyclerview-adapter-notifyitemmoved0-1-scrolls-screen")
     @Test
     public void stationInFavourites_ShouldBeReordered_WithSimpleDragAndDrop() {
-        onView(ViewMatchers.withId(R.id.nav_item_starred)).perform(ViewActions.click());
+        onView(allOf(withId(R.id.nav_item_starred), FirstViewMatcher.firstView())).perform(ViewActions.click());
         // 0 1
 
         onView(withId(R.id.recyclerViewStations)).perform(scrollToRecyclerItem(0));
@@ -139,7 +139,7 @@ public class UIFavouritesFragmentTest {
     @Ignore("Too many false positives")
     @Test
     public void stationInFavourites_ShouldBeDeleted_WithSwipeRight() {
-        onView(withId(R.id.nav_item_starred)).perform(ViewActions.click());
+        onView(allOf(withId(R.id.nav_item_starred), FirstViewMatcher.firstView())).perform(ViewActions.click());
 
         onView(allOf((withId(R.id.recyclerViewStations)), FirstViewMatcher.firstView())).perform(scrollToRecyclerItem(0));
         onView(withRecyclerView(R.id.recyclerViewStations).atPosition(0)).perform(ViewActions.swipeRight());

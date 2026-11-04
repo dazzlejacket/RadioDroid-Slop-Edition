@@ -81,7 +81,7 @@ public class UIHistoryFragmentTest {
 
     @Test
     public void stationsRecyclerHistory_ShouldRecycleItems() {
-        onView(ViewMatchers.withId(R.id.nav_item_starred)).perform(ViewActions.click());
+        onView(allOf(withId(R.id.nav_item_starred), FirstViewMatcher.firstView())).perform(ViewActions.click());
 
         onView(allOf((withId(R.id.recyclerViewStations)), FirstViewMatcher.firstView())).check(matches(recyclerRecycles()));
     }
@@ -89,7 +89,7 @@ public class UIHistoryFragmentTest {
     @Ignore
     @Test
     public void stationsInHistory_ShouldNotBeReordered_WithDragAndDrop() {
-        onView(ViewMatchers.withId(R.id.nav_item_history)).perform(ViewActions.click());
+        onView(allOf(withId(R.id.nav_item_history), FirstViewMatcher.firstView())).perform(ViewActions.click());
 
         onView(allOf((withId(R.id.recyclerViewStations)), FirstViewMatcher.firstView())).perform(scrollToRecyclerItem(0));
         onView(withId(R.id.recyclerViewStations)).perform(recyclerDragAndDrop(1, 0));
@@ -105,7 +105,7 @@ public class UIHistoryFragmentTest {
     @Ignore("Too many false positives")
     @Test
     public void stationInHistory_ShouldBeDeleted_WithSwipeRight() {
-        onView(withId(R.id.nav_item_history)).perform(ViewActions.click());
+        onView(allOf(withId(R.id.nav_item_history), FirstViewMatcher.firstView())).perform(ViewActions.click());
 
         onView(allOf((withId(R.id.recyclerViewStations)), FirstViewMatcher.firstView())).perform(scrollToRecyclerItem(0));
         onView(withRecyclerView(R.id.recyclerViewStations).atPosition(0)).perform(ViewActions.swipeRight());

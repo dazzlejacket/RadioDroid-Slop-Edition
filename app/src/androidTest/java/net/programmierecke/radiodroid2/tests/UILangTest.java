@@ -20,6 +20,7 @@ import com.yariksoffice.lingver.Lingver;
 import net.programmierecke.radiodroid2.ActivityMain;
 import net.programmierecke.radiodroid2.BuildConfig;
 import net.programmierecke.radiodroid2.R;
+import net.programmierecke.radiodroid2.tests.utils.FirstViewMatcher;
 import net.programmierecke.radiodroid2.tests.utils.TestUtils;
 import net.programmierecke.radiodroid2.tests.utils.ViewPagerIdlingResource;
 
@@ -33,6 +34,7 @@ import org.junit.runners.Parameterized;
 
 import java.util.Locale;
 import java.util.concurrent.CopyOnWriteArrayList;
+import static org.hamcrest.Matchers.allOf;
 
 @LargeTest
 @RunWith(Parameterized.class)
@@ -113,19 +115,19 @@ public class UILangTest {
         }
 
         {
-            onView(withId(R.id.nav_item_starred)).perform(ViewActions.click());
+            onView(allOf(withId(R.id.nav_item_starred), FirstViewMatcher.firstView())).perform(ViewActions.click());
         }
 
         {
-            onView(withId(R.id.nav_item_history)).perform(ViewActions.click());
+            onView(allOf(withId(R.id.nav_item_history), FirstViewMatcher.firstView())).perform(ViewActions.click());
         }
 
         {
-            onView(withId(R.id.nav_item_alarm)).perform(ViewActions.click());
+            onView(allOf(withId(R.id.nav_item_alarm), FirstViewMatcher.firstView())).perform(ViewActions.click());
         }
 
         {
-            onView(withId(R.id.nav_item_settings)).perform(ViewActions.click());
+            onView(allOf(withId(R.id.nav_item_settings), FirstViewMatcher.firstView())).perform(ViewActions.click());
         }
 
         {
