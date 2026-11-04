@@ -90,6 +90,19 @@ remote and do not rewrite published history.
     lives in `players/exoplayer/InPlaceRetryPolicy`, the end of a live stream
     is recognised by `players/exoplayer/LiveStreamState`, and both are plain
     Java, so they can be checked in a unit test.
+16. **A check of the workspace never writes into the data of the user.** The
+    marker file `files/the_database_of_the_checks` in the sandbox of the app
+    says that the checks of the workspace run. While it is there, the app
+    works in the **database of the checks**
+    (`radio_droid_database_check`) **and in a file of the lists of the
+    checks** (`radiodroid_stations_of_the_checks` in the preferences), so
+    that neither the rows nor the favourites, the history and the copy of the
+    radio browser of the user are touched. The decision is in
+    `database/DatabaseSelection`, and the marker is read in that one place
+    only. The marker is **not scratch**: `ActivityMain` empties the files of
+    the app at the start, and the marker has to survive that. A run of the
+    checks without the marker empties the favourites of the user - the tests
+    of the screen clear them on purpose.
 
 ## Toolchain
 
