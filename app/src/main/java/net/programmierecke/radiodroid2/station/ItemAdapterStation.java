@@ -246,8 +246,14 @@ public class ItemAdapterStation
 
     public void updateList(FragmentStarred refreshableList, List<DataRadioStation> stationsList) {
         this.refreshable = refreshableList;
-        this.stationsList = stationsList;
-        this.filteredStationsList = stationsList;
+        // The adapter keeps a copy of the list. The list of the manager is
+        // changed in place when a station is added or removed, and a list
+        // that is changed behind the back of the recycler is a crash of the
+        // app: "Inconsistency detected. Invalid view holder adapter
+        // position". The copy is made here, in the one place where the list
+        // of the screen is put in place.
+        this.stationsList = StationListLookup.copyForTheScreen(stationsList);
+        this.filteredStationsList = StationListLookup.copyForTheScreen(stationsList);
 
         notifyStationsChanged();
     }
@@ -673,12 +679,17 @@ public class ItemAdapterStation
     }
 
     private void notifyChangedByStationUuid(String uuid) {
-        // TODO: Iterate through view holders instead of whole collection
-        for (int i = 0; i < filteredStationsList.size(); i++) {
-            if (filteredStationsList.get(i).StationUuid.equals(uuid)) {
-                notifyItemChanged(i);
-                break;
-            }
+        // The list is read into a variable of its own. The field is replaced
+        // when the list of the screen is built again, and a field that is
+        // read twice can be a list of one length in the check and of
+        // another length in the access - which is a crash of the app.
+        final List<DataRadioStation> stations = filteredStationsList;
+        final int position = StationListLookup.indexOfStationUuid(stations, uuid);
+        if (position < 0) {
+            return;
+        }
+        if (position < getItemCount()) {
+            notifyItemChanged(position);
         }
     }
 }
