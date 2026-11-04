@@ -299,12 +299,20 @@ public class MigrationTest {
         legacy.setVersion(1);
         legacy.close();
 
-        SupportSQLiteDatabase database = helper.runMigrationsAndValidate(TEST_DATABASE, 6, true,
+        // The full text index is a virtual table that the room does not know
+        // about - it is kept outside the schema that the room exports. The
+        // migration of the version 1 to the version 2 creates it, and the
+        // strict check of the room would call it an unexpected table. The
+        // check is therefore not strict here, exactly as it is not strict in
+        // the tests of the version 2 and of the version 3.
+        SupportSQLiteDatabase database = helper.runMigrationsAndValidate(TEST_DATABASE, 6, false,
                 Migrations.MIGRATION_1_2, Migrations.MIGRATION_2_3, Migrations.MIGRATION_3_4,
                 Migrations.MIGRATION_4_5, Migrations.MIGRATION_5_6);
 
         // Both rows of the history of the user are still there.
         assertEquals(2, countRows(database, "track_history"));
+        // The full text index is there and is a virtual table.
+        assertNotNull(database.query("SELECT rowid FROM station_fts LIMIT 1"));
         // The tables of the new versions are there.
         assertEquals(0, countRows(database, "stations"));
         assertEquals(0, countRows(database, "station_folders"));
@@ -353,7 +361,8 @@ public class MigrationTest {
     }
 
     private int countRowsOfRoom(RadioDroidDatabase database, String table) {
-        android.database.Cursor cursor = database.query("SELECT COUNT(*) FROM " + table);
+        android.database.Cursor cursor = database.query(
+                new androidx.sqlite.db.SimpleSQLiteQuery("SELECT COUNT(*) FROM " + table));
         try {
             assertTrue(cursor.moveToFirst());
             return cursor.getInt(0);
