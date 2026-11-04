@@ -3415,6 +3415,20 @@ ms" after the headers of its frames, and those 251 seconds are 164 seconds of
 the wall clock. The fix is in the server (the counter of the whole stream),
 and the numbers of this section were measured against the fixed copy.
 
+**The server of the workspace on 8099 was restarted with the fix on the 3rd of
+November at 20:35:02.** The old process — pid 45660 of 11:58:23 — ran the code
+of before the fix. The new one sends **15,677 bytes in a second = 125,415
+bit/s** against the **128 kbit/s** that the stream announces: **0.98** of it,
+where the old process sent 24,363 bytes in a second. The measurement is the
+same one as above:
+
+    python validation\phase4-recording\seam-check-2026-11-03\measure-stream-rate.py 12 8099
+
+The evidence is in
+`validation/phase4-recording/seam-check-2026-11-03/server-restart-2026-11-03.txt`.
+The restart touched nothing else: the tunnel is at **8099 → 8099**, the app was
+not running, and the file of the preferences of the user holds its ten keys.
+
 **THE SEAM.** The setting `settings_prerecord_seconds` says how many seconds
 of the stream are written into the file **before** the recording starts. The
 player keeps the last twenty seconds of the stream in the ring buffer of the
