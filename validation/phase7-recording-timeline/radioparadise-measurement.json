@@ -1,0 +1,37 @@
+{
+  "station": "Radio Paradise",
+  "stream": "http://stream.radioparadise.com/mp3-128",
+  "measured_at": "2026-11-05T18:42:07",
+  "seconds_read": 120.0,
+  "audio_bytes": 2064000,
+  "bitrate_kbps": 137.6,
+  "metadata_interval_bytes": 16000,
+  "uncertainty_of_a_song_ms": 465.1,
+  "blocks_with_a_title": 3,
+  "songs": [
+    {
+      "title": "The Smashing Pumpkins - Mayonaise",
+      "bytes": 16000,
+      "at_seconds": 0.163,
+      "place_bytes": 8000,
+      "place_seconds": 0.465
+    },
+    {
+      "title": "Commercial-free - Listener-supported",
+      "bytes": 352000,
+      "at_seconds": 12.337,
+      "place_bytes": 344000,
+      "place_seconds": 20.0,
+      "length_seconds": 19.535
+    },
+    {
+      "title": "ELIH - The Long Run (w/ Â BLOOM)",
+      "bytes": 432000,
+      "at_seconds": 17.031,
+      "place_bytes": 424000,
+      "place_seconds": 24.651,
+      "length_seconds": 4.651
+    }
+  ],
+  "response_head": "HTTP/1.1 200 OK\r\nServer: openresty/1.17.8.2\r\nDate: Thu, 05 Nov 2026 23:40:07 GMT\r\nContent-Type: audio/mpeg\r\nConnection: close\r\nPragma: no-cache\r\nExpires: Thu, 05 Nov 2026 23:40:06 GMT\r\nCache-Control: no-cache\r\nVary: Origin\r\nicy-br: 128\r\nice-audio-info: channels=2;samplerate=44100;bitrate=128\r\nicy-description: DJ-mixed blend of modern and classic rock, electronica, world music, and more. Always 100% commercial-free\r\nicy-genre: Eclectic\r\nicy-name: Radio Paradise (128k mp3)\r\nicy-pub: 1\r\nicy-url: https://radioparadise.com\r\nicy-metaint: 16000"
+}

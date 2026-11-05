@@ -1,0 +1,13 @@
+{
+  "station": "Ibero 90.9",
+  "stream": "http://noasrv.caster.fm:10182/live",
+  "measured_at": "2026-11-05T18:40:01",
+  "seconds_read": 90.0,
+  "audio_bytes": 1488000,
+  "bitrate_kbps": 132.3,
+  "metadata_interval_bytes": 16000,
+  "uncertainty_of_a_song_ms": 483.7,
+  "blocks_with_a_title": 0,
+  "songs": [],
+  "response_head": "HTTP/1.0 200 OK\r\nContent-Type: audio/mpeg\r\nDate: Thu, 05 Nov 2026 23:38:31 GMT\r\nicy-br:128\r\nice-audio-info: ice-bitrate=128;ice-channels=2;ice-samplerate=44100\r\nicy-name:no name\r\nicy-pub:0\r\nServer: Icecast 2.4.0-kh9\r\nCache-Control: no-cache, no-store\r\nAccess-Control-Allow-Origin: *\r\nAccess-Control-Allow-Headers: Origin, Accept, X-Requested-With, Content-Type\r\nAccess-Control-Allow-Methods: GET, OPTIONS, HEAD\r\nConnection: Close\r\nExpires: Mon, 26 Jul 1997 05:00:00 GMT\r\nicy-metaint:16000"
+}

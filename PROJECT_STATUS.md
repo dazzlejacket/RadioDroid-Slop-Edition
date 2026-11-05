@@ -5,8 +5,8 @@
 **Upstream remote:** `segler-alex/RadioDroid` @ `4325633a` (`upstream`)
 **Lineage:** merge-base `4325633a` — 198 commits ahead of upstream, 0 behind.
 **Licence:** GPL-3.0 (preserved, with upstream attribution).
-**Status date:** 2026-11-01
-**Branch of this phase:** `feature/metadata-pipeline-audit`
+**Status date:** 2026-11-05
+**Branch of this phase:** `feature/phase6-scheduled-recording`
 **Commits of the last phases:** `9474485` (phase 9) · `faface0` (phase 10) · `a8be189` (phase 11) · `2b5741f` (phase 12) · `891cfa47` (phase 13) · `ef990555` … `1d51077a` (phase 14) · `e19b2e5c` … `c9aa1eaa` (phase 15) · `e08e4239` (phase 20) · `5efe5c47` (phase 21) · `54fdae56` (phase 22) — nothing was pushed
 
 This file mirrors the phase tracker of `validation/radiodroid-audit/ROADMAP.md`
@@ -3013,3 +3013,120 @@ the failures and the reason of each of them is in
    measured again, the lint of the build crashes in the tool itself, and the
    recording has no wake lock. These five are the ones of §27.5, and they are
    still open.
+
+---
+
+## 29. The turning of the screen, the checks that touch nothing, and the songs of a recording (2026-11-05)
+
+The evidence of the phase is in `validation/phase7-recording-timeline/`:
+[`PHASE7_FINAL_RESULTS.md`](validation/phase7-recording-timeline/PHASE7_FINAL_RESULTS.md)
+holds the story of the phase, and the workspace holds the commands and the
+results in `validation/phase7-recording-timeline/RESULTS.md`.
+
+The commits of the phase are `6d15f471`, `d418b7f6` and `b80510db`.
+
+### 29.1 The two crashes of the turning of the screen are gone
+
+The first crash was the **wrong thread**: the list of the history was changed
+by the thread of the checks of the workspace, and the observers of the list
+went straight into the recycler of the screen. The rule that decides on which
+thread the observers of a list are called now lives in one place,
+`utils/UiDelivery.java`, and both the managers of the stations and the
+manager of the recordings use it.
+
+The second crash was the **row that was not in the list any more**: the list
+of the screen had become shorter while a row was open, and the recycler was
+told about a place behind the end of the list.
+`StationListLookup.mayBeNotified()` says now which rows may be told about a
+change.
+
+The list of a manager belonged to nobody: the screens read the list of the
+manager itself while the manager changed it. `station/StationListOwner.java`
+holds the list with a lock around it and hands out copies. The screens of
+the history and of the favourites take their observer out **before** they let
+go of their view and take it in **after** the view is there.
+
+### 29.2 The checks of the workspace cannot touch the data of the user
+
+The marker that says "the checks run" was put in place by the scripts of the
+workspace, and the orchestrator of the tests clears the data of the app after
+every test: the marker was gone with it, and the app went back to the
+database of the user in the middle of the run. **The runner of the tests puts
+the marker there itself now**, before the app starts, and it stops the run
+when the marker cannot be put in place.
+
+The settings of the app are the choices of the user, and the app writes into
+them while it starts. They live in a file of their own while the checks run
+(`utils/AppPreferences.java`), and the screen of the settings tells the
+library of AndroidX which file is to be used.
+
+The checks that wanted the data of the user now put the data there
+themselves (`tests/utils/CheckFixtures.java`): four stations, three of them
+favourites, two of them imported, two folders, the genres and the history.
+The check of the language of the app makes the instance of Lingver once and
+changes the language afterwards, and a language that the system of the phone
+cannot show is **skipped** instead of passing without having done anything.
+The check of the real stations of the internet carries the mark `LiveNetwork`
+and is left out of the hermetic run.
+
+### 29.3 The songs of a recording are shown in the app
+
+The app wrote the list of the songs of a recording as a cue sheet next to
+the recording, and there was no screen that showed it. The screen of the songs
+is in the app now (`ui/ActivityRecordingTimeline.java`), with its own strings
+file and its own layouts, and a tap on a song goes to the place where the
+song begins.
+
+The moments were the moments of the clock of the phone. The clock counts the
+seconds that a stream that broke is missing from the file, and the file does
+not have them. The place of a song in the file is kept while the recording
+runs, and the time of a song is taken from the frames of the file
+(`recording/AudioFrameTiming.java`).
+
+The file of the recording carries a tag that names it
+(`recording/Id3v2Tag.java`), and the name and the length of the recording go
+into the collection of the media of the system. **The audio itself is not
+touched: every byte of the broadcast of the station stays in the file.**
+
+The recording had no lock on the processor of the phone. The service takes a
+lock of `PARTIAL_WAKE_LOCK` while the recording runs and lets it go of it
+when the recording ends.
+
+### 29.4 Ibero 90.9 was measured again
+
+`http://noasrv.caster.fm:10182/live`, Icecast 2.4.0-kh9, 128 kbit/s, 44100 Hz,
+`icy-metaint: 16000` (one second of audio between two blocks of the
+metadata), the uncertainty of a song **483.7 ms** — and **no name of a song
+at all**: the first block carries `StreamTitle=''` and every other block is
+empty. A recording of Ibero 90.9 therefore has no list of the songs, and the
+app must not invent any.
+
+Radio Paradise (`http://stream.radioparadise.com/mp3-128`) was measured as
+well: 3 songs in 120 s with their places to the half of a block.
+
+### 29.5 The state of the tests
+
+| | before | after |
+|---|---|---|
+| the tests of the unit | 1466 | **1525** (59 more), 0 failed, 3 skipped |
+| the lint of the build | 0 errors, the tool crashes at the end | **0 errors**, BUILD SUCCESSFUL |
+| the checks of the phone | 66 tests, 34 green, **32 failed** | not run in this phase — see §29.6 |
+
+### 29.6 What is left
+
+1. **The instrumented suite was not run against the phone.** The phone is
+   shared state and a turn of the phone has to be announced before it
+   begins. No turn was announced in this session, so the 32 checks that
+   failed are fixed in the code but **not proven on a device**.
+2. **There are no screenshots of the screen of the songs.** The screen was
+   not opened on a phone.
+3. **The screen of the schedules shows no list of the firings.** It was not
+   touched in this phase.
+4. **A recording of an hour with the screen off was not measured.** The lock
+   of the processor is in the code and is let go of when the recording ends.
+5. **The name of the song is in the cue sheet and in the screen of the app,
+   and not in the tag of the file.** The tag is written in front of the audio
+   before the recording begins, and a file in the collection of the media of
+   the system cannot be changed afterwards: writing the names of the songs
+   into the file would mean writing the whole file a second time, and that
+   would put the recording at risk.
