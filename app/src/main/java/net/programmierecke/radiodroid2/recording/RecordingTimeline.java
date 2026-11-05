@@ -33,6 +33,11 @@ public final class RecordingTimeline {
     private static final long THE_SAME_SONG = 2000L;
 
     /**
+     * The place of a song in the file, when the place is not known.
+     */
+    public static final long NO_BYTE_OFFSET = -1L;
+
+    /**
      * One song of a recording.
      */
     public static final class Entry {
@@ -40,14 +45,24 @@ public final class RecordingTimeline {
         /** The moment at which the song begins, from the start of the recording. */
         public final long offsetMillis;
 
+        /**
+         * The place in the file of the recording at which the song begins.
+         *
+         * <p>The place is the truth: the time of the clock counts the seconds
+         * that a stream that broke is missing from the file, and the place
+         * does not. A place of -1 means that the place is not known.</p>
+         */
+        public final long byteOffset;
+
         /** The artist of the song, or an empty string. */
         public final String artist;
 
         /** The title of the song. */
         public final String title;
 
-        Entry(long offsetMillis, @NonNull String artist, @NonNull String title) {
+        Entry(long offsetMillis, long byteOffset, @NonNull String artist, @NonNull String title) {
             this.offsetMillis = offsetMillis;
+            this.byteOffset = byteOffset;
             this.artist = artist;
             this.title = title;
         }
@@ -92,6 +107,27 @@ public final class RecordingTimeline {
      * @return true when the song was added.
      */
     public boolean add(long offsetMillis, @Nullable String artist, @Nullable String title) {
+        return add(offsetMillis, NO_BYTE_OFFSET, artist, title);
+    }
+
+    /**
+     * Adds a song to the timeline, with the place in the file at which it
+     * begins.
+     *
+     * <p>The place is the place in the file of the recording, counted from
+     * the beginning of the file. The time of the clock is kept as well, for
+     * the case that the frames of the file are not known.</p>
+     *
+     * @param offsetMillis the moment at which the song begins, from the
+     *                     start of the recording.
+     * @param byteOffset   the place in the file at which the song begins, or
+     *                     {@link #NO_BYTE_OFFSET} when it is not known.
+     * @param artist       the artist of the song, or {@code null}.
+     * @param title        the title of the song, or {@code null}.
+     * @return true when the song was added.
+     */
+    public boolean add(long offsetMillis, long byteOffset,
+                       @Nullable String artist, @Nullable String title) {
         final String cleanTitle = (title == null) ? "" : title.trim();
         if (cleanTitle.isEmpty()) {
             return false;
@@ -111,8 +147,48 @@ public final class RecordingTimeline {
             }
         }
 
-        entries.add(new Entry(offset, cleanArtist, cleanTitle));
+        entries.add(new Entry(offset, byteOffset, cleanArtist, cleanTitle));
         return true;
+    }
+
+    /**
+     * The timeline with the times of the audio.
+     *
+     * <p>The songs of a recording are found in the metadata of the stream,
+     * and the metadata sits in the stream at a known place. The time of the
+     * clock is not the time of the audio: a stream that broke and was opened
+     * again loses seconds that the clock counts and the file does not have.
+     * The time of every song is therefore taken from the frames of the file,
+     * so that the time of a song is the moment at which the song is really
+     * heard in the recording.</p>
+     *
+     * <p>When the frames of the file are not known, the time of the clock is
+     * kept. A time that is not known is better than a time that is wrong.</p>
+     *
+     * @param timing       the time of the places of the file.
+     * @param bytesBeforeTheAudio the number of the bytes that stand in front
+     *                     of the audio in the file: the bytes of the tag that
+     *                     names the recording and the bytes that were left
+     *                     out at the beginning.
+     * @return the timeline with the times of the audio.
+     */
+    @NonNull
+    public RecordingTimeline withTheTimesOfTheAudio(@NonNull AudioFrameTiming timing,
+                                                     long bytesBeforeTheAudio) {
+        if (!timing.knowsTheTime()) {
+            return this;
+        }
+        final RecordingTimeline aligned = new RecordingTimeline();
+        for (Entry entry : entries) {
+            if (entry.byteOffset < 0L) {
+                aligned.add(entry.offsetMillis, entry.artist, entry.title);
+                continue;
+            }
+            final long placeInTheFile = entry.byteOffset + bytesBeforeTheAudio;
+            final long millis = timing.millisAt(Math.max(0L, placeInTheFile));
+            aligned.add(millis, entry.byteOffset, entry.artist, entry.title);
+        }
+        return aligned;
     }
 
     /**

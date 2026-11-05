@@ -1,5 +1,7 @@
 package net.programmierecke.radiodroid2.recording;
 
+
+import net.programmierecke.radiodroid2.ui.ActivityRecordingTimeline;
 import android.app.ProgressDialog;
 import android.content.ClipData;
 import android.content.Context;
@@ -167,7 +169,10 @@ public class RecordingsAdapter extends RecyclerView.Adapter<RecordingsAdapter.Re
                 final int id = item.getItemId();
 
                 if (id == R.id.action_recording_play) {
-                    openRecording(recording);
+                    final Uri uri = uriOf(recording);
+                    if (uri != null) {
+                        openTheRecordingInAnotherApp(recording, uri);
+                    }
                     return true;
                 }
                 if (id == R.id.action_recording_rename) {
@@ -708,6 +713,22 @@ public class RecordingsAdapter extends RecyclerView.Adapter<RecordingsAdapter.Re
             return;
         }
 
+        // The screen of the app shows the songs of the recording and plays
+        // it, so that the user can go to a song without leaving the app.
+        try {
+            context.startActivity(ActivityRecordingTimeline.theIntent(context, uri,
+                    theData.Name, theData.MimeType));
+        } catch (Exception failure) {
+            AppLog.w(TAG, "The screen of the songs could not be opened: "
+                    + failure.getMessage());
+            openTheRecordingInAnotherApp(theData, uri);
+        }
+    }
+
+    /**
+     * Opens the recording in another app of the device.
+     */
+    private void openTheRecordingInAnotherApp(@NonNull DataRecording theData, @NonNull Uri uri) {
         if (BuildConfig.DEBUG) {
             AppLog.d(TAG, "play: " + uri);
         }

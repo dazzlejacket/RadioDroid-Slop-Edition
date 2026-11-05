@@ -17,6 +17,11 @@ public class RunningRecordingInfo {
     private RecordingStorage.Target target;
     private AudioContainer container;
     private String failure;
+    private final AudioFrameTiming timing = new AudioFrameTiming();
+    private long droppedBytes;
+    private long bytesBeforeTheAudio;
+    private String stationName = "";
+    private String programName = "";
 
     public Recordable getRecordable() {
         return recordable;
@@ -130,5 +135,74 @@ public class RunningRecordingInfo {
 
     protected void setFailure(@Nullable String failure) {
         this.failure = failure;
+    }
+
+    /**
+     * The time of the places of the file of the recording.
+     *
+     * <p>The time of a recording is the time of the frames of the file, and
+     * not the time of the clock. The frames are read while the recording
+     * runs, and this class holds the time of every one of them.</p>
+     */
+    public AudioFrameTiming getTiming() {
+        return timing;
+    }
+
+    /**
+     * The number of the bytes of the stream that were left out at the
+     * beginning of the file.
+     *
+     * <p>A recording can begin in the middle of a frame, and the file begins
+     * at the beginning of a frame, so that a player reads it without a noise
+     * at the start. The bytes in front of the first frame are left out, and
+     * the places of the songs of the stream have to be moved by that many
+     * bytes to become the places of the songs of the file.</p>
+     */
+    public long getDroppedBytes() {
+        return droppedBytes;
+    }
+
+    protected void setDroppedBytes(long droppedBytes) {
+        this.droppedBytes = droppedBytes;
+    }
+
+    /**
+     * The number of the bytes that stand in front of the audio in the file.
+     *
+     * <p>The file can begin with a tag that names the recording, and the
+     * recording can begin in the middle of a frame, so that a player reads it
+     * without a noise at the start. The bytes in front of the audio are the
+     * bytes of the tag and the bytes that were left out, and the places of
+     * the songs of the stream have to be moved by them to become the places
+     * of the songs of the file.</p>
+     */
+    public long getBytesBeforeTheAudio() {
+        return bytesBeforeTheAudio;
+    }
+
+    protected void setBytesBeforeTheAudio(long bytesBeforeTheAudio) {
+        this.bytesBeforeTheAudio = bytesBeforeTheAudio;
+    }
+
+    /**
+     * The name of the station that is recorded.
+     */
+    public String getStationName() {
+        return stationName;
+    }
+
+    protected void setStationName(String stationName) {
+        this.stationName = (stationName == null) ? "" : stationName;
+    }
+
+    /**
+     * The name of the programme that the user gave to the recording.
+     */
+    public String getProgramName() {
+        return programName;
+    }
+
+    protected void setProgramName(String programName) {
+        this.programName = (programName == null) ? "" : programName;
     }
 }

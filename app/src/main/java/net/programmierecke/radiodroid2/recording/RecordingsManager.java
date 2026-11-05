@@ -87,6 +87,9 @@ public class RecordingsManager {
         private final RecordingState state = new RecordingState();
         private boolean targetIsMade;
 
+        /** The number of the bytes of the tag that names the recording. */
+        private int tagLength;
+
         RunningRecordableListener(@NonNull RunningRecordingInfo runningRecordingInfo,
                                    @NonNull Recordable recordable) {
             this.runningRecordingInfo = runningRecordingInfo;
@@ -159,6 +162,17 @@ public class RecordingsManager {
                     ? null : runningRecordingInfo.getTarget().stream);
 
             if (runningRecordingInfo.getTarget() != null) {
+                // The name and the length of the recording go into the
+                // collection of the media of the system, so that the apps of
+                // the music show the recording with its name and its length.
+                final String program = runningRecordingInfo.getProgramName();
+                final String title = program.isEmpty()
+                        ? runningRecordingInfo.getTitle() : program;
+                RecordingStorage.describeTheEntry(context, runningRecordingInfo.getTarget(),
+                        title,
+                        Id3v2Tag.theArtistOf(runningRecordingInfo.getStationName()),
+                        Id3v2Tag.THE_ALBUM,
+                        runningRecordingInfo.getTiming().getTotalMillis());
                 RecordingStorage.finalizeEntry(context, runningRecordingInfo.getTarget());
             }
 
@@ -183,6 +197,16 @@ public class RecordingsManager {
                     start = frame;
                 }
             }
+
+            // The bytes in front of the first frame are not in the file, and
+            // the places of the songs of the stream have to be moved by that
+            // many bytes to become the places of the songs of the file.
+            runningRecordingInfo.setDroppedBytes(start);
+
+            // The file can begin with a tag, and the audio can begin later
+            // than the stream. Together they are the bytes that stand in
+            // front of the audio.
+            runningRecordingInfo.setBytesBeforeTheAudio(tagLength - start);
 
             write(head.bytes(), start, head.length() - start);
         }
@@ -218,6 +242,41 @@ public class RecordingsManager {
             runningRecordingInfo.setFileName(fileName);
             runningRecordingInfo.setContainer(container);
             targetIsMade = true;
+
+            // The tag that names the recording is written in front of the
+            // audio. The audio itself is not touched, so that the recording
+            // stays the broadcast of the station and nothing else.
+            writeTheTagOfTheRecording();
+        }
+
+        /**
+         * Writes the tag that names the recording.
+         *
+         * <p>Only the audio of MPEG carries a tag that the app can write
+         * without changing the audio itself. The tag is written before the
+         * audio, because a file in the collection of the media of the system
+         * cannot be changed afterwards: the names of the songs of the
+         * recording are in the cue sheet next to the file, because a station
+         * says them while the recording runs.</p>
+         */
+        private void writeTheTagOfTheRecording() throws IOException {
+            final AudioContainer container = runningRecordingInfo.getContainer();
+            if (container != AudioContainer.MP3) {
+                return;
+            }
+            final String program = runningRecordingInfo.getProgramName();
+            final String title = program.isEmpty()
+                    ? runningRecordingInfo.getTitle() : program;
+            final Id3v2Tag tag = new Id3v2Tag(title,
+                    Id3v2Tag.theArtistOf(runningRecordingInfo.getStationName()),
+                    Id3v2Tag.THE_ALBUM,
+                    "Recorded by RadioDroid");
+            if (!tag.saysSomething()) {
+                return;
+            }
+            final byte[] bytes = tag.toBytes();
+            write(bytes, 0, bytes.length);
+            tagLength = bytes.length;
         }
 
         /**
@@ -242,6 +301,12 @@ public class RecordingsManager {
             }
             target.stream.write(buffer, offset, length);
             runningRecordingInfo.setBytesWritten(runningRecordingInfo.getBytesWritten() + length);
+            // The frames of the file are read while the file is written, so
+            // that the time of every place of the file is known when the
+            // recording ends. The bytes are the bytes of the file, so the
+            // time of a place of the file is the time of that place in the
+            // recording.
+            runningRecordingInfo.getTiming().add(buffer, offset, length);
         }
 
         /**
@@ -338,6 +403,8 @@ public class RecordingsManager {
 
             info.setTitle(recordTitle);
             info.setStartTimeMillis(currentTime.getTime());
+            info.setStationName(formattingArgs.get("station"));
+            info.setProgramName(formattingArgs.get("program"));
 
             recordable.startRecording(new RunningRecordableListener(info, recordable));
 

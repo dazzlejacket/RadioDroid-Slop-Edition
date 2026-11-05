@@ -80,8 +80,12 @@ public class SilentStreamCapture implements Recordable {
          * @param metadata the metadata of the stream, as the keys and values
          *                 that the station sent.
          * @param atMillis the moment of the system when the metadata arrived.
+         * @param bytesBefore the place in the stream at which the song began.
+         *                   The place is counted in the bytes of the audio,
+         *                   from the beginning of the stream.
          */
-        void onCaptureMetadata(@NonNull Map<String, String> metadata, long atMillis);
+        void onCaptureMetadata(@NonNull Map<String, String> metadata, long atMillis,
+                               long bytesBefore);
 
         /**
          * The stream broke and is opened again. The recording goes on and
@@ -132,6 +136,18 @@ public class SilentStreamCapture implements Recordable {
     private volatile State state = State.IDLE;
     private volatile long bytesCaptured;
     private volatile long gaps;
+
+    /**
+     * The number of the bytes of the audio between two blocks of the
+     * metadata.
+     *
+     * <p>The station says the name of the song that is playing in every block
+     * of the metadata, and the blocks sit in the stream every so many bytes.
+     * A song that begins between two blocks is therefore only noticed at the
+     * block that follows it, and the place of the song is known to within one
+     * block.</p>
+     */
+    private volatile int metadataIntervalBytes;
 
     private RecordableListener recordableListener;
     private StreamLiveInfo liveInfo;
@@ -322,6 +338,7 @@ public class SilentStreamCapture implements Recordable {
             }
 
             final int metaint = metaintOf(response);
+            metadataIntervalBytes = metaint;
             final IcyFrameStripper stripper = new IcyFrameStripper(metaint,
                     new IcyFrameStripper.MetadataSink() {
                         @Override
@@ -404,8 +421,41 @@ public class SilentStreamCapture implements Recordable {
                 : new StreamLiveInfo(metadata);
         final Listener target = listener;
         if (target != null) {
-            target.onCaptureMetadata(metadata, System.currentTimeMillis());
+            target.onCaptureMetadata(metadata, System.currentTimeMillis(),
+                    thePlaceOfTheSongInTheStream());
         }
+    }
+
+    /**
+     * The place in the stream at which the song that was just announced
+     * began.
+     *
+     * <p>The station says the name of the song in every block of the
+     * metadata, and the blocks sit in the stream every {@code icy-metaint}
+     * bytes. A song that begins between two blocks is only noticed at the
+     * block that follows it, and the place of the song is known to within
+     * one block. The middle of the block is the best guess: the error is at
+     * most half a block, and the block is short.</p>
+     *
+     * @return the place in the stream, counted in the bytes of the audio.
+     */
+    private long thePlaceOfTheSongInTheStream() {
+        final int interval = metadataIntervalBytes;
+        if (interval <= 0) {
+            return bytesCaptured;
+        }
+        return Math.max(0L, bytesCaptured - (interval / 2L));
+    }
+
+    /**
+     * The number of the bytes of the audio between two blocks of the
+     * metadata of the stream.
+     *
+     * @return the number of the bytes, or 0 when the station does not send
+     *         metadata.
+     */
+    public int getMetadataIntervalBytes() {
+        return metadataIntervalBytes;
     }
 
     /**

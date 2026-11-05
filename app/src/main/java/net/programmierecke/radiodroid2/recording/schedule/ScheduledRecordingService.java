@@ -11,6 +11,7 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
+import android.os.PowerManager;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -48,6 +49,21 @@ import java.util.concurrent.Executor;
 public class ScheduledRecordingService extends Service {
 
     private static final String TAG = "ScheduledRecording";
+
+    /**
+     * The name of the lock that keeps the processor of the phone awake.
+     */
+    private static final String WAKE_LOCK_NAME = "RadioDroid:ScheduledRecording";
+
+    /**
+     * The time after which the lock lets go of the processor by itself.
+     *
+     * <p>The recording ends by itself, and the lock is let go of when it
+     * ends. The time is only a safety net, so that a recording that is
+     * never stopped cannot hold the processor of the phone awake for ever.
+     * </p>
+     */
+    private static final long SAFETY_NET_OF_THE_WAKE_LOCK_MILLIS = 24L * 60L * 60L * 1000L;
 
     /** The channel of the notification of the recording. */
     public static final String NOTIFICATION_CHANNEL_ID = "scheduled_recordings";
@@ -96,6 +112,18 @@ public class ScheduledRecordingService extends Service {
 
     /** The songs of the recording, and the moment at which each of them begins. */
     private final RecordingTimeline timeline = new RecordingTimeline();
+
+    /**
+     * The lock that keeps the processor of the phone awake while the
+     * recording runs.
+     *
+     * <p>A recording that runs while the screen is off needs the processor of
+     * the phone. Without the lock, the phone goes to sleep in the doze, and
+     * the stream of the station is not read any more. The recording would
+     * then hold a gap of minutes, and the songs of the recording would not
+     * be at the place where they are heard.</p>
+     */
+    private PowerManager.WakeLock wakeLock;
 
     /**
      * Starts a recording of a schedule.
@@ -248,6 +276,7 @@ public class ScheduledRecordingService extends Service {
         // the recording has to be prepared on another thread.
         startForeground(NOTIFICATION_ID, buildNotification());
         handler.postDelayed(this::refreshTheNotification, 15000L);
+        takeTheWakeLock();
         beginRecording(uid, stationName, streamUrl, duration);
 
         // The intent is given back when the system starts the service again.
@@ -315,14 +344,14 @@ public class ScheduledRecordingService extends Service {
 
                 @Override
                 public void onCaptureMetadata(@NonNull Map<String, String> metadata,
-                                              long atMillis) {
+                                              long atMillis, long bytesBefore) {
                     // The station says the name of the song again and again.
                     // Only the change of the name is a new song, and the
                     // timeline keeps one row per song.
                     final StreamLiveInfo info = new StreamLiveInfo(metadata,
                             Utils.getMetadataSeparators(ScheduledRecordingService.this));
                     final long offset = atMillis - recordingStartedAt;
-                    if (timeline.add(offset, info.getArtist(), info.getTrack())) {
+                    if (timeline.add(offset, bytesBefore, info.getArtist(), info.getTrack())) {
                         AppLog.d(TAG, "The recording has a new song: " + info.getTrack());
                     }
                 }
@@ -359,6 +388,50 @@ public class ScheduledRecordingService extends Service {
     }
 
     /**
+     * Keeps the processor of the phone awake while the recording runs.
+     */
+    private void takeTheWakeLock() {
+        if (wakeLock != null) {
+            return;
+        }
+        try {
+            final PowerManager powerManager = (PowerManager) getSystemService(Context.POWER_SERVICE);
+            if (powerManager == null) {
+                return;
+            }
+            wakeLock = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, WAKE_LOCK_NAME);
+            wakeLock.setReferenceCounted(false);
+            wakeLock.acquire(SAFETY_NET_OF_THE_WAKE_LOCK_MILLIS);
+            AppLog.d(TAG, "The processor of the phone stays awake while the recording runs.");
+        } catch (Exception failure) {
+            // A phone that does not give the lock is a phone that goes to
+            // sleep. The recording goes on with a gap, and the gap is told
+            // in the result of the schedule.
+            AppLog.w(TAG, "The processor of the phone could not be kept awake: "
+                    + failure.getMessage());
+            wakeLock = null;
+        }
+    }
+
+    /**
+     * Lets the processor of the phone sleep again.
+     */
+    private void releaseTheWakeLock() {
+        if (wakeLock == null) {
+            return;
+        }
+        try {
+            if (wakeLock.isHeld()) {
+                wakeLock.release();
+            }
+        } catch (Exception failure) {
+            AppLog.w(TAG, "The lock of the processor could not be let go of: "
+                    + failure.getMessage());
+        }
+        wakeLock = null;
+    }
+
+    /**
      * Stops the recording and the service.
      */
     private void stopTheRecording() {
@@ -374,12 +447,20 @@ public class ScheduledRecordingService extends Service {
         final int uid = scheduleUid;
         if (current != null) {
             final RadioDroidApp app = (RadioDroidApp) getApplication();
-            // The name of the file is asked for before the recording is
-            // stopped, because the manager forgets it at that moment.
-            final String recordingName = theNameOfTheFileOfTheRecording(app, current);
+            // The state of the recording is asked for before the recording is
+            // stopped, because the manager forgets it at that moment. The
+            // times of the songs are read out of the frames of the file, and
+            // the frames are only known while the recording runs.
+            final RunningRecordingInfo info = theInfoOfTheRecording(app, current);
+            final String recordingName = (info != null && info.getFileName() != null)
+                    ? info.getFileName() : "";
+            final RecordingTimeline aligned = (info != null)
+                    ? timeline.withTheTimesOfTheAudio(info.getTiming(),
+                    info.getBytesBeforeTheAudio())
+                    : timeline;
             app.getRecordingsManager().stopRecording(current);
             current.stop();
-            writeTheTimelineOfTheRecording(recordingName);
+            writeTheTimelineOfTheRecording(recordingName, aligned);
             final ScheduleResult result;
             if (cancelledByUser) {
                 result = ScheduleResult.CANCELLED;
@@ -392,6 +473,7 @@ public class ScheduledRecordingService extends Service {
             }
             markTheRecordingEnded(uid, result, recordingName);
         }
+        releaseTheWakeLock();
         stopForeground(true);
         stopSelf();
     }
@@ -402,19 +484,21 @@ public class ScheduledRecordingService extends Service {
      * @return the name of the file, or an empty string when the recording
      *         did not make a file.
      */
-    @NonNull
-    private static String theNameOfTheFileOfTheRecording(@NonNull RadioDroidApp app,
-                                                         @NonNull SilentStreamCapture recordable) {
+    /**
+     * The state of the recording that runs.
+     *
+     * @return the state, or null when the recording has no file yet.
+     */
+    @Nullable
+    private static RunningRecordingInfo theInfoOfTheRecording(@NonNull RadioDroidApp app,
+                                                               @NonNull SilentStreamCapture recordable) {
         try {
-            final RunningRecordingInfo info = app.getRecordingsManager().getRecordingInfo(recordable);
-            if (info != null && info.getFileName() != null) {
-                return info.getFileName();
-            }
+            return app.getRecordingsManager().getRecordingInfo(recordable);
         } catch (Exception failure) {
-            AppLog.w(TAG, "The name of the file of the recording is not known: "
+            AppLog.w(TAG, "The state of the recording is not known: "
                     + failure.getMessage());
+            return null;
         }
-        return "";
     }
 
     /**
@@ -456,14 +540,15 @@ public class ScheduledRecordingService extends Service {
      *
      * @param recordingName the name of the file of the recording.
      */
-    private void writeTheTimelineOfTheRecording(@NonNull String recordingName) {
-        if (timeline.isEmpty() || recordingName.isEmpty()) {
+    private void writeTheTimelineOfTheRecording(@NonNull String recordingName,
+                                                   @NonNull RecordingTimeline theTimeline) {
+        if (theTimeline.isEmpty() || recordingName.isEmpty()) {
             return;
         }
         final String name = recordingName.endsWith(".cue")
                 ? recordingName : recordingName + ".cue";
         final boolean written = RecordingStorage.writeASideCarFile(this, name,
-                "text/plain", timeline.toCueSheet(recordingName));
+                "text/plain", theTimeline.toCueSheet(recordingName));
         if (written) {
             AppLog.d(TAG, "The list of the songs of the recording is written into " + name);
         }
@@ -497,6 +582,7 @@ public class ScheduledRecordingService extends Service {
     @Override
     public void onDestroy() {
         handler.removeCallbacksAndMessages(null);
+        releaseTheWakeLock();
         super.onDestroy();
     }
 

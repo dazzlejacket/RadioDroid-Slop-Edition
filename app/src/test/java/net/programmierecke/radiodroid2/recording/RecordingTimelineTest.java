@@ -155,11 +155,110 @@ class RecordingTimelineTest {
         final RecordingTimeline timeline = new RecordingTimeline();
         timeline.add(0L, "A", "One");
         try {
-            timeline.getEntries().add(new RecordingTimeline.Entry(1L, "B", "Two"));
+            timeline.getEntries().add(new RecordingTimeline.Entry(1L, RecordingTimeline.NO_BYTE_OFFSET, "B", "Two"));
             throw new IllegalStateException("the list was changed");
         } catch (UnsupportedOperationException expected) {
             // The list is a picture of the timeline, not the timeline itself.
         }
         assertEquals(1, timeline.size());
+    }
+
+    /**
+     * The place of a song in the file is kept.
+     */
+    @Test
+    void thePlaceOfASongInTheFileIsKept() {
+        final RecordingTimeline timeline = new RecordingTimeline();
+        timeline.add(0L, 1234L, "Pink Floyd", "Money");
+        timeline.add(5000L, 5678L, "Pink Floyd", "Us and Them");
+
+        assertEquals(1234L, timeline.getEntries().get(0).byteOffset);
+        assertEquals(5678L, timeline.getEntries().get(1).byteOffset);
+    }
+
+    /**
+     * A song whose place is not known says so.
+     */
+    @Test
+    void thePlaceOfASongCanBeUnknown() {
+        final RecordingTimeline timeline = new RecordingTimeline();
+        timeline.add(0L, "Pink Floyd", "Money");
+
+        assertEquals(RecordingTimeline.NO_BYTE_OFFSET,
+                timeline.getEntries().get(0).byteOffset);
+    }
+
+    /**
+     * The times of the songs are the times of the audio.
+     *
+     * <p>The clock counts the seconds that a stream that broke is missing
+     * from the file. The frames of the file do not miss them, and the time of
+     * a song has to be the moment at which the song is really heard.</p>
+     */
+    @Test
+    void theTimesOfTheSongsAreTheTimesOfTheAudio() {
+        final AudioFrameTiming timing = new AudioFrameTiming();
+        final byte[] frame = new byte[417];
+        frame[0] = (byte) 0xFF;
+        frame[1] = (byte) 0xFB;
+        frame[2] = (byte) 0x90;
+        frame[3] = (byte) 0x00;
+        for (int i = 0; i < 100; i++) {
+            timing.add(frame, 0, frame.length);
+        }
+        final long millisOfAFrame = (1152L * 1000L) / 44100L;
+
+        final RecordingTimeline timeline = new RecordingTimeline();
+        // The clock says that the second song begins after ten seconds, but
+        // the file says that it begins at the sixtieth frame.
+        timeline.add(0L, 0L, "Pink Floyd", "Money");
+        timeline.add(10000L, 60L * 417L, "Pink Floyd", "Us and Them");
+
+        final RecordingTimeline aligned = timeline.withTheTimesOfTheAudio(timing, 0L);
+
+        assertEquals(2, aligned.size());
+        assertEquals(0L, aligned.getEntries().get(0).offsetMillis);
+        assertEquals(60L * millisOfAFrame, aligned.getEntries().get(1).offsetMillis);
+    }
+
+    /**
+     * The bytes that stand in front of the audio are taken into account.
+     */
+    @Test
+    void theBytesThatStandInFrontOfTheAudioAreTakenIntoAccount() {
+        final AudioFrameTiming timing = new AudioFrameTiming();
+        final byte[] frame = new byte[417];
+        frame[0] = (byte) 0xFF;
+        frame[1] = (byte) 0xFB;
+        frame[2] = (byte) 0x90;
+        frame[3] = (byte) 0x00;
+        for (int i = 0; i < 10; i++) {
+            timing.add(frame, 0, frame.length);
+        }
+
+        final RecordingTimeline timeline = new RecordingTimeline();
+        timeline.add(0L, 0L, "Pink Floyd", "Money");
+
+        // The file begins with a tag of 100 bytes, so the first frame of the
+        // audio begins at the hundredth byte.
+        final RecordingTimeline aligned = timeline.withTheTimesOfTheAudio(timing, 100L);
+
+        assertEquals(0L, aligned.getEntries().get(0).offsetMillis);
+    }
+
+    /**
+     * When the frames of the file are not known, the time of the clock is
+     * kept. A time that is not known is better than a time that is wrong.
+     */
+    @Test
+    void aTimeThatIsNotKnownIsTheTimeOfTheClock() {
+        final RecordingTimeline timeline = new RecordingTimeline();
+        timeline.add(0L, 100L, "Pink Floyd", "Money");
+        timeline.add(10000L, 200L, "Pink Floyd", "Us and Them");
+
+        final RecordingTimeline aligned =
+                timeline.withTheTimesOfTheAudio(AudioFrameTiming.unknown(), 0L);
+
+        assertEquals(10000L, aligned.getEntries().get(1).offsetMillis);
     }
 }

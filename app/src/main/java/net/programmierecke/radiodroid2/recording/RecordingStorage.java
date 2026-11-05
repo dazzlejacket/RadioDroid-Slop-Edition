@@ -559,6 +559,53 @@ public final class RecordingStorage {
     }
 
     /**
+ * Writes down what is known about a recording.
+     *
+     * <p>The name of the recording, the name of the artist and the length of
+     * it are written into the collection of the media of the system, so that
+     * the apps of the music show the recording with its name and its
+     * length.</p>
+     *
+     * @param context        the context of the app.
+     * @param target         the place the recording is written to.
+     * @param title          the name of the recording.
+     * @param artist         the name of the artist of the recording.
+     * @param album          the name of the album of the recording.
+     * @param durationMillis the length of the recording.
+     */
+    public static void describeTheEntry(@NonNull Context context, @NonNull Target target,
+                                         @Nullable String title, @Nullable String artist,
+                                         @Nullable String album, long durationMillis) {
+        if (target.uri == null) {
+            return;
+        }
+        try {
+            final ContentValues values = new ContentValues();
+            if (title != null && !title.isEmpty()) {
+                values.put(MediaStore.Audio.Media.TITLE, title);
+            }
+            if (artist != null && !artist.isEmpty()) {
+                values.put(MediaStore.Audio.Media.ARTIST, artist);
+            }
+            if (album != null && !album.isEmpty()) {
+                values.put(MediaStore.Audio.Media.ALBUM, album);
+            }
+            if (durationMillis > 0L) {
+                values.put(MediaStore.Audio.Media.DURATION, durationMillis);
+            }
+            if (values.size() == 0) {
+                return;
+            }
+            context.getContentResolver().update(target.uri, values, null, null);
+        } catch (Exception failure) {
+            // The name of a recording in the collection of the media is a
+            // comfort, not a necessity. The recording itself is kept.
+            AppLog.w(TAG, "The description of the recording could not be written: "
+                    + failure.getMessage());
+        }
+    }
+
+    /**
      * Writes down that the entry of a recording is not open any more.
      *
      * @param context the context of the app.

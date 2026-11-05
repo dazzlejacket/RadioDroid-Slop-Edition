@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The strings of the screen of the songs of a recording.
+
+    The screen has strings of its own, so that the big files of the
+    translations do not grow with every new screen.
+-->
+<resources>
+    <string name="recording_timeline_title">Songs of the recording</string>
+
+    <string name="recording_timeline_play">Play the recording</string>
+    <string name="recording_timeline_pause">Stop the recording</string>
+
+    <string name="recording_timeline_position">%1$s / %2$s</string>
+
+    <string name="recording_timeline_no_songs">This recording has no list of the songs. A
+        recording that is made by hand has none, and a station that sends no names of the
+        songs has none either.</string>
+
+    <string name="recording_timeline_song">%1$s — %2$s</string>
+
+    <string name="recording_timeline_cannot_play">The recording cannot be played on this
+        device.</string>
+</resources>
