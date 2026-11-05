@@ -18,7 +18,9 @@ import net.programmierecke.radiodroid2.station.live.StreamLiveInfo;
 import net.programmierecke.radiodroid2.station.live.metadata.*;
 import org.json.JSONArray;
 import org.json.JSONObject;
+import org.junit.Before;
 import org.junit.Test;
+import org.junit.experimental.categories.Category;
 import static org.junit.Assert.*;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -26,7 +28,27 @@ import java.nio.charset.StandardCharsets;
 import java.util.concurrent.atomic.AtomicBoolean;
 import okhttp3.OkHttpClient;
 
-/** Live production components, empty source registry, isolated test session/file; no station/history/pref writes. */
+/**
+ * The stations of the real internet, as they are.
+ *
+ * <p>This check needs the real network: it plays the streams of real radio
+ * stations and measures how far the metadata of the stream is away from the
+ * metadata of the audio. The requests of the app go to a server of the checks
+ * while the checks of the workspace run, so this check takes the interceptor
+ * of the checks away before it begins.</p>
+ *
+ * <p>Because of that, this check is not part of the hermetic run. It carries
+ * the mark {@link net.programmierecke.radiodroid2.tests.LiveNetwork}, and the
+ * run of the hermetic checks leaves it out:</p>
+ *
+ * <pre>
+ * gradlew connectedFreeDebugAndroidTest -PliveNetworkTests
+ * </pre>
+ *
+ * <p>The check does not write into the data of the user: it does not touch the
+ * stations, the favourites, the history, the settings or the recordings.</p>
+ */
+@Category(net.programmierecke.radiodroid2.tests.LiveNetwork.class)
 public class RealStationCoverageTest {
     private final Handler main = new Handler(Looper.getMainLooper());
     private static final String[][] STATIONS = {
@@ -53,6 +75,15 @@ public class RealStationCoverageTest {
         String nativeTitle = "", nativeArtist = "", externalTitle = "", externalArtist = "";
         int errors;
         String expectedTitle="", expectedArtist="";
+    }
+
+    @Before
+    public void useTheNetworkOfThePhone() {
+        // The requests of the app go to a server of the checks while the
+        // checks of the workspace run. This check needs the stations of the
+        // real internet, so the interceptor of the checks goes away.
+        final Context target = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        ((RadioDroidApp) target.getApplicationContext()).useTheRealNetwork();
     }
 
     @Test public void measureActualCoverageWithoutStationRegistry() throws Exception {

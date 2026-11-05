@@ -1,12 +1,12 @@
 package net.programmierecke.radiodroid2.recording;
 
+
+import net.programmierecke.radiodroid2.utils.AppPreferences;
 import android.content.Context;
 import android.net.Uri;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.preference.PreferenceManager;
-
 import net.programmierecke.radiodroid2.RadioDroidApp;
 import net.programmierecke.radiodroid2.logging.AppLog;
 import net.programmierecke.radiodroid2.utils.PreferenceValues;
@@ -350,7 +350,7 @@ public class TimeshiftManager {
         try {
             // The setting is written by a list, which writes a text.
             return PreferenceValues.getInt(
-                    PreferenceManager.getDefaultSharedPreferences(context),
+                    AppPreferences.of(context),
                     PREF_WINDOW_MINUTES, DEFAULT_WINDOW_MINUTES);
         } catch (Exception e) {
             return DEFAULT_WINDOW_MINUTES;

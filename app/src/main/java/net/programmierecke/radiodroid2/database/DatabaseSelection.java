@@ -3,7 +3,10 @@ package net.programmierecke.radiodroid2.database;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import net.programmierecke.radiodroid2.logging.AppLog;
+
 import java.io.File;
+import java.io.IOException;
 
 /**
  * Which files the app is to work in.
@@ -43,6 +46,8 @@ import java.io.File;
  */
 public final class DatabaseSelection {
 
+    private static final String TAG = "DatabaseSelection";
+
     /** The name of the database file of the user. */
     public static final String DATABASE_OF_THE_USER = "radio_droid_database";
 
@@ -70,6 +75,19 @@ public final class DatabaseSelection {
      * they would destroy the data of the user.</p>
      */
     public static final String PREFERENCES_OF_THE_CHECKS = "radiodroid_stations_of_the_checks";
+
+    /**
+     * The name of the file of the preferences that holds the settings of the
+     * app while the checks of the workspace run.
+     *
+     * <p>The settings are the choices of the user: the language, the theme,
+     * the stations of the metadata, the proxy. The app writes into them when
+     * it starts - the version of the app, the level of the log, the choice of
+     * the icons - so a check that runs on the phone of the user would write
+     * into the settings of the user. While the checks run, the settings live
+     * in a file of their own.</p>
+     */
+    public static final String SETTINGS_OF_THE_CHECKS = "radiodroid_settings_of_the_checks";
 
     private DatabaseSelection() {
         // A class of decisions, not of things.
@@ -119,6 +137,50 @@ public final class DatabaseSelection {
      */
     public static boolean isScratchOfTheApp(@NonNull String name) {
         return !MARKER_FILE_OF_THE_CHECKS.equals(name);
+    }
+
+    /**
+     * Puts the marker of the checks into the files of the app.
+     *
+     * <p>The app reads the marker while it starts, so the marker has to be
+     * there before the app starts. The runner of the tests puts it there
+     * itself, so that the tests of the workspace cannot write into the data
+     * of the user - not the stations, not the favourites, not the history and
+     * not the settings.</p>
+     *
+     * <p>The marker used to be put there by the scripts of the workspace, and
+     * the orchestrator of the tests clears the data of the app after every
+     * test. The marker was gone with it, and the app went back to the
+     * database of the user in the middle of the run of the tests.</p>
+     *
+     * @param filesDir the files of the app.
+     * @return whether the marker is there.
+     */
+    public static boolean markThatTheChecksAreRunning(@NonNull File filesDir) {
+        final File marker = new File(filesDir, MARKER_FILE_OF_THE_CHECKS);
+        if (marker.exists()) {
+            return true;
+        }
+        try {
+            // The marker is empty: it says that the checks run, and nothing
+            // else.
+            return marker.createNewFile();
+        } catch (IOException failure) {
+            AppLog.w(TAG, "The marker of the checks could not be put in place: "
+                    + failure.getMessage());
+            return false;
+        }
+    }
+
+    /**
+     * Takes the marker of the checks away.
+     *
+     * @param filesDir the files of the app.
+     * @return whether the marker is gone.
+     */
+    public static boolean forgetThatTheChecksAreRunning(@NonNull File filesDir) {
+        final File marker = new File(filesDir, MARKER_FILE_OF_THE_CHECKS);
+        return !marker.exists() || marker.delete();
     }
 
     /**

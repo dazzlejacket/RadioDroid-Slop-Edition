@@ -1,12 +1,12 @@
 package net.programmierecke.radiodroid2.station.live.metadata.lastfm;
 
+
+import net.programmierecke.radiodroid2.utils.AppPreferences;
 import android.content.Context;
 import android.content.SharedPreferences;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.preference.PreferenceManager;
-
 /**
  * The settings of the Last.fm integration.
  *
@@ -54,7 +54,7 @@ public final class LfmSettings {
     /** The preferences of the app. */
     @NonNull
     public static SharedPreferences preferences(@NonNull Context context) {
-        return PreferenceManager.getDefaultSharedPreferences(context.getApplicationContext());
+        return AppPreferences.of(context.getApplicationContext());
     }
 
     /** Whether the user wants the tracks to be scrobbled. */

@@ -1,5 +1,7 @@
 package net.programmierecke.radiodroid2;
 
+
+import net.programmierecke.radiodroid2.database.DatabaseSelection;
 import android.app.UiModeManager;
 import android.content.Context;
 import android.content.Intent;
@@ -135,6 +137,11 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
 
     @Override
     public void onCreatePreferences(Bundle bundle, String s) {
+        // While the checks of the workspace run, the settings of the screen
+        // live in the file of the checks and not in the settings of the user.
+        if (DatabaseSelection.theChecksAreRunning(requireContext().getFilesDir())) {
+            getPreferenceManager().setSharedPreferencesName(DatabaseSelection.SETTINGS_OF_THE_CHECKS);
+        }
         setPreferencesFromResource(R.xml.preferences, s);
         refreshToolbar();
         if (s == null) {

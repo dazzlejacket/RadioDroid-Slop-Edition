@@ -1,5 +1,7 @@
 package net.programmierecke.radiodroid2.proxy;
 
+
+import net.programmierecke.radiodroid2.utils.AppPreferences;
 import android.app.Dialog;
 import android.content.DialogInterface;
 import android.content.SharedPreferences;
@@ -16,8 +18,6 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.widget.AppCompatSpinner;
 import androidx.fragment.app.DialogFragment;
-import androidx.preference.PreferenceManager;
-
 import net.programmierecke.radiodroid2.R;
 import net.programmierecke.radiodroid2.RadioDroidApp;
 import net.programmierecke.radiodroid2.Utils;
@@ -70,7 +70,7 @@ public class ProxySettingsDialog extends DialogFragment {
         spinnerProxyType.setAdapter(proxyTypeAdapter);
 
         {
-            SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(getContext());
+            SharedPreferences sharedPref = AppPreferences.of(getContext());
             ProxySettings proxySettings = ProxySettings.fromPreferences(sharedPref);
 
             if (proxySettings != null) {
@@ -86,7 +86,7 @@ public class ProxySettingsDialog extends DialogFragment {
                 .setPositiveButton(R.string.action_ok, new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int id) {
-                        SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(getContext());
+                        SharedPreferences sharedPref = AppPreferences.of(getContext());
                         SharedPreferences.Editor editor = sharedPref.edit();
 
                         ProxySettings proxySettings = createProxySettings();

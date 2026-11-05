@@ -1,11 +1,11 @@
 package net.programmierecke.radiodroid2.widget;
 
+
+import net.programmierecke.radiodroid2.utils.AppPreferences;
 import android.content.Context;
 import android.content.SharedPreferences;
 
 import androidx.annotation.NonNull;
-import androidx.preference.PreferenceManager;
-
 /**
  * A snapshot of the live player state.
  *
@@ -52,7 +52,7 @@ public class StationWidgetState {
     @NonNull
     public static StationWidgetState read(@NonNull Context context) {
         try {
-            SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(
+            SharedPreferences prefs = AppPreferences.of(
                     context.getApplicationContext());
 
             String name = prefs.getString(PREF_STATION_NAME, "");

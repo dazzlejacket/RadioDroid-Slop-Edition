@@ -71,7 +71,7 @@ public class UIRotationTest {
 
     @Test
     public void settingsFragment_ShouldNotCrash_WhenScreenRotated() {
-        onView(allOf(withId(R.id.nav_item_starred), FirstViewMatcher.firstView())).perform(ViewActions.click());
+        onView(allOf(withId(R.id.nav_item_settings), FirstViewMatcher.firstView())).perform(ViewActions.click());
         onView(isRoot()).perform(orientationLandscape());
     }
 

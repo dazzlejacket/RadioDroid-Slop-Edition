@@ -16,6 +16,8 @@ import android.util.Log;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
 
+import net.programmierecke.radiodroid2.tests.utils.CheckFixtures;
+
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
@@ -58,6 +60,22 @@ public class AutoBrowseTreeTest {
      * way that the car builds it.</p>
      */
     private final Handler main = new Handler(Looper.getMainLooper());
+
+    /**
+     * The data of the check.
+     *
+     * <p>The checks of the workspace work in the database and in the
+     * preferences of the checks, so they begin with nothing. The tree of the
+     * car needs favourites, imported stations, folders and genres, so the
+     * check puts them there itself. The data is put in place once, before
+     * the first node of the tree is asked for, because the service of the car
+     * keeps the answers of the tree in its memory.</p>
+     */
+    static {
+        final Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        CheckFixtures.seedTheStationsOfTheCar(context);
+        CheckFixtures.seedTheHistoryOfTheCheck(context);
+    }
 
     /**
      * The children of a node, or null when the node did not answer.

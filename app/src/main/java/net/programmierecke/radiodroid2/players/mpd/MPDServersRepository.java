@@ -1,13 +1,13 @@
 package net.programmierecke.radiodroid2.players.mpd;
 
+
+import net.programmierecke.radiodroid2.utils.AppPreferences;
 import android.content.Context;
 import android.content.SharedPreferences;
 
 import androidx.annotation.NonNull;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
-import androidx.preference.PreferenceManager;
-
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 
@@ -120,7 +120,7 @@ public class MPDServersRepository {
     }
 
     private static List<MPDServerData> getMPDServers(Context context) {
-        SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(context);
+        SharedPreferences sharedPref = AppPreferences.of(context);
         String serversFromPrefs = sharedPref.getString("mpd_servers", "");
         Gson gson = new Gson();
         Type type = new TypeToken<ArrayList<MPDServerData>>() {
@@ -130,7 +130,7 @@ public class MPDServersRepository {
     }
 
     private static void saveMPDServers(List<MPDServerData> servers, Context context) {
-        SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(context);
+        SharedPreferences sharedPref = AppPreferences.of(context);
         SharedPreferences.Editor editor = sharedPref.edit();
         Gson gson = new Gson();
         String serversJson = gson.toJson(servers);

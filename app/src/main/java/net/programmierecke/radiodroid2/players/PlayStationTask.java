@@ -1,5 +1,7 @@
 package net.programmierecke.radiodroid2.players;
 
+
+import net.programmierecke.radiodroid2.utils.AppPreferences;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -10,8 +12,6 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
-import androidx.preference.PreferenceManager;
-
 import net.programmierecke.radiodroid2.ActivityMain;
 import net.programmierecke.radiodroid2.CastHandler;
 import net.programmierecke.radiodroid2.FavouriteManager;
@@ -97,7 +97,7 @@ public class PlayStationTask extends AsyncTask<Void, Void, String> {
         HistoryManager historyManager = radioDroidApp.getHistoryManager();
         historyManager.add(stationToPlay);
 
-        SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(ctx);
+        SharedPreferences sharedPref = AppPreferences.of(ctx);
         boolean autoFavorite = sharedPref.getBoolean(PREF_AUTO_FAVOURITE, false);
 
         if (autoFavorite) {

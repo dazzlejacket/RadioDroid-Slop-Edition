@@ -1,5 +1,7 @@
 package net.programmierecke.radiodroid2.players;
 
+
+import net.programmierecke.radiodroid2.utils.AppPreferences;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Build;
@@ -10,7 +12,6 @@ import net.programmierecke.radiodroid2.logging.AppLog;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.preference.PreferenceManager;
 import androidx.media3.common.util.UnstableApi;
 
 import net.programmierecke.radiodroid2.BuildConfig;
@@ -119,7 +120,7 @@ public class RadioPlayer implements PlayerWrapper.PlayListener, Recordable {
 
         this.streamName = streamName;
 
-        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(mainContext.getApplicationContext());
+        SharedPreferences prefs = AppPreferences.of(mainContext.getApplicationContext());
         final int connectTimeout = prefs.getInt("stream_connect_timeout", 4);
         final int readTimeout = prefs.getInt("stream_read_timeout", 10);
 

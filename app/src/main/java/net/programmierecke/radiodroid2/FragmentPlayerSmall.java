@@ -1,5 +1,7 @@
 package net.programmierecke.radiodroid2;
 
+
+import net.programmierecke.radiodroid2.utils.AppPreferences;
 import android.app.Activity;
 import android.app.Application;
 import android.content.*;
@@ -17,8 +19,6 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
-import androidx.preference.PreferenceManager;
-
 import net.programmierecke.radiodroid2.history.TrackHistoryRepository;
 import net.programmierecke.radiodroid2.players.mpd.MPDClient;
 import net.programmierecke.radiodroid2.service.PauseReason;
@@ -334,7 +334,7 @@ public class FragmentPlayerSmall extends Fragment {
         boolean play = false;
 	boolean auto_off = false;
 
-        SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(requireContext().getApplicationContext());
+        SharedPreferences sharedPreferences = AppPreferences.of(requireContext().getApplicationContext());
         if (!firstPlayAttempted && PlayerServiceUtil.isServiceBound()) {
             firstPlayAttempted = true;
 
@@ -359,7 +359,7 @@ public class FragmentPlayerSmall extends Fragment {
     }
 
     private void setupStationIcon() {
-        boolean useCircularIcons = PreferenceManager.getDefaultSharedPreferences(requireContext().getApplicationContext()).getBoolean("circular_icons", false);
+        boolean useCircularIcons = AppPreferences.of(requireContext().getApplicationContext()).getBoolean("circular_icons", false);
         if (useCircularIcons) {
             imageViewIcon.setBackgroundColor(requireContext().getResources().getColor(android.R.color.black));
         }
@@ -371,7 +371,7 @@ public class FragmentPlayerSmall extends Fragment {
     // Rewind feature: opt-in mini-player toggle. Shown only when the preference is enabled,
     // playing, not on TV, and there is buffered audio. Selected/inverted look when rewound.
     private void updateRewindButton() {
-        boolean prefEnabled = PreferenceManager.getDefaultSharedPreferences(requireContext())
+        boolean prefEnabled = AppPreferences.of(requireContext())
                 .getBoolean("show_rewind_in_mini_player", false);
         boolean feature = prefEnabled
                 && PlayerServiceUtil.isPlaying()

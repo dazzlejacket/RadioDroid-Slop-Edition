@@ -1,9 +1,9 @@
 package net.programmierecke.radiodroid2.logging;
 
+
+import net.programmierecke.radiodroid2.utils.AppPreferences;
 import android.content.Context;
 import android.content.SharedPreferences;
-
-import androidx.preference.PreferenceManager;
 
 import java.io.File;
 import java.util.List;
@@ -134,7 +134,7 @@ public final class AppLog {
      */
     private static SharedPreferences readPreferences(Context context) {
         try {
-            return PreferenceManager.getDefaultSharedPreferences(context);
+            return AppPreferences.of(context);
         } catch (RuntimeException e) {
             // Without the preferences the default setting is used.
             return null;

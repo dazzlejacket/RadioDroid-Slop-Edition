@@ -12,6 +12,7 @@ import androidx.test.uiautomator.UiObjectNotFoundException;
 import androidx.test.uiautomator.UiSelector;
 
 import net.programmierecke.radiodroid2.RadioDroidApp;
+import net.programmierecke.radiodroid2.database.DatabaseSelection;
 import net.programmierecke.radiodroid2.tests.utils.http.HttpToMockInterceptor;
 import net.programmierecke.radiodroid2.tests.utils.http.MockHttpDispatcher;
 
@@ -39,6 +40,21 @@ public class CustomTestRunner extends AndroidJUnitRunner {
 
         RadioDroidApp radioDroidApp = (RadioDroidApp) app;
         radioDroidApp.setTestsInterceptor(httpToMockInterceptor);
+
+        // The app has to work in the database and in the preferences of the
+        // checks before it starts, because it reads the marker of the checks
+        // while it starts.
+        //
+        // The marker used to be put there by the scripts of the workspace,
+        // and the orchestrator of the tests clears the data of the app after
+        // every test. The marker was gone with it, and the app went back to
+        // the database of the user in the middle of the run of the tests.
+        // The runner of the tests puts the marker there itself, so the tests
+        // can never write into the data of the user.
+        if (!DatabaseSelection.markThatTheChecksAreRunning(app.getFilesDir())) {
+            throw new IllegalStateException("The marker of the checks could not be put in place, "
+                    + "so the app would work in the database of the user. The tests are stopped.");
+        }
 
         super.callApplicationOnCreate(app);
     }

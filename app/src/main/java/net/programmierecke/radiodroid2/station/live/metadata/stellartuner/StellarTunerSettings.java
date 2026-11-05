@@ -1,12 +1,12 @@
 package net.programmierecke.radiodroid2.station.live.metadata.stellartuner;
 
+
+import net.programmierecke.radiodroid2.utils.AppPreferences;
 import android.content.Context;
 import android.content.SharedPreferences;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.preference.PreferenceManager;
-
 /**
  * The settings of the StellarTunerLog service.
  *
@@ -99,6 +99,6 @@ public final class StellarTunerSettings {
 
     @NonNull
     private static SharedPreferences preferences(@NonNull Context context) {
-        return PreferenceManager.getDefaultSharedPreferences(context.getApplicationContext());
+        return AppPreferences.of(context.getApplicationContext());
     }
 }

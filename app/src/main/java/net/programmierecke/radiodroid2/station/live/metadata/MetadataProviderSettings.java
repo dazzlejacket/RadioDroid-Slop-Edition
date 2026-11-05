@@ -1,11 +1,11 @@
 package net.programmierecke.radiodroid2.station.live.metadata;
 
+
+import net.programmierecke.radiodroid2.utils.AppPreferences;
 import android.content.Context;
 import android.content.SharedPreferences;
 
 import androidx.annotation.NonNull;
-import androidx.preference.PreferenceManager;
-
 /**
  * The setting that says which service is asked first for the name of the track.
  *
@@ -46,6 +46,6 @@ public final class MetadataProviderSettings {
 
     @NonNull
     private static SharedPreferences preferences(@NonNull Context context) {
-        return PreferenceManager.getDefaultSharedPreferences(context.getApplicationContext());
+        return AppPreferences.of(context.getApplicationContext());
     }
 }

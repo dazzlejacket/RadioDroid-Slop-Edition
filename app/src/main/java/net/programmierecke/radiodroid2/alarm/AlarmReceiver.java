@@ -1,5 +1,7 @@
 package net.programmierecke.radiodroid2.alarm;
 
+
+import net.programmierecke.radiodroid2.utils.AppPreferences;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -22,8 +24,6 @@ import net.programmierecke.radiodroid2.logging.AppLog;
 import android.widget.Toast;
 
 import androidx.core.app.NotificationCompat;
-import androidx.preference.PreferenceManager;
-
 import net.programmierecke.radiodroid2.BuildConfig;
 import net.programmierecke.radiodroid2.IPlayerService;
 import net.programmierecke.radiodroid2.service.ConnectivityChecker;
@@ -65,7 +65,7 @@ public class AlarmReceiver extends BroadcastReceiver {
         if (station != null && alarmId >= 0) {
             if(BuildConfig.DEBUG) { AppLog.d(TAG,"radio id:"+alarmId); }
 
-            SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(radioDroidApp);
+            SharedPreferences sharedPref = AppPreferences.of(radioDroidApp);
             final boolean warnOnMetered = sharedPref.getBoolean("warn_no_wifi", false);
             if (warnOnMetered && ConnectivityChecker.getCurrentConnectionType(radioDroidApp) == ConnectivityChecker.ConnectionType.METERED) {
                 PlaySystemAlarm(context);
@@ -203,7 +203,7 @@ public class AlarmReceiver extends BroadcastReceiver {
      * Starts the playback with the address that was found.
      */
     private void startPlayback(Context context) {
-        SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(context);
+        SharedPreferences sharedPref = AppPreferences.of(context);
         boolean play_external = sharedPref.getBoolean("alarm_external", false);
         String packageName = sharedPref.getString("shareapp_package",null);
         String activityName = sharedPref.getString("shareapp_activity",null);

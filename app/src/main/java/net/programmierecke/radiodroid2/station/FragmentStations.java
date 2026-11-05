@@ -1,5 +1,7 @@
 package net.programmierecke.radiodroid2.station;
 
+
+import net.programmierecke.radiodroid2.utils.AppPreferences;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -11,7 +13,6 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
-import androidx.preference.PreferenceManager;
 import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -67,7 +68,7 @@ public class FragmentStations extends FragmentBase implements IFragmentSearchabl
 
         Context ctx = getContext();
         if (sharedPref == null) {
-            sharedPref = PreferenceManager.getDefaultSharedPreferences(ctx);
+            sharedPref = AppPreferences.of(ctx);
         }
 
         boolean show_broken = sharedPref.getBoolean("show_broken", false);

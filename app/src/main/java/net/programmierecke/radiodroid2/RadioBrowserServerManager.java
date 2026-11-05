@@ -1,10 +1,10 @@
 package net.programmierecke.radiodroid2;
 
+
+import net.programmierecke.radiodroid2.utils.AppPreferences;
 import android.content.Context;
 import android.content.SharedPreferences;
 import net.programmierecke.radiodroid2.logging.AppLog;
-
-import androidx.preference.PreferenceManager;
 
 import java.io.IOException;
 import java.net.InetAddress;
@@ -66,7 +66,7 @@ public class RadioBrowserServerManager {
     private static boolean isServerAvailable(String serverName, OkHttpClient httpClient, Context context) {
         // Check if Radio Browser server checking is disabled in preferences
         if (context != null) {
-            SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context);
+            SharedPreferences sharedPreferences = AppPreferences.of(context);
             boolean checkRadioBrowserServer = sharedPreferences.getBoolean("settings_check_radio_browser_server", true);
 
             if (!checkRadioBrowserServer) {

@@ -1,11 +1,11 @@
 package net.programmierecke.radiodroid2.station.live.metadata.xmplaylist;
 
+
+import net.programmierecke.radiodroid2.utils.AppPreferences;
 import android.content.Context;
 import android.content.SharedPreferences;
 
 import androidx.annotation.NonNull;
-import androidx.preference.PreferenceManager;
-
 /**
  * The settings of the SiriusXM integration.
  *
@@ -43,7 +43,7 @@ public final class XmPlaylistSettings {
      */
     @NonNull
     private static SharedPreferences preferences(@NonNull Context context) {
-        return PreferenceManager.getDefaultSharedPreferences(context.getApplicationContext());
+        return AppPreferences.of(context.getApplicationContext());
     }
 
     /**

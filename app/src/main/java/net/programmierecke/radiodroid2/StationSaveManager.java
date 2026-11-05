@@ -1,5 +1,7 @@
 package net.programmierecke.radiodroid2;
 
+
+import net.programmierecke.radiodroid2.utils.AppPreferences;
 import android.content.ContentUris;
 import android.content.ContentValues;
 import android.content.Context;
@@ -13,7 +15,6 @@ import android.os.Build;
 import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
-import android.preference.PreferenceManager;
 import android.provider.MediaStore;
 import net.programmierecke.radiodroid2.logging.AppLog;
 import android.widget.Toast;
@@ -159,7 +160,7 @@ public class StationSaveManager extends Observable {
                 context.getFilesDir());
         final String name = DatabaseSelection.preferencesOfTheLists(theChecksAreRunning);
         if (name == null) {
-            return PreferenceManager.getDefaultSharedPreferences(context);
+            return AppPreferences.of(context);
         }
         return context.getSharedPreferences(name, Context.MODE_PRIVATE);
     }

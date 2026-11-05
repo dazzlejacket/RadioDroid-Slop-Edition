@@ -1,5 +1,7 @@
 package net.programmierecke.radiodroid2.service;
 
+
+import net.programmierecke.radiodroid2.utils.AppPreferences;
 import java.io.File;
 import java.util.Calendar;
 import java.util.Date;
@@ -62,8 +64,6 @@ import androidx.media3.common.util.UnstableApi;
 import androidx.core.graphics.drawable.RoundedBitmapDrawable;
 import androidx.core.graphics.drawable.RoundedBitmapDrawableFactory;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
-import androidx.preference.PreferenceManager;
-
 import net.programmierecke.radiodroid2.utils.ImageLoader;
 
 import net.programmierecke.radiodroid2.ActivityMain;
@@ -674,7 +674,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
     public void onCreate() {
         super.onCreate();
 
-        sharedPref = PreferenceManager.getDefaultSharedPreferences(this);
+        sharedPref = AppPreferences.of(this);
 
         handler = new Handler(getMainLooper());
 

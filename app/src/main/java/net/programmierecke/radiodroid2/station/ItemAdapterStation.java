@@ -1,5 +1,7 @@
 package net.programmierecke.radiodroid2.station;
 
+
+import net.programmierecke.radiodroid2.utils.AppPreferences;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -21,7 +23,6 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.fragment.app.FragmentActivity;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
-import androidx.preference.PreferenceManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.ItemTouchHelper;
 
@@ -286,7 +287,7 @@ public class ItemAdapterStation
     public void onBindViewHolder(final StationViewHolder holder, int position) {
         final DataRadioStation station = filteredStationsList.get(position);
 
-        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getContext().getApplicationContext());
+        SharedPreferences prefs = AppPreferences.of(getContext().getApplicationContext());
         boolean useCircularIcons = Utils.useCircularIcons(getContext());
 
         // The density of the row does not depend on the picture: a row without

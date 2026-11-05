@@ -1,5 +1,7 @@
 package net.programmierecke.radiodroid2;
 
+
+import net.programmierecke.radiodroid2.utils.AppPreferences;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -11,8 +13,6 @@ import android.widget.Toast;
 
 import androidx.fragment.app.Fragment;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
-import androidx.preference.PreferenceManager;
-
 import java.util.HashMap;
 import java.util.Map;
 
@@ -90,7 +90,7 @@ public class FragmentBase extends Fragment {
             task = null;
         }
 
-        SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(getContext());
+        SharedPreferences sharedPref = AppPreferences.of(getContext());
         final boolean show_broken = sharedPref.getBoolean("show_broken", false);
 
         final Map<String, String> p = new HashMap<>();

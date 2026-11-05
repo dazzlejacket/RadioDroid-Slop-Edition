@@ -1,5 +1,7 @@
 package net.programmierecke.radiodroid2;
 
+
+import net.programmierecke.radiodroid2.utils.AppPreferences;
 import static net.programmierecke.radiodroid2.service.MediaSessionCallback.EXTRA_STATION_UUID;
 
 import android.Manifest;
@@ -56,8 +58,6 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
-import androidx.preference.PreferenceManager;
-
 import com.bytehamster.lib.preferencesearch.SearchPreferenceResult;
 import com.bytehamster.lib.preferencesearch.SearchPreferenceResultListener;
 import com.google.android.material.appbar.AppBarLayout;
@@ -219,8 +219,8 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         super.onCreate(savedInstanceState);
 
         if (sharedPref == null) {
-            PreferenceManager.setDefaultValues(this, R.xml.preferences, false);
-            sharedPref = PreferenceManager.getDefaultSharedPreferences(this);
+            AppPreferences.writeTheDefaultValues(this, R.xml.preferences);
+            sharedPref = AppPreferences.of(this);
         }
         setTheme(Utils.getThemeResId(this));
 

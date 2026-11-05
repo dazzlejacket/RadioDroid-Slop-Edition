@@ -1,5 +1,7 @@
 package net.programmierecke.radiodroid2.station;
 
+
+import net.programmierecke.radiodroid2.utils.AppPreferences;
 import android.content.SharedPreferences;
 import net.programmierecke.radiodroid2.logging.AppLog;
 import android.util.TypedValue;
@@ -10,7 +12,6 @@ import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.FragmentActivity;
-import androidx.preference.PreferenceManager;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -76,7 +77,7 @@ public class ItemAdapterIconOnlyStation extends ItemAdapaterContextMenuStation i
     public void onBindViewHolder(final ItemAdapterStation.StationViewHolder holder, int position) {
         final DataRadioStation station = filteredStationsList.get(position);
 
-        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getContext().getApplicationContext());
+        SharedPreferences prefs = AppPreferences.of(getContext().getApplicationContext());
         boolean useCircularIcons = Utils.useCircularIcons(getContext());
 
         if (station.hasIcon()) {

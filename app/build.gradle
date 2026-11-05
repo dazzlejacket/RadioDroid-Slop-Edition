@@ -105,7 +105,22 @@ android {
         // The following argument makes the Android Test Orchestrator run its
         // "pm clear" command after each test invocation. This command ensures
         // that the app's state is completely cleared between tests.
-        testInstrumentationRunnerArguments clearPackageData: 'true'
+        //
+        // The checks of the workspace are hermetic: the requests of the app go
+        // to a server of the checks, and the data of the app lives in the
+        // database and in the preferences of the checks. The checks that need
+        // the real network of the phone carry the mark LiveNetwork, and they
+        // are left out of the hermetic run. The run with the real network is
+        // a run of its own:
+        //
+        //     gradlew connectedFreeDebugAndroidTest -PliveNetworkTests
+        if (project.hasProperty('liveNetworkTests')) {
+            testInstrumentationRunnerArguments clearPackageData: 'true',
+                    category: 'net.programmierecke.radiodroid2.tests.LiveNetwork'
+        } else {
+            testInstrumentationRunnerArguments clearPackageData: 'true',
+                    notCategory: 'net.programmierecke.radiodroid2.tests.LiveNetwork'
+        }
 
         // buildConfigField "java.util.concurrent.atomic.AtomicBoolean", "IS_TESTING", "new java.util.concurrent.atomic.AtomicBoolean(false)"
         buildConfigField "boolean", "IS_TESTING", "false"

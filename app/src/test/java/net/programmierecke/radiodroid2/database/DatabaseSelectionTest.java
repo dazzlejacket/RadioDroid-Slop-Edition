@@ -132,4 +132,57 @@ class DatabaseSelectionTest {
         assertTrue(DatabaseSelection.isScratchOfTheApp("test_playlist.m3u"));
         assertTrue(DatabaseSelection.isScratchOfTheApp("profileInstalled"));
     }
+
+    /**
+     * The runner of the tests puts the marker of the checks in place itself.
+     *
+     * <p>The marker used to be put there by the scripts of the workspace, and
+     * the orchestrator of the tests clears the data of the app after every
+     * test. The marker was gone with it, and the app went back to the
+     * database of the user in the middle of the run of the tests.</p>
+     */
+    @Test
+    void theMarkerCanBePutInPlace(@TempDir File files) {
+        assertFalse(DatabaseSelection.theChecksAreRunning(files));
+
+        assertTrue(DatabaseSelection.markThatTheChecksAreRunning(files));
+
+        assertTrue(DatabaseSelection.theChecksAreRunning(files));
+    }
+
+    /**
+     * The marker that is already there is not made again, and the checks
+     * still run.
+     */
+    @Test
+    void theMarkerCanBePutInPlaceTwice(@TempDir File files) {
+        assertTrue(DatabaseSelection.markThatTheChecksAreRunning(files));
+        assertTrue(DatabaseSelection.markThatTheChecksAreRunning(files));
+        assertTrue(DatabaseSelection.theChecksAreRunning(files));
+    }
+
+    /**
+     * The marker can be taken away again, so that the app goes back to the
+     * files of the user.
+     */
+    @Test
+    void theMarkerCanBeTakenAway(@TempDir File files) {
+        assertTrue(DatabaseSelection.markThatTheChecksAreRunning(files));
+
+        assertTrue(DatabaseSelection.forgetThatTheChecksAreRunning(files));
+
+        assertFalse(DatabaseSelection.theChecksAreRunning(files));
+    }
+
+    /**
+     * The settings of the checks are in a file of their own, so that a check
+     * cannot change the settings of the user.
+     */
+    @Test
+    void theSettingsOfTheChecksAreInAFileOfTheirOwn() {
+        assertEquals("radiodroid_settings_of_the_checks",
+                DatabaseSelection.SETTINGS_OF_THE_CHECKS);
+        assertNotEquals("net.programmierecke.radiodroid2_preferences",
+                DatabaseSelection.SETTINGS_OF_THE_CHECKS);
+    }
 }

@@ -4,8 +4,7 @@ import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.matcher.ViewMatchers.isDescendantOfA;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static net.programmierecke.radiodroid2.tests.utils.RecyclerViewMatcher.withRecyclerView;
-import static org.hamcrest.core.StringStartsWith.startsWith;
-import static org.junit.Assert.assertThat;
+import static org.junit.Assume.assumeTrue;
 
 import android.os.Build;
 
@@ -15,17 +14,15 @@ import androidx.test.espresso.action.ViewActions;
 import androidx.test.filters.LargeTest;
 import androidx.test.rule.ActivityTestRule;
 
-import com.yariksoffice.lingver.Lingver;
-
 import net.programmierecke.radiodroid2.ActivityMain;
 import net.programmierecke.radiodroid2.BuildConfig;
 import net.programmierecke.radiodroid2.R;
 import net.programmierecke.radiodroid2.tests.utils.FirstViewMatcher;
+import net.programmierecke.radiodroid2.tests.utils.TestLocales;
 import net.programmierecke.radiodroid2.tests.utils.TestUtils;
 import net.programmierecke.radiodroid2.tests.utils.ViewPagerIdlingResource;
 
 import org.hamcrest.core.AllOf;
-import org.hamcrest.core.Is;
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
@@ -47,7 +44,11 @@ public class UILangTest {
             = new ActivityTestRule<ActivityMain>(ActivityMain.class) {
         @Override
         protected void beforeActivityLaunched() {
-            Lingver.init(ApplicationProvider.getApplicationContext(), locale);
+            // Lingver may be initialized only once in the life of a process,
+            // and the check needs a different language for every parameter.
+            // The instance is made once and the language is changed after
+            // that.
+            TestLocales.use(ApplicationProvider.getApplicationContext(), locale);
             super.beforeActivityLaunched();
         }
     };
@@ -94,15 +95,15 @@ public class UILangTest {
 
     @Before
     public void setUp() {
-        try {
-            assertThat("Locale is not supported", getCurrentLocale(), Is.is(locale));
+        // A language that the system of the phone cannot show is not a
+        // failure of the app, but the check cannot say anything about it
+        // either. Such a language is skipped and the run says so, instead of
+        // the check passing without having done anything.
+        assumeTrue("the system of the phone cannot show the language " + locale,
+                getCurrentLocale().equals(locale));
 
-            TestUtils.populateFavourites(ApplicationProvider.getApplicationContext(), STATIONS_COUNT);
-            TestUtils.populateHistory(ApplicationProvider.getApplicationContext(), STATIONS_COUNT);
-        } catch (AssertionError e) {
-            assertThat(e.getMessage(), startsWith("Locale is not supported"));
-        }
-
+        TestUtils.populateFavourites(ApplicationProvider.getApplicationContext(), STATIONS_COUNT);
+        TestUtils.populateHistory(ApplicationProvider.getApplicationContext(), STATIONS_COUNT);
     }
 
     @Test

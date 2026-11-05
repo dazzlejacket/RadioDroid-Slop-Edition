@@ -8,13 +8,13 @@
  */
 package net.programmierecke.radiodroid2.webdav;
 
+
+import net.programmierecke.radiodroid2.utils.AppPreferences;
 import android.content.Context;
 import android.content.SharedPreferences;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.preference.PreferenceManager;
-
 /**
  * Reads and writes the WebDAV settings in the default preferences.
  *
@@ -35,7 +35,7 @@ public final class WebDavSettingsStore {
 
     @NonNull
     private static SharedPreferences preferences(@NonNull Context context) {
-        return PreferenceManager.getDefaultSharedPreferences(context.getApplicationContext());
+        return AppPreferences.of(context.getApplicationContext());
     }
 
     public static boolean isEnabled(@NonNull Context context) {

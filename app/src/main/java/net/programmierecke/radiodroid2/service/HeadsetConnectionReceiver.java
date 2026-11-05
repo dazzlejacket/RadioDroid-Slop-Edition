@@ -1,5 +1,7 @@
 package net.programmierecke.radiodroid2.service;
 
+
+import net.programmierecke.radiodroid2.utils.AppPreferences;
 import android.bluetooth.BluetoothA2dp;
 import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothHeadset;
@@ -9,8 +11,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.media.AudioManager;
-
-import androidx.preference.PreferenceManager;
 
 import net.programmierecke.radiodroid2.HistoryManager;
 import net.programmierecke.radiodroid2.RadioDroidApp;
@@ -28,7 +28,7 @@ public class HeadsetConnectionReceiver extends BroadcastReceiver {
             return;
         }
 
-        SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(context);
+        SharedPreferences sharedPref = AppPreferences.of(context);
 
         boolean resumeOnWiredHeadset = sharedPref.getBoolean("auto_resume_on_wired_headset_connection", false);
         boolean resumeOnBluetoothHeadset = sharedPref.getBoolean("auto_resume_on_bluetooth_a2dp_connection", false);

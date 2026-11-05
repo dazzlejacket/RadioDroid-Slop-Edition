@@ -1,6 +1,8 @@
 package net.programmierecke.radiodroid2.players.exoplayer;
 
 
+
+import net.programmierecke.radiodroid2.utils.AppPreferences;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.net.Uri;
@@ -11,8 +13,6 @@ import net.programmierecke.radiodroid2.logging.Diagnostics;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.preference.PreferenceManager;
-
 import androidx.media3.common.C;
 import androidx.media3.exoplayer.DefaultLoadControl;
 import androidx.media3.exoplayer.ExoPlayer;
@@ -245,7 +245,7 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
 
         // Rewind feature: on by default, opt-out via settings. When disabled, no back-buffer
         // and no ring buffer are kept, so there is zero extra memory/CPU.
-        rewindEnabled = PreferenceManager.getDefaultSharedPreferences(context.getApplicationContext())
+        rewindEnabled = AppPreferences.of(context.getApplicationContext())
                 .getBoolean("enable_rewind", true);
 
         if (player != null) {
@@ -290,7 +290,7 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
 
         isHls = Utils.urlIndicatesHlsStream(streamUrl);
 
-        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context.getApplicationContext());
+        SharedPreferences prefs = AppPreferences.of(context.getApplicationContext());
         final int retryTimeout = prefs.getInt("settings_retry_timeout", 10);
         final int retryDelay = prefs.getInt("settings_retry_delay", 1000);
 
@@ -866,7 +866,7 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
 
     void resumeWhenNetworkConnected() {
         playerThreadHandler.post(() -> {
-            SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(context);
+            SharedPreferences sharedPref = AppPreferences.of(context);
             int resumeWithin = sharedPref.getInt("settings_resume_within", 60);
             if (resumeWithin > 0) {
                 AppLog.d(TAG, "Trying to resume playback within " + resumeWithin + "s.");
@@ -976,7 +976,7 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
         // the file. Zero means that the recording starts with the stream.
         int preRecordSeconds = 0;
         if (context != null) {
-            SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context.getApplicationContext());
+            SharedPreferences prefs = AppPreferences.of(context.getApplicationContext());
             // The setting is written by a preference that writes a text, so
             // the number can be a text as well.
             preRecordSeconds = PreferenceValues.getInt(prefs, "settings_prerecord_seconds", 0);
@@ -1453,7 +1453,7 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
         // A retry must not hammer the server of the station, so the delay has
         // a sensible minimum even when the user sets a very small value.
         final int MIN_RETRY_DELAY_MS = 500;
-        final SharedPreferences sharedPrefs = PreferenceManager.getDefaultSharedPreferences(context);
+        final SharedPreferences sharedPrefs = AppPreferences.of(context);
 
         // We need to read the retry delay here on each error again because the user might change
         // this value between retries and experiment with different vales to get the best result for

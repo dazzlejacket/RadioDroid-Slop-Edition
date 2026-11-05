@@ -1,5 +1,7 @@
 package net.programmierecke.radiodroid2.service;
 
+
+import net.programmierecke.radiodroid2.utils.AppPreferences;
 import android.content.SharedPreferences;
 import android.content.res.Resources;
 import android.net.Uri;
@@ -11,8 +13,6 @@ import android.support.v4.media.MediaBrowserCompat;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.media.MediaBrowserServiceCompat;
-import androidx.preference.PreferenceManager;
-
 import static androidx.media.utils.MediaConstants.DESCRIPTION_EXTRAS_KEY_CONTENT_STYLE_BROWSABLE;
 import static androidx.media.utils.MediaConstants.DESCRIPTION_EXTRAS_KEY_CONTENT_STYLE_PLAYABLE;
 import static androidx.media.utils.MediaConstants.DESCRIPTION_EXTRAS_VALUE_CONTENT_STYLE_GRID_ITEM;
@@ -156,7 +156,7 @@ public class RadioDroidBrowser {
     public MediaBrowserServiceCompat.BrowserRoot onGetRoot(@NonNull String clientPackageName,
                                                            int clientUid,
                                                            @Nullable Bundle rootHints) {
-        SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(
+        SharedPreferences sharedPref = AppPreferences.of(
                 radioDroidApp.getApplicationContext().getApplicationContext());
 
         Bundle extras = new Bundle();

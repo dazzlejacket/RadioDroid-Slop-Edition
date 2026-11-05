@@ -1,12 +1,13 @@
 package net.programmierecke.radiodroid2.alarm;
 
+
+import net.programmierecke.radiodroid2.utils.AppPreferences;
 import android.app.AlarmManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Build;
-import android.preference.PreferenceManager;
 import net.programmierecke.radiodroid2.logging.AppLog;
 
 import net.programmierecke.radiodroid2.BuildConfig;
@@ -42,7 +43,7 @@ public class RadioAlarmManager {
         this.context = context;
         load();
 
-//        SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(context);
+//        SharedPreferences sharedPref = AppPreferences.of(context);
 //        SharedPreferences.OnSharedPreferenceChangeListener listener = new SharedPreferences.OnSharedPreferenceChangeListener() {
 //            public void onSharedPreferenceChanged(SharedPreferences prefs, String key) {
 //                if (callback != null) {
@@ -95,7 +96,7 @@ public class RadioAlarmManager {
     }
 
     void save(){
-        SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(context);
+        SharedPreferences sharedPref = AppPreferences.of(context);
         SharedPreferences.Editor editor = sharedPref.edit();
 
         String items = "";
@@ -129,7 +130,7 @@ public class RadioAlarmManager {
         list.clear();
         if(BuildConfig.DEBUG) { AppLog.d("ALARM","load()"); }
 
-        SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(context);
+        SharedPreferences sharedPref = AppPreferences.of(context);
         String ids = sharedPref.getString("alarm.ids", "");
         if (!ids.equals("")) {
             String[] idsArr = ids.split(",");

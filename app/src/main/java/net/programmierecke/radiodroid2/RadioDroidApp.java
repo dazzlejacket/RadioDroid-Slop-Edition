@@ -1,5 +1,7 @@
 package net.programmierecke.radiodroid2;
 
+
+import net.programmierecke.radiodroid2.utils.AppPreferences;
 import android.app.UiModeManager;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
@@ -9,8 +11,6 @@ import android.app.Application;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatDelegate;
-import androidx.preference.PreferenceManager;
-
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.integration.okhttp3.OkHttpUrlLoader;
 import com.bumptech.glide.load.model.GlideUrl;
@@ -101,6 +101,11 @@ public class RadioDroidApp extends Application {
     public void onCreate() {
         super.onCreate();
 
+        // The file of the settings is chosen before anything reads it. While
+        // the checks of the workspace run, the settings live in a file of
+        // their own, so that a check cannot change the settings of the user.
+        AppPreferences.prepare(this);
+
         // The log is prepared first, so the lines of the start of the app
         // are in it as well.
         AppLog.init(this);
@@ -175,6 +180,19 @@ public class RadioDroidApp extends Application {
 
     public void setTestsInterceptor(Interceptor testsInterceptor) {
         this.testsInterceptor = testsInterceptor;
+    }
+
+    /**
+     * The requests of the app go to the network of the phone.
+     *
+     * <p>While the checks of the workspace run, the requests of the app go to
+     * a server of the checks. A check that needs the real network - a check
+     * of the streams of the radio stations - says so, and the requests go out
+     * again.</p>
+     */
+    public void useTheRealNetwork() {
+        this.testsInterceptor = null;
+        rebuildHttpClient();
     }
 
     public void rebuildHttpClient() {
@@ -324,7 +342,7 @@ public class RadioDroidApp extends Application {
     }
 
     public boolean setCurrentOkHttpProxy(@NonNull OkHttpClient.Builder builder) {
-        SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(this);
+        SharedPreferences sharedPref = AppPreferences.of(this);
         ProxySettings proxySettings = ProxySettings.fromPreferences(sharedPref);
         if (proxySettings != null) {
             // proxy settings are not valid

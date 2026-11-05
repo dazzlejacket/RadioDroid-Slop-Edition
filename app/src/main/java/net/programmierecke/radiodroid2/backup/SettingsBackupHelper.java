@@ -8,12 +8,12 @@
  */
 package net.programmierecke.radiodroid2.backup;
 
+
+import net.programmierecke.radiodroid2.utils.AppPreferences;
 import android.content.Context;
 import android.content.SharedPreferences;
 
 import androidx.annotation.NonNull;
-import androidx.preference.PreferenceManager;
-
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -74,7 +74,7 @@ public final class SettingsBackupHelper {
 
     /** The number of settings that would be exported. */
     public static int countExportableKeys(@NonNull Context context) {
-        SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(context.getApplicationContext());
+        SharedPreferences preferences = AppPreferences.of(context.getApplicationContext());
         int count = 0;
         for (String key : preferences.getAll().keySet()) {
             if (!EXCLUDED_KEYS.contains(key)) {
@@ -90,7 +90,7 @@ public final class SettingsBackupHelper {
      * @return the number of exported keys.
      */
     public static int export(@NonNull Context context, @NonNull OutputStream out) throws IOException {
-        SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(context.getApplicationContext());
+        SharedPreferences preferences = AppPreferences.of(context.getApplicationContext());
         Map<String, ?> all = preferences.getAll();
 
         JSONObject settings = new JSONObject();
@@ -183,7 +183,7 @@ public final class SettingsBackupHelper {
             throw new IOException("Missing settings section");
         }
 
-        SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(context.getApplicationContext());
+        SharedPreferences preferences = AppPreferences.of(context.getApplicationContext());
         SharedPreferences.Editor editor = preferences.edit();
         int count = 0;
         Iterator<String> keys = settings.keys();

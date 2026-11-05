@@ -1,5 +1,7 @@
 package net.programmierecke.radiodroid2;
 
+
+import net.programmierecke.radiodroid2.utils.AppPreferences;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.drawable.Drawable;
@@ -9,7 +11,6 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
-import androidx.preference.PreferenceManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
@@ -54,7 +55,7 @@ public class FragmentCategories extends FragmentBase {
 
         Context ctx = getContext();
         if (sharedPref == null) {
-            sharedPref = PreferenceManager.getDefaultSharedPreferences(ctx);
+            sharedPref = AppPreferences.of(ctx);
         }
 
         boolean show_single_use_tags = sharedPref.getBoolean("single_use_tags", false);

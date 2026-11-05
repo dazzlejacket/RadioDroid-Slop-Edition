@@ -1,5 +1,7 @@
 package net.programmierecke.radiodroid2;
 
+
+import net.programmierecke.radiodroid2.utils.AppPreferences;
 import android.Manifest;
 import android.app.UiModeManager;
 import android.content.ContentResolver;
@@ -26,8 +28,6 @@ import androidx.core.content.ContextCompat;
 import androidx.core.content.PermissionChecker;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
-import androidx.preference.PreferenceManager;
-
 import com.mikepenz.iconics.IconicsColor;
 import com.mikepenz.iconics.IconicsDrawable;
 import com.mikepenz.iconics.IconicsSize;
@@ -744,7 +744,7 @@ public class Utils {
     }
 
     public static void showPlaySelection(final RadioDroidApp radioDroidApp, final DataRadioStation station, final FragmentManager fragmentManager) {
-        SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(radioDroidApp);
+        SharedPreferences sharedPref = AppPreferences.of(radioDroidApp);
         final boolean externalAvailable = sharedPref.getBoolean("play_external", false);
 
         CastHandler castHandler = radioDroidApp.getCastHandler();
@@ -786,7 +786,7 @@ public class Utils {
     //  PlayerServiceUtil as a proxy between common code and the service.
     public static void playAndWarnIfMetered(RadioDroidApp radioDroidApp, DataRadioStation station, PlayerType playerType,
                                             Runnable playFunc, MeteredWarningCallback warningCallback) {
-        SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(radioDroidApp);
+        SharedPreferences sharedPref = AppPreferences.of(radioDroidApp);
         final boolean warnOnMetered = sharedPref.getBoolean("warn_no_wifi", false);
 
         if (warnOnMetered && ConnectivityChecker.getCurrentConnectionType(radioDroidApp) == ConnectivityChecker.ConnectionType.METERED) {
@@ -803,7 +803,7 @@ public class Utils {
     public static boolean shouldLoadIcons(final Context context) {
         switch (loadIcons) {
             case -1:
-                if (PreferenceManager.getDefaultSharedPreferences(context.getApplicationContext()).getBoolean("load_icons", false)) {
+                if (AppPreferences.of(context.getApplicationContext()).getBoolean("load_icons", false)) {
                     loadIcons = 1;
                     return true;
                 } else {
@@ -837,7 +837,7 @@ public class Utils {
      * was made on purpose, so the theme of the system is used for them.</p>
      */
     public static String getTheme(final Context context) {
-        SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(context);
+        SharedPreferences sharedPref = AppPreferences.of(context);
         return AppTheme.resolve(sharedPref.getString(PREF_THEME, null));
     }
 
@@ -892,7 +892,7 @@ public class Utils {
      * value that the user wrote himself is used as it is.</p>
      */
     public static List<String> getMetadataSeparators(final Context context) {
-        SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(context);
+        SharedPreferences sharedPref = AppPreferences.of(context);
 
         String configured = sharedPref.getString(PREF_METADATA_SEPARATORS, null);
         if (configured == null || configured.equals(TrackTitleSplitter.DEFAULT_SEPARATOR)) {
@@ -912,7 +912,7 @@ public class Utils {
     }
 
     public static boolean useCircularIcons(final Context context) {
-        SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(context);
+        SharedPreferences sharedPref = AppPreferences.of(context);
         return sharedPref.getBoolean("circular_icons", false);
     }
 
@@ -970,7 +970,7 @@ public class Utils {
     }
 
     public static boolean bottomNavigationEnabled(Context context) {
-        SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(context);
+        SharedPreferences sharedPref = AppPreferences.of(context);
         return sharedPref.getBoolean("bottom_navigation", true);
     }
 

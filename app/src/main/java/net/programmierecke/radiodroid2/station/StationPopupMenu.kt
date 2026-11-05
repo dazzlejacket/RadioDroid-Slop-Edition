@@ -1,11 +1,12 @@
 package net.programmierecke.radiodroid2.station
 
+
+import net.programmierecke.radiodroid2.utils.AppPreferences
 import android.content.Context
 import android.os.Build
 import android.view.Gravity
 import android.view.View
 import androidx.fragment.app.FragmentActivity
-import androidx.preference.PreferenceManager
 import com.github.zawadz88.materialpopupmenu.MaterialPopupMenu
 import com.github.zawadz88.materialpopupmenu.popupMenu
 import com.mikepenz.iconics.IconicsDrawable
@@ -21,7 +22,7 @@ import net.programmierecke.radiodroid2.players.selector.PlayerType
 object StationPopupMenu {
     fun open(view: View, context: Context, activity: FragmentActivity, station: DataRadioStation, itemAdapterStation: ItemAdapterStation): MaterialPopupMenu {
         val rootView = view.rootView
-        val sharedPref = PreferenceManager.getDefaultSharedPreferences(activity.applicationContext)
+        val sharedPref = AppPreferences.of(activity.applicationContext)
         val play_external = sharedPref.getBoolean("play_external", false)
         val gravity = if (view.y + view.height > view.rootView.height / 2) Gravity.TOP else Gravity.BOTTOM
         val popupMenu = popupMenu {
