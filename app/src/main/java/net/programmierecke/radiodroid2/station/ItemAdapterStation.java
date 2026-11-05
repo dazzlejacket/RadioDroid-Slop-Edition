@@ -161,6 +161,11 @@ public class ItemAdapterStation
         public void onClick(View view) {
             if (stationActionsListener != null) {
                 int pos = getAdapterPosition();
+                // The row may be gone already: a list that changed under the
+                // finger of the user takes the row away.
+                if (pos == RecyclerView.NO_POSITION || pos >= filteredStationsList.size()) {
+                    return;
+                }
                 stationActionsListener.onStationClick(filteredStationsList.get(pos), pos);
             }
         }
@@ -329,7 +334,9 @@ public class ItemAdapterStation
                         }
 
                         int position = holder.getAdapterPosition();
-                        notifyItemChanged(position);
+                        if (StationListLookup.mayBeNotified(position, getItemCount())) {
+                            notifyItemChanged(position);
+                        }
                     }
                 });
             }
@@ -434,7 +441,9 @@ public class ItemAdapterStation
                 holder.buttonBookmark.setOnClickListener(view -> {
                     StationActions.markAsFavourite(getContext(), station);
                     int position1 = holder.getAdapterPosition();
-                    notifyItemChanged(position1);
+                    if (StationListLookup.mayBeNotified(position1, getItemCount())) {
+                        notifyItemChanged(position1);
+                    }
                 });
             }
 
@@ -502,7 +511,13 @@ public class ItemAdapterStation
 
     @Override
     public void onSwiped(StationViewHolder viewHolder, int direction) {
-        stationActionsListener.onStationSwiped(filteredStationsList.get(viewHolder.getAdapterPosition()));
+        final int position = viewHolder.getAdapterPosition();
+        // The row may be gone already: a list that changed under the finger
+        // of the user takes the row away.
+        if (position == RecyclerView.NO_POSITION || position >= filteredStationsList.size()) {
+            return;
+        }
+        stationActionsListener.onStationSwiped(filteredStationsList.get(position));
     }
 
     @Override
@@ -645,14 +660,14 @@ public class ItemAdapterStation
         }
 
         // Notify prev item change
-        if (expandedPosition != -1) {
+        if (StationListLookup.mayBeNotified(expandedPosition, getItemCount())) {
             notifyItemChanged(expandedPosition);
         }
 
         expandedPosition = expandedPosition == position ? -1 : position;
 
         // Notify current item changed
-        if (expandedPosition != -1) {
+        if (StationListLookup.mayBeNotified(expandedPosition, getItemCount())) {
             notifyItemChanged(expandedPosition);
         }
     }
@@ -664,6 +679,7 @@ public class ItemAdapterStation
         int oldPlayingStationPosition = playingStationPosition;
 
         String currentStationUuid = PlayerServiceUtil.getStationId();
+        playingStationPosition = -1;
         for (int i = 0; i < filteredStationsList.size(); i++) {
             if (filteredStationsList.get(i).StationUuid.equals(currentStationUuid)) {
                 playingStationPosition = i;
@@ -671,9 +687,13 @@ public class ItemAdapterStation
             }
         }
         if (playingStationPosition != oldPlayingStationPosition) {
-            if (oldPlayingStationPosition > -1)
+            // The list may have become shorter while the row was open. A row
+            // that is not in the list any more may not be told about a
+            // change: the recycler would end the app with "Inconsistency
+            // detected. Invalid view holder adapter position".
+            if (StationListLookup.mayBeNotified(oldPlayingStationPosition, getItemCount()))
                 notifyItemChanged(oldPlayingStationPosition);
-            if (playingStationPosition > -1)
+            if (StationListLookup.mayBeNotified(playingStationPosition, getItemCount()))
                 notifyItemChanged(playingStationPosition);
         }
     }

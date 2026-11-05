@@ -16,6 +16,7 @@ import net.programmierecke.radiodroid2.RadioDroidApp
 import net.programmierecke.radiodroid2.service.MediaSessionCallback
 import java.io.IOException
 import java.util.*
+import java.util.concurrent.Executors
 
 private const val INVALID_CONTENT_ID: Long = -1
 
@@ -37,6 +38,16 @@ fun <T : BaseProgram> Cursor.asSequence(fromCursor: (Cursor) -> T): Sequence<T> 
 class TvChannelManager(val app: RadioDroidApp) : Observer {
     private val helper = PreviewChannelHelper(app)
     private var channelId = INVALID_CONTENT_ID
+
+    /**
+     * The publishing of the channels of the car is done on a thread of its
+     * own: it writes into the provider of the television system, and the
+     * observers of the list of the favourites are called on the thread of
+     * the user interface.
+     */
+    private val publisher = Executors.newSingleThreadExecutor { runnable ->
+        Thread(runnable, "RadioDroidTvChannels")
+    }
 
     init {
         if (Build.VERSION.SDK_INT >= 26) {
@@ -129,7 +140,11 @@ class TvChannelManager(val app: RadioDroidApp) : Observer {
     }
 
     override fun update(p0: Observable?, p1: Any?) {
-        publishStarred()
+        // The observers of the list of the favourites are called on the
+        // thread of the user interface, and publishing the channels of the
+        // car writes into the provider of the television system. The work
+        // therefore goes to the thread of its own.
+        publisher.execute { publishStarred() }
     }
 
     companion object {

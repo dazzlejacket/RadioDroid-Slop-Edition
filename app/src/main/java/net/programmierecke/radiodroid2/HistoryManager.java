@@ -20,8 +20,8 @@ public class HistoryManager extends StationSaveManager{
     public void add(DataRadioStation station){
         DataRadioStation stationFromHistory = getById(station.StationUuid);
         if (stationFromHistory != null) {
-            listStations.remove(stationFromHistory);
-            listStations.add(0, stationFromHistory);
+            stationList.removeEqual(stationFromHistory);
+            stationList.addFirst(stationFromHistory);
             Save();
             return;
         }
@@ -30,9 +30,15 @@ public class HistoryManager extends StationSaveManager{
         super.addFront(station);
     }
 
+    /**
+     * Keeps the list of the history at its size.
+     *
+     * <p>The list that is kept is a list of its own and not a view of the
+     * old one. A view would still be changed by the next station that is
+     * added, and the history would grow past the size it is meant to
+     * have.</p>
+     */
     private void cutList(int count){
-        if (listStations.size() > count){
-            listStations = listStations.subList(0,count);
-        }
+        stationList.keepFirst(count);
     }
 }

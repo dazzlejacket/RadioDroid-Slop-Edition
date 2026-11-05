@@ -20,6 +20,7 @@ import net.programmierecke.radiodroid2.R;
 import net.programmierecke.radiodroid2.Utils;
 import net.programmierecke.radiodroid2.logging.AppLog;
 import net.programmierecke.radiodroid2.station.live.StreamLiveInfo;
+import net.programmierecke.radiodroid2.utils.UiDelivery;
 
 import java.io.File;
 import java.io.IOException;
@@ -45,10 +46,20 @@ public class RecordingsManager {
     private final Context context;
 
     /**
-     * The observers of the list of the recordings are called on the thread of
-     * the user interface, because they touch the views of the player.
+     * The handler of the thread of the user interface.
      */
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
+
+    /**
+     * The observers of the list of the recordings are called on the thread of
+     * the user interface, because they touch the views of the player.
+     *
+     * <p>The rule that decides on which thread the observers are called lives
+     * in {@link UiDelivery}, so that there is one place for it in the app.</p>
+     */
+    private final UiDelivery uiDelivery = new UiDelivery(
+            work -> mainHandler.post(work),
+            Looper.getMainLooper().getThread());
 
     private class RecordingsObservable extends Observable {
         @Override
@@ -586,14 +597,12 @@ public class RecordingsManager {
      *
      * <p>The observers update the views of the player, so they are called on
      * the thread of the user interface. The list is also read from the thread
-     * that stops a recording.</p>
+     * that stops a recording. The rule that decides on which thread the
+     * observers are called lives in {@link UiDelivery}, so that there is one
+     * place for it in the app.</p>
      */
     private void notifySavedRecordingsChanged() {
-        if (Looper.myLooper() == Looper.getMainLooper()) {
-            savedRecordingsObservable.notifyObservers();
-        } else {
-            mainHandler.post(savedRecordingsObservable::notifyObservers);
-        }
+        uiDelivery.deliver(savedRecordingsObservable::notifyObservers);
     }
 
     @androidx.annotation.RequiresApi(api = Build.VERSION_CODES.Q)

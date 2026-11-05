@@ -64,12 +64,24 @@ public class FragmentStarred extends Fragment implements IAdapterRefreshable, Ob
     public void RefreshListGui() {
         if (BuildConfig.DEBUG) AppLog.d(TAG, "refreshing the stations list.");
 
-        ItemAdapterStation adapter = (ItemAdapterStation) rvStations.getAdapter();
+        final RecyclerView recyclerView = rvStations;
+        if (recyclerView == null) {
+            // The view of the fragment is gone. A notification of the list
+            // can arrive after the screen was turned, and a screen without a
+            // view has nothing to draw.
+            return;
+        }
 
-        if (BuildConfig.DEBUG) AppLog.d(TAG, "stations count:" + favouriteManager.listStations.size());
+        ItemAdapterStation adapter = (ItemAdapterStation) recyclerView.getAdapter();
 
-        adapter.updateList(this, favouriteManager.listStations);
-        updateListState();
+        final List<DataRadioStation> stations = favouriteManager.snapshot();
+
+        if (BuildConfig.DEBUG) AppLog.d(TAG, "stations count:" + stations.size());
+
+        if (adapter != null) {
+            adapter.updateList(this, stations);
+        }
+        updateListState(stations.isEmpty());
     }
 
     /**
@@ -78,11 +90,11 @@ public class FragmentStarred extends Fragment implements IAdapterRefreshable, Ob
      * <p>An empty list without a word looks like a broken screen, so the user
      * is told what to do to get a station into the list.</p>
      */
-    private void updateListState() {
+    private void updateListState(boolean empty) {
         if (listState == null) {
             return;
         }
-        if (favouriteManager.listStations.isEmpty()) {
+        if (empty) {
             listState.showEmpty(getString(R.string.favorites_empty));
         } else {
             listState.showList();
@@ -95,7 +107,6 @@ public class FragmentStarred extends Fragment implements IAdapterRefreshable, Ob
 
         RadioDroidApp radioDroidApp = (RadioDroidApp) requireActivity().getApplication();
         favouriteManager = radioDroidApp.getFavouriteManager();
-        favouriteManager.addObserver(this);
 
         // Inflate the layout for this fragment
         View view = inflater.inflate(R.layout.fragment_stations, container, false);
@@ -170,6 +181,12 @@ public class FragmentStarred extends Fragment implements IAdapterRefreshable, Ob
 
         RefreshListGui();
 
+        // The observer is added at the end, when the view is there. A
+        // notification that arrives before the view exists would find
+        // nothing to draw, and a notification that arrives after the view is
+        // gone would draw into a view that is no longer on the screen.
+        favouriteManager.addObserver(this);
+
         return view;
     }
 
@@ -177,7 +194,7 @@ public class FragmentStarred extends Fragment implements IAdapterRefreshable, Ob
         RadioDroidApp radioDroidApp = (RadioDroidApp) getActivity().getApplication();
         final OkHttpClient httpClient = radioDroidApp.getHttpClient();
         final Context refreshContext = requireContext().getApplicationContext();
-        final List<DataRadioStation> saved = new ArrayList<>(favouriteManager.listStations);
+        final List<DataRadioStation> saved = favouriteManager.snapshot();
 
         task = new AsyncTask<Void, Void, List<DataRadioStation>>() {
             @Override
@@ -226,17 +243,23 @@ public class FragmentStarred extends Fragment implements IAdapterRefreshable, Ob
 
     @Override
     public void onDestroyView() {
+        // The observer is removed first: a notification that is on its way
+        // must not find a view that is being torn down.
+        if (favouriteManager != null) {
+            favouriteManager.deleteObserver(this);
+        }
+        if (rvStations != null) {
+            rvStations.setAdapter(null);
+            rvStations = null;
+        }
+        listState = null;
         super.onDestroyView();
-
-        rvStations.setAdapter(null);
-
-        RadioDroidApp radioDroidApp = (RadioDroidApp) requireActivity().getApplication();
-        favouriteManager = radioDroidApp.getFavouriteManager();
-        favouriteManager.deleteObserver(this);
     }
 
     @Override
     public void update(Observable o, Object arg) {
+        // The manager calls its observers on the thread of the user
+        // interface, so the view may be touched here.
         RefreshListGui();
     }
 

@@ -62,4 +62,20 @@ public final class StationListLookup {
         }
         return new ArrayList<>(stations);
     }
+
+    /**
+     * Whether a place of the list may be told about a change.
+     *
+     * <p>A list that got shorter while a row was open leaves a place behind
+     * that is not in the list any more. The recycler is then told about a
+     * place that does not exist, and it ends the app with "Inconsistency
+     * detected. Invalid view holder adapter position".</p>
+     *
+     * @param position  the place of the row.
+     * @param itemCount the number of rows the list has now.
+     * @return whether the row exists and may be told about a change.
+     */
+    public static boolean mayBeNotified(int position, int itemCount) {
+        return position >= 0 && position < itemCount;
+    }
 }

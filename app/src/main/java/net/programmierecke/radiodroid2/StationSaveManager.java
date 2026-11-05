@@ -11,6 +11,8 @@ import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Environment;
+import android.os.Handler;
+import android.os.Looper;
 import android.preference.PreferenceManager;
 import android.provider.MediaStore;
 import net.programmierecke.radiodroid2.logging.AppLog;
@@ -22,7 +24,9 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
 import net.programmierecke.radiodroid2.database.DatabaseSelection;
 import net.programmierecke.radiodroid2.station.DataRadioStation;
+import net.programmierecke.radiodroid2.station.StationListOwner;
 import net.programmierecke.radiodroid2.station.StationNameMatcher;
+import net.programmierecke.radiodroid2.utils.UiDelivery;
 
 import org.json.JSONArray;
 
@@ -52,7 +56,26 @@ public class StationSaveManager extends Observable {
     }
 
     Context context;
-    List<DataRadioStation> listStations = new ArrayList<DataRadioStation>();
+
+    /**
+     * The list of the stations. It belongs to this manager.
+     *
+     * <p>The manager changes the list in place, and the screens never see it:
+     * they get a copy that cannot change behind the back of a recycler. The
+     * owner holds the lock of the list, so a copy is either the list as it
+     * was before a change or the list as it is after it.</p>
+     */
+    protected final StationListOwner stationList = new StationListOwner();
+
+    /**
+     * The way the observers of the list are told about a change.
+     *
+     * <p>The observers update the views of the screens, and a view may only
+     * be touched by the thread that created it. The list is changed from
+     * several threads, so the observers are called on the thread of the user
+     * interface, whichever thread changed the list.</p>
+     */
+    private final UiDelivery uiDelivery;
 
     /**
      * The preferences that hold the lists of the stations.
@@ -81,7 +104,43 @@ public class StationSaveManager extends Observable {
     public StationSaveManager(Context ctx) {
         this.context = ctx;
         this.preferencesOfTheLists = openThePreferencesOfTheLists(ctx);
+        this.uiDelivery = createUiDelivery();
         Load();
+    }
+
+    /**
+     * The way the work reaches the thread of the user interface.
+     *
+     * <p>The rule itself lives in {@link UiDelivery}, so that it can be
+     * checked in a unit test. This method only says which thread is the
+     * thread of the user interface of the phone.</p>
+     */
+    private static UiDelivery createUiDelivery() {
+        final Looper main = Looper.getMainLooper();
+        if (main == null) {
+            // There is no looper (a unit test without a phone): the work runs
+            // where it is, because there is no other thread to run it on.
+            return new UiDelivery(work -> work.run(), Thread.currentThread());
+        }
+        final Handler handler = new Handler(main);
+        return new UiDelivery(work -> handler.post(work), main.getThread());
+    }
+
+    /**
+     * Tells the observers of the list that it has changed.
+     *
+     * <p>The observers are called on the thread of the user interface. The
+     * list is changed from the thread of the user interface, from the thread
+     * that writes the file of the preferences and from the thread of the
+     * checks of the workspace, and the observers update views - a view may
+     * only be touched by the thread that created it. Telling the observers
+     * straight away was the crash
+     * {@code ViewRootImpl$CalledFromWrongThreadException} that ended the app
+     * when the screen was turned.</p>
+     */
+    @Override
+    public void notifyObservers() {
+        uiDelivery.deliver(super::notifyObservers);
     }
 
     /**
@@ -122,7 +181,7 @@ public class StationSaveManager extends Observable {
     public void add(DataRadioStation station) {
         if (station.queue == null)
             station.queue = this;
-        listStations.add(station);
+        stationList.add(station);
         Save();
 
         notifyObservers();
@@ -133,23 +192,14 @@ public class StationSaveManager extends Observable {
     }
 
     public void addMultiple(List<DataRadioStation> stations) {
-        for (DataRadioStation station_new: stations){
-            listStations.add(station_new);
-        }
+        stationList.addAll(stations);
         Save();
 
         notifyObservers();
     }
 
     public void replaceList(List<DataRadioStation> stations_new) {
-        for (DataRadioStation station_new: stations_new) {
-            for (int i = 0; i < listStations.size(); i++) {
-                if (listStations.get(i).StationUuid.equals(station_new.StationUuid)){
-                    listStations.set(i, station_new);
-                    break;
-                }
-            }
-        }
+        stationList.replaceMatching(stations_new);
         Save();
 
         notifyObservers();
@@ -158,7 +208,7 @@ public class StationSaveManager extends Observable {
     public void addFront(DataRadioStation station) {
         if (station.queue == null)
             station.queue = this;
-        listStations.add(0, station);
+        stationList.addFirst(station);
         Save();
 
         notifyObservers();
@@ -174,7 +224,7 @@ public class StationSaveManager extends Observable {
         for (DataRadioStation station : stations) {
             station.queue = this;
         }
-        listStations.addAll(stations);
+        stationList.addAll(stations);
     }
 
     /**
@@ -187,13 +237,9 @@ public class StationSaveManager extends Observable {
      * while the new list is being put in place.</p>
      */
     public void replaceTheList(List<DataRadioStation> stations) {
-        List<DataRadioStation> oldStation = listStations;
-        listStations = new ArrayList<>();
-        if (stations != null) {
-            for (DataRadioStation station : stations) {
-                station.queue = this;
-                listStations.add(station);
-            }
+        List<DataRadioStation> oldStation = stationList.replaceAll(stations);
+        for (DataRadioStation station : stationList.snapshot()) {
+            station.queue = this;
         }
         Save();
         notifyObservers();
@@ -205,56 +251,27 @@ public class StationSaveManager extends Observable {
     }
     
     public DataRadioStation getLast() {
-        if (!listStations.isEmpty()) {
-            return listStations.get(listStations.size() - 1);
-        }
-
-        return null;
+        return stationList.getLast();
     }
 
     public DataRadioStation getFirst() {
-        if (!listStations.isEmpty()) {
-            return listStations.get(0);
-        }
-
-        return null;
+        return stationList.getFirst();
     }
 
     public DataRadioStation getById(String id) {
-        for (DataRadioStation station : listStations) {
-            if (id.equals(station.StationUuid)) {
-                return station;
-            }
-        }
-        return null;
+        return stationList.getById(id);
     }
 
     public DataRadioStation getNextById(String id) {
-        if (listStations.isEmpty())
-            return null;
-
-        for (int i = 0; i < listStations.size() - 1; i++) {
-            if (listStations.get(i).StationUuid.equals(id)) {
-                return listStations.get(i + 1);
-            }
-        }
-        return listStations.get(0);
+        return stationList.getNextById(id);
     }
 
     public DataRadioStation getPreviousById(String id) {
-        if (listStations.isEmpty())
-            return null;
-
-        for (int i = 1; i < listStations.size(); i++) {
-            if (listStations.get(i).StationUuid.equals(id)) {
-                return listStations.get(i - 1);
-            }
-        }
-        return listStations.get(listStations.size() - 1);
+        return stationList.getPreviousById(id);
     }
 
     public void moveWithoutNotify(int fromPos, int toPos) {
-        Collections.rotate(listStations.subList(Math.min(fromPos, toPos), Math.max(fromPos, toPos) + 1), Integer.signum(fromPos - toPos));
+        stationList.moveWithoutNotify(fromPos, toPos);
     }
 
     public void move(int fromPos, int toPos) {
@@ -279,31 +296,31 @@ public class StationSaveManager extends Observable {
      */
     public @Nullable
     DataRadioStation getBestNameMatch(String query, double maxDistance) {
-        return StationNameMatcher.bestMatch(listStations, query, maxDistance);
+        return StationNameMatcher.bestMatch(stationList.snapshot(), query, maxDistance);
     }
 
     public int remove(String id) {
-        for (int i = 0; i < listStations.size(); i++) {
-            DataRadioStation station = listStations.get(i);
-            if (station.StationUuid.equals(id)) {
-                listStations.remove(i);
-                Save();
-                notifyObservers();
+        final DataRadioStation station = stationList.getById(id);
+        if (station == null) {
+            return -1;
+        }
+        final int index = stationList.removeById(id);
+        if (index < 0) {
+            return -1;
+        }
+        Save();
+        notifyObservers();
 
-                if (stationStatusListener != null) {
-                    stationStatusListener.onStationStatusChanged(station, false);
-                }
-
-                return i;
-            }
+        if (stationStatusListener != null) {
+            stationStatusListener.onStationStatusChanged(station, false);
         }
 
-        return -1;
+        return index;
     }
 
     public void restore(DataRadioStation station, int pos) {
         station.queue = this;
-        listStations.add(pos, station);
+        stationList.insert(pos, station);
         Save();
 
         notifyObservers();
@@ -314,8 +331,7 @@ public class StationSaveManager extends Observable {
     }
 
     public void clear() {
-        List<DataRadioStation> oldStation = listStations;
-        listStations = new ArrayList<>();
+        List<DataRadioStation> oldStation = stationList.clear();
         Save();
 
         notifyObservers();
@@ -333,11 +349,11 @@ public class StationSaveManager extends Observable {
     }
 
     public int size() {
-        return listStations.size();
+        return stationList.size();
     }
 
     public boolean isEmpty() {
-        return listStations.size() == 0;
+        return stationList.isEmpty();
     }
 
     public boolean has(String id) {
@@ -346,7 +362,7 @@ public class StationSaveManager extends Observable {
     }
 
     private boolean hasInvalidUuids() {
-        for (DataRadioStation station : listStations) {
+        for (DataRadioStation station : stationList.snapshot()) {
             if (!station.hasValidUuid()) {
                 return true;
             }
@@ -355,8 +371,24 @@ public class StationSaveManager extends Observable {
         return false;
     }
 
+    /**
+     * A copy of the list of the stations that nobody can change.
+     *
+     * <p>The caller does not get the list of the manager itself: the manager
+     * changes its list in place, and a list that changes behind the back of
+     * the caller is a list that is half old and half new.</p>
+     */
     public List<DataRadioStation> getList() {
-        return Collections.unmodifiableList(listStations);
+        return stationList.unmodifiableSnapshot();
+    }
+
+    /**
+     * A copy of the list of the stations, safe to hand to a screen.
+     *
+     * @return the copy, never null.
+     */
+    public List<DataRadioStation> snapshot() {
+        return stationList.snapshot();
     }
 
     private void refreshStationsFromServer() {
@@ -369,7 +401,7 @@ public class StationSaveManager extends Observable {
 
             @Override
             protected void onPreExecute() {
-                savedStations = new ArrayList<>(listStations);
+                savedStations = new ArrayList<>(stationList.snapshot());
             }
 
             @Override
@@ -386,7 +418,7 @@ public class StationSaveManager extends Observable {
 
             @Override
             protected void onPostExecute(ArrayList<DataRadioStation> stationsToRemove) {
-                listStations.removeAll(stationsToRemove);
+                stationList.removeAll(stationsToRemove);
 
                 Save();
 
@@ -399,7 +431,7 @@ public class StationSaveManager extends Observable {
     }
 
     void Load() {
-        listStations.clear();
+        stationList.clear();
 
         SharedPreferences sharedPref = preferencesOfTheLists;
         String str = sharedPref.getString(getSaveId(), null);
@@ -408,7 +440,7 @@ public class StationSaveManager extends Observable {
             for (DataRadioStation station : arr) {
                 station.queue = this;
             }
-            listStations.addAll(arr);
+            stationList.addAll(arr);
             repairSavedImports();
             if (hasInvalidUuids() && Utils.hasAnyConnection(context)) {
                 refreshStationsFromServer();
@@ -419,7 +451,7 @@ public class StationSaveManager extends Observable {
     }
 
     public void repairSavedImports() {
-        final List<DataRadioStation> snapshot = new ArrayList<>(listStations);
+        final List<DataRadioStation> snapshot = stationList.snapshot();
         saveExecutor.execute(() -> {
             try {
                 List<DataRadioStation> repaired = net.programmierecke.radiodroid2.station.SavedStationLoader
@@ -442,7 +474,7 @@ public class StationSaveManager extends Observable {
         // The serialisation and the disk write are done on a background thread:
         // the previous implementation did both on the calling (UI) thread and
         // blocked the UI while the whole list was written to the disk.
-        final List<DataRadioStation> snapshot = new ArrayList<>(listStations);
+        final List<DataRadioStation> snapshot = stationList.snapshot();
 
         saveExecutor.execute(() -> {
             JSONArray arr = new JSONArray();
@@ -669,7 +701,7 @@ public class StationSaveManager extends Observable {
 
         try {
             bw.write("#EXTM3U\n");
-            for (DataRadioStation station : listStations) {
+            for (DataRadioStation station : stationList.snapshot()) {
                 bw.write(M3U_PREFIX + station.StationUuid + "\n");
                 bw.write("#EXTINF:-1," + station.Name + "\n");
                 bw.write(station.StreamUrl + "\n\n");

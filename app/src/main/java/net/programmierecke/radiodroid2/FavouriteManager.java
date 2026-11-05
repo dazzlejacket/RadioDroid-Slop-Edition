@@ -67,7 +67,7 @@ public class FavouriteManager extends StationSaveManager {
     public FavouritesUndo clearAllFavourites() {
         // The list is copied before it is cleared, so that the stations can
         // be put back when the user undoes the removal.
-        FavouritesUndo undo = FavouritesUndo.of(listStations);
+        FavouritesUndo undo = FavouritesUndo.of(stationList.snapshot());
         clear();
         return undo;
     }
@@ -83,7 +83,7 @@ public class FavouriteManager extends StationSaveManager {
      * @param undo the stations that were removed.
      */
     public void restoreAllFavourites(@NonNull FavouritesUndo undo) {
-        List<FavouritesUndo.Entry> plan = undo.planFor(listStations);
+        List<FavouritesUndo.Entry> plan = undo.planFor(stationList.snapshot());
         if (plan.isEmpty()) {
             return;
         }
@@ -91,7 +91,7 @@ public class FavouriteManager extends StationSaveManager {
         for (FavouritesUndo.Entry entry : plan) {
             DataRadioStation station = entry.getStation();
             station.queue = this;
-            listStations.add(Math.min(entry.getPosition(), listStations.size()), station);
+            stationList.insert(entry.getPosition(), station);
         }
 
         Save();
@@ -115,9 +115,9 @@ public class FavouriteManager extends StationSaveManager {
      */
     private int positionFor(int pos) {
         if (pos < 0) {
-            return listStations.size();
+            return stationList.size();
         }
-        return Math.min(pos, listStations.size());
+        return Math.min(pos, stationList.size());
     }
 
     @Override
@@ -148,7 +148,7 @@ public class FavouriteManager extends StationSaveManager {
      */
     private void syncDatabaseFavourites() {
         final List<String> uuids = new ArrayList<>();
-        for (DataRadioStation station : listStations) {
+        for (DataRadioStation station : stationList.snapshot()) {
             if (station.StationUuid != null && !station.StationUuid.isEmpty()) {
                 uuids.add(station.StationUuid);
             }
@@ -163,10 +163,11 @@ public class FavouriteManager extends StationSaveManager {
 
     public void updateShortcuts() {
         if (Build.VERSION.SDK_INT >= 25 && !BuildConfig.IS_TESTING) {
-            int number = min(listStations.size(), ActivityMain.MAX_DYNAMIC_LAUNCHER_SHORTCUTS);
+            final List<DataRadioStation> snapshot = stationList.snapshot();
+            int number = min(snapshot.size(), ActivityMain.MAX_DYNAMIC_LAUNCHER_SHORTCUTS);
             SetDynamicAppLauncherShortcuts setDynamicAppLauncherShortcuts = new SetDynamicAppLauncherShortcuts(number);
             for (int i = 0; i < number; i++) {
-                listStations.get(i).prepareShortcut(context, setDynamicAppLauncherShortcuts);
+                snapshot.get(i).prepareShortcut(context, setDynamicAppLauncherShortcuts);
             }
         }
     }

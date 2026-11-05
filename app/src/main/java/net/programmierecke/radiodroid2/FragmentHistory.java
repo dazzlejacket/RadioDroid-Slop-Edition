@@ -47,21 +47,33 @@ public class FragmentHistory extends Fragment implements IAdapterRefreshable, ja
         Utils.showPlaySelection(radioDroidApp, theStation, getActivity().getSupportFragmentManager());
 
         RefreshListGui();
-        rvStations.smoothScrollToPosition(0);
+        if (rvStations != null) {
+            rvStations.smoothScrollToPosition(0);
+        }
     }
 
     @Override
     public void RefreshListGui() {
         if (BuildConfig.DEBUG) AppLog.d(TAG, "refreshing the stations list.");
 
-        ItemAdapterStation adapter = (ItemAdapterStation) rvStations.getAdapter();
+        final RecyclerView recyclerView = rvStations;
+        if (recyclerView == null) {
+            // The view of the fragment is gone. A notification of the list
+            // can arrive after the screen was turned, and a screen without a
+            // view has nothing to draw.
+            return;
+        }
 
-        if (BuildConfig.DEBUG) AppLog.d(TAG, "stations count:" + historyManager.listStations.size());
+        ItemAdapterStation adapter = (ItemAdapterStation) recyclerView.getAdapter();
+
+        final List<DataRadioStation> stations = historyManager.snapshot();
+
+        if (BuildConfig.DEBUG) AppLog.d(TAG, "stations count:" + stations.size());
 
         if( adapter != null )
-            adapter.updateList(null, historyManager.listStations);
+            adapter.updateList(null, stations);
 
-        updateListState();
+        updateListState(stations.isEmpty());
     }
 
     /**
@@ -70,11 +82,11 @@ public class FragmentHistory extends Fragment implements IAdapterRefreshable, ja
      * <p>An empty list without a word looks like a broken screen, so the user
      * is told what to do to get a station into the list.</p>
      */
-    private void updateListState() {
+    private void updateListState(boolean empty) {
         if (listState == null) {
             return;
         }
-        if (historyManager.listStations.isEmpty()) {
+        if (empty) {
             listState.showEmpty(getString(R.string.history_empty));
         } else {
             listState.showList();
@@ -86,7 +98,6 @@ public class FragmentHistory extends Fragment implements IAdapterRefreshable, ja
                              Bundle savedInstanceState) {
         RadioDroidApp radioDroidApp = (RadioDroidApp) getActivity().getApplication();
         historyManager = radioDroidApp.getHistoryManager();
-        historyManager.addObserver(this);
 
         ItemAdapterStation adapter = new ItemAdapterStation(getActivity(), R.layout.list_item_station, StationsFilter.FilterType.LOCAL);
         adapter.setStationActionsListener(new ItemAdapterStation.StationActionsListener() {
@@ -101,9 +112,14 @@ public class FragmentHistory extends Fragment implements IAdapterRefreshable, ja
 
                 RefreshListGui();
 
+                final View rootView = getView() == null ? null : getView().getRootView();
+                if (rvStations == null || rootView == null) {
+                    return;
+                }
+
                 Snackbar snackbar = Snackbar
                         .make(rvStations, R.string.notify_station_removed_from_list, 6000);
-                snackbar.setAnchorView(getView().getRootView().findViewById(R.id.bottom_sheet));
+                snackbar.setAnchorView(rootView.findViewById(R.id.bottom_sheet));
                 snackbar.setAction(R.string.action_station_removed_from_list_undo, new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
@@ -156,6 +172,12 @@ public class FragmentHistory extends Fragment implements IAdapterRefreshable, ja
 
         RefreshListGui();
 
+        // The observer is added at the end, when the view is there. A
+        // notification that arrives before the view exists would find
+        // nothing to draw, and a notification that arrives after the view is
+        // gone would draw into a view that is no longer on the screen.
+        historyManager.addObserver(this);
+
         return view;
     }
 
@@ -163,7 +185,7 @@ public class FragmentHistory extends Fragment implements IAdapterRefreshable, ja
         RadioDroidApp radioDroidApp = (RadioDroidApp) getActivity().getApplication();
         final OkHttpClient httpClient = radioDroidApp.getHttpClient();
         final android.content.Context refreshContext = requireContext().getApplicationContext();
-        final List<DataRadioStation> saved = new ArrayList<>(historyManager.listStations);
+        final List<DataRadioStation> saved = historyManager.snapshot();
 
         task = new AsyncTask<Void, Void, List<DataRadioStation>>() {
             @Override
@@ -212,14 +234,24 @@ public class FragmentHistory extends Fragment implements IAdapterRefreshable, ja
 
     @Override
     public void onDestroyView() {
+        // The observer is removed first: a notification that is on its way
+        // must not find a view that is being torn down.
+        if (historyManager != null) {
+            historyManager.deleteObserver(this);
+        }
+        if (rvStations != null) {
+            rvStations.setAdapter(null);
+            rvStations = null;
+        }
+        listState = null;
         super.onDestroyView();
-        historyManager.deleteObserver(this);
-        rvStations.setAdapter(null);
     }
 
     @Override
     public void update(java.util.Observable source, Object value) {
-        if (rvStations != null) RefreshListGui();
+        // The manager calls its observers on the thread of the user
+        // interface, so the view may be touched here.
+        RefreshListGui();
     }
 
     /**

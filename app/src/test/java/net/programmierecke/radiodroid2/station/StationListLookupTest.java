@@ -1,6 +1,8 @@
 package net.programmierecke.radiodroid2.station;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
@@ -116,5 +118,25 @@ class StationListLookupTest {
         assertEquals(0, StationListLookup.copyForTheScreen(
                 new ArrayList<DataRadioStation>()).size());
         assertEquals(0, StationListLookup.copyForTheScreen(null).size());
+    }
+
+    /**
+     * A row of the list that is not in the list any more may not be told
+     * about a change.
+     *
+     * <p>The list of the screen becomes shorter while a row was open, and the
+     * place of that row is then behind the end of the list. The recycler that
+     * is told about such a place ends the app with "Inconsistency detected.
+     * Invalid view holder adapter position" - the crash that the turning of
+     * the screen used to bring with it.</p>
+     */
+    @Test
+    void aRowThatIsNotInTheListMayNotBeNotified() {
+        assertTrue(StationListLookup.mayBeNotified(0, 3));
+        assertTrue(StationListLookup.mayBeNotified(2, 3));
+        assertFalse(StationListLookup.mayBeNotified(3, 3), "the first place behind the list");
+        assertFalse(StationListLookup.mayBeNotified(9, 3));
+        assertFalse(StationListLookup.mayBeNotified(-1, 3), "there is no row before the list");
+        assertFalse(StationListLookup.mayBeNotified(0, 0), "an empty list has no row");
     }
 }
