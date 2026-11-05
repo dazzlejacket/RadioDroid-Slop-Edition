@@ -320,21 +320,42 @@ Two things come out of this:
 
 ```
 :app:testFreeDebugUnitTest
-→ 1525 tests completed, 0 failed, 3 skipped
+→ 1525 tests completed, 0 failed, 0 errors, 3 skipped
 ```
 
 The phase before had 1466 tests. The phase has 59 tests more.
 
 ```
 :app:lintFreeDebug
-→ BUILD SUCCESSFUL, 0 errors
+→ BUILD SUCCESSFUL, 0 errors in the report
 ```
 
 ```
 :app:compileFreeDebugJavaWithJavac
 :app:compileFreeDebugAndroidTestJavaWithJavac
+:app:assembleFreeDebug
+:app:assemblePlayDebug
 → BUILD SUCCESSFUL
 ```
+
+The logs of the run are in `validation/phase7-recording-timeline/` of the
+workspace: `build-and-test-2026-11-05.log` and `lint-2026-11-05.log`.
+
+The builds that came out of it:
+
+```
+RadioDroid-free-debug-DEV-0.86.912-morckx-35b1e215.apk   16.86 MB
+RadioDroid-play-debug-DEV-0.86.912-morckx-35b1e215.apk    18.20 MB
+app-free-debug-androidTest.apk                             4.92 MB
+```
+
+### 8.1 The lint of the build crashes in the tool itself
+
+The lint finishes the analysis with **0 errors** and then the tool itself
+crashes (`ReplaceStringBuilder#range()`), and the log of the run ends in a
+stack trace. The phase before found the same crash on a tree without the
+changes of that phase, so it is not caused by this phase. The lint was run
+on its own here, so that the log of the run is complete.
 
 ---
 
