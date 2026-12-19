@@ -6,12 +6,9 @@ import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.content.res.Resources;
-import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.text.format.DateUtils;
-import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -21,13 +18,10 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.content.res.AppCompatResources;
 import androidx.appcompat.widget.AppCompatButton;
 import androidx.appcompat.widget.AppCompatImageView;
 
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
-import com.bumptech.glide.Glide;
-import com.bumptech.glide.request.RequestOptions;
 
 import net.programmierecke.radiodroid2.R;
 
@@ -57,20 +51,8 @@ public class TrackHistoryInfoDialog extends BottomSheetDialogFragment {
         AppCompatButton btnLyrics = view.findViewById(R.id.btnViewLyrics);
         AppCompatButton btnCopyInfo = view.findViewById(R.id.btnCopyTrackInfo);
 
-        Resources resource = requireContext().getResources();
-        final float px = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 200, resource.getDisplayMetrics());
-        
-        Drawable placeholder = AppCompatResources.getDrawable(getContext(), R.drawable.ic_photo_24dp);
-        RequestOptions options = new RequestOptions()
-                .placeholder(placeholder)
-                .override((int) px, 0);
-                
-        Glide.with(this)
-                .load(historyEntry.artUrl)
-                .apply(options)
-                .into(imageViewTrackArt);
-
-        // TODO: Icons for date and duration
+        net.programmierecke.radiodroid2.utils.ImageLoader.loadTrackArtwork(
+                imageViewTrackArt, historyEntry.artUrl, historyEntry.stationIconUrl);
 
         textViewDate.setText(DateFormat.getDateInstance().format(historyEntry.startTime));
 

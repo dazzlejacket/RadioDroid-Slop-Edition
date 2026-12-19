@@ -24,81 +24,68 @@
             android:layout_height="wrap_content">
 
 
-            <!--<TextView-->
-            <!--android:id="@+id/textViewCurrentPlaying"-->
-            <!--android:layout_width="wrap_content"-->
-            <!--android:layout_height="wrap_content"-->
-            <!--android:layout_marginStart="8dp"-->
-            <!--android:layout_marginEnd="8dp"-->
-            <!--android:gravity="center"-->
-            <!--android:textSize="24sp"-->
-            <!--app:layout_constraintBottom_toTopOf="@+id/textViewStation"-->
-            <!--app:layout_constraintEnd_toEndOf="parent"-->
-            <!--app:layout_constraintStart_toStartOf="parent"-->
-            <!--app:layout_constraintTop_toTopOf="parent"-->
-            <!--tools:text="Test" />-->
-
-            <!--<TextView-->
-            <!--android:id="@+id/textViewStation"-->
-            <!--android:layout_width="wrap_content"-->
-            <!--android:layout_height="wrap_content"-->
-            <!--android:layout_marginStart="8dp"-->
-            <!--android:layout_marginLeft="8dp"-->
-            <!--android:layout_marginEnd="8dp"-->
-            <!--android:layout_marginRight="8dp"-->
-            <!--android:layout_marginBottom="8dp"-->
-            <!--android:text="Station"-->
-            <!--android:textSize="18sp"-->
-            <!--app:layout_constraintBottom_toTopOf="@+id/textViewGeneralInfo"-->
-            <!--app:layout_constraintEnd_toEndOf="parent"-->
-            <!--app:layout_constraintStart_toStartOf="parent"-->
-            <!--app:layout_constraintTop_toBottomOf="@+id/textViewCurrentPlaying" />-->
-
-            <!--
-              The name of the song is the strongest line of the player, the
-              name of the artist is the second one and the state of the
-              stream is the third one. The lines have their own place, so
-              that the user sees what plays and who plays it.
-            -->
             <TextView
                 android:id="@+id/textViewGeneralInfo"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_marginLeft="8dp"
-                android:layout_marginEnd="8dp"
-                android:layout_marginRight="8dp"
-                android:gravity="center_horizontal"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="12dp"
+                android:ellipsize="end"
                 android:maxLines="2"
-                android:minHeight="36sp"
-                android:textAlignment="center"
-                android:textColor="?android:attr/textColorPrimary"
-                android:textSize="24sp"
-                android:textStyle="bold"
+                android:textAppearance="@style/TextAppearance.Material3.HeadlineSmall"
+                android:textColor="?attr/colorOnSurface"
                 app:layout_constraintEnd_toStartOf="@+id/buttonLyrics"
+                app:layout_goneMarginEnd="20dp"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/pagerArtAndInfo"
                 tools:text="The name of the song that plays now" />
 
             <TextView
                 android:id="@+id/textViewGeneralInfoArtist"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_marginLeft="8dp"
-                android:layout_marginEnd="8dp"
-                android:layout_marginRight="8dp"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
                 android:ellipsize="end"
-                android:gravity="center_horizontal"
                 android:maxLines="1"
-                android:textAlignment="center"
-                android:textColor="?attr/secondaryTextColor"
-                android:textSize="16sp"
+                android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
+                android:textColor="?attr/colorOnSurfaceVariant"
                 android:visibility="gone"
-                app:layout_constraintEnd_toStartOf="@+id/buttonLyrics"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/textViewGeneralInfo"
                 tools:text="The name of the artist" />
+
+            <TextView
+                android:id="@+id/textViewArtworkAlbum"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/textViewGeneralInfoArtist" />
+
+            <TextView
+                android:id="@+id/textViewArtworkStation"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
+                android:textColor="?attr/colorPrimary"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/textViewArtworkAlbum" />
 
             <!--
               The state of the stream. It is shown when the app is trying to
@@ -107,31 +94,28 @@
             -->
             <TextView
                 android:id="@+id/textViewStreamStatus"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_marginLeft="8dp"
-                android:layout_marginEnd="8dp"
-                android:layout_marginRight="8dp"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
                 android:layout_marginBottom="8dp"
                 android:ellipsize="end"
-                android:gravity="center_horizontal"
                 android:maxLines="1"
-                android:textAlignment="center"
                 android:textColor="?attr/colorAccent"
                 android:textSize="13sp"
                 android:visibility="gone"
-                app:layout_constraintEnd_toStartOf="@+id/buttonLyrics"
+                app:layout_constraintEnd_toStartOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/textViewGeneralInfoArtist"
+                app:layout_constraintTop_toBottomOf="@id/textViewArtworkStation"
                 tools:text="Buffering…" />
 
             <!-- Shows the lyrics of the track that is playing. It is only
                  visible when the station reported a track title. -->
             <ImageButton
                 android:id="@+id/buttonLyrics"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="8dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/lyrics_action"
                 android:padding="8dp"
@@ -153,18 +137,17 @@
                 android:background="?attr/colorPlayerBackground"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/textViewStreamStatus"
+                app:layout_constraintTop_toTopOf="parent"
                 app:tabGravity="fill"
-                app:tabIndicatorColor="?attr/colorTabUnderline"
+                app:tabIndicatorColor="?attr/colorPrimary"
                 app:tabMode="scrollable"
                 app:tabSelectedTextColor="?android:attr/textColorPrimary"
-                app:tabTextColor="?android:attr/textColorPrimary" />
+                app:tabTextColor="?attr/colorOnSurfaceVariant" />
 
             <androidx.viewpager.widget.ViewPager
                 android:id="@+id/pagerArtAndInfo"
                 android:layout_width="match_parent"
-                android:layout_height="215dp"
-                app:layout_constraintBottom_toTopOf="@+id/space"
+                android:layout_height="280dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/tabLayoutArtAndInfo" />
@@ -172,12 +155,12 @@
             <Space
                 android:id="@+id/space"
                 android:layout_width="wrap_content"
-                android:layout_height="20dp"
+                android:layout_height="8dp"
                 android:layout_marginStart="8dp"
                 android:layout_marginEnd="8dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/pagerArtAndInfo" />
+                app:layout_constraintTop_toBottomOf="@+id/textViewStreamStatus" />
 
             <TextView
                 android:id="@+id/textViewTimePlayed"
@@ -243,10 +226,10 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/divider2"
                 app:tabGravity="fill"
-                app:tabIndicatorColor="?attr/colorTabUnderline"
+                app:tabIndicatorColor="?attr/colorPrimary"
                 app:tabMode="scrollable"
                 app:tabSelectedTextColor="?android:attr/textColorPrimary"
-                app:tabTextColor="?android:attr/textColorPrimary" />
+                app:tabTextColor="?attr/colorOnSurfaceVariant" />
 
             <!-- The height of the pager is a fixed one, so that the tabs above
                  it are always visible. The lists inside the pages scroll
@@ -333,7 +316,8 @@
             android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/image_button_record"
-            android:scaleType="fitXY"
+            android:padding="9dp"
+            android:scaleType="fitCenter"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@+id/buttonPrev"
             app:layout_constraintHorizontal_bias="0.5"
@@ -347,7 +331,8 @@
             android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/description_btn_skip_to_previous"
-            android:scaleType="fitXY"
+            android:padding="9dp"
+            android:scaleType="fitCenter"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@+id/buttonRewind"
             app:layout_constraintHorizontal_bias="0.5"
@@ -377,16 +362,20 @@
         <ImageButton
             android:id="@+id/buttonPlay"
             android:layout_width="64dp"
-            android:layout_height="64dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            android:layout_height="56dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/now_playing_transport"
             android:contentDescription="@string/detail_play"
-            android:scaleType="fitXY"
+            android:padding="9dp"
+            android:scaleType="fitCenter"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@+id/buttonNext"
             app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintStart_toEndOf="@+id/buttonRewind"
             app:layout_constraintTop_toTopOf="parent"
-            app:srcCompat="@drawable/ic_play_circle" />
+            app:srcCompat="@drawable/ic_play_arrow_24dp"
+            app:tint="?attr/colorOnPrimaryContainer" />
 
         <ImageButton
             android:id="@+id/buttonNext"
@@ -394,7 +383,8 @@
             android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/description_btn_skip_to_next"
-            android:scaleType="fitXY"
+            android:padding="9dp"
+            android:scaleType="fitCenter"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@+id/buttonFavorite"
             app:layout_constraintHorizontal_bias="0.5"
@@ -408,7 +398,8 @@
             android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/action_favorite"
-            android:scaleType="fitXY"
+            android:padding="9dp"
+            android:scaleType="fitCenter"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.5"

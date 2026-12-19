@@ -800,8 +800,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
      * that need them.
      *
      * <p>The app targets SDK 37, so the window is laid out behind the system
-     * bars on every supported Android version. The status bar area keeps the
-     * primary colour because the app bar draws into it.
+     * bars on every supported Android version. The app bar draws behind the status icons.
      */
     private void applyEdgeToEdge() {
         Window window = getWindow();
@@ -810,9 +809,9 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         WindowInsetsControllerCompat controller =
                 WindowCompat.getInsetsController(window, window.getDecorView());
 
-        // The app bar is always the (dark) primary colour, so the status bar
-        // always needs light icons.
-        controller.setAppearanceLightStatusBars(false);
+        int appBarColor = com.google.android.material.color.MaterialColors.getColor(
+                window.getDecorView(), R.attr.appBarBackgroundColor);
+        controller.setAppearanceLightStatusBars(com.google.android.material.color.MaterialColors.isColorLight(appBarColor));
 
         if (useBottomNavigation()) {
             // The bottom navigation bar has a dark background in both themes.

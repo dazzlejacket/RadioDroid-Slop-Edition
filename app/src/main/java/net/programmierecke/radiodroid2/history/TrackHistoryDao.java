@@ -14,7 +14,7 @@ import java.util.List;
 @Dao
 public interface TrackHistoryDao {
     @Insert
-    void insert(TrackHistoryEntry historyEntry);
+    long insert(TrackHistoryEntry historyEntry);
 
     @Update
     void update(TrackHistoryEntry historyEntry);
@@ -37,7 +37,11 @@ public interface TrackHistoryDao {
     void setLastHistoryItemEndTimeRelative(int deltaSeconds);
 
     @Query("UPDATE track_history SET art_url = :artUrl WHERE uid = :id")
-    void setTrackArtUrl(int id, @NonNull String artUrl);
+    void setTrackArtUrl(long id, @NonNull String artUrl);
+
+    @Query("SELECT DISTINCT art_url FROM track_history WHERE artist = :artist AND title = :title "
+            + "AND art_url IS NOT NULL AND art_url != '' LIMIT 2")
+    List<String> findTrackCovers(String artist, String title);
 
     @Query("DELETE FROM track_history WHERE uid < (SELECT MIN(uid) FROM (SELECT uid FROM track_history ORDER BY uid DESC LIMIT :limit))")
     void truncateHistory(int limit);

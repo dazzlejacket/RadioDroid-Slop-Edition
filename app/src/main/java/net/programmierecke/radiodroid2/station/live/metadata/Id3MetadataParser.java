@@ -27,6 +27,7 @@ public final class Id3MetadataParser {
      * The key of the current track in the resulting metadata map.
      */
     public static final String KEY_TITLE = "title";
+    public static final String KEY_ALBUM = "album";
 
     /**
      * The ID3v2 frame that holds the title.
@@ -80,6 +81,8 @@ public final class Id3MetadataParser {
                 putIfAbsent(result, KEY_ARTIST, value.trim());
             } else if (FRAME_TITLE.equals(frame.id)) {
                 putIfAbsent(result, KEY_TITLE, value.trim());
+            } else if ("TALB".equals(frame.id)) {
+                putIfAbsent(result, KEY_ALBUM, value.trim());
             } else if (FRAME_USER_TEXT.equals(frame.id) && frame instanceof TextInformationFrame) {
                 // Some stations use a user text frame with the description
                 // "artist" or "title".

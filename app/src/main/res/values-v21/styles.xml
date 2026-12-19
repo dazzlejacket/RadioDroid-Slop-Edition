@@ -20,8 +20,8 @@
         <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
         <item name="colorAccent">@color/colorAccent</item>
         <item name="colorOnPrimary">@android:color/white</item>
-        <item name="appBarBackgroundColor">@color/colorPrimary</item>
-        <item name="appBarTextColor">@android:color/white</item>
+        <item name="appBarBackgroundColor">?attr/colorSurface</item>
+        <item name="appBarTextColor">?attr/colorOnSurface</item>
 
         <item name="preferenceTheme">@style/PreferenceThemeOverlay</item>
 
@@ -82,8 +82,8 @@
             dark background of the app.
         -->
         <item name="colorOnPrimary">@color/colorPrimaryDark</item>
-        <item name="appBarBackgroundColor">@color/colorPrimaryDark</item>
-        <item name="appBarTextColor">@android:color/white</item>
+        <item name="appBarBackgroundColor">?attr/colorSurface</item>
+        <item name="appBarTextColor">?attr/colorOnSurface</item>
 
         <item name="preferenceTheme">@style/PreferenceThemeOverlay.Dark</item>
 

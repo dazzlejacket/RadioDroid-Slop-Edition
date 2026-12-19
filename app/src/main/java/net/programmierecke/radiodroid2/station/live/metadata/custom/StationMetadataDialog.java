@@ -33,6 +33,9 @@ public final class StationMetadataDialog {
         url.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
         EditText artist = field(fields, R.string.station_metadata_artist, saved.artist);
         EditText title = field(fields, R.string.station_metadata_title, saved.title);
+        EditText album = field(fields, R.string.station_metadata_album, saved.album);
+        EditText artwork = field(fields, R.string.station_metadata_artwork, saved.artwork);
+        EditText timestamp = field(fields, R.string.station_metadata_timestamp, saved.timestamp);
         TextView status = new TextView(activity);
         status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         fields.addView(status);
@@ -47,7 +50,7 @@ public final class StationMetadataDialog {
             if (preview[0] != null) preview[0].cancel();
         });
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(view -> {
-            StationMetadataConfig config = read(mode, format, url, artist, title);
+            StationMetadataConfig config = read(mode, format, url, artist, title, album, artwork, timestamp);
             if (config.mode == StationMetadataConfig.Mode.CUSTOM
                     && CustomMetadataClient.url(config.url) == null) {
                 url.setError(activity.getString(R.string.station_metadata_invalid_url));
@@ -58,7 +61,7 @@ public final class StationMetadataDialog {
         });
         dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener(view -> {
             if (preview[0] != null) preview[0].cancel();
-            StationMetadataConfig config = read(mode, format, url, artist, title);
+            StationMetadataConfig config = read(mode, format, url, artist, title, album, artwork, timestamp);
             if (CustomMetadataClient.url(config.url) == null) {
                 url.setError(activity.getString(R.string.station_metadata_invalid_url));
                 return;
@@ -76,10 +79,13 @@ public final class StationMetadataDialog {
     }
 
     private static StationMetadataConfig read(Spinner mode, Spinner format, EditText url,
-                                               EditText artist, EditText title) {
+                                               EditText artist, EditText title, EditText album,
+                                               EditText artwork, EditText timestamp) {
         return new StationMetadataConfig(StationMetadataConfig.Mode.values()[mode.getSelectedItemPosition()],
                 StationMetadataConfig.Format.values()[format.getSelectedItemPosition()],
-                url.getText().toString().trim(), artist.getText().toString(), title.getText().toString().trim());
+                url.getText().toString().trim(), artist.getText().toString(), title.getText().toString().trim(),
+                album.getText().toString().trim(), artwork.getText().toString().trim(),
+                timestamp.getText().toString().trim());
     }
 
     private static EditText field(LinearLayout parent, int label, String current) {

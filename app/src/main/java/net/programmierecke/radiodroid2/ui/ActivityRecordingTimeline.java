@@ -333,6 +333,12 @@ public class ActivityRecordingTimeline extends AppCompatActivity {
         }
 
         @Override
+        public void onViewRecycled(@NonNull SongViewHolder holder) {
+            holder.displayedSong = null;
+            super.onViewRecycled(holder);
+        }
+
+        @Override
         public int getItemCount() {
             return songs.size();
         }
@@ -343,18 +349,33 @@ public class ActivityRecordingTimeline extends AppCompatActivity {
      */
     private final class SongViewHolder extends RecyclerView.ViewHolder {
 
+        private final android.widget.ImageView coverView;
+        private RecordingTimeline.Entry displayedSong;
         private final TextView timeView;
         private final TextView titleView;
         private final TextView artistView;
 
         SongViewHolder(@NonNull View itemView) {
             super(itemView);
+            coverView = itemView.findViewById(R.id.recordingSongArtwork);
             timeView = itemView.findViewById(R.id.textViewSongTime);
             titleView = itemView.findViewById(R.id.textViewSongTitle);
             artistView = itemView.findViewById(R.id.textViewSongArtist);
         }
 
         void bind(@NonNull RecordingTimeline.Entry entry) {
+            displayedSong = entry;
+            net.programmierecke.radiodroid2.utils.ImageLoader.loadTrackArtwork(coverView, null, null);
+            if (!entry.artist.isEmpty()) {
+                ((net.programmierecke.radiodroid2.RadioDroidApp) getApplication())
+                        .getTrackHistoryRepository().findTrackCover(entry.artist, entry.title,
+                                cover -> handler.post(() -> {
+                                    if (!isDestroyed() && displayedSong == entry && cover != null) {
+                                        net.programmierecke.radiodroid2.utils.ImageLoader.loadTrackArtwork(
+                                                coverView, cover, null);
+                                    }
+                                }));
+            }
             timeView.setText(RecordingTimeline.formatTheTime(entry.offsetMillis));
             titleView.setText(entry.title);
             if (entry.artist.isEmpty()) {

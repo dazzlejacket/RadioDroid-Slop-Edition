@@ -17,13 +17,22 @@ public final class StationMetadataConfig {
     public final String url;
     public final String artist;
     public final String title;
+    public final String album, artwork, timestamp;
 
     public StationMetadataConfig(Mode mode, Format format, String url, String artist, String title) {
+        this(mode, format, url, artist, title, "", "", "");
+    }
+
+    public StationMetadataConfig(Mode mode, Format format, String url, String artist, String title,
+                                 String album, String artwork, String timestamp) {
         this.mode = mode;
         this.format = format;
         this.url = url;
         this.artist = artist;
         this.title = title;
+        this.album = album;
+        this.artwork = artwork;
+        this.timestamp = timestamp;
     }
 
     public static StationMetadataConfig load(Context context, String stationId) {
@@ -33,7 +42,8 @@ public final class StationMetadataConfig {
             JSONArray fields = new JSONArray(stored);
             return new StationMetadataConfig(Mode.valueOf(fields.getString(0)),
                     Format.valueOf(fields.getString(1)), fields.getString(2),
-                    fields.getString(3), fields.getString(4));
+                    fields.getString(3), fields.getString(4), fields.optString(5), fields.optString(6),
+                    fields.optString(7));
         } catch (JSONException | IllegalArgumentException invalid) {
             return DEFAULT;
         }
@@ -41,7 +51,7 @@ public final class StationMetadataConfig {
 
     public void save(Context context, String stationId) {
         String stored = new JSONArray().put(mode.name()).put(format.name())
-                .put(url).put(artist).put(title).toString();
+                .put(url).put(artist).put(title).put(album).put(artwork).put(timestamp).toString();
         AppPreferences.of(context).edit().putString(PREFIX + stationId, stored).apply();
     }
 }

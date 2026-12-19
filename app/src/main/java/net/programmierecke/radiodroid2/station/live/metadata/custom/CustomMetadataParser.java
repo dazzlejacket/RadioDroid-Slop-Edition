@@ -1,6 +1,7 @@
 package net.programmierecke.radiodroid2.station.live.metadata.custom;
 
 import java.io.StringReader;
+import net.programmierecke.radiodroid2.station.live.metadata.discovery.DiscoveryParsers;
 import javax.xml.parsers.DocumentBuilderFactory;
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -15,9 +16,15 @@ public final class CustomMetadataParser {
         public final String artist;
         public final String title;
 
-        public Track(String artist, String title) {
+        public final String album, artwork;
+        public final long timestamp;
+
+        Track(String artist, String title, String album, String artwork, long timestamp) {
             this.artist = artist;
             this.title = title;
+            this.album = album;
+            this.artwork = artwork;
+            this.timestamp = timestamp;
         }
     }
 
@@ -26,11 +33,15 @@ public final class CustomMetadataParser {
     public static Track parse(String body, StationMetadataConfig config) throws Exception {
         String artist;
         String title;
+        String album = "", artwork = "", time = "";
         switch (config.format) {
             case JSON:
                 Object root = new JSONTokener(body).nextValue();
                 artist = json(root, config.artist);
                 title = json(root, config.title);
+                album = json(root, config.album);
+                artwork = json(root, config.artwork);
+                time = json(root, config.timestamp);
                 break;
             case XML:
                 if (body.contains("<!DOCTYPE")) throw new SAXException("Document types are disabled");
@@ -44,6 +55,9 @@ public final class CustomMetadataParser {
                 Element element = builder.parse(new InputSource(new StringReader(body))).getDocumentElement();
                 artist = xml(element, config.artist);
                 title = xml(element, config.title);
+                album = xml(element, config.album);
+                artwork = xml(element, config.artwork);
+                time = xml(element, config.timestamp);
                 break;
             default:
                 if (config.artist.isEmpty()) {
@@ -61,7 +75,15 @@ public final class CustomMetadataParser {
         }
         title = clean(title);
         if (title.isEmpty()) throw new IllegalArgumentException("Missing title");
-        return new Track(clean(artist), title);
+        long timestamp = 0;
+        if (config.format != StationMetadataConfig.Format.TEXT && !config.timestamp.isEmpty()) {
+            timestamp = DiscoveryParsers.timestamp(time);
+            if (timestamp <= 0 && time.matches("[0-9]{10}|[0-9]{13}")) {
+                timestamp = Long.parseLong(time) * (time.length() == 10 ? 1000L : 1L);
+            }
+            if (timestamp <= 0) throw new IllegalArgumentException("Invalid song timestamp");
+        }
+        return new Track(clean(artist), title, clean(album), artwork.trim(), timestamp);
     }
 
     private static String json(Object value, String path) {
@@ -75,7 +97,7 @@ public final class CustomMetadataParser {
                 return "";
             }
         }
-        return value instanceof String ? (String) value : "";
+        return value instanceof String || value instanceof Number ? value.toString() : "";
     }
 
     private static String xml(Element root, String path) {

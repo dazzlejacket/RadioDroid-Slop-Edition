@@ -182,7 +182,7 @@ public class ItemAdapterStation
         this.resourceId = resourceId;
         this.filterType = filterType;
 
-        stationImagePlaceholder = AppCompatResources.getDrawable(fragmentActivity, R.drawable.ic_photo_24dp);
+        stationImagePlaceholder = AppCompatResources.getDrawable(fragmentActivity, R.drawable.artwork_radio_fallback);
 
         RadioDroidApp radioDroidApp = (RadioDroidApp) fragmentActivity.getApplication();
         favouriteManager = radioDroidApp.getFavouriteManager();
@@ -382,19 +382,16 @@ public class ItemAdapterStation
         holder.starredStatusIcon.setVisibility(inFavourites ? View.VISIBLE : View.GONE);
         holder.starredStatusIcon.setContentDescription(inFavourites ? getContext().getString(R.string.action_favorite) : "");
 
-        if (prefs.getBoolean("click_trend_icon_visible", true)) {
+        boolean hasTrend = prefs.getBoolean("click_trend_icon_visible", true) && station.ClickTrend != 0;
+        holder.imageTrend.setVisibility(hasTrend ? View.VISIBLE : View.GONE);
+        if (hasTrend) {
             if (station.ClickTrend < 0) {
                 holder.imageTrend.setImageResource(R.drawable.ic_trending_down_black_24dp);
                 holder.imageTrend.setContentDescription(getContext().getString(R.string.icon_click_trend_decreasing));
-            } else if (station.ClickTrend > 0) {
+            } else {
                 holder.imageTrend.setImageResource(R.drawable.ic_trending_up_black_24dp);
                 holder.imageTrend.setContentDescription(getContext().getString(R.string.icon_click_trend_increasing));
-            } else {
-                holder.imageTrend.setImageResource(R.drawable.ic_trending_flat_black_24dp);
-                holder.imageTrend.setContentDescription(getContext().getString(R.string.icon_click_trend_stable));
             }
-        } else {
-            holder.imageTrend.setVisibility(View.GONE);
         }
 
         Drawable flag = CountryFlagsLoader.getInstance().getFlag(activity, station.CountryCode);

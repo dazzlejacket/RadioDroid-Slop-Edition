@@ -9,9 +9,11 @@ class VorbisMetadataParserTest {
     @Test void readsSeparateFieldsAndIgnoresEmptyAndUnrelatedValues() {
         java.util.Map<String, String> result = VorbisMetadataParser.parse(new Metadata(
                 new VorbisComment("TITLE", " "), new VorbisComment("title", " Song "),
-                new VorbisComment("Artist", "Artist"), new VorbisComment("ALBUM", " unrelated ")));
-        assertEquals(2, result.size());
+                new VorbisComment("Artist", "Artist"), new VorbisComment("ALBUM", " Album "),
+                new VorbisComment("COMMENT", " unrelated ")));
+        assertEquals(3, result.size());
         assertEquals("Song", result.get(Id3MetadataParser.KEY_TITLE));
         assertEquals("Artist", result.get(Id3MetadataParser.KEY_ARTIST));
+        assertEquals("Album", result.get(Id3MetadataParser.KEY_ALBUM));
     }
 }

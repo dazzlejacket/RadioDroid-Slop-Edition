@@ -129,6 +129,8 @@ public class RadioDroidApp extends Application {
         // Configure Glide with custom OkHttp client
         Glide.get(this).getRegistry().replace(GlideUrl.class, java.io.InputStream.class, new OkHttpUrlLoader.Factory(newHttpClientForGlide()));
 
+        net.programmierecke.radiodroid2.utils.StationArtworkUrl.register(Glide.get(this).getRegistry(), httpClient);
+
         CountryCodeDictionary.getInstance().load(this);
         CountryFlagsLoader.getInstance();
 

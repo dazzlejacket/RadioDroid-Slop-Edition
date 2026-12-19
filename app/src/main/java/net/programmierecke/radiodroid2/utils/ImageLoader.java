@@ -36,6 +36,19 @@ public class ImageLoader {
         void onPrepareLoad(Drawable placeHolderDrawable);
     }
 
+    /** Shared album cover, station logo and neutral fallback for track surfaces. */
+    public static void loadTrackArtwork(ImageView view, @Nullable String cover, @Nullable String logo) {
+        com.bumptech.glide.RequestManager images = Glide.with(view);
+        com.bumptech.glide.RequestBuilder<Drawable> station = images.load(logo)
+                .fitCenter().error(R.drawable.artwork_radio_fallback);
+        if (cover == null || cover.isEmpty()) {
+            station.placeholder(R.drawable.artwork_radio_fallback).into(view);
+            return;
+        }
+        images.load(StationArtworkUrl.model(cover)).fitCenter().diskCacheStrategy(DiskCacheStrategy.DATA)
+                .placeholder(R.drawable.artwork_radio_fallback).error(station).into(view);
+    }
+
     /**
      * Load image into ImageView with standard options
      */

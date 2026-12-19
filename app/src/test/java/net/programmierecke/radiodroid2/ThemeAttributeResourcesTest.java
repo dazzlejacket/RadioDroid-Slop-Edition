@@ -45,6 +45,7 @@ class ThemeAttributeResourcesTest {
     private static final Set<String> LIBRARY_ATTRIBUTES = new HashSet<>(Arrays.asList(
             // The platform
             "actionBarSize",
+            "colorControlHighlight",
             "colorControlNormal",
             "selectableItemBackground",
             // AppCompat
@@ -52,6 +53,12 @@ class ThemeAttributeResourcesTest {
             "colorAccent",
             "selectableItemBackgroundBorderless",
             // The material components
+            "colorOnPrimaryContainer",
+            "colorOnSurface",
+            "colorOnSurfaceVariant",
+            "colorPrimary",
+            "colorPrimaryContainer",
+            "colorSurfaceContainer",
             "materialButtonOutlinedStyle",
             "textAppearanceBody1",
             "textAppearanceBody2",

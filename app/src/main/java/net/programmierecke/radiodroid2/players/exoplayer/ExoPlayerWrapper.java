@@ -870,6 +870,8 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
             rawMetadata.put(Id3MetadataParser.KEY_ARTIST, artist);
         }
 
+        String album = tags.get(Id3MetadataParser.KEY_ALBUM);
+        if (album != null && !album.isEmpty()) rawMetadata.put(Id3MetadataParser.KEY_ALBUM, album);
         StreamLiveInfo streamLiveInfo = StreamLiveInfo.fromArtistAndTitle(rawMetadata, artist, title);
         onDataSourceStreamLiveInfo(streamLiveInfo);
     }

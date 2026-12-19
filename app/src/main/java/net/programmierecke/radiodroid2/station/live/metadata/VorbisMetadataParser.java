@@ -19,6 +19,8 @@ public final class VorbisMetadataParser {
                 result.put(Id3MetadataParser.KEY_TITLE, tag.value.trim());
             } else if ("ARTIST".equalsIgnoreCase(tag.key) && !result.containsKey(Id3MetadataParser.KEY_ARTIST)) {
                 result.put(Id3MetadataParser.KEY_ARTIST, tag.value.trim());
+            } else if ("ALBUM".equalsIgnoreCase(tag.key) && !result.containsKey(Id3MetadataParser.KEY_ALBUM)) {
+                result.put(Id3MetadataParser.KEY_ALBUM, tag.value.trim());
             }
         }
         return result;

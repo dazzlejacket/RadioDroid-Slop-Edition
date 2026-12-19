@@ -53,6 +53,7 @@ public final class LfmScrobblePolicy {
 
     private String currentArtist = "";
     private String currentTitle = "";
+    private String broadcastId = "";
     private long listeningMillis = 0;
     private long lastTickMillis = 0;
     private boolean playing = false;
@@ -78,6 +79,11 @@ public final class LfmScrobblePolicy {
      * @param nowMillis the current time.
      */
     public void onTrackChanged(@Nullable String artist, @Nullable String title, long nowMillis) {
+        onTrackChanged(artist, title, "", nowMillis);
+    }
+
+    public void onTrackChanged(@Nullable String artist, @Nullable String title,
+                               @NonNull String broadcast, long nowMillis) {
         accumulate(nowMillis);
 
         String newArtist = artist == null ? "" : artist.trim();
@@ -86,12 +92,13 @@ public final class LfmScrobblePolicy {
         // A reconnect reports the same track again. In that case the time
         // that was already heard has to be kept, otherwise the track would
         // never reach the minimum.
-        if (key(newArtist, newTitle).equals(key(currentArtist, currentTitle))) {
+        if (broadcast.equals(broadcastId) && key(newArtist, newTitle).equals(key(currentArtist, currentTitle))) {
             return;
         }
 
         currentArtist = newArtist;
         currentTitle = newTitle;
+        broadcastId = broadcast;
         listeningMillis = 0;
     }
 
@@ -114,7 +121,7 @@ public final class LfmScrobblePolicy {
         if (currentArtist.isEmpty() || currentTitle.isEmpty()) {
             return Decision.NO_METADATA;
         }
-        if (scrobbledTracks.contains(key(currentArtist, currentTitle))) {
+        if (scrobbledTracks.contains(currentKey())) {
             return Decision.ALREADY_SCROBBLED;
         }
         if (listeningMillis < minimumListeningSeconds * 1000L) {
@@ -130,7 +137,7 @@ public final class LfmScrobblePolicy {
         if (currentArtist.isEmpty() || currentTitle.isEmpty()) {
             return;
         }
-        String key = key(currentArtist, currentTitle);
+        String key = currentKey();
         scrobbledTracks.add(key);
         while (scrobbledTracks.size() > MAX_REMEMBERED_TRACKS) {
             String oldest = scrobbledTracks.iterator().next();
@@ -159,6 +166,7 @@ public final class LfmScrobblePolicy {
     public void reset() {
         currentArtist = "";
         currentTitle = "";
+        broadcastId = "";
         listeningMillis = 0;
         playing = false;
     }
@@ -178,6 +186,10 @@ public final class LfmScrobblePolicy {
      * The key of a track, so that the same track is only scrobbled once.
      */
     @NonNull
+    private String currentKey() {
+        return broadcastId + '\u0000' + key(currentArtist, currentTitle);
+    }
+
     private static String key(@NonNull String artist, @NonNull String title) {
         return artist.toLowerCase(Locale.US) + "|" + title.toLowerCase(Locale.US);
     }

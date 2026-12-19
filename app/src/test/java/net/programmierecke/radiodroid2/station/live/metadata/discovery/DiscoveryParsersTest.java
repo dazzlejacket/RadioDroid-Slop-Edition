@@ -56,16 +56,30 @@ class DiscoveryParsersTest {
     }
     @Test void kexpOldLogCannotBecomeNowPlaying() throws Exception {
         String body = new JSONObject().put("results", new JSONArray().put(new JSONObject()
-                .put("artist", "Artist").put("song", "Song").put("airdate", "2026-10-30T01:09:05-07:00"))).toString();
+                .put("play_type", "trackplay").put("artist", "Artist").put("song", "Song").put("airdate", "2026-10-30T01:09:05-07:00"))).toString();
         assertNull(parse("kexp", body, "kexp"));
     }
     @Test void kexpRequiresRegisteredIdentityAndRecentEntry() throws Exception {
         String body = new JSONObject().put("results", new JSONArray().put(new JSONObject()
-                .put("artist", "Artist").put("song", "Song").put("airdate", "2026-10-31T12:00:00Z"))).toString();
+                .put("play_type", "trackplay").put("artist", "Artist").put("song", "Song").put("airdate", "2026-10-31T12:00:00Z"))).toString();
         assertNotNull(parse("kexp", body, "kexp"));
         assertNull(parse("kexp", body, "another"));
         assertNull(parse("kexp", body.replace("12:00:00", "13:00:00"), "kexp"));
     }
+    @Test void stationRecordsRejectBreaksAndKeepRealAlbumFields() throws Exception {
+        String chirp = "{\"docs\":[{\"artistName\":\"Joni Mitchell\",\"trackName\":\"A Case Of You\","
+                + "\"albumName\":\"Blue\",\"albumArtUrl\":\"https://lastfm.freetls.fastly.net/i/u/300x300/"
+                + "4be0f660c814dc0164c20ed938dc0003.jpg\",\"playedAt\":\"2026-10-31T12:00:00Z\"}]}";
+        DiscoveryTrack track = parse("chirp", chirp, "chirp");
+        assertNotNull(track);
+        assertEquals("Blue", track.album);
+        assertTrue(track.requiresAudioIdentity);
+        assertTrue(track.artworkUrl.endsWith("4be0f660c814dc0164c20ed938dc0003.jpg"));
+        assertNull(parse("chirp", chirp.replace("12:00:00", "11:00:00"), "chirp"));
+        assertNull(parse("kexp", "{\"results\":[{\"play_type\":\"airbreak\","
+                + "\"artist\":\"Artist\",\"song\":\"Song\",\"airdate\":\"2026-10-31T12:00:00Z\"}]}", "kexp"));
+    }
+
     private String azura(String identity, long elapsed) throws Exception {
         return new JSONObject().put("is_online", true).put("station", new JSONObject()
                 .put("shortcode", identity).put("mounts", new JSONArray().put(new JSONObject().put("url", STREAM.toString()))))

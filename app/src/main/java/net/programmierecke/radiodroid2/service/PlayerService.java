@@ -68,7 +68,6 @@ import android.widget.Toast;
 
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
-import androidx.core.content.res.ResourcesCompat;
 import androidx.media3.common.util.UnstableApi;
 import androidx.core.graphics.drawable.RoundedBitmapDrawable;
 import androidx.core.graphics.drawable.RoundedBitmapDrawableFactory;
@@ -91,6 +90,12 @@ import net.programmierecke.radiodroid2.players.selector.PlayerType;
 import net.programmierecke.radiodroid2.station.DataRadioStation;
 import net.programmierecke.radiodroid2.station.live.ShoutcastInfo;
 import net.programmierecke.radiodroid2.station.live.StreamLiveInfo;
+import net.programmierecke.radiodroid2.utils.StationArtworkUrl;
+import net.programmierecke.radiodroid2.station.live.metadata.TrackMetadataSearcher;
+import com.bumptech.glide.Glide;
+import com.bumptech.glide.request.target.CustomTarget;
+import com.bumptech.glide.request.transition.Transition;
+import java.util.concurrent.Future;
 import net.programmierecke.radiodroid2.station.live.metadata.MetadataProvider;
 import net.programmierecke.radiodroid2.station.live.metadata.MetadataProviderChoice;
 import net.programmierecke.radiodroid2.station.live.metadata.MetadataProviderSettings;
@@ -179,6 +184,14 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
     private DataRadioStation currentStation;
 
     private BitmapDrawable radioIcon;
+    private final java.util.concurrent.ExecutorService artworkExecutor = Executors.newSingleThreadExecutor();
+    private Future<?> artworkLookup;
+    private CustomTarget<Bitmap> artworkTarget;
+    private TrackMetadataSearcher.Cover currentCover;
+    private Bitmap coverBitmap;
+    private long artworkGeneration;
+    private long artworkHistoryId;
+    private final android.util.LruCache<String, Long> failedArtwork = new android.util.LruCache<>(64);
 
     private RadioPlayer radioPlayer;
 
@@ -253,6 +266,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
     private okhttp3.OkHttpClient customMetadataClient;
     private okhttp3.Call customMetadataCall;
     private NormalizedTrackMetadata customTrack;
+    private String customTrackArtwork = "";
     private long customTrackExpires;
     private long nextCustomLookup;
     private int customFailures;
@@ -792,7 +806,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
         timer = null;
         powerManager = (PowerManager) itsContext.getSystemService(Context.POWER_SERVICE);
         audioManager = (AudioManager) itsContext.getSystemService(Context.AUDIO_SERVICE);
-        radioIcon = ((BitmapDrawable) ResourcesCompat.getDrawable(getResources(), R.drawable.ic_launcher, null));
+        radioIcon = defaultRadioIcon();
 
         radioPlayer = new RadioPlayer(PlayerService.this);
         radioPlayer.setPlayerListener(this);
@@ -879,6 +893,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
         cancelCustomLookup();
         resetSrm();
         customTrack = null;
+        customTrackArtwork = "";
         customFailures = 0;
         nextCustomLookup = 0;
         stationMetadataConfig = station == null ? StationMetadataConfig.DEFAULT
@@ -916,16 +931,25 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
                     if (generation != customGeneration) return;
                     customMetadataCall = null;
                     long completed = android.os.SystemClock.elapsedRealtime();
-                    if (track == null) {
+                    long wallTime = System.currentTimeMillis();
+                    if (track != null && MetadataFreshness.classify(track.timestamp, wallTime) == TrackFreshness.STALE) {
+                        customTrack = null;
+                        customTrackArtwork = "";
+                    }
+                    if (track == null || MetadataFreshness.classify(track.timestamp, wallTime) == TrackFreshness.STALE) {
                         customFailures = Math.min(customFailures + 1, 4);
                         nextCustomLookup = completed + (15_000L << customFailures);
                     } else {
                         customFailures = 0;
                         nextCustomLookup = completed + 20_000L;
-                        customTrackExpires = completed + 45_000L;
+                        long lease = track.timestamp == 0 ? 45_000L : Math.min(45_000L,
+                                track.timestamp + MetadataFreshness.MAX_AGE_MS - wallTime);
+                        customTrackExpires = completed + lease;
+                        customTrackArtwork = StationArtworkUrl.fromFeed(track.artwork);
                         customTrack = TrackMetadataNormalizer.normalize(new NormalizedTrackMetadata.Builder()
                                 .stationId(currentStation.StationUuid).stationName(currentStation.Name)
                                 .rawTitle(track.title).rawArtist(track.artist)
+                                .album(track.album).eventStamp(track.timestamp)
                                 .source(MetadataSource.CUSTOM_URL)
                                 .timestamp(System.currentTimeMillis()));
                     }
@@ -1199,6 +1223,10 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
             }
             return;
         }
+        if (embeddedMetadata != null && TrackMetadataNormalizer.RULE_NON_MUSIC.equals(embeddedMetadata.getRuleId())) {
+            acceptMetadata(embeddedMetadata, embeddedRawMetadata);
+            return;
+        }
         if (MetadataProviderChoice.preferEmbedded(embeddedMetadata)) {
             if (discoveredTrack != null && discoveredTrack.fresh(System.currentTimeMillis())
                     && System.currentTimeMillis() - discoveredAt < 60_000) {
@@ -1235,6 +1263,7 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
             acceptMetadata(embeddedMetadata, embeddedRawMetadata);
         } else if (currentMetadata != null && currentMetadata.getSource().isExternalService()) {
             currentMetadata = null;
+            clearArtwork();
             liveInfo = new StreamLiveInfo(null);
             if (lfmScrobbler != null) lfmScrobbler.reset();
             sendBroadCast(PLAYER_SERVICE_META_UPDATE);
@@ -1305,7 +1334,9 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
                         .stationName(station == null ? "" : station.Name)
                         .rawTitle(track.title)
                         .rawArtist(track.artist)
-                        .album(station == null ? "" : station.Name)
+                        .album(track.source == MetadataSource.DISCOVERY && discoveredTrack != null
+                                && !discoveredTrack.album.isEmpty() ? discoveredTrack.album
+                                : station == null ? "" : station.Name)
                         .source(track.source)
                         .timestamp(System.currentTimeMillis())
                         .separators(Utils.getMetadataSeparators(itsContext))
@@ -1392,6 +1423,8 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
         if (BuildConfig.DEBUG) AppLog.d(TAG, "PlayService should be destroyed.");
 
         stop();
+        clearArtwork();
+        artworkExecutor.shutdownNow();
 
         handler.removeCallbacks(discoveryTick);
         cancelCustomLookup();
@@ -1590,6 +1623,7 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
      * Forgets the song that was shown for the station before.
      */
     private void clearTrackMetadata() {
+        clearArtwork();
         liveInfo = new StreamLiveInfo(null);
         currentMetadata = null;
         sendBroadCast(PLAYER_SERVICE_META_UPDATE);
@@ -1633,6 +1667,7 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
             // Start playback.
             enableMediaSession();
 
+            clearArtwork();
             liveInfo = new StreamLiveInfo(null);
             streamInfo = null;
 
@@ -1806,6 +1841,7 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
         this.lastMeteredConnectionWarningTime = 0;
         this.notificationIsActive = false;
 
+        clearArtwork();
         liveInfo = new StreamLiveInfo(null);
         streamInfo = null;
 
@@ -2076,7 +2112,7 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
                 .setTicker(theTicker)
                 .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                 .setSmallIcon(R.drawable.ic_play_arrow_white_24dp)
-                .setLargeIcon(radioIcon.getBitmap())
+                .setLargeIcon(playbackArtwork())
                 .addAction(R.drawable.ic_stop_white_24dp, getString(R.string.action_stop), pendingIntentStop)
                 .addAction(R.drawable.ic_skip_previous_24dp, getString(R.string.action_skip_to_previous), pendingIntentPrevious);
 
@@ -2218,13 +2254,17 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
                     // title must not be reported as the artist.
                     MediaMetadata metadataModel = MediaMetadataFactory.buildMediaMetadata(
                             metadata != null ? metadata : emptyMetadata());
+                    if (metadata != null && currentCover != null) {
+                        metadataModel = metadataModel.buildUpon().setAlbumTitle(currentCover.album).build();
+                    }
+                    Bitmap artwork = playbackArtwork();
 
                     boolean sessionChanged = sessionMetadataGate.changed(metadataModel.title,
                             metadataModel.artist, metadataModel.albumTitle, metadataModel.displayTitle,
-                            metadataModel.subtitle, radioIcon.getBitmap());
+                            metadataModel.subtitle, artwork);
                     if (sessionChanged) {
                         mediaSession.setMetadata(MediaMetadataFactory.toMediaMetadataCompat(
-                                metadataModel, radioIcon.getBitmap()));
+                                metadataModel, artwork));
                     }
 
                     if (sessionChanged && BuildConfig.DEBUG) {
@@ -2255,8 +2295,9 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
     private void downloadRadioIcon() {
         final float px = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 70, getResources().getDisplayMetrics());
 
+        long generation = stationGeneration;
+        radioIcon = defaultRadioIcon();
         if (!currentStation.hasIcon()) {
-            radioIcon = (BitmapDrawable) ResourcesCompat.getDrawable(getResources(), R.drawable.ic_launcher, null);
             updateNotification();
             return;
         }
@@ -2264,6 +2305,7 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
         ImageLoader.loadStationIconForBrowser(this, currentStation.IconUrl, (int) px, Utils.useCircularIcons(itsContext), new ImageLoader.BitmapTarget() {
             @Override
             public void onBitmapLoaded(Bitmap bitmap) {
+                if (generation != stationGeneration) return;
                 final boolean useCircularIcons = Utils.useCircularIcons(itsContext);
                 if (!useCircularIcons)
                     radioIcon = new BitmapDrawable(getResources(), bitmap);
@@ -2573,6 +2615,96 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
         showBestTrack();
     }
 
+    private BitmapDrawable defaultRadioIcon() {
+        Drawable icon = androidx.appcompat.content.res.AppCompatResources.getDrawable(
+                this, R.drawable.artwork_radio_fallback);
+        Bitmap bitmap = Bitmap.createBitmap(96, 96, Bitmap.Config.ARGB_8888);
+        if (icon != null) {
+            icon.setBounds(0, 0, bitmap.getWidth(), bitmap.getHeight());
+            icon.draw(new android.graphics.Canvas(bitmap));
+        }
+        return new BitmapDrawable(getResources(), bitmap);
+    }
+
+    private Bitmap playbackArtwork() {
+        return coverBitmap == null ? radioIcon.getBitmap() : coverBitmap;
+    }
+
+    private void clearArtwork() {
+        artworkGeneration++;
+        artworkHistoryId = 0;
+        currentCover = null;
+        coverBitmap = null;
+        if (artworkLookup != null) artworkLookup.cancel(true);
+        if (artworkTarget != null) Glide.with(this).clear(artworkTarget);
+        artworkTarget = null;
+    }
+
+    private void findArtwork(NormalizedTrackMetadata metadata, long generation, boolean lastFm) {
+        if (metadata.getSongArtist().isEmpty() || metadata.getSongTitle().isEmpty()) return;
+        String album = metadata.getAlbum().equals(metadata.getStationName()) ? "" : metadata.getAlbum();
+        String apiKey = LfmSettings.getApiKey(this);
+        TrackMetadataSearcher searcher = ((RadioDroidApp) getApplication()).getTrackMetadataSearcher();
+        artworkLookup = artworkExecutor.submit(() -> {
+            TrackMetadataSearcher.Cover cover = searcher.find(metadata.getSongArtist(),
+                    metadata.getSongTitle(), album, apiKey, lastFm);
+            handler.post(() -> {
+                if (generation != artworkGeneration) return;
+                if (cover == null) {
+                    if (!lastFm && !apiKey.isEmpty()) findArtwork(metadata, generation, true);
+                } else if (!cover.url.isEmpty()) {
+                    decodeArtwork(cover, generation, () -> {
+                        if (!lastFm && !apiKey.isEmpty()) findArtwork(metadata, generation, true);
+                    });
+                }
+            });
+        });
+    }
+
+    private String discoveredArtwork(NormalizedTrackMetadata metadata) {
+        if (metadata.getSource() != MetadataSource.DISCOVERY || discoveredTrack == null
+                || discoveredTrack.stamp != metadata.getEventStamp() || discoveredTrack.album.isEmpty()) return "";
+        String url = discoveredTrack.artworkUrl;
+        if (url.matches("https://coverartarchive\\.org/(?:release-group/[0-9a-f-]{36}/front-500"
+                + "|release/[0-9a-f-]{36}/[0-9]+-500\\.jpg)")) return url;
+        return StationArtworkUrl.fromFeed(url);
+    }
+
+    private void decodeArtwork(TrackMetadataSearcher.Cover cover, long generation, Runnable fallback) {
+        Long retryAt = failedArtwork.get(cover.url);
+        if (retryAt != null && android.os.SystemClock.elapsedRealtime() < retryAt) {
+            fallback.run();
+            return;
+        }
+        artworkTarget = new CustomTarget<Bitmap>(384, 384) {
+            @Override
+            public void onResourceReady(@NonNull Bitmap bitmap, @Nullable Transition<? super Bitmap> transition) {
+                if (generation != artworkGeneration) return;
+                currentCover = cover;
+                coverBitmap = bitmap;
+                liveInfo.setArtwork(cover.url, cover.album);
+                if (lfmScrobbler != null) lfmScrobbler.setAlbum(cover.album);
+                if (artworkHistoryId != 0) trackHistoryRepository.setTrackArtUrl(artworkHistoryId, cover.url);
+                sendBroadCast(PLAYER_SERVICE_META_UPDATE);
+                updateNotification();
+            }
+
+            @Override
+            public void onLoadFailed(@Nullable Drawable errorDrawable) {
+                if (generation != artworkGeneration) return;
+                failedArtwork.put(cover.url, android.os.SystemClock.elapsedRealtime() + 120_000L);
+                fallback.run();
+            }
+
+            @Override
+            public void onLoadCleared(@Nullable Drawable placeholder) {
+            }
+        };
+        Glide.with(this).asBitmap().load(StationArtworkUrl.model(cover.url))
+                .diskCacheStrategy(com.bumptech.glide.load.engine.DiskCacheStrategy.DATA)
+                .fitCenter().into(artworkTarget);
+    }
+
     /** Single publication path: repeated tags do not trigger artwork, session, history or log work. */
     private void acceptMetadata(NormalizedTrackMetadata metadata, Map<String, String> raw) {
         if (!channelMetadataAllowed()
@@ -2600,7 +2732,10 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
                 ? MetadataProvider.nameOf(metadata.getSource()) : "stream", metadata,
                 metadata.getEventStamp());
 
-        if (trackChanged) {
+        if (trackChanged || isNewEvent) clearArtwork();
+        if (currentCover != null) this.liveInfo.setArtwork(currentCover.url, currentCover.album);
+
+        if (trackChanged || isNewEvent) {
             if (!eligibleEvent) {
                 trackEventTracker.reset();
                 if (lfmScrobbler != null) lfmScrobbler.reset();
@@ -2613,8 +2748,13 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
             // The scrobbler needs to know about every new track, even when
             // the title is the same but the artist changed.
             if (lfmScrobbler != null) {
-                lfmScrobbler.onTrackChanged(metadata.getSongArtist(), metadata.getSongTitle(),
-                        System.currentTimeMillis());
+                long now = System.currentTimeMillis();
+                String broadcast = metadata.getEventStamp() <= 0 ? ""
+                        : metadata.getStationId() + ':' + metadata.getEventStamp();
+                String album = metadata.getAlbum().equals(metadata.getStationName()) ? "" : metadata.getAlbum();
+                lfmScrobbler.onTrackChanged(metadata.getSongArtist(),
+                        TrackMetadataNormalizer.scrobbleTitle(metadata), album, broadcast, now);
+                lfmScrobbler.onPlaybackChanged(true, now);
             }
 
             Calendar calendar = Calendar.getInstance();
@@ -2622,13 +2762,32 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
 
             final DataRadioStation eventStation = currentStation;
             if (eventStation == null) return;
+            long artworkToken = artworkGeneration;
+            if (metadata == customTrack && !customTrackArtwork.isEmpty()
+                    && !metadata.getSongArtist().isEmpty() && !metadata.getAlbum().isEmpty()) {
+                decodeArtwork(new TrackMetadataSearcher.Cover(metadata.getAlbum(), customTrackArtwork),
+                        artworkToken, () -> findArtwork(metadata, artworkToken, false));
+            } else {
+                String stationCover = discoveredArtwork(metadata);
+                if (stationCover.isEmpty()) {
+                    findArtwork(metadata, artworkToken, false);
+                } else {
+                    decodeArtwork(new TrackMetadataSearcher.Cover(discoveredTrack.album, stationCover),
+                            artworkToken, () -> findArtwork(metadata, artworkToken, false));
+                }
+            }
             trackHistoryRepository.getLastInsertedHistoryItem((trackHistoryEntry, dao) -> {
-                if (trackHistoryEntry != null && trackHistoryEntry.title.equals(metadata.getSongTitle())
+                long historyId;
+                boolean distinctBroadcast = previous != null && previous.getEventStamp() > 0
+                        && metadata.getEventStamp() > 0 && previous.getEventStamp() != metadata.getEventStamp();
+                if (!distinctBroadcast && trackHistoryEntry != null
+                        && trackHistoryEntry.title.equals(metadata.getSongTitle())
                         && java.util.Objects.equals(trackHistoryEntry.artist, metadata.getSongArtist())
                         && java.util.Objects.equals(trackHistoryEntry.stationUuid, metadata.getStationId())) {
                     // Prevent from generating several same entries when rapidly doing pause and resume.
                     trackHistoryEntry.endTime = new Date(0);
                     dao.update(trackHistoryEntry);
+                    historyId = trackHistoryEntry.uid;
                 } else {
                     dao.setCurrentPlayingTrackEndTime(currentTime);
 
@@ -2641,8 +2800,13 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
                     newTrackHistoryEntry.startTime = currentTime;
                     newTrackHistoryEntry.endTime = new Date(0);
 
-                    trackHistoryRepository.insert(newTrackHistoryEntry);
+                    historyId = trackHistoryRepository.insertOnQueryExecutor(newTrackHistoryEntry, dao);
                 }
+                handler.post(() -> {
+                    if (artworkToken != artworkGeneration) return;
+                    artworkHistoryId = historyId;
+                    if (currentCover != null) trackHistoryRepository.setTrackArtUrl(historyId, currentCover.url);
+                });
             });
         }
     }
@@ -2661,12 +2825,15 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
         String stationName = station == null ? "" : station.Name;
         String stationId = station == null ? "" : station.StationUuid;
 
+        Map<String, String> rawTags = info.getRawMetadata();
+        String taggedAlbum = rawTags == null ? null : rawTags.get(
+                net.programmierecke.radiodroid2.station.live.metadata.Id3MetadataParser.KEY_ALBUM);
         return TrackMetadataNormalizer.normalize(new NormalizedTrackMetadata.Builder()
                 .stationId(stationId)
                 .stationName(stationName)
                 .rawTitle(info.getRawTitle())
                 .rawArtist(info.getRawArtist())
-                .album(stationName)
+                .album(taggedAlbum == null ? stationName : taggedAlbum)
                 .source(source)
                 .timestamp(System.currentTimeMillis())
                 .separators(Utils.getMetadataSeparators(itsContext))

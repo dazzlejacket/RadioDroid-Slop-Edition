@@ -55,16 +55,15 @@ public class TrackHistoryRepository {
         return allHistoryPaged;
     }
 
-    public void insert(final TrackHistoryEntry historyEntry) {
-        queryExecutor.execute(() -> {
-            dao.insert(historyEntry);
-            if (insertsToTruncateLeft == 0) {
-                insertsToTruncateLeft = TRUNCATE_FREQUENCY;
-                dao.truncateHistory(MAX_HISTORY_ITEMS_IN_TABLE);
-            } else {
-                insertsToTruncateLeft--;
-            }
-        });
+    public long insertOnQueryExecutor(TrackHistoryEntry historyEntry, TrackHistoryDao dao) {
+        long id = dao.insert(historyEntry);
+        if (insertsToTruncateLeft == 0) {
+            insertsToTruncateLeft = TRUNCATE_FREQUENCY;
+            dao.truncateHistory(MAX_HISTORY_ITEMS_IN_TABLE);
+        } else {
+            insertsToTruncateLeft--;
+        }
+        return id;
     }
 
     public void setCurrentPlayingTrackEndTime(final Date time) {
@@ -75,7 +74,7 @@ public class TrackHistoryRepository {
         queryExecutor.execute(() -> dao.setLastHistoryItemEndTimeRelative(deltaSeconds));
     }
 
-    public void setTrackArtUrl(int id, @NonNull final String artUrl) {
+    public void setTrackArtUrl(long id, @NonNull final String artUrl) {
         queryExecutor.execute(() -> dao.setTrackArtUrl(id, artUrl));
     }
 
@@ -83,6 +82,13 @@ public class TrackHistoryRepository {
         queryExecutor.execute(() -> {
             TrackHistoryEntry item = dao.getLastInsertedHistoryItem();
             callback.onItemFetched(item, dao);
+        });
+    }
+
+    public void findTrackCover(String artist, String title, androidx.core.util.Consumer<String> callback) {
+        queryExecutor.execute(() -> {
+            java.util.List<String> covers = dao.findTrackCovers(artist, title);
+            callback.accept(covers.size() == 1 ? covers.get(0) : null);
         });
     }
 

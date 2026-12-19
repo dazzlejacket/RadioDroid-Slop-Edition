@@ -166,4 +166,22 @@ class LfmScrobblePolicyTest {
         assertTrue(policy.getCurrentArtist().isEmpty());
         assertTrue(policy.getCurrentTitle().isEmpty());
     }
+
+    @Test
+    void timestampedRepeatsAreDistinctBroadcasts() {
+        LfmScrobblePolicy policy = new LfmScrobblePolicy(10);
+        policy.onTrackChanged("Pink Floyd", "Money", "station:1", START);
+        policy.onPlaybackChanged(true, START);
+        policy.onPlaybackChanged(true, START + 12_000);
+        assertEquals(LfmScrobblePolicy.Decision.READY, policy.evaluate());
+        policy.markScrobbled();
+
+        policy.onTrackChanged("Pink Floyd", "Money", "station:2", START + 14_000);
+        assertEquals(LfmScrobblePolicy.Decision.NOT_LISTENED_LONG_ENOUGH, policy.evaluate());
+        policy.onPlaybackChanged(true, START + 26_000);
+        assertEquals(LfmScrobblePolicy.Decision.READY, policy.evaluate());
+
+        policy.onTrackChanged("Pink Floyd", "Money", "station:1", START + 27_000);
+        assertEquals(LfmScrobblePolicy.Decision.ALREADY_SCROBBLED, policy.evaluate());
+    }
 }

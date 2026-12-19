@@ -51,8 +51,8 @@
                             android:layout_width="match_parent"
                             android:layout_height="?attr/actionBarSize"
                             android:background="?attr/appBarBackgroundColor"
-                            android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
-                            app:popupTheme="@style/ThemeOverlay.AppCompat.Light">
+                            app:titleTextColor="?attr/colorOnSurface"
+                            app:subtitleTextColor="?attr/colorOnSurfaceVariant">
 
                             <ProgressBar
                                 android:id="@+id/progressBarLoading"
@@ -72,7 +72,7 @@
                             android:layout_gravity="bottom"
                             android:background="?attr/appBarBackgroundColor"
                             android:visibility="gone"
-                            app:tabIndicatorColor="?attr/colorTabUnderline"
+                            app:tabIndicatorColor="?attr/colorPrimary"
                             app:tabMode="scrollable"
                             app:tabSelectedTextColor="?attr/appBarTextColor"
                             app:tabTextColor="?attr/appBarTextColor" />
@@ -112,7 +112,7 @@
         android:id="@+id/bottom_navigation"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:itemHorizontalTranslationEnabled="true"
+        app:itemHorizontalTranslationEnabled="false"
         app:labelVisibilityMode="labeled"
         app:menu="@menu/menu_bottom_navigation" />
 

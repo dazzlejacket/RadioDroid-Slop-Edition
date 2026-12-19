@@ -49,7 +49,6 @@ import net.programmierecke.radiodroid2.utils.ImageLoader;
 
 import net.programmierecke.radiodroid2.history.TrackHistoryAdapter;
 import net.programmierecke.radiodroid2.history.TrackHistoryEntry;
-import net.programmierecke.radiodroid2.history.TrackHistoryRepository;
 import net.programmierecke.radiodroid2.history.TrackHistoryViewModel;
 import net.programmierecke.radiodroid2.lyrics.LyricsSheet;
 import net.programmierecke.radiodroid2.players.PlayState;
@@ -67,14 +66,10 @@ import net.programmierecke.radiodroid2.station.live.ShoutcastInfo;
 import net.programmierecke.radiodroid2.station.live.StreamLiveInfo;
 import net.programmierecke.radiodroid2.station.live.metadata.MetadataSource;
 import net.programmierecke.radiodroid2.station.live.metadata.TrackFreshness;
-import net.programmierecke.radiodroid2.station.live.metadata.TrackMetadata;
-import net.programmierecke.radiodroid2.station.live.metadata.TrackMetadataCallback;
-import net.programmierecke.radiodroid2.station.live.metadata.TrackMetadataSearcher;
 import net.programmierecke.radiodroid2.utils.RefreshHandler;
 import net.programmierecke.radiodroid2.views.RecyclerAwareNestedScrollView;
 import net.programmierecke.radiodroid2.views.TagsView;
 
-import java.lang.ref.WeakReference;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
@@ -104,9 +99,6 @@ public class FragmentPlayerFull extends Fragment {
     private final TimedUpdateTask timedUpdateTask = new TimedUpdateTask(this);
     private static final int TIMED_UPDATE_INTERVAL = 1000; // 1 second
 
-    private PlayerTrackMetadataCallback trackMetadataCallback;
-    private TrackMetadataCallback.FailureType trackMetadataLastFailureType = null;
-    private StreamLiveInfo lastLiveInfoForTrackMetadata = null;
 
     private RecordingsManager recordingsManager;
     private java.util.Observer recordingsObserver;
@@ -121,13 +113,11 @@ public class FragmentPlayerFull extends Fragment {
     private FavouriteManager favouriteManager;
     private final FavouritesObserver favouritesObserver = new FavouritesObserver();
 
-    private TrackHistoryRepository trackHistoryRepository;
     private TrackHistoryAdapter trackHistoryAdapter;
 
     private RecordingsAdapter recordingsAdapter;
 
     private boolean storagePermissionsDenied = false;
-    private boolean forceAlbumArtRefresh = false;
 
     private RecyclerAwareNestedScrollView scrollViewContent;
 
@@ -189,7 +179,6 @@ public class FragmentPlayerFull extends Fragment {
             }
         });
 
-        trackHistoryRepository = radioDroidApp.getTrackHistoryRepository();
 
         updateUIReceiver = new BroadcastReceiver() {
             @Override
@@ -461,9 +450,6 @@ public class FragmentPlayerFull extends Fragment {
     public void refreshOnVisible() {
         if (isVisible() && initialized) {
             // Force refresh of all content
-            lastLiveInfoForTrackMetadata = null;
-            trackMetadataLastFailureType = null;
-            forceAlbumArtRefresh = true;
             
             // Clear current album art to show loading state
             if (artAndInfoPagerAdapter != null && artAndInfoPagerAdapter.imageViewArt != null) {
@@ -636,9 +622,6 @@ public class FragmentPlayerFull extends Fragment {
         }
 
         // Force album art refresh when view becomes visible
-        lastLiveInfoForTrackMetadata = null;
-        trackMetadataLastFailureType = null;
-        forceAlbumArtRefresh = true;
         
         // Clear the current album art to force reload
         if (artAndInfoPagerAdapter != null && artAndInfoPagerAdapter.imageViewArt != null) {
@@ -669,9 +652,6 @@ public class FragmentPlayerFull extends Fragment {
 
         refreshHandler.cancel();
 
-        if (trackMetadataCallback != null) {
-            trackMetadataCallback.cancel();
-        }
 
         LocalBroadcastManager.getInstance(requireContext()).unregisterReceiver(updateUIReceiver);
 
@@ -921,10 +901,10 @@ public class FragmentPlayerFull extends Fragment {
 
     private void updatePlayButton(boolean playing) {
         if (playing) {
-            btnPlay.setImageResource(R.drawable.ic_pause_circle);
+            btnPlay.setImageResource(R.drawable.ic_pause_24dp);
             btnPlay.setContentDescription(getResources().getString(R.string.detail_pause));
         } else {
-            btnPlay.setImageResource(R.drawable.ic_play_circle);
+            btnPlay.setImageResource(R.drawable.ic_play_arrow_24dp);
             btnPlay.setContentDescription(getResources().getString(R.string.detail_play));
         }
     }
@@ -992,70 +972,16 @@ public class FragmentPlayerFull extends Fragment {
     }
 
     private void updateAlbumArt() {
-        DataRadioStation station = PlayerServiceUtil.getCurrentStation();
-        if (station == null) {
-            return;
-        }
-
-        final StreamLiveInfo liveInfo = PlayerServiceUtil.getMetadataLive();
-
-        if (lastLiveInfoForTrackMetadata != null &&
-                TextUtils.equals(lastLiveInfoForTrackMetadata.getArtist(), liveInfo.getArtist()) &&
-                TextUtils.equals(lastLiveInfoForTrackMetadata.getTrack(), liveInfo.getTrack()) &&
-                !TrackMetadataCallback.FailureType.RECOVERABLE.equals(trackMetadataLastFailureType)) {
-            return;
-        }
-
-        final RadioDroidApp radioDroidApp = (RadioDroidApp) requireActivity().getApplication();
-        SharedPreferences sharedPref = AppPreferences.of(radioDroidApp);
-        String LastFMApiKey = sharedPref.getString("last_fm_api_key", "");
-
-        if (TextUtils.isEmpty(liveInfo.getArtist()) || TextUtils.isEmpty(liveInfo.getTrack()) ||
-                LastFMApiKey.isEmpty()) {
-            if (station.hasIcon()) {
-                // Use fresh loading if forced refresh is needed
-                if (forceAlbumArtRefresh) {
-                    ImageLoader.loadImageFresh(requireContext(), station.IconUrl, artAndInfoPagerAdapter.imageViewArt);
-                    forceAlbumArtRefresh = false;
-                } else {
-                    ImageLoader.loadImage(requireContext(), station.IconUrl, artAndInfoPagerAdapter.imageViewArt);
-                }
-            } else {
-                artAndInfoPagerAdapter.imageViewArt.setImageResource(R.drawable.ic_launcher);
-            }
-            return;
-        }
-
-        trackMetadataLastFailureType = null;
-        lastLiveInfoForTrackMetadata = liveInfo;
-
-        if (trackMetadataCallback != null) {
-            trackMetadataCallback.cancel();
-        }
-
-        TrackMetadataSearcher trackMetadataSearcher = radioDroidApp.getTrackMetadataSearcher();
-
-        final WeakReference<FragmentPlayerFull> fragmentWeakReference = new WeakReference<>(this);
-        trackHistoryRepository.getLastInsertedHistoryItem((trackHistoryEntry, dao) -> {
-            if (trackHistoryEntry == null) {
-                AppLog.e(TAG, "trackHistoryEntry is null in updateAlbumArt which should not happen.");
-                return;
-            }
-
-            if (!TextUtils.isEmpty(trackHistoryEntry.artUrl)) {
-                return;
-            }
-
-            FragmentPlayerFull fragment = fragmentWeakReference.get();
-            if (fragment != null) {
-                fragment.requireActivity().runOnUiThread(() -> {
-                    if (fragment.isResumed()) {
-                        fragment.trackMetadataCallback = new PlayerTrackMetadataCallback(fragmentWeakReference, trackHistoryEntry);
-                        trackMetadataSearcher.fetchTrackMetadata(LastFMApiKey, liveInfo.getArtist(), liveInfo.getTrack(), fragment.trackMetadataCallback);
-                    }
-                });
-            }
-        });
+        DataRadioStation station = Utils.getCurrentOrLastStation(requireContext());
+        StreamLiveInfo info = PlayerServiceUtil.getMetadataLive();
+        TextView attribution = requireView().findViewById(R.id.textViewArtworkStation);
+        attribution.setText(station == null ? "" : station.Name);
+        attribution.setVisibility(station != null && !info.getTrack().isEmpty() ? View.VISIBLE : View.GONE);
+        TextView album = requireView().findViewById(R.id.textViewArtworkAlbum);
+        album.setText(info.getArtworkAlbum());
+        album.setVisibility(info.getArtworkAlbum().isEmpty() ? View.GONE : View.VISIBLE);
+        ImageLoader.loadTrackArtwork(artAndInfoPagerAdapter.imageViewArt, info.getArtworkUrl(),
+                station == null ? null : station.IconUrl);
     }
 
     private void updateFavouriteButton() {
@@ -1091,88 +1017,6 @@ public class FragmentPlayerFull extends Fragment {
         @Override
         public void update(Observable o, Object arg) {
             updateFavouriteButton();
-        }
-    }
-
-    private static class PlayerTrackMetadataCallback implements TrackMetadataCallback {
-        private boolean canceled = false;
-        private final WeakReference<FragmentPlayerFull> fragmentWeakReference;
-        private final TrackHistoryEntry trackHistoryEntry;
-
-        private PlayerTrackMetadataCallback(@NonNull WeakReference<FragmentPlayerFull> fragmentWeakReference, TrackHistoryEntry trackHistoryEntry) {
-            this.fragmentWeakReference = fragmentWeakReference;
-            this.trackHistoryEntry = trackHistoryEntry;
-        }
-
-        public void cancel() {
-            canceled = true;
-        }
-
-        @Override
-        public void onFailure(@NonNull FailureType failureType) {
-            FragmentPlayerFull fragment = fragmentWeakReference.get();
-            if (fragment != null) {
-                fragment.requireActivity().runOnUiThread(() -> {
-                    if (canceled) {
-                        return;
-                    }
-
-                    fragment.trackMetadataLastFailureType = failureType;
-
-                    DataRadioStation station = Utils.getCurrentOrLastStation(fragment.requireContext());
-
-                    if (station != null && station.hasIcon()) {
-                        // Use fresh loading if forced refresh is needed
-                        if (fragment.forceAlbumArtRefresh) {
-                            ImageLoader.loadImageFresh(fragment.requireContext(), station.IconUrl, fragment.artAndInfoPagerAdapter.imageViewArt);
-                            fragment.forceAlbumArtRefresh = false;
-                        } else {
-                            ImageLoader.loadImage(fragment.requireContext(), station.IconUrl, fragment.artAndInfoPagerAdapter.imageViewArt);
-                        }
-                    } else {
-                        fragment.artAndInfoPagerAdapter.imageViewArt.setImageResource(R.drawable.ic_launcher);
-                    }
-
-                    fragment.trackMetadataCallback = null;
-                });
-            }
-        }
-
-        @Override
-        public void onSuccess(@NonNull final TrackMetadata trackMetadata) {
-            FragmentPlayerFull fragment = fragmentWeakReference.get();
-            if (fragment != null) {
-                fragment.requireActivity().runOnUiThread(() -> {
-                    if (canceled) {
-                        return;
-                    }
-
-                    final List<TrackMetadata.AlbumArt> albumArts = trackMetadata.getAlbumArts();
-                    if (!albumArts.isEmpty()) {
-                        final String albumArtUrl = albumArts.get(0).url;
-
-                        if (!TextUtils.isEmpty(albumArtUrl)) {
-                            // Use fresh loading if forced refresh is needed
-                            if (fragment.forceAlbumArtRefresh) {
-                                ImageLoader.loadImageFresh(fragment.requireContext(), albumArtUrl, fragment.artAndInfoPagerAdapter.imageViewArt);
-                                fragment.forceAlbumArtRefresh = false;
-                            } else {
-                                ImageLoader.loadImage(fragment.requireContext(), albumArtUrl, fragment.artAndInfoPagerAdapter.imageViewArt);
-                            }
-
-                            if (!albumArtUrl.equals(trackHistoryEntry.stationIconUrl)) {
-                                fragment.trackHistoryRepository.setTrackArtUrl(trackHistoryEntry.uid, albumArtUrl);
-                            }
-
-                            fragment.trackMetadataCallback = null;
-
-                            return;
-                        }
-                    }
-
-                    onFailure(FailureType.UNRECOVERABLE);
-                });
-            }
         }
     }
 

@@ -32,6 +32,7 @@ public final class TrackMetadataNormalizer {
     /**
      * The source sent the artist in its own field.
      */
+    public static final String RULE_NON_MUSIC = "non_music";
     public static final String RULE_EXPLICIT_ARTIST = "explicit_artist";
 
     /**
@@ -155,7 +156,16 @@ public final class TrackMetadataNormalizer {
     /**
      * The work of the normalisation.
      */
+    public static String scrobbleTitle(NormalizedTrackMetadata track) {
+        return track.getSource() == MetadataSource.SRM || track.getConcertInfo() != null
+                ? track.getSongTitle() : AlbumMatch.cleanTitle(track.getSongTitle());
+    }
+
     private static final class Normalizer {
+        private static final java.util.regex.Pattern NON_MUSIC = java.util.regex.Pattern.compile(
+                "(?i)^(?:\\[|\\()?\\s*(?:ad break|commercial break|commercials|station id|"
+                        + "station identification|sponsor message|advertisement|airbreak)"
+                        + "(?:\\s*(?:[-:–—]\\s*.*|[\\])]))?$");
 
         private final NormalizedTrackMetadata.Builder input;
         private final String stationId;
@@ -192,6 +202,13 @@ public final class TrackMetadataNormalizer {
 
         @NonNull
         NormalizedTrackMetadata run() {
+            if (source != MetadataSource.SRM && NON_MUSIC.matcher(rawTitle).matches()) {
+                return build("", "", RULE_NON_MUSIC, "", NormalizationConfidence.NONE, null);
+            }
+            if (source != MetadataSource.SRM && !stationName.isEmpty() && rawTitle.equalsIgnoreCase(stationName)
+                    && (rawArtist.isEmpty() || rawArtist.equalsIgnoreCase(stationName))) {
+                return build("", "", RULE_EMPTY, "", NormalizationConfidence.NONE, null);
+            }
             if (source == MetadataSource.CUSTOM_URL || source == MetadataSource.SRM) {
                 return build(rawTitle, rawArtist, RULE_EXPLICIT_ARTIST, "",
                         NormalizationConfidence.HIGH, null);

@@ -2,6 +2,8 @@ package net.programmierecke.radiodroid2;
 
 
 import net.programmierecke.radiodroid2.utils.AppPreferences;
+import net.programmierecke.radiodroid2.utils.ImageLoader;
+
 import android.app.Activity;
 import android.app.Application;
 import android.content.*;
@@ -434,14 +436,14 @@ public class FragmentPlayerSmall extends Fragment {
             }
         }
 
-        if (!Utils.shouldLoadIcons(getContext())) {
-            imageViewIcon.setVisibility(View.GONE);
-        } else if (station != null && station.hasIcon()) {
-            imageViewIcon.setVisibility(View.VISIBLE);
-            PlayerServiceUtil.getStationIcon(imageViewIcon, station.IconUrl);
-        } else {
-            imageViewIcon.setVisibility(View.VISIBLE);
-            imageViewIcon.setImageResource(R.drawable.ic_launcher);
+        boolean hasCover = role == Role.PLAYER && !liveInfo.getArtworkUrl().isEmpty();
+        imageViewIcon.setVisibility(hasCover || Utils.shouldLoadIcons(getContext()) ? View.VISIBLE : View.GONE);
+        View circle = requireView().findViewById(R.id.transparentCircle);
+        circle.setVisibility(!hasCover && Utils.useCircularIcons(requireContext())
+                && imageViewIcon.getVisibility() == View.VISIBLE ? View.VISIBLE : View.GONE);
+        if (imageViewIcon.getVisibility() == View.VISIBLE) {
+            ImageLoader.loadTrackArtwork(imageViewIcon, hasCover ? liveInfo.getArtworkUrl() : null,
+                    station == null ? null : station.IconUrl);
         }
 
         if (role == Role.PLAYER) {

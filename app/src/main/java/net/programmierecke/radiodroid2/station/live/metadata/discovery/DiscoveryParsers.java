@@ -14,7 +14,8 @@ public final class DiscoveryParsers {
     public static boolean supports(String kind) {
         return "icecast".equals(kind) || "shoutcast".equals(kind)
                 || "azuracast".equals(kind) || "infomaniak".equals(kind) || "kexp".equals(kind)
-                || "instant-audio".equals(kind) || "shoutcast-json".equals(kind);
+                || "instant-audio".equals(kind) || "shoutcast-json".equals(kind)
+                || "chirp".equals(kind) || "kcrw".equals(kind);
     }
 
     public static DiscoveryTrack parse(String kind, String type, String body, HttpUrl stream,
@@ -39,7 +40,7 @@ public final class DiscoveryParsers {
         }
     }
 
-    static long timestamp(String text) {
+    public static long timestamp(String text) {
         for (String format : new String[] {"yyyy-MM-dd'T'HH:mm:ss.SSSXXX",
                 "yyyy-MM-dd'T'HH:mm:ssXXX", "dd/MMM/yyyy:HH:mm:ss Z"}) {
             SimpleDateFormat parser = new SimpleDateFormat(format, Locale.US);

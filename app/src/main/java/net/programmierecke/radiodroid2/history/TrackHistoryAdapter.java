@@ -1,8 +1,6 @@
 package net.programmierecke.radiodroid2.history;
 
 import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,7 +8,6 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.content.res.AppCompatResources;
 import androidx.fragment.app.FragmentActivity;
 import androidx.paging.PagedList;
 import androidx.paging.PagedListAdapter;
@@ -19,7 +16,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import net.programmierecke.radiodroid2.R;
 import net.programmierecke.radiodroid2.Utils;
-import net.programmierecke.radiodroid2.service.PlayerServiceUtil;
+import net.programmierecke.radiodroid2.utils.ImageLoader;
 
 public class TrackHistoryAdapter extends PagedListAdapter<TrackHistoryEntry, TrackHistoryAdapter.TrackHistoryItemViewHolder> {
     class TrackHistoryItemViewHolder extends RecyclerView.ViewHolder {
@@ -44,7 +41,6 @@ public class TrackHistoryAdapter extends PagedListAdapter<TrackHistoryEntry, Tra
     private final FragmentActivity activity;
     private final LayoutInflater inflater;
     private boolean shouldLoadIcons;
-    private final Drawable stationImagePlaceholder;
 
     public TrackHistoryAdapter(FragmentActivity activity) {
         super(DIFF_CALLBACK);
@@ -52,7 +48,6 @@ public class TrackHistoryAdapter extends PagedListAdapter<TrackHistoryEntry, Tra
         this.context = activity;
         inflater = LayoutInflater.from(context);
 
-        stationImagePlaceholder = AppCompatResources.getDrawable(context, R.drawable.ic_photo_24dp);
     }
 
     @NonNull
@@ -72,13 +67,10 @@ public class TrackHistoryAdapter extends PagedListAdapter<TrackHistoryEntry, Tra
             return;
         }
 
-        if (shouldLoadIcons) {
-            if (!TextUtils.isEmpty(historyEntry.stationIconUrl)) {
-                //setupIcon(useCircularIcons, holder.imageViewIcon, holder.transparentImageView);
-                PlayerServiceUtil.getStationIcon(holder.imageViewStationIcon, historyEntry.stationIconUrl);
-            } else {
-                holder.imageViewStationIcon.setImageDrawable(stationImagePlaceholder);
-            }
+        if (shouldLoadIcons || (historyEntry.artUrl != null && !historyEntry.artUrl.isEmpty())) {
+            holder.imageViewStationIcon.setVisibility(View.VISIBLE);
+            ImageLoader.loadTrackArtwork(
+                    holder.imageViewStationIcon, historyEntry.artUrl, historyEntry.stationIconUrl);
         } else {
             holder.imageViewStationIcon.setVisibility(View.GONE);
         }

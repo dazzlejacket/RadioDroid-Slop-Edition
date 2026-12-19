@@ -10,12 +10,20 @@
     android:paddingLeft="16dp"
     android:paddingRight="16dp">
 
+    <ImageView
+        android:id="@+id/recordingSongArtwork"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_marginEnd="12dp"
+        android:contentDescription="@null"
+        android:scaleType="fitCenter" />
+
     <TextView
         android:id="@+id/textViewSongTime"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="16dp"
-        android:minWidth="56dp"
+        android:minWidth="44dp"
         android:textAppearance="?attr/textAppearanceBody2" />
 
     <LinearLayout

@@ -25,7 +25,7 @@ public final class DiscoveryTrack {
      */
     public static final long MAX_AGE_MILLIS = 60_000L;
 
-    public final String artist, title;
+    public final String artist, title, album, artworkUrl;
     public final long stamp;
     public final boolean requiresAudioIdentity;
     private final long currentIntervalDeadline;
@@ -48,14 +48,17 @@ public final class DiscoveryTrack {
     public DiscoveryTrack(String artist, String title, long stamp, boolean requiresAudioIdentity,
                           long currentIntervalDeadline) {
         this(artist, title, stamp, requiresAudioIdentity, currentIntervalDeadline, "",
-                MetadataSourceTier.PLATFORM, MetadataIdentityProof.PLATFORM_MOUNT, 0);
+                MetadataSourceTier.PLATFORM, MetadataIdentityProof.PLATFORM_MOUNT, 0, "", "");
     }
 
     private DiscoveryTrack(String artist, String title, long stamp, boolean requiresAudioIdentity,
                            long currentIntervalDeadline, String bindingKey,
-                           MetadataSourceTier tier, MetadataIdentityProof proof, long songStartMillis) {
+                           MetadataSourceTier tier, MetadataIdentityProof proof, long songStartMillis,
+                           String album, String artworkUrl) {
         this.artist = artist.trim();
         this.title = title.trim();
+        this.album = album.trim();
+        this.artworkUrl = artworkUrl;
         this.stamp = stamp;
         this.requiresAudioIdentity = requiresAudioIdentity;
         this.currentIntervalDeadline = currentIntervalDeadline;
@@ -76,12 +79,17 @@ public final class DiscoveryTrack {
     public DiscoveryTrack withSource(MetadataSourceTier tier, MetadataIdentityProof proof,
                                      long songStartMillis) {
         return new DiscoveryTrack(artist, title, stamp, requiresAudioIdentity, currentIntervalDeadline,
-                bindingKey, tier, proof, songStartMillis);
+                bindingKey, tier, proof, songStartMillis, album, artworkUrl);
+    }
+
+    DiscoveryTrack withAlbum(String album, String artworkUrl) {
+        return new DiscoveryTrack(artist, title, stamp, requiresAudioIdentity, currentIntervalDeadline,
+                bindingKey, tier, proof, songStartMillis, album, artworkUrl);
     }
 
     public DiscoveryTrack withBindingKey(String bindingKey) {
         return new DiscoveryTrack(artist, title, stamp, requiresAudioIdentity, currentIntervalDeadline,
-                bindingKey, tier, proof, songStartMillis);
+                bindingKey, tier, proof, songStartMillis, album, artworkUrl);
     }
 
     /**

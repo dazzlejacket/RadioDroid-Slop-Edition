@@ -41,9 +41,24 @@ final class PlatformStatusParser {
             JSONArray rows = new JSONObject(body).getJSONArray("results");
             if (rows.length() != 1) return null;
             JSONObject row = rows.getJSONObject(0);
-            if (row.isNull("song") || row.isNull("artist")) return null;
-            return new DiscoveryTrack(DiscoveryParsers.text(row, "artist"), DiscoveryParsers.text(row, "song"),
-                    DiscoveryParsers.timestamp(row.getString("airdate")));
+            if (!"trackplay".equals(row.optString("play_type"))) return null;
+            String artist = DiscoveryParsers.text(row, "artist");
+            String title = DiscoveryParsers.text(row, "song");
+            long stamp = DiscoveryParsers.timestamp(row.optString("airdate"));
+            if (artist.trim().isEmpty() || title.trim().isEmpty() || stamp <= 0) return null;
+            String album = DiscoveryParsers.text(row, "album");
+            return new DiscoveryTrack(artist, title, stamp).withAlbum(album, kexpCover(row, album));
+        }
+        if (kind.equals("chirp") && identity.equals("chirp")) {
+            JSONArray rows = new JSONObject(body).getJSONArray("docs");
+            if (rows.length() != 1) return null;
+            return timestampedSong(rows.getJSONObject(0), "artistName", "trackName",
+                    "albumName", "albumArtUrl", "playedAt");
+        }
+        if (kind.equals("kcrw") && identity.equals("simulcast")) {
+            JSONObject row = new JSONObject(body);
+            if (!"Simulcast".equals(row.optString("channel"))) return null;
+            return timestampedSong(row, "artist", "title", "album", "albumImageLarge", "datetime");
         }
         if (kind.equals("infomaniak")) {
             JSONArray rows = new JSONObject(body).getJSONArray("data");
@@ -58,6 +73,30 @@ final class PlatformStatusParser {
             return latest;
         }
         return null;
+    }
+
+    private static String kexpCover(JSONObject row, String album) {
+        if (album.trim().isEmpty()) return "";
+        String uuid = "[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}";
+        String releaseId = DiscoveryParsers.text(row, "release_id");
+        String image = DiscoveryParsers.text(row, "image_uri");
+        if (releaseId.matches(uuid)
+                && image.matches("https://coverartarchive\\.org/release/" + releaseId + "/[0-9]+-500\\.jpg")) {
+            return image;
+        }
+        String groupId = DiscoveryParsers.text(row, "release_group_id");
+        return groupId.matches(uuid)
+                ? "https://coverartarchive.org/release-group/" + groupId + "/front-500" : "";
+    }
+
+    private static DiscoveryTrack timestampedSong(JSONObject row, String artistKey, String titleKey,
+                                                  String albumKey, String artworkKey, String stampKey) {
+        String artist = DiscoveryParsers.text(row, artistKey);
+        String title = DiscoveryParsers.text(row, titleKey);
+        long stamp = DiscoveryParsers.timestamp(row.optString(stampKey));
+        if (artist.trim().isEmpty() || title.trim().isEmpty() || stamp <= 0) return null;
+        return new DiscoveryTrack(artist, title, stamp, true).withAlbum(
+                DiscoveryParsers.text(row, albumKey), DiscoveryParsers.text(row, artworkKey));
     }
 
     private static boolean exactMount(JSONObject station, HttpUrl stream) {

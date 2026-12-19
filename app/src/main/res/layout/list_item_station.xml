@@ -6,9 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="?attr/selectableItemBackground"
-    android:orientation="vertical"
-    android:paddingTop="4dp"
-    android:paddingBottom="4dp">
+    android:orientation="vertical">
 
     <LinearLayout
             android:id="@+id/layoutMain"
@@ -54,19 +52,21 @@
 
             <ImageView
                 android:id="@+id/trendStatusIcon"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:layout_gravity="top|start"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_gravity="bottom|start"
                 android:scaleType="fitCenter"
-                app:srcCompat="@drawable/ic_trending_flat_black_24dp" />
+                app:srcCompat="@drawable/ic_trending_flat_black_24dp"
+                app:tint="?attr/colorOnSurfaceVariant" />
 
             <ImageView
                     android:id="@+id/starredStatusIcon"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:layout_gravity="top|end"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_gravity="bottom|end"
                     android:scaleType="fitCenter"
-                    app:srcCompat="@drawable/ic_star_transparent_with_border_24dp" />
+                    app:srcCompat="@drawable/ic_star_24dp"
+                    app:tint="?attr/colorPrimary" />
 
         </FrameLayout>
 
@@ -80,10 +80,10 @@
                 android:layout_gravity="center_vertical"
                 android:layout_weight="1"
                 android:orientation="vertical"
-                android:paddingBottom="8dp"
+                android:paddingBottom="6dp"
                 android:paddingLeft="5dp"
                 android:paddingStart="5dp"
-                android:paddingTop="8dp">
+                android:paddingTop="6dp">
 
             <TextView
                     android:id="@+id/textViewTitle"

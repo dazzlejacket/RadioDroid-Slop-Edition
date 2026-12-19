@@ -1,4 +1,7 @@
 <resources>
     <string name="settings_dynamic_colors">Wallpaper colors</string>
     <string name="settings_dynamic_colors_summary">Use system colors on Android 12 or later. Reopen the app to apply.</string>
+    <string name="station_metadata_album">Album field path (optional)</string>
+    <string name="station_metadata_artwork">HTTPS album cover field path (optional)</string>
+    <string name="station_metadata_timestamp">Song timestamp field path (optional)</string>
 </resources>

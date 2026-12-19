@@ -36,6 +36,8 @@ public class LfmScrobbler {
     /** The track that is playing right now. */
     private String currentArtist = "";
     private String currentTitle = "";
+    private String currentAlbum = "";
+    private String broadcastId = "";
 
     /** The time the current track started, in seconds since the epoch. */
     private long trackStartedAtSeconds;
@@ -93,13 +95,16 @@ public class LfmScrobbler {
     /**
      * The station reported a new track.
      */
-    public void onTrackChanged(@Nullable String artist, @Nullable String title, long nowMillis) {
+    public void onTrackChanged(@Nullable String artist, @Nullable String title, String album,
+                               String broadcast, long nowMillis) {
         String newArtist = artist == null ? "" : artist.trim();
         String newTitle = title == null ? "" : title.trim();
 
-        policy.onTrackChanged(newArtist, newTitle, nowMillis);
+        policy.onTrackChanged(newArtist, newTitle, broadcast, nowMillis);
+        currentAlbum = album;
 
-        if (!newArtist.equals(currentArtist) || !newTitle.equals(currentTitle)) {
+        if (!broadcast.equals(broadcastId) || !newArtist.equals(currentArtist) || !newTitle.equals(currentTitle)) {
+            broadcastId = broadcast;
             currentArtist = newArtist;
             currentTitle = newTitle;
             trackStartedAtSeconds = nowMillis / 1000L;
@@ -110,6 +115,10 @@ public class LfmScrobbler {
     /**
      * The playback state changed.
      */
+    public void setAlbum(String album) {
+        currentAlbum = album;
+    }
+
     public void onPlaybackChanged(boolean playing, long nowMillis) {
         policy.onPlaybackChanged(playing, nowMillis);
     }
@@ -121,6 +130,8 @@ public class LfmScrobbler {
         policy.reset();
         currentArtist = "";
         currentTitle = "";
+        currentAlbum = "";
+        broadcastId = "";
         nowPlayingSent = false;
     }
 
@@ -164,11 +175,12 @@ public class LfmScrobbler {
         final String key = sessionKey;
         final String artist = currentArtist;
         final String title = currentTitle;
+        final String album = currentAlbum;
         final long started = trackStartedAtSeconds;
 
         executor.execute(() -> {
             try {
-                apiClient.updateNowPlaying(key, artist, title, null, started, 0);
+                apiClient.updateNowPlaying(key, artist, title, album, started, 0);
             } catch (Exception e) {
                 AppLog.w(TAG, "The now playing update failed: " + e.getMessage());
             }
@@ -180,11 +192,12 @@ public class LfmScrobbler {
         final String key = sessionKey;
         final String artist = currentArtist;
         final String title = currentTitle;
+        final String album = currentAlbum;
         final long started = trackStartedAtSeconds;
 
         executor.execute(() -> {
             try {
-                boolean accepted = apiClient.scrobble(key, artist, title, null, started, 0);
+                boolean accepted = apiClient.scrobble(key, artist, title, album, started, 0);
                 if (BuildConfig.DEBUG) {
                     AppLog.d(TAG, "Scrobble of " + artist + " - " + title + " accepted: " + accepted);
                 }

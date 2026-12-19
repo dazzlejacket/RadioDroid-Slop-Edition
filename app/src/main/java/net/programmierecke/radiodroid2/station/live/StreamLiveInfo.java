@@ -235,6 +235,21 @@ public class StreamLiveInfo implements Parcelable {
         return !hintTitle.isEmpty() || !hintArtist.isEmpty();
     }
 
+    public void setArtwork(String url, String album) {
+        artworkUrl = url;
+        artworkAlbum = album;
+    }
+
+    public String getArtworkUrl() {
+        return artworkUrl;
+    }
+
+    public String getArtworkAlbum() {
+        return artworkAlbum;
+    }
+
+    private String artworkUrl = "";
+    private String artworkAlbum = "";
     private String title = "";
     private String artist = "";
     private String track = "";
@@ -252,6 +267,7 @@ public class StreamLiveInfo implements Parcelable {
         title = in.readString();
         artist = in.readString();
         track = in.readString();
+        rawMetadata = new java.util.HashMap<>();
         in.readMap(rawMetadata, String.class.getClassLoader());
         rawTitle = in.readString();
         rawArtist = in.readString();
@@ -261,6 +277,8 @@ public class StreamLiveInfo implements Parcelable {
         hintTitle = in.readString();
         hintArtist = in.readString();
         hintReason = in.readString();
+        artworkUrl = in.readString();
+        artworkAlbum = in.readString();
     }
 
     public static final Creator<StreamLiveInfo> CREATOR = new Creator<StreamLiveInfo>() {
@@ -294,5 +312,7 @@ public class StreamLiveInfo implements Parcelable {
         parcel.writeString(hintTitle);
         parcel.writeString(hintArtist);
         parcel.writeString(hintReason);
+        parcel.writeString(artworkUrl);
+        parcel.writeString(artworkAlbum);
     }
 }
