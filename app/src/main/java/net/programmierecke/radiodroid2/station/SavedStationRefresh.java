@@ -37,7 +37,7 @@ public final class SavedStationRefresh {
                 station.setImported(true);
             } else {
                 station = directory.get(previous.StationUuid);
-                if (station == null) {
+                if (station == null || station.StreamUrl == null || station.StreamUrl.isEmpty()) {
                     station = previous;
                 }
             }

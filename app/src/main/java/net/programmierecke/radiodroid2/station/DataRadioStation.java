@@ -214,33 +214,33 @@ public class DataRadioStation implements Parcelable {
 							aStation.Name = anObject.getString("name");
 							aStation.StreamUrl = "";
 							if (anObject.has("url")) {
-								aStation.StreamUrl = anObject.getString("url");
+								aStation.StreamUrl = anObject.optString("url", "");
 							}
 							if (anObject.has("stationuuid")) {
 								aStation.StationUuid = anObject.getString("stationuuid");
 							}
 							if (!aStation.hasValidUuid()) {
-								aStation.StationId = anObject.getString("id");
+								aStation.StationId = anObject.optString("id", "");
 							}
 							if (anObject.has("changeuuid")) {
 								aStation.ChangeUuid = anObject.getString("changeuuid");
 							}
-							aStation.Votes = anObject.getInt("votes");
+							aStation.Votes = anObject.optInt("votes", 0);
 							if (anObject.has("refreshretrycount")) {
 								aStation.RefreshRetryCount = anObject.getInt("refreshretrycount");
 							} else {
 								aStation.RefreshRetryCount = 0;
 							}
-							aStation.HomePageUrl = anObject.getString("homepage");
+							aStation.HomePageUrl = anObject.optString("homepage", "");
 							aStation.TagsAll = anObject.optString("tags", "");
-							aStation.Country = anObject.getString("country");
+							aStation.Country = anObject.optString("country", "");
 							if (anObject.has("countrycode")) {
 								aStation.CountryCode = anObject.getString("countrycode");
 							}
-							aStation.State = anObject.getString("state");
-							aStation.IconUrl = anObject.getString("favicon");
-							aStation.Language = anObject.getString("language");
-							aStation.ClickCount = anObject.getInt("clickcount");
+							aStation.State = anObject.optString("state", "");
+							aStation.IconUrl = anObject.optString("favicon", "");
+							aStation.Language = anObject.optString("language", "");
+							aStation.ClickCount = anObject.optInt("clickcount", 0);
 							if (anObject.has("clicktrend")) {
 								aStation.ClickTrend = anObject.getInt("clicktrend");
 							}
@@ -292,33 +292,33 @@ public class DataRadioStation implements Parcelable {
 					aStation.Name = anObject.getString("name");
 					aStation.StreamUrl = "";
 					if (anObject.has("url")) {
-						aStation.StreamUrl = anObject.getString("url");
+						aStation.StreamUrl = anObject.optString("url", "");
 					}
 					if (anObject.has("stationuuid")) {
 						aStation.StationUuid = anObject.getString("stationuuid");
 					}
 					if (!aStation.hasValidUuid()) {
-						aStation.StationId = anObject.getString("id");
+						aStation.StationId = anObject.optString("id", "");
 					}
 					if (anObject.has("changeuuid")) {
 						aStation.ChangeUuid = anObject.getString("changeuuid");
 					}
-					aStation.Votes = anObject.getInt("votes");
+					aStation.Votes = anObject.optInt("votes", 0);
 					if (anObject.has("refreshretrycount")) {
 						aStation.RefreshRetryCount = anObject.getInt("refreshretrycount");
 					} else {
 						aStation.RefreshRetryCount = 0;
 					}
-					aStation.HomePageUrl = anObject.getString("homepage");
+					aStation.HomePageUrl = anObject.optString("homepage", "");
 					aStation.TagsAll = anObject.optString("tags", "");
-					aStation.Country = anObject.getString("country");
+					aStation.Country = anObject.optString("country", "");
 					if (anObject.has("countrycode")) {
 						aStation.CountryCode = anObject.getString("countrycode");
 					}
-					aStation.State = anObject.getString("state");
-					aStation.IconUrl = anObject.getString("favicon");
-					aStation.Language = anObject.getString("language");
-					aStation.ClickCount = anObject.getInt("clickcount");
+					aStation.State = anObject.optString("state", "");
+					aStation.IconUrl = anObject.optString("favicon", "");
+					aStation.Language = anObject.optString("language", "");
+					aStation.ClickCount = anObject.optInt("clickcount", 0);
 					if (anObject.has("clicktrend")) {
 						aStation.ClickTrend = anObject.getInt("clicktrend");
 					}

@@ -59,13 +59,22 @@ class SavedStationRefreshTest {
     @Test void omittedRowsKeepLegacyUrlsAndLoseFalseDeletionFlags() {
         DataRadioStation missing = station("missing", false);
         missing.DeletedOnServer = true;
+        missing.StreamUrl = "https://example.org/saved-stream";
         List<DataRadioStation> result = SavedStationRefresh.merge(
                 Arrays.asList(missing, station("found", false)), Collections.emptyList(),
                 Collections.singletonList(station("found", false)));
         assertEquals(2, result.size());
         assertSame(missing, result.get(0));
-        assertEquals(missing.StreamUrl, result.get(0).StreamUrl);
+        assertEquals("https://example.org/saved-stream", result.get(0).StreamUrl);
         assertFalse(result.get(0).DeletedOnServer);
+    }
+
+    @Test void optionalFieldsAndLegacyIdsDoNotDropSavedRows() {
+        List<DataRadioStation> decoded = DataRadioStation.DecodeJson(
+                "[{\"name\":\"Saved\",\"url\":\"https://example.org/legacy\",\"DeletedOnServer\":1}]");
+        assertEquals(1, decoded.size());
+        assertEquals("https://example.org/legacy", decoded.get(0).StreamUrl);
+        assertFalse(decoded.get(0).DeletedOnServer);
     }
 
     @Test void duplicateNamesDoNotJoinDifferentIdentitiesAndOrderIsPreserved() {
