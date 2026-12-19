@@ -50,7 +50,13 @@ public enum MetadataSource {
     STELLARTUNER(true),
 
     /** Exactly matched public stream status or a registered station API. */
-    DISCOVERY(true);
+    DISCOVERY(true),
+    CUSTOM_URL(false),
+    SRM(false);
+
+    public boolean requiresVerificationToPublish() {
+        return this == DISCOVERY || this == SRM;
+    }
 
     private final boolean externalService;
 

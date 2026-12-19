@@ -254,6 +254,10 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
 
         if (player == null) {
             ExoPlayer.Builder playerBuilder = new ExoPlayer.Builder(context);
+            if (AppPreferences.of(context).getBoolean("settings_srm_enabled", false)
+                    && net.programmierecke.radiodroid2.station.live.metadata.srm.SrmProvider.supported(context)) {
+                playerBuilder.setRenderersFactory(new SrmRenderersFactory(context, srmTap));
+            }
             // The buffer of a live stream has to bridge the silence of the
             // feed. The values come from the delivery policy, so that the
             // buffer and the timers of the stream cannot drift apart.
@@ -748,6 +752,13 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
         return true;
     }
 
+    public final net.programmierecke.radiodroid2.station.live.metadata.srm.SrmAudioTap srmTap =
+            new net.programmierecke.radiodroid2.station.live.metadata.srm.SrmAudioTap();
+
+    public boolean srmAudible() {
+        return player != null && player.isPlaying() && player.getVolume() > 0f;
+    }
+
     @Override
     public void setVolume(float newVolume) {
         if (player != null) {
@@ -791,7 +802,12 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
                 } else if (entry instanceof IcyHeaders icyHeaders) {
                     AppLog.d(TAG, "IcyHeaders: " + icyHeaders);
                     onDataSourceShoutcastInfo(new ShoutcastInfo(icyHeaders));
-                } else if (entry instanceof Id3Frame id3Frame) {
+                } else if (entry instanceof androidx.media3.extractor.metadata.vorbis.VorbisComment) {
+                    Map<String, String> tags = net.programmierecke.radiodroid2.station.live.metadata
+                            .VorbisMetadataParser.parse(metadata);
+                    publishStructuredTags(tags);
+                    break;
+                } else if (entry instanceof Id3Frame) {
                     onId3Metadata(metadata);
                     break; // The parser reads all ID3 frames in this metadata batch.
                 }
@@ -834,13 +850,16 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
      * carry a title.
      */
     private void onId3Metadata(Metadata metadata) {
-        Map<String, String> id3 = Id3MetadataParser.parse(metadata);
-        String title = id3.get(Id3MetadataParser.KEY_TITLE);
+        publishStructuredTags(Id3MetadataParser.parse(metadata));
+    }
+
+    private void publishStructuredTags(Map<String, String> tags) {
+        String title = tags.get(Id3MetadataParser.KEY_TITLE);
         if (title == null || title.isEmpty()) {
             return;
         }
 
-        String artist = id3.get(Id3MetadataParser.KEY_ARTIST);
+        String artist = tags.get(Id3MetadataParser.KEY_ARTIST);
         if (artist == null) {
             artist = "";
         }
@@ -1097,7 +1116,10 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
 
         long position = player.getCurrentPosition();
         if (player.isPlaying() && lastObservedAudioPosition >= 0 && position > lastObservedAudioPosition) {
+            reconnectController.onAudioProgress(android.os.SystemClock.elapsedRealtime());
             stateListener.onAudioPositionAdvancing(System.currentTimeMillis());
+        } else {
+            reconnectController.onAudioInterrupted();
         }
         lastObservedAudioPosition = position;
         metrics.onPositionSample(System.currentTimeMillis(), position, player.isPlaying());

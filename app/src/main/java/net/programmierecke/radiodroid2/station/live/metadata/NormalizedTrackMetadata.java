@@ -269,7 +269,8 @@ public final class NormalizedTrackMetadata {
 
     /** A newly discovered play log is display evidence, not proof of the audio on a delayed relay. */
     public boolean mayPublishSongTags() {
-        return source != MetadataSource.DISCOVERY || freshness == TrackFreshness.VERIFIED;
+        return !source.requiresVerificationToPublish()
+                || freshness == TrackFreshness.VERIFIED;
     }
 
     public boolean shouldRecordEvent(boolean playing) {

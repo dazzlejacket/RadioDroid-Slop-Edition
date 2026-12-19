@@ -735,6 +735,8 @@ public class FragmentPlayerFull extends Fragment {
             return getString(R.string.metadata_discovery_outdated, name);
         }
         MetadataSource source = liveInfo.getSource();
+        if (source == MetadataSource.SRM) return getString(R.string.srm_confirmed);
+        if (source == MetadataSource.CUSTOM_URL) return getString(R.string.station_metadata_custom_source);
         if (source == MetadataSource.DISCOVERY) {
             return getString(liveInfo.getFreshness() == TrackFreshness.VERIFIED
                     ? R.string.metadata_discovery_verified

@@ -205,4 +205,16 @@ class ReconnectControllerTest {
 
         assertEquals(1000, controller.getDelayMillis());
     }
+
+    @Test
+    void onlyContinuousAudioResetsTheBudget() {
+        ReconnectController controller = new ReconnectController(new RetryPolicy());
+        controller.onStreamFailure(true);
+        controller.onAudioProgress(1000);
+        controller.onAudioInterrupted();
+        controller.onAudioProgress(31_000);
+        assertEquals(1, controller.getAttempt());
+        controller.onAudioProgress(61_000);
+        assertEquals(0, controller.getAttempt());
+    }
 }

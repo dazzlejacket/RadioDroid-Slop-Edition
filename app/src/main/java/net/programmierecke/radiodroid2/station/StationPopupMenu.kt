@@ -73,6 +73,14 @@ object StationPopupMenu {
                     icon = R.drawable.ic_share_24dp
                     callback = { StationActions.editStreamLink(activity, station) }
                 }
+                item {
+                    labelRes = R.string.station_metadata_config
+                    icon = R.drawable.ic_add_alarm_black_24dp
+                    callback = {
+                        net.programmierecke.radiodroid2.station.live.metadata.custom.StationMetadataDialog
+                            .show(activity, station.StationUuid)
+                    }
+                }
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
                     item {
                         labelRes = R.string.context_menu_create_shortcut

@@ -115,6 +115,10 @@ public class RadioPlayer implements PlayerWrapper.PlayListener, Recordable {
         currentPlayer.setStateListener(this);
     }
 
+    public ExoPlayerWrapper srmPlayer() {
+        return currentPlayer instanceof ExoPlayerWrapper ? (ExoPlayerWrapper) currentPlayer : null;
+    }
+
     public final void play(final String stationURL, final String streamName, final boolean isAlarm) {
         setState(PlayState.PrePlaying, -1);
 

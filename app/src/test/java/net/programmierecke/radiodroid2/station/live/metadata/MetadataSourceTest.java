@@ -33,5 +33,11 @@ class MetadataSourceTest {
         assertEquals(2, MetadataSource.STREAM_ID3.ordinal());
         assertEquals(3, MetadataSource.XMPLAYLIST.ordinal());
         assertEquals(4, MetadataSource.STATION_FALLBACK.ordinal());
+        assertEquals(5, MetadataSource.STELLARTUNER.ordinal());
+        assertEquals(6, MetadataSource.DISCOVERY.ordinal());
+        assertEquals(7, MetadataSource.CUSTOM_URL.ordinal());
+        assertEquals(8, MetadataSource.SRM.ordinal());
+        assertTrue(MetadataSource.SRM.requiresVerificationToPublish());
+        assertFalse(MetadataSource.CUSTOM_URL.requiresVerificationToPublish());
     }
 }

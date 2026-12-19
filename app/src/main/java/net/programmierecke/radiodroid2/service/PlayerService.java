@@ -11,6 +11,15 @@ import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import net.programmierecke.radiodroid2.station.live.metadata.custom.StationMetadataConfig;
+import net.programmierecke.radiodroid2.station.live.metadata.custom.CustomMetadataClient;
+import net.programmierecke.radiodroid2.http.MetadataHttpClient;
+
+import net.programmierecke.radiodroid2.station.live.metadata.srm.SrmAudioTap;
+import net.programmierecke.radiodroid2.station.live.metadata.srm.SrmConfirmation;
+import net.programmierecke.radiodroid2.station.live.metadata.srm.SrmProvider;
+import net.programmierecke.radiodroid2.players.exoplayer.ExoPlayerWrapper;
+
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -240,9 +249,108 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
     private NormalizedTrackMetadata embeddedMetadata;
     private Map<String, String> embeddedRawMetadata;
     private volatile long stationGeneration;
+    private StationMetadataConfig stationMetadataConfig = StationMetadataConfig.DEFAULT;
+    private okhttp3.OkHttpClient customMetadataClient;
+    private okhttp3.Call customMetadataCall;
+    private NormalizedTrackMetadata customTrack;
+    private long customTrackExpires;
+    private long nextCustomLookup;
+    private int customFailures;
+    private long customGeneration;
+    private ExecutorService srmExecutor;
+    private SrmProvider srmProvider;
+    private SrmConfirmation srmConfirmation = new SrmConfirmation();
+    private long srmGeneration, srmWindowId, nextSrmWindow;
+    private int srmFailures;
+
+    private void resetSrm() {
+        srmGeneration++;
+        if (srmProvider != null) srmProvider.cancel();
+        srmProvider = null;
+        srmConfirmation = new SrmConfirmation();
+        nextSrmWindow = 0;
+        srmFailures = 0;
+        ExoPlayerWrapper player = radioPlayer == null ? null : radioPlayer.srmPlayer();
+        if (player != null) player.srmTap.cancel();
+        if (currentMetadata != null && currentMetadata.getSource() == MetadataSource.SRM) {
+            if (lfmScrobbler != null) lfmScrobbler.reset();
+            clearTrackMetadata();
+        }
+    }
+
+    private void pollSrm() {
+        if (stationMetadataConfig.mode != StationMetadataConfig.Mode.SRM_ONLY || currentStation == null
+                || !sharedPref.getBoolean("settings_srm_enabled", false) || radioPlayer == null) return;
+        ExoPlayerWrapper player = radioPlayer.srmPlayer();
+        if (player == null) return;
+        if (!player.srmAudible() || radioPlayer.isBehindLive()) {
+            resetSrm();
+            return;
+        }
+        long now = android.os.SystemClock.elapsedRealtime();
+        if (srmProvider != null || now < nextSrmWindow) return;
+        SrmAudioTap.Window window = player.srmTap.take();
+        if (window == null) {
+            player.srmTap.arm();
+            return;
+        }
+        if (srmExecutor == null) srmExecutor = Executors.newSingleThreadExecutor();
+        if (customMetadataClient == null) {
+            customMetadataClient = MetadataHttpClient.build(((RadioDroidApp) getApplication()).getHttpClient());
+        }
+        SrmProvider provider = new SrmProvider(customMetadataClient);
+        srmProvider = provider;
+        long generation = srmGeneration;
+        long id = ++srmWindowId;
+        srmExecutor.execute(() -> {
+            SrmConfirmation.Match answer = null;
+            boolean unavailable = false;
+            try {
+                answer = provider.recognize(window);
+            } catch (Exception | LinkageError failure) {
+                unavailable = true;
+            }
+            SrmConfirmation.Match result = answer;
+            boolean failed = unavailable;
+            handler.post(() -> {
+                if (generation != srmGeneration) return;
+                srmProvider = null;
+                srmFailures = failed ? Math.min(4, srmFailures + 1) : 0;
+                nextSrmWindow = android.os.SystemClock.elapsedRealtime()
+                        + Math.max(10_000L << srmFailures, provider.retryAfterMs);
+                if (!player.srmAudible() || radioPlayer.isBehindLive()
+                        || !sharedPref.getBoolean("settings_srm_enabled", false)) return;
+                SrmConfirmation.Match confirmed = srmConfirmation.observe(id, window.start, window.end, result);
+                if (confirmed == null) return;
+                acceptMetadata(TrackMetadataNormalizer.normalize(new NormalizedTrackMetadata.Builder()
+                        .stationId(currentStation.StationUuid).stationName(currentStation.Name)
+                        .rawTitle(confirmed.title).rawArtist(confirmed.artist)
+                        .source(MetadataSource.SRM).freshness(TrackFreshness.VERIFIED)
+                        .timestamp(System.currentTimeMillis())), null);
+            });
+        });
+    }
+
     private final SharedPreferences.OnSharedPreferenceChangeListener discoveryPreferenceListener =
             (preferences, key) -> {
-                if (key != null && key.startsWith("metadata_discovery_")) {
+                if ("settings_srm_enabled".equals(key)) {
+                    handler.post(this::resetSrm);
+                } else if (key != null && key.startsWith(StationMetadataConfig.PREFIX)) {
+                    handler.post(() -> {
+                        if (currentStation != null
+                                && key.equals(StationMetadataConfig.PREFIX + currentStation.StationUuid)) {
+                            reloadStationMetadataConfig(currentStation);
+                            showBestTrack();
+                            refreshDiscovery();
+                            applyStellarTunerSettings();
+                            if (this.xmPlaylistNowPlaying != null) {
+                                this.xmPlaylistNowPlaying.setEnabled(channelMetadataAllowed()
+                                        && XmPlaylistSettings.isEnabled(this));
+                                this.xmPlaylistNowPlaying.onStationChanged(currentStation);
+                            }
+                        }
+                    });
+                } else if (key != null && key.startsWith("metadata_discovery_")) {
                     handler.post(() -> {
                         discoveredTrack = null;
                         refreshDiscovery();
@@ -253,6 +361,8 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
     private final Runnable discoveryTick = new Runnable() {
         @Override public void run() {
             refreshDiscovery();
+            pollCustomMetadata();
+            pollSrm();
             showBestTrack();
             handler.postDelayed(this, 5000);
         }
@@ -761,10 +871,72 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
         }
     }
 
+    private boolean channelMetadataAllowed() {
+        return stationMetadataConfig.mode == StationMetadataConfig.Mode.AUTOMATIC;
+    }
+
+    private void reloadStationMetadataConfig(DataRadioStation station) {
+        cancelCustomLookup();
+        resetSrm();
+        customTrack = null;
+        customFailures = 0;
+        nextCustomLookup = 0;
+        stationMetadataConfig = station == null ? StationMetadataConfig.DEFAULT
+                : StationMetadataConfig.load(this, station.StationUuid);
+        embeddedMetadata = null;
+        embeddedRawMetadata = null;
+        discoveredTrack = null;
+        xmPlaylistTrack = null;
+        stellarTunerTrack = null;
+        externalTiming.reset();
+        lastProof = ExternalTimingVerifier.Proof.NONE;
+        if (lfmScrobbler != null) lfmScrobbler.reset();
+        clearTrackMetadata();
+        pollCustomMetadata();
+    }
+
+    private void cancelCustomLookup() {
+        customGeneration++;
+        if (customMetadataCall != null) customMetadataCall.cancel();
+        customMetadataCall = null;
+    }
+
+    private void pollCustomMetadata() {
+        if (stationMetadataConfig.mode != StationMetadataConfig.Mode.CUSTOM
+                || currentStation == null || radioPlayer == null || !radioPlayer.isPlaying()
+                || radioPlayer.isBehindLive() || customMetadataCall != null) return;
+        long now = android.os.SystemClock.elapsedRealtime();
+        if (now < nextCustomLookup || CustomMetadataClient.url(stationMetadataConfig.url) == null) return;
+        if (customMetadataClient == null) {
+            customMetadataClient = MetadataHttpClient.build(((RadioDroidApp) getApplication()).getHttpClient());
+        }
+        long generation = customGeneration;
+        customMetadataCall = CustomMetadataClient.fetch(customMetadataClient, stationMetadataConfig,
+                (track, error) -> handler.post(() -> {
+                    if (generation != customGeneration) return;
+                    customMetadataCall = null;
+                    long completed = android.os.SystemClock.elapsedRealtime();
+                    if (track == null) {
+                        customFailures = Math.min(customFailures + 1, 4);
+                        nextCustomLookup = completed + (15_000L << customFailures);
+                    } else {
+                        customFailures = 0;
+                        nextCustomLookup = completed + 20_000L;
+                        customTrackExpires = completed + 45_000L;
+                        customTrack = TrackMetadataNormalizer.normalize(new NormalizedTrackMetadata.Builder()
+                                .stationId(currentStation.StationUuid).stationName(currentStation.Name)
+                                .rawTitle(track.title).rawArtist(track.artist)
+                                .source(MetadataSource.CUSTOM_URL)
+                                .timestamp(System.currentTimeMillis()));
+                    }
+                    showBestTrack();
+                }));
+    }
+
     private void refreshDiscovery() {
         if (metadataDiscovery == null) return;
         DataRadioStation station = currentStation;
-        boolean enabled = station != null && radioPlayer != null && radioPlayer.isPlaying() && !radioPlayer.isBehindLive();
+        boolean enabled = channelMetadataAllowed() && station != null && radioPlayer != null && radioPlayer.isPlaying() && !radioPlayer.isBehindLive();
         StationFacts facts = new StationFacts(
                 station == null || station.StreamUrl == null ? null : okhttp3.HttpUrl.parse(station.StreamUrl),
                 station == null || station.HomePageUrl == null ? null : okhttp3.HttpUrl.parse(station.HomePageUrl),
@@ -895,7 +1067,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
             return;
         }
         boolean usable = StellarTunerSettings.isUsable(this);
-        stellarTunerNowPlaying.setEnabled(usable);
+        stellarTunerNowPlaying.setEnabled(usable && channelMetadataAllowed());
         stellarTunerNowPlaying.setApiKey(StellarTunerSettings.getApiKey(this));
         if (!usable) {
             stellarTunerTrack = null;
@@ -992,7 +1164,8 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
     /**
      * Puts the hint into the information that the app shows.
      */
-private void applyHintToLiveInfo() {
+    private void applyHintToLiveInfo() {
+        if (!channelMetadataAllowed()) return;
         if (liveInfo == null) {
             return;
         }
@@ -1013,6 +1186,19 @@ private void applyHintToLiveInfo() {
      * track.</p>
      */
     private void showBestTrack() {
+        if (!channelMetadataAllowed()) {
+            if (stationMetadataConfig.mode == StationMetadataConfig.Mode.CUSTOM && customTrack != null
+                    && android.os.SystemClock.elapsedRealtime() < customTrackExpires
+                    && radioPlayer != null && !radioPlayer.isBehindLive()) {
+                acceptMetadata(customTrack, null);
+            } else if (currentMetadata != null
+                    && !(stationMetadataConfig.mode == StationMetadataConfig.Mode.SRM_ONLY
+                         && currentMetadata.getSource() == MetadataSource.SRM)) {
+                if (lfmScrobbler != null) lfmScrobbler.reset();
+                clearTrackMetadata();
+            }
+            return;
+        }
         if (MetadataProviderChoice.preferEmbedded(embeddedMetadata)) {
             if (discoveredTrack != null && discoveredTrack.fresh(System.currentTimeMillis())
                     && System.currentTimeMillis() - discoveredAt < 60_000) {
@@ -1208,6 +1394,9 @@ private void applyHintToLiveInfo() {
         stop();
 
         handler.removeCallbacks(discoveryTick);
+        cancelCustomLookup();
+        resetSrm();
+        if (srmExecutor != null) srmExecutor.shutdown();
         handler.removeCallbacks(stellarTunerPollRunnable);
         sharedPref.unregisterOnSharedPreferenceChangeListener(discoveryPreferenceListener);
         if (metadataDiscovery != null) metadataDiscovery.close();
@@ -1358,6 +1547,7 @@ private void applyHintToLiveInfo() {
         publishWidgetState();
 
         if (stationChanged) {
+            reloadStationMetadataConfig(station);
             // The song of the station before must not be shown any more. The
             // song of the new station is only shown when it is known.
             streamInfoGate.reset();
@@ -1385,7 +1575,7 @@ private void applyHintToLiveInfo() {
         if (xmPlaylistNowPlaying != null) {
             // The setting is read again, so that a change in the settings
             // takes effect without restarting the playback.
-            xmPlaylistNowPlaying.setEnabled(XmPlaylistSettings.isEnabled(this));
+            xmPlaylistNowPlaying.setEnabled(channelMetadataAllowed() && XmPlaylistSettings.isEnabled(this));
             xmPlaylistNowPlaying.onStationChanged(station);
         }
 
@@ -2170,6 +2360,11 @@ private void applyHintToLiveInfo() {
             @Override
             public void run() {
                 lastErrorFromPlayer = -1;
+                if (state != PlayState.Playing) {
+                    cancelCustomLookup();
+                    resetSrm();
+                }
+                else pollCustomMetadata();
                 if (state != PlayState.Playing) { externalTiming.reset(); audioProgressAt = 0; }
 
                 // The scrobbling counts only the time that the player really
@@ -2333,7 +2528,7 @@ private void applyHintToLiveInfo() {
     @Override public void onStreamSongAnnounced(String rawTitle, long positionMillis) {
         long token = stationGeneration;
         handler.post(() -> {
-            if (token != stationGeneration) return;
+            if (token != stationGeneration || !channelMetadataAllowed()) return;
             DataRadioStation station = currentStation;
             NormalizedTrackMetadata song = TrackMetadataNormalizer.normalize(
                     new NormalizedTrackMetadata.Builder()
@@ -2365,6 +2560,7 @@ private void applyHintToLiveInfo() {
             });
             return;
         }
+        if (!channelMetadataAllowed()) return;
         NormalizedTrackMetadata metadata = normalizeMetadata(liveInfo, sourceOfStreamInfo(liveInfo));
         if (audioTimingActive()) {
             externalTiming.observeAudio(metadata, System.currentTimeMillis());
@@ -2379,6 +2575,12 @@ private void applyHintToLiveInfo() {
 
     /** Single publication path: repeated tags do not trigger artwork, session, history or log work. */
     private void acceptMetadata(NormalizedTrackMetadata metadata, Map<String, String> raw) {
+        if (!channelMetadataAllowed()
+                && !(stationMetadataConfig.mode == StationMetadataConfig.Mode.CUSTOM
+                     && metadata.getSource() == MetadataSource.CUSTOM_URL)
+                && !(stationMetadataConfig.mode == StationMetadataConfig.Mode.SRM_ONLY
+                     && metadata.getSource() == MetadataSource.SRM
+                     && metadata.mayPublishSongTags())) return;
         NormalizedTrackMetadata previous = currentMetadata;
         this.liveInfo = StreamLiveInfo.fromNormalized(raw, metadata);
         applyHintToLiveInfo();

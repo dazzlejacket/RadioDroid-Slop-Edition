@@ -1,0 +1,60 @@
+package net.programmierecke.radiodroid2.station.live.metadata.custom;
+
+import java.io.IOException;
+import okhttp3.Call;
+import okhttp3.Callback;
+import okhttp3.HttpUrl;
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.Response;
+import okhttp3.ResponseBody;
+
+public final class CustomMetadataClient {
+    private static final long MAX_BYTES = 64 * 1024;
+    public enum Error { NETWORK, HTTP, FORMAT, SIZE }
+    public interface Result {
+        void receive(CustomMetadataParser.Track track, Error error);
+    }
+
+    private CustomMetadataClient() {}
+
+    public static HttpUrl url(String address) {
+        HttpUrl url = HttpUrl.parse(address);
+        return url != null && url.username().isEmpty() && url.password().isEmpty() ? url : null;
+    }
+
+    public static Call fetch(OkHttpClient client, StationMetadataConfig config, Result result) {
+        HttpUrl endpoint = url(config.url);
+        if (endpoint == null) throw new IllegalArgumentException("Invalid metadata URL");
+        Call call = client.newCall(new Request.Builder().url(endpoint)
+                .header("Cache-Control", "no-cache").build());
+        call.enqueue(new Callback() {
+            @Override public void onFailure(Call call, IOException failure) {
+                if (!call.isCanceled()) result.receive(null, Error.NETWORK);
+            }
+
+            @Override public void onResponse(Call call, Response response) {
+                CustomMetadataParser.Track track = null;
+                Error error = null;
+                try (Response closeable = response) {
+                    ResponseBody body = closeable.body();
+                    if (!closeable.isSuccessful() || body == null) {
+                        error = Error.HTTP;
+                    } else if (body.source().request(MAX_BYTES + 1)) {
+                        error = Error.SIZE;
+                    } else {
+                        try {
+                            track = CustomMetadataParser.parse(body.string(), config);
+                        } catch (Exception invalid) {
+                            error = Error.FORMAT;
+                        }
+                    }
+                } catch (IOException unavailable) {
+                    error = Error.NETWORK;
+                }
+                if (!call.isCanceled()) result.receive(track, error);
+            }
+        });
+        return call;
+    }
+}

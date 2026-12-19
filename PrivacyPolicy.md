@@ -31,3 +31,13 @@ While we do not foresee changes in our approach to privacy, we may update our Pr
 ## Contact Us
 
 If you have any questions about our Privacy Policy, please contact us at [mailto:segler_alex@web.de]
+
+### Custom station metadata and Suzuki Recognition
+
+Custom station metadata sends requests to the endpoint you enter. The app does
+not send your playback cookies or account credentials. The optional Suzuki
+Recognition setting is off by default. For stations using Recognition Only, the
+built-in player can derive short audio fingerprints in memory and send them to
+Shazam with request timing. The app does not use the microphone or send raw
+audio. The service receives the network address of the request. Recording audio
+continues through RadioDroid's existing on-device recording path.

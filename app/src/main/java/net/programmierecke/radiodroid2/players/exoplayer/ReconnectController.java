@@ -46,6 +46,8 @@ public final class ReconnectController {
 
     private RetryPolicy policy;
 
+    private static final long STABLE_PLAYBACK_MS = 30_000;
+    private long stableSince = -1;
     private int attempt;
     private boolean pausedByUser;
     private boolean stoppedByUser;
@@ -67,6 +69,7 @@ public final class ReconnectController {
 
     /** A fresh stream is starting, so the attempt budget is restored. */
     public void onPlaybackStarted() {
+        onAudioInterrupted();
         attempt = 0;
         pausedByUser = false;
         stoppedByUser = false;
@@ -108,6 +111,16 @@ public final class ReconnectController {
         stoppedByUser = false;
     }
 
+    /** Restore the existing budget after sustained audible playback. */
+    public void onAudioProgress(long elapsedRealtime) {
+        if (stableSince < 0) stableSince = elapsedRealtime;
+        if (elapsedRealtime - stableSince >= STABLE_PLAYBACK_MS) attempt = 0;
+    }
+
+    public void onAudioInterrupted() {
+        stableSince = -1;
+    }
+
     /**
      * A stream failure has to be handled.
      *
@@ -116,6 +129,7 @@ public final class ReconnectController {
      * @return what the playback should do.
      */
     public Decision onStreamFailure(boolean networkAvailable) {
+        onAudioInterrupted();
         if (stoppedByUser || pausedByUser) {
             return Decision.IGNORE;
         }
