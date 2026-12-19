@@ -66,6 +66,11 @@ final class JsonPathStationParser {
             if (ScrobbleTextCleaner.isNonMusicRecord(title, artist, album)) return null;
             JSONArray filters = config.optJSONArray("filters");
             if (matchesFilter(artist, title, album, filters)) return null;
+            // Live365 can put the same untimed commercial name in both fields.
+            if (artist.equalsIgnoreCase(title)
+                    && readString(root, config.optString("durationPath", "")).matches("0(?:\\.0+)?")) {
+                return null;
+            }
 
             String timestampRaw = readString(root, config.optString("timestampPath", ""));
             long stamp = 0;

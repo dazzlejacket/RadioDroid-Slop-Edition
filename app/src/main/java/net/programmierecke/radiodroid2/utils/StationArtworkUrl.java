@@ -35,8 +35,14 @@ public final class StationArtworkUrl {
             return "";
         }
         HttpUrl url = HttpUrl.parse(text);
-        return url != null && url.isHttps() && url.username().isEmpty() && url.password().isEmpty()
-                ? PREFIX + url : "";
+        if (url == null || !url.isHttps() || !url.username().isEmpty() || !url.password().isEmpty()) {
+            return "";
+        }
+        if (url.host().equals("broadcaster.live365.com")
+                && url.encodedPath().equals("/static/assets/img/blankart.jpg")) {
+            return "";
+        }
+        return PREFIX + url;
     }
 
     public static Object model(String address) {

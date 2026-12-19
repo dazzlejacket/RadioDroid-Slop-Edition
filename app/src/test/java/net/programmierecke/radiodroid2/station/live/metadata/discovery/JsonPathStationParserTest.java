@@ -143,6 +143,17 @@ class JsonPathStationParserTest {
     }
 
     @Test
+    void zeroLengthDuplicateFieldsAreRejectedButAnEponymousSongIsKept() throws Exception {
+        JSONObject config = new JSONObject().put("artistPath", "artist").put("titlePath", "title")
+                .put("durationPath", "duration");
+        JSONObject record = new JSONObject().put("artist", "Example").put("title", "Example");
+        assertNull(JsonPathStationParser.parse(config, record.put("duration", "0.0").toString(), 0));
+        assertNotNull(JsonPathStationParser.parse(config, record.put("duration", 190).toString(), 0));
+        record.remove("duration");
+        assertNotNull(JsonPathStationParser.parse(config, record.toString(), 0));
+    }
+
+    @Test
     void textCleanerKeepsSongIdentityAndRemovesFuel() {
         assertEquals("Song", ScrobbleTextCleaner.cleanTitle("Song (Remastered 2011)"));
         assertEquals("Song", ScrobbleTextCleaner.cleanTitle("Song - Radio Edit"));

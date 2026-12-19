@@ -110,6 +110,7 @@
       "config": {
         "artistPath": "current-track.artist",
         "titlePath": "current-track.title",
+        "artworkPath": "current-track.art",
         "timestampPath": "current-track.start",
         "durationPath": "current-track.duration",
         "timezone": "America/Chicago",
@@ -209,6 +210,7 @@
       "config": {
         "artistPath": "current-track.artist",
         "titlePath": "current-track.title",
+        "artworkPath": "current-track.art",
         "timestampPath": "current-track.start",
         "durationPath": "current-track.duration",
         "timezone": "America/Toronto"
@@ -406,6 +408,7 @@
       "config": {
         "artistPath": "current-track.artist",
         "titlePath": "current-track.title",
+        "artworkPath": "current-track.art",
         "timestampPath": "current-track.start",
         "durationPath": "current-track.duration",
         "timezone": "UTC"
@@ -460,6 +463,7 @@
       "config": {
         "artistPath": "current-track.artist",
         "titlePath": "current-track.title",
+        "artworkPath": "current-track.art",
         "timestampPath": "current-track.start",
         "durationPath": "current-track.duration",
         "timezone": "America/New_York",
@@ -1274,6 +1278,7 @@
         "titlePath": "current-track.title",
         "artworkPath": "current-track.art",
         "timestampPath": "current-track.start",
+        "durationPath": "current-track.duration",
         "timezone": "America/New_York",
         "filters": [
           "Uncertain",
@@ -1302,6 +1307,7 @@
         "titlePath": "current-track.title",
         "artworkPath": "current-track.art",
         "timestampPath": "current-track.start",
+        "durationPath": "current-track.duration",
         "timezone": "America/New_York",
         "filters": [
           "Untidy"
