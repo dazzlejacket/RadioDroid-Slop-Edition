@@ -109,8 +109,10 @@ public class ScheduleAlarmReceiver extends BroadcastReceiver {
                 final long duration = (long) schedule.durationMinutes * 60L * 1000L
                         + (long) (schedule.paddingBeforeSeconds + schedule.paddingAfterSeconds)
                         * 1000L;
+                String replacement = net.programmierecke.radiodroid2.station.StationStreamOverride
+                        .get(app, schedule.stationUuid);
                 ScheduledRecordingService.startRecording(app, uid, schedule.stationName,
-                        schedule.streamUrl, duration);
+                        replacement == null ? schedule.streamUrl : replacement, duration);
 
                 if (schedule.getKind() == ScheduleKind.ONE_TIME) {
                     schedule.enabled = false;
