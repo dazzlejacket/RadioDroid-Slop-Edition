@@ -97,17 +97,29 @@ public class LfmScrobbler {
      */
     public void onTrackChanged(@Nullable String artist, @Nullable String title, String album,
                                String broadcast, long nowMillis) {
+        onTrackChanged(artist, title, album, broadcast, nowMillis, nowMillis);
+    }
+
+    /**
+     * @param playedAtMillis the moment the track started when the source
+     *                       provides it, otherwise the observation time.
+     */
+    public void onTrackChanged(@Nullable String artist, @Nullable String title, String album,
+                               String broadcast, long playedAtMillis, long nowMillis) {
         String newArtist = artist == null ? "" : artist.trim();
         String newTitle = title == null ? "" : title.trim();
+        String newBroadcast = broadcast == null ? "" : broadcast;
 
-        policy.onTrackChanged(newArtist, newTitle, broadcast, nowMillis);
-        currentAlbum = album;
+        policy.onTrackChanged(newArtist, newTitle, newBroadcast, nowMillis);
+        currentAlbum = album == null ? "" : album;
 
-        if (!broadcast.equals(broadcastId) || !newArtist.equals(currentArtist) || !newTitle.equals(currentTitle)) {
-            broadcastId = broadcast;
+        if (!newBroadcast.equals(broadcastId) || !newArtist.equals(currentArtist)
+                || !newTitle.equals(currentTitle)) {
+            broadcastId = newBroadcast;
             currentArtist = newArtist;
             currentTitle = newTitle;
-            trackStartedAtSeconds = nowMillis / 1000L;
+            long start = playedAtMillis > 0 ? playedAtMillis : nowMillis;
+            trackStartedAtSeconds = start / 1000L;
             nowPlayingSent = false;
         }
     }
@@ -159,7 +171,7 @@ public class LfmScrobbler {
             sendNowPlaying(nowMillis);
         }
 
-        LfmScrobblePolicy.Decision decision = policy.evaluate();
+        LfmScrobblePolicy.Decision decision = policy.evaluate(nowMillis);
         if (decision != LfmScrobblePolicy.Decision.READY) {
             return;
         }
@@ -198,9 +210,7 @@ public class LfmScrobbler {
         executor.execute(() -> {
             try {
                 boolean accepted = apiClient.scrobble(key, artist, title, album, started, 0);
-                if (BuildConfig.DEBUG) {
-                    AppLog.d(TAG, "Scrobble of " + artist + " - " + title + " accepted: " + accepted);
-                }
+                AppLog.i(TAG, "Last.fm scrobble accepted=" + accepted);
             } catch (Exception e) {
                 AppLog.w(TAG, "The scrobble failed: " + e.getMessage());
             }

@@ -117,6 +117,9 @@ import net.programmierecke.radiodroid2.station.live.metadata.TrackMetadataNormal
 import net.programmierecke.radiodroid2.station.live.metadata.lastfm.LfmApiClient;
 import net.programmierecke.radiodroid2.station.live.metadata.lastfm.LfmScrobbler;
 import net.programmierecke.radiodroid2.station.live.metadata.lastfm.LfmSettings;
+import net.programmierecke.radiodroid2.station.live.metadata.listenbrainz.ListenBrainzApiClient;
+import net.programmierecke.radiodroid2.station.live.metadata.listenbrainz.ListenBrainzScrobbler;
+import net.programmierecke.radiodroid2.station.live.metadata.listenbrainz.ListenBrainzSettings;
 import net.programmierecke.radiodroid2.station.live.metadata.stellartuner.StellarTunerNowPlaying;
 import net.programmierecke.radiodroid2.station.live.metadata.stellartuner.StellarTunerSettings;
 import net.programmierecke.radiodroid2.station.live.metadata.stellartuner.StellarTunerTrack;
@@ -287,7 +290,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
         ExoPlayerWrapper player = radioPlayer == null ? null : radioPlayer.srmPlayer();
         if (player != null) player.srmTap.cancel();
         if (currentMetadata != null && currentMetadata.getSource() == MetadataSource.SRM) {
-            if (lfmScrobbler != null) lfmScrobbler.reset();
+            resetScrobblers();
             clearTrackMetadata();
         }
     }
@@ -308,6 +311,8 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
             player.srmTap.arm();
             return;
         }
+        AppLog.i(TAG, "DIAG what=srm window=ready samples=" + window.pcm.length
+                + " rate=" + window.rate);
         if (srmExecutor == null) srmExecutor = Executors.newSingleThreadExecutor();
         if (customMetadataClient == null) {
             customMetadataClient = MetadataHttpClient.build(((RadioDroidApp) getApplication()).getHttpClient());
@@ -323,6 +328,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
                 answer = provider.recognize(window);
             } catch (Exception | LinkageError failure) {
                 unavailable = true;
+                AppLog.w(TAG, "DIAG what=srm provider_exception=" + failure.getClass().getSimpleName());
             }
             SrmConfirmation.Match result = answer;
             boolean failed = unavailable;
@@ -332,10 +338,17 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
                 srmFailures = failed ? Math.min(4, srmFailures + 1) : 0;
                 nextSrmWindow = android.os.SystemClock.elapsedRealtime()
                         + Math.max(10_000L << srmFailures, provider.retryAfterMs);
+                AppLog.i(TAG, "DIAG what=srm result=" + (failed ? "provider_error"
+                        : result == null ? "no_match" : "match")
+                        + " id=" + id);
                 if (!player.srmAudible() || radioPlayer.isBehindLive()
                         || !sharedPref.getBoolean("settings_srm_enabled", false)) return;
                 SrmConfirmation.Match confirmed = srmConfirmation.observe(id, window.start, window.end, result);
-                if (confirmed == null) return;
+                if (confirmed == null) {
+                    if (result != null) AppLog.i(TAG, "DIAG what=srm candidate_waiting id=" + id);
+                    return;
+                }
+                AppLog.i(TAG, "DIAG what=srm confirmed id=" + id);
                 acceptMetadata(TrackMetadataNormalizer.normalize(new NormalizedTrackMetadata.Builder()
                         .stationId(currentStation.StationUuid).stationName(currentStation.Name)
                         .rawTitle(confirmed.title).rawArtist(confirmed.artist)
@@ -349,6 +362,9 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
             (preferences, key) -> {
                 if ("settings_srm_enabled".equals(key)) {
                     handler.post(this::resetSrm);
+                } else if (key != null && (key.startsWith("lastfm_") || key.equals("last_fm_api_key")
+                        || key.startsWith("listenbrainz_"))) {
+                    handler.post(() -> reloadScrobblerSettings((RadioDroidApp) getApplication()));
                 } else if (key != null && key.startsWith(StationMetadataConfig.PREFIX)) {
                     handler.post(() -> {
                         if (currentStation != null
@@ -396,16 +412,51 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
     // the network calls run on their own thread, so a slow network never
     // blocks the playback.
     private LfmScrobbler lfmScrobbler;
+    private ListenBrainzScrobbler listenBrainzScrobbler;
     private ExecutorService lfmExecutor;
     private final Runnable lfmTickRunnable = new Runnable() {
         @Override
         public void run() {
+            long now = System.currentTimeMillis();
             if (lfmScrobbler != null) {
-                lfmScrobbler.tick(System.currentTimeMillis());
+                lfmScrobbler.tick(now);
+            }
+            if (listenBrainzScrobbler != null) {
+                listenBrainzScrobbler.tick(now);
             }
             handler.postDelayed(this, LFM_TICK_INTERVAL_MS);
         }
     };
+
+    private void resetScrobblers() {
+        if (lfmScrobbler != null) lfmScrobbler.reset();
+        if (listenBrainzScrobbler != null) listenBrainzScrobbler.reset();
+    }
+
+    private void onScrobblePlaybackChanged(boolean playing, long now) {
+        if (lfmScrobbler != null) lfmScrobbler.onPlaybackChanged(playing, now);
+        if (listenBrainzScrobbler != null) listenBrainzScrobbler.onPlaybackChanged(playing, now);
+    }
+
+    private void onScrobbleTrackChanged(NormalizedTrackMetadata metadata, String album, long now) {
+        long startedAt = metadata.getEventStamp();
+        if (startedAt <= 0 || startedAt > now + 30_000L || now - startedAt > 15 * 60_000L) {
+            startedAt = now;
+        }
+        String broadcast = metadata.getEventStamp() <= 0 ? ""
+                : metadata.getStationId() + ':' + metadata.getEventStamp();
+        String title = TrackMetadataNormalizer.scrobbleTitle(metadata);
+        if (lfmScrobbler != null) {
+            lfmScrobbler.onTrackChanged(metadata.getSongArtist(), title, album, broadcast,
+                    startedAt, now);
+            lfmScrobbler.onPlaybackChanged(true, now);
+        }
+        if (listenBrainzScrobbler != null) {
+            listenBrainzScrobbler.onTrackChanged(metadata.getSongArtist(), title, album, broadcast,
+                    startedAt, now);
+            listenBrainzScrobbler.onPlaybackChanged(true, now);
+        }
+    }
 
     // The name of the track of the channels. The streams do not
     // report it, so it is looked up at the xmplaylist service.
@@ -905,7 +956,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
         stellarTunerTrack = null;
         externalTiming.reset();
         lastProof = ExternalTimingVerifier.Proof.NONE;
-        if (lfmScrobbler != null) lfmScrobbler.reset();
+        resetScrobblers();
         clearTrackMetadata();
         pollCustomMetadata();
     }
@@ -932,25 +983,31 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
                     customMetadataCall = null;
                     long completed = android.os.SystemClock.elapsedRealtime();
                     long wallTime = System.currentTimeMillis();
-                    if (track != null && MetadataFreshness.classify(track.timestamp, wallTime) == TrackFreshness.STALE) {
+                    TrackFreshness freshness = track == null ? TrackFreshness.UNKNOWN
+                            : net.programmierecke.radiodroid2.station.live.metadata.custom.CustomMetadataFreshness
+                                    .classify(track.timestamp, stationMetadataConfig.maxAgeSeconds, wallTime);
+                    if (track != null && freshness == TrackFreshness.STALE) {
                         customTrack = null;
                         customTrackArtwork = "";
                     }
-                    if (track == null || MetadataFreshness.classify(track.timestamp, wallTime) == TrackFreshness.STALE) {
+                    if (track == null || freshness == TrackFreshness.STALE) {
                         customFailures = Math.min(customFailures + 1, 4);
                         nextCustomLookup = completed + (15_000L << customFailures);
                     } else {
                         customFailures = 0;
-                        nextCustomLookup = completed + 20_000L;
-                        long lease = track.timestamp == 0 ? 45_000L : Math.min(45_000L,
-                                track.timestamp + MetadataFreshness.MAX_AGE_MS - wallTime);
-                        customTrackExpires = completed + lease;
+                        nextCustomLookup = completed
+                                + stationMetadataConfig.refreshSeconds * 1000L;
+                        long lease = net.programmierecke.radiodroid2.station.live.metadata.custom
+                                .CustomMetadataFreshness.publishLeaseMillis(track.timestamp,
+                                        stationMetadataConfig.maxAgeSeconds, wallTime);
+                        customTrackExpires = completed + Math.max(1_000L, lease);
                         customTrackArtwork = StationArtworkUrl.fromFeed(track.artwork);
                         customTrack = TrackMetadataNormalizer.normalize(new NormalizedTrackMetadata.Builder()
                                 .stationId(currentStation.StationUuid).stationName(currentStation.Name)
                                 .rawTitle(track.title).rawArtist(track.artist)
                                 .album(track.album).eventStamp(track.timestamp)
                                 .source(MetadataSource.CUSTOM_URL)
+                                .freshness(TrackFreshness.RECENT)
                                 .timestamp(System.currentTimeMillis()));
                     }
                     showBestTrack();
@@ -1218,7 +1275,7 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
             } else if (currentMetadata != null
                     && !(stationMetadataConfig.mode == StationMetadataConfig.Mode.SRM_ONLY
                          && currentMetadata.getSource() == MetadataSource.SRM)) {
-                if (lfmScrobbler != null) lfmScrobbler.reset();
+                resetScrobblers();
                 clearTrackMetadata();
             }
             return;
@@ -1265,7 +1322,7 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
             currentMetadata = null;
             clearArtwork();
             liveInfo = new StreamLiveInfo(null);
-            if (lfmScrobbler != null) lfmScrobbler.reset();
+            resetScrobblers();
             sendBroadCast(PLAYER_SERVICE_META_UPDATE);
             updateNotification();
         }
@@ -1409,13 +1466,43 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
 
         if (LfmSettings.hasApiKey(itsContext)) {
             lfmScrobbler.setClient(new LfmApiClient(radioDroidApp.getHttpClient(),
-                    LfmSettings.getApiKey(itsContext), LfmSettings.getApiSecret(itsContext)));
+                    LfmSettings.getApiKey(itsContext), LfmSettings.getApiSecret(itsContext),
+                    LfmSettings.getApiBase(itsContext)));
         }
 
         lfmScrobbler.setSessionKey(LfmSettings.getSessionKey(itsContext));
         lfmScrobbler.setEnabled(LfmSettings.isEnabled(itsContext));
 
+        listenBrainzScrobbler = new ListenBrainzScrobbler(lfmExecutor,
+                ListenBrainzSettings.getMinimumListeningSeconds(itsContext));
+        reloadScrobblerSettings(radioDroidApp);
+
         handler.postDelayed(lfmTickRunnable, LFM_TICK_INTERVAL_MS);
+    }
+
+    private void reloadScrobblerSettings(RadioDroidApp radioDroidApp) {
+        if (lfmScrobbler != null) {
+            if (LfmSettings.hasApiKey(itsContext)) {
+                lfmScrobbler.setClient(new LfmApiClient(radioDroidApp.getHttpClient(),
+                        LfmSettings.getApiKey(itsContext), LfmSettings.getApiSecret(itsContext),
+                        LfmSettings.getApiBase(itsContext)));
+            } else {
+                lfmScrobbler.setClient(null);
+            }
+            lfmScrobbler.setSessionKey(LfmSettings.getSessionKey(itsContext));
+            lfmScrobbler.setEnabled(LfmSettings.isEnabled(itsContext));
+        }
+        if (listenBrainzScrobbler != null) {
+            String token = ListenBrainzSettings.getToken(itsContext);
+            if (!token.isEmpty()) {
+                listenBrainzScrobbler.setClient(new ListenBrainzApiClient(
+                        radioDroidApp.getHttpClient(), token, ListenBrainzSettings.getApiBase(itsContext)));
+            } else {
+                listenBrainzScrobbler.setClient(null);
+            }
+            listenBrainzScrobbler.setToken(token);
+            listenBrainzScrobbler.setEnabled(ListenBrainzSettings.isEnabled(itsContext));
+        }
     }
 
     @Override
@@ -1596,7 +1683,7 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
             discoveredTrack = null;
             xmPlaylistTrack = null;
             stellarTunerTrack = null;
-            if (lfmScrobbler != null) lfmScrobbler.reset();
+            resetScrobblers();
             clearTrackMetadata();
             // The song of the new station is a new song, even when it has the
             // same name as the song of the station before it.
@@ -1846,9 +1933,7 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
         streamInfo = null;
 
         // The track that was playing is over, so it is not scrobbled later.
-        if (lfmScrobbler != null) {
-            lfmScrobbler.reset();
-        }
+        resetScrobblers();
 
         forceStopAudioWarning();
 
@@ -2254,7 +2339,7 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
                     // title must not be reported as the artist.
                     MediaMetadata metadataModel = MediaMetadataFactory.buildMediaMetadata(
                             metadata != null ? metadata : emptyMetadata());
-                    if (metadata != null && currentCover != null) {
+                    if (metadata != null && currentCover != null && !currentCover.album.isEmpty()) {
                         metadataModel = metadataModel.buildUpon().setAlbumTitle(currentCover.album).build();
                     }
                     Bitmap artwork = playbackArtwork();
@@ -2411,9 +2496,7 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
 
                 // The scrobbling counts only the time that the player really
                 // played, so it has to know about every state.
-                if (lfmScrobbler != null) {
-                    lfmScrobbler.onPlaybackChanged(state == PlayState.Playing, System.currentTimeMillis());
-                }
+                onScrobblePlaybackChanged(state == PlayState.Playing, System.currentTimeMillis());
 
                 publishWidgetState();
 
@@ -2663,7 +2746,7 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
 
     private String discoveredArtwork(NormalizedTrackMetadata metadata) {
         if (metadata.getSource() != MetadataSource.DISCOVERY || discoveredTrack == null
-                || discoveredTrack.stamp != metadata.getEventStamp() || discoveredTrack.album.isEmpty()) return "";
+                || discoveredTrack.stamp != metadata.getEventStamp()) return "";
         String url = discoveredTrack.artworkUrl;
         if (url.matches("https://coverartarchive\\.org/(?:release-group/[0-9a-f-]{36}/front-500"
                 + "|release/[0-9a-f-]{36}/[0-9]+-500\\.jpg)")) return url;
@@ -2684,6 +2767,7 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
                 coverBitmap = bitmap;
                 liveInfo.setArtwork(cover.url, cover.album);
                 if (lfmScrobbler != null) lfmScrobbler.setAlbum(cover.album);
+                if (listenBrainzScrobbler != null) listenBrainzScrobbler.setAlbum(cover.album);
                 if (artworkHistoryId != 0) trackHistoryRepository.setTrackArtUrl(artworkHistoryId, cover.url);
                 sendBroadCast(PLAYER_SERVICE_META_UPDATE);
                 updateNotification();
@@ -2738,7 +2822,7 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
         if (trackChanged || isNewEvent) {
             if (!eligibleEvent) {
                 trackEventTracker.reset();
-                if (lfmScrobbler != null) lfmScrobbler.reset();
+                resetScrobblers();
             }
             sendBroadCast(PLAYER_SERVICE_META_UPDATE);
             updateNotification();
@@ -2747,14 +2831,10 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
         if (isNewEvent && !metadata.getSongTitle().isEmpty()) {
             // The scrobbler needs to know about every new track, even when
             // the title is the same but the artist changed.
-            if (lfmScrobbler != null) {
+            if (lfmScrobbler != null || listenBrainzScrobbler != null) {
                 long now = System.currentTimeMillis();
-                String broadcast = metadata.getEventStamp() <= 0 ? ""
-                        : metadata.getStationId() + ':' + metadata.getEventStamp();
                 String album = metadata.getAlbum().equals(metadata.getStationName()) ? "" : metadata.getAlbum();
-                lfmScrobbler.onTrackChanged(metadata.getSongArtist(),
-                        TrackMetadataNormalizer.scrobbleTitle(metadata), album, broadcast, now);
-                lfmScrobbler.onPlaybackChanged(true, now);
+                onScrobbleTrackChanged(metadata, album, now);
             }
 
             Calendar calendar = Calendar.getInstance();
@@ -2764,7 +2844,7 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
             if (eventStation == null) return;
             long artworkToken = artworkGeneration;
             if (metadata == customTrack && !customTrackArtwork.isEmpty()
-                    && !metadata.getSongArtist().isEmpty() && !metadata.getAlbum().isEmpty()) {
+                    && !metadata.getSongArtist().isEmpty()) {
                 decodeArtwork(new TrackMetadataSearcher.Cover(metadata.getAlbum(), customTrackArtwork),
                         artworkToken, () -> findArtwork(metadata, artworkToken, false));
             } else {

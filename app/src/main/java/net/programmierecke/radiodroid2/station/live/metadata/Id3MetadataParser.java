@@ -2,6 +2,7 @@ package net.programmierecke.radiodroid2.station.live.metadata;
 
 import androidx.annotation.Nullable;
 import androidx.media3.common.Metadata;
+import androidx.media3.extractor.metadata.id3.CommentFrame;
 import androidx.media3.extractor.metadata.id3.Id3Frame;
 import androidx.media3.extractor.metadata.id3.TextInformationFrame;
 
@@ -72,7 +73,18 @@ public final class Id3MetadataParser {
             }
 
             Id3Frame frame = (Id3Frame) entry;
-            String value = textOf(frame);
+            String value;
+            String description = null;
+            if (frame instanceof CommentFrame) {
+                CommentFrame comment = (CommentFrame) frame;
+                value = comment.text;
+                description = comment.description;
+            } else {
+                value = textOf(frame);
+                if (frame instanceof TextInformationFrame) {
+                    description = ((TextInformationFrame) frame).description;
+                }
+            }
             if (value == null || value.trim().isEmpty()) {
                 continue;
             }
@@ -83,16 +95,20 @@ public final class Id3MetadataParser {
                 putIfAbsent(result, KEY_TITLE, value.trim());
             } else if ("TALB".equals(frame.id)) {
                 putIfAbsent(result, KEY_ALBUM, value.trim());
-            } else if (FRAME_USER_TEXT.equals(frame.id) && frame instanceof TextInformationFrame) {
-                // Some stations use a user text frame with the description
-                // "artist" or "title".
-                String description = ((TextInformationFrame) frame).description;
-                if (description != null) {
-                    String normalized = description.trim().toLowerCase(Locale.US);
-                    if ("artist".equals(normalized)) {
-                        putIfAbsent(result, KEY_ARTIST, value.trim());
-                    } else if ("title".equals(normalized)) {
-                        putIfAbsent(result, KEY_TITLE, value.trim());
+            } else if (FRAME_USER_TEXT.equals(frame.id) || "COMM".equals(frame.id)) {
+                // Some stations use a user text or comment frame with the
+                // description "artist", "title" or a structured payload.
+                String normalized = description == null ? "" : description.trim().toLowerCase(Locale.US);
+                boolean direct = "artist".equals(normalized) || "title".equals(normalized)
+                        || "album".equals(normalized);
+                if (direct) {
+                    if ("artist".equals(normalized)) putIfAbsent(result, KEY_ARTIST, value.trim());
+                    else if ("title".equals(normalized)) putIfAbsent(result, KEY_TITLE, value.trim());
+                    else putIfAbsent(result, KEY_ALBUM, value.trim());
+                } else {
+                    Map<String, String> structured = StructuredMetadataParser.parse(value);
+                    for (Map.Entry<String, String> item : structured.entrySet()) {
+                        putIfAbsent(result, item.getKey(), item.getValue());
                     }
                 }
             }

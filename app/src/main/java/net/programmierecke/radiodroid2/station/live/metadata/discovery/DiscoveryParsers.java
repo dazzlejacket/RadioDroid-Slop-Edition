@@ -15,18 +15,33 @@ public final class DiscoveryParsers {
         return "icecast".equals(kind) || "shoutcast".equals(kind)
                 || "azuracast".equals(kind) || "infomaniak".equals(kind) || "kexp".equals(kind)
                 || "instant-audio".equals(kind) || "shoutcast-json".equals(kind)
-                || "chirp".equals(kind) || "kcrw".equals(kind);
+                || "chirp".equals(kind) || "kcrw".equals(kind)
+                || "json-path".equals(kind);
     }
 
     public static DiscoveryTrack parse(String kind, String type, String body, HttpUrl stream,
                                        String identity, long now) {
-        if (body == null || body.length() > 262144 || type == null) return null;
+        return parse(kind, type, body, stream, identity, now, null);
+    }
+
+    public static DiscoveryTrack parse(String kind, String type, String body, HttpUrl stream,
+                                       String identity, long now, org.json.JSONObject config) {
+        if (body == null || body.length() > 524288 || type == null) return null;
         String mime = type.split(";", 2)[0].trim().toLowerCase(Locale.ROOT);
         try {
             DiscoveryTrack track;
             if ("shoutcast".equals(kind)) {
                 if (!mime.equals("text/xml") && !mime.equals("application/xml")) return null;
                 track = ShoutcastStatusParser.parse(body, stream);
+            } else if ("json-path".equals(kind)) {
+                if (config == null) return null;
+                boolean jsonString = config.optBoolean("jsonString", false);
+                if (!mime.equals("application/json") && !mime.endsWith("+json")
+                        && !(jsonString && (mime.equals("text/plain")
+                            || mime.equals("application/javascript") || mime.equals("text/javascript")))) {
+                    return null;
+                }
+                track = JsonPathStationParser.parse(config, body, now);
             } else {
                 if (!mime.equals("application/json") && !mime.endsWith("+json")) return null;
                 track = "shoutcast-json".equals(kind) ? ShoutcastJsonParser.status(body, stream)

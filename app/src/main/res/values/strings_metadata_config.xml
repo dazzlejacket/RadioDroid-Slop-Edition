@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="station_metadata_config">Station metadata</string>
     <string name="station_metadata_url">Metadata URL</string>
@@ -5,7 +6,7 @@
     <string name="station_metadata_title">Title path or left column (1) / right column (2)</string>
     <string name="station_metadata_preview">Test / refresh</string>
     <string name="station_metadata_invalid_url">Enter a valid HTTP or HTTPS metadata URL.</string>
-    <string name="station_metadata_loading">Checking endpoint…</string>
+    <string name="station_metadata_loading">Checking endpoint...</string>
     <string name="station_metadata_result">Artist: %1$s\nTitle: %2$s</string>
     <string-array name="station_metadata_modes">
         <item>Automatic</item>
@@ -15,13 +16,18 @@
     <string-array name="station_metadata_formats">
         <item>JSON · dotted fields and array indices</item>
         <item>XML · dotted fields below the root</item>
-        <item>Plain text · optional separator</item>
+        <item>Plain text · separator or named-group regex</item>
     </string-array>
     <string-array name="station_metadata_errors">
         <item>Could not reach the endpoint.</item>
         <item>The endpoint returned an unsuccessful HTTP response.</item>
         <item>Could not read a title using this format and mapping.</item>
-        <item>The response exceeded 64 KiB.</item>
+        <item>The response exceeded 256 KiB.</item>
+        <item>The response is not a text or JSON/XML format.</item>
     </string-array>
-    <string name="station_metadata_custom_source">Custom metadata URL</string>
+    <string name="station_metadata_custom_source">Song info · Custom URL</string>
+    <string name="station_metadata_refresh">Refresh interval in seconds (15-360)</string>
+    <string name="station_metadata_max_age">Maximum age in seconds (up to 360)</string>
+    <string name="station_metadata_result_full">Artist: %1$s\nTitle: %2$s\nAlbum: %3$s</string>
+    <string name="station_metadata_regex_hint">Plain text mappings may use a regular expression with named groups (?&lt;artist&gt;...) and (?&lt;title&gt;...).</string>
 </resources>

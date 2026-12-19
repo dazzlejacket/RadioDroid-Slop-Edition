@@ -10,8 +10,8 @@ import okhttp3.Response;
 import okhttp3.ResponseBody;
 
 public final class CustomMetadataClient {
-    private static final long MAX_BYTES = 64 * 1024;
-    public enum Error { NETWORK, HTTP, FORMAT, SIZE }
+    private static final long MAX_BYTES = 256 * 1024;
+    public enum Error { NETWORK, HTTP, FORMAT, SIZE, CONTENT_TYPE }
     public interface Result {
         void receive(CustomMetadataParser.Track track, Error error);
     }
@@ -44,9 +44,13 @@ public final class CustomMetadataClient {
                         error = Error.SIZE;
                     } else {
                         try {
-                            track = CustomMetadataParser.parse(body.string(), config);
+                            String type = body.contentType() == null ? null
+                                    : body.contentType().toString();
+                            track = CustomMetadataParser.parse(body.string(), config, type);
                         } catch (Exception invalid) {
-                            error = Error.FORMAT;
+                            String message = invalid.getMessage();
+                            error = message != null && message.contains("content type")
+                                    ? Error.CONTENT_TYPE : Error.FORMAT;
                         }
                     }
                 } catch (IOException unavailable) {

@@ -34,6 +34,10 @@ public final class SourceCandidate {
     @NonNull
     public final String evidence;
 
+    /** Optional parser configuration of a bundled connector, may be null. */
+    @Nullable
+    public final org.json.JSONObject config;
+
     /**
      * A place where the name of the track may be found.
      *
@@ -46,11 +50,19 @@ public final class SourceCandidate {
     public SourceCandidate(@NonNull HttpUrl url, @NonNull String kind,
                            @NonNull MetadataSourceTier tier,
                            @NonNull MetadataIdentityProof proof, @NonNull String evidence) {
+        this(url, kind, tier, proof, evidence, null);
+    }
+
+    public SourceCandidate(@NonNull HttpUrl url, @NonNull String kind,
+                           @NonNull MetadataSourceTier tier,
+                           @NonNull MetadataIdentityProof proof, @NonNull String evidence,
+                           @Nullable org.json.JSONObject config) {
         this.url = url;
         this.kind = kind;
         this.tier = tier;
         this.proof = proof;
         this.evidence = evidence;
+        this.config = config;
     }
 
     /**
@@ -62,7 +74,7 @@ public final class SourceCandidate {
      */
     @NonNull
     public SourceCandidate withProof(@NonNull MetadataIdentityProof proof, @NonNull String evidence) {
-        return new SourceCandidate(url, kind, tier, proof, evidence);
+        return new SourceCandidate(url, kind, tier, proof, evidence, config);
     }
 
     /**
@@ -73,7 +85,12 @@ public final class SourceCandidate {
      */
     @NonNull
     public SourceCandidate withTier(@NonNull MetadataSourceTier tier) {
-        return new SourceCandidate(url, kind, tier, proof, evidence);
+        return new SourceCandidate(url, kind, tier, proof, evidence, config);
+    }
+
+    @NonNull
+    public SourceCandidate withConfig(@Nullable org.json.JSONObject newConfig) {
+        return new SourceCandidate(url, kind, tier, proof, evidence, newConfig);
     }
 
     /**

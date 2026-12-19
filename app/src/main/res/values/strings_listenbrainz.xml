@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_listenbrainz_enabled">Scrobble the tracks to ListenBrainz</string>
+    <string name="settings_listenbrainz_enabled_summary">A track is only sent after it was heard for the minimum time. The timestamp is the moment the track started.</string>
+    <string name="settings_listenbrainz_username">ListenBrainz user name</string>
+    <string name="settings_listenbrainz_username_summary">The name shown on the ListenBrainz profile</string>
+    <string name="settings_listenbrainz_token">ListenBrainz user token</string>
+    <string name="settings_listenbrainz_token_summary">The token of your ListenBrainz account. It is kept only on this device and sent to api.listenbrainz.org.</string>
+    <string name="settings_listenbrainz_minimum_listening_seconds">ListenBrainz minimum listening time</string>
+    <string name="settings_listenbrainz_minimum_listening_seconds_summary">The number of seconds a track has to be heard before it is submitted</string>
+</resources>

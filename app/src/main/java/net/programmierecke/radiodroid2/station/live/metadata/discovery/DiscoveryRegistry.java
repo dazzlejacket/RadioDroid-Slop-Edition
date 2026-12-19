@@ -12,6 +12,7 @@ public final class DiscoveryRegistry {
     public static final class Entry {
         public final String id, kind, identity;
         public final HttpUrl endpoint;
+        public final JSONObject config;
         private final List<HttpUrl> streams = new ArrayList<>();
 
         Entry(JSONObject json) throws JSONException {
@@ -23,6 +24,10 @@ public final class DiscoveryRegistry {
                     || !DiscoveryParsers.supports(kind) || id.isEmpty() || identity.isEmpty()
                     || json.getString("documentation").isEmpty()) {
                 throw new JSONException("Invalid metadata source");
+            }
+            config = json.optJSONObject("config");
+            if ("json-path".equals(kind)) {
+                validateConfig(config);
             }
             JSONArray urls = json.getJSONArray("streams");
             for (int i = 0; i < urls.length(); i++) {
@@ -37,6 +42,38 @@ public final class DiscoveryRegistry {
                     || !endpoint.toString().equals("https://api.instant.audio/data/playlist/11/melodia"))) {
                 throw new JSONException("Unapproved Instant Audio endpoint");
             }
+        }
+
+        private static void validateConfig(JSONObject config) throws JSONException {
+            if (config == null) throw new JSONException("Missing json-path config");
+            if (!safePath(config.optString("artistPath", ""))
+                    || !safePath(config.optString("titlePath", ""))) {
+                throw new JSONException("Missing json-path field mapping");
+            }
+            for (String key : new String[]{"albumPath", "artworkPath", "timestampPath", "durationPath"}) {
+                String value = config.optString(key, "");
+                if (!value.isEmpty() && !safePath(value)) {
+                    throw new JSONException("Invalid json-path " + key);
+                }
+            }
+            String zone = config.optString("timezone", "");
+            if (!zone.isEmpty() && !zone.matches("[A-Za-z0-9_+\\-/]{1,64}")) {
+                throw new JSONException("Invalid timezone");
+            }
+            JSONArray filters = config.optJSONArray("filters");
+            if (filters != null) {
+                if (filters.length() > 64) throw new JSONException("Too many filters");
+                for (int i = 0; i < filters.length(); i++) {
+                    Object item = filters.opt(i);
+                    if (!(item instanceof String) || ((String) item).length() > 200) {
+                        throw new JSONException("Invalid filter");
+                    }
+                }
+            }
+        }
+
+        private static boolean safePath(String path) {
+            return path != null && path.matches("[A-Za-z0-9_$.\\-\\[\\]]{1,120}");
         }
 
         boolean matches(HttpUrl stream) {
@@ -68,5 +105,15 @@ public final class DiscoveryRegistry {
             }
         }
         return found;
+    }
+
+    /** Finds a bundled config for a binding remembered from an earlier run. */
+    public Entry findByEndpoint(HttpUrl endpoint, String kind) {
+        for (Entry entry : entries) {
+            if (entry.endpoint.equals(endpoint) && entry.kind.equals(kind)) {
+                return entry;
+            }
+        }
+        return null;
     }
 }

@@ -33,11 +33,18 @@ public class LfmApiClient {
     private final OkHttpClient httpClient;
     private final String apiKey;
     private final String apiSecret;
+    private final String apiBase;
 
     public LfmApiClient(@NonNull OkHttpClient httpClient, @NonNull String apiKey, @NonNull String apiSecret) {
+        this(httpClient, apiKey, apiSecret, API_BASE);
+    }
+
+    public LfmApiClient(@NonNull OkHttpClient httpClient, @NonNull String apiKey,
+                        @NonNull String apiSecret, @NonNull String apiBase) {
         this.httpClient = httpClient;
         this.apiKey = apiKey;
         this.apiSecret = apiSecret;
+        this.apiBase = apiBase;
     }
 
     /**
@@ -193,7 +200,11 @@ public class LfmApiClient {
     private String call(@NonNull String method, @NonNull Map<String, String> parameters, @Nullable byte[] body) {
         String signature = sign(parameters, apiSecret);
 
-        HttpUrl.Builder builder = HttpUrl.parse(API_BASE).newBuilder();
+        HttpUrl base = HttpUrl.parse(apiBase);
+        if (base == null) {
+            return null;
+        }
+        HttpUrl.Builder builder = base.newBuilder();
         for (Map.Entry<String, String> entry : parameters.entrySet()) {
             builder.addQueryParameter(entry.getKey(), entry.getValue());
         }

@@ -131,6 +131,17 @@ public final class LfmScrobblePolicy {
     }
 
     /**
+     * Evaluates the policy at a known moment. While the player stays playing,
+     * the time since the last check is accumulated here, so continuous
+     * playback reaches the minimum listening time without a pause/resume.
+     */
+    @NonNull
+    public Decision evaluate(long nowMillis) {
+        accumulate(nowMillis);
+        return evaluate();
+    }
+
+    /**
      * Records that the current track was scrobbled.
      */
     public void markScrobbled() {

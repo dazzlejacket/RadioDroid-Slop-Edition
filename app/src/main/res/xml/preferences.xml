@@ -200,6 +200,27 @@
             android:title="@string/settings_lastfm_api_secret"
             android:summary="@string/settings_lastfm_api_secret_summary" />
 
+        <CheckBoxPreference
+            android:defaultValue="false"
+            android:key="listenbrainz_enabled"
+            android:summary="@string/settings_listenbrainz_enabled_summary"
+            android:title="@string/settings_listenbrainz_enabled" />
+
+        <androidx.preference.EditTextPreference
+            android:key="listenbrainz_username"
+            android:summary="@string/settings_listenbrainz_username_summary"
+            android:title="@string/settings_listenbrainz_username" />
+
+        <androidx.preference.EditTextPreference
+            android:key="listenbrainz_token"
+            android:summary="@string/settings_listenbrainz_token_summary"
+            android:title="@string/settings_listenbrainz_token" />
+
+        <androidx.preference.EditTextPreference
+            android:key="listenbrainz_minimum_listening_seconds"
+            android:summary="@string/settings_listenbrainz_minimum_listening_seconds_summary"
+            android:title="@string/settings_listenbrainz_minimum_listening_seconds" />
+
         <androidx.preference.SwitchPreferenceCompat
             android:key="settings_srm_enabled"
             android:defaultValue="false"

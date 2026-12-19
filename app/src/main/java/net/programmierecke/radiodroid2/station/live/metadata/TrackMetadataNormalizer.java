@@ -158,7 +158,8 @@ public final class TrackMetadataNormalizer {
      */
     public static String scrobbleTitle(NormalizedTrackMetadata track) {
         return track.getSource() == MetadataSource.SRM || track.getConcertInfo() != null
-                ? track.getSongTitle() : AlbumMatch.cleanTitle(track.getSongTitle());
+                ? track.getSongTitle()
+                : ScrobbleTextCleaner.cleanTitle(AlbumMatch.cleanTitle(track.getSongTitle()));
     }
 
     private static final class Normalizer {
@@ -202,7 +203,8 @@ public final class TrackMetadataNormalizer {
 
         @NonNull
         NormalizedTrackMetadata run() {
-            if (source != MetadataSource.SRM && NON_MUSIC.matcher(rawTitle).matches()) {
+            if (source != MetadataSource.SRM && (NON_MUSIC.matcher(rawTitle).matches()
+                    || ScrobbleTextCleaner.isNonMusic(rawTitle))) {
                 return build("", "", RULE_NON_MUSIC, "", NormalizationConfidence.NONE, null);
             }
             if (source != MetadataSource.SRM && !stationName.isEmpty() && rawTitle.equalsIgnoreCase(stationName)

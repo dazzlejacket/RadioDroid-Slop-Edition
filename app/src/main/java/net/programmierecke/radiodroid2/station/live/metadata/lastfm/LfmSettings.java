@@ -48,6 +48,10 @@ public final class LfmSettings {
     public static final int DEFAULT_MINIMUM_LISTENING_SECONDS =
             LfmScrobblePolicy.DEFAULT_MINIMUM_LISTENING_SECONDS;
 
+    /** Debug/QA only endpoint override, ignored outside debug builds. */
+    public static final String PREF_API_BASE_DEBUG = "lastfm_api_base_debug";
+    public static final String API_BASE = LfmApiClient.API_BASE;
+
     private LfmSettings() {
     }
 
@@ -100,6 +104,18 @@ public final class LfmSettings {
     /** Whether an API key is configured. */
     public static boolean hasApiKey(@NonNull Context context) {
         return !getApiKey(context).isEmpty() && !getApiSecret(context).isEmpty();
+    }
+
+    /** The API endpoint. The override exists only for debug/QA device checks. */
+    @NonNull
+    public static String getApiBase(@NonNull Context context) {
+        if (net.programmierecke.radiodroid2.BuildConfig.DEBUG) {
+            String override = preferences(context).getString(PREF_API_BASE_DEBUG, "");
+            if (override != null && !override.trim().isEmpty()) {
+                return override.trim();
+            }
+        }
+        return API_BASE;
     }
 
     /** The minimum time a track has to be heard, in seconds. */

@@ -269,6 +269,11 @@ public final class NormalizedTrackMetadata {
 
     /** A newly discovered play log is display evidence, not proof of the audio on a delayed relay. */
     public boolean mayPublishSongTags() {
+        if (source == MetadataSource.CUSTOM_URL) {
+            // A stale or undated custom record must never reach the
+            // notification, the MediaSession, the car, history or scrobbling.
+            return freshness == TrackFreshness.RECENT || freshness == TrackFreshness.VERIFIED;
+        }
         return !source.requiresVerificationToPublish()
                 || freshness == TrackFreshness.VERIFIED;
     }

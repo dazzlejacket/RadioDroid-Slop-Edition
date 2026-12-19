@@ -20,7 +20,9 @@
       "kind": "chirp",
       "identity": "chirp",
       "endpoint": "https://chirpng-prod-cms.chirpradio.org/api/tracks-played?sort=-playedAt&limit=1&page=1",
-      "streams": ["https://chirpradio1.streamguys1.com/live"],
+      "streams": [
+        "https://chirpradio1.streamguys1.com/live"
+      ],
       "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/chirpradio.js",
       "note": "Exact stream association. Publication requires audio timing proof."
     },
@@ -29,7 +31,9 @@
       "kind": "kcrw",
       "identity": "simulcast",
       "endpoint": "https://tracklist-api.kcrw.com/Simulcast",
-      "streams": ["https://streams.kcrw.com/kcrw_mp3"],
+      "streams": [
+        "https://streams.kcrw.com/kcrw_mp3"
+      ],
       "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/kcrw.js",
       "note": "Simulcast only. Publication requires audio timing proof."
     },
@@ -57,6 +61,1407 @@
       ],
       "documentation": "https://api.instant.audio/data/playlist/11/melodia",
       "note": "Exact measured endpoint explicitly authorized by the owner 2026-10-31. Public but undocumented; no extrapolated station mappings. Poll no more than once per minute. Unverified audio timing; no song scrobbles."
+    },
+    {
+      "id": "scrobbleradio-bbc.indieforever",
+      "kind": "json-path",
+      "identity": "scrobbleradio-bbc.indieforever",
+      "endpoint": "https://rms.api.bbc.co.uk/v2/services/bbc_radio_six_indie_forever/segments/latest?experience=domestic&offset=0&limit=4",
+      "streams": [
+        "https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/uk/mobile_wifi_main_hd_abr_v2/aks/bbc_radio_six_indie_forever.m3u8"
+      ],
+      "config": {
+        "artistPath": "data.0.titles.primary",
+        "titlePath": "data.0.titles.secondary",
+        "timestampPath": "updated",
+        "timezone": "UTC"
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/bbc.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-bfffm",
+      "kind": "json-path",
+      "identity": "scrobbleradio-bfffm",
+      "endpoint": "https://bff.fm/api/data/onair/now.json",
+      "streams": [
+        "https://ais-sa2.cdnstream1.com/2053_128.mp3"
+      ],
+      "config": {
+        "artistPath": "artist",
+        "titlePath": "title",
+        "albumPath": "album",
+        "timezone": "America/Los_Angeles",
+        "filters": [
+          "BFF"
+        ]
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/bfffm.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-blacklightradio",
+      "kind": "json-path",
+      "identity": "scrobbleradio-blacklightradio",
+      "endpoint": "https://api.live365.com/station/a62286",
+      "streams": [
+        "https://streaming.live365.com/a62286_2"
+      ],
+      "config": {
+        "artistPath": "current-track.artist",
+        "titlePath": "current-track.title",
+        "timestampPath": "current-track.start",
+        "durationPath": "current-track.duration",
+        "timezone": "America/Chicago",
+        "filters": [
+          "Blacklight"
+        ]
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/blacklightradio.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-blowupradio",
+      "kind": "json-path",
+      "identity": "scrobbleradio-blowupradio",
+      "endpoint": "https://api.live365.com/station/a42405",
+      "streams": [
+        "https://streaming.live365.com/a42405"
+      ],
+      "config": {
+        "artistPath": "current-track.artist",
+        "titlePath": "current-track.title",
+        "artworkPath": "current-track.art",
+        "timestampPath": "current-track.start",
+        "durationPath": "current-track.duration",
+        "timezone": "America/New_York",
+        "filters": [
+          "Live365",
+          "Ad Break"
+        ]
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/blowupradio.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-cavernfm",
+      "kind": "json-path",
+      "identity": "scrobbleradio-cavernfm",
+      "endpoint": "https://proxy.radiojar.com/api/stations/bt6e693868tvv/now_playing/?format=json",
+      "streams": [
+        "https://stream.radiojar.com/bt6e693868tvv.m4a?1742066166"
+      ],
+      "config": {
+        "artistPath": "artist",
+        "titlePath": "title",
+        "albumPath": "album",
+        "timestampPath": "0.last_seen",
+        "timezone": "America/Los_Angeles"
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/cavernfm.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-cfny",
+      "kind": "json-path",
+      "identity": "scrobbleradio-cfny",
+      "endpoint": "https://ca.api.iheart.com/api/v3/live-meta/stream/10325/currentTrackMeta",
+      "streams": [
+        "https://corus.leanstream.co/corus/CFNYFM.stream/playlist.m3u8"
+      ],
+      "config": {
+        "artistPath": "artist",
+        "titlePath": "title",
+        "albumPath": "album",
+        "timestampPath": "startTime",
+        "durationPath": "trackDuration",
+        "timezone": "America/Toronto"
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/cfny.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-wfuv",
+      "kind": "json-path",
+      "identity": "scrobbleradio-wfuv",
+      "endpoint": "https://ca.api.iheart.com/api/v3/live-meta/stream/6430/currentTrackMeta",
+      "streams": [
+        "https://music.wfuv.org/music-hi"
+      ],
+      "config": {
+        "artistPath": "artist",
+        "titlePath": "title",
+        "albumPath": "album",
+        "timestampPath": "startTime",
+        "timezone": "America/New_York"
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/cfur.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-chillfiltr",
+      "kind": "json-path",
+      "identity": "scrobbleradio-chillfiltr",
+      "endpoint": "https://api.live365.com/station/a80518",
+      "streams": [
+        "https://das-edge12-live365-dal02.cdnstream.com/a80518"
+      ],
+      "config": {
+        "artistPath": "current-track.artist",
+        "titlePath": "current-track.title",
+        "timestampPath": "current-track.start",
+        "durationPath": "current-track.duration",
+        "timezone": "America/Toronto"
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/chillfiltr.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-chma",
+      "kind": "json-path",
+      "identity": "scrobbleradio-chma",
+      "endpoint": "https://api.broadcast.radio/api/nowplaying/4271",
+      "streams": [
+        "https://securestreams6.autopo.st:2111/"
+      ],
+      "config": {
+        "artistPath": "body.recently_played.0.artist",
+        "titlePath": "body.recently_played.0.title",
+        "timestampPath": "body.recently_played.0.startDate",
+        "timezone": "UTC"
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/chma.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-chop",
+      "kind": "json-path",
+      "identity": "scrobbleradio-chop",
+      "endpoint": "https://socast-public.s3.amazonaws.com/player/np_3930_3784.js",
+      "streams": [
+        "https://ice9.securenetsystems.net/CHOP?playSessionID=0EC635EA-1C6C-49DF-8964EB1C1F0F0AFD"
+      ],
+      "config": {
+        "artistPath": "artist_name",
+        "titlePath": "song_name",
+        "timestampPath": "last_played",
+        "timezone": "America/Toronto",
+        "filters": [
+          "CHOP"
+        ],
+        "jsonString": true
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/chop.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-cimx",
+      "kind": "json-path",
+      "identity": "scrobbleradio-cimx",
+      "endpoint": "https://ca.api.iheart.com/api/v3/live-meta/stream/8800/currentTrackMeta",
+      "streams": [
+        "https://playerservices.streamtheworld.com/api/livestream-redirect/CIMXFM_ADP.m3u8"
+      ],
+      "config": {
+        "artistPath": "artist",
+        "titlePath": "title",
+        "albumPath": "album",
+        "timestampPath": "startTime",
+        "durationPath": "trackDuration",
+        "timezone": "UTC"
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/cimx.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-ciut",
+      "kind": "json-path",
+      "identity": "scrobbleradio-ciut",
+      "endpoint": "https://ca.api.iheart.com/api/v3/live-meta/stream/10156/trackHistory?limit=2",
+      "streams": [
+        "https://ice23.securenetsystems.net/CIUT"
+      ],
+      "config": {
+        "artistPath": "data.0.artist",
+        "titlePath": "data.0.title",
+        "albumPath": "data.0.album",
+        "timestampPath": "data.0.startTime",
+        "timezone": "America/New_York"
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/ciut.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-cimx-2",
+      "kind": "json-path",
+      "identity": "scrobbleradio-cimx-2",
+      "endpoint": "https://ca.api.iheart.com/api/v3/live-meta/stream/8800/currentTrackMeta",
+      "streams": [
+        "https://15693.live.streamtheworld.com/CIMXFM_ADP/HLS/playlist.m3u8"
+      ],
+      "config": {
+        "artistPath": "artist",
+        "titlePath": "title",
+        "albumPath": "album",
+        "timestampPath": "startTime",
+        "durationPath": "trackDuration",
+        "timezone": "America/New_York"
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/ckdu.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-ckua",
+      "kind": "json-path",
+      "identity": "scrobbleradio-ckua",
+      "endpoint": "https://yp.cdnstream1.com/metadata/7000_48k/current.json?cb=308869",
+      "streams": [
+        "https://ais-sa1.streamon.fm/7000_48k.aac"
+      ],
+      "config": {
+        "artistPath": "0.TPE1",
+        "titlePath": "0.TIT2",
+        "albumPath": "0.TALB",
+        "timestampPath": "0.last_seen",
+        "timezone": "America/Edmonton",
+        "offsetSeconds": -108,
+        "filters": [
+          "Creating A Better World",
+          "gifted donated"
+        ]
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/ckua.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-ckut",
+      "kind": "json-path",
+      "identity": "scrobbleradio-ckut",
+      "endpoint": "https://ckut.ca/currentliveshows.php?c=1&json=1",
+      "streams": [
+        "https://delray.ckut.ca:8001/ckut-live-128"
+      ],
+      "config": {
+        "artistPath": "segment.artist_html",
+        "titlePath": "segment.title_html",
+        "albumPath": "segment.album_html",
+        "filters": [
+          "CKUT"
+        ]
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/ckut.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-coloradosound",
+      "kind": "json-path",
+      "identity": "scrobbleradio-coloradosound",
+      "endpoint": "https://yp.cdnstream1.com/metadata/7891_96k/current.json",
+      "streams": [
+        "https://ais-sa1.streamon.fm/7891_96k.aac"
+      ],
+      "config": {
+        "artistPath": "0.TPE1",
+        "titlePath": "0.TIT2",
+        "albumPath": "0.TALB",
+        "timestampPath": "0.played_on",
+        "timezone": "America/Denver",
+        "filters": [
+          "The Colorado Sound"
+        ]
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/coloradosound.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-easternalt",
+      "kind": "json-path",
+      "identity": "scrobbleradio-easternalt",
+      "endpoint": "https://api.radioking.io/widget/radio/eastern-alternative-radio/track/current",
+      "streams": [
+        "https://listen.radioking.com/radio/676570/stream/740833"
+      ],
+      "config": {
+        "artistPath": "artist",
+        "titlePath": "title",
+        "albumPath": "album",
+        "artworkPath": "cover",
+        "timestampPath": "end_at",
+        "timezone": "UTC",
+        "filters": [
+          "Eastern Alternative Radio"
+        ]
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/easternalt.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-floodfm",
+      "kind": "json-path",
+      "identity": "scrobbleradio-floodfm",
+      "endpoint": "https://api.live365.com/station/a78844",
+      "streams": [
+        "https://streaming.live365.com/a78844_2/playlist.m3u8"
+      ],
+      "config": {
+        "artistPath": "current-track.artist",
+        "titlePath": "current-track.title",
+        "timestampPath": "current-track.start",
+        "durationPath": "current-track.duration",
+        "timezone": "UTC"
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/floodfm.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-indie1023",
+      "kind": "json-path",
+      "identity": "scrobbleradio-indie1023",
+      "endpoint": "https://playlist.cprnetwork.org/won_plus3/KVOQ.json",
+      "streams": [
+        "https://stream1.cprnetwork.org/cpr3_lo"
+      ],
+      "config": {
+        "artistPath": "0.artist",
+        "titlePath": "0.title",
+        "albumPath": "0.album",
+        "durationPath": "0.runtime",
+        "timezone": "America/Denver"
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/indie1023.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-indie88",
+      "kind": "json-path",
+      "identity": "scrobbleradio-indie88",
+      "endpoint": "https://socast-public.s3.amazonaws.com/player/np_3209_3446.js",
+      "streams": [
+        "https://localradio.streamb.live/SB00348"
+      ],
+      "config": {
+        "artistPath": "artist_name",
+        "titlePath": "song_name",
+        "timestampPath": "last_played",
+        "timezone": "America/Toronto",
+        "jsonString": true
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/indie88.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-indieblend",
+      "kind": "json-path",
+      "identity": "scrobbleradio-indieblend",
+      "endpoint": "https://api.live365.com/station/a51326",
+      "streams": [
+        "https://das-edge13-live365-dal02.cdnstream.com/a51326"
+      ],
+      "config": {
+        "artistPath": "current-track.artist",
+        "titlePath": "current-track.title",
+        "timestampPath": "current-track.start",
+        "durationPath": "current-track.duration",
+        "timezone": "America/New_York",
+        "filters": [
+          "Indie Blend",
+          "Live365",
+          "ADBREAK",
+          "Ad Break",
+          "WHFS"
+        ]
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/indieblend.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-indiegoogleplus",
+      "kind": "json-path",
+      "identity": "scrobbleradio-indiegoogleplus",
+      "endpoint": "https://whatevertest-58af2.firebaseio.com/shirt.json",
+      "streams": [
+        "https://radio.howtojointheindiediscothequewaitlist.com/igp.ogg"
+      ],
+      "config": {
+        "artistPath": "artist",
+        "titlePath": "title",
+        "timestampPath": "started",
+        "timezone": "America/New_York"
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/indiegoogleplus.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-indiexfm",
+      "kind": "json-path",
+      "identity": "scrobbleradio-indiexfm",
+      "endpoint": "https://kathy.torontocast.com:1150/api/v2/history/?limit=1&offset=0&server=1&format=json",
+      "streams": [
+        "https://kathy.torontocast.com:2145/stream"
+      ],
+      "config": {
+        "artistPath": "results.0.author",
+        "titlePath": "results.0.title",
+        "albumPath": "results.0.album",
+        "timestampPath": "results.0.ts",
+        "durationPath": "results.0.length",
+        "timezone": "America/Los_Angeles",
+        "offsetSeconds": 13,
+        "filters": [
+          "Indie X FM",
+          "Kenny Arena",
+          "Richard Latto",
+          "The FTP New Music Show",
+          "Tim Pyles"
+        ]
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/indiexfm.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-inhailer",
+      "kind": "json-path",
+      "identity": "scrobbleradio-inhailer",
+      "endpoint": "https://public.radio.co/api/v2/seac6e5991/track/current",
+      "streams": [
+        "https://streaming.radio.co/seac6e5991/listen"
+      ],
+      "config": {
+        "artistPath": "data.track_artist",
+        "titlePath": "data.track_title",
+        "artworkPath": "data.artwork_urls.large",
+        "timestampPath": "data.start_time",
+        "timezone": "America/New_York",
+        "filters": [
+          "Inhailer",
+          "WGUC",
+          "At Brady",
+          "Brady Music",
+          "InLocal",
+          "@INHAILERradio",
+          "Taylor Fox",
+          "Friday Vibe w",
+          "FridayVibe",
+          "Week-ender",
+          "DJ Lou",
+          "@Rootin",
+          "Sledge, Sundays",
+          "Elvis",
+          "RareTodd",
+          "Pete Riddle",
+          "Music Festival",
+          "Overtime With Jake",
+          "Hitt List",
+          " Ad",
+          "James Burke",
+          "Taft Theatre",
+          " | ",
+          "Ken The Lobby Boy",
+          ".com",
+          "Nils The Music Director",
+          "Josh Tillman",
+          "New Music Showcase",
+          "Toyota",
+          "at Woodward",
+          "Indie 500",
+          "At The Columbia",
+          "Work Release Program",
+          "at Madison Rooftop",
+          "97x",
+          "DJ Andy Eckerle",
+          "James Burke",
+          "Lauren Fitzpatrick",
+          "Ethan Bloomfield",
+          "Ethan in the"
+        ]
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/inhailer.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-kcrweclectic24",
+      "kind": "json-path",
+      "identity": "scrobbleradio-kcrweclectic24",
+      "endpoint": "https://tracklist-api.kcrw.com/music",
+      "streams": [
+        "https://streams.kcrw.com/e24_mp3"
+      ],
+      "config": {
+        "artistPath": "artist",
+        "titlePath": "title",
+        "albumPath": "album",
+        "timestampPath": "datetime",
+        "timezone": "America/Los_Angeles"
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/kcrweclectic24.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-krsh",
+      "kind": "json-path",
+      "identity": "scrobbleradio-krsh",
+      "endpoint": "https://api.itmwpb.com/nowplaying/v3/1697/KRSHFM",
+      "streams": [
+        "https://bcradio-live-a.edge.audiocdn.com/10003_64k.aac"
+      ],
+      "config": {
+        "artistPath": "0.artist",
+        "titlePath": "0.name",
+        "artworkPath": "0.image_url",
+        "timezone": "America/Los_Angeles",
+        "filters": [
+          "Station ID",
+          "Progressive",
+          "- CM",
+          "BELLAROSA COFFEE",
+          "PFIZER",
+          "ZIPRECRUITER",
+          "NEWSMAX"
+        ]
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/krsh.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-kusf",
+      "kind": "json-path",
+      "identity": "scrobbleradio-kusf",
+      "endpoint": "https://kusf.studio.creek.org/api/current",
+      "streams": [
+        "https://listen.kusf.org/stream"
+      ],
+      "config": {
+        "artistPath": "track.song.artist",
+        "titlePath": "track.song.title",
+        "albumPath": "track.song.album",
+        "timestampPath": "track.updated_at",
+        "timezone": "UTC"
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/kusf.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-kxt",
+      "kind": "json-path",
+      "identity": "scrobbleradio-kxt",
+      "endpoint": "https://api.tunegenie.com/v2/brand/nowplaying/?apiid=m2g_bar&b=kkxt&format=json",
+      "streams": [
+        "https://kera.streamguys1.com/kxtlive128"
+      ],
+      "config": {
+        "artistPath": "0.artist",
+        "titlePath": "0.song",
+        "timestampPath": "0.played_at",
+        "timezone": "America/Chicago",
+        "filters": [
+          "KXT"
+        ]
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/kxt.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-lemellotron",
+      "kind": "json-path",
+      "identity": "scrobbleradio-lemellotron",
+      "endpoint": "https://api.radioking.io/widget/radio/lemellotron-stream/track/current",
+      "streams": [
+        "https://listen.radioking.com/radio/477719/stream/534044"
+      ],
+      "config": {
+        "artistPath": "artist",
+        "titlePath": "title",
+        "albumPath": "album",
+        "timestampPath": "started_at",
+        "durationPath": "duration",
+        "timezone": "Europe/Paris"
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/lemellotron.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-lightning100",
+      "kind": "json-path",
+      "identity": "scrobbleradio-lightning100",
+      "endpoint": "https://api.tunegenie.com/v2/brand/nowplaying/?apiid=m2g_bar&b=wrlt&format=json",
+      "streams": [
+        "https://18543.live.streamtheworld.com/WRLTFMAAC.aac?dist=scrobbleradio"
+      ],
+      "config": {
+        "artistPath": "0.artist",
+        "titlePath": "0.song",
+        "timestampPath": "0.played_at",
+        "timezone": "America/Chicago"
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/lightning100.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-loudspeaker.cafe80s",
+      "kind": "json-path",
+      "identity": "scrobbleradio-loudspeaker.cafe80s",
+      "endpoint": "https://streams.loudspeaker.org/api/nowplaying/cafe-80s",
+      "streams": [
+        "https://streams.loudspeaker.org/listen/cafe-80s/channel_8"
+      ],
+      "config": {
+        "artistPath": "now_playing.song.artist",
+        "titlePath": "now_playing.song.title",
+        "albumPath": "now_playing.song.album",
+        "artworkPath": "now_playing.song.art",
+        "timestampPath": "now_playing.played_at",
+        "durationPath": "now_playing.duration",
+        "timezone": "America/Denver",
+        "filters": [
+          "Loudspeaker"
+        ]
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/loudspeaker.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-loudspeaker.coloradio",
+      "kind": "json-path",
+      "identity": "scrobbleradio-loudspeaker.coloradio",
+      "endpoint": "https://streams.loudspeaker.org/api/nowplaying/coloradio",
+      "streams": [
+        "https://streams.loudspeaker.org/listen/coloradio/music"
+      ],
+      "config": {
+        "artistPath": "now_playing.song.artist",
+        "titlePath": "now_playing.song.title",
+        "albumPath": "now_playing.song.album",
+        "artworkPath": "now_playing.song.art",
+        "timestampPath": "now_playing.played_at",
+        "durationPath": "now_playing.duration",
+        "timezone": "America/Denver",
+        "filters": [
+          "Loudspeaker"
+        ]
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/loudspeaker.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-loudspeaker.one",
+      "kind": "json-path",
+      "identity": "scrobbleradio-loudspeaker.one",
+      "endpoint": "https://streams.loudspeaker.org/api/nowplaying/one",
+      "streams": [
+        "https://streams.loudspeaker.org/listen/one/one"
+      ],
+      "config": {
+        "artistPath": "now_playing.song.artist",
+        "titlePath": "now_playing.song.title",
+        "albumPath": "now_playing.song.album",
+        "artworkPath": "now_playing.song.art",
+        "timestampPath": "now_playing.played_at",
+        "durationPath": "now_playing.duration",
+        "timezone": "America/Denver",
+        "filters": [
+          "Loudspeaker"
+        ]
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/loudspeaker.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-loudspeaker.rev6",
+      "kind": "json-path",
+      "identity": "scrobbleradio-loudspeaker.rev6",
+      "endpoint": "https://streams.loudspeaker.org/api/nowplaying/revolution-6",
+      "streams": [
+        "https://streams.loudspeaker.org/listen/revolution-6/rev6"
+      ],
+      "config": {
+        "artistPath": "now_playing.song.artist",
+        "titlePath": "now_playing.song.title",
+        "albumPath": "now_playing.song.album",
+        "artworkPath": "now_playing.song.art",
+        "timestampPath": "now_playing.played_at",
+        "durationPath": "now_playing.duration",
+        "timezone": "America/Denver",
+        "filters": [
+          "Loudspeaker"
+        ]
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/loudspeaker.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-loudspeaker.riot",
+      "kind": "json-path",
+      "identity": "scrobbleradio-loudspeaker.riot",
+      "endpoint": "https://streams.loudspeaker.org/api/nowplaying/riot",
+      "streams": [
+        "https://streams.loudspeaker.org/listen/riot/riot"
+      ],
+      "config": {
+        "artistPath": "now_playing.song.artist",
+        "titlePath": "now_playing.song.title",
+        "albumPath": "now_playing.song.album",
+        "artworkPath": "now_playing.song.art",
+        "timestampPath": "now_playing.played_at",
+        "durationPath": "now_playing.duration",
+        "timezone": "America/Denver",
+        "filters": [
+          "Loudspeaker"
+        ]
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/loudspeaker.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-midtownradio",
+      "kind": "json-path",
+      "identity": "scrobbleradio-midtownradio",
+      "endpoint": "https://midtownradiokw.airtime.pro/api/live-info",
+      "streams": [
+        "https://midtownradiokw.out.airtime.pro/midtownradiokw_a"
+      ],
+      "config": {
+        "artistPath": "current.metadata.artist_name",
+        "titlePath": "current.metadata.track_title",
+        "albumPath": "current.metadata.album_title",
+        "timestampPath": "current.starts",
+        "durationPath": "current.metadata.length",
+        "timezone": "UTC",
+        "filters": [
+          "Midtown",
+          ".mp3"
+        ]
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/midtownradio.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-newsounds",
+      "kind": "json-path",
+      "identity": "scrobbleradio-newsounds",
+      "endpoint": "https://api.wnyc.org/api/v1/whats_on/",
+      "streams": [
+        "https://q2stream.wqxr.org/q2-web"
+      ],
+      "config": {
+        "artistPath": "q2.current_playlist_item.catalog_entry.composer.name",
+        "titlePath": "q2.current_playlist_item.catalog_entry.title",
+        "timestampPath": "q2.current_playlist_item.start_time_ts",
+        "durationPath": "q2.current_playlist_item.catalog_entry.length",
+        "timezone": "America/New_York"
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/newsounds.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-noiseboxradio",
+      "kind": "json-path",
+      "identity": "scrobbleradio-noiseboxradio",
+      "endpoint": "https://proxy.radiojar.com/api/stations/n1bs4ekbvuhvv/now_playing/",
+      "streams": [
+        "https://stream.radiojar.com/n1bs4ekbvuhvv"
+      ],
+      "config": {
+        "artistPath": "artist",
+        "titlePath": "title",
+        "albumPath": "album",
+        "durationPath": "duration",
+        "timezone": "UTC"
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/noiseboxradio.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-plazaone",
+      "kind": "json-path",
+      "identity": "scrobbleradio-plazaone",
+      "endpoint": "https://api.plaza.one/status",
+      "streams": [
+        "https://radio.plaza.one/mp3"
+      ],
+      "config": {
+        "artistPath": "song.artist",
+        "titlePath": "song.title",
+        "albumPath": "song.album",
+        "timestampPath": "updated_at",
+        "timezone": "America/New_York"
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/plazaone.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-radiofrancefip",
+      "kind": "json-path",
+      "identity": "scrobbleradio-radiofrancefip",
+      "endpoint": "https://www.radiofrance.fr/fip/api/live?webradio=fip",
+      "streams": [
+        "https://icecast.radiofrance.fr/fip-hifi.aac"
+      ],
+      "config": {
+        "artistPath": "now.secondLine.title",
+        "titlePath": "now.firstLine.title",
+        "timestampPath": "now.startTime",
+        "timezone": "UTC",
+        "filters": [
+          "Club Jazzaflip",
+          "Radio France",
+          "electro",
+          "Le Direct"
+        ]
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/radiofrancefip.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-radiofrancefip.electro",
+      "kind": "json-path",
+      "identity": "scrobbleradio-radiofrancefip.electro",
+      "endpoint": "https://www.radiofrance.fr/fip/api/live?webradio=fip_electro",
+      "streams": [
+        "https://icecast.radiofrance.fr/fipelectro-hifi.aac"
+      ],
+      "config": {
+        "artistPath": "now.secondLine.title",
+        "titlePath": "now.firstLine.title",
+        "timestampPath": "now.startTime",
+        "timezone": "UTC",
+        "filters": [
+          "Club Jazzaflip",
+          "Radio France",
+          "electro",
+          "Le Direct"
+        ]
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/radiofrancefip.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-radiofrancefip.jazz",
+      "kind": "json-path",
+      "identity": "scrobbleradio-radiofrancefip.jazz",
+      "endpoint": "https://www.radiofrance.fr/fip/api/live?webradio=fip_jazz",
+      "streams": [
+        "https://icecast.radiofrance.fr/fipjazz-hifi.aac"
+      ],
+      "config": {
+        "artistPath": "now.secondLine.title",
+        "titlePath": "now.firstLine.title",
+        "timestampPath": "now.startTime",
+        "timezone": "UTC",
+        "filters": [
+          "Club Jazzaflip",
+          "Radio France",
+          "electro",
+          "Le Direct"
+        ]
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/radiofrancefip.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-radiofrancefip.rock",
+      "kind": "json-path",
+      "identity": "scrobbleradio-radiofrancefip.rock",
+      "endpoint": "https://www.radiofrance.fr/fip/api/live?webradio=fip_rock",
+      "streams": [
+        "https://icecast.radiofrance.fr/fiprock-hifi.aac"
+      ],
+      "config": {
+        "artistPath": "now.secondLine.title",
+        "titlePath": "now.firstLine.title",
+        "timestampPath": "now.startTime",
+        "timezone": "UTC",
+        "filters": [
+          "Club Jazzaflip",
+          "Radio France",
+          "electro",
+          "Le Direct"
+        ]
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/radiofrancefip.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-radiolaurier",
+      "kind": "json-path",
+      "identity": "scrobbleradio-radiolaurier",
+      "endpoint": "https://radiolaurier.airtime.pro/api/live-info",
+      "streams": [
+        "https://radiolaurier.out.airtime.pro/radiolaurier_a"
+      ],
+      "config": {
+        "artistPath": "current.metadata.artist_name",
+        "titlePath": "current.metadata.track_title",
+        "albumPath": "current.metadata.album_title",
+        "timestampPath": "current.starts",
+        "timezone": "UTC",
+        "filters": [
+          "Radio Laurier"
+        ]
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/radiolaurier.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-radionovanuit",
+      "kind": "json-path",
+      "identity": "scrobbleradio-radionovanuit",
+      "endpoint": "https://scraper2.onlineradiobox.com/fr.novanuit",
+      "streams": [
+        "https://nova-ln.ice.infomaniak.ch/nova-ln-128"
+      ],
+      "config": {
+        "artistPath": "iArtist",
+        "titlePath": "iName",
+        "timestampPath": "updated",
+        "timezone": "Europe/Paris"
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/radionovanuit.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-radiowestern",
+      "kind": "json-path",
+      "identity": "scrobbleradio-radiowestern",
+      "endpoint": "https://radiowestern.ca:8000/latest",
+      "streams": [
+        "https://949fm.ca/stream"
+      ],
+      "config": {
+        "artistPath": "Artist",
+        "titlePath": "Title",
+        "albumPath": "Album",
+        "filters": [
+          "Jonah Nemiroff",
+          "Station ID",
+          "Dead Air",
+          "RW Ads",
+          "Radio Western",
+          "RW ",
+          "PSA",
+          "Contemplation Station"
+        ]
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/radiowestern.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-sabotage",
+      "kind": "json-path",
+      "identity": "scrobbleradio-sabotage",
+      "endpoint": "https://api.radioking.io/widget/radio/sabotage/track/current",
+      "streams": [
+        "https://listen.radioking.com/radio/634/stream/2282"
+      ],
+      "config": {
+        "artistPath": "artist",
+        "titlePath": "title",
+        "albumPath": "album",
+        "artworkPath": "cover",
+        "timestampPath": "end_at",
+        "timezone": "UTC"
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/sabotage.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-socalsound",
+      "kind": "json-path",
+      "identity": "scrobbleradio-socalsound",
+      "endpoint": "https://www.thesocalsound.org/ajax/Program/PlayerCurrentSongInfo",
+      "streams": [
+        "https://playerservices.streamtheworld.com/api/livestream-redirect/KCSNFMAAC.aac"
+      ],
+      "config": {
+        "artistPath": "artist",
+        "titlePath": "title",
+        "albumPath": "album",
+        "timezone": "America/Los_Angeles",
+        "filters": [
+          "The SoCal Sound",
+          "The Drive with Mookie",
+          "Byron The Curator"
+        ],
+        "jsonString": true
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/socalsound.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-soma.eightiesunderground",
+      "kind": "json-path",
+      "identity": "scrobbleradio-soma.eightiesunderground",
+      "endpoint": "https://somafm.com/songs/u80s.json",
+      "streams": [
+        "https://ice2.somafm.com/u80s-128-aac"
+      ],
+      "config": {
+        "artistPath": "songs.0.artist",
+        "titlePath": "songs.0.title",
+        "albumPath": "songs.0.album",
+        "timestampPath": "songs.0.date",
+        "timezone": "America/Los_Angeles"
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/soma.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-soma.folkfwd",
+      "kind": "json-path",
+      "identity": "scrobbleradio-soma.folkfwd",
+      "endpoint": "https://somafm.com/songs/folkfwd.json",
+      "streams": [
+        "https://ice5.somafm.com/folkfwd-128-aac"
+      ],
+      "config": {
+        "artistPath": "songs.0.artist",
+        "titlePath": "songs.0.title",
+        "albumPath": "songs.0.album",
+        "timestampPath": "songs.0.date",
+        "timezone": "America/Los_Angeles"
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/soma.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-soma.groovesalad",
+      "kind": "json-path",
+      "identity": "scrobbleradio-soma.groovesalad",
+      "endpoint": "https://somafm.com/songs/groovesalad.json",
+      "streams": [
+        "https://ice5.somafm.com/groovesalad-128-aac"
+      ],
+      "config": {
+        "artistPath": "songs.0.artist",
+        "titlePath": "songs.0.title",
+        "albumPath": "songs.0.album",
+        "timestampPath": "songs.0.date",
+        "timezone": "America/Los_Angeles"
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/soma.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-soma.indiepop",
+      "kind": "json-path",
+      "identity": "scrobbleradio-soma.indiepop",
+      "endpoint": "https://somafm.com/songs/indiepop.json",
+      "streams": [
+        "https://ice5.somafm.com/indiepop-128-aac"
+      ],
+      "config": {
+        "artistPath": "songs.0.artist",
+        "titlePath": "songs.0.title",
+        "albumPath": "songs.0.album",
+        "timestampPath": "songs.0.date",
+        "timezone": "America/Los_Angeles"
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/soma.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-soma.sonicuniverse",
+      "kind": "json-path",
+      "identity": "scrobbleradio-soma.sonicuniverse",
+      "endpoint": "https://somafm.com/songs/sonicuniverse.json",
+      "streams": [
+        "https://ice5.somafm.com/sonicuniverse-128-aac"
+      ],
+      "config": {
+        "artistPath": "songs.0.artist",
+        "titlePath": "songs.0.title",
+        "albumPath": "songs.0.album",
+        "timestampPath": "songs.0.date",
+        "timezone": "America/Los_Angeles"
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/soma.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-soma.spacestation",
+      "kind": "json-path",
+      "identity": "scrobbleradio-soma.spacestation",
+      "endpoint": "https://somafm.com/songs/spacestation.json",
+      "streams": [
+        "https://ice4.somafm.com/spacestation-128-aac"
+      ],
+      "config": {
+        "artistPath": "songs.0.artist",
+        "titlePath": "songs.0.title",
+        "albumPath": "songs.0.album",
+        "timestampPath": "songs.0.date",
+        "timezone": "America/Los_Angeles"
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/soma.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-thecurrent",
+      "kind": "json-path",
+      "identity": "scrobbleradio-thecurrent",
+      "endpoint": "https://nowplaying.publicradio.org/the-current/playlist",
+      "streams": [
+        "https://current.stream.publicradio.org/current.aac"
+      ],
+      "config": {
+        "artistPath": "data.songs.0.artist",
+        "titlePath": "data.songs.0.title",
+        "albumPath": "data.songs.0.album",
+        "timestampPath": "data.songs.0.played_at",
+        "durationPath": "data.songs.0.duration",
+        "timezone": "America/Chicago",
+        "filters": [
+          "The Current"
+        ]
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/thecurrent.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-thecurrent.purple",
+      "kind": "json-path",
+      "identity": "scrobbleradio-thecurrent.purple",
+      "endpoint": "https://nowplaying.publicradio.org/purple-current/playlist",
+      "streams": [
+        "https://purplecurrent.stream.publicradio.org/purplecurrent.aac"
+      ],
+      "config": {
+        "artistPath": "data.songs.0.artist",
+        "titlePath": "data.songs.0.title",
+        "albumPath": "data.songs.0.album",
+        "timestampPath": "data.songs.0.played_at",
+        "durationPath": "data.songs.0.duration",
+        "timezone": "America/Chicago",
+        "filters": [
+          "The Current"
+        ]
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/thecurrent.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-thecurrent.radioheartland",
+      "kind": "json-path",
+      "identity": "scrobbleradio-thecurrent.radioheartland",
+      "endpoint": "https://nowplaying.publicradio.org/radio-heartland/playlist",
+      "streams": [
+        "https://radioheartland.stream.publicradio.org/radioheartland.aac"
+      ],
+      "config": {
+        "artistPath": "data.songs.0.artist",
+        "titlePath": "data.songs.0.title",
+        "albumPath": "data.songs.0.album",
+        "timestampPath": "data.songs.0.played_at",
+        "durationPath": "data.songs.0.duration",
+        "timezone": "America/Chicago",
+        "filters": [
+          "The Current"
+        ]
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/thecurrent.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-uncertainfm",
+      "kind": "json-path",
+      "identity": "scrobbleradio-uncertainfm",
+      "endpoint": "https://api.live365.com/station/a23389",
+      "streams": [
+        "https://streaming.live365.com/a23389"
+      ],
+      "config": {
+        "artistPath": "current-track.artist",
+        "titlePath": "current-track.title",
+        "artworkPath": "current-track.art",
+        "timestampPath": "current-track.start",
+        "timezone": "America/New_York",
+        "filters": [
+          "Uncertain",
+          "Take Care of Yourselves Please",
+          "Cover Lover",
+          "(BREAK)",
+          "Playing at Shadows",
+          "Enjoy Your Day",
+          "talk break",
+          "Radio Free Entropy"
+        ]
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/uncertainfm.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-untidyradio",
+      "kind": "json-path",
+      "identity": "scrobbleradio-untidyradio",
+      "endpoint": "https://api.live365.com/station/a14325",
+      "streams": [
+        "https://streaming.live365.com/a14325"
+      ],
+      "config": {
+        "artistPath": "current-track.artist",
+        "titlePath": "current-track.title",
+        "artworkPath": "current-track.art",
+        "timestampPath": "current-track.start",
+        "timezone": "America/New_York",
+        "filters": [
+          "Untidy"
+        ]
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/untidyradio.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-whsn",
+      "kind": "json-path",
+      "identity": "scrobbleradio-whsn",
+      "endpoint": "https://streamdb3web.securenetsystems.net/player_status_update/WHSN.xml",
+      "streams": [
+        "https://ice7.securenetsystems.net/WHSN"
+      ],
+      "config": {
+        "artistPath": "artist",
+        "titlePath": "title",
+        "albumPath": "album",
+        "timestampPath": "programStartTS",
+        "durationPath": "duration",
+        "timezone": "America/New_York",
+        "filters": [
+          "WHSN"
+        ]
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/whsn.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-wicb",
+      "kind": "json-path",
+      "identity": "scrobbleradio-wicb",
+      "endpoint": "https://api-v2.wicb.org/song/history/WICB?limit=1",
+      "streams": [
+        "https://icecast.do.zufall.co/wicb_aac_high"
+      ],
+      "config": {
+        "artistPath": "0.artist",
+        "titlePath": "0.title",
+        "albumPath": "0.album",
+        "timestampPath": "0.timestamp",
+        "timezone": "America/New_York"
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/wicb.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-wnxp",
+      "kind": "json-path",
+      "identity": "scrobbleradio-wnxp",
+      "endpoint": "https://api.tunegenie.com/v2/brand/nowplaying/?apiid=m2g_bar&b=wnxp&format=json",
+      "streams": [
+        "https://wpln.streamguys1.com/wnxpfm.aac"
+      ],
+      "config": {
+        "artistPath": "0.artist",
+        "titlePath": "0.song",
+        "timestampPath": "0.played_at",
+        "timezone": "America/Chicago"
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/wnxp.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-wrfl",
+      "kind": "json-path",
+      "identity": "scrobbleradio-wrfl",
+      "endpoint": "https://dj.wrfl.fm/metadata/now-playing.json",
+      "streams": [
+        "https://wrfl.fm:8002/stream/1"
+      ],
+      "config": {
+        "artistPath": "artist",
+        "titlePath": "track",
+        "albumPath": "album",
+        "timestampPath": "created_at",
+        "timezone": "America/New_York",
+        "filters": [
+          "WRFL"
+        ],
+        "jsonString": true
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/wrfl.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-wudr",
+      "kind": "json-path",
+      "identity": "scrobbleradio-wudr",
+      "endpoint": "https://yp.cdnstream1.com/metadata/7041_48k/current.json",
+      "streams": [
+        "https://ais-sa1.streamon.fm/7041_48k.aac"
+      ],
+      "config": {
+        "artistPath": "0.TPE1",
+        "titlePath": "0.TIT2",
+        "albumPath": "0.TALB",
+        "timestampPath": "0.played_on",
+        "timezone": "America/New_York"
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/wudr.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-wwoz",
+      "kind": "json-path",
+      "identity": "scrobbleradio-wwoz",
+      "endpoint": "https://www.wwoz.org/api/playlists",
+      "streams": [
+        "https://wwoz-sc.streamguys1.com/wwoz-hi.mp3"
+      ],
+      "config": {
+        "artistPath": "0.artist",
+        "titlePath": "0.song",
+        "timestampPath": "0.start",
+        "durationPath": "0.duration",
+        "timezone": "America/Chicago"
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/wwoz.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-x929",
+      "kind": "json-path",
+      "identity": "scrobbleradio-x929",
+      "endpoint": "https://yp.cdnstream1.com/metadata/7251_64k/current.json?cb=705792",
+      "streams": [
+        "https://ais-sa1.streamon.fm/7251_64k.aac"
+      ],
+      "config": {
+        "artistPath": "0.TPE1",
+        "titlePath": "0.TIT2",
+        "albumPath": "0.TALB",
+        "timestampPath": "0.played_on",
+        "timezone": "America/Edmonton",
+        "filters": [
+          "CFEX"
+        ]
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/x929.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
+    },
+    {
+      "id": "scrobbleradio-xrayfm",
+      "kind": "json-path",
+      "identity": "scrobbleradio-xrayfm",
+      "endpoint": "https://xray.fm/api/tracks/current",
+      "streams": [
+        "https://listen.xray.fm/stream"
+      ],
+      "config": {
+        "artistPath": "artist",
+        "titlePath": "title",
+        "albumPath": "album",
+        "timestampPath": "played",
+        "timezone": "America/Los_Angeles"
+      },
+      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/xrayfm.js",
+      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
     }
   ]
 }

@@ -125,6 +125,9 @@ public final class MediaMetadataFactory {
         if (artwork != null) {
             builder.putBitmap(MediaMetadataCompat.METADATA_KEY_DISPLAY_ICON, artwork);
             builder.putBitmap(MediaMetadataCompat.METADATA_KEY_ALBUM_ART, artwork);
+            // Android Auto and some Bluetooth/notification clients read ART
+            // rather than ALBUM_ART; publish the same verified cover to both.
+            builder.putBitmap(MediaMetadataCompat.METADATA_KEY_ART, artwork);
         }
 
         return builder.build();

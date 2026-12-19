@@ -175,10 +175,15 @@ public final class MetadataSourceResolver {
 
         // The place that was proven before.
         if (remembered != null) {
-            tried.add(remembered);
-            DiscoveryTrack track = read(remembered, stream, "", fetcher, now);
+            SourceCandidate candidate = remembered;
+            if (registry != null && "json-path".equals(candidate.kind) && candidate.config == null) {
+                DiscoveryRegistry.Entry entry = registry.findByEndpoint(candidate.url, candidate.kind);
+                if (entry != null) candidate = candidate.withConfig(entry.config);
+            }
+            tried.add(candidate);
+            DiscoveryTrack track = read(candidate, stream, "", fetcher, now);
             if (track != null) {
-                return new Resolution(tried, track, remembered, "remembered");
+                return new Resolution(tried, track, candidate, "remembered");
             }
         }
 
@@ -188,7 +193,7 @@ public final class MetadataSourceResolver {
             if (entry != null) {
                 SourceCandidate registered = new SourceCandidate(entry.endpoint, entry.kind,
                         MetadataSourceTier.PLATFORM, MetadataIdentityProof.PLATFORM_MOUNT,
-                        "the address of the source is shipped with the app");
+                        "the address of the source is shipped with the app", entry.config);
                 tried.add(registered);
                 DiscoveryTrack track = read(registered, stream, entry.identity, fetcher, now);
                 if (track != null) {
@@ -361,7 +366,7 @@ public final class MetadataSourceResolver {
             return readGeneric(candidate, document, now);
         }
         DiscoveryTrack track = DiscoveryParsers.parse(candidate.kind, document.contentType,
-                document.body, stream, identity, now);
+                document.body, stream, identity, now, candidate.config);
         if (track == null) {
             return null;
         }
