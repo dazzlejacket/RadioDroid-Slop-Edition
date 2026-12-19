@@ -134,5 +134,3 @@ impl Resampling {
         self.frames_to_trim -= trimmed_frames;
     }
 }
-
-
