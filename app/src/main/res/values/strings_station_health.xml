@@ -1,0 +1,7 @@
+<resources>
+    <string name="station_relink">Repair stream link</string>
+    <string name="station_relink_hint">Replacement stream URL</string>
+    <string name="station_relink_explanation">Enter an HTTP or HTTPS stream URL. Leave it blank to restore the original link.</string>
+    <string name="station_relink_invalid">Enter a valid stream URL for this station.</string>
+    <string name="station_config_save">Save</string>
+</resources>

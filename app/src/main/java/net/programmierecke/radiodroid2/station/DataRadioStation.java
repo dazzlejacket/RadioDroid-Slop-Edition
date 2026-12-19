@@ -122,9 +122,7 @@ public class DataRadioStation implements Parcelable {
 
 	public String getShortDetails(Context ctx) {
 		List<String> aList = new ArrayList<String>();
-		if (DeletedOnServer){
-			aList.add(ctx.getResources().getString(R.string.station_detail_deleted_on_server));
-		}
+
 		if (!Working){
 			aList.add(ctx.getResources().getString(R.string.station_detail_broken));
 		}
@@ -144,9 +142,7 @@ public class DataRadioStation implements Parcelable {
 
 	public String getLongDetails(Context ctx) {
 		List<String> aList = new ArrayList<>();
-		if (DeletedOnServer){
-			aList.add(ctx.getResources().getString(R.string.station_detail_deleted_on_server));
-		}
+
 		if (!Working){
 			aList.add(ctx.getResources().getString(R.string.station_detail_broken));
 		}
@@ -260,9 +256,7 @@ public class DataRadioStation implements Parcelable {
 							if (anObject.has("hls")){
 								aStation.Hls = anObject.getInt("hls") != 0;
 							}
-							if (anObject.has("DeletedOnServer")){
-								aStation.DeletedOnServer = anObject.getInt("DeletedOnServer") != 0;
-							}
+
 							if (anObject.has("imported")) {
 								aStation.imported = "1".equals(anObject.getString("imported"));
 							}
@@ -337,9 +331,7 @@ public class DataRadioStation implements Parcelable {
 					if (anObject.has("lastcheckok")){
 						aStation.Working = anObject.getInt("lastcheckok") != 0;
 					}
-					if (anObject.has("DeletedOnServer")){
-						aStation.DeletedOnServer = anObject.getInt("DeletedOnServer") != 0;
-					}
+
 					if (anObject.has("imported")) {
 						aStation.imported = "1".equals(anObject.getString("imported"));
 					}
@@ -389,7 +381,7 @@ public class DataRadioStation implements Parcelable {
 			obj.put("bitrate",""+Bitrate);
 			obj.put("codec",Codec);
 			obj.put("lastcheckok",Working ? "1" : "0");
-			obj.put("DeletedOnServer",DeletedOnServer ? "1" : "0");
+			obj.put("DeletedOnServer", "0");
 			obj.put("hls", Hls ? "1" : "0");
 			if (imported) {
 				obj.put("imported", "1");

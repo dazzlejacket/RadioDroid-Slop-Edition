@@ -116,6 +116,10 @@ public class PlayStationTask extends AsyncTask<Void, Void, String> {
         if (ctx != null) {
             RadioDroidApp radioDroidApp = (RadioDroidApp) ctx.getApplicationContext();
 
+            String replacement = net.programmierecke.radiodroid2.station.StationStreamOverride
+                    .get(ctx, stationToPlay.StationUuid);
+            if (replacement != null) return isCancelled() ? null : replacement;
+
             if (stationToPlay.isImported()) {
                 // The station was imported into the app, so the radio browser
                 // does not know it and the address of the playlist is used.
@@ -126,9 +130,7 @@ public class PlayStationTask extends AsyncTask<Void, Void, String> {
             }
 
             if (!stationToPlay.hasValidUuid()) {
-                if (!stationToPlay.refresh(radioDroidApp.getHttpClient(), ctx)) {
-                    return null;
-                }
+                return stationToPlay.StreamUrl;
             }
 
             if (isCancelled()) {

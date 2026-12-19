@@ -42,6 +42,29 @@ import okhttp3.OkHttpClient;
 public class StationActions {
     private static final String TAG = "StationActions";
 
+    public static void editStreamLink(FragmentActivity activity, DataRadioStation station) {
+        android.widget.EditText address = new android.widget.EditText(activity);
+        address.setInputType(android.text.InputType.TYPE_CLASS_TEXT
+                | android.text.InputType.TYPE_TEXT_VARIATION_URI);
+        address.setHint(R.string.station_relink_hint);
+        address.setText(StationStreamOverride.get(activity, station.StationUuid));
+        AlertDialog dialog = new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity)
+                .setTitle(R.string.station_relink)
+                .setMessage(R.string.station_relink_explanation)
+                .setView(address)
+                .setPositiveButton(R.string.station_config_save, null)
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+        dialog.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener(view -> {
+            if (StationStreamOverride.save(activity, station.StationUuid,
+                    address.getText().toString().trim())) {
+                dialog.dismiss();
+            } else {
+                address.setError(activity.getString(R.string.station_relink_invalid));
+            }
+        });
+    }
+
     public static void setAsAlarm(final @NonNull FragmentActivity activity, final @NonNull DataRadioStation station) {
         final RadioDroidApp radioDroidApp = (RadioDroidApp) activity.getApplicationContext();
 

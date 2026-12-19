@@ -35,14 +35,13 @@ public final class SavedStationRefresh {
             if (station != null || previous.isImported()) {
                 if (station == null) station = previous;
                 station.setImported(true);
-                station.DeletedOnServer = false;
             } else {
                 station = directory.get(previous.StationUuid);
                 if (station == null) {
                     station = previous;
-                    if (remote != null) station.DeletedOnServer = true;
                 }
             }
+            station.DeletedOnServer = false;
             station.queue = previous.queue;
             result.add(station);
         }

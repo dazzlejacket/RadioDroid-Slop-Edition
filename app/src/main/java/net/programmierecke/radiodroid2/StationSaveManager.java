@@ -21,7 +21,6 @@ import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.collection.ArraySet;
-import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
 import net.programmierecke.radiodroid2.database.DatabaseSelection;
 import net.programmierecke.radiodroid2.station.DataRadioStation;
@@ -362,16 +361,6 @@ public class StationSaveManager extends Observable {
         return station != null;
     }
 
-    private boolean hasInvalidUuids() {
-        for (DataRadioStation station : stationList.snapshot()) {
-            if (!station.hasValidUuid()) {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
     /**
      * A copy of the list of the stations that nobody can change.
      *
@@ -392,45 +381,6 @@ public class StationSaveManager extends Observable {
         return stationList.snapshot();
     }
 
-    private void refreshStationsFromServer() {
-        final RadioDroidApp radioDroidApp = (RadioDroidApp) context.getApplicationContext();
-        final OkHttpClient httpClient = radioDroidApp.getHttpClient();
-        LocalBroadcastManager.getInstance(context).sendBroadcast(new Intent(ActivityMain.ACTION_SHOW_LOADING));
-
-        new AsyncTask<Void, Void, ArrayList<DataRadioStation>>() {
-            private ArrayList<DataRadioStation> savedStations;
-
-            @Override
-            protected void onPreExecute() {
-                savedStations = new ArrayList<>(stationList.snapshot());
-            }
-
-            @Override
-            protected ArrayList<DataRadioStation> doInBackground(Void... params) {
-                ArrayList<DataRadioStation> stationsToRemove = new ArrayList<>();
-                for (DataRadioStation station : savedStations) {
-                    if (!station.refresh(httpClient, context) && !station.hasValidUuid() && station.RefreshRetryCount > DataRadioStation.MAX_REFRESH_RETRIES) {
-                        stationsToRemove.add(station);
-                    }
-                }
-
-                return stationsToRemove;
-            }
-
-            @Override
-            protected void onPostExecute(ArrayList<DataRadioStation> stationsToRemove) {
-                stationList.removeAll(stationsToRemove);
-
-                Save();
-
-                notifyObservers();
-
-                LocalBroadcastManager.getInstance(context).sendBroadcast(new Intent(ActivityMain.ACTION_HIDE_LOADING));
-                super.onPostExecute(stationsToRemove);
-            }
-        }.execute();
-    }
-
     void Load() {
         stationList.clear();
 
@@ -443,9 +393,6 @@ public class StationSaveManager extends Observable {
             }
             stationList.addAll(arr);
             repairSavedImports();
-            if (hasInvalidUuids() && Utils.hasAnyConnection(context)) {
-                refreshStationsFromServer();
-            }
         } else {
             AppLog.w("SAVE", "Load() no stations to load");
         }

@@ -68,6 +68,11 @@ object StationPopupMenu {
                         StationActions.setAsAlarm(activity, station)
                     }
                 }
+                item {
+                    labelRes = R.string.station_relink
+                    icon = R.drawable.ic_share_24dp
+                    callback = { StationActions.editStreamLink(activity, station) }
+                }
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
                     item {
                         labelRes = R.string.context_menu_create_shortcut

@@ -298,11 +298,7 @@ public class ItemAdapterStation
             setupRegularStyle(holder);
         }
 
-        if (station.DeletedOnServer){
-            // set to red
-            holder.itemView.setBackgroundColor(MaterialColors.getColor(holder.itemView,
-                    R.attr.stationStatusDeletedBackgroundColor));
-        }else if (!station.Working){
+        if (!station.Working){
             // set to yellow
             holder.itemView.setBackgroundColor(MaterialColors.getColor(holder.itemView,
                     R.attr.stationStatusBrokenBackgroundColor));

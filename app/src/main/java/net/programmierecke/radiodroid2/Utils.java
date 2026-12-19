@@ -584,6 +584,8 @@ public class Utils {
     }
 
     public static String getRealStationLink(OkHttpClient httpClient, Context ctx, String stationId) {
+        String replacement = net.programmierecke.radiodroid2.station.StationStreamOverride.get(ctx, stationId);
+        if (replacement != null) return replacement;
         AppLog.i("UTIL", "StationUUID:" + stationId);
         String result = Utils.downloadFeedRelative(httpClient, ctx, "json/url/" + stationId, true, null);
         if (result != null) {
@@ -682,12 +684,10 @@ public class Utils {
                 AppLog.w("UTIL", "The directory did not answer for every station of the list");
                 return null;
             }
-            if (part.isEmpty()) {
-                // An empty answer for a list that was not empty means that the
-                // server did not read the request. It does not mean that the
-                // stations were removed from the directory, so nothing is
-                // proven and the answer is given up.
-                AppLog.w("UTIL", "The directory answered an empty list for a list of stations");
+            java.util.Set<String> returned = new java.util.HashSet<>();
+            for (DataRadioStation station : part) returned.add(station.StationUuid);
+            if (!returned.containsAll(batch)) {
+                AppLog.w("UTIL", "The directory answered with an incomplete station list");
                 return null;
             }
             found.addAll(part);

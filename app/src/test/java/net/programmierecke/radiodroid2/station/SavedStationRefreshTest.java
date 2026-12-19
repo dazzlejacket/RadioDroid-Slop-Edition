@@ -56,9 +56,16 @@ class SavedStationRefreshTest {
                 Collections.emptyList(), null).get(0).DeletedOnServer);
     }
 
-    @Test void genuineDirectoryRemovalIsStillRepresented() {
-        assertTrue(SavedStationRefresh.merge(Collections.singletonList(station("public", false)),
-                Collections.emptyList(), Collections.emptyList()).get(0).DeletedOnServer);
+    @Test void omittedRowsKeepLegacyUrlsAndLoseFalseDeletionFlags() {
+        DataRadioStation missing = station("missing", false);
+        missing.DeletedOnServer = true;
+        List<DataRadioStation> result = SavedStationRefresh.merge(
+                Arrays.asList(missing, station("found", false)), Collections.emptyList(),
+                Collections.singletonList(station("found", false)));
+        assertEquals(2, result.size());
+        assertSame(missing, result.get(0));
+        assertEquals(missing.StreamUrl, result.get(0).StreamUrl);
+        assertFalse(result.get(0).DeletedOnServer);
     }
 
     @Test void duplicateNamesDoNotJoinDifferentIdentitiesAndOrderIsPreserved() {
