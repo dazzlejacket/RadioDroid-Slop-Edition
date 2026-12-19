@@ -3,5 +3,5 @@
      so the icon reads inverted against the filled accent background. -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_selected="true" android:color="@android:color/white" />
-    <item android:color="@color/colorAccent" />
+    <item android:color="?attr/colorAccentMy" />
 </selector>
