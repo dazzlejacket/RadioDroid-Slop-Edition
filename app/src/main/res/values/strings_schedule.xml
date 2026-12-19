@@ -20,7 +20,7 @@
     <string name="schedule_never">Next: not planned</string>
     <string name="schedule_daily_at">Every day at %s</string>
     <string name="schedule_weekly_at">Every %1$s at %2$s</string>
-    <string name="schedule_once_at">On %s at %s</string>
+    <string name="schedule_once_at">On %1$s at %2$s</string>
     <plurals name="schedule_length">
         <item quantity="one">%d minute</item>
         <item quantity="other">%d minutes</item>
