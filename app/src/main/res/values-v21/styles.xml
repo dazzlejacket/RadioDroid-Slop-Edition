@@ -13,6 +13,8 @@
         <item name="windowActionBar">false</item>
         <item name="dialogTheme">@style/DialogTheme</item>
         <item name="alertDialogTheme">@style/AlertTheme</item>
+        <item name="android:timePickerDialogTheme">@style/DialogTheme</item>
+        <item name="android:datePickerDialogTheme">@style/DialogTheme</item>
         <item name="bottomSheetDialogTheme">@style/BottomSheetDialogTheme</item>
         <item name="android:windowBackground">@color/windowBackground</item>
         <item name="android:windowLightStatusBar">true</item>
@@ -62,7 +64,6 @@
         <!-- workaround for lower API -->
         <item name="colorAccentMy">@color/colorAccent</item>
 
-        <item name="viewInflaterClass">androidx.appcompat.app.AppCompatViewInflater</item>
     </style>
 
     <style name="MyMaterialTheme.Base.Dark" parent="Theme.Material3Expressive.Dark">
@@ -70,6 +71,8 @@
         <item name="windowActionBar">false</item>
         <item name="dialogTheme">@style/DialogTheme.Dark</item>
         <item name="alertDialogTheme">@style/AlertTheme.Dark</item>
+        <item name="android:timePickerDialogTheme">@style/DialogTheme.Dark</item>
+        <item name="android:datePickerDialogTheme">@style/DialogTheme.Dark</item>
         <item name="bottomSheetDialogTheme">@style/BottomSheetDialogTheme.Dark</item>
         <item name="android:windowBackground">@color/windowBackgroundDark</item>
         <item name="android:windowLightStatusBar">false</item>
@@ -126,6 +129,5 @@
         <!-- workaround for lower API -->
         <item name="colorAccentMy">@color/colorPrimaryOnDark</item>
 
-        <item name="viewInflaterClass">androidx.appcompat.app.AppCompatViewInflater</item>
     </style>
 </resources>

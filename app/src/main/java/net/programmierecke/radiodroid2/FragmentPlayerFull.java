@@ -37,7 +37,6 @@ import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProviders;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import androidx.paging.PagedList;
-import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager.widget.PagerAdapter;
@@ -126,6 +125,7 @@ public class FragmentPlayerFull extends Fragment {
 
     private TextView textViewGeneralInfo;
     private TextView textViewGeneralInfoArtist;
+    private TextView textViewMetadataSourceHero;
     private TextView textViewStreamStatus;
     private TextView textViewTimePlayed;
     private TextView textViewNetworkUsageInfo;
@@ -254,6 +254,7 @@ public class FragmentPlayerFull extends Fragment {
 
         textViewGeneralInfo = view.findViewById(R.id.textViewGeneralInfo);
         textViewGeneralInfoArtist = view.findViewById(R.id.textViewGeneralInfoArtist);
+        textViewMetadataSourceHero = view.findViewById(R.id.textViewMetadataSourceHero);
         textViewStreamStatus = view.findViewById(R.id.textViewStreamStatus);
         textViewTimePlayed = view.findViewById(R.id.textViewTimePlayed);
         textViewNetworkUsageInfo = view.findViewById(R.id.textViewNetworkUsageInfo);
@@ -285,9 +286,6 @@ public class FragmentPlayerFull extends Fragment {
         llmHistory.setOrientation(RecyclerView.VERTICAL);
         historyAndRecordsPagerAdapter.recyclerViewSongHistory.setLayoutManager(llmHistory);
 
-        DividerItemDecoration dividerItemDecoration = new DividerItemDecoration(historyAndRecordsPagerAdapter.recyclerViewSongHistory.getContext(), llmHistory.getOrientation());
-        historyAndRecordsPagerAdapter.recyclerViewSongHistory.addItemDecoration(dividerItemDecoration);
-
         trackHistoryViewModel = ViewModelProviders.of(this).get(TrackHistoryViewModel.class);
         trackHistoryViewModel.getAllHistoryPaged().observe(getViewLifecycleOwner(), new Observer<PagedList<TrackHistoryEntry>>() {
             @Override
@@ -311,8 +309,6 @@ public class FragmentPlayerFull extends Fragment {
         LinearLayoutManager llmRecordings = new LinearLayoutManager(getContext());
         llmRecordings.setOrientation(RecyclerView.VERTICAL);
         historyAndRecordsPagerAdapter.recyclerViewRecordings.setLayoutManager(llmRecordings);
-
-        historyAndRecordsPagerAdapter.recyclerViewRecordings.addItemDecoration(dividerItemDecoration);
 
         return view;
     }
@@ -843,6 +839,11 @@ public class FragmentPlayerFull extends Fragment {
             artAndInfoPagerAdapter.textViewMetadataSource.setText(metadataSource);
             artAndInfoPagerAdapter.textViewMetadataSource.setVisibility(
                     metadataSource.isEmpty() ? View.GONE : View.VISIBLE);
+            if (textViewMetadataSourceHero != null) {
+                textViewMetadataSourceHero.setText(metadataSource);
+                textViewMetadataSourceHero.setVisibility(
+                        metadataSource.isEmpty() ? View.GONE : View.VISIBLE);
+            }
 
             String[] tags = station.TagsAll == null ? new String[0] : station.TagsAll.split(",");
             artAndInfoPagerAdapter.viewTags.setTags(Arrays.asList(tags));

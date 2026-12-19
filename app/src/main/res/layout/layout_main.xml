@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main_content"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="?android:attr/windowBackground"
     android:orientation="vertical">
 
     <androidx.drawerlayout.widget.DrawerLayout
@@ -25,20 +24,22 @@
                 android:id="@+id/app_bar_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="?attr/appBarBackgroundColor">
+                android:background="?attr/appBarBackgroundColor"
+                app:liftOnScroll="false">
 
                 <androidx.appcompat.widget.Toolbar
                     android:id="@+id/my_awesome_toolbar"
                     android:layout_width="match_parent"
                     android:layout_height="?attr/actionBarSize"
                     android:background="?attr/appBarBackgroundColor"
+                    app:titleTextAppearance="@style/RadioDroid.ToolbarTitle"
                     app:titleTextColor="?attr/colorOnSurface"
                     app:subtitleTextColor="?attr/colorOnSurfaceVariant">
 
                     <ProgressBar
                         android:id="@+id/progressBarLoading"
-                        android:layout_width="34dp"
-                        android:layout_height="34dp"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
                         android:layout_marginStart="22dp"
                         android:layout_marginLeft="22dp"
                         android:indeterminate="true"
@@ -54,16 +55,27 @@
                     android:background="?attr/appBarBackgroundColor"
                     android:visibility="gone"
                     app:tabIndicatorColor="?attr/colorPrimary"
+                    app:tabIndicatorFullWidth="false"
                     app:tabMode="scrollable"
                     app:tabSelectedTextColor="?attr/appBarTextColor"
-                    app:tabTextColor="?attr/appBarTextColor" />
+                    app:tabTextAppearance="@style/RadioDroid.TabText"
+                    app:tabTextColor="?attr/colorOnSurfaceVariant" />
             </com.google.android.material.appbar.AppBarLayout>
+
+            <View
+                android:id="@+id/appBarDivider"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="?attr/separatorColor"
+                app:layout_anchor="@id/app_bar_layout"
+                app:layout_anchorGravity="bottom" />
 
             <FrameLayout
                 android:id="@+id/containerView"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_marginBottom="@dimen/mini_player_height"
+                android:background="?android:attr/windowBackground"
                 android:orientation="vertical"
                 app:layout_behavior="@string/appbar_scrolling_view_behavior" />
 
@@ -77,19 +89,23 @@
             android:layout_height="match_parent"
             android:layout_gravity="start"
             android:layout_marginTop="0dp"
-            android:background="?android:attr/windowBackground"
+            android:background="?attr/colorSurfaceContainerLow"
+            app:headerLayout="@layout/nav_header"
             app:itemIconTint="@color/menu_text_color"
             app:itemTextColor="@color/menu_text_color"
             app:menu="@menu/menu_drawer" />
 
     </androidx.drawerlayout.widget.DrawerLayout>
 
-
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottom_navigation"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="?attr/colorSurfaceContainer"
+        app:elevation="0dp"
         app:itemHorizontalTranslationEnabled="false"
+        app:itemIconTint="@color/menu_text_color"
+        app:itemTextColor="@color/menu_text_color"
         app:labelVisibilityMode="labeled"
         app:menu="@menu/menu_bottom_navigation" />
 

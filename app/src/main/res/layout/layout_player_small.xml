@@ -4,10 +4,10 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:minHeight="@dimen/mini_player_height"
     android:background="?attr/colorPlayerBackground"
     android:clickable="true"
-    android:focusable="true">
+    android:focusable="true"
+    android:minHeight="@dimen/mini_player_height">
 
     <View
         android:layout_width="match_parent"
@@ -16,37 +16,27 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!--
-      The picture of the station. It is bigger than the 36 dp that were used
-      before, so that the logo of the station can be read on a phone, and it
-      grows with the row, so that the row is never cut off.
-    -->
     <ImageView
         android:id="@+id/playerRadioImage"
         android:layout_width="@dimen/mini_player_artwork_size"
         android:layout_height="@dimen/mini_player_artwork_size"
-        android:layout_marginStart="8dp"
-        android:layout_marginLeft="8dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginLeft="10dp"
         android:background="@drawable/player_icon_background"
         android:contentDescription="@null"
-        android:padding="3dp"
+        android:padding="4dp"
         android:scaleType="fitCenter"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         tools:src="@drawable/flag_nl" />
 
-    <!--
-      The circle hides the corners of the logo when the icons of the app are
-      round. It has the colour of the tile, because the tile is what stands
-      behind the logo.
-    -->
     <ImageView
         android:id="@+id/transparentCircle"
         android:layout_width="@dimen/mini_player_artwork_size"
         android:layout_height="@dimen/mini_player_artwork_size"
-        android:layout_marginStart="8dp"
-        android:layout_marginLeft="8dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginLeft="10dp"
         android:contentDescription="@null"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -54,11 +44,6 @@
         app:srcCompat="@drawable/ic_transparent_circle"
         app:tint="?attr/playerIconBackground" />
 
-    <!--
-      The name of the station says which station it is, the line below it
-      says what the station plays. The name is the stronger one, because the
-      station is what the row is about.
-    -->
     <TextView
         android:id="@+id/textViewStationName"
         android:layout_width="0dp"
@@ -67,14 +52,14 @@
         android:layout_marginLeft="12dp"
         android:ellipsize="end"
         android:singleLine="true"
-        android:textColor="?android:attr/textColorPrimary"
-        android:textSize="13sp"
-        android:textStyle="bold"
+        android:textAppearance="@style/RadioDroid.CardTitle"
+        android:textColor="?attr/colorOnSurface"
+        android:textSize="14sp"
         app:layout_constraintBottom_toTopOf="@id/textViewLiveInfo"
         app:layout_constraintEnd_toStartOf="@id/barrierEndButtons"
         app:layout_constraintStart_toEndOf="@id/playerRadioImage"
         app:layout_constraintTop_toTopOf="parent"
-        tools:text="Station name (Long long long long long long long long long long long long text)" />
+        tools:text="CHIRP Radio" />
 
     <TextView
         android:id="@+id/textViewLiveInfo"
@@ -85,18 +70,14 @@
         android:ellipsize="end"
         android:gravity="top"
         android:singleLine="true"
-        android:textColor="?attr/secondaryTextColor"
+        android:textAppearance="@style/RadioDroid.BodySecondary"
         android:textSize="12sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@id/barrierEndButtons"
         app:layout_constraintStart_toEndOf="@id/playerRadioImage"
         app:layout_constraintTop_toBottomOf="@id/textViewStationName"
-        tools:text="Song (Long long long long long long long long long long long long text)" />
+        tools:text="Alberto Balsalm - Aphex Twin" />
 
-    <!--
-      The same name of the station, but big. It is used when the sheet is
-      open and the row is the head of the full player.
-    -->
     <TextView
         android:id="@+id/textViewLiveInfoBig"
         android:layout_width="0dp"
@@ -105,14 +86,14 @@
         android:layout_marginLeft="12dp"
         android:ellipsize="end"
         android:singleLine="true"
-        android:textColor="?android:attr/textColorPrimary"
+        android:textAppearance="@style/RadioDroid.CardTitle"
+        android:textColor="?attr/colorOnSurface"
         android:textSize="16sp"
-        android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@id/barrierEndButtons"
         app:layout_constraintStart_toEndOf="@id/playerRadioImage"
         app:layout_constraintTop_toTopOf="parent"
-        tools:text="Station name (Long long long long long long long long long long long long text)" />
+        tools:text="CHIRP Radio" />
 
     <androidx.constraintlayout.widget.Barrier
         android:id="@+id/barrierEndButtons"
@@ -121,8 +102,6 @@
         app:barrierDirection="start"
         app:constraint_referenced_ids="buttonRewind,buttonPlay,buttonMore" />
 
-    <!-- Rewind / back-to-live toggle in the collapsed player. Opt-in via settings; sits to
-         the left of play. Same selected/inverted behaviour as the full player. -->
     <ImageButton
         android:id="@+id/buttonRewind"
         android:layout_width="48dp"
@@ -138,35 +117,34 @@
         app:srcCompat="@drawable/ic_replay_15_circle"
         app:tint="@color/rewind_toggle_tint" />
 
-    <!--
-      The buttons are 48 dp wide, so that they can be hit with a finger. The
-      row grows with them, the height of the row is not fixed.
-    -->
     <ImageButton
         android:id="@+id/buttonPlay"
         android:layout_width="48dp"
         android:layout_height="48dp"
-        android:layout_marginEnd="4dp"
-        android:layout_marginRight="4dp"
-        android:background="?attr/selectableItemBackgroundBorderless"
+        android:layout_marginEnd="8dp"
+        android:background="@drawable/now_playing_transport"
         android:contentDescription="@string/detail_play"
+        android:padding="13dp"
+        android:scaleType="fitCenter"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/ic_play_circle" />
+        app:srcCompat="@drawable/ic_play_arrow_24dp"
+        app:tint="?attr/colorOnPrimaryContainer" />
 
     <ImageButton
         android:id="@+id/buttonMore"
         android:layout_width="48dp"
         android:layout_height="48dp"
-        android:layout_marginEnd="4dp"
-        android:layout_marginRight="4dp"
+        android:layout_marginEnd="8dp"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="@string/image_button_more"
+        android:padding="12dp"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/ic_more" />
+        app:srcCompat="@drawable/ic_more"
+        app:tint="?attr/colorOnSurface" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

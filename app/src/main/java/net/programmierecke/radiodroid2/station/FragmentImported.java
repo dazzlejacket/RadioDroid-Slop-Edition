@@ -18,7 +18,6 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
 import androidx.fragment.app.Fragment;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
-import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -198,8 +197,6 @@ public class FragmentImported extends Fragment {
 
         recyclerViewStations.setLayoutManager(llm);
         recyclerViewStations.setAdapter(adapter);
-        recyclerViewStations.addItemDecoration(
-                new DividerItemDecoration(recyclerViewStations.getContext(), llm.getOrientation()));
     }
 
     /**

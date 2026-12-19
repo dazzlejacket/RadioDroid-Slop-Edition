@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="windowBackground">#ffffff</color>
-    <color name="windowBackgroundDark">#2c2c2e</color>
+    <color name="windowBackground">#F8F7FC</color>
+    <color name="windowBackgroundDark">#121318</color>
     <color name="colorPrimary">#125688</color>
     <color name="colorPrimaryDark">#232325</color>
     <!--
@@ -25,20 +25,20 @@
     <color name="colorTabUnderlineDark">@color/colorPrimaryOnDark</color>
     <color name="colorStationSwipeBackground">#ff4081</color>
 
-    <color name="colorPlayerBackground">#ffffff</color>
-    <color name="colorPlayerBackgroundDark">@color/colorPrimaryDark</color>
-    <color name="colorPlayerShadow">#e5e5e5</color>
-    <color name="colorPlayerShadowDark">#000000</color>
+    <color name="colorPlayerBackground">#FFFFFF</color>
+    <color name="colorPlayerBackgroundDark">#1A1C22</color>
+    <color name="colorPlayerShadow">#E5E3EE</color>
+    <color name="colorPlayerShadowDark">#2A2D36</color>
 
     <!--
       The tile that the logo of the station stands on in the mini player. The
       light theme needs a light grey, because the mini player itself is white,
       and the dark theme a dark grey, because the mini player is dark.
     -->
-    <color name="playerIconBackground">#e6e6e6</color>
-    <color name="playerIconBackgroundDark">#3a3a3c</color>
+    <color name="playerIconBackground">#E9E6F2</color>
+    <color name="playerIconBackgroundDark">#2D3039</color>
 
-    <color name="textColorSecondary">#777</color>
+    <color name="textColorSecondary">#5F606B</color>
 
     <!--
       The colour of the second line of a row: the tags of a station, the
@@ -47,12 +47,12 @@
       than the light one: the grey of the light theme has a contrast of
       3.3:1 on the dark background of the app and is not readable.
     -->
-    <color name="secondaryTextColor">#757575</color>
-    <color name="secondaryTextColorDark">#c0c0c1</color>
+    <color name="secondaryTextColor">#5F606B</color>
+    <color name="secondaryTextColorDark">#C4C6D0</color>
 
     <!-- The lines that separate the parts of the details of a station. -->
-    <color name="separatorColor">#dcdcdc</color>
-    <color name="separatorColorDark">#7a7a7d</color>
+    <color name="separatorColor">#E4E3EC</color>
+    <color name="separatorColorDark">#7A7C86</color>
 
     <!--
       The background of a row of the station list that marks a station that
@@ -70,8 +70,8 @@
     <color name="stationStatusBrokenBackgroundColor">#ffff00</color>
     <color name="stationStatusBrokenBackgroundColorDark">#4d4d00</color>
 
-    <color name="tagBackgroundColor">#E0E0E0</color>
-    <color name="tagBackgroundColorDark">#212121</color>
+    <color name="tagBackgroundColor">#ECEAF4</color>
+    <color name="tagBackgroundColorDark">#2B2D36</color>
 
     <color name="menuTextColorSelected">@color/colorPrimary</color>
     <color name="menuTextColorSelectedDark">@android:color/white</color>

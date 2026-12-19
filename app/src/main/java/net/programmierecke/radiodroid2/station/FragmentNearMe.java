@@ -32,7 +32,6 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
-import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -200,8 +199,6 @@ public class FragmentNearMe extends Fragment {
 
         recyclerViewStations.setLayoutManager(llm);
         recyclerViewStations.setAdapter(adapter);
-        recyclerViewStations.addItemDecoration(
-                new DividerItemDecoration(recyclerViewStations.getContext(), llm.getOrientation()));
     }
 
     /**

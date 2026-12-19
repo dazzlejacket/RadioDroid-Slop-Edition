@@ -53,18 +53,32 @@ class ThemeAttributeResourcesTest {
             "colorAccent",
             "selectableItemBackgroundBorderless",
             // The material components
+            "colorOnPrimary",
             "colorOnPrimaryContainer",
+            "colorOnSecondaryContainer",
             "colorOnSurface",
             "colorOnSurfaceVariant",
+            "colorOutline",
+            "colorOutlineVariant",
             "colorPrimary",
             "colorPrimaryContainer",
+            "colorSecondaryContainer",
+            "colorSurface",
             "colorSurfaceContainer",
+            "colorSurfaceContainerHigh",
+            "colorSurfaceContainerHighest",
+            "colorSurfaceContainerLow",
+            "colorTertiaryContainer",
+            "colorOnTertiaryContainer",
             "materialButtonOutlinedStyle",
             "textAppearanceBody1",
             "textAppearanceBody2",
+            "textAppearanceBodyLarge",
+            "textAppearanceBodyMedium",
             "textAppearanceCaption",
             "textAppearanceHeadline6",
-            "textAppearanceSubtitle2"
+            "textAppearanceSubtitle2",
+            "textAppearanceTitleMedium"
     ));
 
     /** The attribute of the theme that a layout asks for. */

@@ -11,6 +11,8 @@
         <item name="windowActionBar">false</item>
         <item name="dialogTheme">@style/DialogTheme</item>
         <item name="alertDialogTheme">@style/AlertTheme</item>
+        <item name="android:timePickerDialogTheme">@style/DialogTheme</item>
+        <item name="android:datePickerDialogTheme">@style/DialogTheme</item>
         <item name="bottomSheetDialogTheme">@style/BottomSheetDialogTheme</item>
         <item name="android:windowBackground">@color/windowBackground</item>
         <item name="android:windowLightStatusBar">true</item>
@@ -59,7 +61,6 @@
         <!-- workaround for lower API -->
         <item name="colorAccentMy">@color/colorAccent</item>
 
-        <item name="viewInflaterClass">androidx.appcompat.app.AppCompatViewInflater</item>
     </style>
 
     <style name="MyMaterialTheme.Base.Dark" parent="Theme.Material3Expressive.Dark">
@@ -67,6 +68,8 @@
         <item name="windowActionBar">false</item>
         <item name="dialogTheme">@style/DialogTheme.Dark</item>
         <item name="alertDialogTheme">@style/AlertTheme.Dark</item>
+        <item name="android:timePickerDialogTheme">@style/DialogTheme.Dark</item>
+        <item name="android:datePickerDialogTheme">@style/DialogTheme.Dark</item>
         <item name="bottomSheetDialogTheme">@style/BottomSheetDialogTheme.Dark</item>
         <item name="android:windowBackground">@color/windowBackgroundDark</item>
         <item name="android:windowLightStatusBar">false</item>
@@ -122,7 +125,6 @@
         <!-- workaround for lower API -->
         <item name="colorAccentMy">@color/colorPrimaryOnDark</item>
 
-        <item name="viewInflaterClass">androidx.appcompat.app.AppCompatViewInflater</item>
     </style>
 
     <style name="IconButton" parent="Widget.MaterialComponents.Button.TextButton">
@@ -132,22 +134,22 @@
         <item name="android:clickable">true</item>
     </style>
 
-    <style name="DialogTheme" parent="Theme.MaterialComponents.Light.Dialog">
+    <style name="DialogTheme" parent="Theme.Material3Expressive.Light.Dialog">
         <item name="android:windowBackground">@color/windowBackground</item>
         <item name="android:windowLightStatusBar">true</item>
     </style>
 
-    <style name="DialogTheme.Dark" parent="Theme.MaterialComponents.Dialog">
+    <style name="DialogTheme.Dark" parent="Theme.Material3Expressive.Dark.Dialog">
         <item name="android:windowBackground">@color/windowBackgroundDark</item>
         <item name="android:windowLightStatusBar">false</item>
     </style>
 
-    <style name="AlertTheme" parent="Theme.AppCompat.Light.Dialog.Alert">
+    <style name="AlertTheme" parent="Theme.Material3Expressive.Light.Dialog.Alert">
         <item name="android:windowBackground">@color/windowBackground</item>
         <item name="android:windowLightStatusBar">true</item>
     </style>
 
-    <style name="AlertTheme.Dark" parent="Theme.AppCompat.Dialog.Alert">
+    <style name="AlertTheme.Dark" parent="Theme.Material3Expressive.Dark.Dialog.Alert">
         <item name="android:windowBackground">@color/windowBackgroundDark</item>
         <item name="android:windowLightStatusBar">false</item>
     </style>
@@ -163,10 +165,12 @@
 
     <style name="BottomSheetDialogTheme" parent="Theme.MaterialComponents.Light.BottomSheetDialog">
         <item name="bottomSheetStyle">@style/BottomSheetTheme</item>
+        <item name="android:textColorPrimary">?attr/colorOnSurface</item>
     </style>
 
     <style name="BottomSheetDialogTheme.Dark" parent="Theme.MaterialComponents.BottomSheetDialog">
         <item name="bottomSheetStyle">@style/BottomSheetTheme.Dark</item>
+        <item name="android:textColorPrimary">?attr/colorOnSurface</item>
     </style>
 
     <style name="BottomSheetTheme" parent="Widget.Design.BottomSheet.Modal">

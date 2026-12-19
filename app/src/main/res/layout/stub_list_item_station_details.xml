@@ -1,81 +1,81 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-        xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
-    <!--android:visibility="gone">-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingBottom="8dp">
 
     <net.programmierecke.radiodroid2.views.TagsView
-            android:id="@+id/viewTags"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:lineSpacingMultiplier="1"
-            android:textSize="16sp"
-            app:cornerRadius="8dp"
-            app:tagBackgroundColor="?attr/tagBackgroundColor"
-            app:tagHeight="25sp"
-            app:textHorizontalPadding="8dp"
-            app:textVerticalMargin="4dp" />
-
+        android:id="@+id/viewTags"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:lineSpacingMultiplier="1"
+        android:textSize="14sp"
+        app:cornerRadius="14dp"
+        app:tagBackgroundColor="?attr/colorSurfaceContainerHigh"
+        app:tagHeight="28sp"
+        app:textHorizontalPadding="10dp"
+        app:textVerticalMargin="4dp" />
 
     <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
         <com.mikepenz.iconics.view.IconicsImageButton
-                android:id="@+id/buttonVisitWebsite"
-                style="@style/IconButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:contentDescription="@string/detail_visit_website"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:tint="?attr/iconsInItemBackgroundColor"
-                app:iiv_icon="gmd-home"
-                app:iiv_padding="2dp"
-                app:iiv_size="24dp"/>
+            android:id="@+id/buttonVisitWebsite"
+            style="@style/IconButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/detail_visit_website"
+            android:tint="?attr/colorOnSurfaceVariant"
+            app:iiv_icon="gmd-home"
+            app:iiv_padding="2dp"
+            app:iiv_size="24dp" />
 
         <ImageButton
             android:id="@+id/buttonShare"
             style="@style/IconButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/detail_share"
             app:srcCompat="@drawable/ic_share_24dp"
-            app:tint="?attr/iconsInItemBackgroundColor" />
+            app:tint="?attr/colorOnSurfaceVariant" />
 
         <ImageButton
-                android:id="@+id/buttonBookmark"
-                style="@style/IconButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/detail_star"
-                app:tint="?attr/iconsInItemBackgroundColor"
-                app:srcCompat="@drawable/ic_star_border_black_24dp" />
+            android:id="@+id/buttonBookmark"
+            style="@style/IconButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/detail_star"
+            app:srcCompat="@drawable/ic_star_border_black_24dp"
+            app:tint="?attr/colorOnSurfaceVariant" />
 
         <ImageButton
-                android:id="@+id/buttonAddAlarm"
-                style="@style/IconButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/description_btn_setup_alarm"
-                app:tint="?attr/iconsInItemBackgroundColor"
-                app:srcCompat="@drawable/ic_add_alarm_black_24dp" />
+            android:id="@+id/buttonAddAlarm"
+            style="@style/IconButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/description_btn_setup_alarm"
+            app:srcCompat="@drawable/ic_add_alarm_black_24dp"
+            app:tint="?attr/colorOnSurfaceVariant" />
 
         <ImageButton
-                android:id="@+id/buttonCreateShortcut"
-                style="@style/IconButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/detail_create_shortcut"
-                app:tint="?attr/iconsInItemBackgroundColor"
-                app:srcCompat="@drawable/ic_back_arrow_24dp" />
+            android:id="@+id/buttonCreateShortcut"
+            style="@style/IconButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/detail_create_shortcut"
+            app:srcCompat="@drawable/ic_back_arrow_24dp"
+            app:tint="?attr/colorOnSurfaceVariant" />
 
         <View
             android:layout_width="0dp"
@@ -85,12 +85,12 @@
         <ImageButton
             android:id="@+id/buttonPlayInRadioDroid"
             style="@style/IconButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/detail_play_in_radiodroid"
-            app:tint="?attr/iconsInItemBackgroundColor"
-            app:srcCompat="@drawable/ic_play_in_radiodroid" />
+            app:srcCompat="@drawable/ic_play_in_radiodroid"
+            app:tint="?attr/colorPrimary" />
     </LinearLayout>
 
     <LinearLayout
@@ -100,20 +100,19 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/buttonStationMetadata"
-            style="@style/Widget.Material3.Button.TextButton"
+            style="@style/RadioDroid.Button.Tonal"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
             android:layout_weight="1"
-            android:minHeight="48dp"
             android:text="@string/station_metadata_config" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/buttonRepairStreamLink"
-            style="@style/Widget.Material3.Button.TextButton"
+            style="@style/RadioDroid.Button.Outlined"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:minHeight="48dp"
             android:text="@string/station_relink" />
     </LinearLayout>
 

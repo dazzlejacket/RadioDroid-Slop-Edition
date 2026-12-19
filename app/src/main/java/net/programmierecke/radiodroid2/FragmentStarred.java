@@ -14,7 +14,6 @@ import com.google.android.material.snackbar.Snackbar;
 
 import androidx.fragment.app.Fragment;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
-import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -133,9 +132,6 @@ public class FragmentStarred extends Fragment implements IAdapterRefreshable, Ob
 
             rvStations.setAdapter(adapter);
             rvStations.setLayoutManager(llm);
-            DividerItemDecoration dividerItemDecoration = new DividerItemDecoration(rvStations.getContext(),
-                    llm.getOrientation());
-            rvStations.addItemDecoration(dividerItemDecoration);
             adapter.enableItemMoveAndRemoval(rvStations);
         }
 

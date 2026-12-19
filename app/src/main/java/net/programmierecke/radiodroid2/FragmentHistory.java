@@ -12,7 +12,6 @@ import android.widget.Toast;
 
 import androidx.fragment.app.Fragment;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
-import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
@@ -149,9 +148,6 @@ public class FragmentHistory extends Fragment implements IAdapterRefreshable, ja
         listState = new ListStateHelper(view);
         rvStations.setAdapter(adapter);
         rvStations.setLayoutManager(llm);
-        DividerItemDecoration dividerItemDecoration = new DividerItemDecoration(rvStations.getContext(),
-                llm.getOrientation());
-        rvStations.addItemDecoration(dividerItemDecoration);
 
         adapter.enableItemRemoval(rvStations);
 

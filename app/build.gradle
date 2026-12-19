@@ -88,6 +88,7 @@ android {
         // It must neither be present in /res/values/strings.xml
         // nor in /res/values/string_no_translate.xml
         resValue 'string', 'app_name_untranslated', 'RadioDroid'
+        manifestPlaceholders = [appLabel: 'RadioDroid']
 
         // Build metadata shown on the About screen (FragmentAbout). These do not
         // vary per variant, so they are injected here rather than via the (removed
@@ -141,6 +142,12 @@ android {
             // test validates the migrated database against.
             assets.srcDirs += ['schemas']
         }
+        qa {
+            // The QA package uses the non-Play cast stub; it is a separate
+            // applicationId and never updates or shares data with the user's
+            // installation.
+            java.srcDirs += ['src/free/java']
+        }
     }
 
     buildTypes {
@@ -166,6 +173,15 @@ android {
             // The free flavour is the one that is distributed outside of the
             // Play Store, so it may offer the in-app updater.
             buildConfigField "boolean", "ALLOWS_SELF_UPDATE", "true"
+        }
+        qa {
+            dimension "one"
+            // A separate package and isolated data for device verification.
+            // It never shares an install, database, preference file or
+            // recording directory with the user's RadioDroid.
+            applicationIdSuffix ".qa"
+            manifestPlaceholders = [appLabel: 'RadioDroid QA']
+            buildConfigField "boolean", "ALLOWS_SELF_UPDATE", "false"
         }
     }
     lint {

@@ -30,7 +30,6 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
-import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -289,8 +288,6 @@ public class FragmentFolders extends Fragment {
 
         recyclerViewFolders.setLayoutManager(llm);
         recyclerViewFolders.setAdapter(folderAdapter);
-        recyclerViewFolders.addItemDecoration(
-                new DividerItemDecoration(recyclerViewFolders.getContext(), llm.getOrientation()));
     }
 
     /**
@@ -325,8 +322,6 @@ public class FragmentFolders extends Fragment {
 
         recyclerViewStations.setLayoutManager(llm);
         recyclerViewStations.setAdapter(stationAdapter);
-        recyclerViewStations.addItemDecoration(
-                new DividerItemDecoration(recyclerViewStations.getContext(), llm.getOrientation()));
 
         gestureDetector = new GestureDetector(requireContext(),
                 new GestureDetector.SimpleOnGestureListener() {

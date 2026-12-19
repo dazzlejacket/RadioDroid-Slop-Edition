@@ -20,7 +20,6 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.widget.SwitchCompat;
 import androidx.fragment.app.Fragment;
-import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -188,8 +187,6 @@ public class FragmentSearch extends Fragment {
 
         recyclerViewStations.setLayoutManager(llm);
         recyclerViewStations.setAdapter(adapter);
-        recyclerViewStations.addItemDecoration(
-                new DividerItemDecoration(recyclerViewStations.getContext(), llm.getOrientation()));
     }
 
     /**

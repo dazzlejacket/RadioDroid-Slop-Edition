@@ -62,6 +62,7 @@ import com.bytehamster.lib.preferencesearch.SearchPreferenceResult;
 import com.bytehamster.lib.preferencesearch.SearchPreferenceResultListener;
 import com.google.android.material.appbar.AppBarLayout;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.navigationrail.NavigationRailView;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.navigation.NavigationView;
 import com.google.android.material.tabs.TabLayout;
@@ -137,6 +138,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
     DrawerLayout mDrawerLayout;
     NavigationView mNavigationView;
     BottomNavigationView mBottomNavigationView;
+    NavigationRailView mNavigationRailView;
     /**
      * The toggle of the drawer - it keeps the state of the button of the
      * toolbar in sync with the state of the drawer.
@@ -324,8 +326,17 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         mDrawerLayout = findViewById(R.id.drawerLayout);
         mNavigationView = findViewById(R.id.my_navigation_view);
         mBottomNavigationView = findViewById(R.id.bottom_navigation);
+        mNavigationRailView = findViewById(R.id.navigation_rail);
 
-        if (useBottomNavigation()) {
+        if (mNavigationRailView != null
+                && getResources().getConfiguration().smallestScreenWidthDp >= 600
+                && !isRunningOnTV()) {
+            mNavigationRailView.setVisibility(View.VISIBLE);
+            mNavigationRailView.setOnItemSelectedListener(this);
+            mBottomNavigationView.setVisibility(View.GONE);
+            mNavigationView.setNavigationItemSelectedListener(this);
+        } else if (useBottomNavigation()) {
+            if (mNavigationRailView != null) mNavigationRailView.setVisibility(View.GONE);
             mBottomNavigationView.setOnNavigationItemSelectedListener(this);
             // The drawer holds the destinations that the bottom navigation has
             // no room for - the import of the stations, the folders, the
@@ -333,6 +344,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
             // they are not lost on a phone.
             mNavigationView.setNavigationItemSelectedListener(this);
         } else {
+            if (mNavigationRailView != null) mNavigationRailView.setVisibility(View.GONE);
             mNavigationView.setNavigationItemSelectedListener(this);
             mBottomNavigationView.setVisibility(View.GONE);
         }
@@ -612,7 +624,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         // I'm not sure why.
         mFragmentManager.popBackStackImmediate(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
         FragmentTransaction fragmentTransaction = mFragmentManager.beginTransaction();
-        if (useBottomNavigation())
+        if (usesTopLevelNavigation())
             fragmentTransaction.replace(R.id.containerView, f).commit();
         else
             fragmentTransaction.replace(R.id.containerView, f).addToBackStack(backStackTag).commit();
@@ -710,8 +722,8 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
                     }
                 }
 
-                // Don't support backstack with BottomNavigationView
-                if (useBottomNavigation()) {
+                // Don't support backstack with top-level navigation
+                if (usesTopLevelNavigation()) {
                     // I'm giving 3 seconds on making a choice
                     if (lastExitTry != null && new Date().getTime() < lastExitTry.getTime() + 3 * 1000) {
                         PlayerServiceUtil.shutdownService();
@@ -728,8 +740,10 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
 
                     selectedMenuItem = Integer.parseInt(backStackEntry.getName());
 
-                    if (!useBottomNavigation()) {
+                    if (!usesTopLevelNavigation()) {
                         mNavigationView.setCheckedItem(selectedMenuItem);
+                    } else {
+                        checkMenuItems();
                     }
                     invalidateOptionsMenu();
 
@@ -758,6 +772,15 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
             return false;
         }
         return Utils.bottomNavigationEnabled(this);
+    }
+
+    private boolean useNavigationRail() {
+        return mNavigationRailView != null && mNavigationRailView.getVisibility() == View.VISIBLE;
+    }
+
+    /** True when the main destinations are reachable as top-level tabs (bottom bar or rail). */
+    private boolean usesTopLevelNavigation() {
+        return useBottomNavigation() || useNavigationRail();
     }
 
 
@@ -811,18 +834,11 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
 
         int appBarColor = com.google.android.material.color.MaterialColors.getColor(
                 window.getDecorView(), R.attr.appBarBackgroundColor);
-        controller.setAppearanceLightStatusBars(com.google.android.material.color.MaterialColors.isColorLight(appBarColor));
-
-        if (useBottomNavigation()) {
-            // The bottom navigation bar has a dark background in both themes.
-            controller.setAppearanceLightNavigationBars(false);
-        } else {
-            // Without the bottom navigation the content is drawn behind the
-            // navigation bar. From Android 10 on it is transparent and shows the
-            // window background, so it needs dark icons. Before that the
-            // navigation bar is an opaque black bar.
-            controller.setAppearanceLightNavigationBars(Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q);
-        }
+        boolean lightSurface = com.google.android.material.color.MaterialColors.isColorLight(appBarColor);
+        controller.setAppearanceLightStatusBars(lightSurface);
+        // The navigation bar and the navigation rail use the theme surface,
+        // so their icon appearance follows the same light/dark decision.
+        controller.setAppearanceLightNavigationBars(lightSurface);
 
         View root = findViewById(R.id.main_content);
         AppBarLayout appBar = findViewById(R.id.app_bar_layout);
@@ -831,6 +847,18 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         View content = findViewById(R.id.coordinatorLayout);
 
         EdgeToEdgeHelper.install(root, appBar, drawer, bottomNavigation, content);
+
+        if (mNavigationRailView != null && useNavigationRail()) {
+            androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(mNavigationRailView,
+                    (view, insets) -> {
+                        androidx.core.graphics.Insets bars = insets.getInsets(
+                                androidx.core.view.WindowInsetsCompat.Type.systemBars()
+                                        | androidx.core.view.WindowInsetsCompat.Type.displayCutout());
+                        view.setPadding(bars.left, 0, 0, bars.bottom);
+                        return insets;
+                    });
+            androidx.core.view.ViewCompat.requestApplyInsets(mNavigationRailView);
+        }
     }
 
     @Override
@@ -1376,7 +1404,9 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
 
     private void selectMenuItem(int itemId) {
         MenuItem item;
-        if (useBottomNavigation())
+        if (useNavigationRail())
+            item = mNavigationRailView.getMenu().findItem(itemId);
+        else if (useBottomNavigation())
             item = mBottomNavigationView.getMenu().findItem(itemId);
         else
             item = mNavigationView.getMenu().findItem(itemId);
@@ -1390,8 +1420,10 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
     }
 
     private void checkMenuItems() {
-        if (mBottomNavigationView.getMenu().findItem(selectedMenuItem) != null)
+        if (mBottomNavigationView != null && mBottomNavigationView.getMenu().findItem(selectedMenuItem) != null)
             mBottomNavigationView.getMenu().findItem(selectedMenuItem).setChecked(true);
+        if (mNavigationRailView != null && mNavigationRailView.getMenu().findItem(selectedMenuItem) != null)
+            mNavigationRailView.getMenu().findItem(selectedMenuItem).setChecked(true);
 
         if (mNavigationView.getMenu().findItem(selectedMenuItem) != null)
             mNavigationView.getMenu().findItem(selectedMenuItem).setChecked(true);
@@ -1406,9 +1438,9 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
             String backStackTag = String.valueOf(R.id.nav_item_stations);
             FragmentTabs f = new FragmentTabs();
             FragmentTransaction fragmentTransaction = mFragmentManager.beginTransaction();
-            if (useBottomNavigation()) {
+            if (usesTopLevelNavigation()) {
                 fragmentTransaction.replace(R.id.containerView, f).commit();
-                mBottomNavigationView.getMenu().findItem(R.id.nav_item_stations).setChecked(true);
+                checkMenuItems();
             } else {
                 fragmentTransaction.replace(R.id.containerView, f).addToBackStack(backStackTag).commit();
                 mNavigationView.getMenu().findItem(R.id.nav_item_stations).setChecked(true);

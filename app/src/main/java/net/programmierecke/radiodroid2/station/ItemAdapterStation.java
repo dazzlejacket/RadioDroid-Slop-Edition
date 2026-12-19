@@ -298,14 +298,10 @@ public class ItemAdapterStation
             setupRegularStyle(holder);
         }
 
-        if (!station.Working){
-            // set to yellow
-            holder.itemView.setBackgroundColor(MaterialColors.getColor(holder.itemView,
-                    R.attr.stationStatusBrokenBackgroundColor));
-        }else{
-            // set to transparent
-            holder.itemView.setBackgroundColor(0x00000000);
-        }
+        // Directory/broken state is supporting information, never an alarm
+        // colour over the whole row. The expanded details and the text keep
+        // the station readable in both themes.
+        holder.itemView.setBackgroundColor(0x00000000);
 
         if (!shouldLoadIcons) {
             holder.imageViewIcon.setVisibility(View.GONE);

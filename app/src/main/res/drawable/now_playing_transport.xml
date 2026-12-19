@@ -3,7 +3,7 @@
     android:color="?attr/colorControlHighlight">
     <item>
         <shape android:shape="rectangle">
-            <corners android:radius="20dp" />
+            <corners android:radius="30dp" />
             <solid android:color="?attr/colorPrimaryContainer" />
         </shape>
     </item>
