@@ -9,10 +9,9 @@
     -->
     <dimen name="compact_style_icon_height">40dp</dimen>
     <dimen name="compact_style_icon_width">40dp</dimen>
-    <dimen name="compact_style_icon_container_width">56dp</dimen>
     <dimen name="compact_style_item_minimum_height">56dp</dimen>
-    <dimen name="regular_style_icon_width">56dp</dimen>
-    <dimen name="regular_style_icon_height">56dp</dimen>
+    <dimen name="regular_style_icon_width">48dp</dimen>
+    <dimen name="regular_style_icon_height">48dp</dimen>
     <dimen name="regular_style_icon_container_width">72dp</dimen>
     <dimen name="regular_style_item_minimum_height">64dp</dimen>
     <dimen name="equalizer_padding">16dp</dimen>

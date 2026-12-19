@@ -16,7 +16,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <ImageView
+    <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/playerRadioImage"
         android:layout_width="@dimen/mini_player_artwork_size"
         android:layout_height="@dimen/mini_player_artwork_size"
@@ -24,11 +24,11 @@
         android:layout_marginLeft="10dp"
         android:background="@drawable/player_icon_background"
         android:contentDescription="@null"
-        android:padding="4dp"
         android:scaleType="fitCenter"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
+        app:shapeAppearanceOverlay="@style/RadioDroidThumbnailShape"
         tools:src="@drawable/flag_nl" />
 
     <ImageView

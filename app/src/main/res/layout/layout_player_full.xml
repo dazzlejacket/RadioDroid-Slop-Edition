@@ -26,23 +26,14 @@
             android:layout_height="wrap_content"
             android:paddingBottom="8dp">
 
-            <androidx.viewpager.widget.ViewPager
-                android:id="@+id/pagerArtAndInfo"
-                android:layout_width="match_parent"
-                android:layout_height="300dp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
             <com.google.android.material.tabs.TabLayout
                 android:id="@+id/tabLayoutArtAndInfo"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
                 android:background="?attr/colorPlayerBackground"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/pagerArtAndInfo"
+                app:layout_constraintTop_toTopOf="parent"
                 app:tabGravity="fill"
                 app:tabIndicatorColor="?attr/colorPrimary"
                 app:tabIndicatorFullWidth="false"
@@ -50,6 +41,14 @@
                 app:tabTextAppearance="@style/RadioDroid.TabText"
                 app:tabSelectedTextColor="?attr/colorOnSurface"
                 app:tabTextColor="?attr/colorOnSurfaceVariant" />
+
+            <androidx.viewpager.widget.ViewPager
+                android:id="@+id/pagerArtAndInfo"
+                android:layout_width="match_parent"
+                android:layout_height="300dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tabLayoutArtAndInfo" />
 
             <TextView
                 android:id="@+id/textViewGeneralInfo"
@@ -64,7 +63,7 @@
                 android:textColor="?attr/colorOnSurface"
                 app:layout_constraintEnd_toStartOf="@+id/buttonLyrics"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tabLayoutArtAndInfo"
+                app:layout_constraintTop_toBottomOf="@id/pagerArtAndInfo"
                 app:layout_goneMarginEnd="20dp"
                 tools:text="Morning Dew" />
 

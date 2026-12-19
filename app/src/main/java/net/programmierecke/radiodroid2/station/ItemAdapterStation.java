@@ -15,7 +15,6 @@ import android.content.SharedPreferences;
 import android.content.pm.ShortcutInfo;
 import android.content.pm.ShortcutManager;
 import android.content.res.Resources;
-import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 
@@ -351,15 +350,12 @@ public class ItemAdapterStation
         if (playingStationPosition == holder.getAdapterPosition()) {
             getContext().getTheme().resolveAttribute(R.attr.colorAccentMy, tv, true);
             holder.textViewTitle.setTextColor(tv.data);
-            holder.textViewTitle.setTypeface(null, Typeface.BOLD);
                     
             // Add background highlight for Android TV
             if (Utils.isRunningOnTV(getContext())) {
                 holder.itemView.setBackground(AppCompatResources.getDrawable(getContext(), R.drawable.selected_state));
             }
         } else {
-            getContext().getTheme().resolveAttribute(R.attr.boxBackgroundColor, tv, true);
-            holder.textViewTitle.setTypeface(holder.textViewShortDescription.getTypeface());
             getContext().getTheme().resolveAttribute(R.attr.iconsInItemBackgroundColor, tv, true);
             holder.textViewTitle.setTextColor(tv.data);
             
@@ -576,7 +572,6 @@ public class ItemAdapterStation
     private void setupCompactStyle(final StationViewHolder holder) {
         setRowDensity(holder,
                 R.dimen.compact_style_item_minimum_height,
-                R.dimen.compact_style_icon_container_width,
                 R.dimen.compact_style_icon_width,
                 R.dimen.compact_style_icon_height);
 
@@ -596,7 +591,6 @@ public class ItemAdapterStation
     private void setupRegularStyle(final StationViewHolder holder) {
         setRowDensity(holder,
                 R.dimen.regular_style_item_minimum_height,
-                R.dimen.regular_style_icon_container_width,
                 R.dimen.regular_style_icon_width,
                 R.dimen.regular_style_icon_height);
 
@@ -611,13 +605,11 @@ public class ItemAdapterStation
      *
      * @param holder           the row of the station
      * @param minimumHeightId  the smallest height of the row
-     * @param containerWidthId the width of the space that holds the picture
      * @param iconWidthId      the width of the picture
      * @param iconHeightId     the height of the picture
      */
     private void setRowDensity(@NonNull final StationViewHolder holder,
                                int minimumHeightId,
-                               int containerWidthId,
                                int iconWidthId,
                                int iconHeightId) {
         final Resources resources = getContext().getResources();
@@ -625,7 +617,8 @@ public class ItemAdapterStation
         holder.layoutMain.setMinimumHeight(resources.getDimensionPixelSize(minimumHeightId));
 
         ViewGroup.LayoutParams containerParams = holder.frameLayout.getLayoutParams();
-        containerParams.width = resources.getDimensionPixelSize(containerWidthId);
+        containerParams.width = resources.getDimensionPixelSize(iconWidthId);
+        containerParams.height = resources.getDimensionPixelSize(iconHeightId);
         holder.frameLayout.setLayoutParams(containerParams);
 
         ViewGroup.LayoutParams iconParams = holder.imageViewIcon.getLayoutParams();

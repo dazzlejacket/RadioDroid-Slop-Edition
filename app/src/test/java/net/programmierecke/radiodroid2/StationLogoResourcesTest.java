@@ -45,7 +45,7 @@ class StationLogoResourcesTest {
 
     /** The view of the logo has to have a height of its own. */
     private static final Pattern VIEW = Pattern.compile(
-            "<ImageView[^>]*android:id=\"@\\+id/([A-Za-z0-9_]+)\"[^>]*/?>");
+            "<(?:ImageView|[\\w.]+ShapeableImageView)[^>]*android:id=\"@\\+id/([A-Za-z0-9_]+)\"[^>]*/?>");
 
     @Test
     @DisplayName("The logo of a station is not cut into a square")
