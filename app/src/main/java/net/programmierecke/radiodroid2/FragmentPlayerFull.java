@@ -449,13 +449,6 @@ public class FragmentPlayerFull extends Fragment {
      */
     public void refreshOnVisible() {
         if (isVisible() && initialized) {
-            // Force refresh of all content
-            
-            // Clear current album art to show loading state
-            if (artAndInfoPagerAdapter != null && artAndInfoPagerAdapter.imageViewArt != null) {
-                artAndInfoPagerAdapter.imageViewArt.setImageDrawable(null);
-            }
-            
             fullUpdate();
         }
     }
@@ -617,17 +610,9 @@ public class FragmentPlayerFull extends Fragment {
     }
 
     private void startUpdating() {
-        if (!isVisible()) {
+        if (getView() == null) {
             return;
         }
-
-        // Force album art refresh when view becomes visible
-        
-        // Clear the current album art to force reload
-        if (artAndInfoPagerAdapter != null && artAndInfoPagerAdapter.imageViewArt != null) {
-            artAndInfoPagerAdapter.imageViewArt.setImageDrawable(null);
-        }
-
         fullUpdate();
 
         refreshHandler.executePeriodically(timedUpdateTask, TIMED_UPDATE_INTERVAL);
@@ -799,7 +784,7 @@ public class FragmentPlayerFull extends Fragment {
     }
 
     private void fullUpdate() {
-        if (!isAdded() || getContext() == null) {
+        if (!isAdded() || getView() == null) {
             return;
         }
         DataRadioStation station = Utils.getCurrentOrLastStation(requireContext());
@@ -974,9 +959,6 @@ public class FragmentPlayerFull extends Fragment {
     private void updateAlbumArt() {
         DataRadioStation station = Utils.getCurrentOrLastStation(requireContext());
         StreamLiveInfo info = PlayerServiceUtil.getMetadataLive();
-        TextView attribution = requireView().findViewById(R.id.textViewArtworkStation);
-        attribution.setText(station == null ? "" : station.Name);
-        attribution.setVisibility(station != null && !info.getTrack().isEmpty() ? View.VISIBLE : View.GONE);
         TextView album = requireView().findViewById(R.id.textViewArtworkAlbum);
         album.setText(info.getArtworkAlbum());
         album.setVisibility(info.getArtworkAlbum().isEmpty() ? View.GONE : View.VISIBLE);
