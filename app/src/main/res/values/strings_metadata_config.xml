@@ -4,6 +4,7 @@
     <string name="station_metadata_artist">Artist path or literal text separator</string>
     <string name="station_metadata_title">Title path or left column (1) / right column (2)</string>
     <string name="station_metadata_preview">Test / refresh</string>
+    <string name="station_metadata_invalid_url">Enter a valid HTTP or HTTPS metadata URL.</string>
     <string name="station_metadata_loading">Checking endpoint…</string>
     <string name="station_metadata_result">Artist: %1$s\nTitle: %2$s</string>
     <string-array name="station_metadata_modes">

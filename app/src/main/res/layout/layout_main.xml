@@ -112,11 +112,7 @@
         android:id="@+id/bottom_navigation"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="?attr/menuBottomBackgroundColor"
-        app:itemBackground="?attr/selectableItemBackgroundBorderless"
         app:itemHorizontalTranslationEnabled="true"
-        app:itemTextColor="@color/menu_bottom_text_color"
-        app:itemIconTint="@color/menu_bottom_item_color"
         app:labelVisibilityMode="labeled"
         app:menu="@menu/menu_bottom_navigation" />
 

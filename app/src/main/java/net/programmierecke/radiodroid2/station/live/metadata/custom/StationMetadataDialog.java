@@ -10,7 +10,6 @@ import android.widget.Spinner;
 import android.widget.TextView;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.FragmentActivity;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import net.programmierecke.radiodroid2.R;
 import net.programmierecke.radiodroid2.RadioDroidApp;
 import net.programmierecke.radiodroid2.http.MetadataHttpClient;
@@ -37,7 +36,7 @@ public final class StationMetadataDialog {
         TextView status = new TextView(activity);
         status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         fields.addView(status);
-        AlertDialog dialog = new MaterialAlertDialogBuilder(activity)
+        AlertDialog dialog = new AlertDialog.Builder(activity)
                 .setTitle(R.string.station_metadata_config)
                 .setView(scroll)
                 .setPositiveButton(R.string.station_config_save, null)
@@ -51,7 +50,7 @@ public final class StationMetadataDialog {
             StationMetadataConfig config = read(mode, format, url, artist, title);
             if (config.mode == StationMetadataConfig.Mode.CUSTOM
                     && CustomMetadataClient.url(config.url) == null) {
-                url.setError(activity.getString(R.string.station_relink_invalid));
+                url.setError(activity.getString(R.string.station_metadata_invalid_url));
                 return;
             }
             config.save(activity, stationId);
@@ -61,7 +60,7 @@ public final class StationMetadataDialog {
             if (preview[0] != null) preview[0].cancel();
             StationMetadataConfig config = read(mode, format, url, artist, title);
             if (CustomMetadataClient.url(config.url) == null) {
-                url.setError(activity.getString(R.string.station_relink_invalid));
+                url.setError(activity.getString(R.string.station_metadata_invalid_url));
                 return;
             }
             status.setText(R.string.station_metadata_loading);

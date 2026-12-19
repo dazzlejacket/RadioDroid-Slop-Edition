@@ -48,7 +48,7 @@ public class StationActions {
                 | android.text.InputType.TYPE_TEXT_VARIATION_URI);
         address.setHint(R.string.station_relink_hint);
         address.setText(StationStreamOverride.get(activity, station.StationUuid));
-        AlertDialog dialog = new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity)
+        AlertDialog dialog = new AlertDialog.Builder(activity)
                 .setTitle(R.string.station_relink)
                 .setMessage(R.string.station_relink_explanation)
                 .setView(address)
