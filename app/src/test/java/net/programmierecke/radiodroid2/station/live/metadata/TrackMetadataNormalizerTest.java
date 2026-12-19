@@ -387,4 +387,15 @@ public class TrackMetadataNormalizerTest {
         assertEquals("10.22.03 Seattle, WA", result.getSongArtist());
         assertNull(result.getConcertInfo());
     }
+
+    @Test
+    void mappedAndRecognizedTitlesKeepTheirExplicitFields() {
+        for (MetadataSource source : new MetadataSource[]{MetadataSource.CUSTOM_URL, MetadataSource.SRM}) {
+            NormalizedTrackMetadata track = TrackMetadataNormalizer.normalize(
+                    new NormalizedTrackMetadata.Builder().source(source).stationName("My station")
+                            .rawTitle("My station - A Song by Someone").rawArtist(""));
+            assertEquals("My station - A Song by Someone", track.getSongTitle());
+            assertEquals("", track.getSongArtist());
+        }
+    }
 }

@@ -192,6 +192,10 @@ public final class TrackMetadataNormalizer {
 
         @NonNull
         NormalizedTrackMetadata run() {
+            if (source == MetadataSource.CUSTOM_URL || source == MetadataSource.SRM) {
+                return build(rawTitle, rawArtist, RULE_EXPLICIT_ARTIST, "",
+                        NormalizationConfidence.HIGH, null);
+            }
             // The source sent the artist in its own field. That is the most
             // reliable text there is, so it is used as it is.
             if (!rawArtist.trim().isEmpty()) {
