@@ -158,6 +158,51 @@ public final class RecordingStorage {
         return createWithFiles(context, fileName, mimeType);
     }
 
+    /**
+     * Creates the cue sheet of a recording. MediaStore refuses text/plain in
+     * the audio collection and refuses the Music folder in the files
+     * collection, so Android 10 and later keep the sheet in the recordings
+     * folder of Documents. The timeline reader finds it by its name.
+     */
+    private static Target createSideCar(@NonNull Context context, @NonNull String fileName,
+                                        @NonNull String mimeType) throws IOException {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            return createSideCarWithMediaStore(context, fileName, mimeType);
+        }
+        return createWithFiles(context, fileName, mimeType);
+    }
+
+    @RequiresApi(api = Build.VERSION_CODES.Q)
+    private static Target createSideCarWithMediaStore(@NonNull Context context,
+                                                      @NonNull String fileName,
+                                                      @NonNull String mimeType) throws IOException {
+        final ContentResolver resolver = context.getContentResolver();
+        final Uri collection = MediaStore.Files.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY);
+        final ContentValues values = new ContentValues();
+        values.put(MediaStore.MediaColumns.DISPLAY_NAME, fileName);
+        values.put(MediaStore.MediaColumns.MIME_TYPE, mimeType);
+        values.put(MediaStore.MediaColumns.RELATIVE_PATH,
+                Environment.DIRECTORY_DOCUMENTS + "/" + RECORDINGS_FOLDER);
+        values.put(MediaStore.MediaColumns.IS_PENDING, 1);
+        final Uri uri;
+        try {
+            uri = resolver.insert(collection, values);
+        } catch (RuntimeException e) {
+            throw new IOException("The cue sheet could not be made: " + fileName, e);
+        }
+        if (uri == null) {
+            throw new IOException("The cue sheet could not be made: " + fileName);
+        }
+        final OutputStream stream = resolver.openOutputStream(uri);
+        if (stream == null) {
+            resolver.delete(uri, null, null);
+            throw new IOException("The cue sheet could not be opened: " + fileName);
+        }
+        // The sidecar is written and finalized immediately; it is not a
+        // pending recording and must not be published as one after a crash.
+        return new Target(stream, uri, null);
+    }
+
     @RequiresApi(api = Build.VERSION_CODES.Q)
     private static Target createWithMediaStore(@NonNull Context context, @NonNull String fileName,
                                                @NonNull String mimeType) throws IOException {
@@ -538,7 +583,7 @@ public final class RecordingStorage {
                                              @NonNull String mimeType, @NonNull String text) {
         Target target = null;
         try {
-            target = create(context, fileName, mimeType);
+            target = createSideCar(context, fileName, mimeType);
             final OutputStream stream = target.stream;
             if (stream == null) {
                 throw new IOException("the file could not be opened: " + fileName);

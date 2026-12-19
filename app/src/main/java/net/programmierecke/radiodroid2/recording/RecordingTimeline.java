@@ -27,10 +27,12 @@ import java.util.Locale;
 public final class RecordingTimeline {
 
     /**
-     * Two names of a song that are the same and that arrive within this
-     * number of milliseconds are the same song.
+     * The station repeats the name of the current song every few seconds.
+     * A consecutive row with the same text is therefore the same song for a
+     * long while; only after several minutes can it be a new play of the
+     * same song.
      */
-    private static final long THE_SAME_SONG = 2000L;
+    private static final long THE_SAME_SONG = 5L * 60L * 1000L;
 
     /**
      * The place of a song in the file, when the place is not known.
@@ -314,17 +316,17 @@ public final class RecordingTimeline {
     }
 
     /**
-     * A moment as the hours, the minutes and the seconds of a cue sheet.
+     * A moment as the minutes, the seconds and the frames of a cue sheet.
      *
-     * <p>The third part is the frame inside the second. A cue sheet counts
-     * seventy-five frames in a second.</p>
+     * <p>A cue sheet counts seventy-five frames in a second and writes
+     * {@code MM:SS:FF}.</p>
      */
     @NonNull
     public static String formatForACueSheet(long millis) {
-        final long seconds = millis / 1000L;
-        final long frames = (millis % 1000L) * 75L / 1000L;
+        final long totalSeconds = Math.max(0L, millis) / 1000L;
+        final long frames = (Math.max(0L, millis) % 1000L) * 75L / 1000L;
         return String.format(Locale.US, "%02d:%02d:%02d",
-                seconds / 3600L, (seconds % 3600L) / 60L, frames);
+                totalSeconds / 60L, totalSeconds % 60L, frames);
     }
 
     /**

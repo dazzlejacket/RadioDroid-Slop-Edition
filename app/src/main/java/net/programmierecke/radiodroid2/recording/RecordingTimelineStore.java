@@ -33,23 +33,21 @@ public final class RecordingTimelineStore {
 
     private static final String TAG = "RecordingTimelineStore";
 
-    /** The name of the file of the list of the songs. */
-    private static final String THE_EXTENSION = ".cue";
-
     private RecordingTimelineStore() {
         // A class of decisions, not of things.
     }
 
     /**
-     * The name of the file of the list of the songs of a recording.
+     * The name of the file of the list of the songs of a recording. Android's
+     * MediaStore stores the text sheet with the .txt suffix, so the canonical
+     * name is .cue.txt.
      *
      * @param recordingName the name of the file of the recording.
      * @return the name of the file of the list of the songs.
      */
     @NonNull
     public static String theNameOfTheFileOfTheSongs(@NonNull String recordingName) {
-        return recordingName.endsWith(THE_EXTENSION)
-                ? recordingName : recordingName + THE_EXTENSION;
+        return RecordingSideCar.fileNameFor(recordingName);
     }
 
     /**
@@ -101,15 +99,15 @@ public final class RecordingTimelineStore {
         final ContentResolver resolver = context.getContentResolver();
         final String selection = MediaStore.MediaColumns.DISPLAY_NAME + " = ?";
         final String[] arguments = {name};
-        try (Cursor cursor = resolver.query(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,
+        final Uri collection = MediaStore.Files.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY);
+        try (Cursor cursor = resolver.query(collection,
                 new String[]{MediaStore.MediaColumns._ID},
                 selection, arguments, null)) {
             if (cursor == null || !cursor.moveToFirst()) {
                 return null;
             }
             final long id = cursor.getLong(0);
-            final Uri uri = android.content.ContentUris.withAppendedId(
-                    MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, id);
+            final Uri uri = android.content.ContentUris.withAppendedId(collection, id);
             try (InputStream stream = resolver.openInputStream(uri)) {
                 return readTheStream(stream);
             }

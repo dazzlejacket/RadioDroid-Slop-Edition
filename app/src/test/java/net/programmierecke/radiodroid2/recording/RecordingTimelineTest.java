@@ -47,6 +47,10 @@ class RecordingTimelineTest {
         assertTrue(timeline.add(0L, "Pink Floyd", "Money"));
         assertFalse(timeline.add(1000L, "Pink Floyd", "Money"));
         assertFalse(timeline.add(1500L, "Pink Floyd", "Money"));
+        // A station that repeats its tags every two or three seconds must
+        // not create another row for the same song.
+        assertFalse(timeline.add(3000L, "Pink Floyd", "Money"));
+        assertFalse(timeline.add(10000L, "Pink Floyd", "Money"));
         assertEquals(1, timeline.size());
 
         // A different song is a new row.
@@ -106,7 +110,7 @@ class RecordingTimelineTest {
         assertTrue(cue.contains("TITLE \"Money\""), cue);
         assertTrue(cue.contains("PERFORMER \"Pink Floyd\""), cue);
         assertTrue(cue.contains("INDEX 01 00:00:00"), cue);
-        assertTrue(cue.contains("INDEX 01 00:03:00"), cue);
+        assertTrue(cue.contains("INDEX 01 03:00:00"), cue);
     }
 
     /**
@@ -143,8 +147,10 @@ class RecordingTimelineTest {
         assertEquals("00:00", RecordingTimeline.formatTheTime(0L));
         assertEquals("03:00", RecordingTimeline.formatTheTime(180000L));
         assertEquals("1:00:00", RecordingTimeline.formatTheTime(3600000L));
-        assertTrue(RecordingTimeline.formatForACueSheet(180000L).startsWith("00:03:00"));
-        assertTrue(RecordingTimeline.formatForACueSheet(3600000L).startsWith("01:00:00"));
+        assertEquals("03:00:00", RecordingTimeline.formatForACueSheet(180000L));
+        assertEquals("60:00:00", RecordingTimeline.formatForACueSheet(3600000L));
+        assertEquals("00:25:00", RecordingTimeline.formatForACueSheet(25000L));
+        assertEquals("00:49:22", RecordingTimeline.formatForACueSheet(49300L));
     }
 
     /**

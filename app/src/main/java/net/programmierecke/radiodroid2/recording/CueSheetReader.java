@@ -113,23 +113,24 @@ public final class CueSheetReader {
      * @return the moment in milliseconds, or -1 when the line does not say.
      */
     private static long theMomentOf(@NonNull String line) {
-        // The line looks like "INDEX 01 00:03:00". The moment is the last
-        // word of the line.
+        // The line looks like "INDEX 01 03:00:00": minutes, seconds, frames.
         final String[] words = line.trim().split("\\s+");
         if (words.length == 0) {
             return -1L;
         }
         final String[] parts = words[words.length - 1].split(":");
-        if (parts.length < 3) {
+        if (parts.length != 3) {
             return -1L;
         }
         try {
-            final long hours = Long.parseLong(parts[0].trim());
-            final long minutes = Long.parseLong(parts[1].trim());
-            final long seconds = Long.parseLong(parts[2].trim());
-            final long frames = (parts.length > 3)
-                    ? Long.parseLong(parts[3].trim()) : 0L;
-            final long millis = ((hours * 3600L) + (minutes * 60L) + seconds) * 1000L
+            final long minutes = Long.parseLong(parts[0].trim());
+            final long seconds = Long.parseLong(parts[1].trim());
+            final long frames = Long.parseLong(parts[2].trim());
+            if (minutes < 0 || seconds < 0 || seconds >= 60 || frames < 0
+                    || frames >= FRAMES_IN_A_SECOND) {
+                return -1L;
+            }
+            final long millis = ((minutes * 60L) + seconds) * 1000L
                     + ((frames * 1000L) / FRAMES_IN_A_SECOND);
             return Math.max(0L, millis);
         } catch (NumberFormatException notANumber) {

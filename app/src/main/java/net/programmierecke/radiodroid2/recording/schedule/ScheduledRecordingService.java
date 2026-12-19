@@ -22,6 +22,7 @@ import net.programmierecke.radiodroid2.RadioDroidApp;
 import net.programmierecke.radiodroid2.Utils;
 import net.programmierecke.radiodroid2.logging.AppLog;
 import net.programmierecke.radiodroid2.recording.Recordable;
+import net.programmierecke.radiodroid2.recording.RecordingSideCar;
 import net.programmierecke.radiodroid2.recording.RecordingStorage;
 import net.programmierecke.radiodroid2.recording.RecordingTimeline;
 import net.programmierecke.radiodroid2.recording.RunningRecordingInfo;
@@ -545,10 +546,9 @@ public class ScheduledRecordingService extends Service {
         if (theTimeline.isEmpty() || recordingName.isEmpty()) {
             return;
         }
-        final String name = recordingName.endsWith(".cue")
-                ? recordingName : recordingName + ".cue";
+        final String name = RecordingSideCar.fileNameFor(recordingName);
         final boolean written = RecordingStorage.writeASideCarFile(this, name,
-                "text/plain", theTimeline.toCueSheet(recordingName));
+                RecordingSideCar.MIME_TYPE, theTimeline.toCueSheet(recordingName));
         if (written) {
             AppLog.d(TAG, "The list of the songs of the recording is written into " + name);
         }

@@ -1,194 +1,226 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:background="?android:attr/windowBackground"
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:paddingStart="20dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="20dp">
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/schedule_station" />
+            android:text="@string/schedule_station"
+            android:textAppearance="@style/RadioDroid.Caption" />
 
         <Spinner
             android:id="@+id/spinnerStation"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_height="48dp"
+            android:layout_marginTop="4dp"
+            android:backgroundTint="?attr/colorOnSurfaceVariant" />
 
-        <!-- A station that sends a playlist cannot be recorded. -->
         <TextView
             android:id="@+id/textViewHlsNotice"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
+            android:background="@drawable/station_row_background"
+            android:padding="12dp"
             android:text="@string/schedule_error_hls"
-            android:textAppearance="?android:attr/textAppearanceSmall"
+            android:textAppearance="@style/RadioDroid.BodySecondary"
             android:visibility="gone" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="14dp"
             android:labelFor="@id/editTextTitle"
-            android:text="@string/schedule_title_of_recording" />
+            android:text="@string/schedule_title_of_recording"
+            android:textAppearance="@style/RadioDroid.Caption" />
 
         <EditText
             android:id="@+id/editTextTitle"
+            style="@style/RadioDroid.Input"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
             android:inputType="textCapWords" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="14dp"
             android:labelFor="@id/buttonTime"
-            android:text="@string/schedule_time" />
+            android:text="@string/schedule_time"
+            android:textAppearance="@style/RadioDroid.Caption" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/buttonTime"
-            style="?android:attr/borderlessButtonStyle"
+            style="@style/RadioDroid.Button.Tonal"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" />
 
-        <!-- The day of a recording that happens only once. -->
         <TextView
             android:id="@+id/textViewDateLabel"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
             android:labelFor="@id/buttonDate"
             android:text="@string/schedule_date"
+            android:textAppearance="@style/RadioDroid.Caption"
             android:visibility="gone" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/buttonDate"
-            style="?android:attr/borderlessButtonStyle"
+            style="@style/RadioDroid.Button.Outlined"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
             android:visibility="gone" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="14dp"
             android:labelFor="@id/editTextDuration"
-            android:text="@string/schedule_duration" />
+            android:text="@string/schedule_duration"
+            android:textAppearance="@style/RadioDroid.Caption" />
 
         <EditText
             android:id="@+id/editTextDuration"
+            style="@style/RadioDroid.Input"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
             android:inputType="number" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="14dp"
             android:labelFor="@id/editTextPaddingBefore"
-            android:text="@string/schedule_padding_before" />
+            android:text="@string/schedule_padding_before"
+            android:textAppearance="@style/RadioDroid.Caption" />
 
         <EditText
             android:id="@+id/editTextPaddingBefore"
+            style="@style/RadioDroid.Input"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
             android:inputType="number" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="14dp"
             android:labelFor="@id/editTextPaddingAfter"
-            android:text="@string/schedule_padding_after" />
+            android:text="@string/schedule_padding_after"
+            android:textAppearance="@style/RadioDroid.Caption" />
 
         <EditText
             android:id="@+id/editTextPaddingAfter"
+            style="@style/RadioDroid.Input"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
             android:inputType="number" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="@string/schedule_repeat" />
+            android:layout_marginTop="14dp"
+            android:text="@string/schedule_repeat"
+            android:textAppearance="@style/RadioDroid.Caption" />
 
         <Spinner
             android:id="@+id/spinnerRepeat"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_height="48dp"
+            android:layout_marginTop="4dp"
+            android:backgroundTint="?attr/colorOnSurfaceVariant" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="@string/schedule_days" />
+            android:layout_marginTop="14dp"
+            android:text="@string/schedule_days"
+            android:textAppearance="@style/RadioDroid.Caption" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center_vertical"
             android:orientation="horizontal">
 
             <CheckBox
                 android:id="@+id/checkDay1"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="48dp"
                 android:layout_weight="1" />
 
             <CheckBox
                 android:id="@+id/checkDay2"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="48dp"
                 android:layout_weight="1" />
 
             <CheckBox
                 android:id="@+id/checkDay3"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="48dp"
                 android:layout_weight="1" />
 
             <CheckBox
                 android:id="@+id/checkDay4"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="48dp"
                 android:layout_weight="1" />
 
             <CheckBox
                 android:id="@+id/checkDay5"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="48dp"
                 android:layout_weight="1" />
 
             <CheckBox
                 android:id="@+id/checkDay6"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="48dp"
                 android:layout_weight="1" />
 
             <CheckBox
                 android:id="@+id/checkDay7"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="48dp"
                 android:layout_weight="1" />
         </LinearLayout>
 
         <androidx.appcompat.widget.SwitchCompat
             android:id="@+id/switchEnabled"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="10dp"
             android:checked="true"
             android:text="@string/schedule_enabled" />
 
-        <!-- A recording that begins at once, without a schedule. -->
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/buttonRecordNow"
-            style="?android:attr/borderlessButtonStyle"
+            style="@style/RadioDroid.Button.Outlined"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
             android:text="@string/schedule_record_now" />
     </LinearLayout>
 </ScrollView>

@@ -32,7 +32,7 @@ class CueSheetReaderTest {
                     + "  TRACK 02 AUDIO\n"
                     + "    TITLE \"Another Brick In The Wall\"\n"
                     + "    PERFORMER \"Pink Floyd\"\n"
-                    + "    INDEX 01 00:03:00\n";
+                    + "    INDEX 01 03:00:00\n";
 
     @Test
     void theSongsOfTheCueSheetAreRead() {
@@ -70,7 +70,7 @@ class CueSheetReaderTest {
                         + "    INDEX 01 not:a:moment\n"
                         + "  TRACK 02 AUDIO\n"
                         + "    TITLE \"Another Brick In The Wall\"\n"
-                        + "    INDEX 01 00:03:00\n";
+                        + "    INDEX 01 03:00:00\n";
 
         final RecordingTimeline timeline = CueSheetReader.read(broken);
 
@@ -104,7 +104,9 @@ class CueSheetReaderTest {
     void whatIsWrittenIsReadBackTheSameWay() {
         final RecordingTimeline written = new RecordingTimeline();
         written.add(0L, "Pink Floyd", "Money");
-        written.add(180000L, "Pink Floyd", "Another Brick In The Wall");
+        written.add(25400L, "Pink Floyd", "Us and Them");
+        written.add(49400L, "Pink Floyd", "Another Brick In The Wall");
+        written.add(180000L, "Pink Floyd", "Time");
 
         final RecordingTimeline read = CueSheetReader.read(written.toCueSheet("Show.mp3"));
 
