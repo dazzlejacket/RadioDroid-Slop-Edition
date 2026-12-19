@@ -656,7 +656,8 @@ public class RadioDroidBrowser {
             playingStationUuid = currentStation.StationUuid;
         }
         StreamLiveInfo liveInfo = PlayerServiceUtil.getMetadataLive();
-        if (liveInfo != null) {
+        if (liveInfo != null && (!liveInfo.getSource().requiresVerificationToPublish()
+                || liveInfo.getFreshness() == net.programmierecke.radiodroid2.station.live.metadata.TrackFreshness.VERIFIED)) {
             playingSong = liveInfo.getTrackAndArtist();
         }
 

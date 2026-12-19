@@ -201,7 +201,8 @@ public class Utils {
             }
 
             if (millis < maxAgeMillis) {
-                FileInputStream aStream = new FileInputStream(file);
+                if (file.length() > DIRECTORY_CACHE_ENTRY_BYTES) return null;
+                FileInputStream aStream = new android.util.AtomicFile(file).openRead();
                 BufferedReader rd = new BufferedReader(new InputStreamReader(aStream));
                 String line;
                 while ((line = rd.readLine()) != null) {
@@ -225,16 +226,27 @@ public class Utils {
         return null;
     }
 
-    public static void writeFileCache(Context ctx, String theURI, String content) {
+    private static final int DIRECTORY_CACHE_ENTRY_BYTES = 4 * 1024 * 1024;
+
+    public static synchronized void writeFileCache(Context ctx, String theURI, String content) {
         try {
             String aFileName = theURI.toLowerCase().replace("http://", "");
             aFileName = aFileName.toLowerCase().replace("https://", "");
             aFileName = sanitizeName(aFileName);
 
             File f = new File(ctx.getCacheDir() + "/" + aFileName);
-            FileOutputStream aStream = new FileOutputStream(f);
-            aStream.write(content.getBytes(StandardCharsets.UTF_8));
-            aStream.close();
+            byte[] bytes = content.getBytes(StandardCharsets.UTF_8);
+            if (bytes.length > DIRECTORY_CACHE_ENTRY_BYTES) return;
+            android.util.AtomicFile cache = new android.util.AtomicFile(f);
+            FileOutputStream output = null;
+            try {
+                output = cache.startWrite();
+                output.write(bytes);
+                cache.finishWrite(output);
+            } catch (IOException failure) {
+                cache.failWrite(output);
+                throw failure;
+            }
         } catch (Exception e) {
             AppLog.e("UTIL", "writeFileCache() could not write to cache file for:" + theURI);
         }
