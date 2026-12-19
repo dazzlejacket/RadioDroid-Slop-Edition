@@ -28,6 +28,7 @@
     <item
         android:id="@+id/action_set_sleep_timer"
         android:icon="@drawable/ic_hourglass_empty_black_24dp"
+        app:iconTint="?attr/colorOnSurfaceVariant"
         android:nextFocusUp="@+id/action_search"
         android:title="@string/nav_item_add_sleep"
         app:showAsAction="ifRoom" />
