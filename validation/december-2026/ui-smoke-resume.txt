@@ -1,0 +1,8 @@
+Synthetic favorites before upgrade: 2bcdfd11b5b76ad518222b35a17aa8b50cbcf42b4093d1be8905a7062be3daa2
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Saved alternate stream address on the original fixture ID.
+Traceback (most recent call last):
+  File "C:\Users\grego\Documents\Codex Projects\RadioDroid\radiodroid-modern\validation\december-2026\ui-smoke.py", line 95, in <module>
+    assert matching(invalid, "Enter a valid HTTP or HTTPS metadata URL.") is not None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

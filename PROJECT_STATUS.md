@@ -3130,3 +3130,12 @@ well: 3 songs in 120 s with their places to the half of a block.
    the system cannot be changed afterwards: writing the names of the songs
    into the file would mean writing the whole file a second time, and that
    would put the recording at risk.
+
+## December 2026 implementation
+
+Saved favorites no longer take deletion status from incomplete directory replies.
+Manual stream overrides retain station identity and are used when existing
+schedules fire. Custom source-only metadata, opt-in Suzuki Recognition (SRM),
+and a Views-based Expressive refresh are in the Free and Play debug APKs.
+The disposable emulator and the hardware gaps are recorded with the build and
+regression results. [December evidence](validation/december-2026/RESULTS.md)

@@ -1,0 +1,4 @@
+Original keys: 84 Removed: [] Added: ['settings_dynamic_colors', 'settings_srm_enabled']
+app/schemas/ unchanged
+app/src/main/AndroidManifest.xml unchanged
+app/src/main/java/net/programmierecke/radiodroid2/recording/capture/ unchanged

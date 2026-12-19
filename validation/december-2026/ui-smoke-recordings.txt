@@ -1,0 +1,17 @@
+ RadioDroid [0,56][112,168]
+Scheduled recordings  [120,82][544,141]
+ Cast. Disconnected [624,56][720,168]
+No recording is scheduled yet. Press the button to schedule one.  [0,180][720,347]
+ Add a recording [576,208][688,320]
+ Stations [0,1312][144,1440]
+Stations  [23,1396][120,1428]
+ Favorites [144,1312][288,1440]
+Favorites  [162,1396][270,1428]
+ History [288,1312][432,1440]
+History  [318,1396][402,1428]
+ Alarm [432,1312][576,1440]
+Alarm  [469,1396][538,1428]
+ Settings [576,1312][720,1440]
+Settings  [599,1396][696,1428]
+Crash buffer entries (including earlier builds):
+12-19 13:26:54.430  7122  7122 E AndroidRuntime: FATAL EXCEPTION: main
