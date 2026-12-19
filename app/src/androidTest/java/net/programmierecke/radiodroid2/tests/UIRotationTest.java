@@ -20,6 +20,11 @@ import net.programmierecke.radiodroid2.tests.utils.TestUtils;
 import net.programmierecke.radiodroid2.tests.utils.conditionwatcher.ConditionWatcher;
 import net.programmierecke.radiodroid2.tests.utils.conditionwatcher.IsMusicPlayingCondition;
 
+import net.programmierecke.radiodroid2.tests.utils.http.IcyStreamGenerator;
+import net.programmierecke.radiodroid2.tests.utils.http.MockHttpDispatcher;
+
+import java.util.concurrent.TimeUnit;
+
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
@@ -78,21 +83,31 @@ public class UIRotationTest {
     @Test
     @SdkSuppress(minSdkVersion = 23)
     public void playback_ShouldNotStop_WhenScreenRotated() {
-        getPlayButton().perform(ViewActions.click());
+        CustomTestRunner runner = (CustomTestRunner) InstrumentationRegistry.getInstrumentation();
+        // Sending the complete fixture at once closes the live connection before playback can start.
+        runner.setCustomRequestDispatcher(path -> MockHttpDispatcher.isAudioRequest.compatible(path)
+                ? IcyStreamGenerator.generateIcyStream(getClass(), "/test.mp3")
+                        .throttleBody(8 * 1024, 1, TimeUnit.SECONDS)
+                : null);
+        try {
+            getPlayButton().perform(ViewActions.click());
 
-        ConditionWatcher.waitForCondition(new IsMusicPlayingCondition(true), ConditionWatcher.SHORT_WAIT_POLICY);
+            ConditionWatcher.waitForCondition(new IsMusicPlayingCondition(true), ConditionWatcher.LONG_WAIT_POLICY);
 
-        int orientation = activityRule.getActivity().getResources().getConfiguration().orientation;
-        if (orientation == Configuration.ORIENTATION_PORTRAIT) {
-            onView(isRoot()).perform(orientationLandscape());
-        } else {
-            onView(isRoot()).perform(orientationPortrait());
+            int orientation = activityRule.getActivity().getResources().getConfiguration().orientation;
+            if (orientation == Configuration.ORIENTATION_PORTRAIT) {
+                onView(isRoot()).perform(orientationLandscape());
+            } else {
+                onView(isRoot()).perform(orientationPortrait());
+            }
+
+            UiDevice uiDevice = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
+            uiDevice.openNotification();
+            expectRunningNotification(uiDevice);
+
+            ConditionWatcher.waitForCondition(new IsMusicPlayingCondition(true), ConditionWatcher.SHORT_WAIT_POLICY);
+        } finally {
+            runner.setCustomRequestDispatcher(null);
         }
-
-        UiDevice uiDevice = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
-        uiDevice.openNotification();
-        expectRunningNotification(uiDevice);
-
-        ConditionWatcher.waitForCondition(new IsMusicPlayingCondition(true), ConditionWatcher.SHORT_WAIT_POLICY);
     }
 }
