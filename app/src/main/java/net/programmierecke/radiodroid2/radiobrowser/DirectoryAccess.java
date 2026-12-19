@@ -72,6 +72,7 @@ public final class DirectoryAccess {
 
         private final String body;
         private final boolean broken;
+        private final boolean incomplete;
 
         /**
          * @param body   the text of the answer, may be null when the mirror
@@ -79,8 +80,13 @@ public final class DirectoryAccess {
          * @param broken true when the mirror did not answer at all.
          */
         public Result(@Nullable String body, boolean broken) {
+            this(body, broken, false);
+        }
+
+        public Result(@Nullable String body, boolean broken, boolean incomplete) {
             this.body = body;
             this.broken = broken;
+            this.incomplete = incomplete;
         }
 
         /**
@@ -250,6 +256,7 @@ public final class DirectoryAccess {
                 // station is a healthy mirror, and it must not be put into
                 // its pause.
                 circuit.onSuccess(mirror, clock.now());
+                if (result.incomplete) continue;
                 return new Answer(mirror, result.getBody(), false, attempts, failures);
             }
 

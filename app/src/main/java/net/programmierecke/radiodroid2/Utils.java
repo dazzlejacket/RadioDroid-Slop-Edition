@@ -278,7 +278,9 @@ public class Utils {
         }
     }
 
-    private static FeedAnswer downloadFeed(OkHttpClient httpClient, Context ctx, String theURI, boolean forceUpdate, Map<String, String> dictParams) {
+    private static FeedAnswer downloadFeed(OkHttpClient httpClient, Context ctx, String theURI,
+                                           boolean forceUpdate, Map<String, String> dictParams,
+                                           List<String> expectedUuids) {
         AppLog.i("DOWN", "Url=" + theURI);
         // The cache is kept under the address of the request together with
         // its parameters. Two requests for the same address with different
@@ -333,9 +335,8 @@ public class Utils {
                 return new FeedAnswer(null, false);
             }
 
-            writeFileCache(ctx, cacheKey, responseStr);
-            if (BuildConfig.DEBUG) {
-                AppLog.d("UTIL", "wrote cache file for:" + theURI);
+            if (expectedUuids == null || containsStationUuids(responseStr, expectedUuids)) {
+                writeFileCache(ctx, cacheKey, responseStr);
             }
             return new FeedAnswer(responseStr, false);
         } catch (Exception e) {
@@ -457,6 +458,12 @@ public class Utils {
      *         reached and there is no kept answer either.
      */
     public static String downloadFeedRelative(OkHttpClient httpClient, Context ctx, String theRelativeUri, boolean forceUpdate, Map<String, String> dictParams) {
+        return downloadFeedRelative(httpClient, ctx, theRelativeUri, forceUpdate, dictParams, null);
+    }
+
+    private static String downloadFeedRelative(OkHttpClient httpClient, Context ctx, String theRelativeUri,
+                                               boolean forceUpdate, Map<String, String> dictParams,
+                                               List<String> expectedUuids) {
         // The questions of the radio browser are short, so they get a deadline
         // for the whole question. The client of the app has no such deadline,
         // because it is also the client of the streams, and a stream is read
@@ -486,8 +493,10 @@ public class Utils {
         DirectoryAccess.Answer answer = DIRECTORY_ACCESS.ask(cacheKey, mirrors,
                 mirror -> {
                     String endpoint = RadioBrowserServerManager.constructEndpoint(mirror, theRelativeUri);
-                    FeedAnswer feed = downloadFeed(client, ctx, endpoint, forceUpdate, dictParams);
-                    return new DirectoryAccess.Result(feed.getBody(), feed.isBroken());
+                    FeedAnswer feed = downloadFeed(client, ctx, endpoint, forceUpdate, dictParams, expectedUuids);
+                    boolean incomplete = expectedUuids != null
+                            && !containsStationUuids(feed.getBody(), expectedUuids);
+                    return new DirectoryAccess.Result(feed.getBody(), feed.isBroken(), incomplete);
                 },
                 () -> getCacheFile(ctx, cacheKey, STALE_CACHE_MAX_AGE_MILLIS));
 
@@ -616,7 +625,7 @@ public class Utils {
     @Deprecated
     public static DataRadioStation getStationById(OkHttpClient httpClient, Context ctx, String stationId) {
         AppLog.w("UTIL", "Search by id:" + stationId);
-        String result = Utils.downloadFeed(httpClient, ctx, "json/stations/byid/" + stationId, true, null).getBody();
+        String result = Utils.downloadFeed(httpClient, ctx, "json/stations/byid/" + stationId, true, null, null).getBody();
         if (result != null) {
             try {
                 List<DataRadioStation> list = DataRadioStation.DecodeJson(result);
@@ -707,6 +716,13 @@ public class Utils {
         return found;
     }
 
+    private static boolean containsStationUuids(String body, List<String> expected) {
+        if (body == null) return false;
+        java.util.Set<String> returned = new java.util.HashSet<>();
+        for (DataRadioStation station : DataRadioStation.DecodeJson(body)) returned.add(station.StationUuid);
+        return returned.containsAll(expected);
+    }
+
     /**
      * Asks the radio browser for one part of a list of stations.
      *
@@ -716,7 +732,7 @@ public class Utils {
         AppLog.d("UTIL", "Search by uuid for items");
         HashMap<String, String> p = new HashMap<String, String>();
         p.put("uuids", TextUtils.join(",", uuids));
-        String result = Utils.downloadFeedRelative(httpClient, ctx, "json/stations/byuuid", true, p);
+        String result = Utils.downloadFeedRelative(httpClient, ctx, "json/stations/byuuid", true, p, uuids);
         if (result == null) {
             return null;
         }

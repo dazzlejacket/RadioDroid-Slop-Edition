@@ -266,4 +266,20 @@ class DirectoryAccessTest {
         assertEquals(MIRROR, answer.getMirror());
         assertTrue(access.getCircuit().allows(MIRROR, clock.now()));
     }
+
+    @Test
+    void incompleteBatchTriesAnotherMirrorWithoutPenalizingTheFirst() {
+        TestClock clock = new TestClock();
+        DirectoryAccess directory = access(clock, 2);
+        DirectoryAccess.Answer answer = directory.ask("byuuid", Arrays.asList(MIRROR, OTHER),
+                mirror -> MIRROR.equals(mirror)
+                        ? new DirectoryAccess.Result("partial", false, true)
+                        : new DirectoryAccess.Result("complete", false),
+                () -> null);
+        assertNotNull(answer);
+        assertEquals("complete", answer.getBody());
+        assertEquals(2, answer.getAttempts());
+        assertEquals(0, answer.getFailures());
+        assertTrue(directory.getCircuit().allows(MIRROR, clock.now()));
+    }
 }
