@@ -71,4 +71,3 @@ Path      : C:\Users\grego\Documents\Codex Projects\RadioDroid\radiodroid-modern
 Algorithm : SHA256
 Hash      : 604C8853B38A5FD7B6631DFE585D2BEE9C3F44F5B4591FCAA7453C9C348C520E
 Path      : C:\Users\grego\Documents\Codex Projects\RadioDroid\radiodroid-modern\app\src\main\assets\srm\libsongrecfp.so
-

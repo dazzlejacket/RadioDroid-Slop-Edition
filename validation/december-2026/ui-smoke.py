@@ -116,4 +116,3 @@ tap(snapshot(), "Appearance")
 assert matching(snapshot(), "Wallpaper colors") is not None
 shot("appearance-dark")
 print("Dark settings show the wallpaper color switch.", flush=True)
-

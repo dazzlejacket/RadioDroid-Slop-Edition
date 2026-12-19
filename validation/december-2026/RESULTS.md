@@ -63,7 +63,7 @@ the wallpaper-color option.
 [Metadata and Appearance log](ui-smoke-dialogs.txt) ·
 [Home](home-light.png) · [Expanded favorite](favorite-expanded.png) ·
 [Repair](station-repair.png) · [Custom metadata](metadata-light.png) ·
-[Preview error](metadata-preview-error.png) · [Dark Appearance](appearance-dark.png)
+[Preview error](metadata-preview-error.png) · [Dark Settings](settings-dark.png) · [Dark Appearance](appearance-dark.png)
 
 No real-phone, ARM64 runtime, Android Auto hardware, continuous recording, or
 battery verification was performed. The emulator test used synthetic app data.
