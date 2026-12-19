@@ -13,7 +13,7 @@
         android:id="@+id/textViewStation"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textAppearance="?android:attr/textAppearanceMedium"
+        android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
         android:textStyle="bold" />
 
     <TextView
@@ -21,19 +21,19 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="2dp"
-        android:textAppearance="?android:attr/textAppearanceSmall" />
+        android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
 
     <TextView
         android:id="@+id/textViewState"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="2dp"
-        android:textAppearance="?android:attr/textAppearanceSmall" />
+        android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
 
     <TextView
         android:id="@+id/textViewNext"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="2dp"
-        android:textAppearance="?android:attr/textAppearanceSmall" />
+        android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
 </LinearLayout>

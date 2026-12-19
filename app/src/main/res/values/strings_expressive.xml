@@ -1,0 +1,4 @@
+<resources>
+    <string name="settings_dynamic_colors">Wallpaper colors</string>
+    <string name="settings_dynamic_colors_summary">Use system colors on Android 12 or later. Reopen the app to apply.</string>
+</resources>

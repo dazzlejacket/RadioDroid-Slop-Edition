@@ -216,13 +216,15 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
     protected void onCreate(Bundle savedInstanceState) {
         Iconics.init(this);
 
-        super.onCreate(savedInstanceState);
-
         if (sharedPref == null) {
             AppPreferences.writeTheDefaultValues(this, R.xml.preferences);
             sharedPref = AppPreferences.of(this);
         }
         setTheme(Utils.getThemeResId(this));
+        if (sharedPref.getBoolean("settings_dynamic_colors", true)) {
+            com.google.android.material.color.DynamicColors.applyToActivityIfAvailable(this);
+        }
+        super.onCreate(savedInstanceState);
 
         notificationPermissionLauncher = registerForActivityResult(
                 new ActivityResultContracts.RequestPermission(),

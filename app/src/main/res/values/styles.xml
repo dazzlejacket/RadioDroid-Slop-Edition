@@ -6,7 +6,7 @@
     <style name="MyMaterialTheme.Dark" parent="MyMaterialTheme.Base.Dark">
     </style>
 
-    <style name="MyMaterialTheme.Base" parent="Theme.MaterialComponents.Light">
+    <style name="MyMaterialTheme.Base" parent="Theme.Material3Expressive.Light">
         <item name="windowNoTitle">true</item>
         <item name="windowActionBar">false</item>
         <item name="dialogTheme">@style/DialogTheme</item>
@@ -61,7 +61,7 @@
         <item name="viewInflaterClass">androidx.appcompat.app.AppCompatViewInflater</item>
     </style>
 
-    <style name="MyMaterialTheme.Base.Dark" parent="Theme.MaterialComponents">
+    <style name="MyMaterialTheme.Base.Dark" parent="Theme.Material3Expressive.Dark">
         <item name="windowNoTitle">true</item>
         <item name="windowActionBar">false</item>
         <item name="dialogTheme">@style/DialogTheme.Dark</item>

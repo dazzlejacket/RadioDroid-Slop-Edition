@@ -6,7 +6,9 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="?attr/selectableItemBackground"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:paddingTop="4dp"
+    android:paddingBottom="4dp">
 
     <LinearLayout
             android:id="@+id/layoutMain"
@@ -90,8 +92,7 @@
                     android:ellipsize="end"
                     android:lines="1"
                     android:scrollbars="none"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                    android:textAppearance="@style/TextAppearance.Material3.TitleMedium" />
 
             <TextView
                     android:id="@+id/textViewShortDescription"
