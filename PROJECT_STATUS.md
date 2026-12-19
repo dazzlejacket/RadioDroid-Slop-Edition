@@ -3139,3 +3139,11 @@ schedules fire. Custom source-only metadata, opt-in Suzuki Recognition (SRM),
 and a Views-based Expressive refresh are in the Free and Play debug APKs.
 The disposable emulator and the hardware gaps are recorded with the build and
 regression results. [December evidence](validation/december-2026/RESULTS.md)
+
+## Artwork and Material 3 refresh — 2026-12-19
+
+Verified album artwork now flows through the playback session, Now Playing,
+the mini-player, track history, and recording timelines. KEXP, CHIRP, and
+KCRW use exact stream-to-metadata mappings. The refreshed player and denser
+station list run on Material 3 Expressive. See the
+[build and emulator evidence](validation/artwork-refresh/RESULTS.md).

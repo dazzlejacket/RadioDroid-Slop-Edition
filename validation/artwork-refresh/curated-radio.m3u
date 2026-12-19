@@ -1,0 +1,7 @@
+#EXTM3U
+#EXTINF:-1 tvg-logo="https://chirpradio.org/favicon.png" group-title="Curated radio",CHIRP Radio
+https://chirpradio1.streamguys1.com/live
+#EXTINF:-1 group-title="Curated radio",KEXP 90.3 FM
+https://kexp.streamguys1.com/kexp160.aac
+#EXTINF:-1 group-title="Curated radio",KCRW 89.9 FM
+https://streams.kcrw.com/kcrw_mp3
