@@ -94,8 +94,6 @@ final class JsonPathStationParser {
                 value = ((JSONObject) value).opt(part);
             } else if (value instanceof JSONArray && part.matches("[0-9]{1,8}")) {
                 value = ((JSONArray) value).opt(Integer.parseInt(part));
-            } else if (value instanceof JSONArray && part.matches("[0-9]{1,8}")) {
-                value = ((JSONArray) value).opt(Integer.parseInt(part));
             } else {
                 return "";
             }
@@ -133,25 +131,15 @@ final class JsonPathStationParser {
         }
         long direct = DiscoveryParsers.timestamp(value);
         if (direct > 0) return direct;
-        for (String format : new String[]{
-                "yyyy-MM-dd'T'HH:mm:ss.SSSXXX", "yyyy-MM-dd'T'HH:mm:ssXXX",
-                "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", "yyyy-MM-dd'T'HH:mm:ss'Z'"}) {
-            long parsed = parseWith(format, value, "UTC");
-            if (parsed > 0) return parsed;
-        }
         TimeZone zone = timezone.isEmpty() ? TimeZone.getDefault() : TimeZone.getTimeZone(timezone);
         for (String format : LOCAL_TIME_PATTERNS) {
-            long parsed = parseWith(format, value, null, zone);
+            long parsed = parseWith(format, value, zone);
             if (parsed > 0) return parsed;
         }
         return 0;
     }
 
-    private static long parseWith(String format, String value, String utc) {
-        return parseWith(format, value, utc, TimeZone.getTimeZone("UTC"));
-    }
-
-    private static long parseWith(String format, String value, String ignored, TimeZone zone) {
+    private static long parseWith(String format, String value, TimeZone zone) {
         SimpleDateFormat parser = new SimpleDateFormat(format, Locale.US);
         parser.setLenient(false);
         parser.setTimeZone(zone);

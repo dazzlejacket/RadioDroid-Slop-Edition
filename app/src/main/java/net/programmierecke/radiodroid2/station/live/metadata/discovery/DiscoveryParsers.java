@@ -16,7 +16,7 @@ public final class DiscoveryParsers {
                 || "azuracast".equals(kind) || "infomaniak".equals(kind) || "kexp".equals(kind)
                 || "instant-audio".equals(kind) || "shoutcast-json".equals(kind)
                 || "chirp".equals(kind) || "kcrw".equals(kind)
-                || "json-path".equals(kind);
+                || "json-path".equals(kind) || "securenet-playlist".equals(kind);
     }
 
     public static DiscoveryTrack parse(String kind, String type, String body, HttpUrl stream,
@@ -33,10 +33,16 @@ public final class DiscoveryParsers {
             if ("shoutcast".equals(kind)) {
                 if (!mime.equals("text/xml") && !mime.equals("application/xml")) return null;
                 track = ShoutcastStatusParser.parse(body, stream);
+            } else if ("securenet-playlist".equals(kind)) {
+                if (!mime.equals("text/xml") && !mime.equals("application/xml")) return null;
+                track = SecureNetPlaylistParser.parse(body, stream);
             } else if ("json-path".equals(kind)) {
                 if (config == null) return null;
                 boolean jsonString = config.optBoolean("jsonString", false);
+                boolean jsonLabeledHtml = config.optBoolean("jsonLabeledHtml", false)
+                        && mime.equals("text/html");
                 if (!mime.equals("application/json") && !mime.endsWith("+json")
+                        && !jsonLabeledHtml
                         && !(jsonString && (mime.equals("text/plain")
                             || mime.equals("application/javascript") || mime.equals("text/javascript")))) {
                     return null;
@@ -57,7 +63,9 @@ public final class DiscoveryParsers {
 
     public static long timestamp(String text) {
         for (String format : new String[] {"yyyy-MM-dd'T'HH:mm:ss.SSSXXX",
-                "yyyy-MM-dd'T'HH:mm:ssXXX", "dd/MMM/yyyy:HH:mm:ss Z"}) {
+                "yyyy-MM-dd'T'HH:mm:ssXXX", "yyyy-MM-dd'T'HH:mm:ss.SSSZ",
+                "yyyy-MM-dd'T'HH:mm:ssZ", "yyyy-MM-dd HH:mm:ss.SSSXXX",
+                "yyyy-MM-dd HH:mm:ssXXX", "dd/MMM/yyyy:HH:mm:ss Z"}) {
             SimpleDateFormat parser = new SimpleDateFormat(format, Locale.US);
             parser.setLenient(false);
             parser.setTimeZone(TimeZone.getTimeZone("UTC"));

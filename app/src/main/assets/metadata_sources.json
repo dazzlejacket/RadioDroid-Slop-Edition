@@ -529,6 +529,7 @@
       "config": {
         "artistPath": "data.track_artist",
         "titlePath": "data.track_title",
+        "albumPath": "data.track_album",
         "artworkPath": "data.artwork_urls.large",
         "timestampPath": "data.start_time",
         "timezone": "America/New_York",
@@ -552,7 +553,7 @@
           "Music Festival",
           "Overtime With Jake",
           "Hitt List",
-          " Ad",
+          "Advertisement",
           "James Burke",
           "Taft Theatre",
           " | ",
@@ -1057,7 +1058,7 @@
         "titlePath": "title",
         "albumPath": "album",
         "artworkPath": "cover",
-        "timestampPath": "end_at",
+        "timestampPath": "started_at",
         "timezone": "UTC"
       },
       "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/sabotage.js",
@@ -1074,14 +1075,14 @@
       "config": {
         "artistPath": "artist",
         "titlePath": "title",
-        "albumPath": "album",
+        "artworkPath": "image_src",
         "timezone": "America/Los_Angeles",
         "filters": [
           "The SoCal Sound",
           "The Drive with Mookie",
           "Byron The Curator"
         ],
-        "jsonString": true
+        "jsonLabeledHtml": true
       },
       "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/socalsound.js",
       "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
@@ -1311,23 +1312,12 @@
     },
     {
       "id": "scrobbleradio-whsn",
-      "kind": "json-path",
+      "kind": "securenet-playlist",
       "identity": "scrobbleradio-whsn",
       "endpoint": "https://streamdb3web.securenetsystems.net/player_status_update/WHSN.xml",
       "streams": [
         "https://ice7.securenetsystems.net/WHSN"
       ],
-      "config": {
-        "artistPath": "artist",
-        "titlePath": "title",
-        "albumPath": "album",
-        "timestampPath": "programStartTS",
-        "durationPath": "duration",
-        "timezone": "America/New_York",
-        "filters": [
-          "WHSN"
-        ]
-      },
       "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/whsn.js",
       "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
     },

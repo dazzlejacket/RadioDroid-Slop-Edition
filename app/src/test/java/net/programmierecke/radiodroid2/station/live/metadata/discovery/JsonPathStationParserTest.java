@@ -60,6 +60,8 @@ class JsonPathStationParserTest {
     void parsesIsoAndLocalTimestampsAndJsonStringWrappers() throws Exception {
         long stamp = JsonPathStationParser.parseTimestamp("2026-12-19T10:00:00Z", "UTC");
         assertEquals(1_797_674_400_000L, stamp);
+        assertEquals(stamp + 12, JsonPathStationParser.parseTimestamp("2026-12-19 10:00:00.012+00:00", "UTC"));
+        assertEquals(stamp, JsonPathStationParser.parseTimestamp("2026-12-19T05:00:00-0500", "UTC"));
         TimeZone previous = TimeZone.getDefault();
         try {
             TimeZone.setDefault(TimeZone.getTimeZone("UTC"));
@@ -95,6 +97,49 @@ class JsonPathStationParserTest {
         assertNotNull(bfffm.config);
         // An exact stream that is not in the registry resolves to null.
         assertNull(registry.find(okhttp3.HttpUrl.get("https://unknown.example/stream"), ""));
+    }
+
+    @Test
+    void onlyConfiguredConnectorAcceptsJsonWithHtmlMimeType() throws Exception {
+        DiscoveryRegistry registry = new DiscoveryRegistry(DiscoveryRegistryTest.asset());
+        okhttp3.HttpUrl stream = okhttp3.HttpUrl.get(
+                "https://playerservices.streamtheworld.com/api/livestream-redirect/KCSNFMAAC.aac");
+        DiscoveryRegistry.Entry entry = registry.find(stream, "");
+        assertNotNull(entry);
+        String json = new JSONObject()
+                .put("artist", "New Constellations")
+                .put("title", "Hot Blooded")
+                .put("image_src", "https://example.org/cover.jpg")
+                .toString();
+        long now = 1_797_674_400_000L;
+        DiscoveryTrack track = DiscoveryParsers.parse(entry.kind, "text/html; charset=utf-8",
+                json, stream, entry.identity, now, entry.config);
+        assertNotNull(track);
+        assertEquals("Hot Blooded", track.title);
+        assertEquals("https://example.org/cover.jpg", track.artworkUrl);
+        assertNull(DiscoveryParsers.parse(entry.kind, "text/html", "<html>" + json + "</html>",
+                stream, entry.identity, now, entry.config));
+        JSONObject generic = new JSONObject(entry.config.toString());
+        generic.remove("jsonLabeledHtml");
+        assertNull(DiscoveryParsers.parse(entry.kind, "text/html", json, stream, entry.identity, now, generic));
+    }
+
+    @Test
+    void readsTheRegisteredWhsnXmlWithMatchingStationAndFreshTimestamp() throws Exception {
+        okhttp3.HttpUrl stream = okhttp3.HttpUrl.get("https://ice7.securenetsystems.net/WHSN");
+        DiscoveryRegistry.Entry entry = new DiscoveryRegistry(DiscoveryRegistryTest.asset()).find(stream, "");
+        assertNotNull(entry);
+        String xml = "<playlist><stationCallSign>WHSN</stationCallSign><programType>PGM</programType>"
+                + "<mediaType>AUD</mediaType><title>Window</title><artist>Foo Fighters</artist>"
+                + "<programStartTS>19 Dec 2026 23:19:49</programStartTS></playlist>";
+        long now = java.time.Instant.parse("2026-12-19T23:22:07Z").toEpochMilli();
+        DiscoveryTrack song = DiscoveryParsers.parse(entry.kind, "text/xml", xml, stream, entry.identity, now);
+        assertNotNull(song);
+        assertEquals("Window", song.title);
+        assertEquals(java.time.Instant.parse("2026-12-19T23:19:49Z").toEpochMilli(), song.stamp);
+        assertNull(DiscoveryParsers.parse(entry.kind, "text/xml", xml.replace("WHSN", "WRFL"),
+                stream, entry.identity, now));
+        assertNull(DiscoveryParsers.parse(entry.kind, "text/xml", xml, stream, entry.identity, now + 360_000));
     }
 
     @Test
