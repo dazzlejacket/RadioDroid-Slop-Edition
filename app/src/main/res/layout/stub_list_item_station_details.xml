@@ -93,4 +93,28 @@
             app:srcCompat="@drawable/ic_play_in_radiodroid" />
     </LinearLayout>
 
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonStationMetadata"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minHeight="48dp"
+            android:text="@string/station_metadata_config" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonRepairStreamLink"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minHeight="48dp"
+            android:text="@string/station_relink" />
+    </LinearLayout>
+
 </LinearLayout>

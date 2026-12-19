@@ -430,6 +430,11 @@ public class ItemAdapterStation
             });
 
             holder.buttonShare.setOnClickListener(view -> StationActions.share(activity, station));
+            holder.viewDetails.findViewById(R.id.buttonRepairStreamLink).setOnClickListener(
+                    view -> StationActions.editStreamLink(activity, station));
+            holder.viewDetails.findViewById(R.id.buttonStationMetadata).setOnClickListener(
+                    view -> net.programmierecke.radiodroid2.station.live.metadata.custom.StationMetadataDialog
+                            .show(activity, station.StationUuid));
 
             if (favouriteManager.has(station.StationUuid)) {
                 // favorite stations should only be removed in the favorites view
