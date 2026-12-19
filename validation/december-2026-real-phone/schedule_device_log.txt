@@ -1,0 +1,22 @@
+12-19 18:00:00.019 I/ActivityManager( 1869): Start proc 19380:com.android.settings/1000 for broadcast {com.android.settings/com.android.settings.fuelgauge.batteryusage.PeriodicJobReceiver}
+12-19 18:00:00.021 I/ScheduleAlarm(17811): The schedule 1 begins, the alarm came 0 s late.
+12-19 18:00:00.027 I/ActivityManager( 1869): Background started FGS: Allowed [callingPackage: net.programmierecke.radiodroid2.qa; callingUid: 10493; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { act=net.programmierecke.radiodroid2.action.START_SCHEDULED_RECORDING cmp=net.programmierecke.radiodroid2.qa/net.programmierecke.radiodroid2.recording.schedule.ScheduledRecordingService (has extras) }; code:PROC_STATE_TOP; tempAllowListReason:<44d8646 net.programmierecke.radiodroid2.action.SCHEDULE_FIRED/u0,reasonCode:ALARM_MANAGER_WHILE_IDLE,duration:10000,callingUid:10493>; targetSdkVersion:37; callerTargetSdkVersion:37; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-19 18:00:00.053 D/ScheduledRecording(17811): The processor of the phone stays awake while the recording runs.
+12-19 18:00:00.066 D/ActivityManager( 1869): unfreezing ProcessRecord{727729a 7735:com.android.keychain/1000}, reason = shouldNotFreeze_allowlist, adj = 925, adjType = cch-empty, adjSource = null
+12-19 18:00:00.066 D/ActivityManager( 1869): sync unfroze 7735 com.android.keychain for 10
+12-19 18:00:00.068 D/ScheduledRecording(17811): The capture of the recording is CONNECTING
+12-19 18:00:00.115 D/ScheduledRecording(17811): The capture of the recording is RECORDING
+12-19 18:00:00.141 D/ScheduledRecording(17811): The recording has a new song: QA Song 01
+12-19 18:00:00.277 I/ActivityManager( 1869): Flag disabled. Ignoring finishAttachApplication from uid: 1000. pid: 19380
+12-19 18:00:00.359 I/ActivityManager( 1869): Killing 11231:org.thoughtcrime.securesms/u0a451 (adj 985, setSvc -10000): empty #31
+12-19 18:00:00.447 I/ActivityManager( 1869): appDiedLocked: app=ProcessRecord{fa3cfa3 11231:org.thoughtcrime.securesms/u0a451} thread=android.os.BinderProxy@65245f4 fromBinderDied=true isKilledByAm=true reason=null
+12-19 18:00:20.120 D/ActivityManager( 1869): freezing 19380 com.android.settings, reason = oom_cached
+12-19 18:00:20.121 D/ActivityManager( 1869): freezing 7735 com.android.keychain, reason = oom_cached
+12-19 18:00:25.116 D/ScheduledRecording(17811): The recording has a new song: QA Song 02
+12-19 18:00:50.115 D/ScheduledRecording(17811): The recording has a new song: QA Song 03
+12-19 18:01:00.074 D/ScheduledRecording(17811): The capture of the recording is STOPPED
+12-19 18:01:00.110 D/ScheduledRecording(17811): The capture of the recording is STOPPED
+12-19 18:01:00.123 D/ActivityManager( 1869): unfreezing ProcessRecord{714b202 3209:com.android.externalstorage/u0a158}, reason = shouldNotFreeze_provider: ProcessRecord{bd6e202 3539:com.google.android.providers.media.module/u0a408}, adj = 0, adjType = provider, adjSource = ProcessRecord{bd6e202 3539:com.google.android.providers.media.module/u0a408}
+12-19 18:01:00.124 D/ActivityManager( 1869): sync unfroze 3209 com.android.externalstorage for 7
+12-19 18:01:00.161 D/ScheduledRecording(17811): The capture of the recording is STOPPED
+12-19 18:01:00.202 D/ScheduledRecording(17811): The list of the songs of the recording is written into QA Recording___2026-12-19_18-00.mp3.cue.txt

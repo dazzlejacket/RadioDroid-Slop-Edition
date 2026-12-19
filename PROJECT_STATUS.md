@@ -3147,3 +3147,29 @@ the mini-player, track history, and recording timelines. KEXP, CHIRP, and
 KCRW use exact stream-to-metadata mappings. The refreshed player and denser
 station list run on Material 3 Expressive. See the
 [build and emulator evidence](validation/artwork-refresh/RESULTS.md).
+
+## Real-phone QA — 2026-12-19
+
+The isolated `qa` flavor (`net.programmierecke.radiodroid2.qa`) was verified on
+the user's moto g power 5G (2024), Android 15 arm64-v8a, without touching the
+production package or its data (prefs/metadata bindings/database SHA-256
+unchanged). Verified: Material 3 Expressive light/dark UI and `sw600dp`
+navigation rail; real CHIRP custom metadata and artwork; deleted-station
+repair; Last.fm + ListenBrainz scrobbling to a mock server with matching
+timestamps and no duplicates; real ARM64 SRM confirmation ("Seasons" by Neil
+Halstead) including screen-off continuation; screen-off recording capture; and
+a real `RTC_WAKEUP` scheduled recording firing on time with MP3 + corrected
+`MM:SS:FF` cue sidecar and timeline display.
+
+Real-phone QA found and fixed: the `sw600dp` DrawerLayout MeasureSpec crash,
+API-26 `Matcher.group(String)` lint failure (minSdk 23), MediaStore sidecar
+storage and `.cue.txt` naming, duplicate timeline rows from repeated tags, cue
+time formatting, and Material 3 Expressive dialog / time-picker theme crashes.
+
+Final build: `testFreeDebugUnitTest` / `testQaDebugUnitTest` 1560 tests,
+0 failed (3 skipped); `lintFreeDebug` / `lintQaDebug` 0 errors; free, play and
+qa debug APKs built. Full logs, screenshots and check scripts:
+[real-phone RESULTS](validation/december-2026-real-phone/RESULTS.md).
+Not verified: real Last.fm/ListenBrainz accounts (no credentials), a real
+Android Auto head unit, battery-delta over a long screen-off session, and the
+instrumented suite on the phone.

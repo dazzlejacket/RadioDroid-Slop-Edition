@@ -1,0 +1,17 @@
+REM GENRE RadioDroid
+REM COMMENT the songs of a recording of RadioDroid
+FILE "QA Recording___2026-12-19_18-00.mp3" WAVE
+  TRACK 01 AUDIO
+    TITLE "QA Song 01"
+    PERFORMER "QA Artist 01"
+    INDEX 01 00:00:00
+    DURATION 25
+  TRACK 02 AUDIO
+    TITLE "QA Song 02"
+    PERFORMER "QA Artist 02"
+    INDEX 01 00:25:32
+    DURATION 24
+  TRACK 03 AUDIO
+    TITLE "QA Song 03"
+    PERFORMER "QA Artist 03"
+    INDEX 01 00:50:26

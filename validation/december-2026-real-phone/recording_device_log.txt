@@ -1,0 +1,11 @@
+12-19 17:44:41.163 I/ActivityManager( 1869): Background started FGS: Allowed [callingPackage: net.programmierecke.radiodroid2.qa; callingUid: 10493; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { act=net.programmierecke.radiodroid2.action.START_SCHEDULED_RECORDING cmp=net.programmierecke.radiodroid2.qa/net.programmierecke.radiodroid2.recording.schedule.ScheduledRecordingService (has extras) }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:37; callerTargetSdkVersion:37; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-19 17:44:41.204 D/ScheduledRecording(16413): The processor of the phone stays awake while the recording runs.
+12-19 17:44:41.225 D/ScheduledRecording(16413): The capture of the recording is CONNECTING
+12-19 17:44:41.260 D/ScheduledRecording(16413): The capture of the recording is RECORDING
+12-19 17:44:41.308 D/ScheduledRecording(16413): The recording has a new song: QA Song 01
+12-19 17:45:06.262 D/ScheduledRecording(16413): The recording has a new song: QA Song 02
+12-19 17:45:31.262 D/ScheduledRecording(16413): The recording has a new song: QA Song 03
+12-19 17:45:41.231 D/ScheduledRecording(16413): The capture of the recording is STOPPED
+12-19 17:45:41.256 D/ScheduledRecording(16413): The capture of the recording is STOPPED
+12-19 17:45:41.324 D/ScheduledRecording(16413): The capture of the recording is STOPPED
+12-19 17:45:41.364 D/ScheduledRecording(16413): The list of the songs of the recording is written into QA Recording___2026-12-19_17-44.mp3.cue.txt

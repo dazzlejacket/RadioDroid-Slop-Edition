@@ -1,0 +1,6 @@
+D/nativeloader(11951): Load /data/user/0/net.programmierecke.radiodroid2.qa/code_cache/srm-1850767936368562824.so using class loader ns clns-7 (caller=/data/app/~~l2H650tumWBQmd3EG9AaiQ==/net.programmierecke.radiodroid2.qa-16pSXqi0oeBTYHzv-y27gg==/base.apk!12): ok
+I/PLAY    (11951): DIAG what=srm window=ready samples=529200 rate=44100
+I/PLAY    (11951): DIAG what=srm result=match id=1
+I/PLAY    (11951): DIAG what=srm candidate_waiting id=1
+I/PLAY    (11951): DIAG what=srm result=match id=2
+I/PLAY    (11951): DIAG what=srm confirmed id=2
