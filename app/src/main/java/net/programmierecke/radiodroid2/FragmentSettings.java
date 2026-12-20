@@ -15,8 +15,11 @@ import android.os.Handler;
 import android.os.Looper;
 import net.programmierecke.radiodroid2.logging.AppLog;
 import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AlertDialog;
@@ -32,9 +35,13 @@ import androidx.preference.ListPreference;
 import androidx.preference.SwitchPreferenceCompat;
 
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.util.List;
 
 import android.os.PowerManager;
+import android.text.InputType;
 import android.provider.Settings;
 import android.widget.Toast;
 
@@ -43,11 +50,21 @@ import com.mikepenz.iconics.typeface.library.googlematerial.GoogleMaterial;
 import com.bytehamster.lib.preferencesearch.SearchConfiguration;
 import com.bytehamster.lib.preferencesearch.SearchPreference;
 
+import net.programmierecke.radiodroid2.backup.portable.PortableBackupCrypto;
+import net.programmierecke.radiodroid2.backup.portable.PortableBackupData;
+import net.programmierecke.radiodroid2.backup.portable.PortableBackupFormat;
+import net.programmierecke.radiodroid2.backup.portable.PortableBackupManager;
+import net.programmierecke.radiodroid2.backup.portable.PortableBackupResult;
+import net.programmierecke.radiodroid2.backup.portable.PortableBackupSettings;
+import net.programmierecke.radiodroid2.backup.portable.PortableBackupSharer;
+import net.programmierecke.radiodroid2.backup.portable.PortableBackupStore;
+import net.programmierecke.radiodroid2.backup.portable.PortableBackupZip;
 import net.programmierecke.radiodroid2.interfaces.IApplicationSelected;
 import net.programmierecke.radiodroid2.logging.LogEntry;
 import net.programmierecke.radiodroid2.logging.LogSharer;
 import net.programmierecke.radiodroid2.logging.LogViewerFragment;
 import net.programmierecke.radiodroid2.proxy.ProxySettingsDialog;
+import net.programmierecke.radiodroid2.service.PortableBackupWorker;
 import net.programmierecke.radiodroid2.ui.EqualizerActivity;
 import net.programmierecke.radiodroid2.station.live.metadata.MetadataProviderSettings;
 import net.programmierecke.radiodroid2.station.live.metadata.lastfm.LfmApiClient;
@@ -86,6 +103,25 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
      * of the service stand, is one tap away.</p>
      */
     private static final String STELLARTUNER_URL = "https://stellartunerlog.com/";
+
+    private final ActivityResultLauncher<String> portableBackupExportLauncher =
+            registerForActivityResult(new ActivityResultContracts.CreateDocument("application/zip"), uri -> {
+                if (uri == null) {
+                    clearPendingExportPassphrase();
+                } else {
+                    startPortableBackupExport(uri);
+                }
+            });
+
+    private final ActivityResultLauncher<String[]> portableBackupImportLauncher =
+            registerForActivityResult(new ActivityResultContracts.OpenDocument(), uri -> {
+                if (uri != null) {
+                    inspectPortableBackup(uri);
+                }
+            });
+
+    private char[] pendingExportPassphrase;
+    private AlertDialog portableProgressDialog;
 
     public static FragmentSettings openNewSettingsSubFragment(ActivityMain activity, String key) {
         FragmentSettings f = new FragmentSettings();
@@ -235,6 +271,8 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
                 providerPriority.setSummary(R.string.settings_metadata_provider_priority_desc);
             }
         } else if (s.equals("pref_category_imports")) {
+            setupPortableBackupPreferences();
+
             findPreference("settings_webdav_test").setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
                 @Override
                 public boolean onPreferenceClick(Preference preference) {
@@ -788,6 +826,376 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
         }
     }
 
+
+    private void setupPortableBackupPreferences() {
+        bindPortableBackupAction("settings_portable_backup_export", this::beginPortableBackupExport);
+        bindPortableBackupAction("settings_portable_backup_share", this::beginPortableBackupShare);
+        bindPortableBackupAction("settings_portable_backup_import", () ->
+                confirmPortableBackupRestore(() ->
+                        portableBackupImportLauncher.launch(new String[]{"*/*"})));
+        bindPortableBackupAction("settings_portable_backup_restore_latest", () ->
+                confirmPortableBackupRestore(this::restoreLatestAutomaticBackup));
+    }
+
+    private void bindPortableBackupAction(String key, Runnable action) {
+        Preference preference = findPreference(key);
+        if (preference != null) {
+            preference.setOnPreferenceClickListener(clicked -> {
+                action.run();
+                return true;
+            });
+        }
+    }
+
+    private boolean portableBackupWantsCredentials() {
+        SharedPreferences preferences = getPreferenceManager().getSharedPreferences();
+        return preferences != null && preferences.getBoolean(
+                PortableBackupSettings.PREF_INCLUDE_CREDENTIALS, false);
+    }
+
+    private boolean portableBackupWantsSongHistory() {
+        SharedPreferences preferences = getPreferenceManager().getSharedPreferences();
+        return preferences == null || preferences.getBoolean(
+                PortableBackupSettings.PREF_INCLUDE_SONG_HISTORY, true);
+    }
+
+    private void beginPortableBackupExport() {
+        if (portableBackupWantsCredentials()) {
+            askForNewBackupPassphrase(passphrase -> {
+                pendingExportPassphrase = passphrase;
+                portableBackupExportLauncher.launch(getString(R.string.portable_backup_file_name));
+            });
+        } else {
+            clearPendingExportPassphrase();
+            portableBackupExportLauncher.launch(getString(R.string.portable_backup_file_name));
+        }
+    }
+
+    private void beginPortableBackupShare() {
+        if (portableBackupWantsCredentials()) {
+            askForNewBackupPassphrase(this::startPortableBackupShare);
+        } else {
+            startPortableBackupShare(null);
+        }
+    }
+
+    private interface BackupPassphraseCallback {
+        void onPassphrase(char[] passphrase);
+    }
+
+    private void askForNewBackupPassphrase(@NonNull BackupPassphraseCallback callback) {
+        if (!isAdded()) {
+            return;
+        }
+        final EditText first = new EditText(requireContext());
+        first.setHint(R.string.portable_backup_passphrase_hint);
+        first.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        final EditText second = new EditText(requireContext());
+        second.setHint(R.string.portable_backup_passphrase_confirm_hint);
+        second.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+
+        LinearLayout layout = new LinearLayout(requireContext());
+        layout.setOrientation(LinearLayout.VERTICAL);
+        int horizontal = (int) (24 * getResources().getDisplayMetrics().density);
+        int top = (int) (12 * getResources().getDisplayMetrics().density);
+        layout.setPadding(horizontal, top, horizontal, 0);
+        layout.addView(first);
+        layout.addView(second);
+
+        AlertDialog dialog = new AlertDialog.Builder(requireContext())
+                .setTitle(R.string.portable_backup_passphrase_title)
+                .setMessage(R.string.portable_backup_passphrase_message)
+                .setView(layout)
+                .setPositiveButton(android.R.string.ok, null)
+                .setNegativeButton(android.R.string.cancel, null)
+                .create();
+        dialog.setOnShowListener(shown -> dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+                .setOnClickListener(view -> {
+                    char[] one = charsOf(first);
+                    char[] two = charsOf(second);
+                    if (one.length < 8) {
+                        PortableBackupCrypto.clear(one);
+                        PortableBackupCrypto.clear(two);
+                        Toast.makeText(getContext(), R.string.portable_backup_passphrase_too_short,
+                                Toast.LENGTH_LONG).show();
+                        return;
+                    }
+                    if (!java.util.Arrays.equals(one, two)) {
+                        PortableBackupCrypto.clear(one);
+                        PortableBackupCrypto.clear(two);
+                        Toast.makeText(getContext(), R.string.portable_backup_passphrase_mismatch,
+                                Toast.LENGTH_LONG).show();
+                        return;
+                    }
+                    PortableBackupCrypto.clear(two);
+                    dialog.dismiss();
+                    callback.onPassphrase(one);
+                }));
+        dialog.show();
+    }
+
+    private static char[] charsOf(@NonNull EditText editText) {
+        CharSequence text = editText.getText();
+        char[] chars = new char[text.length()];
+        for (int i = 0; i < text.length(); i++) {
+            chars[i] = text.charAt(i);
+        }
+        return chars;
+    }
+
+    private void clearPendingExportPassphrase() {
+        PortableBackupCrypto.clear(pendingExportPassphrase);
+        pendingExportPassphrase = null;
+    }
+
+    private void startPortableBackupExport(@NonNull Uri uri) {
+        final char[] passphrase = pendingExportPassphrase;
+        pendingExportPassphrase = null;
+        final boolean includeCredentials = portableBackupWantsCredentials();
+        final boolean includeSongHistory = portableBackupWantsSongHistory();
+        showPortableBackupProgress(R.string.portable_backup_working_export);
+        new Thread(() -> {
+            try {
+                PortableBackupResult result;
+                OutputStream output = requireContext().getContentResolver().openOutputStream(uri, "wt");
+                if (output == null) {
+                    throw new java.io.IOException("The backup file could not be opened.");
+                }
+                try {
+                    result = PortableBackupManager.exportBackup(requireContext(), output,
+                            includeCredentials, passphrase, includeSongHistory);
+                } finally {
+                    output.close();
+                }
+                PortableBackupCrypto.clear(passphrase);
+                final PortableBackupResult exported = result;
+                runOnUiThread(() -> {
+                    hidePortableBackupProgress();
+                    Toast.makeText(getContext(), getString(R.string.portable_backup_export_done,
+                            exported.favouritesAdded, exported.stationsAdded, exported.foldersAdded,
+                            exported.recordingSchedulesAdded), Toast.LENGTH_LONG).show();
+                });
+            } catch (Exception e) {
+                PortableBackupCrypto.clear(passphrase);
+                AppLog.w("PortableBackupUI", "The portable backup export failed: " + e);
+                runOnUiThread(() -> {
+                    hidePortableBackupProgress();
+                    Toast.makeText(getContext(), R.string.portable_backup_failed, Toast.LENGTH_LONG).show();
+                });
+            }
+        }, "PortableBackupExport").start();
+    }
+
+    private void startPortableBackupShare(final char[] passphrase) {
+        final boolean includeCredentials = portableBackupWantsCredentials();
+        final boolean includeSongHistory = portableBackupWantsSongHistory();
+        showPortableBackupProgress(R.string.portable_backup_working_export);
+        new Thread(() -> {
+            try {
+                final File file = PortableBackupSharer.writeShareFile(requireContext(),
+                        includeCredentials, passphrase, includeSongHistory);
+                PortableBackupCrypto.clear(passphrase);
+                runOnUiThread(() -> {
+                    hidePortableBackupProgress();
+                    if (!PortableBackupSharer.share(requireContext(), file)) {
+                        Toast.makeText(getContext(), R.string.portable_backup_share_failed,
+                                Toast.LENGTH_LONG).show();
+                    }
+                });
+            } catch (Exception e) {
+                PortableBackupCrypto.clear(passphrase);
+                AppLog.w("PortableBackupUI", "The portable backup share failed: " + e);
+                runOnUiThread(() -> {
+                    hidePortableBackupProgress();
+                    Toast.makeText(getContext(), R.string.portable_backup_share_failed,
+                            Toast.LENGTH_LONG).show();
+                });
+            }
+        }, "PortableBackupShare").start();
+    }
+
+    private void confirmPortableBackupRestore(@NonNull Runnable action) {
+        if (!isAdded()) {
+            return;
+        }
+        new AlertDialog.Builder(requireContext())
+                .setTitle(R.string.portable_backup_restore_confirm_title)
+                .setMessage(R.string.portable_backup_restore_confirm_message)
+                .setPositiveButton(android.R.string.ok, (dialog, which) -> action.run())
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void inspectPortableBackup(@NonNull Uri uri) {
+        new Thread(() -> {
+            boolean hasCredentials = false;
+            boolean failed = false;
+            try {
+                InputStream input = requireContext().getContentResolver().openInputStream(uri);
+                if (input == null) {
+                    throw new java.io.IOException("The backup file could not be opened.");
+                }
+                try {
+                    String json = PortableBackupZip.readBackupJsonText(input);
+                    PortableBackupData data = PortableBackupFormat.parse(json);
+                    hasCredentials = data.hasEncryptedCredentials();
+                } finally {
+                    input.close();
+                }
+            } catch (Exception e) {
+                failed = true;
+                AppLog.w("PortableBackupUI", "The portable backup could not be read: " + e);
+            }
+            final boolean credentials = hasCredentials;
+            final boolean broken = failed;
+            runOnUiThread(() -> {
+                if (broken) {
+                    Toast.makeText(getContext(), R.string.portable_backup_failed, Toast.LENGTH_LONG).show();
+                } else if (credentials) {
+                    askForImportBackupPassphrase(uri);
+                } else {
+                    startPortableBackupImport(uri, null);
+                }
+            });
+        }, "PortableBackupInspect").start();
+    }
+
+    private void askForImportBackupPassphrase(@NonNull Uri uri) {
+        if (!isAdded()) {
+            return;
+        }
+        final EditText input = new EditText(requireContext());
+        input.setHint(R.string.portable_backup_passphrase_hint);
+        input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        int horizontal = (int) (24 * getResources().getDisplayMetrics().density);
+        int top = (int) (12 * getResources().getDisplayMetrics().density);
+        input.setPadding(horizontal, top, horizontal, 0);
+
+        AlertDialog dialog = new AlertDialog.Builder(requireContext())
+                .setTitle(R.string.portable_backup_import_passphrase_title)
+                .setMessage(R.string.portable_backup_import_passphrase_message)
+                .setView(input)
+                .setPositiveButton(R.string.portable_backup_restore_credentials, null)
+                .setNegativeButton(R.string.portable_backup_skip_credentials,
+                        (clicked, which) -> startPortableBackupImport(uri, null))
+                .setNeutralButton(android.R.string.cancel, null)
+                .create();
+        dialog.setOnShowListener(shown -> dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+                .setOnClickListener(view -> {
+                    char[] passphrase = charsOf(input);
+                    if (passphrase.length == 0) {
+                        PortableBackupCrypto.clear(passphrase);
+                        Toast.makeText(getContext(), R.string.portable_backup_passphrase_required,
+                                Toast.LENGTH_LONG).show();
+                        return;
+                    }
+                    dialog.dismiss();
+                    startPortableBackupImport(uri, passphrase);
+                }));
+        dialog.show();
+    }
+
+    private void startPortableBackupImport(@NonNull Uri uri, final char[] passphrase) {
+        showPortableBackupProgress(R.string.portable_backup_working_import);
+        new Thread(() -> {
+            try {
+                InputStream input = requireContext().getContentResolver().openInputStream(uri);
+                if (input == null) {
+                    throw new java.io.IOException("The backup file could not be opened.");
+                }
+                finishPortableBackupImport(input, passphrase);
+            } catch (Exception e) {
+                failPortableBackupImport(passphrase, e);
+            }
+        }, "PortableBackupImport").start();
+    }
+
+    private void startPortableBackupImport(@NonNull File file, final char[] passphrase) {
+        showPortableBackupProgress(R.string.portable_backup_working_import);
+        new Thread(() -> {
+            try {
+                finishPortableBackupImport(new FileInputStream(file), passphrase);
+            } catch (Exception e) {
+                failPortableBackupImport(passphrase, e);
+            }
+        }, "PortableBackupImport").start();
+    }
+
+    private void finishPortableBackupImport(@NonNull InputStream input, final char[] passphrase)
+            throws Exception {
+        PortableBackupResult result;
+        try {
+            result = PortableBackupManager.importBackup(requireContext(), input, passphrase);
+        } finally {
+            input.close();
+            PortableBackupCrypto.clear(passphrase);
+        }
+        final PortableBackupResult imported = result;
+        runOnUiThread(() -> {
+            hidePortableBackupProgress();
+            Toast.makeText(getContext(), getString(R.string.portable_backup_import_done,
+                    imported.favouritesAdded, imported.stationsAdded, imported.foldersAdded,
+                    imported.recordingSchedulesAdded, imported.songHistoryAdded),
+                    Toast.LENGTH_LONG).show();
+        });
+    }
+
+    private void failPortableBackupImport(final char[] passphrase, @NonNull Exception e) {
+        PortableBackupCrypto.clear(passphrase);
+        AppLog.w("PortableBackupUI", "The portable backup import failed: " + e);
+        runOnUiThread(() -> {
+            hidePortableBackupProgress();
+            Toast.makeText(getContext(), R.string.portable_backup_failed, Toast.LENGTH_LONG).show();
+        });
+    }
+
+    private void restoreLatestAutomaticBackup() {
+        new Thread(() -> {
+            File latest = null;
+            File directory = PortableBackupManager.automaticBackupDirectory(requireContext());
+            if (directory != null) {
+                List<File> backups = PortableBackupStore.backups(directory);
+                if (!backups.isEmpty()) {
+                    latest = backups.get(backups.size() - 1);
+                }
+            }
+            final File backup = latest;
+            runOnUiThread(() -> {
+                if (backup == null) {
+                    Toast.makeText(getContext(), R.string.portable_backup_no_automatic,
+                            Toast.LENGTH_LONG).show();
+                } else {
+                    startPortableBackupImport(backup, null);
+                }
+            });
+        }, "PortableBackupLatest").start();
+    }
+
+    private void showPortableBackupProgress(int message) {
+        if (!isAdded()) {
+            return;
+        }
+        hidePortableBackupProgress();
+        portableProgressDialog = new AlertDialog.Builder(requireContext())
+                .setMessage(message)
+                .setCancelable(false)
+                .create();
+        portableProgressDialog.show();
+    }
+
+    private void hidePortableBackupProgress() {
+        if (portableProgressDialog != null) {
+            portableProgressDialog.dismiss();
+            portableProgressDialog = null;
+        }
+    }
+
+    private void runOnUiThread(@NonNull Runnable action) {
+        if (getActivity() != null) {
+            getActivity().runOnUiThread(action);
+        }
+    }
+
     public void onSharedPreferenceChanged(SharedPreferences sharedPreferences,
                                           String key) {
         if (BuildConfig.DEBUG) {
@@ -800,6 +1208,9 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
                 newFragment.setCallback(this);
                 newFragment.show(getActivity().getSupportFragmentManager(), "appPicker");
             }
+        }
+        if (key.equals(PortableBackupSettings.PREF_AUTO_BACKUP)) {
+            PortableBackupWorker.applySetting(requireContext());
         }
         if (key.equals("theme_name") || key.equals("circular_icons") || key.equals("bottom_navigation")) {
             if (key.equals("circular_icons"))

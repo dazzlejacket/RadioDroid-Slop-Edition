@@ -5,4 +5,6 @@
     <cache-path name="UpdatesFolder" path="updates/" />
     <!-- The log of the app is put into the cache of the app. -->
     <cache-path name="LogsFolder" path="logs/" />
+    <!-- A portable backup that is handed to the share menu is put into the cache of the app. -->
+    <cache-path name="PortableBackupShareFolder" path="portable-backup-share/" />
 </paths>

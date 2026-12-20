@@ -25,6 +25,7 @@ import net.programmierecke.radiodroid2.recording.RecordingsManager;
 import net.programmierecke.radiodroid2.recording.TimeshiftManager;
 import net.programmierecke.radiodroid2.recording.schedule.RecordingScheduleManager;
 import net.programmierecke.radiodroid2.recording.schedule.ScheduledRecordingRepository;
+import net.programmierecke.radiodroid2.service.PortableBackupWorker;
 import net.programmierecke.radiodroid2.utils.AppEqualizer;
 import net.programmierecke.radiodroid2.utils.TvChannelManager;
 
@@ -39,7 +40,7 @@ import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.Response;
 
-public class RadioDroidApp extends Application {
+public class RadioDroidApp extends Application implements androidx.work.Configuration.Provider {
 
     private HistoryManager historyManager;
     private FavouriteManager favouriteManager;
@@ -177,7 +178,18 @@ public class RadioDroidApp extends Application {
             }
         });
 
+        // The automatic backup is local and needs no network. It is applied
+        // at every start, so an upgrade that adds the work also schedules it
+        // when the user had switched it on.
+        PortableBackupWorker.applySetting(this);
+
         recordingsManager.updateRecordingsList();
+    }
+
+    @NonNull
+    @Override
+    public androidx.work.Configuration getWorkManagerConfiguration() {
+        return new androidx.work.Configuration.Builder().build();
     }
 
     public void setTestsInterceptor(Interceptor testsInterceptor) {

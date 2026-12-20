@@ -3193,3 +3193,20 @@ release outputs remain unsigned and the Play upload key is unavailable. Real
 Last.fm/ListenBrainz credentials do not exist here, so real account submission
 stays unverified. See the
 [final acceptance evidence](validation/final-acceptance/RESULTS.md).
+
+## Portable backup milestone — 2026-12-20
+
+The portable backup milestone adds the local backup format, encrypted optional
+credentials, duplicate-free merge restoration, automatic local copies with
+retention, settings export/share/import UI, and regression tests. Physical QA
+migrated a byte-verified archive from the Motorola phone to the BOOX Page:
+wrong-passphrase failure atomicity, custom metadata endpoint preservation,
+encrypted fake scrobbling credentials, timed song history, schedules, folders
+and duplicate prevention all passed on-device. The system share sheet showed
+`radiodroid-backup.rdbackup` with LocalSend present. Device QA exposed and
+fixed two real startup/runtime defects: WorkManager initialization in
+`Application.onCreate` and dynamic-shortcut crashes when ONYX/user state has
+disabled the launcher component. Final verification: 1,591 unit tests, 0
+failures, 3 skipped; lint and the free/play debug builds successful. Recorded audio
+bytes remain explicitly deferred; see
+[portable backup evidence](validation/portable-backup/RESULTS.md).

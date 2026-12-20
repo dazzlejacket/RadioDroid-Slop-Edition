@@ -133,6 +133,13 @@ public class FavouriteManager extends StationSaveManager {
         syncDatabaseFavourites();
     }
 
+    @Override
+    void SaveNow() {
+        super.SaveNow();
+        updateShortcuts();
+        syncDatabaseFavourites();
+    }
+
     /**
      * Keeps the copy of the favourites in the local database in step with the
      * list of the preferences.
@@ -186,9 +193,14 @@ public class FavouriteManager extends StationSaveManager {
         public void onShortcutReadyListener(ShortcutInfo shortcut) {
             shortcuts.add(shortcut);
             if (shortcuts.size() >= expectedNumber) {
-                ShortcutManager shortcutManager = context.getApplicationContext().getSystemService(ShortcutManager.class);
-                shortcutManager.removeAllDynamicShortcuts();
-                shortcutManager.setDynamicShortcuts(shortcuts);
+                try {
+                    ShortcutManager shortcutManager = context.getApplicationContext().getSystemService(ShortcutManager.class);
+                    shortcutManager.removeAllDynamicShortcuts();
+                    shortcutManager.setDynamicShortcuts(shortcuts);
+                } catch (RuntimeException failure) {
+                    AppLog.w("FAV", "The launcher shortcuts could not be written: "
+                            + failure.getMessage());
+                }
             }
         }
     }

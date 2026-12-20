@@ -27,6 +27,15 @@ public interface TrackHistoryDao {
     @Query("SELECT * FROM track_history ORDER BY uid DESC")
     DataSource.Factory<Integer, TrackHistoryEntry> getAllHistoryPositional();
 
+    /** Every row in a list, for the portable backup. */
+    @Query("SELECT * FROM track_history ORDER BY uid ASC")
+    List<TrackHistoryEntry> getAllHistoryList();
+
+    /** The number of rows with the same stable content, for duplicate-free restores. */
+    @Query("SELECT COUNT(*) FROM track_history WHERE station_uuid = :stationUuid AND track = :track "
+            + "AND start_time = :startTime AND end_time = :endTime")
+    int countMatching(String stationUuid, String track, Date startTime, Date endTime);
+
     @Query("SELECT * FROM track_history ORDER BY uid DESC LIMIT 1")
     TrackHistoryEntry getLastInsertedHistoryItem();
 

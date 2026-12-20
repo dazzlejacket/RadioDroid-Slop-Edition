@@ -325,6 +325,56 @@
             android:key="mpd_servers_viewer"
             android:title="@string/settings_view_mpd_servers" />
 
+        <PreferenceCategory android:title="@string/settings_portable_backup_category">
+
+            <Preference
+                android:key="settings_portable_backup_export"
+                android:summary="@string/settings_portable_backup_export_summary"
+                android:title="@string/settings_portable_backup_export" />
+
+            <Preference
+                android:key="settings_portable_backup_share"
+                android:summary="@string/settings_portable_backup_share_summary"
+                android:title="@string/settings_portable_backup_share" />
+
+            <Preference
+                android:key="settings_portable_backup_import"
+                android:summary="@string/settings_portable_backup_import_summary"
+                android:title="@string/settings_portable_backup_import" />
+
+            <Preference
+                android:key="settings_portable_backup_restore_latest"
+                android:summary="@string/settings_portable_backup_restore_latest_summary"
+                android:title="@string/settings_portable_backup_restore_latest" />
+
+            <CheckBoxPreference
+                android:defaultValue="false"
+                android:key="settings_portable_backup_include_credentials"
+                android:summary="@string/settings_portable_backup_include_credentials_summary"
+                android:title="@string/settings_portable_backup_include_credentials" />
+
+            <CheckBoxPreference
+                android:defaultValue="true"
+                android:key="settings_portable_backup_include_song_history"
+                android:summary="@string/settings_portable_backup_include_song_history_summary"
+                android:title="@string/settings_portable_backup_include_song_history" />
+
+            <CheckBoxPreference
+                android:defaultValue="false"
+                android:key="settings_portable_backup_auto"
+                android:summary="@string/settings_portable_backup_auto_summary"
+                android:title="@string/settings_portable_backup_auto" />
+
+            <androidx.preference.ListPreference
+                android:defaultValue="5"
+                android:entries="@array/portable_backup_retention_entries"
+                android:entryValues="@array/portable_backup_retention_values"
+                android:key="settings_portable_backup_retention"
+                android:summary="%s"
+                android:title="@string/settings_portable_backup_retention" />
+
+        </PreferenceCategory>
+
         <CheckBoxPreference
             android:defaultValue="false"
             android:key="settings_webdav_enabled"

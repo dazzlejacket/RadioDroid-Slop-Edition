@@ -249,6 +249,28 @@ public class StationSaveManager extends Observable {
             }
         }
     }
+
+    /**
+     * Puts a new list in place of the old one and writes it before returning.
+     *
+     * <p>The ordinary replacement writes in the background, which is right
+     * for the screen. A backup restore is different: it must not report that
+     * the restore is complete while the lists are still only waiting to reach
+     * the disk.</p>
+     */
+    public void replaceTheListAndWriteNow(List<DataRadioStation> stations) {
+        List<DataRadioStation> oldStation = stationList.replaceAll(stations);
+        for (DataRadioStation station : stationList.snapshot()) {
+            station.queue = this;
+        }
+        SaveNow();
+        notifyObservers();
+        if (stationStatusListener != null) {
+            for (DataRadioStation station : oldStation) {
+                stationStatusListener.onStationStatusChanged(station, false);
+            }
+        }
+    }
     
     public DataRadioStation getLast() {
         return stationList.getLast();
@@ -423,25 +445,58 @@ public class StationSaveManager extends Observable {
         // the previous implementation did both on the calling (UI) thread and
         // blocked the UI while the whole list was written to the disk.
         final List<DataRadioStation> snapshot = stationList.snapshot();
+        saveExecutor.execute(() -> writeTheListNow(snapshot));
+    }
 
-        saveExecutor.execute(() -> {
-            JSONArray arr = new JSONArray();
-            for (DataRadioStation station : snapshot) {
-                arr.put(station.toJson());
+    /**
+     * Writes the list on the thread of the caller.
+     *
+     * <p>The method is only for work that is already away from the thread of
+     * the screen, such as the restore of a backup.</p>
+     */
+    void SaveNow() {
+        final List<DataRadioStation> snapshot = stationList.snapshot();
+        if ("RadioDroidStationSave".equals(Thread.currentThread().getName())) {
+            if (!writeTheListNow(snapshot)) {
+                throw new IllegalStateException("The station list could not be written to the disk.");
             }
+            return;
+        }
+        try {
+            // The write goes through the same single thread as every other
+            // write of the list. Waiting for it keeps the order intact: a
+            // restore can never be overwritten by an older write that was
+            // still waiting in the queue.
+            boolean written = saveExecutor.submit(() -> writeTheListNow(snapshot)).get();
+            if (!written) {
+                throw new IllegalStateException("The station list could not be written to the disk.");
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException("The write of the station list was interrupted.", e);
+        } catch (java.util.concurrent.ExecutionException e) {
+            throw new IllegalStateException("The station list could not be written.", e);
+        }
+    }
 
-            SharedPreferences sharedPref = preferencesOfTheLists;
-            SharedPreferences.Editor editor = sharedPref.edit();
-            String str = arr.toString();
-            if (BuildConfig.DEBUG) {
-                AppLog.d("SAVE", "Saved station count: " + snapshot.size());
-            }
-            editor.putString(getSaveId(), str);
-            // apply() updates the in memory value right away and writes the
-            // file in the background, so a read that follows immediately still
-            // sees the new value.
-            editor.apply();
-        });
+    private boolean writeTheListNow(List<DataRadioStation> snapshot) {
+        JSONArray arr = new JSONArray();
+        for (DataRadioStation station : snapshot) {
+            arr.put(station.toJson());
+        }
+
+        SharedPreferences sharedPref = preferencesOfTheLists;
+        SharedPreferences.Editor editor = sharedPref.edit();
+        String str = arr.toString();
+        if (BuildConfig.DEBUG) {
+            AppLog.d("SAVE", "Saved station count: " + snapshot.size());
+        }
+        editor.putString(getSaveId(), str);
+        boolean written = editor.commit();
+        if (!written) {
+            AppLog.w("SAVE", "The station list could not be written to the disk.");
+        }
+        return written;
     }
 
     public static String getSaveDir() {

@@ -67,6 +67,11 @@ public interface StationDao {
     @Query("SELECT COUNT(*) FROM stations")
     int count();
 
+    /** Every station row, for the portable backup. */
+    @Query("SELECT * FROM stations")
+    @NonNull
+    List<StationEntity> getAll();
+
     @Query("SELECT * FROM stations WHERE stationUuid = :uuid LIMIT 1")
     @Nullable
     StationEntity findByUuid(@NonNull String uuid);
