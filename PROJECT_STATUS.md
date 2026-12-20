@@ -3210,3 +3210,16 @@ disabled the launcher component. Final verification: 1,591 unit tests, 0
 failures, 3 skipped; lint and the free/play debug builds successful. Recorded audio
 bytes remain explicitly deferred; see
 [portable backup evidence](validation/portable-backup/RESULTS.md).
+
+### Portable backup storage regression — fixed 2026-12-20
+
+A real user backup exposed one post-commit device regression: BOOX external
+app storage can reject `FileDescriptor.sync()` with `SyncFailedException`, so
+the pre-restore safety copy could not be written there and the restore aborted
+before changing anything. The durability sync is now best-effort while the
+write, close and atomic rename remain mandatory. The exact supplied archive
+then imported successfully in the isolated QA package: 12 favourites, 23
+unique listening-history entries, 177 stations, 3 folders, 288 unique timed
+songs and 51 settings. Final verification stayed green: 1,591 unit tests, 0
+failures, 3 skipped; lint and free/play builds successful. Details are in
+[the portable backup evidence](validation/portable-backup/RESULTS.md#9-post-commit-regression-found-with-a-real-user-backup--fixed).

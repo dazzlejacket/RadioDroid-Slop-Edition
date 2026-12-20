@@ -337,3 +337,60 @@ At the end of the device window:
   database/preferences, because workspace rules forbid writing test rows into
   user data. This is intentional and is the strongest safe verification available
   on the shared phones.
+
+---
+
+## 9. Post-commit regression found with a real user backup — fixed
+
+After the first milestone commit, a real backup exported by the user was supplied
+for debugging: 30,850 bytes, sha256
+`8a5b748076826518eabc1675678aab7e14060b4a1ad9f5d1919a82854a6bd7bd`.
+The archive itself was valid. Host parsing found one `backup.json` entry,
+12 favourites, 25 listening-history entries, 177 stations, 3 folders, 291 timed
+song rows, 0 recording schedules and 51 plain settings. It contained **no**
+`encryptedCredentials` section, because the source settings contained no
+credential values to encrypt; the export passphrase was therefore not part of
+the failure at all.
+
+The exact file was then imported on the BOOX device in the separate
+`net.programmierecke.radiodroid2.qa` package, so the user installation and user
+data were not touched. The first run reproduced the failure:
+
+```
+PortableBackupException: The safety copy before the restore could not be written,
+so nothing was restored.
+Caused by: java.io.SyncFailedException: sync failed
+```
+
+The cause was the final atomic-write hardening, which had been added after the
+first physical migration run. On this BOOX storage implementation,
+`FileDescriptor.sync()` fails even though the file write itself can complete.
+The restore correctly refused to continue without a safety copy, so no data was
+damaged; but a safety copy could never be written there.
+
+The implementation now treats that durability sync as best-effort: a
+`SyncFailedException` is logged and the close plus atomic temporary-file rename
+still decide whether the backup is usable. A write or close failure still aborts
+the restore. After the fix, the exact supplied backup imported successfully in a
+fresh QA installation:
+
+```
+favourites added: 12
+listening-history entries added: 23 (2 duplicate stream entries in the backup were skipped)
+stations added: 177
+folders added: 3
+timed songs added: 288 (3 duplicate timed rows in the backup were skipped)
+recording schedules added: 0
+settings written: 51
+```
+
+The final local verification after the fix was:
+
+```
+:app:testFreeDebugUnitTest :app:lintFreeDebug :app:assembleFreeDebug :app:assemblePlayDebug
+BUILD SUCCESSFUL in 31s
+1,591 unit tests, 0 failures, 0 errors, 3 skipped
+```
+
+Both QA packages were uninstalled after the reproduction. No RadioDroid user
+installation, user database or user preference file was touched.

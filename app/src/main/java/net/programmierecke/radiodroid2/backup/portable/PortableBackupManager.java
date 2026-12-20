@@ -219,7 +219,17 @@ public final class PortableBackupManager {
             FileOutputStream output = new FileOutputStream(temporary);
             try {
                 exportBackup(context, output, false, null, includeSongHistory);
-                output.getFD().sync();
+                try {
+                    output.getFD().sync();
+                } catch (java.io.SyncFailedException failure) {
+                    // Some Android devices expose the app-specific external
+                    // directory through a filesystem that cannot sync a file
+                    // descriptor. The write is still complete for the restore
+                    // once close() succeeds, and the rename below is the part
+                    // that keeps a partial backup from becoming visible.
+                    AppLog.w(TAG, "The backup storage could not be synchronized: "
+                            + failure.getMessage());
+                }
             } finally {
                 output.close();
             }
