@@ -1,0 +1,9 @@
+--------- beginning of main
+12-19 18:44:57.913 20630 20630 I PLAY    : DIAG what=srm window=ready samples=529200 rate=44100
+12-19 18:44:58.309 20630 20630 I PLAY    : DIAG what=srm result=no_match id=54
+12-19 18:45:27.936 20630 20630 I PLAY    : DIAG what=srm window=ready samples=529200 rate=44100
+12-19 18:45:28.204 20630 20630 I PLAY    : DIAG what=srm result=no_match id=55
+12-19 18:45:57.960 20630 20630 I PLAY    : DIAG what=srm window=ready samples=529200 rate=44100
+12-19 18:45:58.226 20630 20630 I PLAY    : DIAG what=srm result=no_match id=56
+12-19 18:46:27.986 20630 20630 I PLAY    : DIAG what=srm window=ready samples=529200 rate=44100
+12-19 18:46:28.254 20630 20630 I PLAY    : DIAG what=srm result=no_match id=57

@@ -1,0 +1,57 @@
+scrobbleradio-bbc.indieforever	accepted	shame / Feliz Navidad	artwork=false	timestamp=false
+scrobbleradio-bfffm	accepted	Los Straightjackets / Christmas in Vegas	artwork=false	timestamp=false
+scrobbleradio-blacklightradio	rejected by timestamp
+scrobbleradio-blowupradio	rejected by timestamp
+scrobbleradio-cavernfm	accepted	La Revoluci�n de Emiliano Zapa / 08 - En Medio de la Lluvia.mp3	artwork=false	timestamp=false
+scrobbleradio-cfny	accepted	JJ Wilde / Mess To Make	artwork=false	timestamp=true
+scrobbleradio-wfuv	accepted	Jethro Tull / Ring Out, Solstice Bells	artwork=false	timestamp=true
+scrobbleradio-chma	rejected by timestamp
+scrobbleradio-chop	rejected by timestamp
+scrobbleradio-cimx	accepted	Blur / Girls & Boys	artwork=false	timestamp=true
+scrobbleradio-ciut	accepted	Jungle / Casio	artwork=false	timestamp=true
+scrobbleradio-cimx-2	accepted	Blur / Girls & Boys	artwork=false	timestamp=true
+scrobbleradio-ckua	accepted	Be Good Tanyas / Rudy	artwork=false	timestamp=true
+scrobbleradio-ckut	rejected
+scrobbleradio-coloradosound	accepted	Eric Hilton / Alma Boa (feat. Natalia Clavier)	artwork=false	timestamp=true
+scrobbleradio-floodfm	rejected by timestamp
+scrobbleradio-indie1023	accepted	Sleep Club / Bellows	artwork=false	timestamp=false
+scrobbleradio-indie88	accepted	BILLY RAFFOUL / HOW TO HURT	artwork=false	timestamp=true
+scrobbleradio-indieblend	rejected by timestamp
+scrobbleradio-indiegoogleplus	accepted	Ex Cops / Black Soap	artwork=false	timestamp=true
+scrobbleradio-indiexfm	accepted	The Breeders / Cannonball	artwork=false	timestamp=true
+scrobbleradio-inhailer	rejected
+scrobbleradio-kcrweclectic24	accepted	The Verve / Lucky Man	artwork=false	timestamp=true
+scrobbleradio-kusf	accepted	Sam Roberts Band / Angola	artwork=false	timestamp=true
+scrobbleradio-kxt	accepted	Gorillaz / Orange County	artwork=false	timestamp=true
+scrobbleradio-lemellotron	rejected by timestamp
+scrobbleradio-lightning100	accepted	Tom Petty & The Heartbreakers / Something In the Air	artwork=false	timestamp=true
+scrobbleradio-loudspeaker.cafe80s	accepted	World Party / Ship of Fools	artwork=true	timestamp=true
+scrobbleradio-loudspeaker.coloradio	accepted	SF1 & Cleveland P. Jones / Games	artwork=true	timestamp=true
+scrobbleradio-loudspeaker.one	rejected by timestamp
+scrobbleradio-loudspeaker.rev6	accepted	Albert King / Kansas City	artwork=true	timestamp=true
+scrobbleradio-loudspeaker.riot	accepted	GRiZ / PS GFY (feat. Cherub)	artwork=true	timestamp=true
+scrobbleradio-midtownradio	accepted	Onion Honey / Old Joe Brook	artwork=false	timestamp=true
+scrobbleradio-newsounds	rejected
+scrobbleradio-noiseboxradio	accepted	ABC / A Christmas We Deserve	artwork=false	timestamp=false
+scrobbleradio-plazaone	accepted	ll n�thing ll / ?????? bath	artwork=false	timestamp=true
+scrobbleradio-radiolaurier	accepted	S.L.Y.C. / Look Up	artwork=false	timestamp=true
+scrobbleradio-radionovanuit	rejected
+scrobbleradio-sabotage	rejected by timestamp
+scrobbleradio-socalsound	rejected by content type
+scrobbleradio-soma.eightiesunderground	accepted	Pete Shelley / If You Ask Me (I Won't Say No)	artwork=false	timestamp=true
+scrobbleradio-soma.folkfwd	accepted	Dead Tongues / Won't Be Long	artwork=false	timestamp=true
+scrobbleradio-soma.groovesalad	accepted	Fascinating Earthbound Objects / Tested	artwork=false	timestamp=true
+scrobbleradio-soma.indiepop	accepted	No Windows / Zodiac 13	artwork=false	timestamp=true
+scrobbleradio-soma.sonicuniverse	accepted	Mark Isham / Right Off	artwork=false	timestamp=true
+scrobbleradio-soma.spacestation	accepted	Cell / Keung Yung	artwork=false	timestamp=true
+scrobbleradio-uncertainfm	rejected by timestamp
+scrobbleradio-untidyradio	rejected by timestamp
+scrobbleradio-whsn	rejected
+scrobbleradio-wicb	rejected by timestamp
+scrobbleradio-wnxp	accepted	Jobi Riccio / Buzzkill	artwork=false	timestamp=true
+scrobbleradio-wrfl	rejected
+scrobbleradio-wudr	accepted	Kenny G / Silver Bells	artwork=false	timestamp=true
+scrobbleradio-wwoz	rejected by timestamp
+scrobbleradio-x929	accepted	Every Kind MC / Calgary Co-Op	artwork=false	timestamp=true
+scrobbleradio-xrayfm	rejected
+67 exact stream URLs, 56 snapshots, 35 accepted by production parser

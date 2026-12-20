@@ -1,0 +1,68 @@
+C:\Users\grego\AppData\Local\Temp\radiodroid-acceptance-feeds
+scrobbleradio-bbc.indieforever	HTTP 200, 1689 bytes, application/json
+scrobbleradio-bfffm	HTTP 200, 410 bytes, application/json; charset=UTF-8
+scrobbleradio-blacklightradio	HTTP 200, 7510 bytes, application/json
+scrobbleradio-blowupradio	HTTP 200, 5822 bytes, application/json
+scrobbleradio-cavernfm	HTTP 200, 374 bytes, application/json; charset=utf-8
+scrobbleradio-cfny	HTTP 200, 249 bytes, application/json
+scrobbleradio-wfuv	HTTP 200, 500 bytes, application/json
+scrobbleradio-chillfiltr	HTTP 404
+scrobbleradio-chma	HTTP 200, 4036 bytes, application/json; charset=utf-8
+scrobbleradio-chop	HTTP 200, 271 bytes, text/plain
+scrobbleradio-cimx	HTTP 200, 479 bytes, application/json
+scrobbleradio-ciut	HTTP 200, 1035 bytes, application/json
+scrobbleradio-cimx-2	HTTP 200, 479 bytes, application/json
+scrobbleradio-ckua	HTTP 200, 607 bytes, application/json
+scrobbleradio-ckut	HTTP 200, 1212 bytes, application/json
+scrobbleradio-coloradosound	HTTP 200, 772 bytes, application/json
+scrobbleradio-easternalt	HTTP 404
+scrobbleradio-floodfm	HTTP 200, 6640 bytes, application/json
+scrobbleradio-indie1023	HTTP 200, 2352 bytes, application/json
+scrobbleradio-indie88	HTTP 200, 276 bytes, text/plain
+scrobbleradio-indieblend	HTTP 200, 6962 bytes, application/json
+scrobbleradio-indiegoogleplus	HTTP 200, 297 bytes, application/json; charset=utf-8
+scrobbleradio-indiexfm	HTTP 200, 833 bytes, application/json
+scrobbleradio-inhailer	HTTP 200, 431 bytes, application/json
+scrobbleradio-kcrweclectic24	HTTP 200, 1532 bytes, application/json; charset=utf-8
+scrobbleradio-krsh	HTTP 410
+scrobbleradio-kusf	HTTP 200, 5477 bytes, application/json
+scrobbleradio-kxt	HTTP 200, 467 bytes, application/json
+scrobbleradio-lemellotron	HTTP 200, 505 bytes, application/json; charset=utf-8
+scrobbleradio-lightning100	HTTP 200, 674 bytes, application/json
+scrobbleradio-loudspeaker.cafe80s	HTTP 200, 7845 bytes, application/json
+scrobbleradio-loudspeaker.coloradio	HTTP 200, 7952 bytes, application/json
+scrobbleradio-loudspeaker.one	HTTP 200, 6798 bytes, application/json
+scrobbleradio-loudspeaker.rev6	HTTP 200, 8116 bytes, application/json
+scrobbleradio-loudspeaker.riot	HTTP 200, 7507 bytes, application/json
+scrobbleradio-midtownradio	HTTP 200, 8367 bytes, application/json
+scrobbleradio-newsounds	HTTP 200, 11288 bytes, application/json
+scrobbleradio-noiseboxradio	HTTP 200, 323 bytes, application/json; charset=utf-8
+scrobbleradio-plazaone	HTTP 200, 458 bytes, application/json
+scrobbleradio-radiofrancefip	HTTP 404
+scrobbleradio-radiofrancefip.electro	HTTP 404
+scrobbleradio-radiofrancefip.jazz	HTTP 404
+scrobbleradio-radiofrancefip.rock	HTTP 404
+scrobbleradio-radiolaurier	HTTP 200, 8552 bytes, application/json
+scrobbleradio-radionovanuit	HTTP 200, 53 bytes, application/json; charset="utf-8"
+scrobbleradio-radiowestern	URLError: <urlopen error timed out>
+scrobbleradio-sabotage	HTTP 200, 478 bytes, application/json; charset=utf-8
+scrobbleradio-socalsound	HTTP 200, 183 bytes, text/html; charset=utf-8
+scrobbleradio-soma.eightiesunderground	HTTP 200, 2185 bytes, application/json
+scrobbleradio-soma.folkfwd	HTTP 200, 2223 bytes, application/json
+scrobbleradio-soma.groovesalad	HTTP 200, 2476 bytes, application/json
+scrobbleradio-soma.indiepop	HTTP 200, 2490 bytes, application/json
+scrobbleradio-soma.sonicuniverse	HTTP 200, 2509 bytes, application/json
+scrobbleradio-soma.spacestation	HTTP 200, 2756 bytes, application/json
+scrobbleradio-thecurrent	URLError: <urlopen error timed out>
+scrobbleradio-thecurrent.purple	URLError: <urlopen error timed out>
+scrobbleradio-thecurrent.radioheartland	URLError: <urlopen error timed out>
+scrobbleradio-uncertainfm	HTTP 200, 5962 bytes, application/json
+scrobbleradio-untidyradio	HTTP 200, 5780 bytes, application/json
+scrobbleradio-whsn	HTTP 200, 632 bytes, text/xml
+scrobbleradio-wicb	HTTP 200, 662 bytes, application/json
+scrobbleradio-wnxp	HTTP 200, 480 bytes, application/json
+scrobbleradio-wrfl	HTTP 200, 353 bytes, text/plain; charset=utf-8
+scrobbleradio-wudr	HTTP 200, 748 bytes, application/json
+scrobbleradio-wwoz	HTTP 200, 102838 bytes, application/json
+scrobbleradio-x929	HTTP 200, 614 bytes, application/json
+scrobbleradio-xrayfm	HTTP 200, 4 bytes, application/json; charset=UTF-8

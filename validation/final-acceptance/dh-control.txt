@@ -1,0 +1,12 @@
+tap 1875 1034
+sleep 2
+screenshot dh-grid.png
+tap 770 525
+sleep 7
+screenshot dh-browse.png
+tap 1060 590
+sleep 8
+screenshot dh-playing.png
+keycode media_pause
+keycode media_play
+quit

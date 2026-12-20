@@ -1,0 +1,16 @@
+Phone logcat checkpoints, QA process 20630, Radio Paradise in SRM-only mode
+Original capture time was local Eastern Standard Time, UTC-05:00.
+The final logcat request at minute 25 returned an empty slice. These lines
+were recorded in the live checkpoint and process-filtered ADB outputs.
+
+18:19:56.219  confirmed id=4   Washed Out — Eyes Be Closed (before screen-off)
+18:24:26.990  confirmed id=13  Arcade Fire — Speaking in Tongues (feat. David Byrne)
+18:27:57.065  confirmed id=20  La Sécurité — Detour
+18:31:27.299  confirmed id=27  Sublime — F.T.R.
+18:34:27.564  confirmed id=33  Jungle Fire — Atómico (Instrumental)
+18:37:57.807  confirmed id=40  Queens of the Stone Age — Like A Drug
+18:40:57.954  confirmed id=46  Suki Waterhouse — Notting Hill
+
+dumpsys power checkpoints at 0, 5, 10, 15, 20 and 25 minutes showed Dozing.
+dumpsys display at minute 15 showed Display State=OFF.
+The independent stream connection returned the Suki Waterhouse tag at 18:40:59.464.

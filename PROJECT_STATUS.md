@@ -3173,3 +3173,23 @@ qa debug APKs built. Full logs, screenshots and check scripts:
 Not verified: real Last.fm/ListenBrainz accounts (no credentials), a real
 Android Auto head unit, battery-delta over a long screen-off session, and the
 instrumented suite on the phone.
+
+## Final acceptance — 2026-12-19
+
+The 0.86.913-morckx release candidate is version code 109, rebuilt from local
+commit `01886c6b`. Final acceptance covered the revised Material 3 player and
+lists (phone shots re-checked in light and dark; no UI code changes needed),
+the bundled ScrobbleRadio catalogue (final parser 50 of 56 live snapshots
+accepted; CHMA now-playing mapping, decimal/scientific epoch timestamps and
+long-song duration leases fixed; WHSN XML verified via its dedicated parser),
+a real-phone recording with consecutive SRM matches, Android Auto Desktop Head
+Unit browse + five-minute playback + head-unit pause/play (PASS), and a signed
+in-place upgrade rehearsal on a disposable emulator. Final build: Free and QA
+each 1,566 unit tests, 0 failures, 3 skipped; lint 0 errors; all five app
+variants and QA instrumentation APK built. The production package stayed at
+v108 with unchanged hashes and was never overwritten; local debug/QA APKs use
+the same debug certificate as the phone's installed production APK, while
+release outputs remain unsigned and the Play upload key is unavailable. Real
+Last.fm/ListenBrainz credentials do not exist here, so real account submission
+stays unverified. See the
+[final acceptance evidence](validation/final-acceptance/RESULTS.md).
