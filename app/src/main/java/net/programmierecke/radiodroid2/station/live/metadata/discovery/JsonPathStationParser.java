@@ -74,16 +74,26 @@ final class JsonPathStationParser {
 
             String timestampRaw = readString(root, config.optString("timestampPath", ""));
             long stamp = 0;
+            long deadline = 0;
             boolean hasTimestampPath = !config.optString("timestampPath", "").isEmpty();
             if (hasTimestampPath && !timestampRaw.trim().isEmpty()) {
                 stamp = parseTimestamp(timestampRaw, config.optString("timezone", ""));
                 if (stamp <= 0) return null;
                 long age = now - stamp;
-                if (age < -30_000L || age > 6 * 60 * 1000L) return null;
+                if (age < -30_000L) return null;
+                // A now-playing feed keeps naming the current song until it ends.
+                long lease = DiscoveryTrack.CURRENT_SONG_LEASE_MS;
+                long duration = parseDurationSeconds(
+                        readString(root, config.optString("durationPath", "")));
+                if (duration > 0) lease = Math.max(lease, duration * 1000L);
+                deadline = stamp + lease;
+                if (now > deadline) return null;
             }
             String artwork = readString(root, config.optString("artworkPath", "")).trim();
             if (!artwork.matches("https://[^\\s]+")) artwork = "";
-            DiscoveryTrack track = new DiscoveryTrack(artist, title, stamp);
+            DiscoveryTrack track = deadline > 0
+                    ? new DiscoveryTrack(artist, title, stamp, false, deadline)
+                    : new DiscoveryTrack(artist, title, stamp);
             return track.withAlbum(album, artwork);
         } catch (Exception malformed) {
             return null;
@@ -123,12 +133,18 @@ final class JsonPathStationParser {
     static long parseTimestamp(String text, String timezone) {
         String value = text.trim();
         if (value.isEmpty()) return 0;
-        if (value.matches("[0-9]{1,13}(?:\\.[0-9]+)?")) {
+        if (value.matches("[-+]?[0-9]+(?:\\.[0-9]+)?(?:[eE][-+]?[0-9]+)?")) {
             try {
-                double number = Double.parseDouble(value);
-                long raw = (long) number;
-                if (raw > 100_000_000_000L) return raw;
-                if (raw > 1_000_000_000L) return raw * 1000L;
+                // org.json renders a JSON decimal such as 1797722367.0 as
+                // 1.797722367E9; parse the number, not the spelling.
+                java.math.BigDecimal number = new java.math.BigDecimal(value);
+                if (number.compareTo(new java.math.BigDecimal("100000000000")) > 0) {
+                    return number.setScale(0, java.math.RoundingMode.DOWN).longValue();
+                }
+                if (number.compareTo(new java.math.BigDecimal("1000000000")) > 0) {
+                    return number.movePointRight(3)
+                            .setScale(0, java.math.RoundingMode.DOWN).longValue();
+                }
                 return 0;
             } catch (NumberFormatException ignored) {
                 return 0;
@@ -142,6 +158,19 @@ final class JsonPathStationParser {
             if (parsed > 0) return parsed;
         }
         return 0;
+    }
+
+    private static long parseDurationSeconds(String text) {
+        String value = text.trim();
+        if (!value.matches("[0-9]{1,6}(?:\\.[0-9]+)?")) return 0;
+        try {
+            double seconds = Double.parseDouble(value);
+            // Songs, shows and DJ mixes can run for hours; the feed's own
+            // duration bounds the current-song interval, with a 4 hour cap.
+            return seconds > 0 && seconds <= 14400 ? (long) Math.ceil(seconds) : 0;
+        } catch (NumberFormatException ignored) {
+            return 0;
+        }
     }
 
     private static long parseWith(String format, String value, TimeZone zone) {

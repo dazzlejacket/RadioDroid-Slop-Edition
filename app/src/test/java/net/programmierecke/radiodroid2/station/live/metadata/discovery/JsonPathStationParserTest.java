@@ -154,6 +154,59 @@ class JsonPathStationParserTest {
     }
 
     @Test
+    void parsesScientificAndDecimalEpochTimestampsFromJson() throws Exception {
+        JSONObject config = config("{\"artistPath\":\"artist\",\"titlePath\":\"title\","
+                + "\"timestampPath\":\"played_at\"}");
+        long now = 1_700_000_000_000L;
+        String body = "{\"artist\":\"A\",\"title\":\"T\",\"played_at\":1699999999.0}";
+        DiscoveryTrack track = JsonPathStationParser.parse(config, body, now);
+        assertNotNull(track);
+        assertEquals(1_699_999_999_000L, track.stamp);
+        assertEquals(1_699_999_999_000L,
+                JsonPathStationParser.parseTimestamp("1.699999999E9", "UTC"));
+        assertTrue(track.fresh(now));
+    }
+
+    @Test
+    void longSongsStayFreshPastSixMinutesButNotPastTheirLease() throws Exception {
+        JSONObject config = config("{\"artistPath\":\"artist\",\"titlePath\":\"title\","
+                + "\"timestampPath\":\"start\",\"durationPath\":\"duration\",\"timezone\":\"UTC\"}");
+        long start = 1_700_000_000_000L;
+        String song = "{\"artist\":\"A\",\"title\":\"Long Song\","
+                + "\"start\":\"2023-11-14T22:13:20Z\",\"duration\":600}";
+        assertNotNull(JsonPathStationParser.parse(config, song, start + 8 * 60_000L));
+        assertNull(JsonPathStationParser.parse(config, song, start + 10 * 60_000L + 1));
+        String longer = song.replace("\"duration\":600", "\"duration\":900");
+        assertNotNull(JsonPathStationParser.parse(config, longer, start + 12 * 60_000L));
+        assertNull(JsonPathStationParser.parse(config, longer, start + 15 * 60_000L + 1));
+        String mix = song.replace("\"duration\":600", "\"duration\":3513");
+        assertNotNull(JsonPathStationParser.parse(config, mix, start + 35 * 60_000L));
+        assertNull(JsonPathStationParser.parse(config, mix, start + 3_514_000L));
+    }
+
+    @Test
+    void bundledChmaMappingReadsCurrentNowPlayingNotRecentHistory() throws Exception {
+        Path asset = Path.of("src/main/assets/metadata_sources.json");
+        if (!Files.isRegularFile(asset)) asset = Path.of("app/src/main/assets/metadata_sources.json");
+        DiscoveryRegistry registry = new DiscoveryRegistry(
+                new String(Files.readAllBytes(asset), StandardCharsets.UTF_8));
+        okhttp3.HttpUrl stream = okhttp3.HttpUrl.get("https://securestreams6.autopo.st:2111/");
+        DiscoveryRegistry.Entry entry = registry.find(stream, "");
+        assertNotNull(entry);
+        assertEquals("scrobbleradio-chma", entry.id);
+        long now = java.time.Instant.parse("2026-12-20T00:22:00Z").toEpochMilli();
+        String body = "{\"body\":{\"now_playing\":{\"title\":\"Winter Wonderland\","
+                + "\"artist\":\"Laufey\",\"startDate\":\"2026-12-20T00:20:40.000Z\"},"
+                + "\"recently_played\":[{\"title\":\"Christmas In Hollis\",\"artist\":\"RUN DMC\","
+                + "\"startDate\":\"2026-12-20T00:10:00.000Z\"}]}}";
+        DiscoveryTrack track = DiscoveryParsers.parse(entry.kind, "application/json", body,
+                stream, entry.identity, now, entry.config);
+        assertNotNull(track);
+        assertEquals("Winter Wonderland", track.title);
+        assertEquals("Laufey", track.artist);
+    }
+
+    @Test
     void textCleanerKeepsSongIdentityAndRemovesFuel() {
         assertEquals("Song", ScrobbleTextCleaner.cleanTitle("Song (Remastered 2011)"));
         assertEquals("Song", ScrobbleTextCleaner.cleanTitle("Song - Radio Edit"));

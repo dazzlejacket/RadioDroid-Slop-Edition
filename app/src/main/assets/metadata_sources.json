@@ -227,9 +227,9 @@
         "https://securestreams6.autopo.st:2111/"
       ],
       "config": {
-        "artistPath": "body.recently_played.0.artist",
-        "titlePath": "body.recently_played.0.title",
-        "timestampPath": "body.recently_played.0.startDate",
+        "artistPath": "body.now_playing.artist",
+        "titlePath": "body.now_playing.title",
+        "timestampPath": "body.now_playing.startDate",
         "timezone": "UTC"
       },
       "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/chma.js",
@@ -490,6 +490,7 @@
         "artistPath": "artist",
         "titlePath": "title",
         "timestampPath": "started",
+        "durationPath": "duration",
         "timezone": "America/New_York"
       },
       "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/indiegoogleplus.js",
