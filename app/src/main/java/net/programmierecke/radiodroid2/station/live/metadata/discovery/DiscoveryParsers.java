@@ -16,7 +16,9 @@ public final class DiscoveryParsers {
                 || "azuracast".equals(kind) || "infomaniak".equals(kind) || "kexp".equals(kind)
                 || "instant-audio".equals(kind) || "shoutcast-json".equals(kind)
                 || "chirp".equals(kind) || "kcrw".equals(kind)
-                || "json-path".equals(kind) || "securenet-playlist".equals(kind);
+                || "json-path".equals(kind) || "securenet-playlist".equals(kind)
+                || "spinitron".equals(kind) || "npr-composer".equals(kind)
+                || "npr-cadence".equals(kind);
     }
 
     public static DiscoveryTrack parse(String kind, String type, String body, HttpUrl stream,
@@ -36,6 +38,16 @@ public final class DiscoveryParsers {
             } else if ("securenet-playlist".equals(kind)) {
                 if (!mime.equals("text/xml") && !mime.equals("application/xml")) return null;
                 track = SecureNetPlaylistParser.parse(body, stream);
+            } else if ("spinitron".equals(kind)) {
+                if (!mime.equals("application/javascript") && !mime.equals("text/javascript")
+                        && !mime.equals("text/html")) return null;
+                track = SpinitronParser.parse(config, body, now);
+            } else if ("npr-composer".equals(kind)) {
+                if (!mime.equals("application/json") && !mime.endsWith("+json")) return null;
+                track = NprComposerParser.parse(config, body, now);
+            } else if ("npr-cadence".equals(kind)) {
+                if (!mime.equals("application/json") && !mime.endsWith("+json")) return null;
+                track = NprCadenceParser.parse(config, body, now);
             } else if ("json-path".equals(kind)) {
                 if (config == null) return null;
                 boolean jsonString = config.optBoolean("jsonString", false);

@@ -2,6 +2,7 @@ package net.programmierecke.radiodroid2.station.live.metadata.discovery;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -14,6 +15,7 @@ public final class DiscoveryRegistry {
         public final HttpUrl endpoint;
         public final JSONObject config;
         private final List<HttpUrl> streams = new ArrayList<>();
+        private final List<String> homepageHosts = new ArrayList<>();
 
         Entry(JSONObject json) throws JSONException {
             id = json.getString("id");
@@ -28,6 +30,8 @@ public final class DiscoveryRegistry {
             config = json.optJSONObject("config");
             if ("json-path".equals(kind)) {
                 validateConfig(config);
+            } else if ("spinitron".equals(kind) || "npr-composer".equals(kind) || "npr-cadence".equals(kind)) {
+                validateProviderConfig(config);
             }
             JSONArray urls = json.getJSONArray("streams");
             for (int i = 0; i < urls.length(); i++) {
@@ -38,6 +42,19 @@ public final class DiscoveryRegistry {
                 streams.add(stream);
             }
             if (streams.isEmpty()) throw new JSONException("Missing stream identity");
+            JSONArray homepages = json.optJSONArray("homepages");
+            if (homepages != null) {
+                if (homepages.length() > 16) throw new JSONException("Too many homepages");
+                for (int i = 0; i < homepages.length(); i++) {
+                    String host = normalizeHost(homepages.optString(i, ""));
+                    if (host.isEmpty() || !host.contains(".")) {
+                        throw new JSONException("Invalid homepage host");
+                    }
+                    if (!homepageHosts.contains(host)) {
+                        homepageHosts.add(host);
+                    }
+                }
+            }
             if (kind.equals("instant-audio") && (!identity.equals("11/melodia")
                     || !endpoint.toString().equals("https://api.instant.audio/data/playlist/11/melodia"))) {
                 throw new JSONException("Unapproved Instant Audio endpoint");
@@ -60,7 +77,19 @@ public final class DiscoveryRegistry {
             if (!zone.isEmpty() && !zone.matches("[A-Za-z0-9_+\\-/]{1,64}")) {
                 throw new JSONException("Invalid timezone");
             }
-            JSONArray filters = config.optJSONArray("filters");
+            validateFilters(config.optJSONArray("filters"));
+        }
+
+        private static void validateProviderConfig(JSONObject config) throws JSONException {
+            if (config == null) return;
+            String zone = config.optString("timezone", "");
+            if (!zone.isEmpty() && !zone.matches("[A-Za-z0-9_+\\-/]{1,64}")) {
+                throw new JSONException("Invalid timezone");
+            }
+            validateFilters(config.optJSONArray("filters"));
+        }
+
+        private static void validateFilters(JSONArray filters) throws JSONException {
             if (filters != null) {
                 if (filters.length() > 64) throw new JSONException("Too many filters");
                 for (int i = 0; i < filters.length(); i++) {
@@ -76,8 +105,25 @@ public final class DiscoveryRegistry {
             return path != null && path.matches("[A-Za-z0-9_$.\\-\\[\\]]{1,120}");
         }
 
+        private static String normalizeHost(String raw) {
+            if (raw == null) return "";
+            String trimmed = raw.trim();
+            if (trimmed.isEmpty()) return "";
+            HttpUrl parsed = trimmed.contains("://") ? HttpUrl.parse(trimmed) : HttpUrl.parse("https://" + trimmed);
+            if (parsed == null || !DiscoverySecurity.allowedHost(parsed)) return "";
+            String host = parsed.host().toLowerCase(Locale.ROOT);
+            return host.startsWith("www.") ? host.substring(4) : host;
+        }
+
         boolean matches(HttpUrl stream) {
-            return streams.contains(stream);
+            return stream != null && streams.contains(stream);
+        }
+
+        boolean matchesHomepage(HttpUrl homePageUrl) {
+            if (homePageUrl == null || homepageHosts.isEmpty()) return false;
+            String host = homePageUrl.host().toLowerCase(Locale.ROOT);
+            if (host.startsWith("www.")) host = host.substring(4);
+            return homepageHosts.contains(host);
         }
     }
 
@@ -100,6 +146,26 @@ public final class DiscoveryRegistry {
         Entry found = null;
         for (Entry entry : entries) {
             if (entry.matches(stream) && (manualId.isEmpty() || manualId.equals(entry.id))) {
+                if (found != null) return null;
+                found = entry;
+            }
+        }
+        return found;
+    }
+
+    /**
+     * Matches an existing station to a bundled metadata provider.
+     * Exact stream URL matches take precedence; if none matches, an unambiguous
+     * station homepage host match is used (e.g. alternate bitrate or mount of the same station).
+     */
+    public Entry find(StationFacts facts, String manualId) {
+        if (facts == null) return null;
+        Entry byStream = find(facts.streamUrl, manualId);
+        if (byStream != null) return byStream;
+        if (facts.homePageUrl == null) return null;
+        Entry found = null;
+        for (Entry entry : entries) {
+            if (entry.matchesHomepage(facts.homePageUrl) && (manualId.isEmpty() || manualId.equals(entry.id))) {
                 if (found != null) return null;
                 found = entry;
             }

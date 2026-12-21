@@ -21,8 +21,10 @@ import net.programmierecke.radiodroid2.http.MetadataHttpClient;
 import okhttp3.Call;
 import okhttp3.Dns;
 import okhttp3.HttpUrl;
+import okhttp3.MediaType;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
+import okhttp3.RequestBody;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
 
@@ -111,7 +113,7 @@ public final class MetadataDiscovery implements AutoCloseable {
         this.mode = mode;
         this.manualId = manualId == null ? "" : manualId;
         HttpUrl stream = facts.streamUrl;
-        boolean exactRegisteredQuery = stream != null && registry.find(stream, "") != null
+        boolean exactRegisteredQuery = stream != null && registry.find(facts, "") != null
                 && DiscoverySecurity.allowedUrl(stream.newBuilder().query(null).build());
         if (!enabled || !directNetwork || "disabled".equals(mode)
                 || (!PlatformEndpointResolver.safeStream(stream) && !exactRegisteredQuery)) return;
@@ -140,7 +142,18 @@ public final class MetadataDiscovery implements AutoCloseable {
         try {
             SourceCandidate remembered = rememberedBinding();
             final long[] requests = {0};
-            MetadataSourceResolver.Fetcher fetcher = url -> fetch(token, url, deadline, requests);
+            MetadataSourceResolver.Fetcher fetcher = new MetadataSourceResolver.PostFetcher() {
+                @Override
+                public MetadataSourceResolver.SourceDocument fetch(@NonNull HttpUrl url) {
+                    return MetadataDiscovery.this.fetch(token, url, deadline, requests, null);
+                }
+
+                @Override
+                public MetadataSourceResolver.SourceDocument postJson(@NonNull HttpUrl url,
+                                                                      @NonNull String jsonBody) {
+                    return MetadataDiscovery.this.fetch(token, url, deadline, requests, jsonBody);
+                }
+            };
             MetadataSourceResolver.Resolution resolution = MetadataSourceResolver.resolve(
                     facts, registry, "manual".equals(mode) ? manualId : "", remembered, fetcher,
                     System.currentTimeMillis());
@@ -217,7 +230,8 @@ public final class MetadataDiscovery implements AutoCloseable {
     }
 
     @Nullable
-    private MetadataSourceResolver.SourceDocument fetch(long token, HttpUrl url, long deadline, long[] requests) {
+    private MetadataSourceResolver.SourceDocument fetch(long token, HttpUrl url, long deadline,
+                                                        long[] requests, @Nullable String jsonPostBody) {
         if (requests[0] >= MetadataSourceResolver.MAX_DOCUMENTS + 4 || System.nanoTime() >= deadline
                 || !isCurrent(token)) return null;
         if (!DiscoverySecurity.allowedUrl(url.newBuilder().query(null).build())
@@ -225,9 +239,14 @@ public final class MetadataDiscovery implements AutoCloseable {
             return null;
         }
         requests[0]++;
-        Call call = client.newCall(new Request.Builder().url(url)
-                .header("Accept", "application/json,application/xml,text/xml,text/html")
-                .header("Cache-Control", "no-cache").build());
+        Request.Builder requestBuilder = new Request.Builder().url(url)
+                .header("Accept", "application/json,application/javascript,text/javascript,application/xml,text/xml,text/html")
+                .header("Cache-Control", "no-cache");
+        if (jsonPostBody != null) {
+            requestBuilder.post(RequestBody.create(
+                    MediaType.get("application/json; charset=utf-8"), jsonPostBody));
+        }
+        Call call = client.newCall(requestBuilder.build());
         call.timeout().timeout(Math.max(1, Math.min(12000,
                 TimeUnit.NANOSECONDS.toMillis(deadline - System.nanoTime()))), TimeUnit.MILLISECONDS);
         synchronized (this) {
@@ -241,6 +260,7 @@ public final class MetadataDiscovery implements AutoCloseable {
             String mime = type.split(";", 2)[0].trim().toLowerCase(Locale.ROOT);
             if (!mime.startsWith("application/json") && !mime.startsWith("application/xml")
                     && !mime.startsWith("text/xml") && !mime.startsWith("text/html")
+                    && !mime.startsWith("application/javascript") && !mime.startsWith("text/javascript")
                     && !mime.endsWith("+json")) return null;
             ByteArrayOutputStream data = new ByteArrayOutputStream();
             byte[] buffer = new byte[4096];

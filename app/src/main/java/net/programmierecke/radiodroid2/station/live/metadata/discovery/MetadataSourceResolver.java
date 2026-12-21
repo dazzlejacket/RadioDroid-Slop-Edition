@@ -98,6 +98,15 @@ public final class MetadataSourceResolver {
     }
 
     /**
+     * Optional extension of {@link Fetcher} for providers that require a JSON POST request
+     * (such as NPR Cadence widget endpoints).
+     */
+    public interface PostFetcher extends Fetcher {
+        @Nullable
+        SourceDocument postJson(@NonNull HttpUrl url, @NonNull String jsonBody);
+    }
+
+    /**
      * What the search found.
      */
     public static final class Resolution {
@@ -176,9 +185,9 @@ public final class MetadataSourceResolver {
         // The place that was proven before.
         if (remembered != null) {
             SourceCandidate candidate = remembered;
-            if (registry != null && "json-path".equals(candidate.kind) && candidate.config == null) {
+            if (registry != null && candidate.config == null) {
                 DiscoveryRegistry.Entry entry = registry.findByEndpoint(candidate.url, candidate.kind);
-                if (entry != null) candidate = candidate.withConfig(entry.config);
+                if (entry != null && entry.config != null) candidate = candidate.withConfig(entry.config);
             }
             tried.add(candidate);
             DiscoveryTrack track = read(candidate, stream, "", fetcher, now);
@@ -189,7 +198,7 @@ public final class MetadataSourceResolver {
 
         // A place that the app ships with.
         if (registry != null) {
-            DiscoveryRegistry.Entry entry = registry.find(stream, "");
+            DiscoveryRegistry.Entry entry = registry.find(facts, "");
             if (entry != null) {
                 SourceCandidate registered = new SourceCandidate(entry.endpoint, entry.kind,
                         MetadataSourceTier.PLATFORM, MetadataIdentityProof.PLATFORM_MOUNT,
@@ -358,7 +367,12 @@ public final class MetadataSourceResolver {
     @Nullable
     private static DiscoveryTrack read(SourceCandidate candidate, HttpUrl stream, String identity,
                                         Fetcher fetcher, long now) {
-        SourceDocument document = fetcher.fetch(candidate.url);
+        SourceDocument document;
+        if ("npr-cadence".equals(candidate.kind) && fetcher instanceof PostFetcher) {
+            document = ((PostFetcher) fetcher).postJson(candidate.url, "{}");
+        } else {
+            document = fetcher.fetch(candidate.url);
+        }
         if (document == null) {
             return null;
         }
