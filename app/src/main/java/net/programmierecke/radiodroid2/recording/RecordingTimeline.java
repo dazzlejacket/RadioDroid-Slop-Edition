@@ -216,6 +216,34 @@ public final class RecordingTimeline {
     }
 
     /**
+     * Returns the song active at {@code positionMillis} during playback, or {@code null}
+     * if the timeline is empty or {@code positionMillis} precedes the first entry.
+     */
+    @Nullable
+    public static Entry entryAt(@NonNull List<Entry> entries, long positionMillis) {
+        if (entries.isEmpty() || positionMillis < 0L) {
+            return null;
+        }
+        Entry active = null;
+        for (Entry entry : entries) {
+            if (entry.offsetMillis <= positionMillis) {
+                active = entry;
+            } else {
+                break;
+            }
+        }
+        return active;
+    }
+
+    /**
+     * Returns the song active at {@code positionMillis} during playback, or {@code null}.
+     */
+    @Nullable
+    public Entry entryAt(long positionMillis) {
+        return entryAt(entries, positionMillis);
+    }
+
+    /**
      * The moment at which the recording ends.
      *
      * @param lengthMillis the length of the recording.

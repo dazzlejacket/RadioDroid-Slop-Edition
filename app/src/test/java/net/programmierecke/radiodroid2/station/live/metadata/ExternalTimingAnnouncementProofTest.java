@@ -87,9 +87,15 @@ class ExternalTimingAnnouncementProofTest {
         assertTrue(proven.mayPublishSongTags());
         assertTrue(verifier.verifiedByAnnouncement(proven.getSongArtist(), proven.getSongTitle(), 301000));
 
-        NormalizedTrackMetadata unproven = song("Second", "Song two", MetadataSource.DISCOVERY);
-        assertEquals(TrackFreshness.RECENT, unproven.getFreshness());
-        assertFalse(unproven.mayPublishSongTags());
+        NormalizedTrackMetadata recent = song("Second", "Song two", MetadataSource.DISCOVERY);
+        assertEquals(TrackFreshness.RECENT, recent.getFreshness());
+        assertTrue(recent.mayPublishSongTags());
+
+        NormalizedTrackMetadata stale = recent.withFreshness(TrackFreshness.STALE);
+        assertFalse(stale.mayPublishSongTags());
+
+        NormalizedTrackMetadata undated = recent.withFreshness(TrackFreshness.UNKNOWN);
+        assertFalse(undated.mayPublishSongTags());
     }
 
     @Test void aStationWithoutAnnouncementsNeverProvesAnything() {

@@ -87,18 +87,27 @@ public final class LfmSettings {
                 .apply();
     }
 
-    /** The API key, or an empty string. */
+    /** The API key (user override if set, otherwise BuildConfig default), or an empty string. */
     @NonNull
     public static String getApiKey(@NonNull Context context) {
-        String value = preferences(context).getString(PREF_API_KEY, "");
-        return value == null ? "" : value.trim();
+        return resolveCredential(preferences(context).getString(PREF_API_KEY, ""),
+                net.programmierecke.radiodroid2.BuildConfig.LASTFM_API_KEY);
     }
 
-    /** The API secret, or an empty string. */
+    /** The API secret (user override if set, otherwise BuildConfig default), or an empty string. */
     @NonNull
     public static String getApiSecret(@NonNull Context context) {
-        String value = preferences(context).getString(PREF_API_SECRET, "");
-        return value == null ? "" : value.trim();
+        return resolveCredential(preferences(context).getString(PREF_API_SECRET, ""),
+                net.programmierecke.radiodroid2.BuildConfig.LASTFM_API_SECRET);
+    }
+
+    @NonNull
+    static String resolveCredential(@Nullable String preferenceValue, @Nullable String buildDefault) {
+        String pref = preferenceValue == null ? "" : preferenceValue.trim();
+        if (!pref.isEmpty()) {
+            return pref;
+        }
+        return buildDefault == null ? "" : buildDefault.trim();
     }
 
     /** Whether an API key is configured. */

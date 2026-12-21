@@ -50,11 +50,14 @@ class AutomaticMetadataPolicyTest {
         tracker.reset();
         assertTrue(tracker.isNewEvent(normalized(MetadataSource.STREAM_ID3, TrackFreshness.VERIFIED, 0)));
     }
-    @Test void pausedOrUnverifiedMetadataCannotAddListeningHistory() {
+    @Test void pausedOrStaleMetadataCannotAddListeningHistory() {
         NormalizedTrackMetadata stream = normalized(MetadataSource.STREAM, TrackFreshness.VERIFIED, 0);
         assertFalse(stream.shouldRecordEvent(false));
         assertTrue(stream.shouldRecordEvent(true));
-        assertFalse(normalized(MetadataSource.DISCOVERY, TrackFreshness.RECENT, NOW).shouldRecordEvent(true));
+        assertTrue(normalized(MetadataSource.DISCOVERY, TrackFreshness.RECENT, NOW).shouldRecordEvent(true));
+        assertFalse(normalized(MetadataSource.DISCOVERY, TrackFreshness.RECENT, NOW).shouldRecordEvent(false));
+        assertFalse(normalized(MetadataSource.DISCOVERY, TrackFreshness.STALE, NOW).shouldRecordEvent(true));
+        assertFalse(normalized(MetadataSource.DISCOVERY, TrackFreshness.UNKNOWN, 0).shouldRecordEvent(true));
     }
     @Test void audioTagsRemainSeparatedForAndroidAutoAndPano() {
         androidx.media3.common.MediaMetadata tags = MediaMetadataFactory.buildMediaMetadata(
@@ -63,11 +66,23 @@ class AutomaticMetadataPolicyTest {
         assertEquals("Prince", tags.artist.toString());
         assertEquals("Station", tags.albumTitle.toString());
     }
-    @Test void unverifiedExternalLogDoesNotBecomeScrobbleableAudio() {
-        androidx.media3.common.MediaMetadata tags = MediaMetadataFactory.buildMediaMetadata(
+    @Test void freshDiscoveryPublishesForPanoAndStaleExternalLogIsWithheld() {
+        androidx.media3.common.MediaMetadata freshTags = MediaMetadataFactory.buildMediaMetadata(
                 normalized(MetadataSource.DISCOVERY, TrackFreshness.RECENT, NOW));
-        assertNull(tags.title);
-        assertNull(tags.artist);
-        assertEquals("Station", tags.albumTitle.toString());
+        assertEquals("How Come U Don't Love Me", freshTags.title.toString());
+        assertEquals("Prince", freshTags.artist.toString());
+        assertEquals("Station", freshTags.albumTitle.toString());
+
+        androidx.media3.common.MediaMetadata staleTags = MediaMetadataFactory.buildMediaMetadata(
+                normalized(MetadataSource.DISCOVERY, TrackFreshness.STALE, NOW));
+        assertNull(staleTags.title);
+        assertNull(staleTags.artist);
+        assertEquals("Station", staleTags.albumTitle.toString());
+
+        androidx.media3.common.MediaMetadata undatedTags = MediaMetadataFactory.buildMediaMetadata(
+                normalized(MetadataSource.DISCOVERY, TrackFreshness.UNKNOWN, 0));
+        assertNull(undatedTags.title);
+        assertNull(undatedTags.artist);
+        assertEquals("Station", undatedTags.albumTitle.toString());
     }
 }

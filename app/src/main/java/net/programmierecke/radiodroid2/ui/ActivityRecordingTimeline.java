@@ -14,6 +14,8 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.support.v4.media.session.MediaSessionCompat;
+import android.support.v4.media.session.PlaybackStateCompat;
 import android.view.LayoutInflater;
 import android.view.MenuItem;
 import android.view.View;
@@ -34,10 +36,18 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import net.programmierecke.radiodroid2.R;
+import net.programmierecke.radiodroid2.RadioDroidApp;
 import net.programmierecke.radiodroid2.logging.AppLog;
 import net.programmierecke.radiodroid2.recording.DataRecording;
 import net.programmierecke.radiodroid2.recording.RecordingTimeline;
 import net.programmierecke.radiodroid2.recording.RecordingTimelineStore;
+import net.programmierecke.radiodroid2.service.MediaMetadataFactory;
+import net.programmierecke.radiodroid2.station.live.metadata.lastfm.LfmApiClient;
+import net.programmierecke.radiodroid2.station.live.metadata.lastfm.LfmScrobbler;
+import net.programmierecke.radiodroid2.station.live.metadata.lastfm.LfmSettings;
+import net.programmierecke.radiodroid2.station.live.metadata.listenbrainz.ListenBrainzApiClient;
+import net.programmierecke.radiodroid2.station.live.metadata.listenbrainz.ListenBrainzScrobbler;
+import net.programmierecke.radiodroid2.station.live.metadata.listenbrainz.ListenBrainzSettings;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -80,8 +90,14 @@ public class ActivityRecordingTimeline extends AppCompatActivity {
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final List<RecordingTimeline.Entry> songs = new ArrayList<>();
     private final ExecutorService reader = Executors.newSingleThreadExecutor();
+    private final ExecutorService scrobbleExecutor = Executors.newSingleThreadExecutor();
 
     private ExoPlayer player;
+    private MediaSessionCompat mediaSession;
+    private LfmScrobbler lfmScrobbler;
+    private ListenBrainzScrobbler listenBrainzScrobbler;
+    private RecordingTimeline.Entry activeSong;
+    private String recordingLabel = "";
     private SeekBar seekBar;
     private TextView positionView;
     private TextView emptyView;
@@ -123,8 +139,9 @@ public class ActivityRecordingTimeline extends AppCompatActivity {
 
         final TextView nameView = findViewById(R.id.textViewRecordingName);
         final String name = getIntent().getStringExtra(EXTRA_NAME);
-        nameView.setText((name == null || name.isEmpty())
-                ? getString(R.string.recording_timeline_title) : name);
+        recordingLabel = (name == null || name.isEmpty())
+                ? getString(R.string.recording_timeline_title) : name;
+        nameView.setText(recordingLabel);
 
         seekBar = findViewById(R.id.seekBarRecording);
         positionView = findViewById(R.id.textViewPosition);
@@ -161,7 +178,35 @@ public class ActivityRecordingTimeline extends AppCompatActivity {
         list.setAdapter(adapter);
 
         readTheSongs();
+        setupPlaybackSessionAndScrobblers();
         makeThePlayer();
+    }
+
+    private void setupPlaybackSessionAndScrobblers() {
+        mediaSession = new MediaSessionCompat(this, TAG);
+        mediaSession.setFlags(MediaSessionCompat.FLAG_HANDLES_MEDIA_BUTTONS
+                | MediaSessionCompat.FLAG_HANDLES_TRANSPORT_CONTROLS);
+
+        final RadioDroidApp app = (RadioDroidApp) getApplication();
+        lfmScrobbler = new LfmScrobbler(scrobbleExecutor,
+                LfmSettings.getMinimumListeningSeconds(this));
+        if (LfmSettings.hasApiKey(this)) {
+            lfmScrobbler.setClient(new LfmApiClient(app.getHttpClient(),
+                    LfmSettings.getApiKey(this), LfmSettings.getApiSecret(this),
+                    LfmSettings.getApiBase(this)));
+        }
+        lfmScrobbler.setSessionKey(LfmSettings.getSessionKey(this));
+        lfmScrobbler.setEnabled(LfmSettings.isEnabled(this));
+
+        listenBrainzScrobbler = new ListenBrainzScrobbler(scrobbleExecutor,
+                LfmSettings.getMinimumListeningSeconds(this));
+        final String lbToken = ListenBrainzSettings.getToken(this);
+        if (!lbToken.isEmpty()) {
+            listenBrainzScrobbler.setClient(new ListenBrainzApiClient(
+                    app.getHttpClient(), lbToken, ListenBrainzSettings.getApiBase(this)));
+        }
+        listenBrainzScrobbler.setToken(lbToken);
+        listenBrainzScrobbler.setEnabled(ListenBrainzSettings.isEnabled(this));
     }
 
     @Override
@@ -179,6 +224,18 @@ public class ActivityRecordingTimeline extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         reader.shutdownNow();
+        scrobbleExecutor.shutdownNow();
+        if (lfmScrobbler != null) {
+            lfmScrobbler.reset();
+        }
+        if (listenBrainzScrobbler != null) {
+            listenBrainzScrobbler.reset();
+        }
+        if (mediaSession != null) {
+            mediaSession.setActive(false);
+            mediaSession.release();
+            mediaSession = null;
+        }
         if (player != null) {
             player.release();
             player = null;
@@ -246,11 +303,15 @@ public class ActivityRecordingTimeline extends AppCompatActivity {
                 @Override
                 public void onIsPlayingChanged(boolean isPlaying) {
                     showTheButtonOfThePlayback();
+                    onRecordingPlaybackStateChanged(isPlaying);
                 }
 
                 @Override
                 public void onPlaybackStateChanged(int state) {
                     showTheButtonOfThePlayback();
+                    if (state == Player.STATE_ENDED) {
+                        onRecordingPlaybackStateChanged(false);
+                    }
                 }
             });
         } catch (Exception failure) {
@@ -302,8 +363,70 @@ public class ActivityRecordingTimeline extends AppCompatActivity {
             } else {
                 positionView.setText(RecordingTimeline.formatTheTime(position));
             }
+            if (player.isPlaying()) {
+                publishActiveSong(position);
+            }
         }
         handler.postDelayed(this::tick, TICK_MILLIS);
+    }
+
+    private void onRecordingPlaybackStateChanged(boolean playing) {
+        final long now = System.currentTimeMillis();
+        if (lfmScrobbler != null) {
+            lfmScrobbler.onPlaybackChanged(playing, now);
+        }
+        if (listenBrainzScrobbler != null) {
+            listenBrainzScrobbler.onPlaybackChanged(playing, now);
+        }
+        if (mediaSession != null) {
+            final long pos = player != null ? Math.max(0L, player.getCurrentPosition()) : 0L;
+            final int state = playing ? PlaybackStateCompat.STATE_PLAYING : PlaybackStateCompat.STATE_PAUSED;
+            mediaSession.setPlaybackState(new PlaybackStateCompat.Builder()
+                    .setState(state, pos, playing ? 1.0f : 0.0f)
+                    .setActions(PlaybackStateCompat.ACTION_PLAY | PlaybackStateCompat.ACTION_PAUSE)
+                    .build());
+            mediaSession.setActive(playing);
+        }
+        if (playing && player != null) {
+            publishActiveSong(Math.max(0L, player.getCurrentPosition()));
+        }
+    }
+
+    private void publishActiveSong(long positionMillis) {
+        final RecordingTimeline.Entry entry = RecordingTimeline.entryAt(songs, positionMillis);
+        final long now = System.currentTimeMillis();
+        if (entry != activeSong) {
+            activeSong = entry;
+            if (entry != null) {
+                if (mediaSession != null) {
+                    final androidx.media3.common.MediaMetadata model =
+                            MediaMetadataFactory.buildMediaMetadata(entry.title, entry.artist, recordingLabel);
+                    mediaSession.setMetadata(MediaMetadataFactory.toMediaMetadataCompat(model, null));
+                    mediaSession.setPlaybackState(new PlaybackStateCompat.Builder()
+                            .setState(PlaybackStateCompat.STATE_PLAYING, positionMillis, 1.0f)
+                            .setActions(PlaybackStateCompat.ACTION_PLAY | PlaybackStateCompat.ACTION_PAUSE)
+                            .build());
+                    mediaSession.setActive(true);
+                }
+                final String broadcastId = recordingLabel + "#" + entry.offsetMillis;
+                if (lfmScrobbler != null) {
+                    lfmScrobbler.onTrackChanged(entry.artist, entry.title, recordingLabel, broadcastId, now, now);
+                    lfmScrobbler.onPlaybackChanged(true, now);
+                }
+                if (listenBrainzScrobbler != null) {
+                    listenBrainzScrobbler.onTrackChanged(entry.artist, entry.title, recordingLabel, broadcastId, now, now);
+                    listenBrainzScrobbler.onPlaybackChanged(true, now);
+                }
+            }
+        }
+        if (activeSong != null) {
+            if (lfmScrobbler != null) {
+                lfmScrobbler.tick(now);
+            }
+            if (listenBrainzScrobbler != null) {
+                listenBrainzScrobbler.tick(now);
+            }
+        }
     }
 
     /**

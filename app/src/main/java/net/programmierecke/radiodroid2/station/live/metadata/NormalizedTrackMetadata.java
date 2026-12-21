@@ -267,11 +267,16 @@ public final class NormalizedTrackMetadata {
         return !songTitle.isEmpty() || !songArtist.isEmpty();
     }
 
-    /** A newly discovered play log is display evidence, not proof of the audio on a delayed relay. */
+    /**
+     * Whether this track's song tags may be published to the notification, MediaSession
+     * (e.g. Pano Scrobbler), car head unit, history, and built-in scrobblers.
+     *
+     * <p>Fresh ({@link TrackFreshness#RECENT} or {@link TrackFreshness#VERIFIED}) records from
+     * custom URLs and matched discovery providers (such as Spinitron, NPR Composer/Cadence, KEXP,
+     * Live365) are published; stale or undated records are withheld.</p>
+     */
     public boolean mayPublishSongTags() {
-        if (source == MetadataSource.CUSTOM_URL) {
-            // A stale or undated custom record must never reach the
-            // notification, the MediaSession, the car, history or scrobbling.
+        if (source == MetadataSource.CUSTOM_URL || source == MetadataSource.DISCOVERY) {
             return freshness == TrackFreshness.RECENT || freshness == TrackFreshness.VERIFIED;
         }
         return !source.requiresVerificationToPublish()

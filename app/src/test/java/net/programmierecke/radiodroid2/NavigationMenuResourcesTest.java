@@ -86,6 +86,24 @@ class NavigationMenuResourcesTest {
     }
 
     @Test
+    @DisplayName("Favorites is always first ahead of Stations in bottom navigation and drawer")
+    void favoritesIsAlwaysFirst() {
+        final List<String> bottomNavigation = itemIdsOf("menu_bottom_navigation.xml");
+        assertTrue(bottomNavigation.size() >= 2);
+        assertTrue("nav_item_starred".equals(bottomNavigation.get(0)),
+                "Favorites must be first in bottom navigation");
+        assertTrue("nav_item_stations".equals(bottomNavigation.get(1)),
+                "Stations must be second in bottom navigation");
+
+        final List<String> drawer = itemIdsOf("menu_drawer.xml");
+        assertTrue(drawer.size() >= 2);
+        assertTrue("nav_item_starred".equals(drawer.get(0)),
+                "Favorites must be first in drawer");
+        assertTrue("nav_item_stations".equals(drawer.get(1)),
+                "Stations must be second in drawer");
+    }
+
+    @Test
     @DisplayName("The screens can ask for the button of the drawer")
     void theScreensCanAskForTheButtonOfTheDrawer() throws NoSuchMethodException {
         final Method showDrawerButton = ActivityMain.class.getMethod("showDrawerButton");
