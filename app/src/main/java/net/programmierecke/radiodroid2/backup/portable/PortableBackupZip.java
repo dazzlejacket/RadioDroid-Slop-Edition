@@ -3,6 +3,7 @@ package net.programmierecke.radiodroid2.backup.portable;
 import androidx.annotation.NonNull;
 
 import java.io.ByteArrayOutputStream;
+import java.io.FilterOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -31,10 +32,24 @@ public final class PortableBackupZip {
     private PortableBackupZip() {
     }
 
-    /** Writes a backup JSON document into a zip stream. */
+    /**
+     * Writes a backup JSON document into a zip stream without closing the
+     * caller's underlying stream, so callers can flush or fsync before closing.
+     */
     public static void writeBackupJson(@NonNull OutputStream output, @NonNull String json)
             throws IOException {
-        ZipOutputStream zip = new ZipOutputStream(output);
+        OutputStream nonClosing = new FilterOutputStream(output) {
+            @Override
+            public void write(byte[] b, int off, int len) throws IOException {
+                out.write(b, off, len);
+            }
+
+            @Override
+            public void close() throws IOException {
+                out.flush();
+            }
+        };
+        ZipOutputStream zip = new ZipOutputStream(nonClosing);
         try {
             zip.putNextEntry(new ZipEntry(BACKUP_ENTRY));
             zip.write(json.getBytes(UTF8));

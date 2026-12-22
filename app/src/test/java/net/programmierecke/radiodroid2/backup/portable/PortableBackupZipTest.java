@@ -6,9 +6,14 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.nio.file.Path;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
@@ -56,6 +61,18 @@ class PortableBackupZipTest {
 
         assertThrows(PortableBackupException.class,
                 () -> PortableBackupZip.readBackupJson(new ByteArrayInputStream(bytes.toByteArray())));
+    }
+
+    @Test
+    void writingLeavesTheCallerStreamOpenForFsync(@TempDir Path tempDir) throws Exception {
+        File target = tempDir.resolve("backup.rdbackup").toFile();
+        try (FileOutputStream output = new FileOutputStream(target)) {
+            PortableBackupZip.writeBackupJson(output, "{\"format\":\"fsync-test\"}");
+            output.getFD().sync();
+        }
+        try (FileInputStream input = new FileInputStream(target)) {
+            assertEquals("{\"format\":\"fsync-test\"}", PortableBackupZip.readBackupJsonText(input));
+        }
     }
 
 }

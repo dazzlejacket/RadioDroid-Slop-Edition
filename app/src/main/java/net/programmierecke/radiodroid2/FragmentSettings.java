@@ -52,6 +52,7 @@ import com.bytehamster.lib.preferencesearch.SearchPreference;
 
 import net.programmierecke.radiodroid2.backup.portable.PortableBackupCrypto;
 import net.programmierecke.radiodroid2.backup.portable.PortableBackupData;
+import net.programmierecke.radiodroid2.backup.portable.PortableBackupException;
 import net.programmierecke.radiodroid2.backup.portable.PortableBackupFormat;
 import net.programmierecke.radiodroid2.backup.portable.PortableBackupManager;
 import net.programmierecke.radiodroid2.backup.portable.PortableBackupResult;
@@ -949,6 +950,11 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
     }
 
     private void startPortableBackupExport(@NonNull Uri uri) {
+        if (!isAdded()) {
+            clearPendingExportPassphrase();
+            return;
+        }
+        final Context appContext = requireContext().getApplicationContext();
         final char[] passphrase = pendingExportPassphrase;
         pendingExportPassphrase = null;
         final boolean includeCredentials = portableBackupWantsCredentials();
@@ -957,48 +963,56 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
         new Thread(() -> {
             try {
                 PortableBackupResult result;
-                OutputStream output = requireContext().getContentResolver().openOutputStream(uri, "wt");
+                OutputStream output = appContext.getContentResolver().openOutputStream(uri, "wt");
                 if (output == null) {
                     throw new java.io.IOException("The backup file could not be opened.");
                 }
                 try {
-                    result = PortableBackupManager.exportBackup(requireContext(), output,
+                    result = PortableBackupManager.exportBackup(appContext, output,
                             includeCredentials, passphrase, includeSongHistory);
                 } finally {
                     output.close();
                 }
                 PortableBackupCrypto.clear(passphrase);
                 final PortableBackupResult exported = result;
+                final String doneMessage = appContext.getString(R.string.portable_backup_export_done,
+                        exported.favouritesAdded, exported.stationsAdded, exported.foldersAdded,
+                        exported.recordingSchedulesAdded);
                 runOnUiThread(() -> {
                     hidePortableBackupProgress();
-                    Toast.makeText(getContext(), getString(R.string.portable_backup_export_done,
-                            exported.favouritesAdded, exported.stationsAdded, exported.foldersAdded,
-                            exported.recordingSchedulesAdded), Toast.LENGTH_LONG).show();
+                    Toast.makeText(appContext, doneMessage, Toast.LENGTH_LONG).show();
                 });
             } catch (Exception e) {
                 PortableBackupCrypto.clear(passphrase);
                 AppLog.w("PortableBackupUI", "The portable backup export failed: " + e);
+                final String message = portableBackupErrorMessage(appContext, e);
                 runOnUiThread(() -> {
                     hidePortableBackupProgress();
-                    Toast.makeText(getContext(), R.string.portable_backup_failed, Toast.LENGTH_LONG).show();
+                    Toast.makeText(appContext, message, Toast.LENGTH_LONG).show();
                 });
             }
         }, "PortableBackupExport").start();
     }
 
     private void startPortableBackupShare(final char[] passphrase) {
+        if (!isAdded()) {
+            PortableBackupCrypto.clear(passphrase);
+            return;
+        }
+        final Context appContext = requireContext().getApplicationContext();
         final boolean includeCredentials = portableBackupWantsCredentials();
         final boolean includeSongHistory = portableBackupWantsSongHistory();
         showPortableBackupProgress(R.string.portable_backup_working_export);
         new Thread(() -> {
             try {
-                final File file = PortableBackupSharer.writeShareFile(requireContext(),
+                final File file = PortableBackupSharer.writeShareFile(appContext,
                         includeCredentials, passphrase, includeSongHistory);
                 PortableBackupCrypto.clear(passphrase);
                 runOnUiThread(() -> {
                     hidePortableBackupProgress();
-                    if (!PortableBackupSharer.share(requireContext(), file)) {
-                        Toast.makeText(getContext(), R.string.portable_backup_share_failed,
+                    Context shareContext = getContext() != null ? getContext() : appContext;
+                    if (!PortableBackupSharer.share(shareContext, file)) {
+                        Toast.makeText(appContext, R.string.portable_backup_share_failed,
                                 Toast.LENGTH_LONG).show();
                     }
                 });
@@ -1007,7 +1021,7 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
                 AppLog.w("PortableBackupUI", "The portable backup share failed: " + e);
                 runOnUiThread(() -> {
                     hidePortableBackupProgress();
-                    Toast.makeText(getContext(), R.string.portable_backup_share_failed,
+                    Toast.makeText(appContext, R.string.portable_backup_share_failed,
                             Toast.LENGTH_LONG).show();
                 });
             }
@@ -1027,11 +1041,15 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
     }
 
     private void inspectPortableBackup(@NonNull Uri uri) {
+        if (!isAdded()) {
+            return;
+        }
+        final Context appContext = requireContext().getApplicationContext();
         new Thread(() -> {
             boolean hasCredentials = false;
-            boolean failed = false;
+            String errorMessage = null;
             try {
-                InputStream input = requireContext().getContentResolver().openInputStream(uri);
+                InputStream input = appContext.getContentResolver().openInputStream(uri);
                 if (input == null) {
                     throw new java.io.IOException("The backup file could not be opened.");
                 }
@@ -1043,14 +1061,14 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
                     input.close();
                 }
             } catch (Exception e) {
-                failed = true;
+                errorMessage = portableBackupErrorMessage(appContext, e);
                 AppLog.w("PortableBackupUI", "The portable backup could not be read: " + e);
             }
             final boolean credentials = hasCredentials;
-            final boolean broken = failed;
+            final String failure = errorMessage;
             runOnUiThread(() -> {
-                if (broken) {
-                    Toast.makeText(getContext(), R.string.portable_backup_failed, Toast.LENGTH_LONG).show();
+                if (failure != null) {
+                    Toast.makeText(appContext, failure, Toast.LENGTH_LONG).show();
                 } else if (credentials) {
                     askForImportBackupPassphrase(uri);
                 } else {
@@ -1096,63 +1114,92 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
     }
 
     private void startPortableBackupImport(@NonNull Uri uri, final char[] passphrase) {
+        if (!isAdded()) {
+            PortableBackupCrypto.clear(passphrase);
+            return;
+        }
+        final Context appContext = requireContext().getApplicationContext();
         showPortableBackupProgress(R.string.portable_backup_working_import);
         new Thread(() -> {
             try {
-                InputStream input = requireContext().getContentResolver().openInputStream(uri);
+                InputStream input = appContext.getContentResolver().openInputStream(uri);
                 if (input == null) {
                     throw new java.io.IOException("The backup file could not be opened.");
                 }
-                finishPortableBackupImport(input, passphrase);
+                finishPortableBackupImport(appContext, input, passphrase);
             } catch (Exception e) {
-                failPortableBackupImport(passphrase, e);
+                failPortableBackupImport(appContext, passphrase, e);
             }
         }, "PortableBackupImport").start();
     }
 
     private void startPortableBackupImport(@NonNull File file, final char[] passphrase) {
+        if (!isAdded()) {
+            PortableBackupCrypto.clear(passphrase);
+            return;
+        }
+        final Context appContext = requireContext().getApplicationContext();
         showPortableBackupProgress(R.string.portable_backup_working_import);
         new Thread(() -> {
             try {
-                finishPortableBackupImport(new FileInputStream(file), passphrase);
+                finishPortableBackupImport(appContext, new FileInputStream(file), passphrase);
             } catch (Exception e) {
-                failPortableBackupImport(passphrase, e);
+                failPortableBackupImport(appContext, passphrase, e);
             }
         }, "PortableBackupImport").start();
     }
 
-    private void finishPortableBackupImport(@NonNull InputStream input, final char[] passphrase)
+    private void finishPortableBackupImport(@NonNull Context appContext,
+                                            @NonNull InputStream input,
+                                            final char[] passphrase)
             throws Exception {
         PortableBackupResult result;
         try {
-            result = PortableBackupManager.importBackup(requireContext(), input, passphrase);
+            result = PortableBackupManager.importBackup(appContext, input, passphrase);
         } finally {
             input.close();
             PortableBackupCrypto.clear(passphrase);
         }
         final PortableBackupResult imported = result;
+        final String doneMessage = appContext.getString(R.string.portable_backup_import_done,
+                imported.favouritesAdded, imported.stationsAdded, imported.foldersAdded,
+                imported.recordingSchedulesAdded, imported.songHistoryAdded);
         runOnUiThread(() -> {
             hidePortableBackupProgress();
-            Toast.makeText(getContext(), getString(R.string.portable_backup_import_done,
-                    imported.favouritesAdded, imported.stationsAdded, imported.foldersAdded,
-                    imported.recordingSchedulesAdded, imported.songHistoryAdded),
-                    Toast.LENGTH_LONG).show();
+            Toast.makeText(appContext, doneMessage, Toast.LENGTH_LONG).show();
         });
     }
 
-    private void failPortableBackupImport(final char[] passphrase, @NonNull Exception e) {
+    private void failPortableBackupImport(@NonNull Context appContext,
+                                          final char[] passphrase,
+                                          @NonNull Exception e) {
         PortableBackupCrypto.clear(passphrase);
         AppLog.w("PortableBackupUI", "The portable backup import failed: " + e);
+        final String message = portableBackupErrorMessage(appContext, e);
         runOnUiThread(() -> {
             hidePortableBackupProgress();
-            Toast.makeText(getContext(), R.string.portable_backup_failed, Toast.LENGTH_LONG).show();
+            Toast.makeText(appContext, message, Toast.LENGTH_LONG).show();
         });
+    }
+
+    @NonNull
+    private static String portableBackupErrorMessage(@NonNull Context appContext, @NonNull Exception e) {
+        if (e instanceof PortableBackupException
+                && e.getMessage() != null
+                && !e.getMessage().trim().isEmpty()) {
+            return e.getMessage();
+        }
+        return appContext.getString(R.string.portable_backup_failed);
     }
 
     private void restoreLatestAutomaticBackup() {
+        if (!isAdded()) {
+            return;
+        }
+        final Context appContext = requireContext().getApplicationContext();
         new Thread(() -> {
             File latest = null;
-            File directory = PortableBackupManager.automaticBackupDirectory(requireContext());
+            File directory = PortableBackupManager.automaticBackupDirectory(appContext);
             if (directory != null) {
                 List<File> backups = PortableBackupStore.backups(directory);
                 if (!backups.isEmpty()) {
@@ -1162,7 +1209,7 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
             final File backup = latest;
             runOnUiThread(() -> {
                 if (backup == null) {
-                    Toast.makeText(getContext(), R.string.portable_backup_no_automatic,
+                    Toast.makeText(appContext, R.string.portable_backup_no_automatic,
                             Toast.LENGTH_LONG).show();
                 } else {
                     startPortableBackupImport(backup, null);
