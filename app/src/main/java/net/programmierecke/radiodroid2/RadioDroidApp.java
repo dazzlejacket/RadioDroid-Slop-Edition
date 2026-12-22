@@ -158,6 +158,8 @@ public class RadioDroidApp extends Application implements androidx.work.Configur
 
         trackMetadataSearcher = new TrackMetadataSearcher(httpClient);
 
+        net.programmierecke.radiodroid2.station.curated.CuratedStationsSeeder.seedAsync(this);
+
         // A recording that was interrupted by the system leaves the flag of
         // its schedule behind, and every schedule of the user would then be
         // put back every five minutes and never record again. The flag is
