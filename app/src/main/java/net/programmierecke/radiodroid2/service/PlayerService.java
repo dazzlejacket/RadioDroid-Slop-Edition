@@ -238,6 +238,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
      */
     private MetadataDiscovery metadataDiscovery;
     private DiscoveryTrack discoveredTrack;
+    private volatile long latestBufferedMs = 0L;
     /**
      * A track that was found, but that may not say that it plays now.
      *
@@ -928,7 +929,8 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
                                     + " start=" + SourceTimeResolver.describe(track.songStartMillis));
                         }
                         showBestTrack();
-                    }));
+                    }),
+                    () -> latestBufferedMs);
             sharedPref.registerOnSharedPreferenceChangeListener(discoveryPreferenceListener);
             handler.post(discoveryTick);
         } catch (java.io.IOException | org.json.JSONException | IllegalArgumentException invalidRegistry) {
@@ -952,6 +954,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
         embeddedMetadata = null;
         embeddedRawMetadata = null;
         discoveredTrack = null;
+        latestBufferedMs = 0L;
         xmPlaylistTrack = null;
         stellarTunerTrack = null;
         externalTiming.reset();
@@ -1322,6 +1325,7 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
             currentMetadata = null;
             clearArtwork();
             liveInfo = new StreamLiveInfo(null);
+            trackEventTracker.reset();
             resetScrobblers();
             sendBroadCast(PLAYER_SERVICE_META_UPDATE);
             updateNotification();
@@ -1879,6 +1883,7 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
         embeddedMetadata = null;
         embeddedRawMetadata = null;
         discoveredTrack = null;
+        latestBufferedMs = 0L;
         currentMetadata = null;
         this.pauseReason = PauseReason.NONE;
         this.lastMeteredConnectionWarningTime = 0;
@@ -2575,7 +2580,7 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
 
     @Override
     public void onBufferedTimeUpdate(long bufferedMs) {
-
+        latestBufferedMs = Math.max(0L, bufferedMs);
     }
 
     @Override

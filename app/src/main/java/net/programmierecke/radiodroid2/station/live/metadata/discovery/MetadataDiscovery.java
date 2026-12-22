@@ -34,10 +34,17 @@ public final class MetadataDiscovery implements AutoCloseable {
         void onResult(long generation, DiscoveryTrack track);
     }
 
+    /** Supplies the player's current buffered audio ahead of playhead, in milliseconds. */
+    public interface BufferDelayProvider {
+        long getBufferedAudioMillis();
+    }
+
     private final OkHttpClient client;
     private final DiscoveryRegistry registry;
     private final SourceBindingStore bindings;
     private final Listener listener;
+    private final BufferDelayProvider bufferDelayProvider;
+    private final KexpPlaySynchronizer kexpSynchronizer = new KexpPlaySynchronizer();
     private final ScheduledExecutorService worker = Executors.newSingleThreadScheduledExecutor();
     private final UndatedTrackLease undatedLease = new UndatedTrackLease();
     private final Map<String, Long> cooldowns = new LinkedHashMap<>();
@@ -55,21 +62,34 @@ public final class MetadataDiscovery implements AutoCloseable {
     private String manualId = "";
 
     public MetadataDiscovery(OkHttpClient shared, DiscoveryRegistry registry, Listener listener) {
-        this(shared, registry, null, listener, 15_000);
+        this(shared, registry, null, listener, () -> 0L, 15_000);
     }
 
     public MetadataDiscovery(OkHttpClient shared, DiscoveryRegistry registry,
                              @Nullable SourceBindingStore bindings, Listener listener) {
-        this(shared, registry, bindings, listener, 15_000);
+        this(shared, registry, bindings, listener, () -> 0L, 15_000);
+    }
+
+    public MetadataDiscovery(OkHttpClient shared, DiscoveryRegistry registry,
+                             @Nullable SourceBindingStore bindings, Listener listener,
+                             @Nullable BufferDelayProvider bufferDelayProvider) {
+        this(shared, registry, bindings, listener, bufferDelayProvider, 15_000);
     }
 
     MetadataDiscovery(OkHttpClient shared, DiscoveryRegistry registry, Listener listener,
                       long initialDelayMillis) {
-        this(shared, registry, null, listener, initialDelayMillis);
+        this(shared, registry, null, listener, () -> 0L, initialDelayMillis);
     }
 
     MetadataDiscovery(OkHttpClient shared, DiscoveryRegistry registry,
                       @Nullable SourceBindingStore bindings, Listener listener,
+                      long initialDelayMillis) {
+        this(shared, registry, bindings, listener, () -> 0L, initialDelayMillis);
+    }
+
+    MetadataDiscovery(OkHttpClient shared, DiscoveryRegistry registry,
+                      @Nullable SourceBindingStore bindings, Listener listener,
+                      @Nullable BufferDelayProvider bufferDelayProvider,
                       long initialDelayMillis) {
         this.initialDelayMillis = initialDelayMillis;
         // Do not bypass a user's configured proxy. Remote DNS cannot enforce our private-host guard.
@@ -77,6 +97,7 @@ public final class MetadataDiscovery implements AutoCloseable {
         this.registry = registry;
         this.bindings = bindings;
         this.listener = listener;
+        this.bufferDelayProvider = bufferDelayProvider == null ? () -> 0L : bufferDelayProvider;
         // The client of the lookup has its own guards: no address of a
         // private network, no cookie, no redirect, and a trust that can read
         // a site whose server does not send the whole chain of its
@@ -109,6 +130,7 @@ public final class MetadataDiscovery implements AutoCloseable {
         if (pending != null) pending.cancel(true);
         if (active != null) active.cancel();
         active = null;
+        kexpSynchronizer.reset();
         this.facts = facts;
         this.mode = mode;
         this.manualId = manualId == null ? "" : manualId;
@@ -139,50 +161,87 @@ public final class MetadataDiscovery implements AutoCloseable {
         long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(30);
         DiscoveryTrack track = null;
         SourceCandidate winner = null;
+        Long customDelayMillis = null;
+        boolean validEmptyResult = false;
         try {
-            SourceCandidate remembered = rememberedBinding();
-            final long[] requests = {0};
-            MetadataSourceResolver.Fetcher fetcher = new MetadataSourceResolver.PostFetcher() {
-                @Override
-                public MetadataSourceResolver.SourceDocument fetch(@NonNull HttpUrl url) {
-                    return MetadataDiscovery.this.fetch(token, url, deadline, requests, null);
+            DiscoveryRegistry.Entry kexpEntry = !"manual".equals(mode) && registry != null
+                    ? registry.find(facts, "") : null;
+            if (kexpEntry != null && "kexp".equals(kexpEntry.kind) && "kexp".equals(kexpEntry.identity)) {
+                final long[] requests = {0};
+                MetadataSourceResolver.SourceDocument doc = fetch(token, kexpEntry.endpoint, deadline, requests, null);
+                if (doc != null) {
+                    String mime = doc.contentType.split(";", 2)[0].trim().toLowerCase(Locale.ROOT);
+                    if (mime.equals("application/json") || mime.endsWith("+json")) {
+                        List<KexpPlayTimeline.Play> plays = KexpPlayTimeline.parsePlays(doc.body);
+                        long nowMillis = System.currentTimeMillis();
+                        long bufferedMillis = Math.max(0L, bufferDelayProvider.getBufferedAudioMillis());
+                        KexpPlayTimeline.Selection selection = kexpSynchronizer.ingest(plays, nowMillis, bufferedMillis);
+                        winner = new SourceCandidate(kexpEntry.endpoint, kexpEntry.kind,
+                                MetadataSourceTier.PLATFORM, MetadataIdentityProof.PLATFORM_MOUNT,
+                                "KEXP station-owned play timeline synchronized with buffered audio");
+                        if (selection.track != null) {
+                            track = selection.track
+                                    .withSource(winner.tier, winner.proof, selection.track.stamp)
+                                    .withBindingKey(winner.getKey());
+                        } else if (selection.status == KexpPlayTimeline.Status.AIRBREAK
+                                || selection.status == KexpPlayTimeline.Status.WAITING_FOR_AUDIO) {
+                            validEmptyResult = true;
+                        }
+                        customDelayMillis = kexpSynchronizer.nextCheckDelayMillis(selection, nowMillis);
+                    }
                 }
+            } else {
+                SourceCandidate remembered = rememberedBinding();
+                final long[] requests = {0};
+                MetadataSourceResolver.Fetcher fetcher = new MetadataSourceResolver.PostFetcher() {
+                    @Override
+                    public MetadataSourceResolver.SourceDocument fetch(@NonNull HttpUrl url) {
+                        return MetadataDiscovery.this.fetch(token, url, deadline, requests, null);
+                    }
 
-                @Override
-                public MetadataSourceResolver.SourceDocument postJson(@NonNull HttpUrl url,
-                                                                      @NonNull String jsonBody) {
-                    return MetadataDiscovery.this.fetch(token, url, deadline, requests, jsonBody);
+                    @Override
+                    public MetadataSourceResolver.SourceDocument postJson(@NonNull HttpUrl url,
+                                                                          @NonNull String jsonBody) {
+                        return MetadataDiscovery.this.fetch(token, url, deadline, requests, jsonBody);
+                    }
+                };
+                MetadataSourceResolver.Resolution resolution = MetadataSourceResolver.resolve(
+                        facts, registry, "manual".equals(mode) ? manualId : "", remembered, fetcher,
+                        System.currentTimeMillis());
+                track = resolution.track;
+                winner = resolution.winner;
+                if (track != null && !undatedLease.accept(facts.streamUrl + "\n" + track.bindingKey,
+                        track, TimeUnit.NANOSECONDS.toMillis(System.nanoTime()))) {
+                    track = null;
                 }
-            };
-            MetadataSourceResolver.Resolution resolution = MetadataSourceResolver.resolve(
-                    facts, registry, "manual".equals(mode) ? manualId : "", remembered, fetcher,
-                    System.currentTimeMillis());
-            track = resolution.track;
-            winner = resolution.winner;
-            if (track != null && !undatedLease.accept(facts.streamUrl + "\n" + track.bindingKey,
-                    track, TimeUnit.NANOSECONDS.toMillis(System.nanoTime()))) {
-                track = null;
+                if (track != null && winner != null) {
+                    remember(winner, track);
+                }
             }
-            if (track != null && winner != null) {
-                remember(winner, track);
-            }
-        } catch (RuntimeException invalidSource) {
+        } catch (Exception invalidSource) {
             // A source can fail independently of playback.
         }
         if (!isCurrent(token)) return;
         listener.onResult(token, track);
-        int nextFailures = track == null ? Math.min(failures + 1, 5) : 0;
-        long delay = track != null && winner != null && winner.kind.equals("instant-audio")
-                ? 60 : pollDelaySeconds(nextFailures);
-        if (track == null) {
+        boolean success = track != null || validEmptyResult;
+        int nextFailures = success ? 0 : Math.min(failures + 1, 5);
+        long delayMillis;
+        if (customDelayMillis != null && success) {
+            delayMillis = customDelayMillis;
+        } else {
+            long delaySec = track != null && winner != null && winner.kind.equals("instant-audio")
+                    ? 60 : pollDelaySeconds(nextFailures);
+            delayMillis = delaySec * 1000L;
+        }
+        if (!success) {
             if (cooldowns.size() >= 64) cooldowns.remove(cooldowns.keySet().iterator().next());
-            cooldowns.put(cooldownKey, System.currentTimeMillis() + delay * 1000);
+            cooldowns.put(cooldownKey, System.currentTimeMillis() + delayMillis);
         } else {
             cooldowns.remove(cooldownKey);
         }
         synchronized (this) {
             if (isCurrent(token)) {
-                pending = worker.schedule(() -> poll(token, nextFailures), delay, TimeUnit.SECONDS);
+                pending = worker.schedule(() -> poll(token, nextFailures), delayMillis, TimeUnit.MILLISECONDS);
             }
         }
     }
@@ -283,6 +342,7 @@ public final class MetadataDiscovery implements AutoCloseable {
     @Override public synchronized void close() {
         closed = true;
         generation++;
+        kexpSynchronizer.reset();
         if (active != null) active.cancel();
         if (pending != null) pending.cancel(true);
         worker.shutdownNow();

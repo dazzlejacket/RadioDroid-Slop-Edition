@@ -236,7 +236,7 @@ public final class StationQueryBuilder {
      */
     @NonNull
     public static String buildImportedQuery(@NonNull ImportedSearchField field, int limit) {
-        StringBuilder builder = new StringBuilder("SELECT * FROM stations WHERE imported = 1 AND ");
+        StringBuilder builder = new StringBuilder("SELECT * FROM stations WHERE (imported = 1 OR favourite = 1) AND ");
         switch (field) {
             case NAME:
                 builder.append("LOWER(name) LIKE ? ESCAPE '\\'");

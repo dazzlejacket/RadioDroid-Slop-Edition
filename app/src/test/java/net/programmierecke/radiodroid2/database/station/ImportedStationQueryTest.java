@@ -17,10 +17,11 @@ import org.junit.jupiter.api.Test;
 class ImportedStationQueryTest {
 
     @Test
-    void theSearchLooksOnlyAtTheImportedStations() {
+    void theSearchLooksAtImportedAndManuallyAddedFavouriteStations() {
         String sql = StationQueryBuilder.buildImportedQuery(ImportedSearchField.NAME, 50);
 
         assertTrue(sql.contains("imported = 1"));
+        assertTrue(sql.contains("favourite = 1"));
         assertTrue(sql.contains("LOWER(name) LIKE ?"));
         assertTrue(sql.endsWith("LIMIT 50"));
     }

@@ -185,14 +185,28 @@ public final class MetadataSourceResolver {
         // The place that was proven before.
         if (remembered != null) {
             SourceCandidate candidate = remembered;
-            if (registry != null && candidate.config == null) {
-                DiscoveryRegistry.Entry entry = registry.findByEndpoint(candidate.url, candidate.kind);
-                if (entry != null && entry.config != null) candidate = candidate.withConfig(entry.config);
+            String rememberedIdentity = "";
+            boolean supersededByRegistry = false;
+            if (registry != null) {
+                DiscoveryRegistry.Entry byEndpoint = registry.findByEndpoint(candidate.url, candidate.kind);
+                if (byEndpoint != null) {
+                    rememberedIdentity = byEndpoint.identity;
+                    if (candidate.config == null && byEndpoint.config != null) {
+                        candidate = candidate.withConfig(byEndpoint.config);
+                    }
+                } else {
+                    DiscoveryRegistry.Entry bundled = registry.find(facts, "");
+                    if (bundled != null && bundled.kind.equals(candidate.kind)) {
+                        supersededByRegistry = true;
+                    }
+                }
             }
-            tried.add(candidate);
-            DiscoveryTrack track = read(candidate, stream, "", fetcher, now);
-            if (track != null) {
-                return new Resolution(tried, track, candidate, "remembered");
+            if (!supersededByRegistry) {
+                tried.add(candidate);
+                DiscoveryTrack track = read(candidate, stream, rememberedIdentity, fetcher, now);
+                if (track != null) {
+                    return new Resolution(tried, track, candidate, "remembered");
+                }
             }
         }
 
