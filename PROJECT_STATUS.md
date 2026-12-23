@@ -5,7 +5,7 @@
 **Upstream remote:** `segler-alex/RadioDroid` @ `4325633a` (`upstream`)
 **Lineage:** merge-base `4325633a` — 198 commits ahead of upstream, 0 behind.
 **Licence:** GPL-3.0 (preserved, with upstream attribution).
-**Status date:** 2026-11-05
+**Status date:** 2026-12-23
 **Branch of this phase:** `feature/phase6-scheduled-recording`
 **Commits of the last phases:** `9474485` (phase 9) · `faface0` (phase 10) · `a8be189` (phase 11) · `2b5741f` (phase 12) · `891cfa47` (phase 13) · `ef990555` … `1d51077a` (phase 14) · `e19b2e5c` … `c9aa1eaa` (phase 15) · `e08e4239` (phase 20) · `5efe5c47` (phase 21) · `54fdae56` (phase 22) — nothing was pushed
 
@@ -3223,3 +3223,49 @@ unique listening-history entries, 177 stations, 3 folders, 288 unique timed
 songs and 51 settings. Final verification stayed green: 1,591 unit tests, 0
 failures, 3 skipped; lint and free/play builds successful. Details are in
 [the portable backup evidence](validation/portable-backup/RESULTS.md#9-post-commit-regression-found-with-a-real-user-backup--fixed).
+
+---
+
+## Phase 28 - The Radio Archives, the desktop recognition tap and the rename (2026-12-22/23) **✅ verified**
+
+**Depends on:** the phases 25-27 · **Risk**: medium · **Effort**: large
+
+The Archives section, on Android and on the desktop, with the two fixes
+that the work uncovered and the rename of the recognition.
+
+| # | Item | State | Evidence |
+|---|------|-------|----------|
+| 28.1 | **The Archives section**: the directory (WFMU, KEXP, KALX, WXYC, WUVT, the Internet Archive collections, genres), the search over the historical broadcasts, a random vintage broadcast, continue listening, favourites and remembered positions | **Done** | alidation/december-2026-archives/RESULTS.md §1, rchives-hub.png |
+| 28.2 | **Three working connectors**, fixture-tested against real answers: the Internet Archive (search + item), WFMU (directory, MP3 feeds, `listen.m3u`, playlist pages), KEXP (streaming archive, shows/hosts/programs, plays) | **Done** | pp/src/test/resources/archives/, InternetArchiveJsonTest, WfmuHtmlTest, KexpArchiveJsonTest |
+| 28.3 | **The playlist carries the songs' real times**: WFMU's "Approx. start time" column (with the station's own jump links) and KEXP's airdates become places in the audio; a song without a time is listed but cannot be jumped to, and the screen says why | **Done and verified on the phone** | walk §5b: tapped 3:21, 	argetMs=201000, the position followed |
+| 28.4 | **Play, pause, seek, resume, favourite** on a real broadcast, with the progress remembered in the database (version 7, hand-written migration 6→7) | **Done and verified on the phone** | walk §4-§7:  :10 / 3:06:16 → paused → resumed at 3:48 |
+| 28.5 | **Recognition on archive audio**: the same tap, provider and confirmation as live radio, armed when the source documents no songs | **Done** — windows verified on the device (window=ready samples=576000 rate=48000); the two confirmed real songs of this phase came from the desktop pipeline of the same code | RESULTS §4 |
+| 28.6 | **The rename**: every user-facing "Suzuki Recognition"/"SRM" is **Recognition Mode**; keys, modes and saved settings unchanged, no migration | **Done and verified on the phone** | walk §9c1/§10 |
+| 28.7 | **Nothing existing broke** | **Done** | 212 suites / 1644 tests / 0 failures, lint 0 errors, free/play/qa APKs |
+| 28.8 | **The walk on the phone** (QA package only, the user's package untouched) | **Done: DONE, exit 0** | device_archives_check.py, 16 screenshots |
+
+### What the work found and fixed
+
+* **KEXP hour chunk selection**: the endpoint answers for a timestamp
+  with the chunk that contains it, which at a boundary can be the chunk
+  that is ending; the connector asks at the middle of the hour first and
+  falls back toward the start, and rejects a `sg-url` of JSON `null`
+  (the JSON reader of Android turns such a null into the text `"null"`).
+* **The QA package's preferences** held `<int>` values in two
+  string-typed settings from an earlier phase's check; the settings
+  screen crashed when opened. Repaired in the QA package only.
+* **A playing screen could not be read by `uiautomator`**: the show
+  screen now writes the position and the seek bar only when the shown
+  value changes (whole seconds) - fewer relayouts, a quieter screen for a
+  screen reader - and the driver retries the dump patiently.
+
+### Honest limits
+
+The captures of the Internet Archive name no songs - the app says so
+instead of inventing a playlist, and the recognition is the source for
+those when it confirms. KEXP chunks have gaps; the connector refuses
+honestly when the archive holds nothing for an hour. `stream_only`
+recordings are streamed from the archive's own servers; the app offers no
+download and keeps no copy. Android Auto does not carry the Archives
+tree this phase. The desktop screens were verified headless through the
+backend the screens call plus screenshots of the running packaged app.
