@@ -3269,3 +3269,33 @@ recordings are streamed from the archive's own servers; the app offers no
 download and keeps no copy. Android Auto does not carry the Archives
 tree this phase. The desktop screens were verified headless through the
 backend the screens call plus screenshots of the running packaged app.
+
+## Phase 29 - Folders for the favourites, built from what the stations say (2026-12-23) **done**
+
+The favourites folders screen gained a **"Create from…"** button next
+to "New folder": it files the favourites that are in no folder into
+folders built from one fact of the stations - their **genres**, their
+**country** or their **language**. The rules live in one plain class,
+`station/AutoFolders.java`, which the desktop port runs word for word.
+
+| # | Item | State | Evidence |
+|---|------|-------|----------|
+| 29.1 | The planner: first tag wins, spelling variants merge, no empty folders, sorted proposals, deterministic ids, reuse of an existing root with the same name | **Done, both platforms, same file** | AutoFoldersTest 9/0 on Android and desktop |
+| 29.2 | The button and the menu on the phone (Genre / Location / Language) | **Done** | strings_folders.xml, fragment_folders.xml, `FragmentFolders` |
+| 29.3 | The button and the menu on the desktop | **Done, compiled** | `UiActions.createFoldersFrom`, `DesktopBackend`, FoldersScreen |
+| 29.4 | On the device (QA package): create, file, and a second run that creates nothing | **Done: verified on `ZD222N4S4K`** | validation/december-2026-auto-folders/RESULTS.md + 3 screenshots |
+| 29.5 | Nothing existing broke | **Done** | 213 suites / 1653 tests / 0 failures, lint 0 errors, free/play/qa APKs |
+
+Rules of the workspace that shaped it: rule 13 (the planner is plain
+Java; lint caught `List.sort` on minSdk 23, moved to
+`Collections.sort`), rule 12 (id and name-key decisions live in
+`AutoFolders`, both UIs ask it), rule 14 (the strings are in
+`strings_folders.xml`, the screen's own file), rule 16 (the run
+touched only the QA package; the marker file keeps the checks in the
+database of the checks).
+
+Honest limits: the device run exercised the **genre** axis (the starred
+stations carried genres); location and language are covered by the same
+code path and the unit tests, not by a separate device run. The desktop
+Compose screen was compiled and the shared planner tested there; no
+click-through automation on this host.

@@ -49,8 +49,10 @@ import net.programmierecke.radiodroid2.importing.ImportEvents;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -76,6 +78,9 @@ public class FragmentFolders extends Fragment {
     private static final int MENU_RENAME = 1;
     private static final int MENU_MOVE = 2;
     private static final int MENU_DELETE = 3;
+    private static final int MENU_FROM_GENRE = 11;
+    private static final int MENU_FROM_LOCATION = 12;
+    private static final int MENU_FROM_LANGUAGE = 13;
 
     private RecyclerView recyclerViewFolders;
     private RecyclerView recyclerViewStations;
@@ -85,6 +90,7 @@ public class FragmentFolders extends Fragment {
     private TextView textViewFolderPath;
     private ImageButton buttonBack;
     private MaterialButton buttonNewFolder;
+    private MaterialButton buttonCreateFrom;
     private View layoutSelection;
     private TextView textViewSelectionCount;
     private MaterialButton buttonMoveToFolder;
@@ -155,6 +161,7 @@ public class FragmentFolders extends Fragment {
         textViewFolderPath = view.findViewById(R.id.textViewFolderPath);
         buttonBack = view.findViewById(R.id.buttonBack);
         buttonNewFolder = view.findViewById(R.id.buttonNewFolder);
+        buttonCreateFrom = view.findViewById(R.id.buttonCreateFrom);
         layoutSelection = view.findViewById(R.id.layoutSelection);
         textViewSelectionCount = view.findViewById(R.id.textViewSelectionCount);
         buttonMoveToFolder = view.findViewById(R.id.buttonMoveToFolder);
@@ -165,6 +172,7 @@ public class FragmentFolders extends Fragment {
 
         buttonBack.setOnClickListener(v -> closeFolder());
         buttonNewFolder.setOnClickListener(v -> showNameDialog(null));
+        buttonCreateFrom.setOnClickListener(this::showCreateFromMenu);
         buttonMoveToFolder.setOnClickListener(v -> showMoveStationsPicker());
         view.findViewById(R.id.buttonClearSelection).setOnClickListener(v -> clearSelection());
 
@@ -703,6 +711,98 @@ public class FragmentFolders extends Fragment {
             });
         });
     }
+
+    /** The menu of the axes the folders can be built from. */
+    private void showCreateFromMenu(@NonNull View anchor) {
+        PopupMenu popupMenu = new PopupMenu(requireContext(), anchor);
+        popupMenu.getMenu().add(0, MENU_FROM_GENRE, 0, R.string.folders_from_genre);
+        popupMenu.getMenu().add(0, MENU_FROM_LOCATION, 1, R.string.folders_from_location);
+        popupMenu.getMenu().add(0, MENU_FROM_LANGUAGE, 2, R.string.folders_from_language);
+        popupMenu.setOnMenuItemClickListener(item -> {
+            switch (item.getItemId()) {
+                case MENU_FROM_GENRE:
+                    createFoldersFrom(AutoFolders.Axis.GENRE);
+                    return true;
+                case MENU_FROM_LOCATION:
+                    createFoldersFrom(AutoFolders.Axis.LOCATION);
+                    return true;
+                case MENU_FROM_LANGUAGE:
+                    createFoldersFrom(AutoFolders.Axis.LANGUAGE);
+                    return true;
+                default:
+                    return false;
+            }
+        });
+        popupMenu.show();
+    }
+
+    /**
+     * Files the favourites that are in no folder into folders built from
+     * one fact of the stations: their genres, their country or their
+     * language. The rules live in {@link AutoFolders}, the same class the
+     * desktop runs.
+     *
+     * <p>A station that the user has filed by hand is never moved - the
+     * screen only ever sees the favourites without a folder. An existing
+     * root folder with the same name is used instead of a second folder
+     * with that name, so the run can be repeated without littering.</p>
+     */
+    private void createFoldersFrom(@NonNull final AutoFolders.Axis axis) {
+        final Context context = requireContext().getApplicationContext();
+
+        backgroundExecutor.execute(() -> {
+            int created = 0;
+            int filed = 0;
+            try {
+                List<StationEntity> unfiled = folderManager.getStations(null);
+                List<AutoFolders.Favourite> favourites = new ArrayList<>(unfiled.size());
+                for (StationEntity station : unfiled) {
+                    favourites.add(new AutoFolders.Favourite(station.stationUuid,
+                            station.tags, station.country, station.language));
+                }
+                List<AutoFolders.Proposal> proposals = AutoFolders.plan(favourites, axis);
+                Map<String, String> rootIdsByName = new HashMap<>();
+                for (StationFolder root : folderManager.getChildren(null)) {
+                    rootIdsByName.put(AutoFolders.nameKey(root.name), root.id);
+                }
+                for (AutoFolders.Proposal proposal : proposals) {
+                    String key = AutoFolders.nameKey(proposal.name);
+                    String existingId = rootIdsByName.get(key);
+                    String folderId;
+                    if (existingId != null) {
+                        folderId = existingId;
+                    } else {
+                        folderId = AutoFolders.folderIdFor(axis, proposal.name);
+                        folderManager.ensureFolder(folderId, proposal.name, null);
+                        created++;
+                    }
+                    int moved = folderManager.moveStations(proposal.uuids, folderId);
+                    filed += moved;
+                }
+            } catch (Exception e) {
+                AppLog.e(TAG, "Could not create the folders: " + e);
+            }
+
+            final int foldersCreated = created;
+            final int stationsFiled = filed;
+            mainHandler.post(() -> {
+                if (!isAdded()) {
+                    return;
+                }
+                if (foldersCreated == 0 && stationsFiled == 0) {
+                    Toast.makeText(context, R.string.folders_auto_nothing, Toast.LENGTH_LONG).show();
+                } else {
+                    Toast.makeText(context, getString(R.string.folders_auto_result,
+                            foldersCreated, stationsFiled), Toast.LENGTH_LONG).show();
+                }
+                loadTree();
+                if (folderOpen) {
+                    loadStations(openFolderId);
+                }
+            });
+        });
+    }
+
 
     /**
      * Gives a folder a new name.

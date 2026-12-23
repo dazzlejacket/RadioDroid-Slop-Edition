@@ -12,6 +12,12 @@
     <string name="folders_empty">This folder has no station yet.</string>
 
     <string name="folders_new">New folder</string>
+    <string name="folders_create_from">Create from…</string>
+    <string name="folders_from_genre">Genre</string>
+    <string name="folders_from_location">Location</string>
+    <string name="folders_from_language">Language</string>
+    <string name="folders_auto_result">Created %1$d folders and filed %2$d stations.</string>
+    <string name="folders_auto_nothing">No favourite without a folder carries that value.</string>
     <string name="folders_create_title">New folder</string>
     <string name="folders_rename_title">Rename the folder</string>
     <string name="folders_name_hint">The name of the folder</string>
