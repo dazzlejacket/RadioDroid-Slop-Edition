@@ -3235,10 +3235,10 @@ that the work uncovered and the rename of the recognition.
 
 | # | Item | State | Evidence |
 |---|------|-------|----------|
-| 28.1 | **The Archives section**: the directory (WFMU, KEXP, KALX, WXYC, WUVT, the Internet Archive collections, genres), the search over the historical broadcasts, a random vintage broadcast, continue listening, favourites and remembered positions | **Done** | alidation/december-2026-archives/RESULTS.md §1, rchives-hub.png |
-| 28.2 | **Three working connectors**, fixture-tested against real answers: the Internet Archive (search + item), WFMU (directory, MP3 feeds, `listen.m3u`, playlist pages), KEXP (streaming archive, shows/hosts/programs, plays) | **Done** | pp/src/test/resources/archives/, InternetArchiveJsonTest, WfmuHtmlTest, KexpArchiveJsonTest |
-| 28.3 | **The playlist carries the songs' real times**: WFMU's "Approx. start time" column (with the station's own jump links) and KEXP's airdates become places in the audio; a song without a time is listed but cannot be jumped to, and the screen says why | **Done and verified on the phone** | walk §5b: tapped 3:21, 	argetMs=201000, the position followed |
-| 28.4 | **Play, pause, seek, resume, favourite** on a real broadcast, with the progress remembered in the database (version 7, hand-written migration 6→7) | **Done and verified on the phone** | walk §4-§7:  :10 / 3:06:16 → paused → resumed at 3:48 |
+| 28.1 | **The Archives section**: the directory (WFMU, KEXP, KALX, WXYC, WUVT, the Internet Archive collections, genres), the search over the historical broadcasts, a random vintage broadcast, continue listening, favourites and remembered positions | **Done** | `validation/december-2026-archives/RESULTS.md §1, `archives-hub.png |
+| 28.2 | **Three working connectors**, fixture-tested against real answers: the Internet Archive (search + item), WFMU (directory, MP3 feeds, `listen.m3u`, playlist pages), KEXP (streaming archive, shows/hosts/programs, plays) | **Done** | `app/src/test/resources/archives/, InternetArchiveJsonTest, WfmuHtmlTest, KexpArchiveJsonTest |
+| 28.3 | **The playlist carries the songs' real times**: WFMU's "Approx. start time" column (with the station's own jump links) and KEXP's airdates become places in the audio; a song without a time is listed but cannot be jumped to, and the screen says why | **Done and verified on the phone** | walk §5b: tapped 3:21, targetMs=201000, the position followed |
+| 28.4 | **Play, pause, seek, resume, favourite** on a real broadcast, with the progress remembered in the database (version 7, hand-written migration 6→7) | **Done and verified on the phone** | walk §4-§7: `0:10 / 3:06:16 → paused → resumed at 3:48 |
 | 28.5 | **Recognition on archive audio**: the same tap, provider and confirmation as live radio, armed when the source documents no songs | **Done** — windows verified on the device (window=ready samples=576000 rate=48000); the two confirmed real songs of this phase came from the desktop pipeline of the same code | RESULTS §4 |
 | 28.6 | **The rename**: every user-facing "Suzuki Recognition"/"SRM" is **Recognition Mode**; keys, modes and saved settings unchanged, no migration | **Done and verified on the phone** | walk §9c1/§10 |
 | 28.7 | **Nothing existing broke** | **Done** | 212 suites / 1644 tests / 0 failures, lint 0 errors, free/play/qa APKs |
@@ -3269,10 +3269,9 @@ recordings are streamed from the archive's own servers; the app offers no
 download and keeps no copy. Android Auto does not carry the Archives
 tree this phase. The desktop screens were verified headless through the
 backend the screens call plus screenshots of the running packaged app.
-
 ## Phase 29 - Folders for the favourites, built from what the stations say (2026-12-23) **done**
 
-The favourites folders screen gained a **"Create from…"** button next
+The favourites folders screen gained a **"Create from..."** button next
 to "New folder": it files the favourites that are in no folder into
 folders built from one fact of the stations - their **genres**, their
 **country** or their **language**. The rules live in one plain class,
@@ -3298,4 +3297,5 @@ Honest limits: the device run exercised the **genre** axis (the starred
 stations carried genres); location and language are covered by the same
 code path and the unit tests, not by a separate device run. The desktop
 Compose screen was compiled and the shared planner tested there; no
-click-through automation on this host.
+click-through automation on this host (the capture attempts of
+2026-12-23 are recorded in the desktop RESULTS section 9).
