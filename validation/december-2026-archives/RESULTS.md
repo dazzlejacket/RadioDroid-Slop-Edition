@@ -152,3 +152,16 @@ the app shows.
    heard it (the same rule as the screen of the songs of a recording);
    the broadcast id carries the saved id and the offset, so the same song
    at the same place is never scrobbled twice.
+
+## 7. The state of the phone after the checks
+
+The checks raised the screen timeout of the phone to 30 minutes so that
+a long walk would not sleep in the middle; afterwards it was set back to
+the 30-second default and stayon was switched off. **The original
+user value of the timeout was not recorded before the checks** - the
+30-second default was the closest honest restoration. The QA package
+(
+et.programmierecke.radiodroid2.qa) stays installed, as the previous
+phase left it; the user's package 
+et.programmierecke.radiodroid2 was
+never installed over, started, stopped or edited by this phase.
