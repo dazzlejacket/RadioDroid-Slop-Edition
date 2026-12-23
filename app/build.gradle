@@ -1,3 +1,5 @@
+import java.time.Duration
+
 apply plugin: 'com.android.application'
 apply plugin: "de.undercouch.download"
 
@@ -49,7 +51,7 @@ def buildDate = { ->
     new Date().format('yyyy-MM-dd HH:mm:ss')
 }
 
-def appVersionName = "0.86.913-morckx"
+def appVersionName = "0.86.914-slop"
 
 android {
     flavorDimensions "one"
@@ -72,7 +74,7 @@ android {
         minSdk 23
         targetSdk 37
 
-        versionCode 109
+        versionCode 110
         versionName appVersionName
 
         multiDexEnabled true
@@ -104,16 +106,20 @@ android {
         // Optional Last.fm application credentials injected at build time from git-ignored
         // local.properties (lastfm.api.key / lastfm.api.secret) or environment variables
         // (LASTFM_API_KEY / LASTFM_API_SECRET). Never hard-coded in source control.
+        // Pass -PexcludeLocalSecrets=true for public release builds so machine-local
+        // credentials in local.properties are never baked into distributed APKs.
+        def excludeLocalSecrets = project.hasProperty("excludeLocalSecrets") &&
+                project.property("excludeLocalSecrets").toString().equalsIgnoreCase("true")
         def localProps = new Properties()
         def localPropsFile = rootProject.file("local.properties")
-        if (localPropsFile.exists()) {
+        if (!excludeLocalSecrets && localPropsFile.exists()) {
             localPropsFile.withInputStream { localProps.load(it) }
         }
-        def lfmApiKey = (localProps.getProperty("lastfm.api.key")
+        def lfmApiKey = ((excludeLocalSecrets ? null : localProps.getProperty("lastfm.api.key"))
                 ?: project.findProperty("LASTFM_API_KEY")
                 ?: System.getenv("LASTFM_API_KEY")
                 ?: "").toString().trim().replace("\\", "\\\\").replace("\"", "\\\"")
-        def lfmApiSecret = (localProps.getProperty("lastfm.api.secret")
+        def lfmApiSecret = ((excludeLocalSecrets ? null : localProps.getProperty("lastfm.api.secret"))
                 ?: project.findProperty("LASTFM_API_SECRET")
                 ?: System.getenv("LASTFM_API_SECRET")
                 ?: "").toString().trim().replace("\\", "\\\\").replace("\"", "\\\"")
@@ -169,10 +175,25 @@ android {
         }
     }
 
+    signingConfigs {
+        release {
+            def storePath = System.getenv("RELEASE_STORE_FILE") ?: project.findProperty("RELEASE_STORE_FILE")
+            if (storePath != null && !storePath.toString().trim().isEmpty()) {
+                storeFile file(storePath.toString().trim())
+                storePassword(System.getenv("RELEASE_STORE_PASSWORD") ?: project.findProperty("RELEASE_STORE_PASSWORD")?.toString() ?: "")
+                keyAlias(System.getenv("RELEASE_KEY_ALIAS") ?: project.findProperty("RELEASE_KEY_ALIAS")?.toString() ?: "")
+                keyPassword(System.getenv("RELEASE_KEY_PASSWORD") ?: project.findProperty("RELEASE_KEY_PASSWORD")?.toString() ?: "")
+            }
+        }
+    }
+
     buildTypes {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.txt'
+            if (signingConfigs.release.storeFile != null && signingConfigs.release.storeFile.exists()) {
+                signingConfig signingConfigs.release
+            }
 
             lintOptions {
                 disable 'MissingTranslation'
@@ -215,6 +236,10 @@ android {
             // any JUnit 4 tests running. useJUnit() (JUnit 4 only) cannot discover
             // jupiter tests, which fails under Gradle 9's failOnNoDiscoveredTests.
             useJUnitPlatform()
+            timeout.set(Duration.ofMinutes(10))
+            systemProperty("junit.jupiter.execution.timeout.mode", "enabled")
+            systemProperty("junit.jupiter.execution.timeout.default", "30 s")
+            systemProperty("junit.jupiter.execution.timeout.thread.mode.default", "SEPARATE_THREAD")
         }
         animationsDisabled = true
         unitTests.returnDefaultValues = true

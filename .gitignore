@@ -47,3 +47,10 @@ build/*
 .kotlin/
 # The log of a build of the machine is a run artefact, not evidence.
 *.log
+*.rdbackup
+*.keystore
+*.jks
+credentials.dat
+__pycache__/
+*.pyc
+Thumbs.db

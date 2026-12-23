@@ -3,6 +3,23 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [0.86.914-slop] - 2026-12-23
+
+### Added
+- **Radio Archives**: browse and play archived shows from WFMU, KEXP, and the Internet Archive with real song start-time playlists and seek-to-track support.
+- **Recognition Mode**: opt-in on-device audio fingerprinting (two-window confirmation) for streams and archive audio without track tags.
+- **Auto-Folders ("Create from...")**: automatically file unfiled favorites into folders by Genre, Location, or Language while preserving user-made folders.
+- **Portable Backup (`.rdbackup`)**: cross-device backup/restore of favorites, folders, settings, custom metadata bindings, history, and schedules, interoperable with RadioDroid Desktop.
+- **Material 3 Expressive UI & Verified Artwork**: refreshed light/dark/follow-system themes, `sw600dp` navigation rail, and verified album artwork across Now Playing, mini-player, MediaSession, history, and recording timelines.
+- **On-device metadata connectors (119 bundled stations)**: Spinitron, NPR Cadence/Composer, KEXP, KCRW, CHIRP, BBC, SomaFM, Melodía, Icecast/SHOUTcast/AzuraCast, plus custom per-station endpoints and stale-data rejection.
+- **Scheduled recordings & `.cue.txt` timelines**: `RTC_WAKEUP` scheduled recording, pre-recording, and cue-sheet playback scrobbling.
+- **Release signing & test safety**: optional environment-based release signing config, `-PexcludeLocalSecrets=true` flag for clean public builds, and Gradle/JUnit test timeout watchdogs.
+
+### Fixed
+- Fixed GitHub Actions workflows so `android-ci.yml` runs on `main` with JDK 17, `release-apk.yml` requires signing secrets and refuses to publish debug/unsigned APKs as stable releases, and `publish-debug.yml` is manual-only.
+- Fixed portable backup `FileDescriptor.sync()` compatibility on devices whose external storage rejects fsync.
+- Fixed screen rotation crashes, `sw600dp` DrawerLayout crash, MediaStore cue sidecar storage, and duplicate timeline rows.
+
 ## Development snapshot [0.86.912-morckx] - 2026-10-25
 
 ### Fixed

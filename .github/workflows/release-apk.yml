@@ -1,4 +1,4 @@
-name: Build APK & Create GitHub Release
+name: Build Signed Release APKs & Create GitHub Release
 
 on:
   push:
@@ -7,13 +7,13 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: 'Release tag (e.g. v0.86.913-slop)'
+        description: 'Release tag (e.g. v0.86.914-slop)'
         required: true
-        default: 'v0.86.913-slop'
+        default: 'v0.86.914-slop'
       release_title:
         description: 'Release title'
         required: true
-        default: 'RadioDroid — Slop Edition (v0.86.913)'
+        default: 'RadioDroid — Slop Edition (v0.86.914-slop)'
 
 permissions:
   contents: write
@@ -21,9 +21,24 @@ permissions:
 jobs:
   build-and-release:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Verify release signing secrets are configured
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          if [ -z "$RELEASE_KEYSTORE_BASE64" ] || [ -z "$RELEASE_STORE_PASSWORD" ] || [ -z "$RELEASE_KEY_ALIAS" ] || [ -z "$RELEASE_KEY_PASSWORD" ]; then
+            echo "::error::Release signing secrets (RELEASE_KEYSTORE_BASE64, RELEASE_STORE_PASSWORD, RELEASE_KEY_ALIAS, RELEASE_KEY_PASSWORD) are not configured. Refusing to publish unsigned or debug APKs as a stable release."
+            exit 1
+          fi
+          echo "$RELEASE_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.keystore"
+          echo "RELEASE_STORE_FILE=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -41,37 +56,48 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x gradlew
 
-      - name: Run unit tests, lint, and assemble free debug APK
+      - name: Run unit tests, lint, and assemble signed release APKs
         env:
-          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
-          LASTFM_API_SECRET: ${{ secrets.LASTFM_API_SECRET }}
-        run: ./gradlew :app:testFreeDebugUnitTest :app:lintFreeDebug :app:assembleFreeDebug --no-daemon --console=plain
+          RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: ./gradlew :app:testFreeDebugUnitTest :app:lintFreeDebug :app:assembleFreeRelease :app:assemblePlayRelease -PexcludeLocalSecrets=true --no-daemon --console=plain
 
-      - name: Generate SHA256SUMS.txt
+      - name: Stage signed release APKs and SHA256SUMS.txt
         run: |
-          cd app/build/outputs/apk/free/debug
-          sha256sum RadioDroid-free-debug-*.apk > SHA256SUMS.txt
-          cat SHA256SUMS.txt
+          mkdir -p release-artifacts
+          cp app/build/outputs/apk/free/release/RadioDroid-free-release-*.apk release-artifacts/
+          cp app/build/outputs/apk/play/release/RadioDroid-play-release-*.apk release-artifacts/
+          (cd release-artifacts && sha256sum *.apk > SHA256SUMS.txt && cat SHA256SUMS.txt)
 
-      - name: Create GitHub Release with built APK
+      - name: Clean up temporary keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.keystore"
+
+      - name: Create GitHub Release with signed release APKs
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}
           name: ${{ github.event_name == 'workflow_dispatch' && inputs.release_title || format('RadioDroid — Slop Edition ({0})', github.ref_name) }}
           body: |
-            **RadioDroid — Slop Edition** is an AI-assisted personal fork of [RadioDroid](https://github.com/segler-alex/RadioDroid) (built on [morckx/RadioDroid](https://github.com/morckx/RadioDroid)) with extra features added. Free, open-source (GPL-3.0), 100% on-device.
+            **RadioDroid — Slop Edition** (Android) is a heavily AI-assisted personal fork of [RadioDroid](https://github.com/segler-alex/RadioDroid) (built on [morckx/RadioDroid](https://github.com/morckx/RadioDroid)). Free, open-source (GPL-3.0), 100% on-device.
+
+            Looking for the desktop app (Windows / macOS / Linux)? See **[RadioDroid-Slop-Edition-Desktop](https://github.com/dazzlejacket/RadioDroid-Slop-Edition-Desktop)**.
 
             ### Highlights
-            - **Favorites first** in both the bottom navigation bar and drawer.
-            - **Notification & MediaSession metadata for Pano Scrobbler** — fresh discovered tracks publish separate Title, Artist, Album, and artwork so Pano Scrobbler and lock screens see the song instead of just the station name.
-            - **On-device metadata providers (119 bundled stations)** — Spinitron (38 stations including KALX), NPR Cadence (7), NPR Composer (2), Live365, Radio.co, KEXP, KCRW, CHIRP, BBC, SomaFM, Icecast/SHOUTcast/AzuraCast, with automatic stream/homepage matching, stale-data rejection, and preserved manual custom URLs.
-            - **Recording playback scrobbling** — playing back recordings with `.cue.txt` song timelines publishes each song to `MediaSession` (Pano Scrobbler) and Last.fm / ListenBrainz.
-            - **Built-in Last.fm & ListenBrainz scrobbling**, universal M3U/Xtream import, Favorites folders with Undo, recording + pre-recording + scheduled recording, portable backup, dark mode, and Media3 stream reconnect reliability.
+            - **Radio Archives** — browse and play WFMU, KEXP, and Internet Archive shows with real song start-time playlists.
+            - **Recognition Mode** — on-device audio fingerprinting (two-window confirmation, opt-in) for stations and archive streams without metadata.
+            - **On-device metadata discovery (119 bundled connectors)** — Spinitron, NPR Cadence/Composer, KEXP, KCRW, CHIRP, BBC, SomaFM, Melodía, Icecast/SHOUTcast/AzuraCast, plus custom per-station endpoints and stale-data rejection.
+            - **Artwork, Scrobbling & Pano Scrobbler** — verified album artwork across Now Playing, mini-player, history, and timelines; built-in Last.fm & ListenBrainz scrobbling; clean MediaSession tags for Pano Scrobbler, Bluetooth, and Android Auto.
+            - **Recordings, Time-shift & Schedules** — stream recording with `.cue.txt` song timelines, pre-recording, and scheduled recordings (`RTC_WAKEUP`).
+            - **Favorites, Auto-Folders, Imports & Portable Backup** — Favorites first, nested folders with **Create from...** (Genre / Location / Language), Undo, M3U/Xtream/Top-Categories import, and `.rdbackup` portable backup/restore.
 
-            ### Thanks
-            Built with gratitude on [segler-alex/RadioDroid](https://github.com/segler-alex/RadioDroid) (GPL-3.0), [morckx/RadioDroid](https://github.com/morckx/RadioDroid), [xueshi86/RadioDroid](https://github.com/xueshi86/RadioDroid), [jbwharris/scrobblerad.io](https://github.com/jbwharris/scrobblerad.io) (MIT), [Radio Browser](https://www.radio-browser.info/), OpenRadio+, xmplaylist, and StellarTunerLog.
+            ### Downloads
+            - `RadioDroid-free-release-*.apk` — standalone / F-Droid-style build (no Google Play Services).
+            - `RadioDroid-play-release-*.apk` — includes Google Cast support.
+            - `SHA256SUMS.txt` — SHA-256 verification checksums.
 
-            *Note: Debug APKs use a debug signing key and cannot upgrade an existing Play Store or F-Droid install in place.*
+            ### Upgrade Note
+            Because this fork is signed with its own release key (not the upstream Play Store or F-Droid key), it cannot upgrade a Play Store or F-Droid install in place. Use **Portable Backup** (`.rdbackup`) to migrate your favorites, folders, and settings.
           files: |
-            app/build/outputs/apk/free/debug/RadioDroid-free-debug-*.apk
-            app/build/outputs/apk/free/debug/SHA256SUMS.txt
+            release-artifacts/*

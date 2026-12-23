@@ -1,29 +1,43 @@
-name: RadioDroid CI
+name: RadioDroid Android CI
 
 on:
   push:
     branches:
-      - '*'
+      - main
+      - master
   pull_request:
     branches:
+      - main
       - master
-  # Also trigger on page_build, as well as release created events
-  page_build:
-  release:
-    types: # This configuration does not affect the page_build event above
-      - created
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  test:
-    name: Run Tests
+  test-lint-build:
+    name: Unit Tests, Lint & Release APK Build
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     steps:
-    - uses: actions/checkout@v3
-    - name: set up JDK 17
-      uses: actions/setup-java@v3
-      with:
-        distribution: 'zulu'
-        java-version: 17
-    - name: Tests
-      run: bash ./gradlew build --stacktrace
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'gradle'
+
+      - name: Accept Android SDK licenses
+        run: |
+          if [ -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+          fi
+
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      - name: Run unit tests, lint, and verify release APK assembly
+        run: ./gradlew :app:testFreeDebugUnitTest :app:lintFreeDebug :app:assembleFreeRelease :app:assemblePlayRelease -PexcludeLocalSecrets=true --no-daemon --console=plain
