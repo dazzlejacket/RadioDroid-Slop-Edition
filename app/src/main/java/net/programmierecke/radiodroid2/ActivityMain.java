@@ -80,6 +80,7 @@ import net.programmierecke.radiodroid2.station.FragmentNearMe;
 import net.programmierecke.radiodroid2.station.FragmentSearch;
 import net.programmierecke.radiodroid2.station.add.FragmentAddStation;
 import net.programmierecke.radiodroid2.station.add.SharedUrl;
+import net.programmierecke.radiodroid2.archives.FragmentArchives;
 import net.programmierecke.radiodroid2.cast.CastAwareActivity;
 import net.programmierecke.radiodroid2.interfaces.IFragmentSearchable;
 import net.programmierecke.radiodroid2.players.PlayState;
@@ -616,6 +617,8 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
             f = new FragmentFolders();
         } else if (selectedMenuItem == R.id.nav_item_search) {
             f = new FragmentSearch();
+        } else if (selectedMenuItem == R.id.nav_item_archives) {
+            f = new FragmentArchives();
         } else if (selectedMenuItem == R.id.nav_item_settings) {
             f = new FragmentSettings();
         }
@@ -1089,6 +1092,8 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
             myToolbar.setTitle(R.string.nav_item_folders);
         } else if (selectedMenuItem == R.id.nav_item_search) {
             myToolbar.setTitle(R.string.nav_item_search);
+        } else if (selectedMenuItem == R.id.nav_item_archives) {
+            myToolbar.setTitle(R.string.archives_title);
         }
  /* settings fragment sets the toolbar title depending on the current preference screen
         else if (selectedMenuItem == R.id.nav_item_settings) {

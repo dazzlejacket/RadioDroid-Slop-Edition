@@ -55,6 +55,11 @@
             android:id="@+id/nav_item_search"
             android:icon="@drawable/ic_query_builder_black_24dp"
             android:title="@string/nav_item_search" />
+
+        <item
+            android:id="@+id/nav_item_archives"
+            android:icon="@drawable/ic_archives_24dp"
+            android:title="@string/archives_title" />
     </group>
 
     <group

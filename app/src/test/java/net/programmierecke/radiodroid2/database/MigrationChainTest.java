@@ -29,7 +29,7 @@ import java.util.Map;
  * right. This test tells that the chain as a whole is right: it builds the
  * schema of the version 1 out of the schema that Room exported, it runs every
  * migration of the app on it, and it compares the result with the schema
- * that Room exported for the version 6.</p>
+ * that Room exported for the version 7.</p>
  *
  * <p>The schemas that Room exported are the authentic ones - they are the
  * schema of the database of a phone that ran the version in question. The
@@ -43,7 +43,7 @@ import java.util.Map;
 class MigrationChainTest {
 
     /** The newest version of the database. */
-    private static final int NEWEST_VERSION = 6;
+    private static final int NEWEST_VERSION = 7;
 
     /** The statements of every step of the chain. */
     private static final Map<Integer, String[]> STEP = new LinkedHashMap<>();
@@ -54,6 +54,7 @@ class MigrationChainTest {
         STEP.put(3, Migrations.ADD_IMPORTED_FIELDS);
         STEP.put(4, Migrations.MIGRATION_4_5_STATEMENTS);
         STEP.put(5, Migrations.MIGRATION_5_6_STATEMENTS);
+        STEP.put(6, Migrations.MIGRATION_6_7_STATEMENTS);
     }
 
     /**

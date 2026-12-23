@@ -10,10 +10,10 @@ import androidx.media3.exoplayer.audio.TeeAudioProcessor;
 import net.programmierecke.radiodroid2.station.live.metadata.srm.SrmAudioTap;
 
 @UnstableApi
-final class SrmRenderersFactory extends DefaultRenderersFactory {
+public final class SrmRenderersFactory extends DefaultRenderersFactory {
     private final SrmAudioTap tap;
 
-    SrmRenderersFactory(Context context, SrmAudioTap tap) {
+    public SrmRenderersFactory(Context context, SrmAudioTap tap) {
         super(context);
         this.tap = tap;
     }

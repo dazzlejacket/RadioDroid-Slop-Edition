@@ -116,6 +116,11 @@
             android:exported="false"
             android:label="@string/recording_timeline_title" />
 
+        <activity
+            android:name=".archives.ui.ActivityArchiveShow"
+            android:exported="false"
+            android:label="@string/archives_title" />
+
         <receiver
             android:name=".widget.StationWidgetProvider"
             android:exported="false">

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The strings of the Archives screens: the historical broadcasts of WFMU,
+  the Internet Archive and KEXP. One file for the whole feature, so that
+  the big translated files of the app stay untouched.
+-->
+<resources>
+    <!-- The title of the feature. -->
+    <string name="archives_title">Archives</string>
+    <string name="archives_continue_listening">Continue listening</string>
+    <string name="archives_favorite_shows">Favourite shows</string>
+    <string name="archives_browse_stations">Browse the stations</string>
+    <string name="archives_more_collections">More of the Internet Archive</string>
+    <string name="archives_genres">Browse by genre</string>
+    <string name="archives_search_hint">Search historical broadcasts…</string>
+    <string name="archives_filter_hint">Filter this list by name or date…</string>
+    <string name="archives_filter_shows_hint">Search this list…</string>
+    <string name="archives_search_button">Search the Internet Archive</string>
+    <string name="archives_random">A random vintage broadcast</string>
+    <string name="archives_random_working">Looking for a random broadcast…</string>
+    <string name="archives_empty_continue">Nothing here yet: a broadcast that you begin appears in this row.</string>
+    <string name="archives_empty_favorites">No favourite shows yet. The star on a show puts it here.</string>
+    <string name="archives_resumed">Resumed at %1$s</string>
+    <string name="archives_play">Play this broadcast</string>
+    <string name="archives_pause">Pause</string>
+    <string name="archives_favorite_add">Mark this show as a favourite</string>
+    <string name="archives_favorite_remove">Take this show out of the favourites</string>
+    <string name="archives_favorite_added">Added to the favourite shows</string>
+    <string name="archives_favorite_removed">Taken out of the favourite shows</string>
+    <string name="archives_cannot_play">This broadcast cannot be played.</string>
+    <string name="archives_loading">Reading the archive…</string>
+    <string name="archives_load_failed">The archive could not be read.</string>
+    <string name="archives_no_results">The archive holds nothing that matches.</string>
+    <string name="archives_more">Load more</string>
+    <string name="archives_stream_only">Streaming only — this recording may only be streamed from the archive, the app offers no download of it.</string>
+    <string name="archives_tracklist">The playlist of the broadcast</string>
+    <string name="archives_tracklist_without_times">This playlist has no song times, so the songs are shown in their order and cannot be jumped to.</string>
+    <string name="archives_tracklist_empty">The archive names no songs for this broadcast.</string>
+    <string name="archives_at_position">at %1$s</string>
+    <string name="archives_now_playing_track">Playing now</string>
+    <string name="archives_recognized">Recognized: %1$s — %2$s</string>
+    <string name="archives_recognized_note">Audio verified · 2 independent matches</string>
+    <string name="archives_year_all">All years</string>
+    <string name="archives_sort_newest">Newest first</string>
+    <string name="archives_sort_oldest">Oldest first</string>
+    <string name="archives_shows">Shows</string>
+    <string name="archives_djs">DJs</string>
+    <string name="archives_genres_tab">Programs</string>
+    <string name="archives_wfmu_shows">The shows of WFMU</string>
+    <string name="archives_wfmu_episodes">The archives of %1$s</string>
+    <string name="archives_kexp_hour">The hour of %1$s</string>
+    <string name="archives_kexp_out_of_range">The streaming archive of KEXP holds the last two weeks only.</string>
+    <string name="archives_open_show">Open</string>
+    <string name="archives_unknown_dj">with %1$s</string>
+</resources>

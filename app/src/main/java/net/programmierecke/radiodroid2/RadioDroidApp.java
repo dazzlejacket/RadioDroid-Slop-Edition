@@ -16,6 +16,7 @@ import com.bumptech.glide.integration.okhttp3.OkHttpUrlLoader;
 import com.bumptech.glide.load.model.GlideUrl;
 
 import net.programmierecke.radiodroid2.alarm.RadioAlarmManager;
+import net.programmierecke.radiodroid2.archives.ArchiveShowRepository;
 import net.programmierecke.radiodroid2.history.TrackHistoryRepository;
 import net.programmierecke.radiodroid2.logging.AppLog;
 import net.programmierecke.radiodroid2.players.mpd.MPDClient;
@@ -54,6 +55,8 @@ public class RadioDroidApp extends Application implements androidx.work.Configur
     private RecordingScheduleManager recordingScheduleManager;
 
     private TrackHistoryRepository trackHistoryRepository;
+
+    private ArchiveShowRepository archiveShowRepository;
 
     private MPDClient mpdClient;
 
@@ -151,6 +154,8 @@ public class RadioDroidApp extends Application implements androidx.work.Configur
         }
 
         trackHistoryRepository = new TrackHistoryRepository(this);
+
+        archiveShowRepository = new ArchiveShowRepository(this);
 
         mpdClient = new MPDClient(this);
 
@@ -315,6 +320,10 @@ public class RadioDroidApp extends Application implements androidx.work.Configur
 
     public TrackHistoryRepository getTrackHistoryRepository() {
         return trackHistoryRepository;
+    }
+
+    public ArchiveShowRepository getArchiveShowRepository() {
+        return archiveShowRepository;
     }
 
     public MPDClient getMpdClient() {

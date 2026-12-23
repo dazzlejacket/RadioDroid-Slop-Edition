@@ -12,6 +12,8 @@ import androidx.room.RoomDatabase;
 import androidx.room.TypeConverters;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 
+import net.programmierecke.radiodroid2.database.archive.ArchiveShow;
+import net.programmierecke.radiodroid2.database.archive.ArchiveShowDao;
 import net.programmierecke.radiodroid2.database.station.StationDao;
 import net.programmierecke.radiodroid2.database.station.StationEntity;
 import net.programmierecke.radiodroid2.database.station.StationFolder;
@@ -38,13 +40,14 @@ import static net.programmierecke.radiodroid2.history.TrackHistoryEntry.MAX_UNKN
  * <p>Version 1 held the track history, version 2 added the local station
  * database, version 3 added the folders that group the favourites and
  * version 4 added the fields of the imported stations. Version 5 added the
- * table of the scheduled recordings and version 6 the table of the history
- * of the schedules. The migrations
- * between them are written by hand and the destructive fallback is switched
- * off, so an upgrade keeps the history of the user. A schema change without
- * a migration fails loudly instead of losing data.</p>
+ * table of the scheduled recordings, version 6 the table of the history
+ * of the schedules and version 7 the table of the remembered broadcasts
+ * of the archives. The migrations between them are written by hand and the
+ * destructive fallback is switched off, so an upgrade keeps the history of
+ * the user. A schema change without a migration fails loudly instead of
+ * losing data.</p>
  */
-@Database(entities = {TrackHistoryEntry.class, StationEntity.class, StationFolder.class, ScheduledRecording.class, ScheduledRecordingRun.class}, version = 6)
+@Database(entities = {TrackHistoryEntry.class, StationEntity.class, StationFolder.class, ScheduledRecording.class, ScheduledRecordingRun.class, ArchiveShow.class}, version = 7)
 @TypeConverters({Converters.class})
 public abstract class RadioDroidDatabase extends RoomDatabase {
 
@@ -59,6 +62,8 @@ public abstract class RadioDroidDatabase extends RoomDatabase {
     public abstract ScheduledRecordingDao scheduledRecordingDao();
 
     public abstract ScheduledRecordingRunDao scheduledRecordingRunDao();
+
+    public abstract ArchiveShowDao archiveShowDao();
 
     private static volatile RadioDroidDatabase INSTANCE;
 

@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/windowBackground"
+    android:orientation="vertical">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbarArchive"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="?attr/appBarBackgroundColor"
+        app:titleTextAppearance="@style/RadioDroid.ToolbarTitle"
+        app:titleTextColor="?attr/appBarTextColor" />
+
+    <!--
+        The screen follows the screen of the songs of a recording: the
+        card with the broadcast is fixed, only the playlist scrolls. A
+        NestedScrollView around a wrap_content list keeps the window of
+        the phone measuring forever, and the UI hierarchy of the checks
+        cannot be read from such a window.
+    -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="16dp"
+            app:cardBackgroundColor="?attr/colorSurfaceContainerLow"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingStart="16dp"
+                    android:paddingTop="14dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="12dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.imageview.ShapeableImageView
+                            android:id="@+id/imageArchiveArtwork"
+                            android:layout_width="64dp"
+                            android:layout_height="64dp"
+                            android:layout_marginEnd="14dp"
+                            android:background="?attr/colorSurfaceContainerHigh"
+                            android:contentDescription="@null"
+                            android:scaleType="fitCenter"
+                            app:shapeAppearanceOverlay="@style/RadioDroidArtworkShape" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/textViewArchiveShowTitle"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:ellipsize="end"
+                                android:maxLines="2"
+                                android:textAppearance="@style/RadioDroid.SectionTitle" />
+
+                            <TextView
+                                android:id="@+id/textViewArchiveStation"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:ellipsize="end"
+                                android:maxLines="1"
+                                android:textAppearance="@style/RadioDroid.BodySecondary" />
+
+                            <TextView
+                                android:id="@+id/textViewArchiveStreamNote"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:ellipsize="end"
+                                android:maxLines="2"
+                                android:text="@string/archives_stream_only"
+                                android:textAppearance="@style/RadioDroid.Caption"
+                                android:visibility="gone" />
+                        </LinearLayout>
+
+                        <ImageButton
+                            android:id="@+id/buttonArchiveFavorite"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:layout_marginStart="8dp"
+                            android:background="@drawable/bg_chip_tonal"
+                            android:contentDescription="@string/archives_favorite_add"
+                            android:padding="8dp"
+                            android:src="@drawable/ic_star_black_24dp"
+                            app:tint="?attr/colorOnSecondaryContainer" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/textViewArchiveDescription"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:ellipsize="end"
+                        android:maxLines="4"
+                        android:textAppearance="@style/RadioDroid.BodySecondary"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/textViewArchiveRecognized"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_chip_tonal"
+                        android:drawablePadding="8dp"
+                        android:gravity="center_vertical"
+                        android:padding="10dp"
+                        android:textAppearance="@style/RadioDroid.BodySecondary"
+                        android:visibility="gone"
+                        app:drawableStartCompat="@drawable/ic_expand_more_white_24dp"
+                        app:drawableTint="?attr/colorOnSecondaryContainer" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageButton
+                            android:id="@+id/buttonArchivePlay"
+                            android:layout_width="52dp"
+                            android:layout_height="52dp"
+                            android:background="@drawable/now_playing_transport"
+                            android:contentDescription="@string/archives_play"
+                            android:padding="12dp"
+                            android:src="@drawable/ic_play_arrow_24dp"
+                            app:tint="?attr/colorOnPrimaryContainer" />
+
+                        <SeekBar
+                            android:id="@+id/seekBarArchive"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_marginEnd="8dp"
+                            android:layout_weight="1" />
+
+                        <TextView
+                            android:id="@+id/textViewArchivePosition"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="end"
+                            android:minWidth="96dp"
+                            android:textAppearance="@style/RadioDroid.Caption" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:id="@+id/textViewArchiveTracklistTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="16dp"
+                android:text="@string/archives_tracklist"
+                android:textAppearance="@style/RadioDroid.SectionTitle" />
+
+            <TextView
+                android:id="@+id/textViewArchiveTracklistNote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginEnd="16dp"
+                android:text="@string/archives_tracklist_without_times"
+                android:textAppearance="@style/RadioDroid.Caption"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/textViewArchiveNoTracks"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="16dp"
+                android:background="@drawable/station_row_background"
+                android:lineSpacingExtra="3dp"
+                android:padding="18dp"
+                android:text="@string/archives_tracklist_empty"
+                android:textAppearance="@style/RadioDroid.BodySecondary"
+                android:visibility="gone" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerViewArchiveTracks"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:layout_marginTop="4dp"
+                android:clipToPadding="false"
+                android:paddingTop="4dp"
+                android:paddingBottom="8dp" />
+        </LinearLayout>
+</LinearLayout>
