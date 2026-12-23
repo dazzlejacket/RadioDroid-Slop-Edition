@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="srm_title">Suzuki Recognition</string>
+    <string name="srm_title">Recognition Mode</string>
     <string name="srm_summary">On supported ARM64 devices with Android 10 or later, Recognition Only sends fingerprints from the built-in player to Shazam. It uses no microphone. Restart the app after enabling.</string>
     <string name="srm_confirmed">Audio verified · 2 independent matches</string>
 </resources>
