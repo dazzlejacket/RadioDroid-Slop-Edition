@@ -533,8 +533,13 @@ public class ActivityArchiveShow extends AppCompatActivity {
             return;
         }
         srmTap.arm();
+        long windowPower = 0L;
+        for (short sample : window.pcm) {
+            windowPower += (long) sample * sample;
+        }
+        int windowRms = (int) Math.sqrt(windowPower / Math.max(1, window.pcm.length));
         AppLog.i(TAG, "DIAG what=archive_srm window=ready samples=" + window.pcm.length
-                + " rate=" + window.rate);
+                + " rate=" + window.rate + " rms=" + windowRms);
         SrmProvider provider = new SrmProvider(
                 MetadataHttpClient.build(((RadioDroidApp) getApplication()).getHttpClient()));
         srmProvider = provider;
@@ -561,6 +566,9 @@ public class ActivityArchiveShow extends AppCompatActivity {
                 srmFailures = failed ? Math.min(4, srmFailures + 1) : 0;
                 nextSrmWindow = android.os.SystemClock.elapsedRealtime()
                         + Math.max(10_000L << srmFailures, provider.retryAfterMs);
+                AppLog.i(TAG, "DIAG what=archive_srm result=" + (failed ? "provider_error"
+                        : result == null ? "no_match" : "match")
+                        + " id=" + id + " rms=" + windowRms);
                 if (player == null || !player.isPlaying()) {
                     return;
                 }

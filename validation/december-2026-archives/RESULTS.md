@@ -85,16 +85,34 @@ is next to this file.
 
 ## 4. The recognition on archive audio
 
-With `settings_srm_enabled=true` the player of a KALX capture arms the
-recognition tap exactly like live radio. The log of the device
-(`DIAG what=archive_srm window=ready samples=576000 rate=48000` — a
-12-second window at 48 kHz, twelve times in a row) proves that the
-engine receives correctly shaped audio from the archive playback.
-Confirmation needs the public endpoint to answer twice for the same song;
-two confirmed recognitions from real audio were produced by the desktop
-build of the same pipeline in this phase (see the desktop RESULTS §8.2),
-and the Android pipeline's confirmations on live radio were verified in
-the previous phase (december-2026-real-phone §6).
+With `settings_srm_enabled=true` the player of an archive broadcast arms
+the recognition tap exactly like live radio, and the source that
+documents no songs is the one the tap runs for (a WFMU or KEXP playlist
+wins over the recognition by design). What the device shows:
+
+* The engine receives correctly shaped audio from the archive playback:
+  `DIAG what=archive_srm window=ready samples=529200 rate=44100 rms=…`
+  — a twelve-second window at the rate of the file, with the power of
+  real audio (`rms` 700–3100 in the runs below, far above the silence
+  gate), twelve times in a row.
+* The provider is reached and answers honestly:
+  `DIAG what=archive_srm result=no_match id=… rms=…` — no provider
+  error, no exception, no fabricated match.
+* Runs: a KALX freeform capture (deep college-radio selections) and two
+  BBC Radio 1 captures (`0:25 / 1:51:50`, then a seek to `17:26 /
+  45:31` with `archive-bbc-hour.png`). Every sampled window fell in the
+  first minutes of an hour (news, jingles, the introduction of the DJ)
+  or in a talk segment — content the catalogue does not match — and no
+  confirmation came in about forty windows.
+
+Confirmation needs the endpoint to answer twice for the same song. Two
+confirmed recognitions from real audio were produced by the desktop
+build of the same pipeline in this phase (`Mierador` — Foutloos and
+`Sense of Purpose` — Pretenders, see the desktop RESULTS §8.2), and the
+Android pipeline's confirmations on live radio were verified in the
+previous phase (december-2026-real-phone §6). No recognition is claimed
+for these archive windows — the log says `no_match`, and that is what
+the app shows.
 
 ## 5. Repairs found on the way
 
