@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="nav_drawer_subtitle">Radio, stations and recordings</string>
+    <string name="navigation_close">Close navigation</string>
 </resources>

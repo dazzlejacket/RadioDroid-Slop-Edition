@@ -22,6 +22,11 @@
             android:title="@string/nav_item_alarm" />
 
         <item
+            android:id="@+id/nav_item_recordings"
+            android:icon="@drawable/ic_start_recording"
+            android:title="@string/tab_player_recordings" />
+
+        <item
             android:id="@+id/nav_item_scheduled_recordings"
             android:icon="@drawable/ic_add_alarm_black_24dp"
             android:title="@string/nav_item_scheduled_recordings" />

@@ -75,6 +75,7 @@ import net.programmierecke.radiodroid2.alarm.FragmentAlarm;
 import net.programmierecke.radiodroid2.alarm.TimePickerFragment;
 import net.programmierecke.radiodroid2.importing.FragmentImport;
 import net.programmierecke.radiodroid2.station.FragmentFolders;
+import net.programmierecke.radiodroid2.recording.FragmentRecordings;
 import net.programmierecke.radiodroid2.station.FragmentImported;
 import net.programmierecke.radiodroid2.station.FragmentNearMe;
 import net.programmierecke.radiodroid2.station.FragmentSearch;
@@ -351,7 +352,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         }
 
         // The drawer is opened with the button of the toolbar, in both modes.
-        mDrawerToggle = new ActionBarDrawerToggle(this, mDrawerLayout, R.string.app_name, R.string.app_name);
+        mDrawerToggle = new ActionBarDrawerToggle(this, mDrawerLayout, R.string.navigation_open, R.string.navigation_close);
         mDrawerLayout.addDrawerListener(mDrawerToggle);
 
         // Add custom drawer listener for Android TV auto-selection
@@ -576,6 +577,10 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         onNavigationItemSelected(mNavigationView.getMenu().findItem(R.id.nav_item_folders));
     }
 
+    public void openScheduledRecordings() {
+        onNavigationItemSelected(mNavigationView.getMenu().findItem(R.id.nav_item_scheduled_recordings));
+    }
+
     @Override
     public boolean onNavigationItemSelected(MenuItem menuItem) {
         // If menuItem == null method was executed manually
@@ -603,6 +608,8 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
             f = new FragmentHistory();
         } else if (selectedMenuItem == R.id.nav_item_alarm) {
             f = new FragmentAlarm();
+        } else if (selectedMenuItem == R.id.nav_item_recordings) {
+            f = new FragmentRecordings();
         } else if (selectedMenuItem == R.id.nav_item_scheduled_recordings) {
             f = new FragmentScheduledRecordings();
         } else if (selectedMenuItem == R.id.nav_item_import) {
@@ -1083,6 +1090,8 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         } else if (selectedMenuItem == R.id.nav_item_alarm) {
             menuItemAddAlarm.setVisible(true);
             myToolbar.setTitle(R.string.nav_item_alarm);
+        } else if (selectedMenuItem == R.id.nav_item_recordings) {
+            myToolbar.setTitle(R.string.tab_player_recordings);
         } else if (selectedMenuItem == R.id.nav_item_scheduled_recordings) {
             myToolbar.setTitle(R.string.nav_item_scheduled_recordings);
         } else if (selectedMenuItem == R.id.nav_item_import) {
@@ -1920,6 +1929,8 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
                 return R.id.nav_item_history;
             } else if (currentFragment instanceof FragmentAlarm) {
                 return R.id.nav_item_alarm;
+            } else if (currentFragment instanceof FragmentRecordings) {
+                return R.id.nav_item_recordings;
             } else if (currentFragment instanceof FragmentScheduledRecordings) {
                 return R.id.nav_item_scheduled_recordings;
             } else if (currentFragment instanceof FragmentImport) {

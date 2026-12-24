@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recordings_library_empty">No saved recordings yet. Start a recording from the player, or schedule one for later.</string>
+</resources>
