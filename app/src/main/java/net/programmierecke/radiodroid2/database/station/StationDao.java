@@ -118,6 +118,11 @@ public interface StationDao {
     @NonNull
     List<StationEntity> getStationsInFolder(@NonNull String folderId);
 
+    String REPARENT_FOLDER_STATIONS = "UPDATE stations SET folderId = :parentId WHERE folderId = :folderId";
+
+    @Query(REPARENT_FOLDER_STATIONS)
+    void reparentFolderStations(@NonNull String folderId, @Nullable String parentId);
+
     /** The number of stations of a folder. */
     @Query("SELECT COUNT(*) FROM stations WHERE folderId = :folderId AND (favourite = 1 OR imported = 1)")
     int countStationsInFolder(@NonNull String folderId);

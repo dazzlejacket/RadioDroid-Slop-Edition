@@ -572,6 +572,10 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         onNavigationItemSelected(item);
     }
 
+    public void openFavoriteFolders() {
+        onNavigationItemSelected(mNavigationView.getMenu().findItem(R.id.nav_item_folders));
+    }
+
     @Override
     public boolean onNavigationItemSelected(MenuItem menuItem) {
         // If menuItem == null method was executed manually
@@ -672,6 +676,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         }
 
         // The button opens the drawer - it never goes back.
+        toolbar.setNavigationContentDescription(R.string.navigation_open);
         toolbar.setNavigationOnClickListener(v -> toggleDrawer());
 
         if (BuildConfig.DEBUG && toolbar.getNavigationIcon() == null) {

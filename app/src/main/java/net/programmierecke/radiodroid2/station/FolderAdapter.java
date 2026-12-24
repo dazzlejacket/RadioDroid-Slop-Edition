@@ -8,6 +8,9 @@ import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import com.bumptech.glide.Glide;
+import net.programmierecke.radiodroid2.Utils;
+
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -15,6 +18,8 @@ import net.programmierecke.radiodroid2.R;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.Collections;
 
 /**
  * The list of the folders that group the favourites.
@@ -53,6 +58,21 @@ public class FolderAdapter extends RecyclerView.Adapter<FolderAdapter.FolderView
     private final List<FolderTreeBuilder.Row> rows = new ArrayList<>();
 
     private FolderActionsListener listener;
+    private Map<String, Tile> tiles = Collections.emptyMap();
+
+    static final class Tile {
+        final int count;
+        final String artwork;
+
+        Tile(int count, String artwork) {
+            this.count = count;
+            this.artwork = artwork;
+        }
+    }
+
+    void setTiles(Map<String, Tile> tiles) {
+        this.tiles = tiles;
+    }
 
     public FolderAdapter(@NonNull Context context) {
         this.context = context.getApplicationContext();
@@ -97,8 +117,19 @@ public class FolderAdapter extends RecyclerView.Adapter<FolderAdapter.FolderView
         final FolderTreeBuilder.Node node = row.getNode();
 
         holder.textViewName.setText(node.getName());
+        Tile tile = tiles.get(node.getId());
+        int count = tile == null ? 0 : tile.count;
+        holder.count.setText(context.getResources().getQuantityString(
+                R.plurals.folders_station_count, count, count));
+        String artwork = tile != null && Utils.shouldLoadIcons(context) ? tile.artwork : null;
+        Glide.with(holder.imageViewFolder)
+                .load(artwork)
+                .fitCenter()
+                .placeholder(R.drawable.ic_folder_black_24dp)
+                .error(R.drawable.ic_folder_black_24dp)
+                .into(holder.imageViewFolder);
 
-        int padding = basePaddingPixels + row.getDepth() * indentPixels;
+        int padding = basePaddingPixels + Math.min(row.getDepth(), 4) * indentPixels;
         holder.layoutRow.setPaddingRelative(padding, holder.layoutRow.getPaddingTop(),
                 holder.layoutRow.getPaddingEnd(), holder.layoutRow.getPaddingBottom());
 
@@ -118,10 +149,11 @@ public class FolderAdapter extends RecyclerView.Adapter<FolderAdapter.FolderView
                 }
             });
         } else {
-            holder.buttonExpand.setVisibility(View.INVISIBLE);
+            holder.buttonExpand.setVisibility(View.GONE);
             holder.buttonExpand.setOnClickListener(null);
         }
 
+        holder.buttonMore.setVisibility(node.getId().equals(FragmentFolders.ID_UNFILED) ? View.GONE : View.VISIBLE);
         holder.buttonMore.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -163,6 +195,7 @@ public class FolderAdapter extends RecyclerView.Adapter<FolderAdapter.FolderView
         final ImageButton buttonExpand;
         final ImageView imageViewFolder;
         final TextView textViewName;
+        final TextView count;
         final ImageButton buttonMore;
 
         FolderViewHolder(@NonNull View itemView) {
@@ -172,6 +205,7 @@ public class FolderAdapter extends RecyclerView.Adapter<FolderAdapter.FolderView
             buttonExpand = itemView.findViewById(R.id.buttonExpandFolder);
             imageViewFolder = itemView.findViewById(R.id.imageViewFolder);
             textViewName = itemView.findViewById(R.id.textViewFolderName);
+            count = itemView.findViewById(R.id.textViewFolderCount);
             buttonMore = itemView.findViewById(R.id.buttonMoreFolder);
         }
     }

@@ -9,15 +9,15 @@
         android:id="@+id/layoutHeader"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
+        android:gravity="center_vertical|end"
         android:orientation="horizontal"
         android:paddingStart="8dp"
         android:paddingEnd="8dp">
 
         <ImageButton
             android:id="@+id/buttonBack"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/folders_back"
             android:padding="8dp"
@@ -39,18 +39,31 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/buttonCreateFrom"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
+            style="@style/Widget.Material3.Button.TonalButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/folders_create_from" />
+            android:layout_marginStart="8dp"
+            android:text="@string/folders_organize" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/buttonNewFolder"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
+            style="@style/Widget.Material3.Button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/folders_new" />
+            android:layout_marginStart="8dp"
+            android:text="@string/favorites_create_folder" />
     </LinearLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/buttonSelectStations"
+        style="@style/Widget.Material3.Button.TonalButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start"
+        android:layout_marginStart="16dp"
+        android:minHeight="48dp"
+        android:text="@string/folders_select_stations"
+        android:visibility="gone" />
 
     <FrameLayout
         android:layout_width="match_parent"

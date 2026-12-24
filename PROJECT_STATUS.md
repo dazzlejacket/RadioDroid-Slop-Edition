@@ -3299,3 +3299,7 @@ code path and the unit tests, not by a separate device run. The desktop
 Compose screen was compiled and the shared planner tested there; no
 click-through automation on this host (the capture attempts of
 2026-12-23 are recorded in the desktop RESULTS section 9).
+
+## Slop Edition UX audit and Favorites
+
+Visible folder creation and navigation from Favorites, artwork and counts, explicit selection, and preview with Undo. Android debug flavors, local tests, and lint passed. The screen-by-screen audit and emulator results are in the workspace's validation/slop-edition-ux directory. The Android changes are summarized in [phase results](validation/slop-edition-ux/RESULTS.md).

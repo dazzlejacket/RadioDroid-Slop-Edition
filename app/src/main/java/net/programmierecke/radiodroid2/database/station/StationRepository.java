@@ -416,6 +416,27 @@ public class StationRepository {
         }
     }
 
+    /** Makes favorites saved from discovery available to the folder views. */
+    public void ensureFavoriteRows(@NonNull List<DataRadioStation> favorites) {
+        database.runInTransaction(() -> {
+            for (DataRadioStation station : favorites) {
+                String uuid = station.StationUuid;
+                if (uuid == null || uuid.isEmpty()) {
+                    continue;
+                }
+                StationEntity existing = database.stationDao().findByUuid(uuid);
+                if (existing == null) {
+                    StationEntity added = StationEntity.from(station);
+                    added.favourite = true;
+                    database.stationDao().insert(added);
+                    updateSearchIndexByUuid(uuid);
+                } else if (!existing.favourite) {
+                    database.stationDao().setFavourite(uuid);
+                }
+            }
+        });
+    }
+
     /** Moves a station into a folder. */
     public boolean moveToFolder(@NonNull String stationUuid, @Nullable String folderId, int sortOrder) {
         int changed = database.stationDao().moveToFolder(stationUuid, folderId, sortOrder);

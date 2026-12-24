@@ -7,7 +7,6 @@ import android.content.IntentFilter;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.text.InputType;
 import net.programmierecke.radiodroid2.logging.AppLog;
 import android.view.GestureDetector;
 import android.view.LayoutInflater;
@@ -15,7 +14,6 @@ import android.view.MenuItem;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.ProgressBar;
 import android.widget.TextView;
@@ -34,6 +32,8 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.snackbar.Snackbar;
 
 import net.programmierecke.radiodroid2.ActivityMain;
 import net.programmierecke.radiodroid2.BuildConfig;
@@ -73,7 +73,7 @@ public class FragmentFolders extends Fragment {
     private static final String TAG = "FragmentFolders";
 
     /** The id of the entry that holds the favourites without a folder. */
-    private static final String ID_UNFILED = "__unfiled__";
+    static final String ID_UNFILED = "__unfiled__";
 
     private static final int MENU_RENAME = 1;
     private static final int MENU_MOVE = 2;
@@ -127,6 +127,9 @@ public class FragmentFolders extends Fragment {
     private boolean folderOpen = false;
 
     /** The click of a row must not start a playback after a long press. */
+    private boolean selecting;
+    private MaterialButton buttonSelectStations;
+
     private boolean suppressNextClick = false;
 
     private ExecutorService backgroundExecutor;
@@ -164,6 +167,11 @@ public class FragmentFolders extends Fragment {
         buttonCreateFrom = view.findViewById(R.id.buttonCreateFrom);
         layoutSelection = view.findViewById(R.id.layoutSelection);
         textViewSelectionCount = view.findViewById(R.id.textViewSelectionCount);
+        buttonSelectStations = view.findViewById(R.id.buttonSelectStations);
+        buttonSelectStations.setOnClickListener(v -> {
+            selecting = true;
+            updateSelectionBar();
+        });
         buttonMoveToFolder = view.findViewById(R.id.buttonMoveToFolder);
         progressLoading = view.findViewById(R.id.progressLoading);
 
@@ -377,8 +385,14 @@ public class FragmentFolders extends Fragment {
 
         backgroundExecutor.execute(() -> {
             List<StationFolder> folders;
+            Map<String, FolderAdapter.Tile> tiles = new HashMap<>();
             try {
+                stationRepository.ensureFavoriteRows(favouriteManager.snapshot());
                 folders = folderManager.getFolders();
+                tiles.put(ID_UNFILED, readTile(null));
+                for (StationFolder folder : folders) {
+                    tiles.put(folder.id, readTile(folder.id));
+                }
             } catch (Exception e) {
                 AppLog.e(TAG, "Could not read the folders: " + e);
                 folders = new ArrayList<>();
@@ -398,11 +412,22 @@ public class FragmentFolders extends Fragment {
                 }
                 loadedFolders.clear();
                 loadedFolders.addAll(readFolders);
+                folderAdapter.setTiles(tiles);
                 treeBuilder.build(items);
                 refreshTree();
                 hideLoading();
             });
         });
+    }
+
+    private FolderAdapter.Tile readTile(@Nullable String folderId) {
+        List<StationEntity> stations = folderManager.getStations(folderId);
+        for (StationEntity station : stations) {
+            if (station.iconUrl != null && !station.iconUrl.isEmpty()) {
+                return new FolderAdapter.Tile(stations.size(), station.iconUrl);
+            }
+        }
+        return new FolderAdapter.Tile(stations.size(), null);
     }
 
     /**
@@ -422,10 +447,11 @@ public class FragmentFolders extends Fragment {
         recyclerViewFolders.setVisibility(View.VISIBLE);
         recyclerViewStations.setVisibility(View.GONE);
         buttonBack.setVisibility(View.GONE);
-        textViewFolderPath.setText(R.string.folders_title);
+        viewFolderPath(false);
         textViewEmpty.setVisibility(View.GONE);
 
         folderOpen = false;
+        buttonSelectStations.setVisibility(View.GONE);
         openFolderId = null;
         if (backCallback != null) {
             backCallback.setEnabled(false);
@@ -445,12 +471,19 @@ public class FragmentFolders extends Fragment {
         recyclerViewFolders.setVisibility(View.GONE);
         recyclerViewStations.setVisibility(View.VISIBLE);
         buttonBack.setVisibility(View.VISIBLE);
+        viewFolderPath(true);
         textViewFolderPath.setText(node.getName());
+        buttonSelectStations.setVisibility(View.GONE);
         if (backCallback != null) {
             backCallback.setEnabled(true);
         }
 
         loadStations(folderId);
+    }
+
+    private void viewFolderPath(boolean visible) {
+        textViewFolderPath.setVisibility(visible ? View.VISIBLE : View.GONE);
+        buttonCreateFrom.setVisibility(visible ? View.GONE : View.VISIBLE);
     }
 
     /**
@@ -503,13 +536,9 @@ public class FragmentFolders extends Fragment {
             stations.add(favourite != null ? favourite : entity.toStation());
         }
 
-        if (stations.isEmpty() && openFolderId == null) {
-            // the local database may not know the favourites yet
-            stations.addAll(favouriteManager.getList());
-        }
-
         shownStations.clear();
         shownStations.addAll(stations);
+        updateSelectionBar();
 
         // the adapter does not use the first parameter, the screen refreshes
         // the list by itself
@@ -533,7 +562,7 @@ public class FragmentFolders extends Fragment {
             return;
         }
 
-        if (!selectedStations.isEmpty()) {
+        if (selecting) {
             toggleSelection(station.StationUuid);
             return;
         }
@@ -556,14 +585,18 @@ public class FragmentFolders extends Fragment {
             return;
         }
 
-        suppressNextClick = true;
-        toggleSelection(shownStations.get(position).StationUuid);
+        DataRadioStation station = stationAdapter.getStation(position);
+        if (station != null) {
+            suppressNextClick = true;
+            toggleSelection(station.StationUuid);
+        }
     }
 
     /**
      * Takes a station into the selection or out of it.
      */
     private void toggleSelection(@NonNull String uuid) {
+        selecting = true;
         if (selectedStations.contains(uuid)) {
             selectedStations.remove(uuid);
         } else {
@@ -578,6 +611,7 @@ public class FragmentFolders extends Fragment {
      * Takes all the stations out of the selection.
      */
     private void clearSelection() {
+        selecting = false;
         selectedStations.clear();
         if (stationAdapter != null) {
             stationAdapter.setSelectedStations(selectedStations);
@@ -594,7 +628,10 @@ public class FragmentFolders extends Fragment {
         }
 
         int count = selectedStations.size();
-        if (count == 0) {
+        buttonSelectStations.setVisibility(folderOpen && !selecting && !shownStations.isEmpty()
+                ? View.VISIBLE : View.GONE);
+        buttonMoveToFolder.setEnabled(count > 0);
+        if (!selecting) {
             layoutSelection.setVisibility(View.GONE);
             return;
         }
@@ -646,43 +683,17 @@ public class FragmentFolders extends Fragment {
      * @param folderId the folder that is renamed, or null for a new folder
      */
     private void showNameDialog(@Nullable final String folderId) {
-        final Context context = requireContext();
-        final boolean isRename = folderId != null;
-
-        final EditText input = new EditText(context);
-        input.setHint(R.string.folders_name_hint);
-        input.setSingleLine(true);
-        input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
-
-        StationFolder folder = isRename ? findFolder(folderId) : null;
-        if (folder != null) {
-            input.setText(folder.name);
-            input.setSelection(folder.name.length());
+        StationFolder folder = folderId == null ? null : findFolder(folderId);
+        if (folderId != null && folder == null) {
+            return;
         }
-
-        final AlertDialog dialog = new AlertDialog.Builder(context)
-                .setTitle(isRename ? R.string.folders_rename_title : R.string.folders_create_title)
-                .setView(input)
-                .setPositiveButton(isRename ? R.string.folders_rename : R.string.folders_create, null)
-                .setNegativeButton(R.string.folders_cancel, null)
-                .create();
-
-        dialog.setOnShowListener(d -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
-            String name = input.getText().toString().trim();
-            if (name.isEmpty()) {
-                input.setError(getString(R.string.folders_name_empty));
-                return;
-            }
-
-            if (isRename) {
-                renameFolder(folderId, name);
-            } else {
+        FolderNameDialog.show(requireContext(), folder == null ? null : folder.name, name -> {
+            if (folderId == null) {
                 createFolder(name);
+            } else {
+                renameFolder(folderId, name);
             }
-            dialog.dismiss();
-        }));
-
-        dialog.show();
+        });
     }
 
     /**
@@ -716,7 +727,7 @@ public class FragmentFolders extends Fragment {
     private void showCreateFromMenu(@NonNull View anchor) {
         PopupMenu popupMenu = new PopupMenu(requireContext(), anchor);
         popupMenu.getMenu().add(0, MENU_FROM_GENRE, 0, R.string.folders_from_genre);
-        popupMenu.getMenu().add(0, MENU_FROM_LOCATION, 1, R.string.folders_from_location);
+        popupMenu.getMenu().add(0, MENU_FROM_LOCATION, 1, R.string.folders_from_country);
         popupMenu.getMenu().add(0, MENU_FROM_LANGUAGE, 2, R.string.folders_from_language);
         popupMenu.setOnMenuItemClickListener(item -> {
             switch (item.getItemId()) {
@@ -736,23 +747,8 @@ public class FragmentFolders extends Fragment {
         popupMenu.show();
     }
 
-    /**
-     * Files the favourites that are in no folder into folders built from
-     * one fact of the stations: their genres, their country or their
-     * language. The rules live in {@link AutoFolders}, the same class the
-     * desktop runs.
-     *
-     * <p>A station that the user has filed by hand is never moved - the
-     * screen only ever sees the favourites without a folder. An existing
-     * root folder with the same name is used instead of a second folder
-     * with that name, so the run can be repeated without littering.</p>
-     */
-    private void createFoldersFrom(@NonNull final AutoFolders.Axis axis) {
-        final Context context = requireContext().getApplicationContext();
-
+    private void createFoldersFrom(@NonNull AutoFolders.Axis axis) {
         backgroundExecutor.execute(() -> {
-            int created = 0;
-            int filed = 0;
             try {
                 List<StationEntity> unfiled = folderManager.getStations(null);
                 List<AutoFolders.Favourite> favourites = new ArrayList<>(unfiled.size());
@@ -761,46 +757,81 @@ public class FragmentFolders extends Fragment {
                             station.tags, station.country, station.language));
                 }
                 List<AutoFolders.Proposal> proposals = AutoFolders.plan(favourites, axis);
-                Map<String, String> rootIdsByName = new HashMap<>();
-                for (StationFolder root : folderManager.getChildren(null)) {
-                    rootIdsByName.put(AutoFolders.nameKey(root.name), root.id);
-                }
-                for (AutoFolders.Proposal proposal : proposals) {
-                    String key = AutoFolders.nameKey(proposal.name);
-                    String existingId = rootIdsByName.get(key);
-                    String folderId;
-                    if (existingId != null) {
-                        folderId = existingId;
-                    } else {
-                        folderId = AutoFolders.folderIdFor(axis, proposal.name);
-                        folderManager.ensureFolder(folderId, proposal.name, null);
-                        created++;
-                    }
-                    int moved = folderManager.moveStations(proposal.uuids, folderId);
-                    filed += moved;
-                }
-            } catch (Exception e) {
-                AppLog.e(TAG, "Could not create the folders: " + e);
+                mainHandler.post(() -> showOrganizationPreview(proposals));
+            } catch (RuntimeException error) {
+                AppLog.e(TAG, "Could not preview favorite organization: " + error);
+                mainHandler.post(this::showFolderError);
             }
-
-            final int foldersCreated = created;
-            final int stationsFiled = filed;
-            mainHandler.post(() -> {
-                if (!isAdded()) {
-                    return;
-                }
-                if (foldersCreated == 0 && stationsFiled == 0) {
-                    Toast.makeText(context, R.string.folders_auto_nothing, Toast.LENGTH_LONG).show();
-                } else {
-                    Toast.makeText(context, getString(R.string.folders_auto_result,
-                            foldersCreated, stationsFiled), Toast.LENGTH_LONG).show();
-                }
-                loadTree();
-                if (folderOpen) {
-                    loadStations(openFolderId);
-                }
-            });
         });
+    }
+
+    private void showOrganizationPreview(List<AutoFolders.Proposal> proposals) {
+        if (!isAdded() || getView() == null) {
+            return;
+        }
+        List<String> rows = new ArrayList<>();
+        if (proposals.isEmpty()) {
+            new MaterialAlertDialogBuilder(requireContext())
+                    .setTitle(R.string.folders_organize)
+                    .setMessage(R.string.folders_auto_nothing)
+                    .setPositiveButton(android.R.string.ok, null)
+                    .show();
+            return;
+        }
+        for (AutoFolders.Proposal proposal : proposals) {
+            int count = proposal.uuids.size();
+            rows.add(getString(R.string.folders_preview_row, proposal.name,
+                    getResources().getQuantityString(R.plurals.folders_station_count, count, count)));
+        }
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.folders_preview_title)
+                .setItems(rows.toArray(new String[0]), null)
+                .setNegativeButton(R.string.folders_cancel, null)
+                .setPositiveButton(R.string.folders_organize, (dialog, which) -> applyOrganization(proposals))
+                .show();
+    }
+
+    private void applyOrganization(List<AutoFolders.Proposal> proposals) {
+        backgroundExecutor.execute(() -> {
+            try {
+                FolderManager.Organization organization = folderManager.organizeFavorites(proposals);
+                mainHandler.post(() -> {
+                    if (!isAdded() || getView() == null) {
+                        return;
+                    }
+                    reloadFolders();
+                    String message = organization.stationsMoved() == 0 ? getString(R.string.folders_auto_nothing)
+                            : getString(R.string.folders_auto_result,
+                                    organization.foldersCreated(), organization.stationsMoved());
+                    Snackbar snackbar = Snackbar.make(requireView(), message, Snackbar.LENGTH_LONG);
+                    if (organization.stationsMoved() > 0) {
+                        snackbar.setAction(R.string.folders_undo, v -> undoOrganization(organization));
+                    }
+                    snackbar.show();
+                });
+            } catch (RuntimeException error) {
+                AppLog.e(TAG, "Could not apply favorite organization: " + error);
+                mainHandler.post(this::showFolderError);
+            }
+        });
+    }
+
+    private void undoOrganization(FolderManager.Organization organization) {
+        backgroundExecutor.execute(() -> {
+            try {
+                folderManager.undoOrganization(organization);
+                mainHandler.post(this::reloadFolders);
+            } catch (RuntimeException error) {
+                AppLog.e(TAG, "Could not undo favorite organization: " + error);
+                mainHandler.post(this::showFolderError);
+            }
+        });
+    }
+
+    private void showFolderError() {
+        if (isAdded() && getView() != null) {
+            Snackbar.make(requireView(), R.string.folders_failed, Snackbar.LENGTH_LONG).show();
+        }
     }
 
 
@@ -994,7 +1025,7 @@ public class FragmentFolders extends Fragment {
             try {
                 // the favourites have to be in the database, so that they can
                 // be moved into a folder
-                stationRepository.migrateFavourites(favourites);
+                stationRepository.ensureFavoriteRows(favourites);
                 moved = folderManager.moveStations(uuids, folderId);
             } catch (Exception e) {
                 AppLog.e(TAG, "Could not move the stations: " + e);
@@ -1012,11 +1043,7 @@ public class FragmentFolders extends Fragment {
                 Toast.makeText(context, message, Toast.LENGTH_SHORT).show();
 
                 clearSelection();
-                if (folderOpen) {
-                    loadStations(openFolderId);
-                } else {
-                    loadTree();
-                }
+                reloadFolders();
             });
         });
     }

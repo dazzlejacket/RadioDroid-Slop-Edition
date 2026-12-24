@@ -9,6 +9,11 @@ import net.programmierecke.radiodroid2.database.RadioDroidDatabase;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Objects;
+
+import net.programmierecke.radiodroid2.station.AutoFolders;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -141,17 +146,19 @@ public class FolderManager {
      * of the deleted folder, so that nothing is lost.</p>
      */
     public boolean deleteFolder(@NonNull String id) {
-        StationFolder folder = database.stationFolderDao().findById(id);
-        if (folder == null) {
-            return false;
-        }
+        return database.runInTransaction(() -> {
+            StationFolder folder = database.stationFolderDao().findById(id);
+            if (folder == null) {
+                return false;
+            }
 
-        for (StationFolder child : database.stationFolderDao().getChildren(id)) {
-            database.stationFolderDao().setParent(child.id, folder.parentId);
-        }
-        moveStationsOutOfFolder(id, folder.parentId);
-        database.stationFolderDao().deleteById(id);
-        return true;
+            for (StationFolder child : database.stationFolderDao().getChildren(id)) {
+                database.stationFolderDao().setParent(child.id, folder.parentId);
+            }
+            database.stationDao().reparentFolderStations(id, folder.parentId);
+            database.stationFolderDao().deleteById(id);
+            return true;
+        });
     }
 
     /**
@@ -252,10 +259,79 @@ public class FolderManager {
         return path;
     }
 
-    /** Moves the stations of a folder to another folder. */
-    private void moveStationsOutOfFolder(@NonNull String folderId, @Nullable String targetFolderId) {
-        for (StationEntity station : favouritesInFolder(folderId)) {
-            database.stationDao().moveToFolder(station.stationUuid, targetFolderId, station.sortOrder);
+    public static final class Organization {
+        private final Map<String, StationFolder> created = new LinkedHashMap<>();
+        private final List<StationEntity> originals = new ArrayList<>();
+        private final Map<String, String> destinations = new LinkedHashMap<>();
+
+        public int foldersCreated() {
+            return created.size();
+        }
+
+        public int stationsMoved() {
+            return originals.size();
         }
     }
+
+    /** Applies only the reviewed assignments which are still unfiled favorites. */
+    public Organization organizeFavorites(List<AutoFolders.Proposal> proposals) {
+        return database.runInTransaction(() -> {
+            Organization organization = new Organization();
+            Map<String, StationFolder> roots = new LinkedHashMap<>();
+            for (StationFolder folder : getChildren(null)) {
+                String key = AutoFolders.nameKey(folder.name);
+                if (!roots.containsKey(key)) {
+                    roots.put(key, folder);
+                }
+            }
+            for (AutoFolders.Proposal proposal : proposals) {
+                List<StationEntity> eligible = new ArrayList<>();
+                for (String uuid : proposal.uuids) {
+                    StationEntity station = database.stationDao().findByUuid(uuid);
+                    if (station != null && station.favourite && station.folderId == null) {
+                        eligible.add(station);
+                    }
+                }
+                if (eligible.isEmpty()) {
+                    continue;
+                }
+                String key = AutoFolders.nameKey(proposal.name);
+                StationFolder folder = roots.get(key);
+                if (folder == null) {
+                    folder = createFolder(proposal.name, null);
+                    organization.created.put(folder.id, folder);
+                    roots.put(key, folder);
+                }
+                int order = getStations(folder.id).size();
+                for (StationEntity station : eligible) {
+                    moveStation(station.stationUuid, folder.id, order++);
+                    organization.originals.add(station);
+                    organization.destinations.put(station.stationUuid, folder.id);
+                }
+            }
+            return organization;
+        });
+    }
+
+    /** Reverts this operation while keeping later moves and edits. */
+    public void undoOrganization(Organization organization) {
+        database.runInTransaction(() -> {
+            for (StationEntity station : organization.originals) {
+                StationEntity current = database.stationDao().findByUuid(station.stationUuid);
+                String destination = organization.destinations.get(station.stationUuid);
+                if (current != null && current.favourite && Objects.equals(current.folderId, destination)) {
+                    moveStation(station.stationUuid, null, station.sortOrder);
+                }
+            }
+            for (StationFolder created : organization.created.values()) {
+                StationFolder current = getFolder(created.id);
+                if (current != null && current.parentId == null && current.name.equals(created.name)
+                        && getChildren(current.id).isEmpty()
+                        && database.stationDao().countStationsInFolder(current.id) == 0) {
+                    database.stationFolderDao().deleteById(current.id);
+                }
+            }
+        });
+    }
+
 }

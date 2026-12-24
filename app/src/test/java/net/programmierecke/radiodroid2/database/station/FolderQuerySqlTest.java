@@ -186,6 +186,24 @@ class FolderQuerySqlTest {
         assertEquals("A Favourite", names.get(0));
     }
 
+    @Test
+    void deletingAPlaylistFolderReparentsImportedStationsWithoutChangingTheirFlags() throws Exception {
+        String sql = StationDao.REPARENT_FOLDER_STATIONS
+                .replace(":parentId", "?").replace(":folderId", "?");
+        try (PreparedStatement move = connection.prepareStatement(sql)) {
+            move.setString(1, "imported-playlists");
+            move.setString(2, "imported-playlists:list");
+            assertEquals(1, move.executeUpdate());
+        }
+        try (ResultSet rows = statement.executeQuery(
+                "SELECT imported, favourite, folderId FROM stations WHERE stationUuid = 'imported-1'")) {
+            assertTrue(rows.next());
+            assertEquals(1, rows.getInt("imported"));
+            assertEquals(0, rows.getInt("favourite"));
+            assertEquals("imported-playlists", rows.getString("folderId"));
+        }
+    }
+
     /** The comparison of a column with nothing finds no row at all. */
     @Test
     void aComparisonWithNothingFindsNoRow() throws Exception {

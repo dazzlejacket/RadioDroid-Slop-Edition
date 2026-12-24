@@ -28,6 +28,11 @@ import android.view.ViewGroup;
 import android.widget.Toast;
 
 import net.programmierecke.radiodroid2.station.ItemAdapterStation;
+import net.programmierecke.radiodroid2.station.FolderNameDialog;
+import net.programmierecke.radiodroid2.database.station.FolderManager;
+
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import net.programmierecke.radiodroid2.station.DataRadioStation;
 import net.programmierecke.radiodroid2.station.ItemAdapterIconOnlyStation;
 import net.programmierecke.radiodroid2.interfaces.IAdapterRefreshable;
@@ -55,6 +60,38 @@ public class FragmentStarred extends Fragment implements IAdapterRefreshable, Ob
     private ListStateHelper listState;
 
     private FavouriteManager favouriteManager;
+    private final ExecutorService folderWorker = Executors.newSingleThreadExecutor();
+
+    @Override
+    public void onDestroy() {
+        folderWorker.shutdown();
+        super.onDestroy();
+    }
+
+    private void createFolder(String name) {
+        Context app = requireContext().getApplicationContext();
+        folderWorker.execute(() -> {
+            boolean created;
+            try {
+                new FolderManager(app).createFolder(name, null);
+                created = true;
+            } catch (RuntimeException error) {
+                AppLog.e(TAG, "Could not create favorite folder: " + error);
+                created = false;
+            }
+            final boolean success = created;
+            new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
+                if (!(getActivity() instanceof ActivityMain) || getView() == null) {
+                    return;
+                }
+                if (success) {
+                    ((ActivityMain) requireActivity()).openFavoriteFolders();
+                } else {
+                    Toast.makeText(app, R.string.folders_failed, Toast.LENGTH_SHORT).show();
+                }
+            });
+        });
+    }
 
     void onStationClick(DataRadioStation theStation) {
         RadioDroidApp radioDroidApp = (RadioDroidApp) getActivity().getApplication();
@@ -109,7 +146,11 @@ public class FragmentStarred extends Fragment implements IAdapterRefreshable, Ob
         favouriteManager = radioDroidApp.getFavouriteManager();
 
         // Inflate the layout for this fragment
-        View view = inflater.inflate(R.layout.fragment_stations, container, false);
+        View view = inflater.inflate(R.layout.fragment_favorites, container, false);
+        view.findViewById(R.id.createFavoriteFolder).setOnClickListener(
+                v -> FolderNameDialog.show(requireContext(), null, this::createFolder));
+        view.findViewById(R.id.browseFavoriteFolders).setOnClickListener(
+                v -> ((ActivityMain) requireActivity()).openFavoriteFolders());
         rvStations = view.findViewById(R.id.recyclerViewStations);
         listState = new ListStateHelper(view);
 

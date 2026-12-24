@@ -53,4 +53,16 @@
     <string name="folders_collapse">Collapse the folder</string>
     <string name="folders_more">More actions for the folder</string>
     <string name="folders_unfiled">Favourites without a folder</string>
+    <string name="folders_organize">Auto-organize</string>
+    <string name="folders_preview_title">Preview unfiled favorites</string>
+    <string name="folders_preview_row">%1$s · %2$s</string>
+    <string name="folders_undo">Undo</string>
+    <plurals name="folders_station_count">
+        <item quantity="one">%d station</item>
+        <item quantity="other">%d stations</item>
+    </plurals>
+    <string name="folders_select_stations">Select stations</string>
+    <string name="favorites_create_folder">Create folder</string>
+    <string name="folders_from_country">Country</string>
+    <string name="navigation_open">Open navigation</string>
 </resources>
