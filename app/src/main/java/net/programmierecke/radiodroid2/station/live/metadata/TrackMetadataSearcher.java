@@ -131,8 +131,13 @@ public final class TrackMetadataSearcher {
             if (cover == null && !preferLastFm && !safeKey.isEmpty()) {
                 cover = tryLastFm(safeKey, cleanArtist, cleanTitle, cleanAlbum);
             }
-            if (cover == null) {
-                cover = tryItunes(cleanArtist, cleanTitle, cleanAlbum);
+            // If MusicBrainz only returned a twofer/compilation/soundtrack (or nothing),
+            // check iTunes for a clean original studio album before settling.
+            if (cover == null || (cleanAlbum.isEmpty() && AlbumMatch.isSecondaryAlbumTitle(cover.album))) {
+                Cover itunesCover = tryItunes(cleanArtist, cleanTitle, cleanAlbum);
+                if (itunesCover != null && (cover == null || !AlbumMatch.isSecondaryAlbumTitle(itunesCover.album))) {
+                    cover = itunesCover;
+                }
             }
         } catch (InterruptedException cancelled) {
             Thread.currentThread().interrupt();
@@ -241,12 +246,12 @@ public final class TrackMetadataSearcher {
 
     private Cover tryItunes(String artist, String title, String album) {
         try {
-            String term = artist + " " + title;
+            String term = AlbumMatch.cleanArtistBase(artist) + " " + title;
             HttpUrl url = HttpUrl.get("https://itunes.apple.com/search").newBuilder()
                     .addQueryParameter("term", term)
                     .addQueryParameter("media", "music")
                     .addQueryParameter("entity", "song")
-                    .addQueryParameter("limit", "10")
+                    .addQueryParameter("limit", "25")
                     .build();
             Request request = new Request.Builder().url(url)
                     .header("User-Agent", "RadioDroid/0.86 (https://github.com/morckx/RadioDroid)")

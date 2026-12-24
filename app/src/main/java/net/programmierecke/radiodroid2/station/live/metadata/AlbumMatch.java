@@ -21,11 +21,19 @@ final class AlbumMatch {
             "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}");
     private static final Pattern EDITION_SUFFIX = Pattern.compile(
             "(?i)\\s*(?:[\\[(]\\s*|\\s[-–—]\\s+)(?:(?:\\d{4}\\s+)?remaster(?:ed)?(?:\\s+\\d{4})?|album version|radio edit|single version)\\s*[\\])]?$");
+    private static final Pattern ENSEMBLE_SUFFIX = Pattern.compile(
+            "(?i)\\s*(?:(?:&|and)\\s+(?:his|her|their)\\s+(?:dance\\s+band|orchestra|band|combo|ensemble|quartet|trio|sextet|quintet|all[-\\s]stars)|\\s+(?:feat\\.?|ft\\.?|featuring|with)\\s+.+)$");
     private static final Pattern ITUNES_SIZE_SUFFIX = Pattern.compile("/\\d+x\\d+bb(\\.[a-zA-Z0-9]+)$");
 
     static String cleanTitle(String value) {
         if (value == null) return "";
         String cleaned = EDITION_SUFFIX.matcher(value).replaceFirst("").trim();
+        return cleaned.isEmpty() ? value.trim() : cleaned;
+    }
+
+    static String cleanArtistBase(String value) {
+        if (value == null) return "";
+        String cleaned = ENSEMBLE_SUFFIX.matcher(value.trim()).replaceFirst("").trim();
         return cleaned.isEmpty() ? value.trim() : cleaned;
     }
 
@@ -40,6 +48,34 @@ final class AlbumMatch {
         String l = key(left);
         String r = key(right);
         return !l.isEmpty() && l.equals(r);
+    }
+
+    /**
+     * Exact artist match, or matching base artist after stripping ensemble/featured
+     * suffixes (e.g. "Si Zentner & His Dance Band" -> "Si Zentner").
+     */
+    static boolean sameArtistForTrack(String requested, String candidate) {
+        if (same(requested, candidate)) return true;
+        String baseReq = key(cleanArtistBase(requested));
+        String baseCand = key(cleanArtistBase(candidate));
+        return !baseReq.isEmpty() && baseReq.equals(baseCand);
+    }
+
+    /** True if an album title looks like a twofer reissue, compilation, or soundtrack. */
+    static boolean isSecondaryAlbumTitle(String albumTitle) {
+        if (albumTitle == null || albumTitle.trim().isEmpty()) return false;
+        String lower = key(albumTitle);
+        return lower.contains(" / ")
+                || lower.contains("greatest hits")
+                || lower.contains("best of")
+                || lower.contains("anthology")
+                || lower.contains("soundtrack")
+                || lower.contains("original motion picture")
+                || lower.contains("complete ")
+                || lower.contains("the decca years")
+                || lower.contains("essential ")
+                || lower.contains("ultimate ")
+                || lower.contains("very best");
     }
 
     /** Null is no eligible release. An empty match signals ambiguity and blocks optimistic fallback. */
@@ -98,8 +134,8 @@ final class AlbumMatch {
 
     /**
      * Ranked Cover Art Archive candidates for an exact artist + track match.
-     * Studio albums (without Compilation/Live/Remix secondary types) rank first,
-     * followed by Singles/EPs, then earliest release date.
+     * Clean studio albums rank first, followed by Singles/EPs, then twofers/compilations/soundtracks,
+     * then earliest release date.
      */
     static List<TrackMetadataSearcher.Cover> musicBrainzCandidates(JSONObject document, String artist,
                                                                    String title, String album) {
@@ -113,7 +149,7 @@ final class AlbumMatch {
             JSONObject recording = recordings.optJSONObject(i);
             if (recording == null) continue;
             if (!same(title, cleanTitle(recording.optString("title")))) continue;
-            if (!same(artist, credit(recording.optJSONArray("artist-credit")))) continue;
+            if (!sameArtistForTrack(artist, credit(recording.optJSONArray("artist-credit")))) continue;
             JSONArray releases = recording.optJSONArray("releases");
             if (releases == null) continue;
             for (int j = 0; j < releases.length(); j++) {
@@ -130,15 +166,18 @@ final class AlbumMatch {
                 String primaryType = group.optString("primary-type");
                 JSONArray secondary = group.optJSONArray("secondary-types");
                 boolean hasSecondary = secondary != null && secondary.length() > 0;
+                boolean secondaryTitle = isSecondaryAlbumTitle(name);
                 int rank;
-                if ("Album".equals(primaryType) && !hasSecondary) {
+                if ("Album".equals(primaryType) && !hasSecondary && !secondaryTitle) {
                     rank = 0;
-                } else if (("Single".equals(primaryType) || "EP".equals(primaryType)) && !hasSecondary) {
+                } else if (("Single".equals(primaryType) || "EP".equals(primaryType)) && !hasSecondary && !secondaryTitle) {
                     rank = 1;
+                } else if ("Album".equals(primaryType) && !hasSecondary) {
+                    rank = 2; // e.g. twofer reissue like "You Better Go Now / When Your Heart's on Fire"
                 } else if ("Album".equals(primaryType)) {
-                    rank = 2;
+                    rank = 3; // Compilation / Soundtrack / Live
                 } else {
-                    rank = 3;
+                    rank = 4;
                 }
                 String date = release.optString("date", "");
                 Candidate existing = byGroup.get(id);
@@ -167,7 +206,8 @@ final class AlbumMatch {
     }
 
     /**
-     * Parses iTunes Search API JSON for an exact artist + cleaned title match
+     * Parses iTunes Search API JSON for an exact artist (or base ensemble artist) +
+     * cleaned title match, preferring artist studio albums over soundtracks/compilations,
      * and upgrades the cover URL to 600x600.
      */
     static TrackMetadataSearcher.Cover itunes(JSONObject document, String artist,
@@ -175,14 +215,16 @@ final class AlbumMatch {
         if (document == null) return null;
         JSONArray results = document.optJSONArray("results");
         if (results == null) return null;
-        TrackMetadataSearcher.Cover fallback = null;
+        TrackMetadataSearcher.Cover bestCover = null;
+        int bestRank = Integer.MAX_VALUE;
         for (int i = 0; i < results.length(); i++) {
             JSONObject item = results.optJSONObject(i);
             if (item == null) continue;
             String itemArtist = item.optString("artistName");
             String itemTrack = item.optString("trackName");
             String itemAlbum = item.optString("collectionName");
-            if (!same(artist, itemArtist)) continue;
+            String collectionArtist = item.optString("collectionArtistName");
+            if (!sameArtistForTrack(artist, itemArtist)) continue;
             if (!same(title, cleanTitle(itemTrack)) && !same(title, itemTrack)) continue;
             String artUrl = item.optString("artworkUrl100");
             if (artUrl.isEmpty()) artUrl = item.optString("artworkUrl60");
@@ -190,20 +232,23 @@ final class AlbumMatch {
             String highRes = ITUNES_SIZE_SUFFIX.matcher(artUrl).replaceFirst("/600x600bb$1");
             HttpUrl parsed = HttpUrl.parse(highRes);
             if (parsed == null || !parsed.isHttps()) continue;
+
             TrackMetadataSearcher.Cover cover = new TrackMetadataSearcher.Cover(itemAlbum, parsed.toString(), "iTunes");
             if (album != null && !album.isEmpty()) {
                 if (same(album, itemAlbum)) return cover;
-            } else {
-                // Prefer non-greatest-hits studio albums when no album hint is provided.
-                String lowerAlbum = itemAlbum.toLowerCase(Locale.ROOT);
-                if (!lowerAlbum.contains("greatest hits") && !lowerAlbum.contains("best of")
-                        && !lowerAlbum.contains("anthology")) {
-                    return cover;
-                }
-                if (fallback == null) fallback = cover;
+                continue;
+            }
+            boolean exactArtist = same(artist, itemArtist);
+            boolean variousArtists = "various artists".equalsIgnoreCase(collectionArtist.trim());
+            boolean secondaryAlbum = variousArtists || isSecondaryAlbumTitle(itemAlbum);
+            int rank = (secondaryAlbum ? 2 : 0) + (exactArtist ? 0 : 1);
+            if (rank < bestRank) {
+                bestRank = rank;
+                bestCover = cover;
+                if (rank == 0) return bestCover;
             }
         }
-        return fallback;
+        return bestCover;
     }
 
     private static String credit(JSONArray credits) {
