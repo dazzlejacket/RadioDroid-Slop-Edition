@@ -51,7 +51,7 @@ def buildDate = { ->
     new Date().format('yyyy-MM-dd HH:mm:ss')
 }
 
-def appVersionName = "0.86.915-slop"
+def appVersionName = "0.86.916-slop"
 
 android {
     flavorDimensions "one"
@@ -74,7 +74,7 @@ android {
         minSdk 23
         targetSdk 37
 
-        versionCode 111
+        versionCode 112
         versionName appVersionName
 
         multiDexEnabled true

@@ -7,13 +7,13 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: 'Release tag (e.g. v0.86.914-slop)'
+        description: 'Release tag (e.g. v0.86.916-slop)'
         required: true
-        default: 'v0.86.914-slop'
+        default: 'v0.86.916-slop'
       release_title:
         description: 'Release title'
         required: true
-        default: 'RadioDroid — Slop Edition (v0.86.914-slop)'
+        default: 'RadioDroid — Slop Edition (v0.86.916-slop)'
 
 permissions:
   contents: write
@@ -86,13 +86,18 @@ jobs:
 
             Looking for the desktop app (Windows / macOS / Linux)? See **[RadioDroid-Slop-Edition-Desktop](https://github.com/dazzlejacket/RadioDroid-Slop-Edition-Desktop)**.
 
-            ### Highlights
+            ### What's New in v0.86.916-slop
+            - **Real Multi-Source Album Art:** Automatically finds the best accurate studio album cover for every identified song using MusicBrainz, Cover Art Archive, Last.fm, and iTunes Search (preferring studio albums over twofers/soundtracks and matching ensemble artist suffixes), with persistent disk caching and automatic station-logo fallback.
+            - **Save Data & Cache Controls:** New **Save Data (no external artwork lookups)** toggle in Settings → Metadata that disables external artwork lookups while preserving cached artwork, metadata, recognition, and playback — plus live artwork cache size and **Clear artwork cache**.
+            - **Audials-Style Stream Quality:** Displays concise quality badges (`AAC 128 kbps`, `MP3 320 kbps`, `✓` when verified) on station cards and full live provenance (`Verified · MP3 320 kbps · 48 kHz · Stereo` vs Radio Browser `Reported`) on Now Playing, plus adaptive HLS quality reporting, Codec/Bitrate filters & sorting, **Compare streams**, and **Preferred stream quality** in Settings → Playback.
+            - **Favorites Folders & UX Polish:** Direct Favorite Folders access with review-before-apply auto-organization and Undo; direct Recordings destination in the drawer with visible per-item More actions (no hidden long-press); cleaner Archives hub without empty saved-row clutter; labeled Alarm empty state; password-free standard `.rdbackup` backups.
+
+            ### Core Highlights
             - **Radio Archives** — browse and play WFMU, KEXP, and Internet Archive shows with real song start-time playlists.
             - **Recognition Mode** — on-device audio fingerprinting (two-window confirmation, opt-in) for stations and archive streams without metadata.
             - **On-device metadata discovery (119 bundled connectors)** — Spinitron, NPR Cadence/Composer, KEXP, KCRW, CHIRP, BBC, SomaFM, Melodía, Icecast/SHOUTcast/AzuraCast, plus custom per-station endpoints and stale-data rejection.
-            - **Artwork, Scrobbling & Pano Scrobbler** — verified album artwork across Now Playing, mini-player, history, and timelines; built-in Last.fm & ListenBrainz scrobbling; clean MediaSession tags for Pano Scrobbler, Bluetooth, and Android Auto.
+            - **Scrobbling & Pano Scrobbler** — built-in Last.fm & ListenBrainz scrobbling; clean MediaSession tags for Pano Scrobbler, Bluetooth, and Android Auto.
             - **Recordings, Time-shift & Schedules** — stream recording with `.cue.txt` song timelines, pre-recording, and scheduled recordings (`RTC_WAKEUP`).
-            - **Favorites, Auto-Folders, Imports & Portable Backup** — Favorites first, nested folders with **Create from...** (Genre / Location / Language), Undo, M3U/Xtream/Top-Categories import, and `.rdbackup` portable backup/restore.
 
             ### Downloads
             - `RadioDroid-free-release-*.apk` — standalone / F-Droid-style build (no Google Play Services).
