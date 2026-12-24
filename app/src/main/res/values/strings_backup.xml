@@ -2,7 +2,7 @@
 <resources>
     <string name="settings_portable_backup_category">Portable backup</string>
     <string name="settings_portable_backup_export">Export backup</string>
-    <string name="settings_portable_backup_export_summary">Write favourites, folders, stations, settings, history and recording schedules to a file.</string>
+    <string name="settings_portable_backup_export_summary">Write favourites, folders, stations, settings, history and recording schedules to a password-free file.</string>
     <string name="settings_portable_backup_share">Share backup</string>
     <string name="settings_portable_backup_share_summary">Send a backup through the Android share menu, for example with LocalSend.</string>
     <string name="settings_portable_backup_import">Restore backup</string>
@@ -10,7 +10,7 @@
     <string name="settings_portable_backup_restore_latest">Restore latest automatic backup</string>
     <string name="settings_portable_backup_restore_latest_summary">Recover from the newest local automatic copy on this device.</string>
     <string name="settings_portable_backup_include_credentials">Include encrypted credentials</string>
-    <string name="settings_portable_backup_include_credentials_summary">Account names, passwords and tokens are encrypted with a passphrase. Automatic backups never include them.</string>
+    <string name="settings_portable_backup_include_credentials_summary">Optional: encrypt sensitive account credentials (Last.fm, ListenBrainz, WebDAV, Xtream) with a passphrase. Standard backups need no password.</string>
     <string name="settings_portable_backup_include_song_history">Include song history</string>
     <string name="settings_portable_backup_include_song_history_summary">Carry the timed history of songs into the backup.</string>
     <string name="settings_portable_backup_auto">Automatic local backups</string>
@@ -40,8 +40,9 @@
     <string name="portable_backup_passphrase_required">Enter the passphrase.</string>
     <string name="portable_backup_import_passphrase_title">Backup is protected</string>
     <string name="portable_backup_import_passphrase_message">Enter the passphrase of the backup to restore its encrypted credentials.</string>
-    <string name="portable_backup_restore_credentials">Restore credentials</string>
-    <string name="portable_backup_skip_credentials">Skip credentials</string>
+    <string name="portable_backup_export_without_password">Export without password</string>
+    <string name="portable_backup_restore_credentials">Restore with credentials</string>
+    <string name="portable_backup_skip_credentials">Restore without password</string>
     <string name="portable_backup_restore_confirm_title">Restore this backup?</string>
     <string name="portable_backup_restore_confirm_message">The backup is merged into this device. Existing favourites, stations, folders, songs, schedules and settings are kept; duplicates are skipped. A safety copy is written before anything changes.</string>
     <string name="portable_backup_working_export">Writing backup…</string>

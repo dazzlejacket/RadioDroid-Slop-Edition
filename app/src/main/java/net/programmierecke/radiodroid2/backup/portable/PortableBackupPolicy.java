@@ -42,6 +42,7 @@ public final class PortableBackupPolicy {
                 || lower.equals("listenbrainz_username")
                 || lower.equals("mpd_servers")
                 || lower.equals("settings_webdav_username")
+                || lower.contains("xtream")
                 || lower.contains("password")
                 || lower.contains("secret")
                 || lower.contains("token")

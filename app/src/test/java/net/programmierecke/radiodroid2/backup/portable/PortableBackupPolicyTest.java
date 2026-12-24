@@ -17,6 +17,8 @@ class PortableBackupPolicyTest {
         settings.put("settings_webdav_password", entry("password"));
         settings.put("listenbrainz_username", entry("user"));
         settings.put("mpd_servers", entry("server-with-password"));
+        settings.put("xtream_account", entry("https://panel.example.com"));
+        settings.put("settings_xtream_username", entry("xtuser"));
 
         JSONObject plain = PortableBackupPolicy.plainSettings(settings);
         JSONObject sensitive = PortableBackupPolicy.sensitiveSettings(settings);
@@ -27,10 +29,14 @@ class PortableBackupPolicyTest {
         assertFalse(plain.has("settings_webdav_password"));
         assertFalse(plain.has("listenbrainz_username"));
         assertFalse(plain.has("mpd_servers"));
+        assertFalse(plain.has("xtream_account"));
+        assertFalse(plain.has("settings_xtream_username"));
         assertTrue(sensitive.has("lastfm_session_key"));
         assertTrue(sensitive.has("settings_webdav_password"));
         assertTrue(sensitive.has("listenbrainz_username"));
         assertTrue(sensitive.has("mpd_servers"));
+        assertTrue(sensitive.has("xtream_account"));
+        assertTrue(sensitive.has("settings_xtream_username"));
         assertFalse(sensitive.has("theme_name"));
     }
 

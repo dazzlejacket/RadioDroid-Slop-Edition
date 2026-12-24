@@ -309,6 +309,9 @@ public class ItemAdapterStation
                 setupIcon(useCircularIcons, holder.imageViewIcon, holder.transparentImageView);
                 PlayerServiceUtil.getStationIcon(holder.imageViewIcon, station.IconUrl);
             } else {
+                com.bumptech.glide.Glide.with(holder.imageViewIcon).clear(holder.imageViewIcon);
+                holder.transparentImageView.setVisibility(View.GONE);
+                holder.imageViewIcon.setBackgroundColor(0x00000000);
                 holder.imageViewIcon.setImageDrawable(stationImagePlaceholder);
             }
 
@@ -334,7 +337,8 @@ public class ItemAdapterStation
             }
         }
 
-        final boolean isExpanded = holder.getAdapterPosition() == expandedPosition;
+        final int adapterPosition = holder.getAdapterPosition();
+        final boolean isExpanded = expandedPosition >= 0 && adapterPosition == expandedPosition;
         holder.textViewTags.setVisibility(isExpanded ? View.GONE : View.VISIBLE);
 
         holder.buttonMore.setImageResource(isExpanded ? R.drawable.ic_expand_less_black_24dp : R.drawable.ic_expand_more_black_24dp);
@@ -347,7 +351,7 @@ public class ItemAdapterStation
         });
 
         TypedValue tv = new TypedValue();
-        if (playingStationPosition == holder.getAdapterPosition()) {
+        if (playingStationPosition >= 0 && playingStationPosition == adapterPosition) {
             getContext().getTheme().resolveAttribute(R.attr.colorAccentMy, tv, true);
             holder.textViewTitle.setTextColor(tv.data);
                     
@@ -422,13 +426,17 @@ public class ItemAdapterStation
             holder.viewDetails.findViewById(R.id.buttonRepairStreamLink).setOnClickListener(
                     view -> StationActions.editStreamLink(activity, station));
             holder.viewDetails.findViewById(R.id.buttonStationMetadata).setOnClickListener(
-                    view -> net.programmierecke.radiodroid2.station.live.metadata.custom.StationMetadataDialog
-                            .show(activity, station.StationUuid));
+                    view -> {
+                        collapseExpanded();
+                        net.programmierecke.radiodroid2.station.live.metadata.custom.StationMetadataDialog
+                                .show(activity, station.StationUuid);
+                    });
 
             if (favouriteManager.has(station.StationUuid)) {
                 // favorite stations should only be removed in the favorites view
                 holder.buttonBookmark.setVisibility(View.GONE);
             } else {
+                holder.buttonBookmark.setVisibility(View.VISIBLE);
                 holder.buttonBookmark.setOnClickListener(view -> {
                     StationActions.markAsFavourite(getContext(), station);
                     int position1 = holder.getAdapterPosition();
@@ -641,6 +649,16 @@ public class ItemAdapterStation
      *
      * @param holder the row of the station
      */
+    private void collapseExpanded() {
+        int prev = expandedPosition;
+        if (prev >= 0) {
+            expandedPosition = -1;
+            if (StationListLookup.mayBeNotified(prev, getItemCount())) {
+                notifyItemChanged(prev);
+            }
+        }
+    }
+
     private void toggleExpanded(@NonNull final StationViewHolder holder) {
         final int position = holder.getAdapterPosition();
         if (position == RecyclerView.NO_POSITION) {

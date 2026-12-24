@@ -102,6 +102,14 @@ public class ItemAdapterIconOnlyStation extends ItemAdapaterContextMenuStation i
         }
     }
 
+    @Override
+    public void onViewRecycled(@NonNull ItemAdapterStation.StationViewHolder holder) {
+        if (holder instanceof StationViewHolder) {
+            ((StationViewHolder) holder).dismissContextMenu();
+        }
+        super.onViewRecycled(holder);
+    }
+
     public void enableItemMove(RecyclerView recyclerView) {
         RecyclerItemMoveAndSwipeHelper swipeAndMoveHelper = new RecyclerItemMoveAndSwipeHelper<>(getContext(), ItemTouchHelper.UP | ItemTouchHelper.DOWN | ItemTouchHelper.LEFT | ItemTouchHelper.RIGHT, 0, this);
         new ItemTouchHelper(swipeAndMoveHelper).attachToRecyclerView(recyclerView);

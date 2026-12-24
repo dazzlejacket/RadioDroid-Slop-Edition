@@ -106,7 +106,7 @@ public final class PortableBackupManager {
             JSONObject sensitiveSettings = PortableBackupPolicy.sensitiveSettings(allSettings);
             JSONObject encryptedCredentials = null;
             boolean credentialsIncluded = false;
-            if (includeCredentials && sensitiveSettings.length() > 0) {
+            if (includeCredentials && passphrase != null && passphrase.length > 0 && sensitiveSettings.length() > 0) {
                 encryptedCredentials = PortableBackupCrypto.encryptSettings(sensitiveSettings, passphrase);
                 credentialsIncluded = true;
             }

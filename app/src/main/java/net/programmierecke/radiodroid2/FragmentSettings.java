@@ -865,6 +865,9 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
             askForNewBackupPassphrase(passphrase -> {
                 pendingExportPassphrase = passphrase;
                 portableBackupExportLauncher.launch(getString(R.string.portable_backup_file_name));
+            }, () -> {
+                clearPendingExportPassphrase();
+                portableBackupExportLauncher.launch(getString(R.string.portable_backup_file_name));
             });
         } else {
             clearPendingExportPassphrase();
@@ -874,7 +877,8 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
 
     private void beginPortableBackupShare() {
         if (portableBackupWantsCredentials()) {
-            askForNewBackupPassphrase(this::startPortableBackupShare);
+            askForNewBackupPassphrase(this::startPortableBackupShare,
+                    () -> startPortableBackupShare(null));
         } else {
             startPortableBackupShare(null);
         }
@@ -884,7 +888,8 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
         void onPassphrase(char[] passphrase);
     }
 
-    private void askForNewBackupPassphrase(@NonNull BackupPassphraseCallback callback) {
+    private void askForNewBackupPassphrase(@NonNull BackupPassphraseCallback callback,
+                                           @NonNull Runnable exportWithoutPassword) {
         if (!isAdded()) {
             return;
         }
@@ -908,6 +913,8 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
                 .setMessage(R.string.portable_backup_passphrase_message)
                 .setView(layout)
                 .setPositiveButton(android.R.string.ok, null)
+                .setNeutralButton(R.string.portable_backup_export_without_password,
+                        (clicked, which) -> exportWithoutPassword.run())
                 .setNegativeButton(android.R.string.cancel, null)
                 .create();
         dialog.setOnShowListener(shown -> dialog.getButton(AlertDialog.BUTTON_POSITIVE)
@@ -957,7 +964,7 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
         final Context appContext = requireContext().getApplicationContext();
         final char[] passphrase = pendingExportPassphrase;
         pendingExportPassphrase = null;
-        final boolean includeCredentials = portableBackupWantsCredentials();
+        final boolean includeCredentials = passphrase != null && passphrase.length > 0;
         final boolean includeSongHistory = portableBackupWantsSongHistory();
         showPortableBackupProgress(R.string.portable_backup_working_export);
         new Thread(() -> {
@@ -1000,7 +1007,7 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
             return;
         }
         final Context appContext = requireContext().getApplicationContext();
-        final boolean includeCredentials = portableBackupWantsCredentials();
+        final boolean includeCredentials = passphrase != null && passphrase.length > 0;
         final boolean includeSongHistory = portableBackupWantsSongHistory();
         showPortableBackupProgress(R.string.portable_backup_working_export);
         new Thread(() -> {
