@@ -664,7 +664,11 @@ public class FragmentSearch extends Fragment {
             case POPULARITY:
                 return R.string.search_sort_popularity;
             case BITRATE:
-                return R.string.search_sort_bitrate;
+                return R.string.quality_sort_bitrate_desc;
+            case BITRATE_ASC:
+                return R.string.quality_sort_bitrate_asc;
+            case CODEC:
+                return R.string.quality_sort_codec;
             case FAVORITES:
                 return R.string.search_sort_favorites;
             case NAME:

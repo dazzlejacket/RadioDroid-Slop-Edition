@@ -136,6 +136,27 @@
                 tools:text="Audio verified · 2 matches" />
 
             <TextView
+                android:id="@+id/textViewStreamQuality"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginEnd="20dp"
+                android:background="@drawable/bg_chip_tonal"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:paddingStart="12dp"
+                android:paddingTop="5dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="5dp"
+                android:textAppearance="@style/RadioDroid.ChipLabel"
+                android:textColor="?attr/colorOnSecondaryContainer"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/textViewMetadataSourceHero"
+                tools:text="Verified · AAC 128 kbps · 44.1 kHz · Stereo" />
+
+            <TextView
                 android:id="@+id/textViewStreamStatus"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -149,7 +170,7 @@
                 android:visibility="gone"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/textViewMetadataSourceHero"
+                app:layout_constraintTop_toBottomOf="@id/textViewStreamQuality"
                 tools:text="Playing" />
 
             <Space

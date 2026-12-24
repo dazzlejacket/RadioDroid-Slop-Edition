@@ -43,6 +43,8 @@ public class FragmentRecordings extends Fragment {
         list.setAdapter(adapter);
         view.findViewById(R.id.openRecordingSchedule).setOnClickListener(
                 button -> ((ActivityMain) requireActivity()).openScheduledRecordings());
+        view.findViewById(R.id.openStationsFromRecordings).setOnClickListener(
+                button -> ((ActivityMain) requireActivity()).openStations());
         return view;
     }
 

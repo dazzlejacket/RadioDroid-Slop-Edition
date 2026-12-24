@@ -161,7 +161,8 @@ public class RadioDroidApp extends Application implements androidx.work.Configur
 
         castHandler = new CastHandler();
 
-        trackMetadataSearcher = new TrackMetadataSearcher(httpClient);
+        trackMetadataSearcher = new TrackMetadataSearcher(httpClient,
+                new java.io.File(getCacheDir(), "artwork-cache"));
 
         net.programmierecke.radiodroid2.station.curated.CuratedStationsSeeder.seedAsync(this);
 

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_save_data_artwork">Save Data (no external artwork lookups)</string>
+    <string name="settings_save_data_artwork_summary">Disables external album art lookups while keeping cached artwork, metadata, recognition, and playback.</string>
+    <string name="settings_artwork_cache_clear">Clear artwork cache</string>
+    <string name="settings_artwork_cache_size">Cached artwork: %1$s</string>
+    <string name="settings_artwork_cache_cleared">Artwork cache cleared.</string>
+
+    <string name="settings_preferred_quality">Preferred stream quality</string>
+    <string name="settings_preferred_quality_summary">Guides adaptive HLS selection and stream comparison ranking.</string>
+    <string-array name="preferred_quality_entries">
+        <item>Auto (balanced)</item>
+        <item>Highest available</item>
+        <item>Balanced (up to 192 kbps)</item>
+        <item>Data saver (up to 96 kbps)</item>
+    </string-array>
+    <string-array name="preferred_quality_values">
+        <item>auto</item>
+        <item>highest</item>
+        <item>balanced</item>
+        <item>data_saver</item>
+    </string-array>
+
+    <string name="quality_verified_badge">Verified</string>
+    <string name="quality_reported_badge">Reported</string>
+    <string name="quality_adaptive_hls">Adaptive HLS</string>
+    <string name="quality_compare_streams">Compare streams</string>
+    <string name="quality_compare_title">Compare streams: %1$s</string>
+    <string name="quality_compare_empty">No other matching streams found for this station.</string>
+    <string name="quality_filter_codec">Codec</string>
+    <string name="quality_filter_bitrate">Bitrate</string>
+    <string name="quality_sort_bitrate_desc">Bitrate (highest first)</string>
+    <string name="quality_sort_bitrate_asc">Bitrate (lowest first)</string>
+    <string name="quality_sort_codec">Codec</string>
+</resources>

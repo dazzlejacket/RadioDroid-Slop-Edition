@@ -11,6 +11,7 @@ import android.widget.TimePicker;
 
 import androidx.fragment.app.Fragment;
 
+import net.programmierecke.radiodroid2.ActivityMain;
 import net.programmierecke.radiodroid2.R;
 import net.programmierecke.radiodroid2.RadioDroidApp;
 
@@ -20,6 +21,7 @@ public class FragmentAlarm extends Fragment implements TimePickerDialog.OnTimeSe
     private RadioAlarmManager ram;
     private ItemAdapterRadioAlarm adapterRadioAlarm;
     private ListView lvAlarms;
+    private View emptyView;
     private Observer alarmsObserver;
 
     public FragmentAlarm() {
@@ -34,6 +36,15 @@ public class FragmentAlarm extends Fragment implements TimePickerDialog.OnTimeSe
 
         adapterRadioAlarm = new ItemAdapterRadioAlarm(getActivity());
         lvAlarms = view.findViewById(R.id.listViewAlarms);
+        emptyView = view.findViewById(R.id.layoutAlarmsEmpty);
+        View addAlarmButton = view.findViewById(R.id.buttonAddAlarmEmpty);
+        if (addAlarmButton != null) {
+            addAlarmButton.setOnClickListener(v -> {
+                if (getActivity() instanceof ActivityMain) {
+                    ((ActivityMain) getActivity()).openAddAlarm();
+                }
+            });
+        }
         lvAlarms.setAdapter(adapterRadioAlarm);
         lvAlarms.setClickable(true);
         lvAlarms.setOnItemClickListener(new AdapterView.OnItemClickListener() {
@@ -69,6 +80,9 @@ public class FragmentAlarm extends Fragment implements TimePickerDialog.OnTimeSe
     private void RefreshListAndView() {
         adapterRadioAlarm.clear();
         adapterRadioAlarm.addAll(ram.getList());
+        if (emptyView != null) {
+            emptyView.setVisibility(ram.getList().length == 0 ? View.VISIBLE : View.GONE);
+        }
     }
 
     DataRadioStationAlarm clickedAlarm = null;

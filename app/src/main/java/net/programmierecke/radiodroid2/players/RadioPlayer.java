@@ -45,6 +45,9 @@ public class RadioPlayer implements PlayerWrapper.PlayListener, Recordable {
         /** The stream named a song at this place in the audio. */
         default void onStreamSongAnnounced(String rawTitle, long positionMillis) { }
 
+        /** Live decoded audio quality verified by Media3. */
+        default void onStreamQualityVerified(@NonNull net.programmierecke.radiodroid2.station.StreamQuality quality) { }
+
         void onPlayerWarning(final int messageId);
 
         void onPlayerError(final int messageId);
@@ -496,6 +499,10 @@ public class RadioPlayer implements PlayerWrapper.PlayListener, Recordable {
 
     @Override public void onStreamSongAnnounced(String rawTitle, long positionMillis) {
         if (playerListener != null) playerListener.onStreamSongAnnounced(rawTitle, positionMillis);
+    }
+
+    @Override public void onStreamQualityVerified(@NonNull net.programmierecke.radiodroid2.station.StreamQuality quality) {
+        if (playerListener != null) playerListener.onStreamQualityVerified(quality);
     }
 
 }

@@ -20,6 +20,12 @@ public enum StationSort {
     /** By the bitrate, the best one first. */
     BITRATE("bitrate DESC", "bitrate"),
 
+    /** By the bitrate, the lowest one first. */
+    BITRATE_ASC("bitrate ASC", "bitrate_asc"),
+
+    /** By the codec name, from A to Z. */
+    CODEC("codec ASC, bitrate DESC", "codec"),
+
     /** The favourites first, then by name. */
     FAVORITES("favourite DESC, sortOrder ASC, name ASC", "favorites");
 

@@ -175,6 +175,8 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
     private final Object recordingLock = new Object();
 
     private final NetworkMonitor networkMonitor = new NetworkMonitor();
+    private volatile net.programmierecke.radiodroid2.station.StreamQuality verifiedQuality;
+    private volatile boolean playingHls;
 
     private final NetworkMonitor.Callback networkCallback = new NetworkMonitor.Callback() {
         @Override
@@ -225,6 +227,8 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
 
         this.context = context;
         this.streamUrl = streamUrl;
+        this.verifiedQuality = null;
+        this.playingHls = Utils.urlIndicatesHlsStream(streamUrl);
         lastObservedAudioPosition = -1;
         lastAnnouncedTitle = "";
 
@@ -250,6 +254,14 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
 
         if (player != null) {
             player.stop();
+            String prefKey = AppPreferences.of(context.getApplicationContext())
+                    .getString("settings_preferred_quality", "auto");
+            int maxAudioBitrate = net.programmierecke.radiodroid2.station.StreamQuality.PreferredQuality
+                    .fromKey(prefKey).maxAudioBitrateBps;
+            player.setTrackSelectionParameters(
+                    player.getTrackSelectionParameters().buildUpon()
+                            .setMaxAudioBitrate(maxAudioBitrate)
+                            .build());
         }
 
         if (player == null) {
@@ -1610,6 +1622,51 @@ public class ExoPlayerWrapper implements PlayerWrapper, IcyDataSource.IcyDataSou
         public void onAudioCodecError(@NonNull EventTime eventTime, @NonNull Exception error) {
             AppLog.w(TAG, "The audio decoder failed: " + error.getClass().getSimpleName());
             metrics.onError(System.currentTimeMillis(), PlaybackMetrics.ErrorKind.DECODER);
+        }
+
+        @Override
+        public void onAudioInputFormatChanged(@NonNull EventTime eventTime, @NonNull androidx.media3.common.Format format,
+                                              @Nullable androidx.media3.exoplayer.DecoderReuseEvaluation decoderReuseEvaluation) {
+            reportVerifiedFormat(format);
+        }
+
+        @Override
+        public void onTracksChanged(@NonNull EventTime eventTime, @NonNull androidx.media3.common.Tracks tracks) {
+            for (androidx.media3.common.Tracks.Group group : tracks.getGroups()) {
+                if (group.getType() == androidx.media3.common.C.TRACK_TYPE_AUDIO && group.isSelected()) {
+                    for (int i = 0; i < group.length; i++) {
+                        if (group.isTrackSelected(i)) {
+                            reportVerifiedFormat(group.getTrackFormat(i));
+                            return;
+                        }
+                    }
+                }
+            }
+        }
+
+        private void reportVerifiedFormat(@NonNull androidx.media3.common.Format format) {
+            net.programmierecke.radiodroid2.station.StreamQuality prev = verifiedQuality;
+            String codec = net.programmierecke.radiodroid2.station.StreamQuality.normalizeCodec(
+                    format.sampleMimeType, format.codecs);
+            if (codec.isEmpty() && prev != null) codec = prev.codec;
+            int bitrateBps = format.bitrate > 0 ? format.bitrate
+                    : (format.averageBitrate > 0 ? format.averageBitrate
+                    : (format.peakBitrate > 0 ? format.peakBitrate : 0));
+            int kbps = bitrateBps > 0 ? Math.round(bitrateBps / 1000f)
+                    : (prev != null ? prev.bitrateKbps : 0);
+            int sampleRate = format.sampleRate > 0 ? format.sampleRate
+                    : (prev != null ? prev.sampleRateHz : 0);
+            int channels = format.channelCount > 0 ? format.channelCount
+                    : (prev != null ? prev.channelCount : 0);
+            net.programmierecke.radiodroid2.station.StreamQuality next =
+                    new net.programmierecke.radiodroid2.station.StreamQuality(
+                            codec, kbps, sampleRate, channels, true, playingHls);
+            if (!next.isEmpty() && !next.equals(prev)) {
+                verifiedQuality = next;
+                if (stateListener != null) {
+                    stateListener.onStreamQualityVerified(next);
+                }
+            }
         }
 
         @Override

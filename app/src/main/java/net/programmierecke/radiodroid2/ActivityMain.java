@@ -581,6 +581,16 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         onNavigationItemSelected(mNavigationView.getMenu().findItem(R.id.nav_item_scheduled_recordings));
     }
 
+    public void openStations() {
+        onNavigationItemSelected(mNavigationView.getMenu().findItem(R.id.nav_item_stations));
+    }
+
+    public void openAddAlarm() {
+        TimePickerFragment newFragment = new TimePickerFragment();
+        newFragment.setCallback(this);
+        newFragment.show(getSupportFragmentManager(), "timePicker");
+    }
+
     @Override
     public boolean onNavigationItemSelected(MenuItem menuItem) {
         // If menuItem == null method was executed manually

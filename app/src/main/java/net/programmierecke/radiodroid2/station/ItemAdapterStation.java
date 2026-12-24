@@ -115,6 +115,7 @@ public class ItemAdapterStation
         ImageView transparentImageView;
         ImageView starredStatusIcon;
         TextView textViewTitle;
+        TextView textViewQualityBadge;
         TextView textViewShortDescription;
         TextView textViewTags;
         ImageButton buttonMore;
@@ -142,6 +143,7 @@ public class ItemAdapterStation
             transparentImageView = itemView.findViewById(R.id.transparentCircle);
             starredStatusIcon = itemView.findViewById(R.id.starredStatusIcon);
             textViewTitle = itemView.findViewById(R.id.textViewTitle);
+            textViewQualityBadge = itemView.findViewById(R.id.textViewQualityBadge);
             textViewShortDescription = itemView.findViewById(R.id.textViewShortDescription);
             textViewTags = itemView.findViewById(R.id.textViewTags);
             buttonMore = itemView.findViewById(R.id.buttonMore);
@@ -371,6 +373,19 @@ public class ItemAdapterStation
         }
 
         holder.textViewTitle.setText(station.Name);
+        if (holder.textViewQualityBadge != null) {
+            StreamQuality verified = StreamQuality.getVerified(station.StationUuid);
+            StreamQuality q = verified != null ? verified
+                    : StreamQuality.reported(station.Codec, station.Bitrate, station.Hls);
+            String badge = q.conciseLabel();
+            if (badge.isEmpty()) {
+                holder.textViewQualityBadge.setVisibility(View.GONE);
+            } else {
+                holder.textViewQualityBadge.setText(verified != null ? ("\u2713 " + badge) : badge);
+                holder.textViewQualityBadge.setContentDescription(q.nowPlayingLabel());
+                holder.textViewQualityBadge.setVisibility(View.VISIBLE);
+            }
+        }
         holder.textViewShortDescription.setText(station.getShortDetails(getContext()));
         holder.textViewTags.setText(tagsOf(station).replace(",", ", "));
 
@@ -431,6 +446,10 @@ public class ItemAdapterStation
                         net.programmierecke.radiodroid2.station.live.metadata.custom.StationMetadataDialog
                                 .show(activity, station.StationUuid);
                     });
+            View compareButton = holder.viewDetails.findViewById(R.id.buttonCompareStreams);
+            if (compareButton != null) {
+                compareButton.setOnClickListener(view -> showCompareStreamsDialog(station));
+            }
 
             if (favouriteManager.has(station.StationUuid)) {
                 // favorite stations should only be removed in the favorites view
@@ -717,5 +736,65 @@ public class ItemAdapterStation
         if (position < getItemCount()) {
             notifyItemChanged(position);
         }
+    }
+
+    private void showCompareStreamsDialog(@NonNull DataRadioStation target) {
+        final String groupKey = StreamQuality.normalizeStationGroupName(target.Name);
+        final java.util.LinkedHashMap<String, DataRadioStation> candidates = new java.util.LinkedHashMap<>();
+        if (target.StationUuid != null && !target.StationUuid.isEmpty()) {
+            candidates.put(target.StationUuid, target);
+        }
+        List<DataRadioStation> pool = stationsList != null ? stationsList : filteredStationsList;
+        if (pool != null && !groupKey.isEmpty()) {
+            for (DataRadioStation s : pool) {
+                if (s == null || s.Name == null) continue;
+                String key = StreamQuality.normalizeStationGroupName(s.Name);
+                if (key.equals(groupKey) || key.contains(groupKey) || groupKey.contains(key)) {
+                    String id = (s.StationUuid != null && !s.StationUuid.isEmpty()) ? s.StationUuid : s.StreamUrl;
+                    if (id != null && !candidates.containsKey(id)) {
+                        candidates.put(id, s);
+                    }
+                }
+            }
+        }
+        String prefKey = AppPreferences.of(getContext()).getString("settings_preferred_quality", "auto");
+        final StreamQuality.PreferredQuality preferred = StreamQuality.PreferredQuality.fromKey(prefKey);
+        final List<DataRadioStation> ranked = new ArrayList<>(candidates.values());
+        java.util.Collections.sort(ranked, (a, b) -> {
+            StreamQuality qa = StreamQuality.getVerified(a.StationUuid);
+            if (qa == null) qa = StreamQuality.reported(a.Codec, a.Bitrate, a.Hls);
+            StreamQuality qb = StreamQuality.getVerified(b.StationUuid);
+            if (qb == null) qb = StreamQuality.reported(b.Codec, b.Bitrate, b.Hls);
+            return Integer.compare(preferred.score(qb), preferred.score(qa));
+        });
+
+        if (ranked.size() <= 1) {
+            Toast.makeText(getContext(), R.string.quality_compare_empty, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        CharSequence[] items = new CharSequence[ranked.size()];
+        for (int i = 0; i < ranked.size(); i++) {
+            DataRadioStation s = ranked.get(i);
+            StreamQuality verified = StreamQuality.getVerified(s.StationUuid);
+            StreamQuality q = verified != null ? verified : StreamQuality.reported(s.Codec, s.Bitrate, s.Hls);
+            String label = q.nowPlayingLabel();
+            String prefix = (i == 0 ? "\u2605 " : "");
+            items[i] = prefix + s.Name + (label.isEmpty() ? "" : "\n" + label);
+        }
+        new androidx.appcompat.app.AlertDialog.Builder(activity)
+                .setTitle(getContext().getString(R.string.quality_compare_title, target.Name))
+                .setItems(items, (dialog, which) -> {
+                    if (which >= 0 && which < ranked.size()) {
+                        DataRadioStation chosen = ranked.get(which);
+                        if (stationActionsListener != null) {
+                            stationActionsListener.onStationClick(chosen, which);
+                        } else {
+                            RadioDroidApp app = (RadioDroidApp) activity.getApplication();
+                            Utils.showPlaySelection(app, chosen, activity.getSupportFragmentManager());
+                        }
+                    }
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
     }
 }

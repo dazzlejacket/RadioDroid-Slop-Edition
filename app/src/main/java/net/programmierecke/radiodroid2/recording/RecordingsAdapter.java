@@ -55,6 +55,7 @@ public class RecordingsAdapter extends RecyclerView.Adapter<RecordingsAdapter.Re
         final ViewGroup viewRoot;
         final TextView textViewTitle;
         final TextView textViewTime;
+        final View buttonMore;
 
         private RecordingItemViewHolder(View itemView) {
             super(itemView);
@@ -62,6 +63,7 @@ public class RecordingsAdapter extends RecyclerView.Adapter<RecordingsAdapter.Re
             viewRoot = (ViewGroup) itemView;
             textViewTitle = itemView.findViewById(R.id.textViewTitle);
             textViewTime = itemView.findViewById(R.id.textViewTime);
+            buttonMore = itemView.findViewById(R.id.buttonRecordingMore);
         }
     }
 
@@ -145,8 +147,10 @@ public class RecordingsAdapter extends RecyclerView.Adapter<RecordingsAdapter.Re
             }
         });
 
-        // The actions on a recording are reached by a long press, so that
-        // the list stays a list and not a list of buttons.
+        if (holder.buttonMore != null) {
+            holder.buttonMore.setOnClickListener(view -> showActions(view, recording));
+        }
+
         holder.viewRoot.setOnLongClickListener(new View.OnLongClickListener() {
             @Override
             public boolean onLongClick(View view) {

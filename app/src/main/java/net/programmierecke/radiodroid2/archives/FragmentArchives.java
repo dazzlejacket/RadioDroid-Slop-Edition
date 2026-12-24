@@ -109,6 +109,8 @@ public class FragmentArchives extends Fragment {
         final TextView favoritesEmpty = requireView().findViewById(R.id.textViewFavoritesEmpty);
         final TextView continueTitle = requireView().findViewById(R.id.textViewContinueTitle);
         final TextView favoritesTitle = requireView().findViewById(R.id.textViewFavoritesTitle);
+        final View continueList = requireView().findViewById(R.id.recyclerViewContinue);
+        final View favoritesList = requireView().findViewById(R.id.recyclerViewFavorites);
         app.getArchiveShowRepository();
         new Thread(() -> {
             try {
@@ -121,10 +123,14 @@ public class FragmentArchives extends Fragment {
                 requireActivity().runOnUiThread(() -> {
                     continueAdapter.submit(continueRows);
                     favoritesAdapter.submit(favoriteRows);
-                    continueEmpty.setVisibility(continueRows.isEmpty() ? View.VISIBLE : View.GONE);
-                    favoritesEmpty.setVisibility(favoriteRows.isEmpty() ? View.VISIBLE : View.GONE);
-                    continueTitle.setVisibility(continueRows.isEmpty() ? View.GONE : View.VISIBLE);
-                    favoritesTitle.setVisibility(favoriteRows.isEmpty() ? View.GONE : View.VISIBLE);
+                    int continueVis = continueRows.isEmpty() ? View.GONE : View.VISIBLE;
+                    int favoritesVis = favoriteRows.isEmpty() ? View.GONE : View.VISIBLE;
+                    continueEmpty.setVisibility(View.GONE);
+                    favoritesEmpty.setVisibility(View.GONE);
+                    continueTitle.setVisibility(continueVis);
+                    continueList.setVisibility(continueVis);
+                    favoritesTitle.setVisibility(favoritesVis);
+                    favoritesList.setVisibility(favoritesVis);
                 });
             } catch (Exception e) {
                 AppLog.w(TAG, "The remembered broadcasts could not be read: " + e);

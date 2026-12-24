@@ -126,6 +126,7 @@ public class FragmentPlayerFull extends Fragment {
     private TextView textViewGeneralInfo;
     private TextView textViewGeneralInfoArtist;
     private TextView textViewMetadataSourceHero;
+    private TextView textViewStreamQuality;
     private TextView textViewStreamStatus;
     private TextView textViewTimePlayed;
     private TextView textViewNetworkUsageInfo;
@@ -255,6 +256,7 @@ public class FragmentPlayerFull extends Fragment {
         textViewGeneralInfo = view.findViewById(R.id.textViewGeneralInfo);
         textViewGeneralInfoArtist = view.findViewById(R.id.textViewGeneralInfoArtist);
         textViewMetadataSourceHero = view.findViewById(R.id.textViewMetadataSourceHero);
+        textViewStreamQuality = view.findViewById(R.id.textViewStreamQuality);
         textViewStreamStatus = view.findViewById(R.id.textViewStreamStatus);
         textViewTimePlayed = view.findViewById(R.id.textViewTimePlayed);
         textViewNetworkUsageInfo = view.findViewById(R.id.textViewNetworkUsageInfo);
@@ -843,6 +845,17 @@ public class FragmentPlayerFull extends Fragment {
                 textViewMetadataSourceHero.setText(metadataSource);
                 textViewMetadataSourceHero.setVisibility(
                         metadataSource.isEmpty() ? View.GONE : View.VISIBLE);
+            }
+            if (textViewStreamQuality != null) {
+                net.programmierecke.radiodroid2.station.StreamQuality verified =
+                        net.programmierecke.radiodroid2.station.StreamQuality.getVerified(station.StationUuid);
+                net.programmierecke.radiodroid2.station.StreamQuality activeQuality = verified != null
+                        ? verified
+                        : net.programmierecke.radiodroid2.station.StreamQuality.reported(
+                                station.Codec, station.Bitrate, station.Hls);
+                String qualityText = activeQuality.nowPlayingLabel();
+                textViewStreamQuality.setText(qualityText);
+                textViewStreamQuality.setVisibility(qualityText.isEmpty() ? View.GONE : View.VISIBLE);
             }
 
             String[] tags = station.TagsAll == null ? new String[0] : station.TagsAll.split(",");

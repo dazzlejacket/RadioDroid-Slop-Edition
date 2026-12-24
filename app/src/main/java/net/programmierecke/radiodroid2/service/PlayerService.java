@@ -2655,6 +2655,18 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
      * every other name of a song, so that the two sides of the comparison
      * speak the same language.</p>
      */
+    @Override public void onStreamQualityVerified(@NonNull net.programmierecke.radiodroid2.station.StreamQuality quality) {
+        long token = stationGeneration;
+        handler.post(() -> {
+            if (token != stationGeneration) return;
+            DataRadioStation station = currentStation;
+            if (station != null && station.StationUuid != null && !station.StationUuid.isEmpty()) {
+                net.programmierecke.radiodroid2.station.StreamQuality.rememberVerified(station.StationUuid, quality);
+            }
+            sendBroadCast(PLAYER_SERVICE_META_UPDATE);
+        });
+    }
+
     @Override public void onStreamSongAnnounced(String rawTitle, long positionMillis) {
         long token = stationGeneration;
         handler.post(() -> {
@@ -2728,22 +2740,23 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
         artworkTarget = null;
     }
 
+    private boolean isSaveDataArtworkEnabled() {
+        return AppPreferences.of(this).getBoolean("settings_save_data_artwork", false);
+    }
+
     private void findArtwork(NormalizedTrackMetadata metadata, long generation, boolean lastFm) {
         if (metadata.getSongArtist().isEmpty() || metadata.getSongTitle().isEmpty()) return;
         String album = metadata.getAlbum().equals(metadata.getStationName()) ? "" : metadata.getAlbum();
         String apiKey = LfmSettings.getApiKey(this);
+        boolean allowExternal = !isSaveDataArtworkEnabled();
         TrackMetadataSearcher searcher = ((RadioDroidApp) getApplication()).getTrackMetadataSearcher();
         artworkLookup = artworkExecutor.submit(() -> {
-            TrackMetadataSearcher.Cover cover = searcher.find(metadata.getSongArtist(),
-                    metadata.getSongTitle(), album, apiKey, lastFm);
+            TrackMetadataSearcher.Cover cover = searcher.findBestCover(metadata.getSongArtist(),
+                    metadata.getSongTitle(), album, apiKey, lastFm, allowExternal);
             handler.post(() -> {
                 if (generation != artworkGeneration) return;
-                if (cover == null) {
-                    if (!lastFm && !apiKey.isEmpty()) findArtwork(metadata, generation, true);
-                } else if (!cover.url.isEmpty()) {
-                    decodeArtwork(cover, generation, () -> {
-                        if (!lastFm && !apiKey.isEmpty()) findArtwork(metadata, generation, true);
-                    });
+                if (cover != null && !cover.url.isEmpty()) {
+                    decodeArtwork(cover, generation, () -> {});
                 }
             });
         });
@@ -2789,9 +2802,14 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
             public void onLoadCleared(@Nullable Drawable placeholder) {
             }
         };
-        Glide.with(this).asBitmap().load(StationArtworkUrl.model(cover.url))
+        com.bumptech.glide.RequestBuilder<Bitmap> request = Glide.with(this).asBitmap()
+                .load(StationArtworkUrl.model(cover.url))
                 .diskCacheStrategy(com.bumptech.glide.load.engine.DiskCacheStrategy.DATA)
-                .fitCenter().into(artworkTarget);
+                .fitCenter();
+        if (isSaveDataArtworkEnabled()) {
+            request = request.onlyRetrieveFromCache(true);
+        }
+        request.into(artworkTarget);
     }
 
     /** Single publication path: repeated tags do not trigger artwork, session, history or log work. */

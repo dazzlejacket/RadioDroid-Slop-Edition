@@ -29,6 +29,8 @@ public interface PlayerWrapper extends Recordable {
          */
         default void onStreamSongAnnounced(String rawTitle, long positionMillis) { }
 
+        default void onStreamQualityVerified(@NonNull net.programmierecke.radiodroid2.station.StreamQuality quality) { }
+
         void onPlayerWarning(final int messageId);
 
         void onPlayerError(final int messageId);

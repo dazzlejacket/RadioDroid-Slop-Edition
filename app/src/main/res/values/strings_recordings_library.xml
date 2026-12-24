@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="recordings_library_empty">No saved recordings yet. Start a recording from the player, or schedule one for later.</string>
+    <string name="recordings_browse_stations">Browse stations</string>
+    <string name="alarm_empty_message">No alarms yet. Add an alarm to start your last played station at a set time.</string>
+    <string name="alarm_add_button">Add alarm</string>
 </resources>

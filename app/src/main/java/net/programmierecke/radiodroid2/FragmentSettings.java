@@ -271,6 +271,15 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
             if (providerPriority != null) {
                 providerPriority.setSummary(R.string.settings_metadata_provider_priority_desc);
             }
+
+            Preference clearArtworkCache = findPreference("settings_artwork_cache_clear");
+            if (clearArtworkCache != null) {
+                refreshArtworkCacheSummary(clearArtworkCache);
+                clearArtworkCache.setOnPreferenceClickListener(pref -> {
+                    clearArtworkCacheAndRefresh(clearArtworkCache);
+                    return true;
+                });
+            }
         } else if (s.equals("pref_category_imports")) {
             setupPortableBackupPreferences();
 
@@ -1284,5 +1293,60 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
         ed.apply();
 
         findPreference("shareapp_package").setSummary(packageName);
+    }
+
+    private void refreshArtworkCacheSummary(@NonNull Preference preference) {
+        final Context appContext = requireContext().getApplicationContext();
+        new Thread(() -> {
+            long bytes = computeArtworkCacheBytes(appContext);
+            String formatted = Utils.getReadableBytes(bytes);
+            runOnUiThread(() -> {
+                if (isAdded()) {
+                    preference.setSummary(getString(R.string.settings_artwork_cache_size, formatted));
+                }
+            });
+        }, "ArtworkCacheSize").start();
+    }
+
+    private void clearArtworkCacheAndRefresh(@NonNull Preference preference) {
+        final Context appContext = requireContext().getApplicationContext();
+        final RadioDroidApp app = (RadioDroidApp) appContext;
+        com.bumptech.glide.Glide.get(appContext).clearMemory();
+        new Thread(() -> {
+            app.getTrackMetadataSearcher().clearCache();
+            com.bumptech.glide.Glide.get(appContext).clearDiskCache();
+            long bytes = computeArtworkCacheBytes(appContext);
+            String formatted = Utils.getReadableBytes(bytes);
+            runOnUiThread(() -> {
+                if (isAdded()) {
+                    preference.setSummary(getString(R.string.settings_artwork_cache_size, formatted));
+                    Toast.makeText(appContext, R.string.settings_artwork_cache_cleared, Toast.LENGTH_SHORT).show();
+                }
+            });
+        }, "ArtworkCacheClear").start();
+    }
+
+    private static long computeArtworkCacheBytes(@NonNull Context appContext) {
+        long total = 0L;
+        java.io.File artworkDir = new java.io.File(appContext.getCacheDir(), "artwork-cache");
+        total += directorySizeBytes(artworkDir);
+        java.io.File glideDir = com.bumptech.glide.Glide.getPhotoCacheDir(appContext);
+        if (glideDir != null) {
+            total += directorySizeBytes(glideDir);
+        }
+        return total;
+    }
+
+    private static long directorySizeBytes(@androidx.annotation.Nullable java.io.File dir) {
+        if (dir == null || !dir.exists()) return 0L;
+        if (dir.isFile()) return dir.length();
+        long sum = 0L;
+        java.io.File[] children = dir.listFiles();
+        if (children != null) {
+            for (java.io.File child : children) {
+                sum += directorySizeBytes(child);
+            }
+        }
+        return sum;
     }
 }
