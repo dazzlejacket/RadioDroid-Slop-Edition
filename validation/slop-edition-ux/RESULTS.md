@@ -32,7 +32,7 @@ unit tests had missed:
 - Favorites reordering now has a dedicated drag handle. The handle consumes its
   gesture, pull-to-refresh is disabled only while dragging, and row long-press
   still opens the existing station actions. The final QA build reordered
-  `QA Legacy Deleted Fixture` below `QA Custom Metadata` on `ZD222N4S4K`, kept
+  `QA Legacy Deleted Fixture` above `QA Custom Metadata` on `ZD222N4S4K`, kept
   the order after restart, and still showed `Visit Website`/`Share` after a row
   long press.
 - Archive episode detail received correct edge-to-edge insets and explicit back
