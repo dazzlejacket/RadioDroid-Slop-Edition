@@ -149,6 +149,10 @@ public class FragmentArchives extends Fragment {
             ArchiveNavigation.open(this, new FragmentArchiveWfmuShows());
         } else if (entry.kind == ArchiveDirectory.Kind.KEXP) {
             ArchiveNavigation.open(this, FragmentArchiveKexp.forArchive());
+        } else if (entry.kind == ArchiveDirectory.Kind.KOOP
+                || entry.kind == ArchiveDirectory.Kind.WWOZ
+                || entry.kind == ArchiveDirectory.Kind.PODCAST) {
+            ArchiveNavigation.open(this, FragmentArchiveSimple.forEntry(entry));
         } else {
             ArchiveNavigation.open(this, FragmentArchiveIa.forEntry(entry.id, entry.name, entry.query));
         }

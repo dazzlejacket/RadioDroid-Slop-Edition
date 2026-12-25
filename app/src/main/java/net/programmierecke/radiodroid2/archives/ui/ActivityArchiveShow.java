@@ -33,7 +33,9 @@ import net.programmierecke.radiodroid2.archives.ArchiveSource;
 import net.programmierecke.radiodroid2.archives.ArchiveTrack;
 import net.programmierecke.radiodroid2.archives.ArchiveTrackAdapter;
 import net.programmierecke.radiodroid2.archives.ArchiveTracklist;
+import net.programmierecke.radiodroid2.archives.ArchiveHttp;
 import net.programmierecke.radiodroid2.archives.kexp.KexpArchiveClient;
+import net.programmierecke.radiodroid2.archives.koop.KoopArchiveClient;
 import net.programmierecke.radiodroid2.archives.wfmu.WfmuClient;
 import net.programmierecke.radiodroid2.archives.wfmu.WfmuHtml;
 import net.programmierecke.radiodroid2.http.MetadataHttpClient;
@@ -275,6 +277,8 @@ public class ActivityArchiveShow extends AppCompatActivity {
             readTheWfmuPlaylist();
         } else if (episode.source == ArchiveSource.KEXP) {
             readTheKexpPlays();
+        } else if (episode.source == ArchiveSource.KOOP) {
+            readTheKoopTracks();
         } else {
             findViewById(R.id.textViewArchiveNoTracks).setVisibility(View.VISIBLE);
         }
@@ -303,6 +307,25 @@ public class ActivityArchiveShow extends AppCompatActivity {
         readers.execute(() -> {
             KexpArchiveClient.Outcome<List<ArchiveTrack>> answer =
                     client.playsBetween(hourMs, hourMs + 3_600_000L, chunkStartMs);
+            runOnUiThread(() -> {
+                if (answer.successful && answer.value != null) {
+                    showTheTracks(answer.value);
+                } else {
+                    findViewById(R.id.textViewArchiveNoTracks).setVisibility(View.VISIBLE);
+                }
+            });
+        });
+    }
+
+    /** The songs that KOOP published during the broadcast. */
+    private void readTheKoopTracks() {
+        final KoopArchiveClient client =
+                new KoopArchiveClient(((RadioDroidApp) getApplication()).getHttpClient());
+        // The recording begins a little before the scheduled start of the
+        // show; offsetSeconds is exactly that published difference.
+        final long audioStartMs = episode.broadcastDateMs - episode.offsetSeconds * 1000L;
+        readers.execute(() -> {
+            ArchiveHttp.Outcome<List<ArchiveTrack>> answer = client.tracks(episode.id, audioStartMs);
             runOnUiThread(() -> {
                 if (answer.successful && answer.value != null) {
                     showTheTracks(answer.value);
@@ -343,9 +366,14 @@ public class ActivityArchiveShow extends AppCompatActivity {
 
     /**
      * The address that the player plays. WFMU hands out a small playlist
-     * file that holds one address, and that address is resolved here once.
+     * file that holds one address, and KOOP receives a fresh short-lived
+     * playback session. No access token is written into the episode or the log.
      */
+    @Nullable
     private String theAudioAddress() {
+        if (episode.source == ArchiveSource.KOOP) {
+            return theKoopAudioAddress();
+        }
         if (episode.source != ArchiveSource.WFMU || !episode.audioUrl.contains("listen.m3u")) {
             return episode.audioUrl;
         }
@@ -356,6 +384,18 @@ public class ActivityArchiveShow extends AppCompatActivity {
         }
         AppLog.w(TAG, "The archive entry of WFMU could not be resolved.");
         return episode.audioUrl;
+    }
+
+    /** Reads a fresh playback session of KOOP and prepares the address for the player. */
+    @Nullable
+    private String theKoopAudioAddress() {
+        KoopArchiveClient client = new KoopArchiveClient(((RadioDroidApp) getApplication()).getHttpClient());
+        ArchiveHttp.Outcome<String> playback = client.authorizedPlaybackUrl(episode.audioUrl);
+        if (playback.successful && playback.value != null) {
+            return playback.value;
+        }
+        AppLog.w(TAG, "The archive entry of KOOP could not be resolved.");
+        return null;
     }
 
     /** Builds the player and starts it at the remembered place. */
