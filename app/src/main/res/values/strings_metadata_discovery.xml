@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="metadata_discovery_verified">Public metadata • matched to this player’s audio tags</string>
-    <string name="metadata_discovery_unknown">Public metadata • source timestamp unknown; audio timing unverified</string>
-    <string name="metadata_discovery_title">Song metadata sources</string>
-    <string name="metadata_discovery_recent">Public metadata • recent; audio timing unverified</string>
-    <string name="metadata_discovery_hint">Possible: %1$s • from a third party; it may be another channel of the station</string>
-    <string name="metadata_discovery_outdated">Last published: %1$s • the source is older than the song that plays now</string>
-    <string name="metadata_discovery_summary">Automatic checks the platform of the stream, the site of the station and public APIs, and compares the results with the available audio tags. Manual uses the source ID or address below. Disabled keeps embedded tags and existing provider settings.</string>
-    <string name="metadata_discovery_manual_title">Manual metadata source</string>
-    <string name="metadata_discovery_manual_summary">Registered source ID (kexp, azuratest-radio, or melodia), or the address of a page or interface that lists the songs of your station. The source must still match exactly; a source cannot be assigned to another station.</string>
+    <string name="metadata_discovery_verified">Song information is current</string>
+    <string name="metadata_discovery_unknown">Song information may be approximate</string>
+    <string name="metadata_discovery_approximate">Song information may be approximate</string>
+    <string name="metadata_discovery_title">Song information</string>
+    <string name="metadata_discovery_recent">Song information may be approximate</string>
+    <string name="metadata_discovery_hint">Possible song: %1$s</string>
+    <string name="metadata_discovery_outdated">Last listed song: %1$s</string>
+    <string name="metadata_discovery_summary">RadioDroid looks for current song information from the station and trusted public sources. Choose Manual to use a specific source, or Disabled to use only information embedded in the stream.</string>
+    <string name="metadata_discovery_manual_title">Custom song source</string>
+    <string name="metadata_discovery_manual_summary">Enter a supported source name or web address that lists songs for this station. RadioDroid uses it only when it belongs to this station.</string>
     <string-array name="metadata_discovery_modes"><item>Automatic</item><item>Manual</item><item>Disabled</item></string-array>
     <string-array name="metadata_discovery_values"><item>automatic</item><item>manual</item><item>disabled</item></string-array>
 </resources>

@@ -21,6 +21,7 @@ import androidx.fragment.app.DialogFragment;
 import net.programmierecke.radiodroid2.R;
 import net.programmierecke.radiodroid2.RadioDroidApp;
 import net.programmierecke.radiodroid2.Utils;
+import net.programmierecke.radiodroid2.logging.AppLog;
 
 import java.io.IOException;
 import java.lang.ref.WeakReference;

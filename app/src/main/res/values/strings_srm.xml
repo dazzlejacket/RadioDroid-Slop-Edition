@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="srm_title">Recognition Mode</string>
-    <string name="srm_summary">On supported ARM64 devices with Android 10 or later, Recognition Only sends fingerprints from the built-in player to Shazam. It uses no microphone. Restart the app after enabling.</string>
-    <string name="srm_confirmed">Audio verified · 2 independent matches</string>
+    <string name="srm_title">Identify songs</string>
+    <string name="srm_summary">Identify songs from the audio RadioDroid plays, using the Shazam catalog. No microphone is used. Requires a compatible device; restart the app after changing this setting.</string>
+    <string name="srm_confirmed">Song identified from the audio</string>
 </resources>

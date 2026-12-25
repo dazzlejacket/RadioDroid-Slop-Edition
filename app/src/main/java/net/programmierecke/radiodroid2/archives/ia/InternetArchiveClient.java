@@ -114,7 +114,7 @@ public final class InternetArchiveClient {
         return get(url, body -> {
             ArchiveEpisode episode = InternetArchiveJson.parseItem(body, station);
             return episode != null ? Outcome.ok(episode)
-                    : Outcome.<ArchiveEpisode>failure(0, "The item has no audio that the player can play.");
+                    : Outcome.<ArchiveEpisode>failure(0, "This recording cannot be played.");
         });
     }
 
@@ -171,11 +171,11 @@ public final class InternetArchiveClient {
             ResponseBody body = response.body();
             if (!response.isSuccessful() || body == null) {
                 AppLog.w(TAG, "The archive answered with " + response.code() + ".");
-                return Outcome.failure(response.code(), "The Internet Archive answered with " + response.code() + ".");
+                return Outcome.failure(response.code(), "The Internet Archive could not be read right now.");
             }
             String text = readCapped(body.byteStream(), MAX_BODY_BYTES);
             if (text == null) {
-                return Outcome.failure(0, "The answer of the Internet Archive was too large.");
+                return Outcome.failure(0, "The Internet Archive could not be read right now.");
             }
             return reader.read(text);
         } catch (IOException e) {

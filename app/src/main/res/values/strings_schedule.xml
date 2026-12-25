@@ -41,7 +41,7 @@
     <string name="schedule_error_no_duration">The length of the recording must be at least one minute.</string>
     <string name="schedule_error_no_day">Choose at least one day of the week.</string>
     <string name="schedule_error_past">The day of the recording is in the past.</string>
-    <string name="schedule_error_hls">This station sends a playlist (HLS) and not a stream of audio. It cannot be recorded yet.</string>
+    <string name="schedule_error_hls">This station uses a stream format that cannot be recorded yet.</string>
     <string name="schedule_inexact_warning">The app may not set exact alarms, so a recording can begin a few minutes late.</string>
     <string name="schedule_notifications_off">The notifications of the app are switched off, so a recording cannot show its state.</string>
     <string name="schedule_recording_notification_ending">the last moment</string>

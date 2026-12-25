@@ -185,7 +185,7 @@
     <string name="settings_proxy_password">Password</string>
     <string name="settings_proxy_action_test">Test</string>
     <string name="settings_proxy_working">Successfully connected to %s</string>
-    <string name="settings_proxy_not_working">Failed to connect to %1$s\n%2$s</string>
+    <string name="settings_proxy_not_working">Could not connect to %1$s. Check the proxy settings.</string>
     <string name="settings_proxy_invalid">The values you provided for the proxy are invalid</string>
     <string name="ignore_proxy_settings_invalid">Ignored the invalid proxy settings</string>
     <string name="settings_seconds_format">%d seconds</string>
@@ -264,20 +264,20 @@
     <string name="alert_select_mpd_server_remove">Remove</string>
     <string name="alert_add_or_edit_mpd_server">Enter details about a server</string>
     <string name="alert_alarm_working">Alarm time now</string>
-    <string name="alert_alarm_not_working">No enough info for alarm</string>
+    <string name="alert_alarm_not_working">Not enough information for the alarm</string>
     <string name="alert_select_external_alarm_app">Choose audio player</string>
 
     <string name="alert_press_back_to_exit">Press back once more to exit</string>
 
-    <string name="error_stream_url">Stream URL problem</string>
-    <string name="error_caching_stream">Stream caching problem</string>
+    <string name="error_stream_url">The stream address could not be opened</string>
+    <string name="error_caching_stream">The stream could not be buffered</string>
     <string name="error_play_stream">Unable to play stream</string>
-    <string name="error_stream_reconnect_timeout">Unable to reconnect to the stream: timeout</string>
-    <string name="warning_no_network_trying_resume">No network connection. Trying to resume when connection is back.</string>
-    <string name="giving_up_resume">Giving up attempt to resume playback</string>
+    <string name="error_stream_reconnect_timeout">The stream could not be restored</string>
+    <string name="warning_no_network_trying_resume">No network connection. Playback will resume when the connection returns.</string>
+    <string name="giving_up_resume">Playback could not be resumed</string>
 
-    <string name="error_record_needs_write">Need write permission for recording</string>
-    <string name="error_grant_audiofocus">Request for audio focus was not granted by the system</string>
+    <string name="error_record_needs_write">Storage permission is needed for recording</string>
+    <string name="error_grant_audiofocus">Another app kept audio playback control. Try again.</string>
 
     <string name="error_no_equalizer_found">No equalizer app found</string>
 
@@ -296,8 +296,8 @@
     <string name="tab_player_recordings">Recordings</string>
 
     <string name="station_detail_bitrate">%1$1d kbps</string>
-    <string name="station_detail_broken">BROKEN</string>
-    <string name="station_detail_deleted_on_server">DELETED</string>
+    <string name="station_detail_broken">Unavailable</string>
+    <string name="station_detail_deleted_on_server">Removed</string>
 
     <string name="image_button_disable">Disable</string>
     <string name="image_button_record">Record</string>
@@ -416,11 +416,11 @@
     <string name="settings_webdav_backup_now">Back up now</string>
     <string name="settings_webdav_restore_now">Restore from the server</string>
     <string name="settings_webdav_backup_ok">The backup was uploaded</string>
-    <string name="settings_webdav_backup_failed">The backup failed: %1$s</string>
+    <string name="settings_webdav_backup_failed">The backup could not be uploaded. Check the server and try again.</string>
     <string name="settings_webdav_restore_ok">%1$d stations were restored</string>
-    <string name="settings_webdav_restore_failed">The restore failed: %1$s</string>
+    <string name="settings_webdav_restore_failed">The backup could not be restored. Check the server and try again.</string>
     <string name="settings_webdav_test_ok">The server was reached and the credentials are correct</string>
-    <string name="settings_webdav_test_failed">The server could not be reached: %1$s</string>
+    <string name="settings_webdav_test_failed">The server could not be reached. Check the address, account, and connection.</string>
     <string name="settings_webdav_incomplete">The WebDAV settings are incomplete</string>
 
     <!-- Stage 1: the lyrics -->
@@ -464,12 +464,12 @@
     <string name="import_source_url">Address</string>
     <string name="import_source_xtream">Xtream</string>
     <string name="import_source_top_categories">Top categories</string>
-    <string name="player_info_xmplaylist_source">Song info · xmplaylist</string>
-    <string name="player_info_xmplaylist_recent">Song info · xmplaylist (recent)</string>
-    <string name="player_info_xmplaylist_stale">Last known song · xmplaylist</string>
-    <string name="player_info_stellartuner_source">Song info · StellarTunerLog</string>
-    <string name="player_info_stellartuner_recent">Song info · StellarTunerLog (recent)</string>
-    <string name="player_info_stellartuner_stale">Last known song · StellarTunerLog</string>
+    <string name="player_info_xmplaylist_source">Song information from the program guide</string>
+    <string name="player_info_xmplaylist_recent">Song information from the program guide</string>
+    <string name="player_info_xmplaylist_stale">Last known song from the program guide</string>
+    <string name="player_info_stellartuner_source">Song information from the station guide</string>
+    <string name="player_info_stellartuner_recent">Song information from the station guide</string>
+    <string name="player_info_stellartuner_stale">Last known song from the station guide</string>
     <string name="import_error_top_categories">The top categories could not be read</string>
     <string name="import_filter_hint">Filter the stations</string>
     <string name="import_select_all">All</string>
@@ -493,22 +493,22 @@
       channels is not used, because the app does not belong to it.
     -->
     <string name="settings_xmplaylist_enabled">xmplaylist</string>
-    <string name="settings_xmplaylist_enabled_summary">The name of the track is looked up at the xmplaylist service, because the streams of the channels do not report it. It is looked up for the stations of an imported playlist as well.</string>
+    <string name="settings_xmplaylist_enabled_summary">Looks up current song information for supported channels whose streams do not include it.</string>
 
     <!-- The second service of the name of the track. It needs a key that
          belongs to the user, so the app has no key of its own. -->
     <string name="settings_stellartuner_enabled">StellarTunerLog</string>
-    <string name="settings_stellartuner_enabled_summary">The name of the track is looked up at the StellarTunerLog service. The service needs a key that belongs to you, so the app asks it only when you have entered a key below.</string>
-    <string name="settings_stellartuner_api_key">The key of StellarTunerLog</string>
-    <string name="settings_stellartuner_api_key_desc">You get the key at the service. It stays on your device and is only sent to the address of the service.</string>
-    <string name="settings_stellartuner_link">The service StellarTunerLog</string>
-    <string name="settings_stellartuner_link_desc">The site of the service, where you get the key and where the terms of the service stand.</string>
-    <string name="settings_metadata_provider_priority">The service that is asked first</string>
-    <string name="settings_metadata_provider_priority_desc">The other service is only a way out: when the first one has nothing to say, the second one is used.</string>
+    <string name="settings_stellartuner_enabled_summary">Looks up current song information with StellarTunerLog. Enter your service key below to enable it.</string>
+    <string name="settings_stellartuner_api_key">StellarTunerLog key</string>
+    <string name="settings_stellartuner_api_key_desc">The key stays on this device and is sent only to StellarTunerLog.</string>
+    <string name="settings_stellartuner_link">StellarTunerLog website</string>
+    <string name="settings_stellartuner_link_desc">Get a service key and read the terms of service.</string>
+    <string name="settings_metadata_provider_priority">Preferred song-information service</string>
+    <string name="settings_metadata_provider_priority_desc">RadioDroid tries this service first and uses the other when no song is available.</string>
     <string name="settings_metadata_provider_xmplaylist">xmplaylist</string>
     <string name="settings_metadata_provider_stellartuner">StellarTunerLog</string>
-    <string name="stellartuner_key_refused">The key of StellarTunerLog was refused. Please check it in the settings.</string>
-    <string name="stellartuner_link_failed">The page of the service could not be opened.</string>
+    <string name="stellartuner_key_refused">The StellarTunerLog key was not accepted. Check it in Settings.</string>
+    <string name="stellartuner_link_failed">The StellarTunerLog website could not be opened.</string>
 
     <string name="settings_update_available_title">An update is available</string>
     <string name="settings_update_install">Download and install</string>

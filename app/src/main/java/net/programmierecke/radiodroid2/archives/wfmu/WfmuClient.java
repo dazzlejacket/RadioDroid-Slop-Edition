@@ -104,7 +104,7 @@ public final class WfmuClient {
                     return Outcome.ok(trimmed);
                 }
             }
-            return Outcome.<String>failure("The archive entry has no address of audio.");
+            return Outcome.<String>failure("This broadcast cannot be played.");
         });
     }
 
@@ -119,11 +119,11 @@ public final class WfmuClient {
             ResponseBody body = response.body();
             if (!response.isSuccessful() || body == null) {
                 AppLog.w(TAG, "WFMU answered with " + response.code() + " for " + address);
-                return Outcome.failure("WFMU answered with " + response.code() + ".");
+                return Outcome.failure("The archive of WFMU could not be read right now.");
             }
             byte[] bytes = readCapped(body.byteStream(), MAX_BODY_BYTES);
             if (bytes == null) {
-                return Outcome.failure("The page of WFMU was too large.");
+                return Outcome.failure("The archive of WFMU could not be read right now.");
             }
             return reader.read(new String(bytes, StandardCharsets.UTF_8));
         } catch (IOException e) {

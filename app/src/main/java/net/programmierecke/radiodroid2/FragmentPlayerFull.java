@@ -63,8 +63,7 @@ import net.programmierecke.radiodroid2.station.DataRadioStation;
 import net.programmierecke.radiodroid2.station.StationActions;
 import net.programmierecke.radiodroid2.station.live.ShoutcastInfo;
 import net.programmierecke.radiodroid2.station.live.StreamLiveInfo;
-import net.programmierecke.radiodroid2.station.live.metadata.MetadataSource;
-import net.programmierecke.radiodroid2.station.live.metadata.TrackFreshness;
+import net.programmierecke.radiodroid2.station.live.metadata.MetadataSourceNote;
 import net.programmierecke.radiodroid2.utils.RefreshHandler;
 import net.programmierecke.radiodroid2.views.RecyclerAwareNestedScrollView;
 import net.programmierecke.radiodroid2.views.TagsView;
@@ -697,50 +696,25 @@ public class FragmentPlayerFull extends Fragment {
             }
             return getString(R.string.metadata_discovery_outdated, name);
         }
-        MetadataSource source = liveInfo.getSource();
-        if (source == MetadataSource.SRM) return getString(R.string.srm_confirmed);
-        if (source == MetadataSource.CUSTOM_URL) return getString(R.string.station_metadata_custom_source);
-        if (source == MetadataSource.DISCOVERY) {
-            return getString(liveInfo.getFreshness() == TrackFreshness.VERIFIED
-                    ? R.string.metadata_discovery_verified
-                    : liveInfo.getFreshness() == TrackFreshness.UNKNOWN
-                    ? R.string.metadata_discovery_unknown : R.string.metadata_discovery_recent);
-        }
-        if (source == MetadataSource.STELLARTUNER) {
-            return metadataText(liveInfo.getFreshness(),
-                    R.string.player_info_stellartuner_source,
-                    R.string.player_info_stellartuner_recent,
-                    R.string.player_info_stellartuner_stale);
-        }
-        if (source != MetadataSource.XMPLAYLIST) {
-            return "";
-        }
-        return metadataText(liveInfo.getFreshness(),
-                R.string.player_info_xmplaylist_source,
-                R.string.player_info_xmplaylist_recent,
-                R.string.player_info_xmplaylist_stale);
-    }
-
-    /**
-     * The text that says where the name of the track came from and how fresh
-     * it is.
-     *
-     * @param freshness how fresh the name of the track is.
-     * @param sourceText the text for a name of unknown age.
-     * @param recentText the text for a name of a song that plays now.
-     * @param staleText the text for the last known song.
-     * @return the text for the screen.
-     */
-    @NonNull
-    private String metadataText(@NonNull TrackFreshness freshness, int sourceText,
-                                int recentText, int staleText) {
-        switch (freshness) {
-            case RECENT:
-                return getString(recentText);
-            case STALE:
-                return getString(staleText);
+        switch (MetadataSourceNote.kind(liveInfo.hasHint(), liveInfo.getHintReason(),
+                liveInfo.getSource(), liveInfo.getFreshness())) {
+            case CUSTOM:
+                return getString(R.string.station_metadata_custom_source);
+            case APPROXIMATE:
+                return getString(R.string.metadata_discovery_approximate);
+            case XMPLAYLIST_CURRENT:
+                return getString(R.string.player_info_xmplaylist_source);
+            case XMPLAYLIST_STALE:
+                return getString(R.string.player_info_xmplaylist_stale);
+            case STELLARTUNER_CURRENT:
+                return getString(R.string.player_info_stellartuner_source);
+            case STELLARTUNER_STALE:
+                return getString(R.string.player_info_stellartuner_stale);
+            case NONE:
+            case HINT:
+            case OUTDATED:
             default:
-                return getString(sourceText);
+                return "";
         }
     }
 

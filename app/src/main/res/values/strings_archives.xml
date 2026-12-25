@@ -32,14 +32,14 @@
     <string name="archives_load_failed">The archive could not be read.</string>
     <string name="archives_no_results">The archive holds nothing that matches.</string>
     <string name="archives_more">Load more</string>
-    <string name="archives_stream_only">Streaming only — this recording may only be streamed from the archive, the app offers no download of it.</string>
+    <string name="archives_stream_only">Streaming only — this recording can be played from the archive but not downloaded.</string>
     <string name="archives_tracklist">The playlist of the broadcast</string>
     <string name="archives_tracklist_without_times">This playlist has no song times, so the songs are shown in their order and cannot be jumped to.</string>
     <string name="archives_tracklist_empty">The archive names no songs for this broadcast.</string>
     <string name="archives_at_position">at %1$s</string>
     <string name="archives_now_playing_track">Playing now</string>
-    <string name="archives_recognized">Recognized: %1$s — %2$s</string>
-    <string name="archives_recognized_note">Audio verified · 2 independent matches</string>
+    <string name="archives_recognized">Song now playing: %1$s — %2$s</string>
+    <string name="archives_recognized_note">Song identified from the audio</string>
     <string name="archives_year_all">All years</string>
     <string name="archives_sort_newest">Newest first</string>
     <string name="archives_sort_oldest">Oldest first</string>

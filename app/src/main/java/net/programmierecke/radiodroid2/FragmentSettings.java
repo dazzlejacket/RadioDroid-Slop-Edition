@@ -292,7 +292,7 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
                             manager.checkConnection();
                             return getString(R.string.settings_webdav_test_ok);
                         }
-                    });
+                    }, R.string.settings_webdav_test_failed);
                     return true;
                 }
             });
@@ -309,7 +309,7 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
                             return getString(R.string.settings_webdav_backup_ok)
                                     + " (" + stations + ")";
                         }
-                    });
+                    }, R.string.settings_webdav_backup_failed);
                     return true;
                 }
             });
@@ -324,7 +324,7 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
                             int stations = manager.restoreFavorites(app.getFavouriteManager());
                             return getString(R.string.settings_webdav_restore_ok, stations);
                         }
-                    });
+                    }, R.string.settings_webdav_restore_failed);
                     return true;
                 }
             });
@@ -610,7 +610,7 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
      * fragment may be gone by the time it finishes - so the result is posted
      * back to the main thread only when the fragment is still attached.</p>
      */
-    private void runWebDavTask(final WebDavTask task) {
+    private void runWebDavTask(final WebDavTask task, final int failureText) {
         final Context context = getContext();
         if (context == null) {
             return;
@@ -627,9 +627,11 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
                 WebDavBackupManager manager = new WebDavBackupManager(context, settings);
                 message = task.run(manager);
             } catch (WebDavException e) {
-                message = getString(R.string.settings_webdav_backup_failed, e.getMessage());
+                AppLog.w("WebDavSettings", "The WebDAV action failed: " + e);
+                message = getString(failureText);
             } catch (Exception e) {
-                message = getString(R.string.settings_webdav_backup_failed, e.getMessage());
+                AppLog.w("WebDavSettings", "The WebDAV action failed unexpectedly: " + e);
+                message = getString(failureText);
             }
             final String result = message;
             new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
