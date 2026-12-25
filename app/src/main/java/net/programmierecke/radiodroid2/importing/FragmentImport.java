@@ -314,8 +314,7 @@ public class FragmentImport extends Fragment implements ImportStationAdapter.Sel
                 AppLog.w(TAG, "The playlist file could not be read: "
                         + e.getClass().getSimpleName());
                 stations = new ArrayList<>();
-                error = context.getString(R.string.import_error_file_reason,
-                        e.getClass().getSimpleName());
+                error = context.getString(R.string.import_error_file_reason);
             }
 
             final List<ImportStation> result = stations;
@@ -429,7 +428,7 @@ public class FragmentImport extends Fragment implements ImportStationAdapter.Sel
                     if (!response.isSuccessful()) {
                         // The status of the server tells the user what is
                         // wrong with the address.
-                        error = context.getString(R.string.import_error_url_http, response.code());
+                        error = context.getString(R.string.import_error_url_http);
                     } else if (body == null) {
                         error = context.getString(R.string.import_error_url_empty);
                     } else {
@@ -443,8 +442,7 @@ public class FragmentImport extends Fragment implements ImportStationAdapter.Sel
             } catch (Exception e) {
                 AppLog.w(TAG, "The playlist could not be read: "
                         + e.getClass().getSimpleName());
-                error = context.getString(R.string.import_error_url_reason,
-                        e.getClass().getSimpleName());
+                error = context.getString(R.string.import_error_url_reason);
             }
 
             final List<ImportStation> result = stations;
@@ -586,7 +584,7 @@ public class FragmentImport extends Fragment implements ImportStationAdapter.Sel
                 AppLog.w(TAG, e.getMessage());
                 switch (e.kind) {
                     case NETWORK: error = context.getString(R.string.import_xtream_network); break;
-                    case HTTP: error = context.getString(R.string.import_xtream_http, e.httpStatus); break;
+                    case HTTP: error = context.getString(R.string.import_xtream_http); break;
                     default: error = context.getString(R.string.import_xtream_response); break;
                 }
             } catch (Exception e) {
