@@ -381,8 +381,8 @@ public class ItemAdapterStation
             if (badge.isEmpty()) {
                 holder.textViewQualityBadge.setVisibility(View.GONE);
             } else {
-                holder.textViewQualityBadge.setText(verified != null ? ("\u2713 " + badge) : badge);
-                holder.textViewQualityBadge.setContentDescription(q.nowPlayingLabel());
+                holder.textViewQualityBadge.setText(badge);
+                holder.textViewQualityBadge.setContentDescription(badge);
                 holder.textViewQualityBadge.setVisibility(View.VISIBLE);
             }
         }

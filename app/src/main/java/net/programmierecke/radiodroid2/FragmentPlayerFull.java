@@ -856,6 +856,10 @@ public class FragmentPlayerFull extends Fragment {
                 String qualityText = activeQuality.nowPlayingLabel();
                 textViewStreamQuality.setText(qualityText);
                 textViewStreamQuality.setVisibility(qualityText.isEmpty() ? View.GONE : View.VISIBLE);
+                String streamInfo = activeQuality.technicalDetailsLabel();
+                artAndInfoPagerAdapter.textViewStreamInfo.setText(streamInfo);
+                artAndInfoPagerAdapter.textViewStreamInfo.setVisibility(
+                        streamInfo.isEmpty() ? View.GONE : View.VISIBLE);
             }
 
             String[] tags = station.TagsAll == null ? new String[0] : station.TagsAll.split(",");
@@ -1025,6 +1029,7 @@ public class FragmentPlayerFull extends Fragment {
         ImageView imageViewArt;
         TextView textViewStationDescription;
         TextView textViewMetadataSource;
+        TextView textViewStreamInfo;
         TagsView viewTags;
 
         ArtAndInfoPagerAdapter(@NonNull Context context, @NonNull ViewGroup parent) {
@@ -1039,6 +1044,7 @@ public class FragmentPlayerFull extends Fragment {
 
             textViewStationDescription = layoutStationInfo.findViewById(R.id.textViewStationDescription);
             textViewMetadataSource = layoutStationInfo.findViewById(R.id.textViewMetadataSource);
+            textViewStreamInfo = layoutStationInfo.findViewById(R.id.textViewStreamInfo);
             viewTags = layoutStationInfo.findViewById(R.id.viewTags);
         }
 

@@ -126,9 +126,6 @@ public class DataRadioStation implements Parcelable {
 		if (!Working){
 			aList.add(ctx.getResources().getString(R.string.station_detail_broken));
 		}
-		if (Bitrate > 0){
-			aList.add(ctx.getResources().getString(R.string.station_detail_bitrate, Bitrate));
-		}
 		if (State != null) {
 			if (!State.trim().equals(""))
 				aList.add(State);
@@ -145,12 +142,6 @@ public class DataRadioStation implements Parcelable {
 
 		if (!Working){
 			aList.add(ctx.getResources().getString(R.string.station_detail_broken));
-		}
-		if (Bitrate > 0){
-			aList.add(ctx.getResources().getString(R.string.station_detail_bitrate, Bitrate));
-		}
-		if(!TextUtils.isEmpty(Codec)) {
-			aList.add(Codec);
 		}
 		if (State != null) {
 			if (!State.trim().equals(""))

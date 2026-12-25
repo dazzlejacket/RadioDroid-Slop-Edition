@@ -167,23 +167,26 @@ public final class StreamQuality {
     }
 
     /**
-     * Human-readable provenance label distinguishing live verified playback from
-     * Radio Browser directory-reported values.
+     * The listener-facing quality label. It names the format once and leaves
+     * sample rate, channels and playback diagnostics to the station details.
      */
-    public String provenanceLabel() {
-        if (verified) {
-            return hlsAdaptive ? "Verified · Adaptive HLS" : "Verified";
-        }
-        return hlsAdaptive ? "Reported · HLS" : "Reported";
+    public String nowPlayingLabel() {
+        return conciseLabel();
     }
 
-    /** Combined label for Now Playing, e.g. "Verified · AAC 128 kbps · 44.1 kHz · Stereo". */
-    public String nowPlayingLabel() {
-        String details = detailedLabel();
-        if (details.isEmpty()) {
-            return verified ? (hlsAdaptive ? "Verified · Adaptive HLS" : "") : "";
+    /** Sample rate and channels for the station details, without repeating codec and bitrate. */
+    public String technicalDetailsLabel() {
+        StringBuilder sb = new StringBuilder();
+        String rate = formatSampleRate(sampleRateHz);
+        if (!rate.isEmpty()) {
+            sb.append(rate);
         }
-        return provenanceLabel() + " · " + details;
+        String channels = formatChannels(channelCount);
+        if (!channels.isEmpty()) {
+            if (sb.length() > 0) sb.append(" · ");
+            sb.append(channels);
+        }
+        return sb.toString();
     }
 
     public static String formatSampleRate(int sampleRateHz) {

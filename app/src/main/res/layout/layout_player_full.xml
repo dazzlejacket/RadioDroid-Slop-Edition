@@ -154,7 +154,7 @@
                 android:visibility="gone"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/textViewMetadataSourceHero"
-                tools:text="Verified · AAC 128 kbps · 44.1 kHz · Stereo" />
+                tools:text="AAC 128 kbps" />
 
             <TextView
                 android:id="@+id/textViewStreamStatus"

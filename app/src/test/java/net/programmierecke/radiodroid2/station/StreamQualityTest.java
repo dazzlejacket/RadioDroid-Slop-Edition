@@ -11,7 +11,7 @@ class StreamQualityTest {
         StreamQuality reported = StreamQuality.reported("AAC", 128, false);
         assertFalse(reported.verified);
         assertEquals("AAC 128 kbps", reported.conciseLabel());
-        assertEquals("Reported · AAC 128 kbps", reported.nowPlayingLabel());
+        assertEquals("AAC 128 kbps", reported.nowPlayingLabel());
 
         StreamQuality unknown = StreamQuality.reported("", 0, false);
         assertTrue(unknown.isEmpty());
@@ -25,7 +25,8 @@ class StreamQualityTest {
         assertEquals(128, verified.bitrateKbps);
         assertEquals("AAC 128 kbps", verified.conciseLabel());
         assertEquals("AAC 128 kbps · 44.1 kHz · Stereo", verified.detailedLabel());
-        assertEquals("Verified · AAC 128 kbps · 44.1 kHz · Stereo", verified.nowPlayingLabel());
+        assertEquals("AAC 128 kbps", verified.nowPlayingLabel());
+        assertEquals("44.1 kHz · Stereo", verified.technicalDetailsLabel());
     }
 
     @Test
@@ -33,7 +34,7 @@ class StreamQualityTest {
         StreamQuality hls = StreamQuality.verified("audio/mp4a-latm", "mp4a.40.5",
                 64_000, 48_000, 1, true);
         assertEquals("AAC+", hls.codec);
-        assertEquals("Verified · Adaptive HLS · AAC+ 64 kbps · 48 kHz · Mono", hls.nowPlayingLabel());
+        assertEquals("AAC+ 64 kbps", hls.nowPlayingLabel());
         assertEquals("OPUS", StreamQuality.normalizeCodec("audio/opus", null));
         assertEquals("FLAC", StreamQuality.normalizeCodec("audio/flac", null));
         assertEquals("MP3", StreamQuality.normalizeCodec("audio/mpeg", null));
