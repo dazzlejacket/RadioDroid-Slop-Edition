@@ -202,6 +202,12 @@ public class FolderManager {
         return database.stationDao().getStationsInFolder(folderId);
     }
 
+    /** Every favourite row of the database, including its folder assignment. */
+    @NonNull
+    public List<StationEntity> getFavouriteEntities() {
+        return database.stationDao().getFavourites();
+    }
+
     /**
      * The favourites of the user that are in a folder.
      *

@@ -22,6 +22,7 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.fragment.app.FragmentActivity;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
+import androidx.recyclerview.widget.ConcatAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.ItemTouchHelper;
 
@@ -162,7 +163,7 @@ public class ItemAdapterStation
         @Override
         public void onClick(View view) {
             if (stationActionsListener != null) {
-                int pos = getAdapterPosition();
+                int pos = getBindingAdapterPosition();
                 // The row may be gone already: a list that changed under the
                 // finger of the user takes the row away.
                 if (pos == RecyclerView.NO_POSITION || pos >= filteredStationsList.size()) {
@@ -330,7 +331,7 @@ public class ItemAdapterStation
                             StationActions.markAsFavourite(getContext(), station);
                         }
 
-                        int position = holder.getAdapterPosition();
+                        int position = holder.getBindingAdapterPosition();
                         if (StationListLookup.mayBeNotified(position, getItemCount())) {
                             notifyItemChanged(position);
                         }
@@ -339,7 +340,7 @@ public class ItemAdapterStation
             }
         }
 
-        final int adapterPosition = holder.getAdapterPosition();
+        final int adapterPosition = holder.getBindingAdapterPosition();
         final boolean isExpanded = expandedPosition >= 0 && adapterPosition == expandedPosition;
         holder.textViewTags.setVisibility(isExpanded ? View.GONE : View.VISIBLE);
 
@@ -458,7 +459,7 @@ public class ItemAdapterStation
                 holder.buttonBookmark.setVisibility(View.VISIBLE);
                 holder.buttonBookmark.setOnClickListener(view -> {
                     StationActions.markAsFavourite(getContext(), station);
-                    int position1 = holder.getAdapterPosition();
+                    int position1 = holder.getBindingAdapterPosition();
                     if (StationListLookup.mayBeNotified(position1, getItemCount())) {
                         notifyItemChanged(position1);
                     }
@@ -529,7 +530,7 @@ public class ItemAdapterStation
 
     @Override
     public void onSwiped(StationViewHolder viewHolder, int direction) {
-        final int position = viewHolder.getAdapterPosition();
+        final int position = viewHolder.getBindingAdapterPosition();
         // The row may be gone already: a list that changed under the finger
         // of the user takes the row away.
         if (position == RecyclerView.NO_POSITION || position >= filteredStationsList.size()) {
@@ -545,8 +546,31 @@ public class ItemAdapterStation
 
     @Override
     public void onMoved(StationViewHolder viewHolder, int from, int to) {
-        stationActionsListener.onStationMoved(from, to);
-        notifyItemMoved(from, to);
+        RecyclerView recyclerView = viewHolder.itemView.getParent() instanceof RecyclerView
+                ? (RecyclerView) viewHolder.itemView.getParent() : null;
+        int localFrom = positionInThisAdapter(recyclerView, viewHolder, from);
+        int localTo = positionInThisAdapter(recyclerView, viewHolder, to);
+        if (localFrom == RecyclerView.NO_POSITION || localTo == RecyclerView.NO_POSITION
+                || localFrom >= filteredStationsList.size() || localTo >= filteredStationsList.size()) {
+            return;
+        }
+        DataRadioStation moved = filteredStationsList.remove(localFrom);
+        filteredStationsList.add(localTo, moved);
+        stationActionsListener.onStationMoved(localFrom, localTo);
+        notifyItemMoved(localFrom, localTo);
+    }
+
+    /**
+     * The position of a row inside this adapter. In the favourites root the
+     * station adapter stands behind the folder adapter inside a ConcatAdapter,
+     * so the position of the RecyclerView is not the position of the station.
+     */
+    private int positionInThisAdapter(RecyclerView recyclerView, StationViewHolder viewHolder, int position) {
+        if (recyclerView != null && recyclerView.getAdapter() instanceof ConcatAdapter) {
+            return ((ConcatAdapter) recyclerView.getAdapter())
+                    .findRelativeAdapterPositionIn(this, viewHolder, position);
+        }
+        return position;
     }
 
     @Override
@@ -679,7 +703,7 @@ public class ItemAdapterStation
     }
 
     private void toggleExpanded(@NonNull final StationViewHolder holder) {
-        final int position = holder.getAdapterPosition();
+        final int position = holder.getBindingAdapterPosition();
         if (position == RecyclerView.NO_POSITION) {
             return;
         }

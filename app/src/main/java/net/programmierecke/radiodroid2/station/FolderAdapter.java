@@ -30,6 +30,9 @@ import java.util.Collections;
  */
 public class FolderAdapter extends RecyclerView.Adapter<FolderAdapter.FolderViewHolder> {
 
+    /** The type of a folder row in a mixed list of rows. */
+    public static final int VIEW_TYPE = 7101;
+
     public interface FolderActionsListener {
 
         /** The folder was tapped. */
@@ -60,17 +63,17 @@ public class FolderAdapter extends RecyclerView.Adapter<FolderAdapter.FolderView
     private FolderActionsListener listener;
     private Map<String, Tile> tiles = Collections.emptyMap();
 
-    static final class Tile {
+    public static final class Tile {
         final int count;
         final String artwork;
 
-        Tile(int count, String artwork) {
+        public Tile(int count, String artwork) {
             this.count = count;
             this.artwork = artwork;
         }
     }
 
-    void setTiles(Map<String, Tile> tiles) {
+    public void setTiles(Map<String, Tile> tiles) {
         this.tiles = tiles;
     }
 
@@ -182,6 +185,11 @@ public class FolderAdapter extends RecyclerView.Adapter<FolderAdapter.FolderView
                 return true;
             }
         });
+    }
+
+    @Override
+    public int getItemViewType(int position) {
+        return VIEW_TYPE;
     }
 
     @Override

@@ -183,6 +183,9 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
      */
     private String pendingSharedUrl;
 
+    /** The favorite folder that is opened the next time the folders screen is shown. */
+    private String pendingFavoriteFolderId;
+
     private boolean instanceStateWasSaved;
 
     private Date lastExitTry;
@@ -577,6 +580,12 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         onNavigationItemSelected(mNavigationView.getMenu().findItem(R.id.nav_item_folders));
     }
 
+    /** Opens the folders screen directly inside one favorite folder. */
+    public void openFavoriteFolders(String folderId) {
+        pendingFavoriteFolderId = folderId;
+        openFavoriteFolders();
+    }
+
     public void openScheduledRecordings() {
         onNavigationItemSelected(mNavigationView.getMenu().findItem(R.id.nav_item_scheduled_recordings));
     }
@@ -635,7 +644,8 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         } else if (selectedMenuItem == R.id.nav_item_near_me) {
             f = new FragmentNearMe();
         } else if (selectedMenuItem == R.id.nav_item_folders) {
-            f = new FragmentFolders();
+            f = FragmentFolders.forFolder(pendingFavoriteFolderId);
+            pendingFavoriteFolderId = null;
         } else if (selectedMenuItem == R.id.nav_item_search) {
             f = new FragmentSearch();
         } else if (selectedMenuItem == R.id.nav_item_archives) {

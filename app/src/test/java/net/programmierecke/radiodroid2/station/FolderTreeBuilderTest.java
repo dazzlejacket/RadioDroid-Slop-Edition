@@ -208,4 +208,18 @@ class FolderTreeBuilderTest {
         assertTrue(builder.getVisibleRows().isEmpty());
         assertTrue(builder.getRoots().isEmpty());
     }
+    @Test
+    void aBranchContainsTheFolderAndEveryDescendantWithoutLooping() {
+        List<FolderTreeBuilder.FolderItem> folders = Arrays.asList(
+                item("root", "Root", null),
+                item("child", "Child", "root"),
+                item("grandchild", "Grandchild", "child"),
+                item("other", "Other", null));
+
+        assertEquals(new java.util.HashSet<>(Arrays.asList("root", "child", "grandchild")),
+                FolderTreeBuilder.branchIds(folders, "root"));
+        assertEquals(Collections.singleton("grandchild"),
+                FolderTreeBuilder.branchIds(folders, "grandchild"));
+    }
+
 }

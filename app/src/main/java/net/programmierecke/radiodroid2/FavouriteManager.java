@@ -73,6 +73,15 @@ public class FavouriteManager extends StationSaveManager {
     }
 
     /**
+     * Replaces the order of the favourites without notifying the observers.
+     * The caller writes and notifies when the gesture that caused the change
+     * is finished.
+     */
+    public void replaceOrderWithoutNotify(@NonNull List<DataRadioStation> stations) {
+        stationList.replaceAll(stations);
+    }
+
+    /**
      * Puts the favourites back that were removed by
      * {@link #clearAllFavourites()}.
      *

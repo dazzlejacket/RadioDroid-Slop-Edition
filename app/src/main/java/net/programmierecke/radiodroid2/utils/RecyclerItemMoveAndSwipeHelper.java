@@ -29,7 +29,7 @@ public class RecyclerItemMoveAndSwipeHelper<ViewHolderType extends SwipeableView
 
     @Override
     public boolean onMove(RecyclerView recyclerView, RecyclerView.ViewHolder viewHolder, RecyclerView.ViewHolder target) {
-        return true;
+        return viewHolder instanceof SwipeableViewHolder && target instanceof SwipeableViewHolder;
     }
 
     @Override

@@ -71,9 +71,21 @@ import java.util.concurrent.Executors;
 public class FragmentFolders extends Fragment {
 
     private static final String TAG = "FragmentFolders";
+    private static final String ARG_OPEN_FOLDER_ID = "open_folder_id";
 
     /** The id of the entry that holds the favourites without a folder. */
     static final String ID_UNFILED = "__unfiled__";
+
+    /** Creates the screen, optionally opened directly inside one folder. */
+    public static FragmentFolders forFolder(@Nullable String folderId) {
+        FragmentFolders fragment = new FragmentFolders();
+        if (folderId != null) {
+            Bundle arguments = new Bundle();
+            arguments.putString(ARG_OPEN_FOLDER_ID, folderId);
+            fragment.setArguments(arguments);
+        }
+        return fragment;
+    }
 
     private static final int MENU_RENAME = 1;
     private static final int MENU_MOVE = 2;
@@ -123,6 +135,10 @@ public class FragmentFolders extends Fragment {
     @Nullable
     private String openFolderId = null;
 
+    /** The folder that is opened after its tree has been read once. */
+    @Nullable
+    private String initiallyOpenFolderId = null;
+
     /** True while a folder is open and the tree is not shown. */
     private boolean folderOpen = false;
 
@@ -146,6 +162,9 @@ public class FragmentFolders extends Fragment {
         backgroundExecutor = Executors.newSingleThreadExecutor(
                 runnable -> new Thread(runnable, "RadioDroidFolders"));
         mainHandler = new Handler(Looper.getMainLooper());
+        if (getArguments() != null) {
+            initiallyOpenFolderId = getArguments().getString(ARG_OPEN_FOLDER_ID);
+        }
     }
 
     @Override
@@ -390,8 +409,15 @@ public class FragmentFolders extends Fragment {
                 stationRepository.ensureFavoriteRows(favouriteManager.snapshot());
                 folders = folderManager.getFolders();
                 tiles.put(ID_UNFILED, readTile(null));
+                List<FolderTreeBuilder.FolderItem> tileItems = new ArrayList<>();
+                Map<String, List<StationEntity>> stationsByFolder = new HashMap<>();
                 for (StationFolder folder : folders) {
-                    tiles.put(folder.id, readTile(folder.id));
+                    tileItems.add(new FolderTreeBuilder.FolderItem(folder.id, folder.name,
+                            folder.parentId, folder.sortOrder));
+                    stationsByFolder.put(folder.id, folderManager.getStations(folder.id));
+                }
+                for (StationFolder folder : folders) {
+                    tiles.put(folder.id, readTile(folder.id, tileItems, stationsByFolder));
                 }
             } catch (Exception e) {
                 AppLog.e(TAG, "Could not read the folders: " + e);
@@ -415,6 +441,7 @@ public class FragmentFolders extends Fragment {
                 folderAdapter.setTiles(tiles);
                 treeBuilder.build(items);
                 refreshTree();
+                openTheInitiallyRequestedFolder();
                 hideLoading();
             });
         });
@@ -430,6 +457,13 @@ public class FragmentFolders extends Fragment {
         return new FolderAdapter.Tile(stations.size(), null);
     }
 
+    private FolderAdapter.Tile readTile(@NonNull String folderId,
+                                        @NonNull List<FolderTreeBuilder.FolderItem> items,
+                                        @NonNull Map<String, List<StationEntity>> stationsByFolder) {
+        FolderTilePlanner.Summary summary = FolderTilePlanner.summarize(folderId, items, stationsByFolder);
+        return new FolderAdapter.Tile(summary.stationCount, summary.artworkUrl);
+    }
+
     /**
      * Shows the rows of the tree.
      */
@@ -438,6 +472,19 @@ public class FragmentFolders extends Fragment {
             return;
         }
         folderAdapter.updateList(treeBuilder.getVisibleRows());
+    }
+
+    /** Opens the folder that brought the user here, when it still exists. */
+    private void openTheInitiallyRequestedFolder() {
+        if (initiallyOpenFolderId == null) {
+            return;
+        }
+        String requestedId = initiallyOpenFolderId;
+        initiallyOpenFolderId = null;
+        FolderTreeBuilder.Node node = treeBuilder.getNode(requestedId);
+        if (node != null) {
+            openFolder(node);
+        }
     }
 
     /**

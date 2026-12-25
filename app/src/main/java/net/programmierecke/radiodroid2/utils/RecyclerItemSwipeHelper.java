@@ -45,6 +45,14 @@ public class RecyclerItemSwipeHelper<ViewHolderType extends SwipeableViewHolder>
     }
 
     @Override
+    public int getMovementFlags(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder) {
+        if (!(viewHolder instanceof SwipeableViewHolder)) {
+            return 0;
+        }
+        return super.getMovementFlags(recyclerView, viewHolder);
+    }
+
+    @Override
     public void onSelectedChanged(RecyclerView.ViewHolder viewHolder, int actionState) {
         if (viewHolder != null) {
             final View foregroundView = ((SwipeableViewHolder) viewHolder).getForegroundView();

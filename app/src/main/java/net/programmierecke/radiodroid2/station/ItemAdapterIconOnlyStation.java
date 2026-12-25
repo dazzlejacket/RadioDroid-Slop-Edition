@@ -50,7 +50,7 @@ public class ItemAdapterIconOnlyStation extends ItemAdapaterContextMenuStation i
         public void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo) {
             if (contextMenu != null)
                 return;
-            int pos = getAdapterPosition();
+            int pos = getBindingAdapterPosition();
             DataRadioStation station = filteredStationsList.get(pos);
             contextMenu = StationPopupMenu.INSTANCE.open(v, getContext(), activity, station, ItemAdapterIconOnlyStation.this);
             contextMenu.setOnDismissListener(() -> {

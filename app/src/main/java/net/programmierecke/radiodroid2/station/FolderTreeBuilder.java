@@ -206,6 +206,40 @@ public class FolderTreeBuilder {
         }
     }
 
+
+    /**
+     * The ids of a folder and every folder below it. The walk remembers the
+     * folders it has already seen, so a broken cycle cannot make it endless.
+     */
+    @NonNull
+    public static Set<String> branchIds(@NonNull List<FolderItem> folders, @NonNull String rootId) {
+        Map<String, List<String>> childrenByParent = new HashMap<>();
+        for (FolderItem folder : folders) {
+            String parent = folder.parentId == null ? "" : folder.parentId;
+            List<String> children = childrenByParent.get(parent);
+            if (children == null) {
+                children = new ArrayList<>();
+                childrenByParent.put(parent, children);
+            }
+            children.add(folder.id);
+        }
+
+        Set<String> result = new HashSet<>();
+        List<String> pending = new ArrayList<>();
+        pending.add(rootId);
+        while (!pending.isEmpty()) {
+            String current = pending.remove(pending.size() - 1);
+            if (!result.add(current)) {
+                continue;
+            }
+            List<String> children = childrenByParent.get(current);
+            if (children != null) {
+                pending.addAll(children);
+            }
+        }
+        return result;
+    }
+
     /**
      * The rows of the tree that are visible right now.
      *
