@@ -847,10 +847,13 @@ public class FragmentFolders extends Fragment {
                         return;
                     }
                     reloadFolders();
+                    String folderCount = getResources().getQuantityString(R.plurals.folders_folder_count,
+                            organization.foldersCreated(), organization.foldersCreated());
+                    String stationCount = getResources().getQuantityString(R.plurals.folders_station_count,
+                            organization.stationsMoved(), organization.stationsMoved());
                     String message = organization.stationsMoved() == 0 ? getString(R.string.folders_auto_nothing)
-                            : getString(R.string.folders_auto_result,
-                                    organization.foldersCreated(), organization.stationsMoved());
-                    Snackbar snackbar = Snackbar.make(requireView(), message, Snackbar.LENGTH_LONG);
+                            : getString(R.string.folders_auto_result, folderCount, stationCount);
+                    Snackbar snackbar = Snackbar.make(requireView(), message, 10_000);
                     if (organization.stationsMoved() > 0) {
                         snackbar.setAction(R.string.folders_undo, v -> undoOrganization(organization));
                     }
@@ -935,10 +938,12 @@ public class FragmentFolders extends Fragment {
                 if (!isAdded()) {
                     return;
                 }
+                String childrenCount = getResources().getQuantityString(R.plurals.folders_child_folder_count,
+                        childCount, childCount);
                 new AlertDialog.Builder(context)
                         .setTitle(R.string.folders_delete_title)
                         .setMessage(childCount > 0
-                                        ? getString(R.string.folders_delete_message_with_children, folderName, childCount)
+                                        ? getString(R.string.folders_delete_message_with_children, folderName, childrenCount)
                                         : getString(R.string.folders_delete_message, folderName))
                         .setPositiveButton(R.string.folders_delete, (dialog, which) -> deleteFolder(id))
                         .setNegativeButton(R.string.folders_cancel, null)
@@ -989,7 +994,9 @@ public class FragmentFolders extends Fragment {
         if (selectedStations.isEmpty()) {
             return;
         }
-        showFolderPicker(getString(R.string.folders_move_stations_title, selectedStations.size()), null);
+        int count = selectedStations.size();
+        showFolderPicker(getResources().getQuantityString(R.plurals.folders_move_station_count_title,
+                count, count), null);
     }
 
     /**
@@ -1085,7 +1092,7 @@ public class FragmentFolders extends Fragment {
                     return;
                 }
                 String message = movedCount > 0
-                        ? getString(R.string.folders_moved, movedCount)
+                        ? getResources().getQuantityString(R.plurals.folders_stations_moved, movedCount, movedCount)
                         : getString(R.string.folders_moved_none);
                 Toast.makeText(context, message, Toast.LENGTH_SHORT).show();
 
