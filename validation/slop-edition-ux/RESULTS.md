@@ -35,11 +35,14 @@ unit tests had missed:
   `QA Legacy Deleted Fixture` above `QA Custom Metadata` on `ZD222N4S4K`, kept
   the order after restart, and still showed `Visit Website`/`Share` after a row
   long press.
+- The optional icon-only Favorites layout also exposes the handle; a horizontal
+  drag of the red QA Local Stream tile moved it from the third visible tile to
+  the second in the post-commit QA package and the order survived restart.
 - Archive episode detail received correct edge-to-edge insets and explicit back
   navigation.
 
 Final Android verification: `:app:testFreeDebugUnitTest :app:lintFreeDebug
-:app:assembleFreeDebug :app:assemblePlayDebug` completed successfully; 223
+:app:assembleQaDebug :app:assembleFreeDebug :app:assemblePlayDebug` completed successfully; 223
 suites / 1,693 tests / 0 failures / 0 errors / 4 skipped; lint 0 errors. The
 physical screenshots and the full audit are in the outer workspace at
 `validation/slop-edition-consumer-verification/RESULTS.md`.
