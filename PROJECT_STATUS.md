@@ -3303,3 +3303,20 @@ click-through automation on this host (the capture attempts of
 ## Slop Edition UX audit and Favorites
 
 Visible folder creation and navigation from Favorites, artwork and counts, explicit selection, and preview with Undo. Android debug flavors, local tests, and lint passed. The screen-by-screen audit and emulator results are in the workspace's validation/slop-edition-ux directory. The Android changes are summarized in [phase results](validation/slop-edition-ux/RESULTS.md).
+
+## Phase 30 - Consumer verification and polish (2026-12-25) **done**
+
+The Slop Edition consumer pass was verified on the physical QA package and the
+Windows desktop. The phase fixed the runtime defects that only appeared in the
+running apps: tolerant podcast-feed parsing on Android, episode-specific
+wording and duration formatting, folder singular/plural copy and Undo timing,
+archive-detail insets, reliable Favorites drag handles, and desktop playback of
+long podcast redirect chains.
+
+Final Android gate: 223 suites / 1,693 tests / 0 failures / 4 skipped, lint 0
+errors, free/play/QA debug APKs. Physical QA evidence on `ZD222N4S4K` includes
+KEXP artwork persistence, integrated Favorites, nested folders and Undo, real
+KOOP/WWOZ/KVRX/The Current archive playback/seeking, a successful visible-root
+drag reorder, preserved row long-press actions, and restart persistence. The
+full evidence is in the outer workspace at
+`validation/slop-edition-consumer-verification/RESULTS.md`.
