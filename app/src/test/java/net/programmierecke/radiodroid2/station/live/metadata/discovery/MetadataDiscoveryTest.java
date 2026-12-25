@@ -24,8 +24,10 @@ class MetadataDiscoveryTest {
             requests.incrementAndGet();
             return response(chain, 200, "audio/mpeg", "not metadata");
         }).build();
-        try (MetadataDiscovery discovery = new MetadataDiscovery(client, registry(), (token, track) -> {
-            assertNull(track); done.countDown();
+        try (MetadataDiscovery discovery = new MetadataDiscovery(client, registry(), (token, track, authoritativeEmpty) -> {
+            assertNull(track);
+            assertFalse(authoritativeEmpty);
+            done.countDown();
         }, 0)) {
             discovery.select("https://radio.example.org/live", "automatic", "", true);
             assertTrue(done.await(3, TimeUnit.SECONDS));
@@ -44,7 +46,7 @@ class MetadataDiscoveryTest {
             }
             return response(chain, 404, "application/json", "{}");
         }).build();
-        try (MetadataDiscovery discovery = new MetadataDiscovery(client, registry(), (token, track) -> {
+        try (MetadataDiscovery discovery = new MetadataDiscovery(client, registry(), (token, track, authoritativeEmpty) -> {
             if (token == 1) oldResults.incrementAndGet(); else second.countDown();
         }, 0)) {
             discovery.select("https://old.example.org/live", "automatic", "", true);
@@ -61,7 +63,7 @@ class MetadataDiscoveryTest {
         OkHttpClient client = new OkHttpClient.Builder().addInterceptor(chain -> {
             requests.incrementAndGet(); return response(chain, 200, "application/json", "{}");
         }).build();
-        MetadataDiscovery discovery = new MetadataDiscovery(client, registry(), (token, track) -> fail(), 0);
+        MetadataDiscovery discovery = new MetadataDiscovery(client, registry(), (token, track, authoritativeEmpty) -> fail(), 0);
         discovery.select("https://radio.example.org/live", "disabled", "", true);
         discovery.select("https://user:secret@radio.example.org/live", "automatic", "", true);
         discovery.select("https://radio.example.org/live?token=secret", "automatic", "", true);
@@ -81,7 +83,7 @@ class MetadataDiscoveryTest {
             }
             throw new java.io.IOException("offline");
         }).build();
-        try (MetadataDiscovery discovery = new MetadataDiscovery(client, registry(), (token, track) -> {
+        try (MetadataDiscovery discovery = new MetadataDiscovery(client, registry(), (token, track, authoritativeEmpty) -> {
             assertNull(track); done.countDown();
         }, 0)) {
             discovery.select("https://radio.example.org/live", "automatic", "", true);
@@ -94,6 +96,38 @@ class MetadataDiscoveryTest {
             }
         }
     }
+
+    @Test void kexpAirbreakIsAnAuthoritativeEmptyAnswer() throws Exception {
+        CountDownLatch done = new CountDownLatch(1);
+        String registryJson = "{\"version\":1,\"sources\":[{"
+                + "\"id\":\"kexp\",\"kind\":\"kexp\",\"identity\":\"kexp\","
+                + "\"endpoint\":\"https://radio.example.org/kexp\","
+                + "\"streams\":[\"https://kexp.example.org/live\"],"
+                + "\"documentation\":\"https://radio.example.org/docs\"}]}";
+        DiscoveryRegistry registry = new DiscoveryRegistry(registryJson);
+        OkHttpClient client = new OkHttpClient.Builder().addInterceptor(chain -> {
+            java.text.SimpleDateFormat format = new java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssXXX", java.util.Locale.US);
+            format.setTimeZone(java.util.TimeZone.getTimeZone("UTC"));
+            long now = System.currentTimeMillis();
+            String airbreak = format.format(new java.util.Date(now - 30_000L));
+            String songStart = format.format(new java.util.Date(now - 180_000L));
+            String body = "{\"results\":["
+                    + "{\"id\":2,\"play_type\":\"airbreak\",\"airdate\":\"" + airbreak + "\"},"
+                    + "{\"id\":1,\"play_type\":\"trackplay\",\"airdate\":\"" + songStart + "\","
+                    + "\"artist\":\"A\",\"song\":\"T\"}]}";
+            return response(chain, 200, "application/json", body);
+        }).build();
+
+        try (MetadataDiscovery discovery = new MetadataDiscovery(client, registry, (token, track, authoritativeEmpty) -> {
+            assertNull(track);
+            assertTrue(authoritativeEmpty);
+            done.countDown();
+        }, 0)) {
+            discovery.select("https://kexp.example.org/live", "automatic", "", true);
+            assertTrue(done.await(3, TimeUnit.SECONDS));
+        }
+    }
+
     @Test void successfulEndpointIsCachedAcrossStationChangesButSongIsRefetched() throws Exception {
         List<String> paths = Collections.synchronizedList(new ArrayList<>());
         CountDownLatch first = new CountDownLatch(1), second = new CountDownLatch(1);
@@ -107,7 +141,7 @@ class MetadataDiscoveryTest {
             }
             return response(chain, 404, "application/json", "{}");
         }).build();
-        try (MetadataDiscovery discovery = new MetadataDiscovery(client, registry(), (token, track) -> {
+        try (MetadataDiscovery discovery = new MetadataDiscovery(client, registry(), (token, track, authoritativeEmpty) -> {
             assertNotNull(track); if (token == 1) first.countDown(); else second.countDown();
         }, 0)) {
             discovery.select("https://radio.example.org/live", "automatic", "", true);

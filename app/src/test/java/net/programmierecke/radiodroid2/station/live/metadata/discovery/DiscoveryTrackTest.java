@@ -33,12 +33,30 @@ class DiscoveryTrackTest {
         assertFalse(found.mayClaimNowPlaying());
     }
 
-    @Test void aTrackThatWasFoundTooLongAgoIsNotShown() {
+    @Test void anUndatedTrackThatWasFoundTooLongAgoIsNotShown() {
+        DiscoveryTrack found = track(MetadataSourceTier.PLATFORM,
+                MetadataIdentityProof.PLATFORM_MOUNT, 0);
+
+        assertFalse(found.mayBeShownAsNowPlaying(NOW, NOW - 120_000),
+                "an undated track needs continuous confirmation because it has no lifetime of its own");
+    }
+
+    @Test void aDatedTrackIsNotThrownAwayBecauseTheLastPollIsOld() {
         DiscoveryTrack found = track(MetadataSourceTier.PLATFORM,
                 MetadataIdentityProof.PLATFORM_MOUNT, NOW - 1000);
 
-        assertFalse(found.mayBeShownAsNowPlaying(NOW, NOW - 120_000),
-                "a track that was found two minutes ago is not the song that plays now");
+        assertTrue(found.mayBeShownAsNowPlaying(NOW, NOW - 120_000),
+                "the timestamp of the song, not the time of the last poll, carries the lifetime");
+    }
+
+    @Test void aCurrentSongIntervalMayOutliveOneMinute() {
+        DiscoveryTrack found = new DiscoveryTrack("Artist", "Song", NOW - 5 * 60_000,
+                false, NOW + 5 * 60_000)
+                .withSource(MetadataSourceTier.PLATFORM, MetadataIdentityProof.PLATFORM_MOUNT,
+                        NOW - 5 * 60_000);
+
+        assertTrue(found.mayBeShownAsNowPlaying(NOW, NOW - 120_000),
+                "a long song remains current for the interval the station published");
     }
 
     @Test void aTrackThatNeedsTheAudioIsNotShownWithoutIt() {

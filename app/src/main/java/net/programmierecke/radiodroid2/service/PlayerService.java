@@ -102,6 +102,7 @@ import net.programmierecke.radiodroid2.station.live.metadata.MetadataProviderSet
 import net.programmierecke.radiodroid2.station.live.metadata.MetadataSource;
 import net.programmierecke.radiodroid2.station.live.metadata.NormalizedTrackMetadata;
 import net.programmierecke.radiodroid2.station.live.metadata.ProviderTrack;
+import net.programmierecke.radiodroid2.station.live.metadata.TrackArtworkIdentity;
 import net.programmierecke.radiodroid2.station.live.metadata.TrackEventTracker;
 import net.programmierecke.radiodroid2.station.live.metadata.MetadataFreshness;
 import net.programmierecke.radiodroid2.station.live.metadata.MetadataUpdateGate;
@@ -908,25 +909,41 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
             DiscoveryRegistry registry = new DiscoveryRegistry(new String(bytes.toByteArray(),
                     java.nio.charset.StandardCharsets.UTF_8));
             metadataDiscovery = new MetadataDiscovery(app.getHttpClient(), registry,
-                    new SourceBindingStore(app), (token, track) ->
+                    new SourceBindingStore(app), (token, track, authoritativeEmpty) ->
                     handler.post(() -> {
                         if (!metadataDiscovery.isCurrent(token)) return;
-                        String state = track == null ? "no-fresh-exact-match" : track.requiresAudioIdentity
+                        long now = System.currentTimeMillis();
+                        DiscoveryTrack kept = track;
+                        if (kept == null && !authoritativeEmpty && discoveredTrack != null
+                                && discoveredTrack.mayBeShownAsNowPlaying(now, discoveredAt)) {
+                            // A failed lookup is not the same answer as a source
+                            // saying that no song is playing. Keep the current
+                            // station-owned song for the rest of its own interval
+                            // instead of dropping a correct title and its artwork
+                            // whenever one poll does not answer.
+                            kept = discoveredTrack;
+                        }
+                        String state = track == null
+                                ? (authoritativeEmpty ? "no-current-song"
+                                : kept != null ? "lookup-failed-kept-current" : "no-fresh-exact-match")
+                                : track.requiresAudioIdentity
                                 ? "candidate-needs-audio-identity" : track.stamp == 0 ? "matched-undated" : "matched-recent";
                         if (!state.equals(discoveryState)) {
                             AppLog.i(TAG, "METADATA_DISCOVERY result=" + state);
                             discoveryState = state;
                         }
-                        discoveredTrack = track;
-                        discoveredAt = System.currentTimeMillis();
-                        updateDiscoveryHint(track);
+                        discoveredTrack = kept;
                         if (track != null) {
-                            NormalizedTrackMetadata platformSong = normalizeProviderTrack(track.asProviderTrack());
+                            discoveredAt = now;
+                        }
+                        updateDiscoveryHint(kept);
+                        if (kept != null) {
+                            NormalizedTrackMetadata platformSong = normalizeProviderTrack(kept.asProviderTrack());
                             externalTiming.observePlatformSong(platformSong.getSongArtist(),
-                                    platformSong.getSongTitle(), track.stamp, System.currentTimeMillis());
-                            AppLog.i(TAG, "METADATA_DISCOVERY source=" + track.tier.getShortName()
-                                    + " proof=" + track.proof.getShortName()
-                                    + " start=" + SourceTimeResolver.describe(track.songStartMillis));
+                                    platformSong.getSongTitle(), kept.stamp, now);
+                            AppLog.i(TAG, "METADATA_DISCOVERY source=" + kept.tier.getShortName()
+                                    + " proof=" + kept.proof.getShortName()
+                                    + " start=" + SourceTimeResolver.describe(kept.songStartMillis));
                         }
                         showBestTrack();
                     }),
@@ -1288,8 +1305,8 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
             return;
         }
         if (MetadataProviderChoice.preferEmbedded(embeddedMetadata)) {
-            if (discoveredTrack != null && discoveredTrack.fresh(System.currentTimeMillis())
-                    && System.currentTimeMillis() - discoveredAt < 60_000) {
+            if (discoveredTrack != null
+                    && discoveredTrack.mayBeShownAsNowPlaying(System.currentTimeMillis(), discoveredAt)) {
                 NormalizedTrackMetadata external = normalizeProviderTrack(discoveredTrack.asProviderTrack());
                 if (audioTimingActive()) {
                     ExternalTimingVerifier.Proof proof = externalSongProof(external, System.currentTimeMillis(),
@@ -2764,7 +2781,8 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
 
     private String discoveredArtwork(NormalizedTrackMetadata metadata) {
         if (metadata.getSource() != MetadataSource.DISCOVERY || discoveredTrack == null
-                || discoveredTrack.stamp != metadata.getEventStamp()) return "";
+                || !TrackArtworkIdentity.sameSong(metadata.getSongTitle(), metadata.getSongArtist(),
+                        discoveredTrack.title, discoveredTrack.artist)) return "";
         String url = discoveredTrack.artworkUrl;
         if (url.matches("https://coverartarchive\\.org/(?:release-group/[0-9a-f-]{36}/front-500"
                 + "|release/[0-9a-f-]{36}/[0-9]+-500\\.jpg)")) return url;
@@ -2839,7 +2857,13 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
                 ? MetadataProvider.nameOf(metadata.getSource()) : "stream", metadata,
                 metadata.getEventStamp());
 
-        if (trackChanged || isNewEvent) clearArtwork();
+        // Artwork belongs to the song, not to the provenance of one metadata
+        // record. A source, freshness, proof or album refinement must not
+        // throw away a valid cover for the same artist and title; doing so is
+        // what makes a correct cover fall back to the station logo in the
+        // middle of one uninterrupted song.
+        boolean artworkSongChanged = !TrackArtworkIdentity.sameSong(previous, metadata);
+        if ((trackChanged || isNewEvent) && artworkSongChanged) clearArtwork();
         if (currentCover != null) this.liveInfo.setArtwork(currentCover.url, currentCover.album);
 
         if (trackChanged || isNewEvent) {
@@ -2866,17 +2890,20 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
             final DataRadioStation eventStation = currentStation;
             if (eventStation == null) return;
             long artworkToken = artworkGeneration;
-            if (metadata == customTrack && !customTrackArtwork.isEmpty()
-                    && !metadata.getSongArtist().isEmpty()) {
-                decodeArtwork(new TrackMetadataSearcher.Cover(metadata.getAlbum(), customTrackArtwork),
-                        artworkToken, () -> findArtwork(metadata, artworkToken, false));
-            } else {
-                String stationCover = discoveredArtwork(metadata);
-                if (stationCover.isEmpty()) {
-                    findArtwork(metadata, artworkToken, false);
-                } else {
-                    decodeArtwork(new TrackMetadataSearcher.Cover(discoveredTrack.album, stationCover),
+            boolean needArtwork = artworkSongChanged || currentCover == null;
+            if (needArtwork) {
+                if (metadata == customTrack && !customTrackArtwork.isEmpty()
+                        && !metadata.getSongArtist().isEmpty()) {
+                    decodeArtwork(new TrackMetadataSearcher.Cover(metadata.getAlbum(), customTrackArtwork),
                             artworkToken, () -> findArtwork(metadata, artworkToken, false));
+                } else {
+                    String stationCover = discoveredArtwork(metadata);
+                    if (stationCover.isEmpty()) {
+                        findArtwork(metadata, artworkToken, false);
+                    } else {
+                        decodeArtwork(new TrackMetadataSearcher.Cover(discoveredTrack.album, stationCover),
+                                artworkToken, () -> findArtwork(metadata, artworkToken, false));
+                    }
                 }
             }
             trackHistoryRepository.getLastInsertedHistoryItem((trackHistoryEntry, dao) -> {

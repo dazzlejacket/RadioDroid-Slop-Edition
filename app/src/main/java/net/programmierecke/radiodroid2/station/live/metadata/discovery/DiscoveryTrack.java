@@ -115,8 +115,17 @@ public final class DiscoveryTrack {
      * @return true when the track may be shown as the song that plays now.
      */
     public boolean mayBeShownAsNowPlaying(long now, long foundAt) {
-        return mayClaimNowPlaying() && !requiresAudioIdentity && fresh(now)
-                && now - foundAt <= MAX_AGE_MILLIS;
+        if (!mayClaimNowPlaying() || requiresAudioIdentity || !fresh(now)) {
+            return false;
+        }
+        // A dated record carries its own lifetime: the time the song started
+        // and, when the platform names the song it is playing right now, the
+        // end of its current-song interval. It must not be thrown away merely
+        // because the last poll happened more than a minute ago; long songs
+        // are still the same song. Only an undated record needs continuous
+        // confirmation, because it has no time of its own that says when it
+        // stops being true.
+        return stamp != 0 || now - foundAt <= MAX_AGE_MILLIS;
     }
 
     public boolean fresh(long now) {

@@ -152,7 +152,7 @@ class SpinitronParserTest {
                     .build();
         }).build();
 
-        try (MetadataDiscovery discovery = new MetadataDiscovery(client, registry, (token, track) -> {
+        try (MetadataDiscovery discovery = new MetadataDiscovery(client, registry, (token, track, authoritativeEmpty) -> {
             received.set(track);
             done.countDown();
         }, 0)) {
@@ -254,7 +254,7 @@ class SpinitronParserTest {
         CountDownLatch done = new CountDownLatch(1);
         AtomicReference<DiscoveryTrack> received = new AtomicReference<>();
 
-        try (MetadataDiscovery discovery = new MetadataDiscovery(new OkHttpClient(), registry, (token, track) -> {
+        try (MetadataDiscovery discovery = new MetadataDiscovery(new OkHttpClient(), registry, (token, track, authoritativeEmpty) -> {
             received.set(track);
             done.countDown();
         }, 0)) {

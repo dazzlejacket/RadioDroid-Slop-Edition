@@ -31,7 +31,16 @@ import okhttp3.ResponseBody;
 /** Bounded background discovery; produces tracks for the existing normalizer, never plays audio. */
 public final class MetadataDiscovery implements AutoCloseable {
     public interface Listener {
-        void onResult(long generation, DiscoveryTrack track);
+        /**
+         * The outcome of one lookup.
+         *
+         * @param generation        the selection the outcome belongs to
+         * @param track             the track that was found, or {@code null}
+         * @param authoritativeEmpty true when the source itself says that no
+         *                           song is playing (for example an air break);
+         *                           false when the lookup merely failed
+         */
+        void onResult(long generation, DiscoveryTrack track, boolean authoritativeEmpty);
     }
 
     /** Supplies the player's current buffered audio ahead of playhead, in milliseconds. */
@@ -222,7 +231,7 @@ public final class MetadataDiscovery implements AutoCloseable {
             // A source can fail independently of playback.
         }
         if (!isCurrent(token)) return;
-        listener.onResult(token, track);
+        listener.onResult(token, track, track == null && validEmptyResult);
         boolean success = track != null || validEmptyResult;
         int nextFailures = success ? 0 : Math.min(failures + 1, 5);
         long delayMillis;
