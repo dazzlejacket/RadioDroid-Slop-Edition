@@ -87,6 +87,8 @@ public class ItemAdapterIconOnlyStation extends ItemAdapaterContextMenuStation i
             holder.imageViewIcon.setImageDrawable(stationImagePlaceholder);
         }
 
+        setupDragHandle(holder);
+
         TypedValue tv = new TypedValue();
         if (playingStationPosition == position) {
             getContext().getTheme().resolveAttribute(R.attr.colorAccentMy, tv, true);
@@ -111,8 +113,10 @@ public class ItemAdapterIconOnlyStation extends ItemAdapaterContextMenuStation i
     }
 
     public void enableItemMove(RecyclerView recyclerView) {
+        itemMoveEnabled = true;
         RecyclerItemMoveAndSwipeHelper swipeAndMoveHelper = new RecyclerItemMoveAndSwipeHelper<>(getContext(), ItemTouchHelper.UP | ItemTouchHelper.DOWN | ItemTouchHelper.LEFT | ItemTouchHelper.RIGHT, 0, this);
-        new ItemTouchHelper(swipeAndMoveHelper).attachToRecyclerView(recyclerView);
+        itemTouchHelper = new ItemTouchHelper(swipeAndMoveHelper);
+        itemTouchHelper.attachToRecyclerView(recyclerView);
     }
 }
 

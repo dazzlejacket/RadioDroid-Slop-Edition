@@ -311,6 +311,11 @@ public class FragmentStarred extends Fragment implements IAdapterRefreshable, Ob
             stationAdapter.enableItemMoveAndRemoval(rvStations);
         }
         rvStations.setAdapter(rootAdapter);
+        stationAdapter.setStationDragStateListener(dragging -> {
+            if (swipeRefreshLayout != null) {
+                swipeRefreshLayout.setEnabled(!dragging);
+            }
+        });
 
         stationAdapter.setStationActionsListener(new ItemAdapterStation.StationActionsListener() {
             @Override

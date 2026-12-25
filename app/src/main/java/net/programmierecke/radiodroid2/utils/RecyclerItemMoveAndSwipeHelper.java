@@ -4,12 +4,14 @@ import android.content.Context;
 import android.graphics.Canvas;
 
 import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.RecyclerView;
 
 public class RecyclerItemMoveAndSwipeHelper<ViewHolderType extends SwipeableViewHolder> extends RecyclerItemSwipeHelper {
 
     public interface MoveAndSwipeCallback<ViewHolderType> extends SwipeCallback<ViewHolderType>  {
         void onDragged(RecyclerView recyclerView, RecyclerView.ViewHolder viewHolder, double dX, double dY);
+        void onMoveStarted(ViewHolderType viewHolder);
         void onMoved(ViewHolderType viewHolder, int from, int to);
         void onMoveEnded(ViewHolderType viewHolder);
     }
@@ -24,7 +26,17 @@ public class RecyclerItemMoveAndSwipeHelper<ViewHolderType extends SwipeableView
 
     @Override
     public boolean isLongPressDragEnabled() {
-        return true;
+        return false;
+    }
+
+    @Override
+    public void onSelectedChanged(RecyclerView.ViewHolder viewHolder, int actionState) {
+        if (viewHolder != null && actionState == ItemTouchHelper.ACTION_STATE_DRAG) {
+            @SuppressWarnings("unchecked")
+            ViewHolderType viewHolderType = (ViewHolderType) viewHolder;
+            moveAndSwipeListener.onMoveStarted(viewHolderType);
+        }
+        super.onSelectedChanged(viewHolder, actionState);
     }
 
     @Override

@@ -28,6 +28,7 @@ import androidx.recyclerview.widget.ItemTouchHelper;
 
 import android.util.TypedValue;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewStub;
@@ -75,9 +76,16 @@ public class ItemAdapterStation
 
     int resourceId;
 
+    public interface StationDragStateListener {
+        void onStationDragStateChanged(boolean dragging);
+    }
+
     StationActionsListener stationActionsListener;
+    private StationDragStateListener dragStateListener;
     private FilterListener filterListener;
     private boolean supportsStationRemoval = false;
+    boolean itemMoveEnabled = false;
+    ItemTouchHelper itemTouchHelper;
     private StationsFilter.FilterType filterType = StationsFilter.FilterType.LOCAL;
 
     private boolean shouldLoadIcons;
@@ -119,6 +127,7 @@ public class ItemAdapterStation
         TextView textViewQualityBadge;
         TextView textViewShortDescription;
         TextView textViewTags;
+        ImageButton buttonDragHandle;
         ImageButton buttonMore;
 
         View viewDetails;
@@ -147,6 +156,7 @@ public class ItemAdapterStation
             textViewQualityBadge = itemView.findViewById(R.id.textViewQualityBadge);
             textViewShortDescription = itemView.findViewById(R.id.textViewShortDescription);
             textViewTags = itemView.findViewById(R.id.textViewTags);
+            buttonDragHandle = itemView.findViewById(R.id.buttonDragHandle);
             buttonMore = itemView.findViewById(R.id.buttonMore);
             stubDetails = itemView.findViewById(R.id.stubDetails);
 
@@ -243,12 +253,18 @@ public class ItemAdapterStation
         }
     }
 
+    public void setStationDragStateListener(StationDragStateListener listener) {
+        dragStateListener = listener;
+    }
+
     public void enableItemMoveAndRemoval(RecyclerView recyclerView) {
+        itemMoveEnabled = true;
         if (!supportsStationRemoval) {
             supportsStationRemoval = true;
 
             RecyclerItemMoveAndSwipeHelper<StationViewHolder> swipeAndMoveHelper = new RecyclerItemMoveAndSwipeHelper<>(getContext(), ItemTouchHelper.UP | ItemTouchHelper.DOWN, ItemTouchHelper.LEFT | ItemTouchHelper.RIGHT, this);
-            new ItemTouchHelper(swipeAndMoveHelper).attachToRecyclerView(recyclerView);
+            itemTouchHelper = new ItemTouchHelper(swipeAndMoveHelper);
+            itemTouchHelper.attachToRecyclerView(recyclerView);
         }
     }
 
@@ -343,6 +359,8 @@ public class ItemAdapterStation
         final int adapterPosition = holder.getBindingAdapterPosition();
         final boolean isExpanded = expandedPosition >= 0 && adapterPosition == expandedPosition;
         holder.textViewTags.setVisibility(isExpanded ? View.GONE : View.VISIBLE);
+
+        setupDragHandle(holder);
 
         holder.buttonMore.setImageResource(isExpanded ? R.drawable.ic_expand_less_black_24dp : R.drawable.ic_expand_more_black_24dp);
         holder.buttonMore.setContentDescription(getContext().getApplicationContext().getString(isExpanded ? R.string.image_button_less : R.string.image_button_more));
@@ -545,6 +563,13 @@ public class ItemAdapterStation
     }
 
     @Override
+    public void onMoveStarted(StationViewHolder viewHolder) {
+        if (dragStateListener != null) {
+            dragStateListener.onStationDragStateChanged(true);
+        }
+    }
+
+    @Override
     public void onMoved(StationViewHolder viewHolder, int from, int to) {
         RecyclerView recyclerView = viewHolder.itemView.getParent() instanceof RecyclerView
                 ? (RecyclerView) viewHolder.itemView.getParent() : null;
@@ -558,6 +583,20 @@ public class ItemAdapterStation
         filteredStationsList.add(localTo, moved);
         stationActionsListener.onStationMoved(localFrom, localTo);
         notifyItemMoved(localFrom, localTo);
+    }
+
+    void setupDragHandle(StationViewHolder holder) {
+        if (holder.buttonDragHandle == null) {
+            return;
+        }
+        holder.buttonDragHandle.setVisibility(itemMoveEnabled ? View.VISIBLE : View.GONE);
+        holder.buttonDragHandle.setOnTouchListener((view, event) -> {
+            if (itemMoveEnabled && itemTouchHelper != null
+                    && event.getActionMasked() == MotionEvent.ACTION_DOWN) {
+                itemTouchHelper.startDrag(holder);
+            }
+            return true;
+        });
     }
 
     /**
@@ -575,6 +614,9 @@ public class ItemAdapterStation
 
     @Override
     public void onMoveEnded(StationViewHolder viewHolder) {
+        if (dragStateListener != null) {
+            dragStateListener.onStationDragStateChanged(false);
+        }
         stationActionsListener.onStationMoveFinished();
     }
 

@@ -139,6 +139,18 @@
         </LinearLayout>
 
         <ImageButton
+            android:id="@+id/buttonDragHandle"
+            android:layout_width="40dp"
+            android:layout_height="48dp"
+            android:layout_gravity="center_vertical"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/image_button_drag_station"
+            android:padding="10dp"
+            android:visibility="gone"
+            app:srcCompat="@drawable/ic_drag_handle_24dp"
+            app:tint="?attr/colorOnSurfaceVariant" />
+
+        <ImageButton
             android:id="@+id/buttonMore"
             android:layout_width="48dp"
             android:layout_height="48dp"
