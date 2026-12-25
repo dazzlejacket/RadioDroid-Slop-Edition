@@ -20,6 +20,7 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.media3.common.MediaItem;
 import androidx.media3.common.Player;
 import androidx.media3.exoplayer.ExoPlayer;
+import androidx.core.view.WindowCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -51,6 +52,7 @@ import net.programmierecke.radiodroid2.station.live.metadata.lastfm.LfmSettings;
 import net.programmierecke.radiodroid2.station.live.metadata.srm.SrmAudioTap;
 import net.programmierecke.radiodroid2.station.live.metadata.srm.SrmConfirmation;
 import net.programmierecke.radiodroid2.station.live.metadata.srm.SrmProvider;
+import net.programmierecke.radiodroid2.utils.EdgeToEdgeHelper;
 import net.programmierecke.radiodroid2.utils.ImageLoader;
 
 import com.google.android.material.imageview.ShapeableImageView;
@@ -120,6 +122,7 @@ public class ActivityArchiveShow extends AppCompatActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         setContentView(R.layout.activity_archive_show);
 
         episode = ArchiveEpisodeJson.unpack(getIntent().getStringExtra(EXTRA_EPISODE));
@@ -132,7 +135,11 @@ public class ActivityArchiveShow extends AppCompatActivity {
         repository = ((RadioDroidApp) getApplication()).getArchiveShowRepository();
 
         final Toolbar toolbar = findViewById(R.id.toolbarArchive);
+        EdgeToEdgeHelper.installSimple(findViewById(R.id.archiveShowRoot), toolbar,
+                findViewById(R.id.archiveShowContent));
         toolbar.setTitle(R.string.archives_title);
+        toolbar.setNavigationIcon(androidx.appcompat.R.drawable.abc_ic_ab_back_material);
+        toolbar.setNavigationContentDescription(R.string.archives_back);
         toolbar.setNavigationOnClickListener(view -> finish());
         setSupportActionBar(toolbar);
 
@@ -156,6 +163,14 @@ public class ActivityArchiveShow extends AppCompatActivity {
         positionView = findViewById(R.id.textViewArchivePosition);
         playButton = findViewById(R.id.buttonArchivePlay);
         favoriteButton = findViewById(R.id.buttonArchiveFavorite);
+
+        if (episode.source != null && episode.source.isPodcast()) {
+            playButton.setContentDescription(getString(R.string.archives_play_episode));
+            ((TextView) findViewById(R.id.textViewArchiveTracklistTitle)).setText(
+                    R.string.archives_episode_playlist_title);
+            ((TextView) findViewById(R.id.textViewArchiveNoTracks)).setText(
+                    R.string.archives_episode_playlist_empty);
+        }
 
         playButton.setOnClickListener(view -> toggleThePlayback());
         favoriteButton.setOnClickListener(view -> toggleTheFavorite());
@@ -464,8 +479,10 @@ public class ActivityArchiveShow extends AppCompatActivity {
     private void showTheButtonOfThePlayback() {
         boolean playing = player != null && player.isPlaying();
         playButton.setImageResource(playing ? R.drawable.ic_pause_24dp : R.drawable.ic_play_arrow_24dp);
+        int playLabel = episode.source != null && episode.source.isPodcast()
+                ? R.string.archives_play_episode : R.string.archives_play;
         playButton.setContentDescription(getString(playing
-                ? R.string.archives_pause : R.string.archives_play));
+                ? R.string.archives_pause : playLabel));
     }
 
     /** Tells the time and the bar where they are, and remembers the place. */

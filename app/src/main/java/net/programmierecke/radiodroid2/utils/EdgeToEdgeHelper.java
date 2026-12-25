@@ -80,6 +80,26 @@ public final class EdgeToEdgeHelper {
     }
 
     /**
+     * Installs the insets of a simple secondary screen: the app bar goes below
+     * the status bar, and the content ends above the navigation bar.
+     */
+    public static void installSimple(@NonNull View root,
+                                     @NonNull View appBar,
+                                     @NonNull View contentView) {
+        ViewCompat.setOnApplyWindowInsetsListener(root, (view, windowInsets) -> {
+            Insets insets = windowInsets.getInsets(
+                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            Padding padding = computePadding(insets.top, insets.bottom, insets.left, insets.right, false);
+            appBar.setPadding(appBar.getPaddingLeft(), padding.appBarTop,
+                    appBar.getPaddingRight(), appBar.getPaddingBottom());
+            contentView.setPadding(padding.contentLeft, contentView.getPaddingTop(),
+                    padding.contentRight, padding.contentBottom);
+            return windowInsets;
+        });
+        ViewCompat.requestApplyInsets(root);
+    }
+
+    /**
      * Installs the window inset listener on the given root view.
      *
      * @param root                  the root view of the activity

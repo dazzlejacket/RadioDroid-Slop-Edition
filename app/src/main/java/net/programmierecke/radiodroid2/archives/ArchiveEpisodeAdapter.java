@@ -131,8 +131,7 @@ public class ArchiveEpisodeAdapter extends RecyclerView.Adapter<ArchiveEpisodeAd
             if (detail.length() > 0) {
                 detail.append(" · ");
             }
-            detail.append(String.format(Locale.US, "%d:%02d",
-                    episode.durationSeconds / 3600L, (episode.durationSeconds % 3600L) / 60L));
+            detail.append(ArchiveDurationFormat.mediaLabel(episode.durationSeconds));
         }
         if (detail.length() == 0) {
             detail.append(episode.station);

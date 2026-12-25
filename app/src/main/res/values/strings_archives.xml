@@ -7,6 +7,7 @@
 <resources>
     <!-- The title of the feature. -->
     <string name="archives_title">Archives</string>
+    <string name="archives_back">Back</string>
     <string name="archives_continue_listening">Continue listening</string>
     <string name="archives_favorite_shows">Favourite shows</string>
     <string name="archives_browse_stations">Browse the stations</string>
@@ -36,6 +37,9 @@
     <string name="archives_tracklist">The playlist of the broadcast</string>
     <string name="archives_tracklist_without_times">This playlist has no song times, so the songs are shown in their order and cannot be jumped to.</string>
     <string name="archives_tracklist_empty">The archive names no songs for this broadcast.</string>
+    <string name="archives_episode_playlist_title">Episode playlist</string>
+    <string name="archives_episode_playlist_empty">This episode does not publish a separate playlist.</string>
+    <string name="archives_play_episode">Play this episode</string>
     <string name="archives_at_position">at %1$s</string>
     <string name="archives_now_playing_track">Playing now</string>
     <string name="archives_recognized">Song now playing: %1$s — %2$s</string>
