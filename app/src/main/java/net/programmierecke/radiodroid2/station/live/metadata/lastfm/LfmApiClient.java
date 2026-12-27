@@ -9,6 +9,7 @@ import java.security.NoSuchAlgorithmException;
 import java.util.Map;
 import java.util.TreeMap;
 
+import okhttp3.FormBody;
 import okhttp3.HttpUrl;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
@@ -50,16 +51,21 @@ public class LfmApiClient {
     /**
      * Signs the parameters of a call.
      *
-     * <p>The parameters are sorted by their name, concatenated without the
-     * names and the values are joined with an ampersand, and the secret is
-     * appended. The MD5 sum of that string is the signature.</p>
+     * <p>The parameters (excluding {@code format} and {@code callback}, per
+     * the Last.fm API specification) are sorted by their name, concatenated
+     * as {@code name + value}, and the secret is appended. The MD5 sum of
+     * that string is the signature.</p>
      */
     @NonNull
     public static String sign(@NonNull Map<String, String> parameters, @NonNull String apiSecret) {
         TreeMap<String, String> sorted = new TreeMap<>(parameters);
         StringBuilder builder = new StringBuilder();
         for (Map.Entry<String, String> entry : sorted.entrySet()) {
-            builder.append(entry.getKey()).append(entry.getValue());
+            String key = entry.getKey();
+            if ("format".equals(key) || "callback".equals(key)) {
+                continue;
+            }
+            builder.append(key).append(entry.getValue());
         }
         builder.append(apiSecret);
 
@@ -130,7 +136,7 @@ public class LfmApiClient {
         parameters.put("password", password);
         parameters.put("format", "json");
 
-        String result = call("GET", parameters, null);
+        String result = call("POST", parameters, null);
         return readString(result, "key");
     }
 
@@ -204,19 +210,35 @@ public class LfmApiClient {
         if (base == null) {
             return null;
         }
-        HttpUrl.Builder builder = base.newBuilder();
-        for (Map.Entry<String, String> entry : parameters.entrySet()) {
-            builder.addQueryParameter(entry.getKey(), entry.getValue());
-        }
-        builder.addQueryParameter("api_sig", signature);
-
         Request request;
-        if ("POST".equals(method) && body != null) {
-            request = new Request.Builder()
-                    .url(builder.build())
-                    .post(RequestBody.create(null, body))
-                    .build();
+        if ("POST".equals(method)) {
+            if (body != null) {
+                HttpUrl.Builder builder = base.newBuilder();
+                for (Map.Entry<String, String> entry : parameters.entrySet()) {
+                    builder.addQueryParameter(entry.getKey(), entry.getValue());
+                }
+                builder.addQueryParameter("api_sig", signature);
+                request = new Request.Builder()
+                        .url(builder.build())
+                        .post(RequestBody.create(null, body))
+                        .build();
+            } else {
+                FormBody.Builder form = new FormBody.Builder();
+                for (Map.Entry<String, String> entry : parameters.entrySet()) {
+                    form.add(entry.getKey(), entry.getValue());
+                }
+                form.add("api_sig", signature);
+                request = new Request.Builder()
+                        .url(base)
+                        .post(form.build())
+                        .build();
+            }
         } else {
+            HttpUrl.Builder builder = base.newBuilder();
+            for (Map.Entry<String, String> entry : parameters.entrySet()) {
+                builder.addQueryParameter(entry.getKey(), entry.getValue());
+            }
+            builder.addQueryParameter("api_sig", signature);
             request = new Request.Builder().url(builder.build()).get().build();
         }
 
