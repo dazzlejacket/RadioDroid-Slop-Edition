@@ -7,13 +7,13 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: 'Release tag (e.g. v0.86.917-slop)'
+        description: 'Release tag (e.g. v0.86.918-slop)'
         required: true
-        default: 'v0.86.917-slop'
+        default: 'v0.86.918-slop'
       release_title:
         description: 'Release title'
         required: true
-        default: 'RadioDroid — Slop Edition (v0.86.917-slop)'
+        default: 'RadioDroid — Slop Edition (v0.86.918-slop)'
 
 permissions:
   contents: write
@@ -86,11 +86,10 @@ jobs:
 
             Looking for the desktop app (Windows / macOS / Linux)? See **[RadioDroid-Slop-Edition-Desktop](https://github.com/dazzlejacket/RadioDroid-Slop-Edition-Desktop)**.
 
-            ### What's New in v0.86.917-slop
-            - **Pick Any Song in Radio & Concert Archives:** Multi-track Internet Archive items (including Live Music Archive `etree` concerts) now display their full ordered tracklist with durations — tap any song to jump straight to it, with automatic track advance, MediaSession updates, and scrobbling. Fixed `mediatype:(audio OR etree)` search filtering and `.ffp` fingerprint rejection, stopped live radio from playing in parallel when opening an archive, and fixed the inverted archive favorite toast.
-            - **WFMU Authoritative Metadata & Ten Club Parsing:** Uses WFMU's structured now-playing feed as the authoritative source (never publishing host speech or presentation sentences as songs), plus conservative Ten Club trailing-artist parsing.
-            - **Per-Station Scrobble Opt-Out:** Toggle **Scrobble this station** inside Song Information to keep local Now Playing visible while omitting a station from built-in scrobblers and external MediaSession scrobblers.
-            - **Favorites Folders, Inline Search & Archive Polish:** Improved Favorites folder tiles and drag-and-drop coexistence, inline station search synced with the toolbar, KEXP in-progress show state, and playable random Internet Archive discovery.
+            ### What's New in v0.86.918-slop
+            - **On-Device "For You" Discovery Tab:** New personalized **For You** tab is now first on the Stations screen (with **Local** moved further right after Languages). Builds a 100% local taste profile from your favorites and listening history, filters out broken/already-saved/unrelated news-talk streams, explains why each station is recommended, and supports swipe-to-hide with Undo.
+            - **Rebuilt Archive System (Central PlayerService):** Archive playback now runs inside the central `PlayerService` (updating the bottom mini-player, lock screen, notification controls, Bluetooth, and Android Auto; navigating back keeps playback running; tapping the mini-player returns to the active archive and tracklist; no parallel live+archive audio).
+            - **Full WFMU Archive Catalog, Clean Metadata & Accurate Seeking:** Fetches full historical WFMU show catalogs with year filters and playable badges, decodes HTML entities cleanly without duplicate song titles, uses exact `data-offset` pre-roll timestamps, remembers per-broadcast listening position across force-stop/reboot, adds a **Continue Listening** section, and moves **Archives** to the bottom navigation bar (with **Alarm** moved into Settings).
 
             ### Core Highlights
             - **Radio Archives** — browse and play WFMU, KEXP, and Internet Archive shows with real song start-time playlists.
