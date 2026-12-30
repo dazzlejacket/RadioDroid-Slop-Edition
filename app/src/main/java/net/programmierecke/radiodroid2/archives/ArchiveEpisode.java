@@ -63,6 +63,9 @@ public final class ArchiveEpisode {
     /** True when the source says the broadcast may only be streamed. */
     public final boolean streamOnly;
 
+    /** True while the station is still recording this schedule slot. */
+    public final boolean liveInProgress;
+
     public ArchiveEpisode(@NonNull String id, @NonNull ArchiveSource source,
                           @NonNull String station, @NonNull String showTitle,
                           @Nullable String dj, @Nullable String description,
@@ -70,6 +73,17 @@ public final class ArchiveEpisode {
                           long durationSeconds, long broadcastDateMs,
                           long offsetSeconds, @Nullable String webUrl,
                           boolean streamOnly) {
+        this(id, source, station, showTitle, dj, description, audioUrl, artworkUrl,
+                durationSeconds, broadcastDateMs, offsetSeconds, webUrl, streamOnly, false);
+    }
+
+    public ArchiveEpisode(@NonNull String id, @NonNull ArchiveSource source,
+                          @NonNull String station, @NonNull String showTitle,
+                          @Nullable String dj, @Nullable String description,
+                          @NonNull String audioUrl, @Nullable String artworkUrl,
+                          long durationSeconds, long broadcastDateMs,
+                          long offsetSeconds, @Nullable String webUrl,
+                          boolean streamOnly, boolean liveInProgress) {
         this.id = id;
         this.source = source;
         this.station = station;
@@ -83,6 +97,7 @@ public final class ArchiveEpisode {
         this.offsetSeconds = offsetSeconds;
         this.webUrl = webUrl;
         this.streamOnly = streamOnly;
+        this.liveInProgress = liveInProgress;
     }
 
     /** The id under which the episode is remembered between plays. */

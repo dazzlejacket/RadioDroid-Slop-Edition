@@ -237,4 +237,53 @@ public class ConcertInfoTest {
         assertEquals(0, ConcertInfo.datePrefixLength(""));
         assertEquals(0, ConcertInfo.datePrefixLength(null));
     }
+    @Test
+    public void venueThenNumericDateIsAConcert() {
+        ConcertInfo info = ConcertInfo.parseVenueThenDate("Antwerp, BE 8/30/2006");
+
+        assertNotNull(info);
+        assertEquals("8/30/2006", info.getDateText());
+        assertEquals("Antwerp, BE", info.getVenueText());
+        assertEquals("8/30/2006 Antwerp, BE", info.getFullText());
+    }
+
+    @Test
+    public void multiWordVenueThenTwoDigitYearIsAConcert() {
+        ConcertInfo info = ConcertInfo.parseVenueThenDate("Washington, DC 9/19/98");
+
+        assertNotNull(info);
+        assertEquals("9/19/98", info.getDateText());
+        assertEquals("Washington, DC", info.getVenueText());
+    }
+
+    @Test
+    public void multiWordVenueThenMonthNameDateIsAConcert() {
+        ConcertInfo info = ConcertInfo.parseVenueThenDate(
+                "Red Rocks Amphitheatre, Morrison, CO June 15 2024");
+
+        assertNotNull(info);
+        assertEquals("June 15 2024", info.getDateText());
+        assertEquals("Red Rocks Amphitheatre, Morrison, CO", info.getVenueText());
+    }
+
+    @Test
+    public void venueThenImpossibleDateIsNoConcert() {
+        assertNull(ConcertInfo.parseVenueThenDate("Antwerp, BE 2/30/2006"));
+        assertNull(ConcertInfo.parseVenueThenDate("Antwerp, BE 13/40/2006"));
+    }
+
+    @Test
+    public void venueWithoutADateIsNoConcert() {
+        assertNull(ConcertInfo.parseVenueThenDate("Antwerp, BE"));
+        assertNull(ConcertInfo.parseVenueThenDate("The 1975"));
+        assertNull(ConcertInfo.parseVenueThenDate("Blink 182"));
+    }
+
+    @Test
+    public void emptyVenueThenDateTextIsNoConcert() {
+        assertNull(ConcertInfo.parseVenueThenDate(null));
+        assertNull(ConcertInfo.parseVenueThenDate(""));
+        assertNull(ConcertInfo.parseVenueThenDate("   "));
+    }
+
 }

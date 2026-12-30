@@ -261,6 +261,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
     private ExternalTimingVerifier.Proof lastProof = ExternalTimingVerifier.Proof.NONE;
     private long audioProgressAt;
     private long discoveredAt;
+    private boolean discoverySaysNoCurrentSong;
     private String discoveryState = "";
     private final MetadataUpdateGate streamInfoGate = new MetadataUpdateGate();
     private final MetadataUpdateGate sessionMetadataGate = new MetadataUpdateGate();
@@ -441,6 +442,10 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
     }
 
     private void onScrobbleTrackChanged(NormalizedTrackMetadata metadata, String album, long now) {
+        if (!StationMetadataConfig.scrobblingAllowed(stationMetadataConfig)) {
+            resetScrobblers();
+            return;
+        }
         long startedAt = metadata.getEventStamp();
         if (startedAt <= 0 || startedAt > now + 30_000L || now - startedAt > 15 * 60_000L) {
             startedAt = now;
@@ -933,6 +938,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
                             discoveryState = state;
                         }
                         discoveredTrack = kept;
+                        discoverySaysNoCurrentSong = authoritativeEmpty && kept == null;
                         if (track != null) {
                             discoveredAt = now;
                         }
@@ -971,6 +977,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
         embeddedMetadata = null;
         embeddedRawMetadata = null;
         discoveredTrack = null;
+        discoverySaysNoCurrentSong = false;
         latestBufferedMs = 0L;
         xmPlaylistTrack = null;
         stellarTunerTrack = null;
@@ -1287,6 +1294,14 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
      * track.</p>
      */
     private void showBestTrack() {
+        if (liveStreamAudioActive() && embeddedMetadata != null && embeddedMetadata.hasSong()) {
+            // The latest tag of a live stream is current evidence for as long
+            // as the stream keeps it published; it is not a one-shot event
+            // that expires while the same song is still playing. Reobserving
+            // it here keeps the native-tag proof anchored to the current
+            // stream tag whenever the player asks which track should win.
+            externalTiming.observeAudio(embeddedMetadata, System.currentTimeMillis());
+        }
         if (!channelMetadataAllowed()) {
             if (stationMetadataConfig.mode == StationMetadataConfig.Mode.CUSTOM && customTrack != null
                     && android.os.SystemClock.elapsedRealtime() < customTrackExpires
@@ -1300,22 +1315,33 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
             }
             return;
         }
-        if (embeddedMetadata != null && TrackMetadataNormalizer.RULE_NON_MUSIC.equals(embeddedMetadata.getRuleId())) {
+        if (discoverySaysNoCurrentSong) {
+            if (currentMetadata != null) {
+                resetScrobblers();
+                clearTrackMetadata();
+            }
+            return;
+        }
+        boolean authoritativeSourceSelected = metadataDiscovery != null
+                && metadataDiscovery.selectedStationHasAuthoritativeNowPlaying();
+        if (embeddedMetadata != null && !authoritativeSourceSelected
+                && TrackMetadataNormalizer.RULE_NON_MUSIC.equals(embeddedMetadata.getRuleId())) {
             acceptMetadata(embeddedMetadata, embeddedRawMetadata);
             return;
         }
-        if (MetadataProviderChoice.preferEmbedded(embeddedMetadata)) {
+        boolean authoritativeDiscovery = discoveredTrack != null && discoveredTrack.authoritativeNowPlaying
+                && discoveredTrack.mayBeShownAsNowPlaying(System.currentTimeMillis(), discoveredAt);
+        if (MetadataProviderChoice.preferEmbedded(embeddedMetadata) && !authoritativeDiscovery
+                && !authoritativeSourceSelected) {
             if (discoveredTrack != null
                     && discoveredTrack.mayBeShownAsNowPlaying(System.currentTimeMillis(), discoveredAt)) {
                 NormalizedTrackMetadata external = normalizeProviderTrack(discoveredTrack.asProviderTrack());
-                if (audioTimingActive()) {
-                    ExternalTimingVerifier.Proof proof = externalSongProof(external, System.currentTimeMillis(),
-                            discoveredTrack);
-                    if (proof != ExternalTimingVerifier.Proof.NONE) {
-                        lastProof = proof;
-                        acceptMetadata(external.withFreshness(TrackFreshness.VERIFIED), null);
-                        return;
-                    }
+                ExternalTimingVerifier.Proof proof = externalSongProof(external, System.currentTimeMillis(),
+                        discoveredTrack);
+                if (ExternalTimingVerifier.mayUseProof(proof, audioTimingActive(), liveStreamAudioActive())) {
+                    lastProof = proof;
+                    acceptMetadata(external.withFreshness(TrackFreshness.VERIFIED), null);
+                    return;
                 }
             }
             lastProof = ExternalTimingVerifier.Proof.NONE;
@@ -1335,9 +1361,14 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
         }
         if (chosen != null) {
             applyProviderTrack(chosen);
-        } else if (embeddedMetadata != null) {
+        } else if (embeddedMetadata != null && !authoritativeSourceSelected) {
             lastProof = ExternalTimingVerifier.Proof.NONE;
             acceptMetadata(embeddedMetadata, embeddedRawMetadata);
+        } else if (authoritativeSourceSelected) {
+            if (currentMetadata != null) {
+                resetScrobblers();
+                clearTrackMetadata();
+            }
         } else if (currentMetadata != null && currentMetadata.getSource().isExternalService()) {
             currentMetadata = null;
             clearArtwork();
@@ -1365,9 +1396,9 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
     private void applyProviderTrack(@NonNull ProviderTrack track) {
         NormalizedTrackMetadata metadata = normalizeProviderTrack(track);
         lastProof = ExternalTimingVerifier.Proof.NONE;
-        if (track.source == MetadataSource.DISCOVERY && discoveredTrack != null && audioTimingActive()) {
+        if (track.source == MetadataSource.DISCOVERY && discoveredTrack != null) {
             ExternalTimingVerifier.Proof proof = externalSongProof(metadata, System.currentTimeMillis(), discoveredTrack);
-            if (proof != ExternalTimingVerifier.Proof.NONE) {
+            if (ExternalTimingVerifier.mayUseProof(proof, audioTimingActive(), liveStreamAudioActive())) {
                 lastProof = proof;
                 metadata = metadata.withFreshness(TrackFreshness.VERIFIED);
             }
@@ -1422,7 +1453,7 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
                         .channelNumber(track.channelNumber)
                         .eventStamp(track.timestampMillis)
                         .freshness(track.source == MetadataSource.DISCOVERY && discoveredTrack != null
-                                ? discoveredTrack.freshnessAt(System.currentTimeMillis())
+                                ? discoveredTrack.publicationFreshnessAt(System.currentTimeMillis(), discoveredAt)
                                 : freshnessOfTimestamp(track.timestampMillis)));
 
     }
@@ -2337,7 +2368,9 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
                 // A name that was looked up and not heard in the audio is
                 // not shown as the song that plays now, because it may
                 // belong to another channel of the same station.
-                if (metadata != null && !metadata.mayPublishSongTags()) {
+                boolean stationScrobblingAllowed =
+                        StationMetadataConfig.scrobblingAllowed(stationMetadataConfig);
+                if (metadata != null && (!metadata.mayPublishSongTags() || !stationScrobblingAllowed)) {
                     metadata = null;
                 }
                 final String title = metadata != null ? metadata.getDisplayTitle() : "";
@@ -2360,8 +2393,10 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
                     // stays empty when the station does not send one - the
                     // title must not be reported as the artist.
                     MediaMetadata metadataModel = MediaMetadataFactory.buildMediaMetadata(
-                            metadata != null ? metadata : emptyMetadata());
-                    if (metadata != null && currentCover != null && !currentCover.album.isEmpty()) {
+                            metadata != null ? metadata : emptyMetadata(), stationScrobblingAllowed);
+                    if (metadata != null && currentCover != null && !currentCover.album.isEmpty()
+                            && MediaMetadataFactory.shouldUseArtworkAlbum(metadata.getAlbum(),
+                            metadata.getStationName())) {
                         metadataModel = metadataModel.buildUpon().setAlbumTitle(currentCover.album).build();
                     }
                     Bitmap artwork = playbackArtwork();
@@ -2652,6 +2687,16 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
                 audioProgressAt, System.currentTimeMillis());
     }
 
+    /**
+     * Whether live stream audio is the audio the listener hears. Renderer
+     * progress reporting is deliberately not part of this test: several live
+     * streams report position -1 even while their tags and audio are live.
+     */
+    private boolean liveStreamAudioActive() {
+        return radioPlayer != null && radioPlayer.getPlayState() == PlayState.Playing
+                && !radioPlayer.isBehindLive();
+    }
+
     @Override public void onAudioPositionAdvancing(long observedAtMillis) {
         long token = stationGeneration;
         handler.post(() -> {
@@ -2721,10 +2766,12 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
         }
         if (!channelMetadataAllowed()) return;
         NormalizedTrackMetadata metadata = normalizeMetadata(liveInfo, sourceOfStreamInfo(liveInfo));
-        if (audioTimingActive()) {
+        if (liveStreamAudioActive()) {
+            // Native stream tags are evidence by themselves. They must not be
+            // thrown away when ExoPlayer merely stops reporting position
+            // progress for a few seconds; doing that is what makes a proven
+            // station-owned title flip back to the ambiguous stream text.
             externalTiming.observeAudio(metadata, System.currentTimeMillis());
-        } else {
-            externalTiming.reset();
         }
         embeddedMetadata = metadata;
         embeddedRawMetadata = liveInfo.getRawMetadata();

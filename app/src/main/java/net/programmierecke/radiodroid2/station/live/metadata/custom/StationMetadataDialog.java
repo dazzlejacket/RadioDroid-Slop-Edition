@@ -9,6 +9,7 @@ import android.widget.ScrollView;
 import android.widget.Spinner;
 import android.widget.TextView;
 import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.widget.SwitchCompat;
 import androidx.fragment.app.FragmentActivity;
 import net.programmierecke.radiodroid2.R;
 import net.programmierecke.radiodroid2.RadioDroidApp;
@@ -28,6 +29,13 @@ public final class StationMetadataDialog {
         ScrollView scroll = new ScrollView(activity);
         scroll.addView(fields);
         Spinner mode = choice(fields, R.array.station_metadata_modes, saved.mode.ordinal());
+        SwitchCompat scrobble = new SwitchCompat(activity);
+        scrobble.setText(R.string.station_metadata_scrobble);
+        scrobble.setChecked(saved.scrobbleEnabled);
+        fields.addView(scrobble);
+        TextView scrobbleHint = new TextView(activity);
+        scrobbleHint.setText(R.string.station_metadata_scrobble_hint);
+        fields.addView(scrobbleHint);
         Spinner format = choice(fields, R.array.station_metadata_formats, saved.format.ordinal());
         EditText url = field(fields, R.string.station_metadata_url, saved.url);
         url.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
@@ -60,7 +68,7 @@ public final class StationMetadataDialog {
         });
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(view -> {
             StationMetadataConfig config = read(mode, format, url, artist, title, album, artwork,
-                    timestamp, refresh, maxAge);
+                    timestamp, refresh, maxAge, scrobble.isChecked());
             if (config.mode == StationMetadataConfig.Mode.CUSTOM
                     && CustomMetadataClient.url(config.url) == null) {
                 url.setError(activity.getString(R.string.station_metadata_invalid_url));
@@ -72,7 +80,7 @@ public final class StationMetadataDialog {
         dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener(view -> {
             if (preview[0] != null) preview[0].cancel();
             StationMetadataConfig config = read(mode, format, url, artist, title, album, artwork,
-                    timestamp, refresh, maxAge);
+                    timestamp, refresh, maxAge, scrobble.isChecked());
             if (CustomMetadataClient.url(config.url) == null) {
                 url.setError(activity.getString(R.string.station_metadata_invalid_url));
                 return;
@@ -98,7 +106,8 @@ public final class StationMetadataDialog {
     private static StationMetadataConfig read(Spinner mode, Spinner format, EditText url,
                                                EditText artist, EditText title, EditText album,
                                                EditText artwork, EditText timestamp,
-                                               EditText refresh, EditText maxAge) {
+                                               EditText refresh, EditText maxAge,
+                                               boolean scrobbleEnabled) {
         int refreshSeconds = parseInt(refresh.getText().toString(),
                 StationMetadataConfig.DEFAULT_REFRESH_SECONDS);
         int maxAgeSeconds = parseInt(maxAge.getText().toString(),
@@ -107,7 +116,7 @@ public final class StationMetadataDialog {
                 StationMetadataConfig.Format.values()[format.getSelectedItemPosition()],
                 url.getText().toString().trim(), artist.getText().toString(), title.getText().toString().trim(),
                 album.getText().toString().trim(), artwork.getText().toString().trim(),
-                timestamp.getText().toString().trim(), refreshSeconds, maxAgeSeconds);
+                timestamp.getText().toString().trim(), refreshSeconds, maxAgeSeconds, scrobbleEnabled);
     }
 
     private static int parseInt(String text, int fallback) {

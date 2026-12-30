@@ -1029,6 +1029,19 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         menuItemAddAlarm = menu.findItem(R.id.action_add_alarm);
         menuItemMpd = menu.findItem(R.id.action_mpd);
         mSearchView = (SearchView) menuItemSearch.getActionView();
+        menuItemSearch.setOnActionExpandListener(new MenuItem.OnActionExpandListener() {
+            @Override
+            public boolean onMenuItemActionExpand(@NonNull MenuItem item) {
+                setStationSearchVisible(false);
+                return true;
+            }
+
+            @Override
+            public boolean onMenuItemActionCollapse(@NonNull MenuItem item) {
+                setStationSearchVisible(true);
+                return true;
+            }
+        });
         mSearchView.setOnQueryTextListener(this);
         mSearchView.setFocusableInTouchMode(true);
         showSoftKeyboard(mSearchView);
@@ -1077,7 +1090,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
             menuItemSearch.getActionView().setActivated(true);
             menuItemSearch.getActionView().setFocusable(true);
             ((SearchView) menuItemSearch.getActionView()).setIconifiedByDefault(false);
-//                ((SearchView) menuItemSearch.getActionView()).setIconified(false);
+            ((SearchView) menuItemSearch.getActionView()).setQueryHint(getString(R.string.search_hint));
             myToolbar.setTitle(R.string.nav_item_stations);
         } else if (selectedMenuItem == R.id.nav_item_starred) {
             menuItemSleepTimer.setVisible(true);
@@ -1466,6 +1479,16 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
 
         if (mNavigationView.getMenu().findItem(selectedMenuItem) != null)
             mNavigationView.getMenu().findItem(selectedMenuItem).setChecked(true);
+    }
+
+    private void setStationSearchVisible(boolean visible) {
+        if (mFragmentManager.getFragments().isEmpty()) {
+            return;
+        }
+        Fragment currentFragment = mFragmentManager.getFragments().get(mFragmentManager.getFragments().size() - 1);
+        if (currentFragment instanceof FragmentTabs) {
+            ((FragmentTabs) currentFragment).setStationSearchVisible(visible);
+        }
     }
 
     public void Search(StationsFilter.SearchStyle searchStyle, String query) {

@@ -5,7 +5,9 @@ import androidx.annotation.Nullable;
 
 import net.programmierecke.radiodroid2.database.station.StationEntity;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -21,10 +23,13 @@ public final class FolderTilePlanner {
         public final int stationCount;
         @Nullable
         public final String artworkUrl;
+        @NonNull
+        public final List<String> artworkUrls;
 
-        Summary(int stationCount, @Nullable String artworkUrl) {
+        Summary(int stationCount, @NonNull List<String> artworkUrls) {
             this.stationCount = stationCount;
-            this.artworkUrl = artworkUrl;
+            this.artworkUrls = artworkUrls;
+            this.artworkUrl = artworkUrls.isEmpty() ? null : artworkUrls.get(0);
         }
     }
 
@@ -38,8 +43,8 @@ public final class FolderTilePlanner {
                                     @NonNull Map<String, List<StationEntity>> stationsByFolder) {
         Set<String> branch = FolderTreeBuilder.branchIds(folders, folderId);
         Set<String> countedStations = new HashSet<>();
+        Set<String> artworkSet = new LinkedHashSet<>();
         int count = 0;
-        String artwork = null;
         for (FolderTreeBuilder.FolderItem folder : folders) {
             if (!branch.contains(folder.id)) {
                 continue;
@@ -55,10 +60,17 @@ public final class FolderTilePlanner {
                     continue;
                 }
                 count++;
-                if (artwork == null && station.iconUrl != null && !station.iconUrl.isEmpty()) {
-                    artwork = station.iconUrl;
+                if (station.iconUrl != null && !station.iconUrl.isEmpty()) {
+                    artworkSet.add(station.iconUrl);
                 }
             }
+        }
+        List<String> artwork = new ArrayList<>();
+        for (String url : artworkSet) {
+            if (artwork.size() == 4) {
+                break;
+            }
+            artwork.add(url);
         }
         return new Summary(count, artwork);
     }

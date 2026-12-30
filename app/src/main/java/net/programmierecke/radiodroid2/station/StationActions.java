@@ -9,6 +9,8 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.AsyncTask;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.TextUtils;
 import net.programmierecke.radiodroid2.logging.AppLog;
 import android.view.View;
@@ -32,15 +34,25 @@ import net.programmierecke.radiodroid2.RadioBrowserServerManager;
 import net.programmierecke.radiodroid2.RadioDroidApp;
 import net.programmierecke.radiodroid2.Utils;
 import net.programmierecke.radiodroid2.alarm.TimePickerFragment;
+import net.programmierecke.radiodroid2.database.station.FolderManager;
+import net.programmierecke.radiodroid2.database.station.StationFolder;
+import net.programmierecke.radiodroid2.database.station.StationRepository;
 import net.programmierecke.radiodroid2.players.selector.PlayerType;
 import net.programmierecke.radiodroid2.views.ItemListDialog;
 
 import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 import okhttp3.OkHttpClient;
 
 public class StationActions {
     private static final String TAG = "StationActions";
+    private static final ExecutorService BACKGROUND = Executors.newSingleThreadExecutor(
+            runnable -> new Thread(runnable, "RadioDroidStationActions"));
 
     public static void editStreamLink(FragmentActivity activity, DataRadioStation station) {
         android.widget.EditText address = new android.widget.EditText(activity);
@@ -158,6 +170,100 @@ public class StationActions {
         toast.show();
 
         vote(context, station);
+    }
+
+    /**
+     * Lets the user choose the folder of a favourite and moves the station
+     * there. The top level entry takes the station out of its folder again.
+     */
+    public static void moveToFolder(final @NonNull FragmentActivity activity,
+                                    final @NonNull DataRadioStation station) {
+        if (station.StationUuid == null || station.StationUuid.isEmpty()) {
+            return;
+        }
+
+        final Context app = activity.getApplicationContext();
+        final WeakReference<FragmentActivity> activityRef = new WeakReference<>(activity);
+        final Handler mainHandler = new Handler(Looper.getMainLooper());
+        BACKGROUND.execute(() -> {
+            final List<FolderPickerPlan.Entry> entries = new ArrayList<>();
+            try {
+                FolderManager folderManager = new FolderManager(app);
+                List<FolderTreeBuilder.FolderItem> items = new ArrayList<>();
+                for (StationFolder folder : folderManager.getFolders()) {
+                    items.add(new FolderTreeBuilder.FolderItem(folder.id, folder.name,
+                            folder.parentId, folder.sortOrder));
+                }
+                entries.addAll(FolderPickerPlan.entries(FavoriteFolderPlan.favoritesTree(items),
+                        app.getString(R.string.folders_top_level)));
+            } catch (Exception error) {
+                AppLog.e(TAG, "Could not read the folders: " + error);
+            }
+
+            mainHandler.post(() -> {
+                FragmentActivity currentActivity = activityRef.get();
+                if (currentActivity == null || currentActivity.isFinishing() || currentActivity.isDestroyed()) {
+                    return;
+                }
+                if (entries.size() <= 1) {
+                    Toast.makeText(currentActivity, R.string.folders_failed, Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                showMoveToFolderDialog(currentActivity, station, entries);
+            });
+        });
+    }
+
+    private static void showMoveToFolderDialog(final @NonNull FragmentActivity activity,
+                                               final @NonNull DataRadioStation station,
+                                               final @NonNull List<FolderPickerPlan.Entry> entries) {
+        CharSequence[] labels = new CharSequence[entries.size()];
+        for (int i = 0; i < entries.size(); i++) {
+            labels[i] = entries.get(i).label;
+        }
+
+        new AlertDialog.Builder(activity)
+                .setTitle(R.string.folders_move)
+                .setItems(labels, (dialog, which) -> {
+                    FolderPickerPlan.Entry destination = entries.get(which);
+                    moveStationToFolder(activity, station, destination.folderId);
+                })
+                .show();
+    }
+
+    private static void moveStationToFolder(final @NonNull FragmentActivity activity,
+                                            final @NonNull DataRadioStation station,
+                                            final @Nullable String folderId) {
+        final Context app = activity.getApplicationContext();
+        final WeakReference<FragmentActivity> activityRef = new WeakReference<>(activity);
+        final Handler mainHandler = new Handler(Looper.getMainLooper());
+        BACKGROUND.execute(() -> {
+            int moved = 0;
+            try {
+                StationRepository repository = new StationRepository(app);
+                repository.ensureFavoriteRows(Collections.singletonList(station));
+                moved = new FolderManager(app).moveStations(
+                        Collections.singletonList(station.StationUuid), folderId);
+            } catch (Exception error) {
+                AppLog.e(TAG, "Could not move the station to a folder: " + error);
+            }
+
+            final int result = moved;
+            mainHandler.post(() -> {
+                FragmentActivity currentActivity = activityRef.get();
+                if (currentActivity == null || currentActivity.isFinishing() || currentActivity.isDestroyed()) {
+                    return;
+                }
+                if (result > 0) {
+                    Toast.makeText(currentActivity, currentActivity.getResources().getQuantityString(
+                            R.plurals.folders_stations_moved, result, result), Toast.LENGTH_SHORT).show();
+                    RadioDroidApp radioDroidApp = (RadioDroidApp) currentActivity.getApplication();
+                    radioDroidApp.getFavouriteManager().notifyObservers();
+                } else {
+                    Toast.makeText(currentActivity, R.string.folders_moved_none, Toast.LENGTH_SHORT).show();
+                }
+            });
+        });
     }
 
     public static void removeFromFavourites(final @NonNull Context context, final @Nullable View view, final @NonNull DataRadioStation station) {

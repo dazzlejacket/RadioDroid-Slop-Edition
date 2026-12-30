@@ -170,6 +170,15 @@ public class FolderManager {
         return database.stationDao().moveToFolder(stationUuid, folderId, sortOrder) > 0;
     }
 
+    /** Writes the order of the stations inside one folder. */
+    public void reorderStations(@Nullable String folderId, @NonNull List<String> stationUuids) {
+        database.runInTransaction(() -> {
+            for (int i = 0; i < stationUuids.size(); i++) {
+                database.stationDao().setSortOrderInFolder(stationUuids.get(i), folderId, i);
+            }
+        });
+    }
+
     /** Moves a list of stations into a folder. */
     public int moveStations(@NonNull List<String> stationUuids, @Nullable String folderId) {
         int moved = 0;
@@ -200,6 +209,12 @@ public class FolderManager {
             return database.stationDao().getFavouritesWithoutFolder();
         }
         return database.stationDao().getStationsInFolder(folderId);
+    }
+
+    /** The favourites of one folder, without the imported stations of the folder. */
+    @NonNull
+    public List<StationEntity> getFavouriteStations(@Nullable String folderId) {
+        return favouritesInFolder(folderId);
     }
 
     /** Every favourite row of the database, including its folder assignment. */

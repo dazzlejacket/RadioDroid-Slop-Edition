@@ -60,6 +60,105 @@ class InternetArchiveJsonTest {
     }
 
     @Test
+    void aFingerprintIsNeverTheAudioFileOfALiveMusicItem() {
+        String json = "{\"metadata\":{\"identifier\":\"show\",\"title\":\"Show\"},"
+                + "\"files\":[{\"name\":\"show.ffp\",\"format\":\"Flac FingerPrint\"},"
+                + "{\"name\":\"show-t01.flac\",\"format\":\"Flac\",\"length\":\"4:00\"}]}";
+        ArchiveEpisode episode = InternetArchiveJson.parseItem(json, "Internet Archive");
+        assertNotNull(episode);
+        assertEquals("https://archive.org/download/show/show-t01.flac", episode.audioUrl);
+        assertEquals(240L, episode.durationSeconds);
+    }
+
+    @Test
+    void parsesMultiTrackLiveMusicItemInTrackOrderAndDeduplicatesFormats() {
+        String json = "{\"metadata\":{\"identifier\":\"herbie2008\",\"title\":\"Herbie Live\",\"creator\":\"Herbie\"},"
+                + "\"files\":["
+                + "{\"name\":\"herbie-tk10.mp3\",\"format\":\"VBR MP3\",\"title\":\"Happy Hour Hero\",\"track\":\"10\",\"length\":\"320.5\",\"original\":\"herbie-tk10.flac\"},"
+                + "{\"name\":\"herbie-tk10.ogg\",\"format\":\"Ogg Vorbis\",\"original\":\"herbie-tk10.flac\"},"
+                + "{\"name\":\"herbie-tk1.flac\",\"format\":\"Flac\",\"title\":\"High Above\",\"track\":\"1\",\"length\":\"690.0\"},"
+                + "{\"name\":\"herbie-tk1.mp3\",\"format\":\"VBR MP3\",\"original\":\"herbie-tk1.flac\",\"length\":\"690.0\"},"
+                + "{\"name\":\"herbie-tk2.mp3\",\"format\":\"VBR MP3\",\"title\":\"Love &amp; Knife\",\"track\":\"2/10\",\"length\":\"415\"},"
+                + "{\"name\":\"herbie.ffp\",\"format\":\"Flac FingerPrint\"}"
+                + "]}";
+        InternetArchiveJson.ItemWithTracks item =
+                InternetArchiveJson.parseItemWithTracks(json, "Live concerts");
+        assertNotNull(item);
+        assertEquals(3, item.tracks.size());
+        assertEquals("High Above", item.tracks.get(0).title);
+        assertEquals("Herbie", item.tracks.get(0).artist);
+        assertEquals("https://archive.org/download/herbie2008/herbie-tk1.mp3", item.tracks.get(0).audioUrl);
+        assertEquals(690L, item.tracks.get(0).durationSeconds);
+        assertTrue(item.tracks.get(0).isSelectable());
+        assertEquals("Love & Knife", item.tracks.get(1).title);
+        assertEquals("https://archive.org/download/herbie2008/herbie-tk2.mp3", item.tracks.get(1).audioUrl);
+        assertEquals("Happy Hour Hero", item.tracks.get(2).title);
+        assertEquals("https://archive.org/download/herbie2008/herbie-tk10.mp3", item.tracks.get(2).audioUrl);
+        assertEquals(item.tracks.get(0).audioUrl, item.episode.audioUrl);
+    }
+
+    @Test
+    void singleFileItemHasNoTrackList() {
+        String json = "{\"metadata\":{\"identifier\":\"single\",\"title\":\"Single Hour\"},"
+                + "\"files\":[{\"name\":\"hour.mp3\",\"format\":\"VBR MP3\",\"length\":\"3600\"},"
+                + "{\"name\":\"hour.ogg\",\"format\":\"Ogg Vorbis\",\"original\":\"hour.mp3\"}]}";
+        InternetArchiveJson.ItemWithTracks item =
+                InternetArchiveJson.parseItemWithTracks(json, "KALX");
+        assertNotNull(item);
+        assertTrue(item.tracks.isEmpty());
+        assertEquals("https://archive.org/download/single/hour.mp3", item.episode.audioUrl);
+    }
+
+    @Test
+    void theSearchQueryAdmitsAudioAndLiveMusicItems() {
+        assertEquals("(collection:(etree)) AND (mediatype:(audio) OR mediatype:(etree))",
+                InternetArchiveClient.withAudioAndYears("collection:(etree)", null, null));
+        assertEquals("(concert) AND year:[1990 TO 2001] AND (mediatype:(audio) OR mediatype:(etree))",
+                InternetArchiveClient.withAudioAndYears("concert", 1990, 2001));
+    }
+
+    @Test
+    void searchUsesThePublishedDateAndReadsEntitiesAsText() {
+        String json = "{\"response\":{\"numFound\":1,\"docs\":[{\"identifier\":\"headache-interview-berkeley-kalx\","
+                + "\"title\":\"Headache Interview Berkeley KALX\","
+                + "\"date\":\"2026-11-02T00:00:00Z\","
+                + "\"description\":\"KALX Berkeley - Headache (Joe &amp; Francis) Interview\"}]}}";
+        InternetArchiveJson.SearchAnswer answer = InternetArchiveJson.parseSearch(json, "KALX 90.7");
+        assertNotNull(answer);
+        assertEquals(1, answer.episodes.size());
+        ArchiveEpisode episode = answer.episodes.get(0);
+        assertEquals(msUtc(2026, 11, 2, 0), episode.broadcastDateMs);
+        assertEquals("Headache Interview Berkeley KALX", episode.showTitle);
+        assertEquals("KALX Berkeley - Headache (Joe & Francis) Interview", episode.description);
+    }
+
+    @Test
+    void anItemUsesThePublishedDateAndDoesNotInventOneFromAYear() {
+        String json = "{\"metadata\":{\"identifier\":\"headache-interview-berkeley-kalx\","
+                + "\"title\":\"Headache &amp; Francis\","
+                + "\"creator\":\"KALX Berkeley\","
+                + "\"date\":\"2026-11-02\","
+                + "\"description\":\"Joe &amp; Francis\"},"
+                + "\"files\":[{\"name\":\"show.mp3\",\"format\":\"VBR MP3\",\"length\":\"10:00\"}]}";
+        ArchiveEpisode episode = InternetArchiveJson.parseItem(json, "KALX 90.7");
+        assertNotNull(episode);
+        assertEquals("Headache & Francis", episode.showTitle);
+        assertEquals("Joe & Francis", episode.description);
+        assertEquals(msUtc(2026, 11, 2, 0), episode.broadcastDateMs);
+        assertEquals(0L, InternetArchiveJson.archiveDateMs("2026"),
+                "a year alone is not a broadcast date");
+    }
+
+    @Test
+    void theRandomPageStaysInsideTheSearchableWindow() {
+        assertEquals(400L, InternetArchiveClient.randomPage(4_000_000L, 25, 399L));
+        assertEquals(1L, InternetArchiveClient.randomPage(4_000_000L, 25, 400L));
+        assertEquals(2L, InternetArchiveClient.randomPage(50L, 25, 1L));
+        assertEquals(1L, InternetArchiveClient.randomPage(0L, 25, 99L));
+        assertTrue(InternetArchiveClient.randomPage(4_000_000L, 25, -401L) >= 1L);
+    }
+
+    @Test
     void theLengthComesInTwoShapes() {
         assertEquals(3726L, InternetArchiveJson.lengthSeconds("3726.83"));
         assertEquals(3639L, InternetArchiveJson.lengthSeconds("60:39"));

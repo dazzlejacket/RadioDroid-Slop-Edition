@@ -152,4 +152,63 @@ class MetadataDiscoveryTest {
             assertEquals(java.util.Arrays.asList("/status-json.xsl", "/statistics", "/api/nowplaying", "/api/nowplaying"), paths);
         }
     }
+
+    @Test void wfmuMusicIsTheStructuredStationOwnedAnswer() throws Exception {
+        CountDownLatch done = new CountDownLatch(1);
+        String registryJson = "{\"version\":1,\"sources\":[{"
+                + "\"id\":\"wfmu\",\"kind\":\"wfmu\",\"identity\":\"freeform\","
+                + "\"endpoint\":\"https://radio.example.org/wfmu\","
+                + "\"streams\":[\"https://stream0.wfmu.org/freeform-best-available\"],"
+                + "\"documentation\":\"https://radio.example.org/docs\"}]}";
+        DiscoveryRegistry registry = new DiscoveryRegistry(registryJson);
+        OkHttpClient client = new OkHttpClient.Builder().addInterceptor(chain -> response(chain, 200,
+                "application/json", "{\"program\":{\"id\":\"GT\",\"title_html\":\"Garbage Time\"},"
+                        + "\"episode\":{\"live_indicator_flag\":true},"
+                        + "\"segment\":{\"id\":1,\"artist_html\":\"Matt Gold &amp; Dustin Laurenzi\","
+                        + "\"title_html\":\"Arpeggio\",\"album_html\":\"Devotional Fade\"}}")).build();
+        try (MetadataDiscovery discovery = new MetadataDiscovery(client, registry, (token, track, authoritativeEmpty) -> {
+            if (track != null) {
+                assertEquals("Matt Gold & Dustin Laurenzi", track.artist);
+                assertEquals("Arpeggio", track.title);
+                assertEquals("Devotional Fade", track.album);
+                assertEquals(MetadataSourceTier.PLATFORM, track.tier);
+                assertEquals(MetadataIdentityProof.PLATFORM_MOUNT, track.proof);
+                assertTrue(track.authoritativeNowPlaying);
+                assertFalse(authoritativeEmpty);
+                done.countDown();
+            }
+        }, 0)) {
+            discovery.select("https://stream0.wfmu.org/freeform-best-available", "automatic", "", true);
+            assertTrue(discovery.selectedStationHasAuthoritativeNowPlaying());
+            assertTrue(done.await(3, TimeUnit.SECONDS));
+        }
+    }
+
+    @Test void wfmuHostSpeechIsAnAuthoritativeEmptyAnswer() throws Exception {
+        CountDownLatch done = new CountDownLatch(1);
+        String registryJson = "{\"version\":1,\"sources\":[{"
+                + "\"id\":\"wfmu\",\"kind\":\"wfmu\",\"identity\":\"freeform\","
+                + "\"endpoint\":\"https://radio.example.org/wfmu\","
+                + "\"streams\":[\"https://stream0.wfmu.org/freeform-best-available\"],"
+                + "\"documentation\":\"https://radio.example.org/docs\"}]}";
+        DiscoveryRegistry registry = new DiscoveryRegistry(registryJson);
+        OkHttpClient client = new OkHttpClient.Builder().addInterceptor(chain -> response(chain, 200,
+                "application/json", "{\"program\":{\"id\":\"GT\",\"title_html\":\"Garbage Time\"},"
+                        + "\"episode\":{\"live_indicator_flag\":true},"
+                        + "\"segment\":{\"id\":2,\"set_break_flag\":true,"
+                        + "\"set_break_text\":\"Your host speaks\"}}")).build();
+        try (MetadataDiscovery discovery = new MetadataDiscovery(client, registry, (token, track, authoritativeEmpty) -> {
+            assertNull(track);
+            assertTrue(authoritativeEmpty);
+            done.countDown();
+        }, 0)) {
+            discovery.select("https://stream0.wfmu.org/freeform-best-available", "automatic", "", true);
+            assertTrue(discovery.selectedStationHasAuthoritativeNowPlaying());
+            assertTrue(done.await(3, TimeUnit.SECONDS));
+            discovery.select("https://stream0.wfmu.org/freeform-best-available", "manual", "", true);
+            assertFalse(discovery.selectedStationHasAuthoritativeNowPlaying(),
+                    "a manual source choice is not overridden by the automatic WFMU source");
+        }
+    }
+
 }

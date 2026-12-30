@@ -17,7 +17,7 @@
     },
     {
       "name": "Radio Paradise - Main Mix (FLAC)",
-      "streamUrl": "https://stream.radioparadise.com/flac",
+      "streamUrl": "https://stream.radioparadise.com/flacm",
       "homePageUrl": "https://radioparadise.com/",
       "iconUrl": "https://img.radioparadise.com/channels/0/0/cover_512x512/0.jpg",
       "country": "United States",
@@ -45,7 +45,7 @@
     },
     {
       "name": "Radio Paradise - Mellow Mix (FLAC)",
-      "streamUrl": "https://stream.radioparadise.com/mellow-flac",
+      "streamUrl": "https://stream.radioparadise.com/mellow-flacm",
       "homePageUrl": "https://radioparadise.com/",
       "iconUrl": "https://img.radioparadise.com/channels/0/1/cover_512x512/0.jpg",
       "country": "United States",
@@ -73,7 +73,7 @@
     },
     {
       "name": "Radio Paradise - Rock Mix (RockIt!) (FLAC)",
-      "streamUrl": "https://stream.radioparadise.com/rock-flac",
+      "streamUrl": "https://stream.radioparadise.com/rock-flacm",
       "homePageUrl": "https://radioparadise.com/",
       "iconUrl": "https://img.radioparadise.com/channels/0/2/cover_512x512/0.jpg",
       "country": "United States",
@@ -101,7 +101,7 @@
     },
     {
       "name": "Radio Paradise - Global Mix (The Globe) (FLAC)",
-      "streamUrl": "https://stream.radioparadise.com/global-flac",
+      "streamUrl": "https://stream.radioparadise.com/global-flacm",
       "homePageUrl": "https://radioparadise.com/",
       "iconUrl": "https://img.radioparadise.com/channels/0/3/cover_512x512/0.jpg",
       "country": "United States",
@@ -129,7 +129,7 @@
     },
     {
       "name": "Radio Paradise - Beyond Mix (FLAC)",
-      "streamUrl": "https://stream.radioparadise.com/beyond-flac",
+      "streamUrl": "https://stream.radioparadise.com/beyond-flacm",
       "homePageUrl": "https://radioparadise.com/",
       "iconUrl": "https://img.radioparadise.com/channels/0/5/cover_512x512/0.jpg",
       "country": "United States",
@@ -157,7 +157,7 @@
     },
     {
       "name": "Radio Paradise - Velvet Mix (FLAC)",
-      "streamUrl": "https://stream.radioparadise.com/velvet-flac",
+      "streamUrl": "https://stream.radioparadise.com/velvet-flacm",
       "homePageUrl": "https://radioparadise.com/",
       "iconUrl": "https://img.radioparadise.com/channels/0/9/cover_512x512/0.jpg",
       "country": "United States",
@@ -185,7 +185,7 @@
     },
     {
       "name": "Radio Paradise - ParaSoul Mix (FLAC)",
-      "streamUrl": "https://stream.radioparadise.com/parasoul-flac",
+      "streamUrl": "https://stream.radioparadise.com/parasoul-flacm",
       "homePageUrl": "https://radioparadise.com/",
       "iconUrl": "https://img.radioparadise.com/channels/0/13/cover_512x512/0.jpg",
       "country": "United States",
@@ -227,7 +227,7 @@
     },
     {
       "name": "Radio Paradise - KFAT (FLAC)",
-      "streamUrl": "https://stream.radioparadise.com/kfat-flac",
+      "streamUrl": "https://stream.radioparadise.com/kfat-flacm",
       "homePageUrl": "https://radioparadise.com/",
       "iconUrl": "https://img.radioparadise.com/channels/0/945/cover_512x512/0.jpg",
       "country": "United States",

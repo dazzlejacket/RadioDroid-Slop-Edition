@@ -58,6 +58,16 @@
             app:tint="?attr/colorOnSurfaceVariant" />
 
         <ImageButton
+            android:id="@+id/buttonMoveToFolder"
+            style="@style/IconButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/folders_move"
+            app:srcCompat="@drawable/ic_folder_black_24dp"
+            app:tint="?attr/colorOnSurfaceVariant" />
+
+        <ImageButton
             android:id="@+id/buttonAddAlarm"
             style="@style/IconButton"
             android:layout_width="48dp"

@@ -1,0 +1,163 @@
+/*
+ * Ported from radiodroid-desktop commit 94c7edc (GPL-3.0): WFMU live
+ * now-playing parser that keeps song, programme and host-talk fields apart.
+ */
+package net.programmierecke.radiodroid2.station.live.metadata.discovery;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+import net.programmierecke.radiodroid2.utils.HtmlText;
+
+import org.json.JSONObject;
+
+/**
+ * Reads WFMU's structured live playlist answer. The station's Icecast title
+ * is a display sentence ("song" by artist on show on WFMU), while this
+ * endpoint carries the song, the programme and a host-talk segment in
+ * separate fields. The parser keeps those fields separate and never guesses
+ * at the boundary of an artist name.
+ */
+public final class WfmuNowPlaying {
+    public enum Kind {
+        MUSIC,
+        SPEECH_OR_MISSING
+    }
+
+    @NonNull
+    public final Kind kind;
+    @NonNull
+    public final String artist;
+    @NonNull
+    public final String title;
+    @NonNull
+    public final String album;
+    @NonNull
+    public final String artworkUrl;
+    @NonNull
+    public final String programId;
+    @NonNull
+    public final String programTitle;
+    @NonNull
+    public final String programDescription;
+    @NonNull
+    public final String spokenText;
+    public final long segmentId;
+    public final boolean setBreak;
+    public final boolean live;
+
+    private WfmuNowPlaying(@NonNull Kind kind, @NonNull String artist, @NonNull String title,
+                           @NonNull String album, @NonNull String artworkUrl,
+                           @NonNull String programId, @NonNull String programTitle,
+                           @NonNull String programDescription, @NonNull String spokenText,
+                           long segmentId, boolean setBreak, boolean live) {
+        this.kind = kind;
+        this.artist = artist;
+        this.title = title;
+        this.album = album;
+        this.artworkUrl = artworkUrl;
+        this.programId = programId;
+        this.programTitle = programTitle;
+        this.programDescription = programDescription;
+        this.spokenText = spokenText;
+        this.segmentId = segmentId;
+        this.setBreak = setBreak;
+        this.live = live;
+    }
+
+    /** Parses the body of {@code currentliveshows.php?c=1&json=1}. */
+    @Nullable
+    public static WfmuNowPlaying parse(@Nullable String body) {
+        if (body == null || body.length() > 262144) {
+            return null;
+        }
+        try {
+            JSONObject root = new JSONObject(body);
+            JSONObject program = root.optJSONObject("program");
+            JSONObject episode = root.optJSONObject("episode");
+            JSONObject segment = root.optJSONObject("segment");
+
+            String programId = program != null ? HtmlText.text(program.optString("id", "")) : "";
+            String programTitle = program != null ? HtmlText.text(program.optString("title_html", "")) : "";
+            String programDescription = program != null
+                    ? HtmlText.text(program.optString("description_html", "")) : "";
+            boolean live = episode == null || episode.optBoolean("live_indicator_flag", true);
+
+            String artist = "";
+            String title = "";
+            String album = "";
+            String artworkUrl = "";
+            String spokenText = "No song information is available.";
+            long segmentId = 0L;
+            boolean setBreak = false;
+            if (segment != null) {
+                artist = HtmlText.text(segment.optString("artist_html", ""));
+                title = HtmlText.text(segment.optString("title_html", ""));
+                album = HtmlText.text(segment.optString("album_html", ""));
+                artworkUrl = imageUrl(segment.opt("image"));
+                segmentId = segment.optLong("id", 0L);
+                setBreak = segment.optBoolean("set_break_flag", false);
+                spokenText = firstText(segment.optString("set_break_text", ""),
+                        segment.optString("song_text_formatted_plaintext", ""),
+                        segment.optString("song_text_formatted_html", ""),
+                        spokenText);
+            }
+
+            boolean music = !setBreak && !title.isEmpty();
+            return new WfmuNowPlaying(music ? Kind.MUSIC : Kind.SPEECH_OR_MISSING,
+                    artist, title, album, artworkUrl, programId, programTitle,
+                    programDescription, spokenText, segmentId, setBreak, live);
+        } catch (Exception invalidPayload) {
+            return null;
+        }
+    }
+
+    /** The track-shaped part of a music segment; {@code null} while the host speaks. */
+    @Nullable
+    public DiscoveryTrack track() {
+        if (kind != Kind.MUSIC) {
+            return null;
+        }
+        return new DiscoveryTrack(artist, title, 0L, false).withAlbum(album, artworkUrl);
+    }
+
+    @NonNull
+    private static String firstText(@NonNull String... values) {
+        for (String value : values) {
+            String text = HtmlText.text(value);
+            if (!text.isEmpty()) {
+                return text;
+            }
+        }
+        return "";
+    }
+
+    @NonNull
+    private static String imageUrl(@Nullable Object image) {
+        if (image instanceof String) {
+            return absoluteImage((String) image);
+        }
+        if (image instanceof JSONObject) {
+            JSONObject object = (JSONObject) image;
+            for (String key : new String[] {"url", "src", "image", "href"}) {
+                String value = absoluteImage(object.optString(key, ""));
+                if (!value.isEmpty()) {
+                    return value;
+                }
+            }
+        }
+        return "";
+    }
+
+    @NonNull
+    private static String absoluteImage(@NonNull String value) {
+        String text = value.trim();
+        if (text.startsWith("https://") || text.startsWith("http://")) {
+            return text;
+        }
+        if (text.startsWith("/")) {
+            return "https://www.wfmu.org" + text;
+        }
+        return "";
+    }
+}

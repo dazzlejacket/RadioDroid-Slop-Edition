@@ -11,13 +11,16 @@ import android.util.DisplayMetrics;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageButton;
+import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
+import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import androidx.recyclerview.widget.ConcatAdapter;
 import androidx.recyclerview.widget.GridLayoutManager;
-import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
@@ -28,8 +31,10 @@ import net.programmierecke.radiodroid2.database.station.StationRepository;
 import net.programmierecke.radiodroid2.interfaces.IAdapterRefreshable;
 import net.programmierecke.radiodroid2.logging.AppLog;
 import net.programmierecke.radiodroid2.station.DataRadioStation;
+import net.programmierecke.radiodroid2.station.FavoriteFolderPlan;
+import net.programmierecke.radiodroid2.station.FavoriteFolderTileAdapter;
+import net.programmierecke.radiodroid2.station.FavoriteGridPlan;
 import net.programmierecke.radiodroid2.station.FavoriteRootPlan;
-import net.programmierecke.radiodroid2.station.FolderAdapter;
 import net.programmierecke.radiodroid2.station.FolderNameDialog;
 import net.programmierecke.radiodroid2.station.FolderTilePlanner;
 import net.programmierecke.radiodroid2.station.FolderTreeBuilder;
@@ -65,12 +70,23 @@ public class FragmentStarred extends Fragment implements IAdapterRefreshable, Ob
     private FavouriteManager favouriteManager;
     private FolderManager folderManager;
     private StationRepository stationRepository;
-    private FolderAdapter folderAdapter;
+    private FavoriteFolderTileAdapter folderAdapter;
     private ItemAdapterStation stationAdapter;
-    private final FolderTreeBuilder folderTreeBuilder = new FolderTreeBuilder();
-    private final List<String> rootStationIds = new ArrayList<>();
+    private TextView textViewFolderPath;
+    private ImageButton buttonFolderBack;
+    private OnBackPressedCallback folderBackCallback;
+
+    private final List<String> visibleStationIds = new ArrayList<>();
     private final ExecutorService folderWorker = Executors.newSingleThreadExecutor();
     private int rootLoadGeneration;
+
+    /** The folder that is open inside this screen, or null for the top level. */
+    @Nullable
+    private String openFolderId;
+
+    /** The parent of the folder that is open, used by the back button. */
+    @Nullable
+    private String parentFolderId;
 
     @Override
     public void onDestroy() {
@@ -80,10 +96,11 @@ public class FragmentStarred extends Fragment implements IAdapterRefreshable, Ob
 
     private void createFolder(String name) {
         Context app = requireContext().getApplicationContext();
+        final String parentId = openFolderId;
         folderWorker.execute(() -> {
             boolean created;
             try {
-                new FolderManager(app).createFolder(name, null);
+                new FolderManager(app).createFolder(name, parentId);
                 created = true;
             } catch (RuntimeException error) {
                 AppLog.e(TAG, "Could not create favorite folder: " + error);
@@ -108,62 +125,106 @@ public class FragmentStarred extends Fragment implements IAdapterRefreshable, Ob
         Utils.showPlaySelection(radioDroidApp, theStation, getActivity().getSupportFragmentManager());
     }
 
-    private static final class RootData {
-        final List<FolderTreeBuilder.FolderItem> folderItems = new ArrayList<>();
-        final Map<String, FolderAdapter.Tile> tiles = new HashMap<>();
+    private static final class BrowserData {
+        final List<FolderTreeBuilder.Node> visibleFolders = new ArrayList<>();
+        final Map<String, FolderTilePlanner.Summary> tiles = new HashMap<>();
         final List<DataRadioStation> stations = new ArrayList<>();
         final List<String> stationIds = new ArrayList<>();
-    }
-
-    private FolderAdapter.Tile readTile(String folderId, List<FolderTreeBuilder.FolderItem> items,
-                                        Map<String, List<StationEntity>> stationsByFolder) {
-        FolderTilePlanner.Summary summary = FolderTilePlanner.summarize(folderId, items, stationsByFolder);
-        return new FolderAdapter.Tile(summary.stationCount, summary.artworkUrl);
+        @Nullable
+        String folderId;
+        @Nullable
+        String parentFolderId;
+        @Nullable
+        String folderName;
     }
 
     /**
-     * Reads the folder tree and the unfiled favourites of the root in one
-     * background pass. The database is the owner of the folder assignment;
+     * Reads the folder tree and the stations of the level that is shown in
+     * one background pass. The database is the owner of the folder assignment;
      * the preference list is the owner of the favourite order and of the
      * richer station data.
      */
-    private RootData readRootData(List<DataRadioStation> favourites) {
-        RootData data = new RootData();
+    private BrowserData readBrowserData(List<DataRadioStation> favourites,
+                                        @Nullable String requestedFolderId) {
+        BrowserData data = new BrowserData();
         try {
             stationRepository.ensureFavoriteRows(favourites);
             List<StationFolder> folders = folderManager.getFolders();
-            Set<String> existingFolderIds = new HashSet<>();
+            List<FolderTreeBuilder.FolderItem> allFolderItems = new ArrayList<>();
             Map<String, List<StationEntity>> stationsByFolder = new HashMap<>();
             for (StationFolder folder : folders) {
-                existingFolderIds.add(folder.id);
-                data.folderItems.add(new FolderTreeBuilder.FolderItem(folder.id, folder.name,
+                allFolderItems.add(new FolderTreeBuilder.FolderItem(folder.id, folder.name,
                         folder.parentId, folder.sortOrder));
-                stationsByFolder.put(folder.id, folderManager.getStations(folder.id));
+                stationsByFolder.put(folder.id, folderManager.getFavouriteStations(folder.id));
+            }
+            List<FolderTreeBuilder.FolderItem> folderItems = FavoriteFolderPlan.favoritesTree(allFolderItems);
+            Set<String> existingFolderIds = new HashSet<>();
+            for (FolderTreeBuilder.FolderItem folder : folderItems) {
+                existingFolderIds.add(folder.id);
             }
             for (StationFolder folder : folders) {
-                data.tiles.put(folder.id, readTile(folder.id, data.folderItems, stationsByFolder));
+                data.tiles.put(folder.id,
+                        FolderTilePlanner.summarize(folder.id, folderItems, stationsByFolder));
             }
 
-            Map<String, String> folderAssignments = new HashMap<>();
-            for (StationEntity entity : folderManager.getFavouriteEntities()) {
-                if (entity.stationUuid != null) {
-                    folderAssignments.put(entity.stationUuid, entity.folderId);
+            FolderTreeBuilder tree = new FolderTreeBuilder();
+            tree.build(folderItems);
+            FolderTreeBuilder.Node current = requestedFolderId == null
+                    ? null : tree.getNode(requestedFolderId);
+            if (requestedFolderId != null && current == null) {
+                // A folder that was deleted on another screen must not leave
+                // the user on a blank level.
+                requestedFolderId = null;
+            }
+
+            data.folderId = requestedFolderId;
+            if (current == null) {
+                data.visibleFolders.addAll(tree.getRoots());
+            } else {
+                data.visibleFolders.addAll(current.getChildren());
+                data.folderName = current.getName();
+                data.parentFolderId = current.getParentId();
+            }
+
+            Map<String, DataRadioStation> favouritesById = new HashMap<>();
+            for (DataRadioStation station : favourites) {
+                if (station.StationUuid != null) {
+                    favouritesById.put(station.StationUuid, station);
                 }
             }
 
-            for (DataRadioStation station : favourites) {
-                String folderId = station.StationUuid == null ? null : folderAssignments.get(station.StationUuid);
-                if (FavoriteRootPlan.showsAtRoot(folderId, existingFolderIds)) {
-                    data.stations.add(station);
-                    data.stationIds.add(station.StationUuid == null ? "" : station.StationUuid);
+            if (requestedFolderId == null) {
+                Map<String, String> folderAssignments = new HashMap<>();
+                for (StationEntity entity : folderManager.getFavouriteEntities()) {
+                    if (entity.stationUuid != null) {
+                        folderAssignments.put(entity.stationUuid, entity.folderId);
+                    }
+                }
+
+                for (DataRadioStation station : favourites) {
+                    String folderId = station.StationUuid == null ? null : folderAssignments.get(station.StationUuid);
+                    if (FavoriteRootPlan.showsAtRoot(folderId, existingFolderIds)) {
+                        data.stations.add(station);
+                        data.stationIds.add(station.StationUuid == null ? "" : station.StationUuid);
+                    }
+                }
+            } else {
+                for (StationEntity entity : folderManager.getFavouriteStations(requestedFolderId)) {
+                    DataRadioStation favourite = entity.stationUuid == null
+                            ? null : favouritesById.get(entity.stationUuid);
+                    data.stations.add(favourite != null ? favourite : entity.toStation());
+                    data.stationIds.add(entity.stationUuid == null ? "" : entity.stationUuid);
                 }
             }
         } catch (Exception error) {
             AppLog.e(TAG, "Could not read the favorite folders: " + error);
-            data.folderItems.clear();
+            data.visibleFolders.clear();
             data.tiles.clear();
             data.stations.clear();
             data.stationIds.clear();
+            data.folderId = null;
+            data.parentFolderId = null;
+            data.folderName = null;
             for (DataRadioStation station : favourites) {
                 data.stations.add(station);
                 data.stationIds.add(station.StationUuid == null ? "" : station.StationUuid);
@@ -172,15 +233,26 @@ public class FragmentStarred extends Fragment implements IAdapterRefreshable, Ob
         return data;
     }
 
-    private void applyRootData(RootData data) {
-        folderAdapter.setTiles(data.tiles);
-        folderTreeBuilder.build(data.folderItems);
-        folderAdapter.updateList(folderTreeBuilder.getVisibleRows());
+    private void applyBrowserData(BrowserData data) {
+        openFolderId = data.folderId;
+        parentFolderId = data.parentFolderId;
 
-        rootStationIds.clear();
-        rootStationIds.addAll(data.stationIds);
+        folderAdapter.setShowCreateTile(openFolderId == null);
+        folderAdapter.updateList(data.visibleFolders, data.tiles);
+
+        visibleStationIds.clear();
+        visibleStationIds.addAll(data.stationIds);
         stationAdapter.updateList(this, data.stations);
-        updateListState(data.stations.isEmpty() && data.folderItems.isEmpty());
+
+        boolean folderOpen = openFolderId != null;
+        buttonFolderBack.setVisibility(folderOpen ? View.VISIBLE : View.GONE);
+        textViewFolderPath.setText(folderOpen && data.folderName != null
+                ? data.folderName : getString(R.string.folders_title));
+        if (folderBackCallback != null) {
+            folderBackCallback.setEnabled(folderOpen);
+        }
+
+        updateListState(data.stations.isEmpty() && data.visibleFolders.isEmpty(), folderOpen);
     }
 
     public void RefreshListGui() {
@@ -194,17 +266,18 @@ public class FragmentStarred extends Fragment implements IAdapterRefreshable, Ob
         }
 
         final List<DataRadioStation> favourites = favouriteManager.snapshot();
+        final String requestedFolderId = openFolderId;
         final int generation = ++rootLoadGeneration;
         if (BuildConfig.DEBUG) AppLog.d(TAG, "stations count:" + favourites.size());
 
         try {
             folderWorker.execute(() -> {
-                final RootData data = readRootData(favourites);
+                final BrowserData data = readBrowserData(favourites, requestedFolderId);
                 new Handler(Looper.getMainLooper()).post(() -> {
                     if (generation != rootLoadGeneration || getView() == null) {
                         return;
                     }
-                    applyRootData(data);
+                    applyBrowserData(data);
                 });
             });
         } catch (RuntimeException rejected) {
@@ -218,20 +291,38 @@ public class FragmentStarred extends Fragment implements IAdapterRefreshable, Ob
      * <p>An empty list without a word looks like a broken screen, so the user
      * is told what to do to get a station into the list.</p>
      */
-    private void updateListState(boolean empty) {
+    private void updateListState(boolean empty, boolean folderOpen) {
         if (listState == null) {
             return;
         }
         if (empty) {
-            listState.showEmpty(getString(R.string.favorites_empty));
+            listState.showEmpty(getString(folderOpen ? R.string.folders_empty : R.string.favorites_empty));
         } else {
             listState.showList();
         }
     }
 
-    private void openFolder(String folderId) {
+    private void openFolder(FolderTreeBuilder.Node node) {
+        openFolderId = node.getId();
+        parentFolderId = node.getParentId();
+        RefreshListGui();
+    }
+
+    private void closeFolder() {
+        if (openFolderId == null) {
+            return;
+        }
+        openFolderId = parentFolderId;
+        RefreshListGui();
+    }
+
+    private void openFolderInManager(@Nullable String folderId) {
         if (getActivity() instanceof ActivityMain) {
-            ((ActivityMain) requireActivity()).openFavoriteFolders(folderId);
+            if (folderId == null) {
+                ((ActivityMain) requireActivity()).openFavoriteFolders();
+            } else {
+                ((ActivityMain) requireActivity()).openFavoriteFolders(folderId);
+            }
         }
     }
 
@@ -246,39 +337,42 @@ public class FragmentStarred extends Fragment implements IAdapterRefreshable, Ob
 
         // Inflate the layout for this fragment
         View view = inflater.inflate(R.layout.fragment_favorites, container, false);
-        view.findViewById(R.id.createFavoriteFolder).setOnClickListener(
-                v -> FolderNameDialog.show(requireContext(), null, this::createFolder));
-        view.findViewById(R.id.browseFavoriteFolders).setOnClickListener(
-                v -> ((ActivityMain) requireActivity()).openFavoriteFolders());
         rvStations = view.findViewById(R.id.recyclerViewStations);
         listState = new ListStateHelper(view);
+        textViewFolderPath = view.findViewById(R.id.textViewFavoriteFolderPath);
+        buttonFolderBack = view.findViewById(R.id.buttonFavoriteFolderBack);
+        buttonFolderBack.setOnClickListener(v -> closeFolder());
+        view.findViewById(R.id.buttonOrganizeFavoriteFolders).setOnClickListener(
+                v -> openFolderInManager(openFolderId));
 
-        folderAdapter = new FolderAdapter(requireContext());
-        folderAdapter.setFolderActionsListener(new FolderAdapter.FolderActionsListener() {
+        folderBackCallback = new OnBackPressedCallback(false) {
             @Override
-            public void onFolderClick(FolderTreeBuilder.Node node, int position) {
-                openFolder(node.getId());
+            public void handleOnBackPressed() {
+                closeFolder();
+            }
+        };
+        folderAdapter = new FavoriteFolderTileAdapter(requireContext());
+        folderAdapter.setFolderTileListener(new FavoriteFolderTileAdapter.FolderTileListener() {
+            @Override
+            public void onCreateFolder() {
+                FolderNameDialog.show(requireContext(), null, FragmentStarred.this::createFolder);
             }
 
             @Override
-            public void onFolderToggle(FolderTreeBuilder.Node node, int position) {
-                folderTreeBuilder.toggleExpanded(node.getId());
-                folderAdapter.updateList(folderTreeBuilder.getVisibleRows());
+            public void onFolderClick(FolderTreeBuilder.Node node) {
+                openFolder(node);
             }
 
             @Override
-            public void onFolderMore(FolderTreeBuilder.Node node, int position, View anchor) {
-                openFolder(node.getId());
-            }
-
-            @Override
-            public void onFolderLongClick(FolderTreeBuilder.Node node, int position, View anchor) {
-                openFolder(node.getId());
+            public void onFolderLongClick(FolderTreeBuilder.Node node, View anchor) {
+                openFolderInManager(node.getId());
             }
         });
 
         SharedPreferences sharedPref = AppPreferences.of(getContext());
-        if (sharedPref.getBoolean("load_icons", false) && sharedPref.getBoolean("icons_only_favorites_style", true)) {
+        final boolean iconStyle = sharedPref.getBoolean("load_icons", false)
+                && sharedPref.getBoolean("icons_only_favorites_style", true);
+        if (iconStyle) {
             stationAdapter = new ItemAdapterIconOnlyStation(getActivity(), R.layout.list_item_icon_only_station, StationsFilter.FilterType.LOCAL);
         } else {
             stationAdapter = new ItemAdapterStation(getActivity(), R.layout.list_item_station, StationsFilter.FilterType.LOCAL);
@@ -289,25 +383,29 @@ public class FragmentStarred extends Fragment implements IAdapterRefreshable, Ob
                 .build();
         final ConcatAdapter rootAdapter = new ConcatAdapter(concatConfig, folderAdapter, stationAdapter);
 
-        if (stationAdapter instanceof ItemAdapterIconOnlyStation) {
-            Context ctx = getContext();
-            DisplayMetrics displayMetrics = ctx.getResources().getDisplayMetrics();
-            int itemWidth = (int) ctx.getResources().getDimension(R.dimen.regular_style_icon_container_width);
-            int noOfColumns = Math.max(1, displayMetrics.widthPixels / itemWidth);
-            GridLayoutManager glm = new GridLayoutManager(ctx, noOfColumns);
-            final int columns = noOfColumns;
-            glm.setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup() {
-                @Override
-                public int getSpanSize(int position) {
-                    return position < folderAdapter.getItemCount() ? columns : 1;
-                }
-            });
-            rvStations.setLayoutManager(glm);
+        Context ctx = requireContext();
+        DisplayMetrics displayMetrics = ctx.getResources().getDisplayMetrics();
+        float widthDp = displayMetrics.widthPixels / displayMetrics.density;
+        int stationColumns = 1;
+        if (iconStyle) {
+            float itemWidthDp = ctx.getResources().getDimension(R.dimen.regular_style_icon_container_width)
+                    / displayMetrics.density;
+            stationColumns = Math.max(1, (int) (widthDp / Math.max(1f, itemWidthDp)));
+        }
+        final FavoriteGridPlan gridPlan = FavoriteGridPlan.create((int) widthDp, stationColumns, iconStyle);
+        folderAdapter.setFolderColumns(gridPlan.folderColumns);
+        GridLayoutManager glm = new GridLayoutManager(ctx, gridPlan.spanCount);
+        glm.setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup() {
+            @Override
+            public int getSpanSize(int position) {
+                return position < folderAdapter.getItemCount()
+                        ? gridPlan.folderSpan : gridPlan.stationSpan;
+            }
+        });
+        rvStations.setLayoutManager(glm);
+        if (iconStyle) {
             ((ItemAdapterIconOnlyStation) stationAdapter).enableItemMove(rvStations);
         } else {
-            LinearLayoutManager llm = new LinearLayoutManager(getContext());
-            llm.setOrientation(RecyclerView.VERTICAL);
-            rvStations.setLayoutManager(llm);
             stationAdapter.enableItemMoveAndRemoval(rvStations);
         }
         rvStations.setAdapter(rootAdapter);
@@ -325,16 +423,26 @@ public class FragmentStarred extends Fragment implements IAdapterRefreshable, Ob
 
             @Override
             public void onStationSwiped(final DataRadioStation station) {
-                StationActions.removeFromFavourites(requireContext(), getView(), station);
+                if (station.StationUuid != null && favouriteManager.has(station.StationUuid)) {
+                    StationActions.removeFromFavourites(requireContext(), getView(), station);
+                }
             }
 
             @Override
             public void onStationMoved(int from, int to) {
-                moveRootStation(from, to);
+                if (openFolderId == null) {
+                    moveRootStation(from, to);
+                } else {
+                    moveVisibleStationId(from, to);
+                }
             }
 
             @Override
             public void onStationMoveFinished() {
+                if (openFolderId != null) {
+                    saveFolderOrder();
+                    return;
+                }
                 // We don't want to update RecyclerView during its layout process
                 requireView().post(() -> {
                     favouriteManager.Save();
@@ -369,6 +477,32 @@ public class FragmentStarred extends Fragment implements IAdapterRefreshable, Ob
         return view;
     }
 
+    @Override
+    public void onViewCreated(View view, Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        requireActivity().getOnBackPressedDispatcher().addCallback(
+                getViewLifecycleOwner(), folderBackCallback);
+    }
+
+    /** Moves one visible station identifier while its row is dragged. */
+    private void moveVisibleStationId(int from, int to) {
+        if (from < 0 || from >= visibleStationIds.size() || to < 0 || to >= visibleStationIds.size()) {
+            return;
+        }
+        String moved = visibleStationIds.remove(from);
+        visibleStationIds.add(to, moved);
+    }
+
+    /** Writes the dragged order of the folder that is open into the database. */
+    private void saveFolderOrder() {
+        final String folderId = openFolderId;
+        if (folderId == null) {
+            return;
+        }
+        final List<String> orderedIds = new ArrayList<>(visibleStationIds);
+        folderWorker.execute(() -> folderManager.reorderStations(folderId, orderedIds));
+    }
+
     /**
      * Moves a station of the visible root list. Stations inside folders are
      * not part of that list, so the index of the row is not the index of the
@@ -376,11 +510,11 @@ public class FragmentStarred extends Fragment implements IAdapterRefreshable, Ob
      * the visible stations change places among themselves.
      */
     private void moveRootStation(int from, int to) {
-        if (from < 0 || from >= rootStationIds.size() || to < 0 || to >= rootStationIds.size()) {
+        if (from < 0 || from >= visibleStationIds.size() || to < 0 || to >= visibleStationIds.size()) {
             return;
         }
-        List<String> visibleBefore = new ArrayList<>(rootStationIds);
-        List<String> visibleAfter = new ArrayList<>(rootStationIds);
+        List<String> visibleBefore = new ArrayList<>(visibleStationIds);
+        List<String> visibleAfter = new ArrayList<>(visibleStationIds);
         String moved = visibleAfter.remove(from);
         visibleAfter.add(to, moved);
 
@@ -402,8 +536,8 @@ public class FragmentStarred extends Fragment implements IAdapterRefreshable, Ob
             reordered.add(station);
         }
         favouriteManager.replaceOrderWithoutNotify(reordered);
-        rootStationIds.clear();
-        rootStationIds.addAll(visibleAfter);
+        visibleStationIds.clear();
+        visibleStationIds.addAll(visibleAfter);
     }
 
     void RefreshDownloadList(){
@@ -472,6 +606,9 @@ public class FragmentStarred extends Fragment implements IAdapterRefreshable, Ob
         folderAdapter = null;
         stationAdapter = null;
         listState = null;
+        textViewFolderPath = null;
+        buttonFolderBack = null;
+        folderBackCallback = null;
         super.onDestroyView();
     }
 

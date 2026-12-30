@@ -35,6 +35,8 @@ import net.programmierecke.radiodroid2.archives.ArchiveTrack;
 import net.programmierecke.radiodroid2.archives.ArchiveTrackAdapter;
 import net.programmierecke.radiodroid2.archives.ArchiveTracklist;
 import net.programmierecke.radiodroid2.archives.ArchiveHttp;
+import net.programmierecke.radiodroid2.archives.ia.InternetArchiveClient;
+import net.programmierecke.radiodroid2.archives.ia.InternetArchiveJson;
 import net.programmierecke.radiodroid2.archives.kexp.KexpArchiveClient;
 import net.programmierecke.radiodroid2.archives.koop.KoopArchiveClient;
 import net.programmierecke.radiodroid2.archives.wfmu.WfmuClient;
@@ -43,6 +45,7 @@ import net.programmierecke.radiodroid2.http.MetadataHttpClient;
 import net.programmierecke.radiodroid2.logging.AppLog;
 import net.programmierecke.radiodroid2.players.exoplayer.SrmRenderersFactory;
 import net.programmierecke.radiodroid2.service.MediaMetadataFactory;
+import net.programmierecke.radiodroid2.service.PlayerServiceUtil;
 import net.programmierecke.radiodroid2.station.live.metadata.listenbrainz.ListenBrainzApiClient;
 import net.programmierecke.radiodroid2.station.live.metadata.listenbrainz.ListenBrainzScrobbler;
 import net.programmierecke.radiodroid2.station.live.metadata.listenbrainz.ListenBrainzSettings;
@@ -109,6 +112,7 @@ public class ActivityArchiveShow extends AppCompatActivity {
     private boolean srmAvailable;
 
     private ArchiveTrack activeTrack;
+    private boolean multiFileTracklist;
     private boolean recognizedTrackActive;
     private SeekBar seekBar;
     private TextView positionView;
@@ -294,9 +298,29 @@ public class ActivityArchiveShow extends AppCompatActivity {
             readTheKexpPlays();
         } else if (episode.source == ArchiveSource.KOOP) {
             readTheKoopTracks();
+        } else if (episode.source == ArchiveSource.INTERNET_ARCHIVE) {
+            readTheInternetArchiveTracks();
         } else {
             findViewById(R.id.textViewArchiveNoTracks).setVisibility(View.VISIBLE);
         }
+    }
+
+    /** Reads the tracks of a multi-file Internet Archive item (e.g. Live Music Archive concert). */
+    private void readTheInternetArchiveTracks() {
+        final InternetArchiveClient client =
+                new InternetArchiveClient(((RadioDroidApp) getApplication()).getHttpClient());
+        readers.execute(() -> {
+            InternetArchiveClient.Outcome<InternetArchiveJson.ItemWithTracks> answer =
+                    client.itemWithTracks(episode.id, episode.station);
+            runOnUiThread(() -> {
+                if (answer.successful && answer.value != null && !answer.value.tracks.isEmpty()) {
+                    showTheTracks(answer.value.tracks);
+                    attachMultiFilePlaylistToPlayer();
+                } else {
+                    findViewById(R.id.textViewArchiveNoTracks).setVisibility(View.VISIBLE);
+                }
+            });
+        });
     }
 
     /** The songs of a broadcast of WFMU, out of the playlist page of the station. */
@@ -354,15 +378,39 @@ public class ActivityArchiveShow extends AppCompatActivity {
     /** Shows the songs of the broadcast. */
     private void showTheTracks(@Nullable List<ArchiveTrack> loaded) {
         tracks.clear();
+        multiFileTracklist = false;
         if (loaded != null) {
             tracks.addAll(loaded);
+            for (ArchiveTrack t : tracks) {
+                if (t.hasAudioUrl()) {
+                    multiFileTracklist = true;
+                    break;
+                }
+            }
         }
         trackAdapter.submit(tracks);
         findViewById(R.id.textViewArchiveNoTracks).setVisibility(
                 tracks.isEmpty() ? View.VISIBLE : View.GONE);
         findViewById(R.id.textViewArchiveTracklistNote).setVisibility(
-                !tracks.isEmpty() && !ArchiveTracklist.allEntriesHaveOffsets(tracks)
+                !tracks.isEmpty() && !ArchiveTracklist.allEntriesSelectable(tracks)
                         ? View.VISIBLE : View.GONE);
+    }
+
+    /** Loads all files of a multi-track Internet Archive item into ExoPlayer without restarting track 0. */
+    private void attachMultiFilePlaylistToPlayer() {
+        if (!multiFileTracklist || player == null || tracks.size() <= 1) {
+            return;
+        }
+        List<MediaItem> extras = new ArrayList<>();
+        for (int i = 1; i < tracks.size(); i++) {
+            ArchiveTrack t = tracks.get(i);
+            if (t.hasAudioUrl()) {
+                extras.add(MediaItem.fromUri(android.net.Uri.parse(t.audioUrl)));
+            }
+        }
+        if (!extras.isEmpty() && player.getMediaItemCount() == 1) {
+            player.addMediaItems(extras);
+        }
     }
 
     /** Makes the player of the broadcast. */
@@ -420,12 +468,23 @@ public class ActivityArchiveShow extends AppCompatActivity {
             finish();
             return;
         }
+        // Stop any live radio stream so it does not play in parallel with the archive.
+        PlayerServiceUtil.stop();
         ExoPlayer.Builder builder = new ExoPlayer.Builder(this);
         if (srmTap != null) {
             builder.setRenderersFactory(new SrmRenderersFactory(this, srmTap));
         }
         player = builder.build();
-        player.setMediaItem(MediaItem.fromUri(android.net.Uri.parse(audioAddress)));
+        if (multiFileTracklist && !tracks.isEmpty()) {
+            List<MediaItem> items = new ArrayList<>(tracks.size());
+            for (ArchiveTrack t : tracks) {
+                String uri = t.hasAudioUrl() ? t.audioUrl : audioAddress;
+                items.add(MediaItem.fromUri(android.net.Uri.parse(uri)));
+            }
+            player.setMediaItems(items);
+        } else {
+            player.setMediaItem(MediaItem.fromUri(android.net.Uri.parse(audioAddress)));
+        }
         player.prepare();
         AppLog.i(TAG, "DIAG what=archive_playback source=" + episode.source.key
                 + " station=" + episode.station + " resumeMs=" + resumePositionMs
@@ -540,15 +599,30 @@ public class ActivityArchiveShow extends AppCompatActivity {
 
     /** The song that is heard now, out of the tracklist or out of the audio. */
     private void publishTheSongAt(long positionMs) {
-        ArchiveTrack heard = ArchiveTracklist.entryAt(tracks, positionMs);
+        ArchiveTrack heard;
+        if (multiFileTracklist && player != null) {
+            int idx = player.getCurrentMediaItemIndex();
+            heard = (idx >= 0 && idx < tracks.size()) ? tracks.get(idx) : null;
+        } else {
+            heard = ArchiveTracklist.entryAt(tracks, positionMs);
+        }
         if (heard != activeTrack) {
             activeTrack = heard;
             trackAdapter.setActive(heard);
             if (heard != null) {
                 recognizedTrackActive = false;
                 recognizedView.setVisibility(View.GONE);
-                scrobbleTheSong(heard.artist, heard.title,
-                        episode.savedId() + "#" + heard.offsetSeconds, heard.artworkUrl);
+                String key = heard.hasOffset()
+                        ? episode.savedId() + "#" + heard.offsetSeconds
+                        : episode.savedId() + "#track" + tracks.indexOf(heard);
+                scrobbleTheSong(heard.artist, heard.title, key, heard.artworkUrl);
+                if (mediaSession != null) {
+                    String album = heard.album != null && !heard.album.isEmpty()
+                            ? heard.album : episode.showTitle;
+                    androidx.media3.common.MediaMetadata model =
+                            MediaMetadataFactory.buildMediaMetadata(heard.title, heard.artist, album);
+                    mediaSession.setMetadata(MediaMetadataFactory.toMediaMetadataCompat(model, null));
+                }
             }
         }
         if (activeTrack != null) {
@@ -556,12 +630,28 @@ public class ActivityArchiveShow extends AppCompatActivity {
         }
     }
 
-    /** Goes to the place at which a song begins. */
+    /** Goes to the place at which a song begins, or switches to that song in a multi-file archive. */
     private void goToTheTrack(@NonNull ArchiveTrack track) {
-        if (player == null || !track.hasOffset()) {
+        if (player == null || !track.isSelectable()) {
             return;
         }
         srmConfirmation = new SrmConfirmation();
+        if (track.hasAudioUrl()) {
+            int index = tracks.indexOf(track);
+            if (index < 0) {
+                return;
+            }
+            attachMultiFilePlaylistToPlayer();
+            if (index < player.getMediaItemCount()) {
+                AppLog.i(TAG, "DIAG what=archive_track_select index=" + index
+                        + " title=" + track.title);
+                player.seekTo(index, 0L);
+                player.play();
+                showTheButtonOfThePlayback();
+                publishTheSongAt(0L);
+            }
+            return;
+        }
         long targetMs = track.offsetSeconds * 1000L;
         AppLog.i(TAG, "DIAG what=archive_seek targetMs=" + targetMs
                 + " beforeMs=" + player.getCurrentPosition());
@@ -724,9 +814,10 @@ public class ActivityArchiveShow extends AppCompatActivity {
 
     /** The favourite button marks the broadcast or takes the mark away. */
     private void toggleTheFavorite() {
-        repository.setFavorite(episode, !favorite);
-        showTheFavoriteMark(!favorite);
-        Toast.makeText(this, !favorite
+        boolean next = !favorite;
+        repository.setFavorite(episode, next);
+        showTheFavoriteMark(next);
+        Toast.makeText(this, next
                 ? R.string.archives_favorite_added : R.string.archives_favorite_removed,
                 Toast.LENGTH_SHORT).show();
     }

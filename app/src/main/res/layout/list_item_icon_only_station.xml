@@ -10,8 +10,8 @@
 
     <FrameLayout
         android:id="@+id/stationIconFrameLayout"
-        android:layout_width="90dp"
-        android:layout_height="90dp"
+        android:layout_width="@dimen/regular_style_icon_container_width"
+        android:layout_height="@dimen/regular_style_icon_container_width"
         android:layout_gravity="center">
 
         <ImageView

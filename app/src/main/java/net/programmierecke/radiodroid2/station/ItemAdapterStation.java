@@ -134,6 +134,7 @@ public class ItemAdapterStation
         ViewStub stubDetails;
         IconicsImageButton buttonVisitWebsite;
         ImageButton buttonBookmark;
+        ImageButton buttonMoveToFolder;
         ImageButton buttonShare;
         ImageView imageTrend;
         ImageButton buttonAddAlarm;
@@ -445,6 +446,7 @@ public class ItemAdapterStation
             holder.buttonVisitWebsite = holder.viewDetails.findViewById(R.id.buttonVisitWebsite);
             holder.buttonShare = holder.viewDetails.findViewById(R.id.buttonShare);
             holder.buttonBookmark = holder.viewDetails.findViewById(R.id.buttonBookmark);
+            holder.buttonMoveToFolder = holder.viewDetails.findViewById(R.id.buttonMoveToFolder);
             holder.buttonAddAlarm = holder.viewDetails.findViewById(R.id.buttonAddAlarm);
             holder.buttonCreateShortcut = holder.viewDetails.findViewById(R.id.buttonCreateShortcut);
             holder.buttonPlayInternalOrExternal = holder.viewDetails.findViewById(R.id.buttonPlayInRadioDroid);
@@ -473,8 +475,12 @@ public class ItemAdapterStation
             if (favouriteManager.has(station.StationUuid)) {
                 // favorite stations should only be removed in the favorites view
                 holder.buttonBookmark.setVisibility(View.GONE);
+                holder.buttonMoveToFolder.setVisibility(View.VISIBLE);
+                holder.buttonMoveToFolder.setOnClickListener(
+                        view -> StationActions.moveToFolder(activity, station));
             } else {
                 holder.buttonBookmark.setVisibility(View.VISIBLE);
+                holder.buttonMoveToFolder.setVisibility(View.GONE);
                 holder.buttonBookmark.setOnClickListener(view -> {
                     StationActions.markAsFavourite(getContext(), station);
                     int position1 = holder.getBindingAdapterPosition();

@@ -30,4 +30,6 @@
     <string name="station_metadata_max_age">Maximum age in seconds (up to 360)</string>
     <string name="station_metadata_result_full">Artist: %1$s\nTitle: %2$s\nAlbum: %3$s</string>
     <string name="station_metadata_regex_hint">Plain text can use a separator or a named pattern for the artist and title.</string>
+    <string name="station_metadata_scrobble">Scrobble this station</string>
+    <string name="station_metadata_scrobble_hint">When off, song details stay inside RadioDroid and are not submitted or published to Android media controls for scrobblers.</string>
 </resources>

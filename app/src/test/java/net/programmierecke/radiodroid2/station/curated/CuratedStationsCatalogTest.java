@@ -53,7 +53,17 @@ class CuratedStationsCatalogTest {
                 hasMelodia = true;
                 assertTrue(station.Hls);
             } else if (station.StreamUrl.contains("stream.radioparadise.com/")) {
-                if ("FLAC".equals(station.Codec)) rpFlac++;
+                if ("FLAC".equals(station.Codec)) {
+                    rpFlac++;
+                    if (station.Name.contains("Serenity")) {
+                        assertTrue(station.StreamUrl.endsWith("/serenity-flac"),
+                                "Serenity has no published FLAC+metadata endpoint");
+                    } else {
+                        assertTrue(station.StreamUrl.endsWith("flacm"),
+                                "Bundled Radio Paradise FLAC streams must use the metadata endpoint: "
+                                        + station.Name);
+                    }
+                }
                 if ("AAC".equals(station.Codec) && station.Bitrate == 128) rpAac128++;
             } else if (station.StreamUrl.contains("somafm.com/")) {
                 somafm++;

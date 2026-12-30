@@ -419,4 +419,78 @@ public class TrackMetadataNormalizerTest {
         assertEquals("Don't Be Shy", stevens.getSongTitle());
         assertEquals("Cat Stevens", stevens.getSongArtist());
     }
+    @Test
+    public void tenClubVenueAndDateBeforeTheTrailingArtistBecomesConcertInformation() {
+        NormalizedTrackMetadata result = fromStream(
+                "Hunger Strike - Antwerp, BE 8/30/2006 - Pearl Jam", "Ten Club Radio");
+
+        assertEquals("Hunger Strike (8/30/2006 Antwerp, BE)", result.getSongTitle());
+        assertEquals("Pearl Jam", result.getSongArtist());
+        assertEquals("", result.getAlbum());
+        assertEquals(TrackMetadataNormalizer.RULE_TRACK_CONTEXT_ARTIST, result.getRuleId());
+        assertNotNull(result.getConcertInfo());
+        assertEquals("8/30/2006", result.getConcertInfo().getDateText());
+        assertEquals("Antwerp, BE", result.getConcertInfo().getVenueText());
+    }
+
+    @Test
+    public void tenClubSecondCapturedSampleUsesTheSameShape() {
+        NormalizedTrackMetadata result = fromStream(
+                "Alive - Washington, DC 9/19/98 - Pearl Jam", "Pearl Jam Ten Club Radio");
+
+        assertEquals("Alive (9/19/98 Washington, DC)", result.getSongTitle());
+        assertEquals("Pearl Jam", result.getSongArtist());
+        assertNotNull(result.getConcertInfo());
+        assertEquals("9/19/98", result.getConcertInfo().getDateText());
+        assertEquals("Washington, DC", result.getConcertInfo().getVenueText());
+    }
+
+    @Test
+    public void tenClubContinuousMixTitleKeepsItsJoiner() {
+        NormalizedTrackMetadata result = fromStream(
+                "Save You > Once - Mexico City, MX 12/09/05 - Pearl Jam", "Ten Club Radio");
+
+        assertEquals("Save You > Once (12/09/05 Mexico City, MX)", result.getSongTitle());
+        assertEquals("Pearl Jam", result.getSongArtist());
+        assertNotNull(result.getConcertInfo());
+        assertEquals("12/09/05", result.getConcertInfo().getDateText());
+        assertEquals("Mexico City, MX", result.getConcertInfo().getVenueText());
+    }
+
+    @Test
+    public void tenClubMiddleTextWithoutADateIsKeptAsTheAlbumContext() {
+        NormalizedTrackMetadata result = fromStream(
+                "In Hiding - Yield - Pearl Jam", "Ten Club Radio");
+
+        assertEquals("In Hiding", result.getSongTitle());
+        assertEquals("Pearl Jam", result.getSongArtist());
+        assertEquals("Yield", result.getAlbum());
+        assertNull(result.getConcertInfo());
+    }
+
+    @Test
+    public void trailingArtistWithoutContextIsAcceptedOnlyOnTheStationOfThatArtist() {
+        NormalizedTrackMetadata result = fromStream("Alive - Pearl Jam", "Ten Club Radio");
+
+        assertEquals("Alive", result.getSongTitle());
+        assertEquals("Pearl Jam", result.getSongArtist());
+        assertEquals(TrackMetadataNormalizer.RULE_TRACK_CONTEXT_ARTIST, result.getRuleId());
+    }
+
+    @Test
+    public void anotherTrailingArtistDoesNotActivateTheTenClubReading() {
+        NormalizedTrackMetadata result = fromStream(
+                "Black - Ten - Temple of the Dog", "Ten Club Radio");
+
+        assertFalse(TrackMetadataNormalizer.RULE_TRACK_CONTEXT_ARTIST.equals(result.getRuleId()));
+    }
+
+    @Test
+    public void extraDashesStayAmbiguousRatherThanCorruptingAPossibleTitle() {
+        NormalizedTrackMetadata result = fromStream(
+                "Crazy Mary - Live - Chicago, IL 7/9/98 - Pearl Jam", "Ten Club Radio");
+
+        assertFalse(TrackMetadataNormalizer.RULE_TRACK_CONTEXT_ARTIST.equals(result.getRuleId()));
+    }
+
 }

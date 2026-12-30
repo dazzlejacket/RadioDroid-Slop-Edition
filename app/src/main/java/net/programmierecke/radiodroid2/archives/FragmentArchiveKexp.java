@@ -17,6 +17,7 @@ import net.programmierecke.radiodroid2.R;
 import net.programmierecke.radiodroid2.RadioDroidApp;
 import net.programmierecke.radiodroid2.archives.kexp.KexpArchiveClient;
 import net.programmierecke.radiodroid2.archives.kexp.KexpArchiveJson;
+import net.programmierecke.radiodroid2.archives.kexp.KexpArchiveSlotState;
 import net.programmierecke.radiodroid2.logging.AppLog;
 
 import com.google.android.material.tabs.TabLayout;
@@ -203,12 +204,16 @@ public class FragmentArchiveKexp extends Fragment {
         RecyclerView list = requireView().findViewById(R.id.recyclerViewKexp);
         list.setAdapter(adapter);
         List<ArchiveEpisode> episodes = new ArrayList<>();
+        long nowMs = System.currentTimeMillis();
+        long newestStartMs = slots.isEmpty() ? 0L : slots.get(0).startMs;
         for (KexpArchiveJson.ShowSlot slot : theSlots) {
+            boolean inProgress = KexpArchiveSlotState.newestSlotIsInProgress(
+                    slot.startMs, nowMs, slot.startMs == newestStartMs);
             episodes.add(new ArchiveEpisode("hour-" + hourOf(slot.startMs),
                     net.programmierecke.radiodroid2.archives.ArchiveSource.KEXP, "KEXP 90.3",
                     slot.programName, slot.hostNames.isEmpty() ? null : slot.hostNames,
                     slot.tagline, "", slot.imageUri,
-                    0L, hourOf(slot.startMs), 0L, null, false));
+                    0L, hourOf(slot.startMs), 0L, null, false, inProgress));
         }
         adapter.submit(episodes);
         if (episodes.isEmpty()) {

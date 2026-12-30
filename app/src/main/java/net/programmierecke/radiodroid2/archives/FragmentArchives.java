@@ -181,10 +181,7 @@ public class FragmentArchives extends Fragment {
         }
         randomProgress.setVisibility(View.VISIBLE);
         final long seed = random.nextLong();
-        final String[] queries = {
-                "collection:(radio)", "aircheck AND collection:(radioprograms)",
-                "collection:(oldtimeradio)", "collection:(etree)"};
-        final String chosen = queries[(int) (Math.abs(seed) % queries.length)];
+        final String chosen = ArchiveRandomPick.query(seed);
         new Thread(() -> {
             InternetArchiveClient.Outcome<net.programmierecke.radiodroid2.archives.ia.InternetArchiveJson.SearchAnswer> answer =
                     archiveClient.random(chosen, "Internet Archive", seed);
@@ -192,15 +189,24 @@ public class FragmentArchives extends Fragment {
                 tellTheUserThatTheRandomPickFailed();
                 return;
             }
-            final ArchiveEpisode pick = answer.value.episodes.get(
-                    (int) (Math.abs(seed >> 8) % answer.value.episodes.size()));
-            InternetArchiveClient.Outcome<ArchiveEpisode> item =
-                    archiveClient.item(pick.id, pick.station);
-            if (!item.successful || item.value == null) {
+            final int count = answer.value.episodes.size();
+            ArchiveEpisode playable = null;
+            int attempts = ArchiveRandomPick.attempts(count);
+            for (int step = 0; step < attempts; step++) {
+                ArchiveEpisode pick = answer.value.episodes.get(
+                        ArchiveRandomPick.indexAt(seed, count, step));
+                InternetArchiveClient.Outcome<ArchiveEpisode> item =
+                        archiveClient.item(pick.id, pick.station);
+                if (item.successful && item.value != null) {
+                    playable = item.value;
+                    break;
+                }
+            }
+            if (playable == null) {
                 tellTheUserThatTheRandomPickFailed();
                 return;
             }
-            final ArchiveEpisode episode = item.value;
+            final ArchiveEpisode episode = playable;
             if (getActivity() == null) {
                 return;
             }

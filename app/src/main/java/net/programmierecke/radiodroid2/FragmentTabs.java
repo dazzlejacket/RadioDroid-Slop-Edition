@@ -10,6 +10,7 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.Nullable;
+import androidx.appcompat.widget.SearchView;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentPagerAdapter;
@@ -49,6 +50,10 @@ public class FragmentTabs extends Fragment implements IFragmentRefreshable, IFra
 
     public static ViewPager viewPager;
 
+    private boolean hasLocalTab;
+    private View stationSearchContainer;
+    private SearchView stationSearchView;
+    private boolean syncingStationSearch;
     private String queuedSearchQuery; // Search may be requested before onCreateView so we should wait
     private StationsFilter.SearchStyle queuedSearchStyle;
 
@@ -73,6 +78,7 @@ public class FragmentTabs extends Fragment implements IFragmentRefreshable, IFra
         viewPager = x.findViewById(R.id.viewpager);
 
         setupViewPager(viewPager);
+        setupStationSearch(x);
 
         if (queuedSearchQuery != null) {
             AppLog.d("TABS", "do queued search by name:"+ queuedSearchQuery);
@@ -114,6 +120,36 @@ public class FragmentTabs extends Fragment implements IFragmentRefreshable, IFra
         tabLayout.setVisibility(View.GONE);
     }
 
+    private void setupStationSearch(@Nullable View root) {
+        if (root == null) {
+            return;
+        }
+        SearchView searchView = root.findViewById(R.id.stationSearchView);
+        if (searchView == null) {
+            return;
+        }
+        stationSearchContainer = root.findViewById(R.id.stationSearchContainer);
+        stationSearchView = searchView;
+        searchView.setIconified(false);
+        searchView.clearFocus();
+        searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+            @Override
+            public boolean onQueryTextSubmit(String query) {
+                Search(StationsFilter.SearchStyle.ByName, query);
+                searchView.clearFocus();
+                return true;
+            }
+
+            @Override
+            public boolean onQueryTextChange(String newText) {
+                if (!syncingStationSearch) {
+                    Search(StationsFilter.SearchStyle.ByName, newText);
+                }
+                return true;
+            }
+        });
+    }
+
     private String getCountryCode() {
         Context ctx = getContext();
         String countryCode = null;
@@ -141,6 +177,7 @@ public class FragmentTabs extends Fragment implements IFragmentRefreshable, IFra
 
     private void setupViewPager(ViewPager viewPager) {
         String countryCode = getCountryCode();
+        hasLocalTab = countryCode != null;
         if (countryCode != null){
             addresses[IDX_LOCAL] = "json/stations/bycountrycodeexact/" + countryCode + "?order=clickcount&reverse=true";
         }
@@ -194,9 +231,10 @@ public class FragmentTabs extends Fragment implements IFragmentRefreshable, IFra
 
     public void Search(StationsFilter.SearchStyle searchStyle, final String query) {
         AppLog.d("TABS","Search = "+ query + " searchStyle="+searchStyle);
+        syncStationSearch(query);
         if (viewPager != null) {
             AppLog.d("TABS","a Search = "+ query);
-            viewPager.setCurrentItem(IDX_SEARCH, false);
+            viewPager.setCurrentItem(StationTabPlan.visiblePosition(IDX_SEARCH, hasLocalTab), false);
             ((IFragmentSearchable)fragments[IDX_SEARCH]).Search(searchStyle, query);
         } else {
             AppLog.d("TABS","b Search = "+ query);
@@ -205,9 +243,30 @@ public class FragmentTabs extends Fragment implements IFragmentRefreshable, IFra
         }
     }
 
+    /** The toolbar search replaces the always visible field while it is open. */
+    public void setStationSearchVisible(boolean visible) {
+        if (stationSearchContainer != null) {
+            stationSearchContainer.setVisibility(visible ? View.VISIBLE : View.GONE);
+        }
+    }
+
+    /** Keeps the visible search field in step with a search opened from the toolbar. */
+    private void syncStationSearch(@Nullable String query) {
+        if (stationSearchView == null) {
+            return;
+        }
+        String wanted = query == null ? "" : query;
+        if (wanted.contentEquals(stationSearchView.getQuery())) {
+            return;
+        }
+        syncingStationSearch = true;
+        stationSearchView.setQuery(wanted, false);
+        syncingStationSearch = false;
+    }
+
     @Override
     public void Refresh() {
-        Fragment fragment = fragments[viewPager.getCurrentItem()];
+        Fragment fragment = getCurrentFragment();
         if (fragment instanceof FragmentBase) {
             ((FragmentBase) fragment).DownloadUrl(true);
         }
@@ -218,8 +277,11 @@ public class FragmentTabs extends Fragment implements IFragmentRefreshable, IFra
      * @return the currently visible fragment
      */
     public Fragment getCurrentFragment() {
-        if (viewPager != null && viewPager.getCurrentItem() < fragments.length) {
-            return fragments[viewPager.getCurrentItem()];
+        if (viewPager != null && viewPager.getCurrentItem() >= 0) {
+            int logicalIndex = StationTabPlan.logicalIndex(viewPager.getCurrentItem(), hasLocalTab);
+            if (logicalIndex < fragments.length) {
+                return fragments[logicalIndex];
+            }
         }
         return null;
     }

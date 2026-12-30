@@ -47,6 +47,16 @@ public final class ArchiveTracklist {
         return !tracks.isEmpty();
     }
 
+    /** True when every entry can be picked to seek or play directly. */
+    public static boolean allEntriesSelectable(@NonNull List<ArchiveTrack> tracks) {
+        for (ArchiveTrack track : tracks) {
+            if (!track.isSelectable()) {
+                return false;
+            }
+        }
+        return !tracks.isEmpty();
+    }
+
     /** The moment as the user reads it: minutes and seconds, hours when they are needed. */
     @NonNull
     public static String formatTheTime(long millis) {

@@ -2,7 +2,6 @@ package net.programmierecke.radiodroid2.station.live.metadata;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 /**
  * Decides whether the song of an outside source is the song that plays now.
@@ -86,6 +85,26 @@ public final class ExternalTimingVerifier {
         return receivedAt > 0 && now >= receivedAt && now - receivedAt <= 5000;
     }
 
+    /**
+     * Whether a proof may be used at this moment.
+     *
+     * <p>A native tag needs live audio, but not a continuously moving
+     * playhead: the tag itself came out of the stream and carries its own
+     * short lease. Requiring the renderer to report progress within the same
+     * few seconds makes a proven song fall back to the ambiguous text of the
+     * stream whenever the player reports progress a moment later, which is
+     * the visible KEXP/Radio Paradise flip-flop. The inferred proofs are
+     * different: they line an outside clock up with the live edge, so they
+     * still need moving, live audio.</p>
+     */
+    public static boolean mayUseProof(Proof proof, boolean audioTimingActive,
+                                      boolean nativeTagActive) {
+        if (proof == Proof.NONE) {
+            return false;
+        }
+        return proof == Proof.NATIVE_TAG ? nativeTagActive : audioTimingActive;
+    }
+
     private static final class Anchor {
         final String key;
         final long positionMillis;
@@ -127,7 +146,7 @@ public final class ExternalTimingVerifier {
         }
         if (!station.equals(audio.getStationId())) { reset(); station = audio.getStationId(); }
         String key = key(audio);
-        if (!currentKey.isEmpty() && !currentKey.equals(key)) {
+        if (!currentKey.isEmpty() && !sameAudioKey(currentKey, key)) {
             if (transitions.size() >= 8) transitions.remove(0);
             transitions.add(new Anchor(key, now, now));
         }
@@ -162,7 +181,7 @@ public final class ExternalTimingVerifier {
             return;
         }
         boundaries.addBoundary(positionMillis, key, now);
-        countAgreement(key, now);
+        countAgreement(key, now, true);
     }
 
     /**
@@ -179,7 +198,7 @@ public final class ExternalTimingVerifier {
             return;
         }
         platformKey = key;
-        countAgreement(key, now);
+        countAgreement(key, now, false);
         timeline.observe(key, exactStart, now);
     }
 
@@ -193,13 +212,13 @@ public final class ExternalTimingVerifier {
      * says something, and every song is counted only once, because a station
      * may write the same name again and again while the song plays.</p>
      */
-    private void countAgreement(String key, long now) {
-        if (!key.equals(platformKey)) {
+    private void countAgreement(String key, long now, boolean audioKey) {
+        if (platformKey.isEmpty() || (audioKey && !audioKeyCoversPlatformKey(key, platformKey))) {
             return;
         }
         AudioSongBoundaryDetector.Boundary match = null;
         for (AudioSongBoundaryDetector.Boundary boundary : boundaries.boundaries()) {
-            if (boundary.songKey.equals(key)) {
+            if (audioKeyCoversPlatformKey(boundary.songKey, platformKey)) {
                 match = boundary;
             }
         }
@@ -209,7 +228,7 @@ public final class ExternalTimingVerifier {
         if (now - match.at > ANCHOR_LEASE_MS) {
             return;
         }
-        if (!corroboratedSongs.add(key)) {
+        if (!corroboratedSongs.add(platformKey)) {
             return;
         }
         corroborations++;
@@ -286,7 +305,7 @@ public final class ExternalTimingVerifier {
             return false;
         }
         AudioSongBoundaryDetector.Boundary latest = latestAnnouncement();
-        if (latest == null || !latest.songKey.equals(key)) {
+        if (latest == null || !audioKeyCoversPlatformKey(latest.songKey, key)) {
             return false;
         }
         return now - latest.at <= ANCHOR_LEASE_MS;
@@ -371,7 +390,7 @@ public final class ExternalTimingVerifier {
         if (external.getEventStamp() > 0) {
             for (Anchor anchor : transitions) {
                 String pair = key + "\0" + external.getEventStamp();
-                if (anchor.key.equals(key) && !paired.contains(pair)) {
+                if (audioKeyCoversPlatformKey(anchor.key, key) && !paired.contains(pair)) {
                     long offset = anchor.at - external.getEventStamp();
                     if (offset >= 0 && offset <= 120_000) {
                         if (offsets.size() >= 8) offsets.remove(0);
@@ -385,10 +404,11 @@ public final class ExternalTimingVerifier {
         // Exact current artist AND title from this player's audio, with a short lease.
         // A learned delay is diagnostic evidence only; it never authorizes speculative future tags.
         boolean matched = !external.getSongTitle().isEmpty() && !external.getSongArtist().isEmpty()
-                && currentKey.equals(key) && now >= audioSeenAt && now - audioSeenAt <= 15_000;
+                && audioKeyCoversPlatformKey(currentKey, key)
+                && now >= audioSeenAt && now - audioSeenAt <= 15_000;
         if (matched) {
             for (Anchor anchor : transitions) {
-                if (anchor.key.equals(key)) correlatedTransitions.add(key);
+                if (audioKeyCoversPlatformKey(anchor.key, key)) correlatedTransitions.add(key);
             }
         }
         return matched;
@@ -413,8 +433,7 @@ public final class ExternalTimingVerifier {
     }
 
     private static String key(NormalizedTrackMetadata value) {
-        return value.getSongTitle().trim().toLowerCase(Locale.ROOT) + "\0"
-                + value.getSongArtist().trim().toLowerCase(Locale.ROOT);
+        return songKey(value.getSongArtist(), value.getSongTitle());
     }
 
     /**
@@ -423,14 +442,135 @@ public final class ExternalTimingVerifier {
      *
      * <p>The name is read back into the shape it was written in, so that a
      * service and a stream that wrote the same song in two ways are still
-     * recognised as the same song. Nothing else is changed.</p>
+     * recognised as the same song. The proof compares the identity of the
+     * song, not the order in which a stream happened to write the two names:
+     * KEXP sometimes writes {@code Artist - Title} and sometimes
+     * {@code Title - Artist} for the same broadcast, and the name of the album
+     * can follow them. A reversal or an added album is bad text of the stream,
+     * not another song. The values that the user and the scrobblers see are
+     * not changed.</p>
      */
     public static String songKey(String songArtist, String songTitle) {
-        String artist = SongIdentity.key(songArtist);
-        String title = SongIdentity.key(songTitle);
-        if (title.isEmpty() && artist.isEmpty()) {
-            return "";
+        StringBuilder out = new StringBuilder();
+        addSongKeyParts(out, songArtist);
+        addSongKeyParts(out, songTitle);
+        return out.toString();
+    }
+
+    /**
+     * Adds the separator parts of a name in the order in which the stream
+     * wrote them. The normalisation always cuts at the first separator, so
+     * the field it calls the artist is the first stream part and the field it
+     * calls the title carries the following parts. Keeping that order lets
+     * the proof tell the first two fields of the stream - the song and the
+     * artist in one order or the other - apart from a following album.
+     */
+    private static void addSongKeyParts(StringBuilder out, String text) {
+        String key = SongIdentity.key(text);
+        if (key.isEmpty()) {
+            return;
         }
-        return title + "\0" + artist;
+        for (String part : key.split("\\s+[-\\u2013\\u2014]\\s+")) {
+            String clean = part.trim();
+            if (clean.isEmpty()) continue;
+            if (out.length() > 0) out.append('\0');
+            out.append(clean);
+        }
+    }
+
+    /**
+     * Whether two names that both came out of the stream are the same song.
+     * Either one can carry an album after the two fields of the song.
+     */
+    private static boolean sameAudioKey(String left, String right) {
+        return audioKeyCoversPlatformKey(left, right) || audioKeyCoversPlatformKey(right, left);
+    }
+
+    /**
+     * Whether the key of the audio covers the structured key of a platform.
+     *
+     * <p>The first fields of the stream have to be exactly the artist and the
+     * title, in either order. A stream may add the album after them; those
+     * additional fields are not part of the identity of the song. A part of a
+     * real title is not ignored: the structured title is split in the same
+     * way, so every one of its parts is required inside the fields that are
+     * compared.</p>
+     */
+    private static boolean audioKeyCoversPlatformKey(String audioKey, String platformKey) {
+        if (audioKey == null || platformKey == null || audioKey.isEmpty() || platformKey.isEmpty()) {
+            return false;
+        }
+        if (audioKey.equals(platformKey)) {
+            return true;
+        }
+        java.util.List<String> audio = keyParts(audioKey);
+        java.util.List<String> platform = keyParts(platformKey);
+        if (audio.size() < platform.size()) {
+            return false;
+        }
+        boolean[] used = new boolean[platform.size()];
+        for (String needed : platform) {
+            boolean found = false;
+            for (int i = 0; i < platform.size(); i++) {
+                if (!used[i] && keyPartEquals(needed, audio.get(i))) {
+                    used[i] = true;
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * Whether two parts of a key are the same.
+     *
+     * <p>KEXP writes the Unicode replacement character into its stream when
+     * the name of an artist contains a letter outside of ASCII, for example
+     * {@code G�S} where the station API writes {@code GÅS}. The stream has
+     * already lost the letter, so no encoding repair can bring it back. The
+     * mark is therefore read as the one missing letter it stands for. It is
+     * not a general wildcard: the length and every other letter still have
+     * to agree, and the title of the song has to agree as well.</p>
+     */
+    private static boolean keyPartEquals(String left, String right) {
+        if (left.equals(right)) {
+            return true;
+        }
+        if (left.length() != right.length()) {
+            return false;
+        }
+        boolean replaced = false;
+        for (int i = 0; i < left.length(); i++) {
+            char a = left.charAt(i);
+            char b = right.charAt(i);
+            if (a == b) {
+                continue;
+            }
+            if (a == '\ufffd' || b == '\ufffd') {
+                replaced = true;
+                continue;
+            }
+            return false;
+        }
+        return replaced;
+    }
+
+    private static java.util.List<String> keyParts(String key) {
+        java.util.List<String> out = new ArrayList<>();
+        int start = 0;
+        while (start <= key.length()) {
+            int end = key.indexOf('\0', start);
+            if (end < 0) {
+                out.add(key.substring(start));
+                break;
+            }
+            out.add(key.substring(start, end));
+            start = end + 1;
+        }
+        return out;
     }
 }

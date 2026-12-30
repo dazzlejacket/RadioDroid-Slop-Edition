@@ -24,6 +24,11 @@ public final class StationMetadataConfig {
     public final String title;
     public final String album, artwork, timestamp;
     public final int refreshSeconds, maxAgeSeconds;
+    public final boolean scrobbleEnabled;
+
+    public static boolean scrobblingAllowed(StationMetadataConfig config) {
+        return config == null || config.scrobbleEnabled;
+    }
 
     public StationMetadataConfig(Mode mode, Format format, String url, String artist, String title) {
         this(mode, format, url, artist, title, "", "", "", DEFAULT_REFRESH_SECONDS,
@@ -39,6 +44,13 @@ public final class StationMetadataConfig {
     public StationMetadataConfig(Mode mode, Format format, String url, String artist, String title,
                                  String album, String artwork, String timestamp,
                                  int refreshSeconds, int maxAgeSeconds) {
+        this(mode, format, url, artist, title, album, artwork, timestamp,
+                refreshSeconds, maxAgeSeconds, true);
+    }
+
+    public StationMetadataConfig(Mode mode, Format format, String url, String artist, String title,
+                                 String album, String artwork, String timestamp,
+                                 int refreshSeconds, int maxAgeSeconds, boolean scrobbleEnabled) {
         this.mode = mode == null ? Mode.AUTOMATIC : mode;
         this.format = format == null ? Format.JSON : format;
         this.url = url == null ? "" : url.trim();
@@ -53,28 +65,37 @@ public final class StationMetadataConfig {
         int fallbackAge = Math.max(DEFAULT_MAX_AGE_SECONDS, this.refreshSeconds * 3);
         int age = maxAgeSeconds > 0 ? maxAgeSeconds : fallbackAge;
         this.maxAgeSeconds = Math.max(this.refreshSeconds, Math.min(360, age));
+        this.scrobbleEnabled = scrobbleEnabled;
     }
 
     public static StationMetadataConfig load(Context context, String stationId) {
         String stored = AppPreferences.of(context).getString(PREFIX + stationId, null);
         if (stored == null) return DEFAULT;
         try {
-            JSONArray fields = new JSONArray(stored);
-            int refresh = fields.optInt(8, DEFAULT_REFRESH_SECONDS);
-            int maxAge = fields.optInt(9, DEFAULT_MAX_AGE_SECONDS);
-            return new StationMetadataConfig(Mode.valueOf(fields.getString(0)),
-                    Format.valueOf(fields.getString(1)), fields.getString(2),
-                    fields.getString(3), fields.getString(4), fields.optString(5), fields.optString(6),
-                    fields.optString(7), refresh, maxAge);
+            return fromStoredJson(stored);
         } catch (JSONException | IllegalArgumentException invalid) {
             return DEFAULT;
         }
     }
 
-    public void save(Context context, String stationId) {
-        String stored = new JSONArray().put(mode.name()).put(format.name())
+    static StationMetadataConfig fromStoredJson(String stored) throws JSONException {
+        JSONArray fields = new JSONArray(stored);
+        int refresh = fields.optInt(8, DEFAULT_REFRESH_SECONDS);
+        int maxAge = fields.optInt(9, DEFAULT_MAX_AGE_SECONDS);
+        boolean scrobble = fields.optBoolean(10, true);
+        return new StationMetadataConfig(Mode.valueOf(fields.getString(0)),
+                Format.valueOf(fields.getString(1)), fields.getString(2),
+                fields.getString(3), fields.getString(4), fields.optString(5), fields.optString(6),
+                fields.optString(7), refresh, maxAge, scrobble);
+    }
+
+    String toStoredJson() {
+        return new JSONArray().put(mode.name()).put(format.name())
                 .put(url).put(artist).put(title).put(album).put(artwork).put(timestamp)
-                .put(refreshSeconds).put(maxAgeSeconds).toString();
-        AppPreferences.of(context).edit().putString(PREFIX + stationId, stored).apply();
+                .put(refreshSeconds).put(maxAgeSeconds).put(scrobbleEnabled).toString();
+    }
+
+    public void save(Context context, String stationId) {
+        AppPreferences.of(context).edit().putString(PREFIX + stationId, toStoredJson()).apply();
     }
 }

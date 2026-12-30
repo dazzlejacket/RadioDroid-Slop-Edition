@@ -56,4 +56,5 @@
     <string name="archives_kexp_out_of_range">The streaming archive of KEXP holds the last two weeks only.</string>
     <string name="archives_open_show">Open</string>
     <string name="archives_unknown_dj">with %1$s</string>
+    <string name="archives_on_air_now">On air now — still recording</string>
 </resources>

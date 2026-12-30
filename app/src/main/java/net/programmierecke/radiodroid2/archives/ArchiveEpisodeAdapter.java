@@ -110,14 +110,30 @@ public class ArchiveEpisodeAdapter extends RecyclerView.Adapter<ArchiveEpisodeAd
         holder.title.setText(episode.showTitle);
         holder.detail.setText(theDetail(holder, episode));
         ImageLoader.loadImage(holder.itemView.getContext(), episode.artworkUrl, holder.artwork);
-        holder.itemView.setOnClickListener(view -> listener.onOpen(episode));
+        if (episode.liveInProgress) {
+            holder.itemView.setOnClickListener(null);
+            holder.itemView.setClickable(false);
+            holder.itemView.setAlpha(0.72f);
+            holder.play.setVisibility(View.GONE);
+        } else {
+            holder.itemView.setAlpha(1f);
+            holder.itemView.setClickable(true);
+            holder.itemView.setOnClickListener(view -> listener.onOpen(episode));
+            holder.play.setVisibility(View.VISIBLE);
+        }
     }
 
     /** The second line of a row: the host and the date of the broadcast. */
     @NonNull
     private static String theDetail(@NonNull Holder holder, @NonNull ArchiveEpisode episode) {
         StringBuilder detail = new StringBuilder();
+        if (episode.liveInProgress) {
+            detail.append(holder.itemView.getContext().getString(R.string.archives_on_air_now));
+        }
         if (episode.dj != null && !episode.dj.isEmpty()) {
+            if (detail.length() > 0) {
+                detail.append(" · ");
+            }
             detail.append(episode.dj);
         }
         if (episode.broadcastDateMs > 0L) {
@@ -146,12 +162,14 @@ public class ArchiveEpisodeAdapter extends RecyclerView.Adapter<ArchiveEpisodeAd
 
     static final class Holder extends RecyclerView.ViewHolder {
         final ImageView artwork;
+        final ImageView play;
         final TextView title;
         final TextView detail;
 
         Holder(@NonNull View itemView) {
             super(itemView);
             artwork = itemView.findViewById(R.id.imageEpisodeArtwork);
+            play = itemView.findViewById(R.id.imageEpisodePlay);
             title = itemView.findViewById(R.id.textViewEpisodeTitle);
             detail = itemView.findViewById(R.id.textViewEpisodeDetail);
         }

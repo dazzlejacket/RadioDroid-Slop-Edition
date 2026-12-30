@@ -204,6 +204,38 @@ class FolderQuerySqlTest {
         }
     }
 
+    /** The reorder statement stays inside the folder whose rows are ordered. */
+    @Test
+    void reorderingAFolderDoesNotTouchStationsOutsideIt() throws Exception {
+        try (PreparedStatement update = connection.prepareStatement(
+                "UPDATE stations SET sortOrder = ? WHERE stationUuid = ? AND folderId IS ?")) {
+            update.setInt(1, 7);
+            update.setString(2, "imported-1");
+            update.setString(3, "imported-playlists:list");
+            assertEquals(1, update.executeUpdate());
+
+            update.setInt(1, 8);
+            update.setString(2, "imported-1");
+            update.setNull(3, java.sql.Types.VARCHAR);
+            assertEquals(0, update.executeUpdate());
+
+            update.setInt(1, 9);
+            update.setString(2, "favourite-1");
+            update.setNull(3, java.sql.Types.VARCHAR);
+            assertEquals(1, update.executeUpdate());
+        }
+
+        try (ResultSet rows = statement.executeQuery(
+                "SELECT stationUuid, sortOrder FROM stations ORDER BY stationUuid")) {
+            assertTrue(rows.next());
+            assertEquals("favourite-1", rows.getString("stationUuid"));
+            assertEquals(9, rows.getInt("sortOrder"));
+            assertTrue(rows.next());
+            assertEquals("imported-1", rows.getString("stationUuid"));
+            assertEquals(7, rows.getInt("sortOrder"));
+        }
+    }
+
     /** The comparison of a column with nothing finds no row at all. */
     @Test
     void aComparisonWithNothingFindsNoRow() throws Exception {

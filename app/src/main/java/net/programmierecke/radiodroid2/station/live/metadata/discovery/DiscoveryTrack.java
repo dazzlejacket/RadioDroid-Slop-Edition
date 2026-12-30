@@ -37,6 +37,12 @@ public final class DiscoveryTrack {
     /** The moment at which the song started, 0 when the source named none. */
     public final long songStartMillis;
 
+    /**
+     * True when the station publishes structured now-playing fields that are
+     * more reliable than the display sentence inside the audio stream.
+     */
+    public final boolean authoritativeNowPlaying;
+
     public DiscoveryTrack(String artist, String title, long stamp) {
         this(artist, title, stamp, false);
     }
@@ -48,17 +54,18 @@ public final class DiscoveryTrack {
     public DiscoveryTrack(String artist, String title, long stamp, boolean requiresAudioIdentity,
                           long currentIntervalDeadline) {
         this(artist, title, stamp, requiresAudioIdentity, currentIntervalDeadline, "",
-                MetadataSourceTier.PLATFORM, MetadataIdentityProof.PLATFORM_MOUNT, 0, "", "");
+                MetadataSourceTier.PLATFORM, MetadataIdentityProof.PLATFORM_MOUNT, 0, "", "", false);
     }
 
     private DiscoveryTrack(String artist, String title, long stamp, boolean requiresAudioIdentity,
                            long currentIntervalDeadline, String bindingKey,
                            MetadataSourceTier tier, MetadataIdentityProof proof, long songStartMillis,
-                           String album, String artworkUrl) {
+                           String album, String artworkUrl, boolean authoritativeNowPlaying) {
         this.artist = artist.trim();
         this.title = title.trim();
         this.album = album.trim();
         this.artworkUrl = artworkUrl;
+        this.authoritativeNowPlaying = authoritativeNowPlaying;
         this.stamp = stamp;
         this.requiresAudioIdentity = requiresAudioIdentity;
         this.currentIntervalDeadline = currentIntervalDeadline;
@@ -79,17 +86,23 @@ public final class DiscoveryTrack {
     public DiscoveryTrack withSource(MetadataSourceTier tier, MetadataIdentityProof proof,
                                      long songStartMillis) {
         return new DiscoveryTrack(artist, title, stamp, requiresAudioIdentity, currentIntervalDeadline,
-                bindingKey, tier, proof, songStartMillis, album, artworkUrl);
+                bindingKey, tier, proof, songStartMillis, album, artworkUrl, authoritativeNowPlaying);
     }
 
     DiscoveryTrack withAlbum(String album, String artworkUrl) {
         return new DiscoveryTrack(artist, title, stamp, requiresAudioIdentity, currentIntervalDeadline,
-                bindingKey, tier, proof, songStartMillis, album, artworkUrl);
+                bindingKey, tier, proof, songStartMillis, album, artworkUrl, authoritativeNowPlaying);
     }
 
     public DiscoveryTrack withBindingKey(String bindingKey) {
         return new DiscoveryTrack(artist, title, stamp, requiresAudioIdentity, currentIntervalDeadline,
-                bindingKey, tier, proof, songStartMillis, album, artworkUrl);
+                bindingKey, tier, proof, songStartMillis, album, artworkUrl, authoritativeNowPlaying);
+    }
+
+    /** Marks the answer as the station's authoritative structured now-playing fields. */
+    public DiscoveryTrack withAuthoritativeNowPlaying() {
+        return new DiscoveryTrack(artist, title, stamp, requiresAudioIdentity, currentIntervalDeadline,
+                bindingKey, tier, proof, songStartMillis, album, artworkUrl, true);
     }
 
     /**
@@ -122,10 +135,11 @@ public final class DiscoveryTrack {
         // and, when the platform names the song it is playing right now, the
         // end of its current-song interval. It must not be thrown away merely
         // because the last poll happened more than a minute ago; long songs
-        // are still the same song. Only an undated record needs continuous
-        // confirmation, because it has no time of its own that says when it
-        // stops being true.
-        return stamp != 0 || now - foundAt <= MAX_AGE_MILLIS;
+        // are still the same song. An undated record with no interval of its
+        // own needs continuous confirmation; an undated record whose platform
+        // published the end of the current song keeps that evidence instead.
+        return stamp != 0 || now - foundAt <= MAX_AGE_MILLIS
+                || (currentIntervalDeadline > 0 && freshnessAt(now) == TrackFreshness.RECENT);
     }
 
     public boolean fresh(long now) {
@@ -133,11 +147,33 @@ public final class DiscoveryTrack {
                 && title.indexOf('\n') < 0 && title.indexOf('\r') < 0
                 && artist.indexOf('\n') < 0 && artist.indexOf('\r') < 0
                 && title.length() <= 1024 && artist.length() <= 1024
-                && (stamp == 0 || freshnessAt(now) == TrackFreshness.RECENT);
+                && ((stamp == 0 && currentIntervalDeadline <= 0)
+                    || freshnessAt(now) == TrackFreshness.RECENT);
     }
 
     public TrackFreshness freshnessAt(long now) {
         return MetadataFreshness.classify(stamp, now, currentIntervalDeadline);
+    }
+
+    /**
+     * How fresh the answer is for publication as the current song.
+     *
+     * <p>An authoritative now-playing endpoint is not merely a hint: while its
+     * answer is continuously confirmed, the station is saying that these
+     * structured fields are the current segment. That currentness evidence is
+     * used without inventing a start timestamp. An undated non-authoritative
+     * answer remains {@link TrackFreshness#UNKNOWN}.</p>
+     */
+    public TrackFreshness publicationFreshnessAt(long now, long foundAt) {
+        if (authoritativeNowPlaying && mayBeShownAsNowPlaying(now, foundAt)) {
+            return TrackFreshness.RECENT;
+        }
+        return freshnessAt(now);
+    }
+
+    /** Whether the platform itself published the end of the current-song interval. */
+    boolean hasCurrentIntervalDeadline() {
+        return currentIntervalDeadline > 0;
     }
 
     public ProviderTrack asProviderTrack() {

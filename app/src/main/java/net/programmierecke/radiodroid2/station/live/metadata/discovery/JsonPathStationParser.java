@@ -89,6 +89,13 @@ final class JsonPathStationParser {
                 deadline = stamp + lease;
                 if (now > deadline) return null;
             }
+            String remainingPath = config.optString("remainingPath", "");
+            if (!remainingPath.isEmpty()) {
+                long remainingSeconds = parseDurationSeconds(readString(root, remainingPath));
+                if (remainingSeconds <= 0) return null;
+                long remainingDeadline = now + remainingSeconds * 1000L;
+                deadline = Math.max(deadline, remainingDeadline);
+            }
             String artwork = readString(root, config.optString("artworkPath", "")).trim();
             if (!artwork.matches("https://[^\\s]+")) artwork = "";
             DiscoveryTrack track = deadline > 0

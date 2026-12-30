@@ -324,3 +324,177 @@ After the checks (`device_cleanup_phone.py`):
   and the manual device checks in this file were run.
 * Android versions below 15 / devices other than this arm64 phone; minSdk 23
   compatibility is checked by lint/unit tests, not by a device run.
+
+---
+
+## 11. Follow-up: desktop metadata/archive port on the Motorola QA build (2026-12-29)
+
+Phone turn: only the QA package `net.programmierecke.radiodroid2.qa` was used
+on Motorola `ZD222N4S4K`. The normal package `net.programmierecke.radiodroid2`
+was not installed over, opened or reset. The desktop and the Retroid were not
+used.
+
+### 11.1 Build, unit tests and lint
+
+Commands were run with JDK 17 and the workspace Android SDK:
+
+```powershell
+.\gradlew.bat testQaDebugUnitTest assembleQaDebug --console=plain
+.\gradlew.bat lintQaDebug --console=plain
+```
+
+Results:
+
+* `testQaDebugUnitTest` + `assembleQaDebug`: **BUILD SUCCESSFUL**.
+* Test-result XML total: **232 suites / 1754 tests / 0 failures / 0 errors /
+  4 skipped**.
+* `lintQaDebug`: **BUILD SUCCESSFUL**. Lint still prints pre-existing quick-fix
+  computation warnings for ellipsis quick fixes in `values-pt-rBR/strings.xml`,
+  but writes the report and passes.
+* Final QA APK: `app/build/outputs/apk/qa/debug/RadioDroid-qa-debug-DEV-0.86.916-slop-14b9bfb4.apk`
+  — 20,856,100 bytes, SHA-256
+  `2ffe822a5d172b644e5e4a7a0415d4a6901e20c8b42fc12748fcb82e798c02a3`.
+* `git diff --check`: exit status 0.
+
+### 11.2 WFMU authoritative now-playing on the final APK
+
+The final APK was installed with `adb install -r` and WFMU Best Available was
+played from the QA favourites. Evidence:
+`verify-wfmu-final-apk.png` and `wfmu-final-apk.log`.
+
+The direct WFMU endpoint answer before playback was artist
+`Ichiro Fujiya &amp; Takeshi Kurihara`, title `Footprints Of Elephant`,
+album `Elephant and a Barbar`. The final APK log then showed:
+
+```text
+METADATA_DISCOVERY result=matched-undated
+METADATA_DISCOVERY source=platform proof=platform-mount start=none
+DIAG what=metadata album=Elephant and a Barbar artist=Ichiro Fujiya & Takeshi Kurihara ... source=discovery title=Footprints Of Elephant
+MEDIASESSION title=Footprints Of Elephant artist=Ichiro Fujiya & Takeshi Kurihara album=Elephant and a Barbar
+scrobbler: preprocessMetadata Ichiro Fujiya & Takeshi Kurihara - Footprints Of Elephant
+```
+
+The malformed ICY display sentence was not published as a song during this run.
+The screenshot showed the same decoded artist/title plus album artwork.
+
+A real music-to-host-speech transition was captured in
+`wfmu-authoritative-hostspeech.log` and `wfmu-authoritative-hostspeech.json`.
+When WFMU's structured answer changed to `set_break_flag=true` /
+`Your host speaks`, the app logged:
+
+```text
+The stream named a song. corroborated=0 title=Your DJ speaks on Freeform Jazz Dance on WFMU
+METADATA_DISCOVERY result=no-current-song
+MEDIASESSION title=null artist=null album=QA WFMU Best Available displayTitle=null subtitle=null
+scrobbler: MetadataInfo(title=, artist=, album=QA WFMU Best Available, ...)
+```
+
+There was no `preprocessMetadata` or `scrobble` line for `Your host speaks`, and
+the embedded `Your DJ speaks ... on WFMU` sentence was not resurrected as music.
+When music returned, the next structured track was published cleanly:
+
+```text
+METADATA_DISCOVERY result=matched-undated
+DIAG what=metadata album=Mighty Vertebrate artist=Anna Butterss ... source=discovery title=Bishop
+MEDIASESSION title=Bishop artist=Anna Butterss album=Mighty Vertebrate
+scrobbler: preprocessMetadata Anna Butterss - Bishop
+```
+
+
+### 11.3 Per-station scrobble opt-out
+
+The QA WFMU row was expanded, **Song information** was opened, **Scrobble this
+station** was switched off and the dialog was saved. Evidence:
+`verify-scrobble-optout-dialog.png`, `verify-scrobble-optout-playing.png`,
+`verify-scrobble-optout-local-ui.png`, `scrobble-optout-device.log` and
+`scrobble-optout-preference.txt`.
+
+The persisted QA preference was captured before restoration:
+
+```xml
+<string name="station_metadata_config_qa-wfmu-best-available">[&quot;AUTOMATIC&quot;,&quot;JSON&quot;,&quot;&quot;,&quot;artist&quot;,&quot;title&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,60,90,false]</string>
+```
+
+With that switch off, the structured WFMU source still found the song inside
+RadioDroid:
+
+```text
+METADATA_DISCOVERY result=matched-undated
+DIAG what=metadata album=Message to Our Folks artist=Art Ensemble Of Chicago ... source=discovery title=Rock Out
+```
+
+but the Android media session stayed empty of song fields:
+
+```text
+MEDIASESSION title=null artist=null album=QA WFMU Best Available displayTitle=null subtitle=null
+scrobbler: MetadataInfo(title=, artist=, album=QA WFMU Best Available, ...)
+```
+
+No `preprocessMetadata` or `scrobble` line for the song appeared in Pano
+Scrobbler's log. The full-player screen still showed the current song locally
+(`Opium` / `Plunge` in `verify-scrobble-optout-local-ui.png`), matching the
+intended Android interpretation of the desktop opt-out: the song can remain
+visible inside RadioDroid, but it is neither submitted by the built-in
+scrobblers nor published to Android media controls for external scrobblers.
+
+After the check the QA-only preference was restored to `true`; the normal user
+package was not involved.
+
+### 11.4 KEXP in-progress archive row
+
+After the final APK install, Archives -> KEXP 90.3 -> Shows was opened on the
+phone. Evidence: `verify-kexp-inprogress-no-play-final.png`.
+
+The newest row read `Wo' Pop` and `On air now — still recording · Darek
+Mazzone · Dec 29, 2026`; it was dimmed and had no trailing play arrow. The
+completed rows below it (`Drive Time`, `The Afternoon Show`, `The Midday Show`,
+and the older rows) retained their normal play affordances.
+
+### 11.5 Internet Archive random playback
+
+The random archive check selected and played the real Internet Archive
+recording `WAPI 1070 AM [Talk 99-5] : February 25, 2017 09:00PM-10:00PM CST`.
+Evidence: `archive-random-device.log`, `verify-archive-paused.png` and
+`verify-archive-resumed.png`.
+
+The archive playback diagnostic was:
+
+```text
+DIAG what=archive_playback source=internet-archive station=Internet Archive resumeMs=0 offsetSeconds=0 windowMs=1488078000000 address=archive.org
+DIAG what=archive_state playing=true positionMs=0
+```
+
+The paused screenshot showed the position held at `2:38 / 1:00:01` in two
+checks; after resume it advanced to `3:29 / 1:00:01`. The archive UI showed the
+duration, seek bar and pause/resume control rather than live-radio-only
+controls.
+
+### 11.6 Limitations still open after this run
+
+* WFMU's host-speech state is represented as an authoritative **no current
+  song** state. The app deliberately does not publish programme/host speech as
+  a song; it also does not yet render a separate local programme/host-speech
+  panel equivalent to the desktop UI.
+* Android archive playback uses a separate ExoPlayer inside `ActivityArchiveShow`.
+  During the random-archive validation the already-playing live stream remained
+  active in parallel. The archive itself paused/resumed correctly, but mutual
+  exclusion between live radio and archive playback remains an Android-specific
+  open issue and was not silently changed in this pass.
+* No real Last.fm or ListenBrainz credentials were used here. Pano Scrobbler's
+  logcat lines were used as device-visible evidence of the MediaSession fields.
+* The actual live Pearl Jam Ten Club stream was not available as a device
+  validation target in this turn. Its reversed trailing-artist examples and
+  ambiguous negative cases are covered by unit tests; the per-station opt-out
+  itself was device-verified on QA WFMU as described in §11.3.
+* Windows desktop, macOS, Linux, Retroid and emulator validation are outside
+  this turn.
+
+### 11.7 Phone state returned
+
+At the end of the turn the QA application was stopped with
+`adb shell am force-stop net.programmierecke.radiodroid2.qa`;
+`pidof net.programmierecke.radiodroid2.qa` printed nothing. No copy of a mock
+server was left running by this pass. The workspace tunnel was present again
+as `UsbFfs tcp:8099 tcp:8099`. The final installed QA build reports
+`versionName=0.86.916-slop` and `lastUpdateTime=2026-12-29 23:06:48`. The
+normal user package was not touched.

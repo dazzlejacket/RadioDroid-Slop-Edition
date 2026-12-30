@@ -92,6 +92,16 @@ object StationPopupMenu {
                         }
                     }
                 }
+                val favouriteManager = (context.applicationContext as RadioDroidApp).favouriteManager
+                if (favouriteManager.has(station.StationUuid)) {
+                    item {
+                        labelRes = R.string.folders_move
+                        icon = R.drawable.ic_folder_black_24dp
+                        callback = {
+                            StationActions.moveToFolder(activity, station)
+                        }
+                    }
+                }
                 item {
                     labelRes = R.string.context_menu_delete
                     icon = R.drawable.ic_delete_black_24dp

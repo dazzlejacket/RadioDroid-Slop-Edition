@@ -1,7 +1,10 @@
 package net.programmierecke.radiodroid2.station.live.metadata.discovery;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import net.programmierecke.radiodroid2.station.live.metadata.TrackFreshness;
 
 import org.junit.jupiter.api.Test;
 
@@ -57,6 +60,29 @@ class DiscoveryTrackTest {
 
         assertTrue(found.mayBeShownAsNowPlaying(NOW, NOW - 120_000),
                 "a long song remains current for the interval the station published");
+    }
+
+    @Test void theAuthoritativeStructuredMarkSurvivesTheCopyingMethods() {
+        DiscoveryTrack found = track(MetadataSourceTier.PLATFORM,
+                MetadataIdentityProof.PLATFORM_MOUNT, 0).withAuthoritativeNowPlaying();
+
+        assertTrue(found.withBindingKey("source").authoritativeNowPlaying);
+        assertTrue(found.withSource(MetadataSourceTier.PLATFORM,
+                MetadataIdentityProof.PLATFORM_MOUNT, 0).authoritativeNowPlaying);
+    }
+
+    @Test void authoritativeStructuredCurrentnessMayBePublishedWithoutAFakeStartTime() {
+        DiscoveryTrack found = track(MetadataSourceTier.PLATFORM,
+                MetadataIdentityProof.PLATFORM_MOUNT, 0).withAuthoritativeNowPlaying();
+
+        assertEquals(TrackFreshness.RECENT, found.publicationFreshnessAt(NOW, NOW - 30_000));
+        assertEquals(TrackFreshness.UNKNOWN, found.publicationFreshnessAt(NOW, NOW - 120_000),
+                "an authoritative answer still needs continuous confirmation");
+        assertEquals(0, found.stamp);
+
+        DiscoveryTrack hint = track(MetadataSourceTier.PLATFORM,
+                MetadataIdentityProof.PLATFORM_MOUNT, 0);
+        assertEquals(TrackFreshness.UNKNOWN, hint.publicationFreshnessAt(NOW, NOW - 30_000));
     }
 
     @Test void aTrackThatNeedsTheAudioIsNotShownWithoutIt() {

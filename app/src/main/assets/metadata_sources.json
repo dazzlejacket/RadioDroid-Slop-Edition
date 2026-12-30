@@ -2,6 +2,26 @@
   "version": 1,
   "sources": [
     {
+      "id": "wfmu",
+      "kind": "wfmu",
+      "identity": "freeform",
+      "endpoint": "https://www.wfmu.org/currentliveshows.php?c=1&json=1",
+      "streams": [
+        "http://stream0.wfmu.org/freeform-best-available",
+        "https://stream0.wfmu.org/freeform-best-available",
+        "http://stream0.wfmu.org/freeform-high.aac",
+        "https://stream0.wfmu.org/freeform-high.aac",
+        "https://stream0.wfmu.org/freeform-extrahigh-primary.aac",
+        "http://stream0.wfmu.org/freeform-extrahigh-primary.aac",
+        "https://stream0.wfmu.org/freeform-128k.mp3",
+        "http://stream0.wfmu.org/freeform-128k.mp3",
+        "http://stream3.wfmu.org/freeform-32k",
+        "https://stream3.wfmu.org/freeform-32k"
+      ],
+      "documentation": "https://www.wfmu.org/currentliveshows.php?c=1&json=1",
+      "note": "Station-owned structured live playlist. The Icecast title is a display sentence and is only a fallback; programme, host-talk and song fields stay separate."
+    },
+    {
       "id": "kexp",
       "kind": "kexp",
       "identity": "kexp",
@@ -71,6 +91,29 @@
       ],
       "documentation": "https://api.instant.audio/data/playlist/11/melodia",
       "note": "Exact measured endpoint explicitly authorized by the owner 2026-10-31. Public but undocumented; no extrapolated station mappings. Poll no more than once per minute. Unverified audio timing; no song scrobbles."
+    },
+    {
+      "id": "ibero909",
+      "kind": "json-path",
+      "identity": "ibero909",
+      "endpoint": "https://ibero909.fm/wp-admin/admin-ajax.php?action=get_radio_playlist",
+      "streams": [
+        "https://noasrv.caster.fm:10182/live",
+        "https://noasrv.caster.fm:10182/stream",
+        "http://noasrv.caster.fm:10182/live",
+        "http://noasrv.caster.fm:10182/stream"
+      ],
+      "homepages": [
+        "ibero909.fm"
+      ],
+      "config": {
+        "artistPath": "data.0.artista",
+        "titlePath": "data.0.cancion",
+        "timestampPath": "data.0.fecha",
+        "timezone": "America/Mexico_City"
+      },
+      "documentation": "https://ibero909.fm/playlist/",
+      "note": "Station-owned playlist endpoint; the official player configuration names the exact stream. The feed is freshness-checked because it has been observed frozen."
     },
     {
       "id": "scrobbleradio-bbc.indieforever",
@@ -2440,16 +2483,30 @@
       "streams": [
         "https://stream.radioparadise.com/flac",
         "https://stream.radioparadise.com/aac-128",
-        "https://stream.radioparadise.com/aac-64"
+        "https://stream.radioparadise.com/aac-64",
+        "https://stream.radioparadise.com/mp3-128",
+        "https://stream.radioparadise.com/mp3-192",
+        "https://stream.radioparadise.com/mp3-320",
+        "https://stream.radioparadise.com/aac-320",
+        "https://stream.radioparadise.com/flacm",
+        "http://stream.radioparadise.com/flac",
+        "http://stream.radioparadise.com/aac-128",
+        "http://stream.radioparadise.com/aac-64",
+        "http://stream.radioparadise.com/mp3-128",
+        "http://stream.radioparadise.com/mp3-192",
+        "http://stream.radioparadise.com/mp3-320",
+        "http://stream.radioparadise.com/aac-320",
+        "http://stream.radioparadise.com/flacm"
       ],
       "config": {
         "artistPath": "artist",
         "titlePath": "title",
         "albumPath": "album",
-        "artworkPath": "cover"
+        "artworkPath": "cover",
+        "remainingPath": "time"
       },
       "documentation": "https://api.radioparadise.com/api/now_playing",
-      "note": "Official Radio Paradise Main Mix live now-playing JSON endpoint."
+      "note": "Official Radio Paradise Main Mix live now-playing JSON endpoint; its time field is the countdown to the end of the current song."
     },
     {
       "id": "radioparadise-mellow",
@@ -2459,16 +2516,22 @@
       "streams": [
         "https://stream.radioparadise.com/mellow-flac",
         "https://stream.radioparadise.com/mellow-128",
-        "https://stream.radioparadise.com/mellow-64"
+        "https://stream.radioparadise.com/mellow-64",
+        "https://stream.radioparadise.com/mellow-flacm",
+        "http://stream.radioparadise.com/mellow-flac",
+        "http://stream.radioparadise.com/mellow-128",
+        "http://stream.radioparadise.com/mellow-64",
+        "http://stream.radioparadise.com/mellow-flacm"
       ],
       "config": {
         "artistPath": "artist",
         "titlePath": "title",
         "albumPath": "album",
-        "artworkPath": "cover"
+        "artworkPath": "cover",
+        "remainingPath": "time"
       },
       "documentation": "https://api.radioparadise.com/api/now_playing",
-      "note": "Official Radio Paradise Mellow Mix live now-playing JSON endpoint."
+      "note": "Official Radio Paradise Mellow Mix live now-playing JSON endpoint; its time field is the countdown to the end of the current song."
     },
     {
       "id": "radioparadise-rock",
@@ -2478,16 +2541,22 @@
       "streams": [
         "https://stream.radioparadise.com/rock-flac",
         "https://stream.radioparadise.com/rock-128",
-        "https://stream.radioparadise.com/rock-64"
+        "https://stream.radioparadise.com/rock-64",
+        "https://stream.radioparadise.com/rock-flacm",
+        "http://stream.radioparadise.com/rock-flac",
+        "http://stream.radioparadise.com/rock-128",
+        "http://stream.radioparadise.com/rock-64",
+        "http://stream.radioparadise.com/rock-flacm"
       ],
       "config": {
         "artistPath": "artist",
         "titlePath": "title",
         "albumPath": "album",
-        "artworkPath": "cover"
+        "artworkPath": "cover",
+        "remainingPath": "time"
       },
       "documentation": "https://api.radioparadise.com/api/now_playing",
-      "note": "Official Radio Paradise Rock Mix (RockIt!) live now-playing JSON endpoint."
+      "note": "Official Radio Paradise Rock Mix (RockIt!) live now-playing JSON endpoint; its time field is the countdown to the end of the current song."
     },
     {
       "id": "radioparadise-global",
@@ -2497,16 +2566,22 @@
       "streams": [
         "https://stream.radioparadise.com/global-flac",
         "https://stream.radioparadise.com/global-128",
-        "https://stream.radioparadise.com/global-64"
+        "https://stream.radioparadise.com/global-64",
+        "https://stream.radioparadise.com/global-flacm",
+        "http://stream.radioparadise.com/global-flac",
+        "http://stream.radioparadise.com/global-128",
+        "http://stream.radioparadise.com/global-64",
+        "http://stream.radioparadise.com/global-flacm"
       ],
       "config": {
         "artistPath": "artist",
         "titlePath": "title",
         "albumPath": "album",
-        "artworkPath": "cover"
+        "artworkPath": "cover",
+        "remainingPath": "time"
       },
       "documentation": "https://api.radioparadise.com/api/now_playing",
-      "note": "Official Radio Paradise Global Mix (The Globe) live now-playing JSON endpoint."
+      "note": "Official Radio Paradise Global Mix (The Globe) live now-playing JSON endpoint; its time field is the countdown to the end of the current song."
     },
     {
       "id": "radioparadise-beyond",
@@ -2516,16 +2591,22 @@
       "streams": [
         "https://stream.radioparadise.com/beyond-flac",
         "https://stream.radioparadise.com/beyond-128",
-        "https://stream.radioparadise.com/beyond-64"
+        "https://stream.radioparadise.com/beyond-64",
+        "https://stream.radioparadise.com/beyond-flacm",
+        "http://stream.radioparadise.com/beyond-flac",
+        "http://stream.radioparadise.com/beyond-128",
+        "http://stream.radioparadise.com/beyond-64",
+        "http://stream.radioparadise.com/beyond-flacm"
       ],
       "config": {
         "artistPath": "artist",
         "titlePath": "title",
         "albumPath": "album",
-        "artworkPath": "cover"
+        "artworkPath": "cover",
+        "remainingPath": "time"
       },
       "documentation": "https://api.radioparadise.com/api/now_playing",
-      "note": "Official Radio Paradise Beyond Mix live now-playing JSON endpoint."
+      "note": "Official Radio Paradise Beyond Mix live now-playing JSON endpoint; its time field is the countdown to the end of the current song."
     },
     {
       "id": "radioparadise-velvet",
@@ -2535,16 +2616,22 @@
       "streams": [
         "https://stream.radioparadise.com/velvet-flac",
         "https://stream.radioparadise.com/velvet-128",
-        "https://stream.radioparadise.com/velvet-64"
+        "https://stream.radioparadise.com/velvet-64",
+        "https://stream.radioparadise.com/velvet-flacm",
+        "http://stream.radioparadise.com/velvet-flac",
+        "http://stream.radioparadise.com/velvet-128",
+        "http://stream.radioparadise.com/velvet-64",
+        "http://stream.radioparadise.com/velvet-flacm"
       ],
       "config": {
         "artistPath": "artist",
         "titlePath": "title",
         "albumPath": "album",
-        "artworkPath": "cover"
+        "artworkPath": "cover",
+        "remainingPath": "time"
       },
       "documentation": "https://api.radioparadise.com/api/now_playing",
-      "note": "Official Radio Paradise Velvet Mix live now-playing JSON endpoint."
+      "note": "Official Radio Paradise Velvet Mix live now-playing JSON endpoint; its time field is the countdown to the end of the current song."
     },
     {
       "id": "radioparadise-parasoul",
@@ -2554,16 +2641,22 @@
       "streams": [
         "https://stream.radioparadise.com/parasoul-flac",
         "https://stream.radioparadise.com/parasoul-128",
-        "https://stream.radioparadise.com/parasoul-64"
+        "https://stream.radioparadise.com/parasoul-64",
+        "https://stream.radioparadise.com/parasoul-flacm",
+        "http://stream.radioparadise.com/parasoul-flac",
+        "http://stream.radioparadise.com/parasoul-128",
+        "http://stream.radioparadise.com/parasoul-64",
+        "http://stream.radioparadise.com/parasoul-flacm"
       ],
       "config": {
         "artistPath": "artist",
         "titlePath": "title",
         "albumPath": "album",
-        "artworkPath": "cover"
+        "artworkPath": "cover",
+        "remainingPath": "time"
       },
       "documentation": "https://api.radioparadise.com/api/now_playing",
-      "note": "Official Radio Paradise ParaSoul Mix live now-playing JSON endpoint."
+      "note": "Official Radio Paradise ParaSoul Mix live now-playing JSON endpoint; its time field is the countdown to the end of the current song."
     },
     {
       "id": "radioparadise-serenity",
@@ -2571,16 +2664,18 @@
       "identity": "radioparadise-serenity",
       "endpoint": "https://api.radioparadise.com/api/now_playing?chan=42",
       "streams": [
-        "https://stream.radioparadise.com/serenity-flac"
+        "https://stream.radioparadise.com/serenity-flac",
+        "http://stream.radioparadise.com/serenity-flac"
       ],
       "config": {
         "artistPath": "artist",
         "titlePath": "title",
         "albumPath": "album",
-        "artworkPath": "cover"
+        "artworkPath": "cover",
+        "remainingPath": "time"
       },
       "documentation": "https://api.radioparadise.com/api/now_playing",
-      "note": "Official Radio Paradise Serenity Mix live now-playing JSON endpoint."
+      "note": "Official Radio Paradise Serenity Mix live now-playing JSON endpoint; its time field is the countdown to the end of the current song."
     },
     {
       "id": "radioparadise-kfat",
@@ -2590,16 +2685,22 @@
       "streams": [
         "https://stream.radioparadise.com/kfat-flac",
         "https://stream.radioparadise.com/kfat-128",
-        "https://stream.radioparadise.com/kfat-64"
+        "https://stream.radioparadise.com/kfat-64",
+        "https://stream.radioparadise.com/kfat-flacm",
+        "http://stream.radioparadise.com/kfat-flac",
+        "http://stream.radioparadise.com/kfat-128",
+        "http://stream.radioparadise.com/kfat-64",
+        "http://stream.radioparadise.com/kfat-flacm"
       ],
       "config": {
         "artistPath": "artist",
         "titlePath": "title",
         "albumPath": "album",
-        "artworkPath": "cover"
+        "artworkPath": "cover",
+        "remainingPath": "time"
       },
       "documentation": "https://api.radioparadise.com/api/now_playing",
-      "note": "Official Radio Paradise KFAT live now-playing JSON endpoint."
+      "note": "Official Radio Paradise KFAT live now-playing JSON endpoint; its time field is the countdown to the end of the current song."
     },
     {
       "id": "somafm-7soul",

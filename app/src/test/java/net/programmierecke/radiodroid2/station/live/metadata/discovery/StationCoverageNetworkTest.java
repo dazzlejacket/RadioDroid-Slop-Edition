@@ -337,7 +337,10 @@ class StationCoverageNetworkTest {
      * song.
      */
     @Test void theKeyOfASongIsTheSameOnBothSides() {
-        assertEquals(SongIdentity.key("Title") + "\0" + SongIdentity.key("Artist"),
+        // The order of the key is deterministic, but the proof itself compares
+        // the two parts without depending on whether the stream wrote
+        // Artist - Title or Title - Artist.
+        assertEquals(SongIdentity.key("Artist") + "\0" + SongIdentity.key("Title"),
                 ExternalTimingVerifier.songKey("Artist", "Title"));
     }
 }

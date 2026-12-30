@@ -27,6 +27,7 @@ class SongIdentityTest {
     @Test void aCorrectNameIsNotChanged() {
         assertEquals("Café", SongIdentity.repairEncoding("Café"));
         assertEquals("Björk", SongIdentity.repairEncoding("Björk"));
+        assertEquals("Gravity’s Pull", SongIdentity.repairEncoding("Gravity’s Pull"));
     }
 
     @Test void spacesArePutIntoOneShape() {
@@ -36,6 +37,13 @@ class SongIdentityTest {
     @Test void theIdentityIgnoresTheCase() {
         assertEquals(SongIdentity.key("Greylock Mansion - Catafalque"),
                 SongIdentity.key("greylock mansion - catafalque"));
+    }
+
+    @Test void theIdentityIgnoresADroppedApostrophe() {
+        // Measured on KEXP 2026-12-29: the stream wrote "Gravitys Pull"
+        // while the station API wrote "Gravity’s Pull".
+        assertEquals(SongIdentity.key("Gravity’s Pull"), SongIdentity.key("Gravitys Pull"));
+        assertEquals(SongIdentity.key("Don't Stop"), SongIdentity.key("Dont Stop"));
     }
 
     @Test void anEmptyTextStaysEmpty() {

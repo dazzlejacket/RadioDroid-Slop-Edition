@@ -74,6 +74,15 @@ public class ArchiveTrackAdapter extends RecyclerView.Adapter<ArchiveTrackAdapte
             holder.offset.setVisibility(View.VISIBLE);
             holder.offset.setText(ArchiveTracklist.formatTheTime(track.offsetSeconds * 1000L));
             holder.play.setVisibility(View.VISIBLE);
+            holder.itemView.setClickable(true);
+            holder.itemView.setOnClickListener(view -> listener.onSeek(track));
+        } else if (track.hasAudioUrl()) {
+            holder.offset.setVisibility(View.VISIBLE);
+            holder.offset.setText(track.durationSeconds > 0L
+                    ? ArchiveTracklist.formatTheTime(track.durationSeconds * 1000L)
+                    : "#" + (position + 1));
+            holder.play.setVisibility(View.VISIBLE);
+            holder.itemView.setClickable(true);
             holder.itemView.setOnClickListener(view -> listener.onSeek(track));
         } else {
             holder.offset.setVisibility(View.GONE);

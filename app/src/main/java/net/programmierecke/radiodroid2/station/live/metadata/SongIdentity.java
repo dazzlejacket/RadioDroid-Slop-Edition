@@ -79,7 +79,20 @@ public final class SongIdentity {
      * so that two sides can be compared.
      */
     public static String key(String text) {
-        return clean(text).toLowerCase(Locale.ROOT);
+        String cleaned = clean(text);
+        StringBuilder out = new StringBuilder(cleaned.length());
+        for (int i = 0; i < cleaned.length(); i++) {
+            char c = cleaned.charAt(i);
+            // Stations sometimes drop the apostrophe of a name while their
+            // structured interface keeps it. The mark does not change the
+            // identity of the song for a comparison; the text that is shown
+            // keeps it exactly as the winning source wrote it.
+            if (c == '\'' || c == '\u2018' || c == '\u2019' || c == '`' || c == '\u00b4') {
+                continue;
+            }
+            out.append(c);
+        }
+        return out.toString().toLowerCase(Locale.ROOT);
     }
 
     /**
@@ -155,6 +168,16 @@ public final class SongIdentity {
     public static String repairEncoding(String text) {
         if (text == null || text.isEmpty()) {
             return text == null ? "" : text;
+        }
+        // ISO-8859-1 can write only the first 256 Unicode code points. A
+        // correct name with a letter outside of them, for example the curly
+        // apostrophe that KEXP's API uses, must not be fed through the repair:
+        // the encoding would replace that letter with a question mark and the
+        // repair would destroy the correct text it was meant to protect.
+        for (int i = 0; i < text.length(); i++) {
+            if (text.charAt(i) > 0xff) {
+                return text;
+            }
         }
         byte[] latin1;
         try {

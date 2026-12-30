@@ -37,5 +37,28 @@ class FolderTilePlannerTest {
 
         assertEquals(2, summary.stationCount);
         assertEquals("https://example.org/b.png", summary.artworkUrl);
+        assertEquals(Collections.singletonList("https://example.org/b.png"), summary.artworkUrls);
+    }
+
+    @Test
+    void aFolderTileCollectsUpToFourDistinctArtworksInOrder() {
+        List<FolderTreeBuilder.FolderItem> folders = Collections.singletonList(
+                new FolderTreeBuilder.FolderItem("root", "Root", null, 0));
+        Map<String, List<StationEntity>> stations = new HashMap<>();
+        stations.put("root", Arrays.asList(
+                station("a", "https://example.org/a.png"),
+                station("b", "https://example.org/b.png"),
+                station("c", "https://example.org/a.png"),
+                station("d", "https://example.org/d.png"),
+                station("e", "https://example.org/e.png"),
+                station("f", "https://example.org/f.png")));
+
+        FolderTilePlanner.Summary summary = FolderTilePlanner.summarize("root", folders, stations);
+
+        assertEquals(Arrays.asList(
+                "https://example.org/a.png",
+                "https://example.org/b.png",
+                "https://example.org/d.png",
+                "https://example.org/e.png"), summary.artworkUrls);
     }
 }

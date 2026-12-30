@@ -36,6 +36,8 @@ public final class InternetArchiveClient {
     /** The largest answer the app accepts. */
     private static final long MAX_BODY_BYTES = 4L * 1024L * 1024L;
 
+    private static final long MAX_SEARCH_RESULTS = 10_000L;
+
     private final OkHttpClient httpClient;
 
     public InternetArchiveClient(@NonNull OkHttpClient httpClient) {
@@ -93,6 +95,7 @@ public final class InternetArchiveClient {
                 .addQueryParameter("page", String.valueOf(Math.max(1, page)));
         url.addQueryParameter("fl[]", "identifier");
         url.addQueryParameter("fl[]", "title");
+        url.addQueryParameter("fl[]", "date");
         url.addQueryParameter("fl[]", "year");
         url.addQueryParameter("fl[]", "description");
         url.addQueryParameter("fl[]", "collection");
@@ -110,11 +113,23 @@ public final class InternetArchiveClient {
     /** Reads one item of the archive, with the address of its audio. */
     @NonNull
     public Outcome<ArchiveEpisode> item(@NonNull String identifier, @NonNull String station) {
+        Outcome<InternetArchiveJson.ItemWithTracks> full = itemWithTracks(identifier, station);
+        if (full.successful && full.value != null) {
+            return Outcome.ok(full.value.episode);
+        }
+        return Outcome.failure(full.statusCode, full.errorMessage);
+    }
+
+    /** Reads one item of the archive together with its ordered audio tracks when multi-file. */
+    @NonNull
+    public Outcome<InternetArchiveJson.ItemWithTracks> itemWithTracks(@NonNull String identifier,
+                                                                      @NonNull String station) {
         HttpUrl url = HttpUrl.get("https://archive.org/metadata/" + identifier).newBuilder().build();
         return get(url, body -> {
-            ArchiveEpisode episode = InternetArchiveJson.parseItem(body, station);
-            return episode != null ? Outcome.ok(episode)
-                    : Outcome.<ArchiveEpisode>failure(0, "This recording cannot be played.");
+            InternetArchiveJson.ItemWithTracks item =
+                    InternetArchiveJson.parseItemWithTracks(body, station);
+            return item != null ? Outcome.ok(item)
+                    : Outcome.<InternetArchiveJson.ItemWithTracks>failure(0, "This recording cannot be played.");
         });
     }
 
@@ -135,7 +150,7 @@ public final class InternetArchiveClient {
         if (pages <= 1L) {
             return first;
         }
-        long page = 1L + (Math.abs(seed) % pages);
+        long page = randomPage(first.value.numFound, ROWS_PER_PAGE, seed);
         if (page == 1L) {
             return first;
         }
@@ -144,9 +159,23 @@ public final class InternetArchiveClient {
         return chosen.successful ? chosen : first;
     }
 
+    static long randomPage(long numFound, int rowsPerPage, long seed) {
+        if (numFound <= 0L || rowsPerPage <= 0) {
+            return 1L;
+        }
+        long pages = (numFound + rowsPerPage - 1L) / rowsPerPage;
+        long reachablePages = Math.max(1L, MAX_SEARCH_RESULTS / rowsPerPage);
+        long boundedPages = Math.min(pages, reachablePages);
+        long modulo = seed % boundedPages;
+        if (modulo < 0L) {
+            modulo += boundedPages;
+        }
+        return 1L + modulo;
+    }
+
     /** Puts the kind and the years around the query of the user. */
     @NonNull
-    private static String withAudioAndYears(@NonNull String query,
+    static String withAudioAndYears(@NonNull String query,
                                             @Nullable Integer yearFrom,
                                             @Nullable Integer yearTo) {
         StringBuilder builder = new StringBuilder("(").append(query).append(")");
@@ -155,7 +184,7 @@ public final class InternetArchiveClient {
             int to = yearTo != null ? yearTo : 2030;
             builder.append(" AND year:[").append(from).append(" TO ").append(to).append("]");
         }
-        builder.append(" AND mediatype:(audio)");
+        builder.append(" AND (mediatype:(audio) OR mediatype:(etree))");
         return builder.toString();
     }
 

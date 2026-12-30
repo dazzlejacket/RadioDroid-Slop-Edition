@@ -45,6 +45,17 @@ class PlatformDiscoveryTest {
         assertFalse(lease.accept("station",track,361001));
         assertEquals(0,track.stamp);
         assertTrue(lease.accept("station",new DiscoveryTrack("Artist","Next",0),400000));
+
+        DiscoveryTrack countdown=new DiscoveryTrack("Artist","Long Song",0,false,
+                1_700_000_000_000L);
+        assertTrue(lease.accept("station",countdown,1_000_000),
+                "a platform-published countdown is not treated as a frozen undated title");
+        assertEquals(0,countdown.stamp);
+
+        DiscoveryTrack authoritative = new DiscoveryTrack("Artist", "Long Song", 0)
+                .withAuthoritativeNowPlaying();
+        assertTrue(lease.accept("station", authoritative, 1_000_000),
+                "a station-owned structured current answer may repeat for the length of a long song");
     }
     @Test void azuracastLongSongRequiresFreshElapsedAndBoundedDuration() {
         long now=1793448000000L;

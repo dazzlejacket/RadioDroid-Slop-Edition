@@ -35,9 +35,14 @@ public final class MediaMetadataFactory {
      * @param metadata the metadata of the track that is playing
      */
     public static MediaMetadata buildMediaMetadata(@NonNull NormalizedTrackMetadata metadata) {
+        return buildMediaMetadata(metadata, true);
+    }
+
+    public static MediaMetadata buildMediaMetadata(@NonNull NormalizedTrackMetadata metadata,
+                                                    boolean stationScrobblingAllowed) {
         // A recent external play-log record does not establish what a delayed relay is playing.
         // Keep it in the UI with its freshness label, but do not offer it to scrobblers as heard audio.
-        if (!metadata.mayPublishSongTags()) {
+        if (!stationScrobblingAllowed || !metadata.mayPublishSongTags()) {
             return buildMediaMetadata("", "", metadata.getStationName());
         }
         MediaMetadata.Builder builder = new MediaMetadata.Builder();
@@ -86,6 +91,20 @@ public final class MediaMetadataFactory {
         }
 
         return builder.build();
+    }
+
+    /**
+     * Whether the album that artwork lookup found may fill the album field.
+     *
+     * <p>The album of the artwork is only a fallback for a stream that did
+     * not name an album. A station-owned playlist entry that names the album
+     * is stronger evidence than the release the artwork search happened to
+     * choose, so it must never be overwritten by that search.</p>
+     */
+    public static boolean shouldUseArtworkAlbum(@Nullable String metadataAlbum,
+                                                 @Nullable String stationName) {
+        String album = metadataAlbum == null ? "" : metadataAlbum.trim();
+        return album.isEmpty() || album.equals(stationName == null ? "" : stationName);
     }
 
     /**

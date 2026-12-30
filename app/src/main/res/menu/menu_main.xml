@@ -9,6 +9,7 @@
         android:id="@+id/action_search"
         android:title="@string/action_search"
         android:icon="@drawable/ic_search_24dp"
+        app:iconTint="?attr/colorOnSurfaceVariant"
         app:actionViewClass="androidx.appcompat.widget.SearchView"
         android:nextFocusDown="@+id/action_set_sleep_timer"
         app:showAsAction="always|collapseActionView" />

@@ -207,6 +207,80 @@ class JsonPathStationParserTest {
     }
 
     @Test
+    void radioParadiseCountdownMakesAnUndatedCurrentSongPublishableWithoutInventingItsStart() throws Exception {
+        long now = 1_797_000_000_000L;
+        JSONObject config = config("{\"artistPath\":\"artist\",\"titlePath\":\"title\","
+                + "\"albumPath\":\"album\",\"artworkPath\":\"cover\",\"remainingPath\":\"time\"}");
+        DiscoveryTrack track = JsonPathStationParser.parse(config,
+                "{\"time\":138,\"artist\":\"Blonde Redhead\",\"title\":\"Blood Spilled\","
+                        + "\"album\":\"Blood Spilled\",\"cover\":\"https://img.radioparadise.com/covers/l/32574.jpg\"}",
+                now);
+
+        assertNotNull(track);
+        assertEquals(0, track.stamp, "the countdown is not a fabricated song-start timestamp");
+        assertEquals(net.programmierecke.radiodroid2.station.live.metadata.TrackFreshness.RECENT,
+                track.freshnessAt(now));
+        assertTrue(track.mayBeShownAsNowPlaying(now, now - 120_000));
+        assertEquals(net.programmierecke.radiodroid2.station.live.metadata.TrackFreshness.RECENT,
+                track.freshnessAt(now + 137_000));
+        assertEquals(net.programmierecke.radiodroid2.station.live.metadata.TrackFreshness.STALE,
+                track.freshnessAt(now + 139_000));
+        assertFalse(track.mayBeShownAsNowPlaying(now + 139_000, now));
+    }
+
+    @Test
+    void bundledIberoEntryReadsItsStationOwnedSpanishPlaylist() throws Exception {
+        Path asset = Path.of("src/main/assets/metadata_sources.json");
+        if (!Files.isRegularFile(asset)) asset = Path.of("app/src/main/assets/metadata_sources.json");
+        DiscoveryRegistry registry = new DiscoveryRegistry(
+                new String(Files.readAllBytes(asset), StandardCharsets.UTF_8));
+        for (String stream : new String[] {
+                "http://noasrv.caster.fm:10182/stream",
+                "https://noasrv.caster.fm:10182/live"}) {
+            DiscoveryRegistry.Entry entry = registry.find(okhttp3.HttpUrl.get(stream), "");
+            assertNotNull(entry, stream);
+            assertEquals("ibero909", entry.id);
+        }
+        DiscoveryRegistry.Entry entry = registry.find(
+                okhttp3.HttpUrl.get("http://noasrv.caster.fm:10182/stream"), "");
+        long start = java.time.ZonedDateTime.of(2026, 12, 29, 16, 0, 0, 0,
+                java.time.ZoneId.of("America/Mexico_City")).toInstant().toEpochMilli();
+        String body = "{\"success\":true,\"data\":[{\"cancion\":\"LOS MUEBLES DE ACAPULCO\","
+                + "\"artista\":\"PASTE RABIOSO\",\"fecha\":\"12/29/2026 16:00:00\"}]}";
+        DiscoveryTrack track = JsonPathStationParser.parse(entry.config, body, start + 60_000);
+        assertNotNull(track);
+        assertEquals("PASTE RABIOSO", track.artist);
+        assertEquals("LOS MUEBLES DE ACAPULCO", track.title);
+        assertEquals(start, track.stamp);
+        assertTrue(track.fresh(start + 60_000));
+        assertNull(JsonPathStationParser.parse(entry.config, body, start + 11 * 60_000L),
+                "a frozen Ibero playlist must not be published as now playing");
+    }
+
+    @Test
+    void bundledRadioParadiseEntriesUseTheCountdownAndMatchFlacVariants() throws Exception {
+        Path asset = Path.of("src/main/assets/metadata_sources.json");
+        if (!Files.isRegularFile(asset)) asset = Path.of("app/src/main/assets/metadata_sources.json");
+        DiscoveryRegistry registry = new DiscoveryRegistry(
+                new String(Files.readAllBytes(asset), StandardCharsets.UTF_8));
+        for (String stream : new String[] {
+                "https://stream.radioparadise.com/flac",
+                "https://stream.radioparadise.com/flacm",
+                "http://stream.radioparadise.com/flac",
+                "https://stream.radioparadise.com/aac-320",
+                "https://stream.radioparadise.com/mp3-128"}) {
+            DiscoveryRegistry.Entry entry = registry.find(okhttp3.HttpUrl.get(stream), "");
+            assertNotNull(entry, stream);
+            assertEquals("radioparadise-main-mix", entry.id);
+            assertEquals("time", entry.config.optString("remainingPath"));
+        }
+        DiscoveryRegistry.Entry beyond = registry.find(
+                okhttp3.HttpUrl.get("https://stream.radioparadise.com/beyond-flacm"), "");
+        assertNotNull(beyond);
+        assertEquals("radioparadise-beyond", beyond.id);
+    }
+
+    @Test
     void textCleanerKeepsSongIdentityAndRemovesFuel() {
         assertEquals("Song", ScrobbleTextCleaner.cleanTitle("Song (Remastered 2011)"));
         assertEquals("Song", ScrobbleTextCleaner.cleanTitle("Song - Radio Edit"));

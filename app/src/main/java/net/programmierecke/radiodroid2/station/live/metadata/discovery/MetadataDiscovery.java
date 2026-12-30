@@ -69,6 +69,7 @@ public final class MetadataDiscovery implements AutoCloseable {
     private StationFacts facts = new StationFacts(null, null, "");
     private String mode = "disabled";
     private String manualId = "";
+    private boolean selectedAuthoritativeNowPlaying;
 
     public MetadataDiscovery(OkHttpClient shared, DiscoveryRegistry registry, Listener listener) {
         this(shared, registry, null, listener, () -> 0L, 15_000);
@@ -144,16 +145,33 @@ public final class MetadataDiscovery implements AutoCloseable {
         this.mode = mode;
         this.manualId = manualId == null ? "" : manualId;
         HttpUrl stream = facts.streamUrl;
-        boolean exactRegisteredQuery = stream != null && registry.find(facts, "") != null
+        DiscoveryRegistry.Entry exactEntry = stream != null && registry != null
+                ? registry.find(facts, "") : null;
+        boolean exactRegisteredQuery = exactEntry != null
                 && DiscoverySecurity.allowedUrl(stream.newBuilder().query(null).build());
-        if (!enabled || !directNetwork || "disabled".equals(mode)
-                || (!PlatformEndpointResolver.safeStream(stream) && !exactRegisteredQuery)) return;
+        boolean mayRun = enabled && directNetwork && !"disabled".equals(mode)
+                && (PlatformEndpointResolver.safeStream(stream) || exactRegisteredQuery);
+        selectedAuthoritativeNowPlaying = mayRun && !"manual".equals(mode)
+                && exactEntry != null && "wfmu".equals(exactEntry.kind)
+                && "freeform".equals(exactEntry.identity);
+        if (!mayRun) return;
         long token = generation;
         pending = worker.schedule(() -> poll(token, 0), initialDelayMillis, TimeUnit.MILLISECONDS);
     }
 
     public synchronized boolean isCurrent(long token) {
         return !closed && token == generation;
+    }
+
+    /**
+     * Whether the selected stream is bound to a station-owned structured
+     * now-playing answer whose fields are more reliable than the stream's
+     * display sentence. The player uses this to avoid showing that sentence
+     * while the authoritative endpoint is being fetched or is temporarily
+     * unavailable.
+     */
+    public synchronized boolean selectedStationHasAuthoritativeNowPlaying() {
+        return selectedAuthoritativeNowPlaying;
     }
 
     private void poll(long token, int failures) {
@@ -173,11 +191,11 @@ public final class MetadataDiscovery implements AutoCloseable {
         Long customDelayMillis = null;
         boolean validEmptyResult = false;
         try {
-            DiscoveryRegistry.Entry kexpEntry = !"manual".equals(mode) && registry != null
+            DiscoveryRegistry.Entry exactEntry = !"manual".equals(mode) && registry != null
                     ? registry.find(facts, "") : null;
-            if (kexpEntry != null && "kexp".equals(kexpEntry.kind) && "kexp".equals(kexpEntry.identity)) {
+            if (exactEntry != null && "kexp".equals(exactEntry.kind) && "kexp".equals(exactEntry.identity)) {
                 final long[] requests = {0};
-                MetadataSourceResolver.SourceDocument doc = fetch(token, kexpEntry.endpoint, deadline, requests, null);
+                MetadataSourceResolver.SourceDocument doc = fetch(token, exactEntry.endpoint, deadline, requests, null);
                 if (doc != null) {
                     String mime = doc.contentType.split(";", 2)[0].trim().toLowerCase(Locale.ROOT);
                     if (mime.equals("application/json") || mime.endsWith("+json")) {
@@ -185,7 +203,7 @@ public final class MetadataDiscovery implements AutoCloseable {
                         long nowMillis = System.currentTimeMillis();
                         long bufferedMillis = Math.max(0L, bufferDelayProvider.getBufferedAudioMillis());
                         KexpPlayTimeline.Selection selection = kexpSynchronizer.ingest(plays, nowMillis, bufferedMillis);
-                        winner = new SourceCandidate(kexpEntry.endpoint, kexpEntry.kind,
+                        winner = new SourceCandidate(exactEntry.endpoint, exactEntry.kind,
                                 MetadataSourceTier.PLATFORM, MetadataIdentityProof.PLATFORM_MOUNT,
                                 "KEXP station-owned play timeline synchronized with buffered audio");
                         if (selection.track != null) {
@@ -197,6 +215,33 @@ public final class MetadataDiscovery implements AutoCloseable {
                             validEmptyResult = true;
                         }
                         customDelayMillis = kexpSynchronizer.nextCheckDelayMillis(selection, nowMillis);
+                    }
+                }
+            } else if (exactEntry != null && "wfmu".equals(exactEntry.kind)
+                    && "freeform".equals(exactEntry.identity)) {
+                final long[] requests = {0};
+                MetadataSourceResolver.SourceDocument doc = fetch(token, exactEntry.endpoint, deadline, requests, null);
+                if (doc != null) {
+                    String mime = doc.contentType.split(";", 2)[0].trim().toLowerCase(Locale.ROOT);
+                    if (mime.equals("application/json") || mime.endsWith("+json")) {
+                        WfmuNowPlaying nowPlaying = WfmuNowPlaying.parse(doc.body);
+                        if (nowPlaying != null) {
+                            winner = new SourceCandidate(exactEntry.endpoint, exactEntry.kind,
+                                    MetadataSourceTier.PLATFORM, MetadataIdentityProof.PLATFORM_MOUNT,
+                                    "WFMU station-owned structured live playlist");
+                            DiscoveryTrack music = nowPlaying.track();
+                            if (music != null) {
+                                track = music.withSource(winner.tier, winner.proof, music.stamp)
+                                        .withBindingKey(winner.getKey())
+                                        .withAuthoritativeNowPlaying();
+                                if (!undatedLease.accept(facts.streamUrl + "\n" + track.bindingKey,
+                                        track, TimeUnit.NANOSECONDS.toMillis(System.nanoTime()))) {
+                                    track = null;
+                                }
+                            } else {
+                                validEmptyResult = true;
+                            }
+                        }
                     }
                 }
             } else {

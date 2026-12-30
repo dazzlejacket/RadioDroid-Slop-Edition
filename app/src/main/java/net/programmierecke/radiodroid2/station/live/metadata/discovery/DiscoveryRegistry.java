@@ -67,7 +67,7 @@ public final class DiscoveryRegistry {
                     || !safePath(config.optString("titlePath", ""))) {
                 throw new JSONException("Missing json-path field mapping");
             }
-            for (String key : new String[]{"albumPath", "artworkPath", "timestampPath", "durationPath"}) {
+            for (String key : new String[]{"albumPath", "artworkPath", "timestampPath", "durationPath", "remainingPath"}) {
                 String value = config.optString(key, "");
                 if (!value.isEmpty() && !safePath(value)) {
                     throw new JSONException("Invalid json-path " + key);

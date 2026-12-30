@@ -229,6 +229,9 @@ public interface StationDao {
     @Query("UPDATE stations SET sortOrder = :sortOrder WHERE stationUuid = :uuid")
     void setSortOrder(@NonNull String uuid, int sortOrder);
 
+    @Query("UPDATE stations SET sortOrder = :sortOrder WHERE stationUuid = :uuid AND folderId IS :folderId")
+    int setSortOrderInFolder(@NonNull String uuid, @Nullable String folderId, int sortOrder);
+
     /** The full text search over the station names, tags, countries and languages. */
     @RawQuery
     @NonNull

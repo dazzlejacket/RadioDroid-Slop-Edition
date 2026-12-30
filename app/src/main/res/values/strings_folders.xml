@@ -54,6 +54,7 @@
     <string name="folders_more">More actions for the folder</string>
     <string name="folders_unfiled">Favourites without a folder</string>
     <string name="folders_organize">Auto-organize</string>
+    <string name="folders_manage">Manage folders</string>
     <string name="folders_preview_title">Preview unfiled favorites</string>
     <string name="folders_preview_row">%1$s · %2$s</string>
     <string name="folders_undo">Undo</string>
