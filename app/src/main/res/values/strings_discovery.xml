@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_for_you">For You</string>
+    <string name="discovery_subtitle_personalized">Based on your listening: %1$s</string>
+    <string name="discovery_subtitle_cold_start">Popular picks to get started. Star or play stations to personalize this feed.</string>
+    <string name="discovery_dismissed_snackbar">Hidden %1$s from For You</string>
+    <string name="discovery_undo">Undo</string>
+    <string name="discovery_reset_hidden">Reset hidden (%1$d)</string>
+    <string name="discovery_empty">No recommendations available right now. Pull to refresh.</string>
+</resources>

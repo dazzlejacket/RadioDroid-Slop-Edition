@@ -18,6 +18,7 @@ import androidx.viewpager.widget.ViewPager;
 
 import com.google.android.material.tabs.TabLayout;
 
+import net.programmierecke.radiodroid2.discovery.FragmentForYou;
 import net.programmierecke.radiodroid2.interfaces.IFragmentRefreshable;
 import net.programmierecke.radiodroid2.interfaces.IFragmentSearchable;
 import net.programmierecke.radiodroid2.station.FragmentStations;
@@ -38,7 +39,7 @@ public class FragmentTabs extends Fragment implements IFragmentRefreshable, IFra
 
     // Note: the actual order of tabs is defined
     // further down when populating the ViewPagerAdapter
-    private static final int IDX_LOCAL = 0;
+    private static final int IDX_FOR_YOU = 0;
     private static final int IDX_TOP_CLICK = 1;
     private static final int IDX_TOP_VOTE = 2;
     private static final int IDX_CHANGED_LATELY = 3;
@@ -46,7 +47,8 @@ public class FragmentTabs extends Fragment implements IFragmentRefreshable, IFra
     private static final int IDX_TAGS = 5;
     private static final int IDX_COUNTRIES = 6;
     private static final int IDX_LANGUAGES = 7;
-    private static final int IDX_SEARCH = 8;
+    private static final int IDX_LOCAL = StationTabPlan.LOCAL_LOGICAL_INDEX;
+    private static final int IDX_SEARCH = 9;
 
     public static ViewPager viewPager;
 
@@ -57,9 +59,9 @@ public class FragmentTabs extends Fragment implements IFragmentRefreshable, IFra
     private String queuedSearchQuery; // Search may be requested before onCreateView so we should wait
     private StationsFilter.SearchStyle queuedSearchStyle;
 
-    private final Fragment[] fragments = new Fragment[9];
+    private final Fragment[] fragments = new Fragment[10];
     private final String[] addresses = new String[]{
-            itsAdressWWWLocal,
+            "",
             itsAdressWWWTopClick,
             itsAdressWWWTopVote,
             itsAdressWWWChangedLately,
@@ -67,6 +69,7 @@ public class FragmentTabs extends Fragment implements IFragmentRefreshable, IFra
             itsAdressWWWTags,
             itsAdressWWWCountries,
             itsAdressWWWLanguages,
+            itsAdressWWWLocal,
             ""
     };
 
@@ -182,7 +185,7 @@ public class FragmentTabs extends Fragment implements IFragmentRefreshable, IFra
             addresses[IDX_LOCAL] = "json/stations/bycountrycodeexact/" + countryCode + "?order=clickcount&reverse=true";
         }
 
-        fragments[IDX_LOCAL] = new FragmentStations();
+        fragments[IDX_FOR_YOU] = new FragmentForYou();
         fragments[IDX_TOP_CLICK] = new FragmentStations();
         fragments[IDX_TOP_VOTE] = new FragmentStations();
         fragments[IDX_CHANGED_LATELY] = new FragmentStations();
@@ -190,6 +193,7 @@ public class FragmentTabs extends Fragment implements IFragmentRefreshable, IFra
         fragments[IDX_TAGS] = new FragmentCategories();
         fragments[IDX_COUNTRIES] = new FragmentCategories();
         fragments[IDX_LANGUAGES] = new FragmentCategories();
+        fragments[IDX_LOCAL] = new FragmentStations();
         fragments[IDX_SEARCH] = new FragmentStations();
 
         for (int i=0;i<fragments.length;i++) {
@@ -215,9 +219,7 @@ public class FragmentTabs extends Fragment implements IFragmentRefreshable, IFra
 
         FragmentManager m = getChildFragmentManager();
         ViewPagerAdapter adapter = new ViewPagerAdapter(m);
-        if (countryCode != null){
-            adapter.addFragment(fragments[IDX_LOCAL], R.string.action_local);
-        }
+        adapter.addFragment(fragments[IDX_FOR_YOU], R.string.action_for_you);
         adapter.addFragment(fragments[IDX_TOP_CLICK], R.string.action_top_click);
         adapter.addFragment(fragments[IDX_TOP_VOTE], R.string.action_top_vote);
         adapter.addFragment(fragments[IDX_CHANGED_LATELY], R.string.action_changed_lately);
@@ -225,6 +227,9 @@ public class FragmentTabs extends Fragment implements IFragmentRefreshable, IFra
         adapter.addFragment(fragments[IDX_TAGS], R.string.action_tags);
         adapter.addFragment(fragments[IDX_COUNTRIES], R.string.action_countries);
         adapter.addFragment(fragments[IDX_LANGUAGES], R.string.action_languages);
+        if (countryCode != null){
+            adapter.addFragment(fragments[IDX_LOCAL], R.string.action_local);
+        }
         adapter.addFragment(fragments[IDX_SEARCH], R.string.action_search);
         viewPager.setAdapter(adapter);
     }
@@ -269,6 +274,8 @@ public class FragmentTabs extends Fragment implements IFragmentRefreshable, IFra
         Fragment fragment = getCurrentFragment();
         if (fragment instanceof FragmentBase) {
             ((FragmentBase) fragment).DownloadUrl(true);
+        } else if (fragment instanceof IFragmentRefreshable) {
+            ((IFragmentRefreshable) fragment).Refresh();
         }
     }
 

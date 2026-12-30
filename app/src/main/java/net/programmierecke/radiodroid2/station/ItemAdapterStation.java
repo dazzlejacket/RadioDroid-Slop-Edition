@@ -89,6 +89,7 @@ public class ItemAdapterStation
     private StationsFilter.FilterType filterType = StationsFilter.FilterType.LOCAL;
 
     private boolean shouldLoadIcons;
+    private java.util.Map<String, String> recommendationReasons = null;
 
     private IAdapterRefreshable refreshable;
     FragmentActivity activity;
@@ -239,6 +240,10 @@ public class ItemAdapterStation
 
     public void setStationActionsListener(StationActionsListener stationActionsListener) {
         this.stationActionsListener = stationActionsListener;
+    }
+
+    public void setRecommendationReasons(@androidx.annotation.Nullable java.util.Map<String, String> reasons) {
+        this.recommendationReasons = reasons;
     }
 
     public void setFilterListener(FilterListener filterListener) {
@@ -406,7 +411,12 @@ public class ItemAdapterStation
                 holder.textViewQualityBadge.setVisibility(View.VISIBLE);
             }
         }
-        holder.textViewShortDescription.setText(station.getShortDetails(getContext()));
+        String reason = recommendationReasons != null ? recommendationReasons.get(station.StationUuid) : null;
+        if (reason != null && !reason.isEmpty()) {
+            holder.textViewShortDescription.setText(reason);
+        } else {
+            holder.textViewShortDescription.setText(station.getShortDetails(getContext()));
+        }
         holder.textViewTags.setText(tagsOf(station).replace(",", ", "));
 
         boolean inFavourites = favouriteManager.has(station.StationUuid);

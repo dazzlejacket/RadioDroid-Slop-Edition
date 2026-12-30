@@ -3426,10 +3426,10 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
                 }
                 if (finalUrl == null || finalUrl.isEmpty()) {
                     archivePreparing = false;
-        archiveIsPlayingCache = false;
-        archivePlayStateCache = PlayState.Idle;
-        archiveShowPositionMsCache = 0L;
-        archiveShowDurationMsCache = 0L;
+                archiveIsPlayingCache = false;
+                archivePlayStateCache = PlayState.Idle;
+                archiveShowPositionMsCache = 0L;
+                archiveShowDurationMsCache = 0L;
                     updateArchiveNotificationAndSession();
                     sendBroadCast(PLAYER_SERVICE_STATE_CHANGE);
                     return;
@@ -3452,10 +3452,10 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
                 }
                 archivePlayer.play();
                 archivePreparing = false;
-        archiveIsPlayingCache = false;
-        archivePlayStateCache = PlayState.Idle;
-        archiveShowPositionMsCache = 0L;
-        archiveShowDurationMsCache = 0L;
+                archiveIsPlayingCache = false;
+                archivePlayStateCache = PlayState.Idle;
+                archiveShowPositionMsCache = 0L;
+                archiveShowDurationMsCache = 0L;
                 AppLog.i(TAG, "DIAG what=archive_service_play source=" + episode.source.key
                         + " id=" + episode.savedId()
                         + " offsetMs=" + archiveOffsetMs
