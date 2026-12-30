@@ -48,4 +48,18 @@ void enableMPD(String hostname, int port);
 void disableMPD();
 
 void warnAboutMeteredConnection(in PlayerType playerType);
+
+void playArchive(String episodeJson, long resumePositionMs);
+void seekArchive(long positionMs);
+void seekArchiveBy(long deltaMs);
+void seekArchiveTrack(int index);
+void restartArchive();
+boolean isArchivePlayback();
+String getArchiveEpisodeJson();
+long getArchivePositionMs();
+long getArchiveDurationMs();
+long getArchiveOffsetMs();
+String getArchiveTracksJson();
+int getArchiveActiveTrackIndex();
+String getArchiveActiveSongText();
 }

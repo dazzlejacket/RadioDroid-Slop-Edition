@@ -6,6 +6,7 @@ import androidx.annotation.Nullable;
 import net.programmierecke.radiodroid2.archives.ArchiveEpisode;
 import net.programmierecke.radiodroid2.archives.ArchiveSource;
 import net.programmierecke.radiodroid2.archives.ArchiveTrack;
+import net.programmierecke.radiodroid2.utils.HtmlText;
 
 import java.text.ParsePosition;
 import java.text.SimpleDateFormat;
@@ -114,6 +115,198 @@ public final class WfmuHtml {
         return episodes;
     }
 
+    /** A resolved WFMU archive audio URL together with its exact pre-roll offset in seconds. */
+    public static final class ResolvedAudio {
+        @NonNull
+        public final String audioUrl;
+        public final long offsetSeconds;
+
+        public ResolvedAudio(@NonNull String audioUrl, long offsetSeconds) {
+            this.audioUrl = audioUrl;
+            this.offsetSeconds = Math.max(0L, offsetSeconds);
+        }
+    }
+
+    private static final Pattern SHOWLIST_SECTION = Pattern.compile(
+            "<div\\s+class=\"showlist\"[^>]*>([\\s\\S]*)", Pattern.CASE_INSENSITIVE);
+    private static final Pattern SHOW_DATE = Pattern.compile(
+            "(January|February|March|April|May|June|July|August|September|October|November|December)\\s+(\\d{1,2}),\\s+(\\d{4})\\s*:");
+    private static final Pattern SHOW_BOLD_TITLE = Pattern.compile("<b>([\\s\\S]*?)</b>", Pattern.CASE_INSENSITIVE);
+    private static final Pattern SHOW_PLAYLIST_LINK = Pattern.compile("/playlists/shows/(\\d+)");
+    private static final Pattern SHOW_FLASHPLAYER_LINK = Pattern.compile(
+            "href=\"(/flashplayer\\.php\\?[^\"]*?show=(\\d+)&(?:amp;)?archive=(\\d+)[^\"]*)\"",
+            Pattern.CASE_INSENSITIVE);
+    private static final Pattern SHOW_LISTEN_M3U_LINK = Pattern.compile(
+            "href=\"(/listen\\.m3u\\?[^\"]*?show=(\\d+)&(?:amp;)?archive=(\\d+)[^\"]*)\"",
+            Pattern.CASE_INSENSITIVE);
+    private static final Pattern OG_IMAGE = Pattern.compile(
+            "<meta[^>]*property=\"og:image\"[^>]*content=\"([^\"]+)\"", Pattern.CASE_INSENSITIVE);
+    private static final Pattern TOP_IMAGE = Pattern.compile(
+            "class=\"playlist_top_image\"[^>]*>\\s*<img[^>]*src=\"([^\"]+)\"", Pattern.CASE_INSENSITIVE);
+
+    /**
+     * Reads all publicly listed broadcasts from a WFMU show page ({@code /playlists/<CODE>}).
+     *
+     * <p>Unlike WFMU's MP3 RSS feed (which only exposes 3–4 recent items), the
+     * show page lists the complete historical catalog with episode titles,
+     * broadcast dates, and official {@code flashplayer.php} / {@code listen.m3u}
+     * audio links. Entries without an audio link are preserved with an empty
+     * {@code audioUrl} so the UI can distinguish playlist-only broadcasts from
+     * playable recordings without inventing audio.</p>
+     */
+    @NonNull
+    public static List<ArchiveEpisode> parseShowPage(@NonNull String html,
+                                                     @NonNull String showCode,
+                                                     @NonNull String showName,
+                                                     @Nullable String dj) {
+        List<ArchiveEpisode> episodes = new ArrayList<>();
+        String artwork = extractShowArtwork(html);
+        String body = html;
+        Matcher section = SHOWLIST_SECTION.matcher(html);
+        if (section.find()) {
+            body = section.group(1);
+        }
+        String[] items = body.split("(?i)<li\\b[^>]*>");
+        for (int i = 1; i < items.length; i++) {
+            String block = items[i];
+            int endList = block.indexOf("</ul>");
+            if (endList >= 0) {
+                block = block.substring(0, endList);
+            }
+            Matcher showLink = SHOW_PLAYLIST_LINK.matcher(block);
+            if (!showLink.find()) {
+                continue;
+            }
+            String showId = showLink.group(1);
+            long dateMs = parseShowDateMs(block);
+            String episodeTitle = extractEpisodeTitle(block, showName, dateMs);
+            String audioUrl = "";
+            String archiveId = "0";
+            Matcher flash = SHOW_FLASHPLAYER_LINK.matcher(block);
+            if (flash.find()) {
+                audioUrl = "https://wfmu.org" + HtmlText.text(flash.group(1));
+                archiveId = flash.group(3);
+            } else {
+                Matcher m3u = SHOW_LISTEN_M3U_LINK.matcher(block);
+                if (m3u.find()) {
+                    audioUrl = "https://wfmu.org" + HtmlText.text(m3u.group(1));
+                    archiveId = m3u.group(3);
+                }
+            }
+            String stationLabel = showName.isEmpty() ? "WFMU" : "WFMU · " + showName;
+            String id = showId + "@" + archiveId;
+            episodes.add(new ArchiveEpisode(
+                    id,
+                    ArchiveSource.WFMU,
+                    stationLabel,
+                    episodeTitle,
+                    dj,
+                    null,
+                    audioUrl,
+                    artwork,
+                    0L,
+                    dateMs,
+                    0L,
+                    "https://wfmu.org/playlists/shows/" + showId,
+                    false));
+        }
+        return episodes;
+    }
+
+    @Nullable
+    private static String extractShowArtwork(@NonNull String html) {
+        Matcher top = TOP_IMAGE.matcher(html);
+        if (top.find()) {
+            return absoluteWfmuUrl(HtmlText.text(top.group(1)));
+        }
+        Matcher og = OG_IMAGE.matcher(html);
+        if (og.find()) {
+            return absoluteWfmuUrl(HtmlText.text(og.group(1)));
+        }
+        return null;
+    }
+
+    @Nullable
+    private static String absoluteWfmuUrl(@NonNull String url) {
+        if (url.isEmpty()) return null;
+        if (url.startsWith("http://") || url.startsWith("https://")) return url;
+        if (url.startsWith("//")) return "https:" + url;
+        if (url.startsWith("/")) return "https://wfmu.org" + url;
+        return "https://wfmu.org/" + url;
+    }
+
+    @NonNull
+    private static String extractEpisodeTitle(@NonNull String block,
+                                              @NonNull String showName,
+                                              long dateMs) {
+        Matcher bold = SHOW_BOLD_TITLE.matcher(block);
+        if (bold.find()) {
+            String candidate = htmlText(bold.group(1));
+            if (!candidate.isEmpty() && !candidate.equalsIgnoreCase("Listen here")) {
+                return candidate;
+            }
+        }
+        if (dateMs > 0L) {
+            SimpleDateFormat fmt = new SimpleDateFormat("MMM d, yyyy", Locale.US);
+            fmt.setTimeZone(TimeZone.getTimeZone("America/New_York"));
+            return fmt.format(new Date(dateMs));
+        }
+        return showName.isEmpty() ? "WFMU Broadcast" : showName;
+    }
+
+    /**
+     * Parses a WFMU show date such as {@code December 28, 2026:} at noon
+     * {@code America/New_York} so the calendar day never shifts across timezones.
+     */
+    static long parseShowDateMs(@NonNull String block) {
+        Matcher m = SHOW_DATE.matcher(block);
+        if (!m.find()) {
+            return 0L;
+        }
+        String text = m.group(1) + " " + m.group(2) + ", " + m.group(3) + " 12:00:00";
+        try {
+            SimpleDateFormat parser = new SimpleDateFormat("MMMM d, yyyy HH:mm:ss", Locale.US);
+            parser.setLenient(false);
+            parser.setTimeZone(TimeZone.getTimeZone("America/New_York"));
+            Date parsed = parser.parse(text, new ParsePosition(0));
+            return parsed != null ? parsed.getTime() : 0L;
+        } catch (Exception e) {
+            return 0L;
+        }
+    }
+
+    private static final Pattern FLASHPLAYER_AUDIO_SRC = Pattern.compile(
+            "<(?:video|audio)[^>]*id=\"audio-player\"[^>]*src=\"(https?://[^\"]+)\"",
+            Pattern.CASE_INSENSITIVE);
+    private static final Pattern FLASHPLAYER_DATA_OFFSET = Pattern.compile(
+            "data-offset=\"(\\d+)\"", Pattern.CASE_INSENSITIVE);
+
+    /**
+     * Parses WFMU's official AccuPlayer ({@code flashplayer.php}) page to extract
+     * the direct audio file URL and its exact pre-roll {@code data-offset} in seconds.
+     */
+    @Nullable
+    public static ResolvedAudio parseFlashPlayer(@NonNull String html) {
+        Matcher src = FLASHPLAYER_AUDIO_SRC.matcher(html);
+        if (!src.find()) {
+            return null;
+        }
+        String audioUrl = HtmlText.text(src.group(1));
+        if (audioUrl.isEmpty()) {
+            return null;
+        }
+        long offsetSeconds = 0L;
+        Matcher off = FLASHPLAYER_DATA_OFFSET.matcher(html);
+        if (off.find()) {
+            try {
+                offsetSeconds = Long.parseLong(off.group(1));
+            } catch (NumberFormatException ignored) {
+                offsetSeconds = 0L;
+            }
+        }
+        return new ResolvedAudio(audioUrl, offsetSeconds);
+    }
+
     /** The tracklist of one broadcast. */
     public static final class Playlist {
         @NonNull
@@ -181,8 +374,12 @@ public final class WfmuHtml {
         }
     }
 
+    /** The first visible text run of a playlist cell. */
+    private static final Pattern FIRST_FONT_TEXT = Pattern.compile(
+            "<font[^>]*>([\\s\\S]*?)</font>", Pattern.CASE_INSENSITIVE);
+
     /** The cell of a class of a row of the playlist table. */
-    @Nullable
+    @NonNull
     private static String cellText(@NonNull String cells, @NonNull String columnClass) {
         Pattern cell = Pattern.compile(
                 "<td[^>]*class=\"[^\"]*" + columnClass + "\"[^>]*>([\\s\\S]*?)</td>");
@@ -190,7 +387,15 @@ public final class WfmuHtml {
         if (!matcher.find()) {
             return "";
         }
-        return htmlText(matcher.group(1));
+        String cellHtml = matcher.group(1);
+        // WFMU appends hidden comment/favorite buttons (e.g. &#x2192; and
+        // hidden "\"Title\" by \"Artist\"" summary spans) to song cells.
+        // The visible metadata is always inside the first <font> element.
+        Matcher visible = FIRST_FONT_TEXT.matcher(cellHtml);
+        if (visible.find()) {
+            return htmlText(visible.group(1));
+        }
+        return htmlText(cellHtml);
     }
 
     /** The head of the page, where the title stands. */
@@ -281,15 +486,6 @@ public final class WfmuHtml {
     /** Clears the entities and the tags out of a piece of HTML. */
     @NonNull
     static String htmlText(@Nullable String html) {
-        if (html == null) {
-            return "";
-        }
-        String text = html.replaceAll("<[^>]*>", " ").replace("&amp;", "&")
-                .replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", "\"")
-                .replace("&#39;", "'").replace("&apos;", "'").replace("&nbsp;", " ")
-                .replace("&mdash;", "—").replace("&ndash;", "–")
-                .replace("&hellip;", "…").replace("&#x27;", "'")
-                .replace("&#39;", "'");
-        return text.replaceAll("\\s+", " ").trim();
+        return HtmlText.text(html);
     }
 }

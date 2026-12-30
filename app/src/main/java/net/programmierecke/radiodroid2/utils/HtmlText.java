@@ -54,7 +54,20 @@ public final class HtmlText {
                 .replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", "\"")
                 .replace("&#39;", "'").replace("&apos;", "'").replace("&nbsp;", " ")
                 .replace("&mdash;", "—").replace("&ndash;", "–")
-                .replace("&hellip;", "…");
+                .replace("&hellip;", "…")
+                .replace("&lsquo;", "‘").replace("&rsquo;", "’")
+                .replace("&ldquo;", "“").replace("&rdquo;", "”")
+                .replace("&rarr;", "→").replace("&larr;", "←")
+                .replace("&middot;", "·").replace("&bull;", "•")
+                .replace("&times;", "×").replace("&deg;", "°")
+                .replace("&copy;", "©").replace("&reg;", "®").replace("&trade;", "™")
+                .replace("&eacute;", "é").replace("&egrave;", "è").replace("&ecirc;", "ê")
+                .replace("&aacute;", "á").replace("&agrave;", "à").replace("&acirc;", "â").replace("&auml;", "ä")
+                .replace("&iacute;", "í").replace("&igrave;", "ì").replace("&icirc;", "î").replace("&iuml;", "ï")
+                .replace("&oacute;", "ó").replace("&ograve;", "ò").replace("&ocirc;", "ô").replace("&ouml;", "ö")
+                .replace("&uacute;", "ú").replace("&ugrave;", "ù").replace("&ucirc;", "û").replace("&uuml;", "ü")
+                .replace("&ntilde;", "ñ").replace("&ccedil;", "ç")
+                .replace("&Eacute;", "É").replace("&Aacute;", "Á").replace("&Oacute;", "Ó").replace("&Ntilde;", "Ñ");
         return WHITESPACE.matcher(text).replaceAll(" ").trim();
     }
 }

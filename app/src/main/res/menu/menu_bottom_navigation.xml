@@ -19,10 +19,10 @@
             app:contentDescription="@string/nav_item_history" />
 
     <item
-            android:id="@+id/nav_item_alarm"
-            android:icon="@drawable/ic_access_alarms_black_24dp"
-            android:title="@string/nav_item_alarm"
-            app:contentDescription="@string/nav_item_alarm" />
+            android:id="@+id/nav_item_archives"
+            android:icon="@drawable/ic_archives_24dp"
+            android:title="@string/archives_title"
+            app:contentDescription="@string/archives_title" />
 
     <item
             android:id="@+id/nav_item_settings"

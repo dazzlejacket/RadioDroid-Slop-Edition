@@ -152,6 +152,8 @@ public class FragmentPlayerSmall extends Fragment {
                 }
 
                 PlayerServiceUtil.pause(PauseReason.USER);
+            } else if (PlayerServiceUtil.isArchivePlayback()) {
+                PlayerServiceUtil.resume();
             } else {
                 playLastFromHistory();
             }
@@ -376,6 +378,7 @@ public class FragmentPlayerSmall extends Fragment {
         boolean prefEnabled = AppPreferences.of(requireContext())
                 .getBoolean("show_rewind_in_mini_player", false);
         boolean feature = prefEnabled
+                && !PlayerServiceUtil.isArchivePlayback()
                 && PlayerServiceUtil.isPlaying()
                 && !Utils.isRunningOnTV(requireContext())
                 && PlayerServiceUtil.canSeekBackward();
@@ -400,6 +403,46 @@ public class FragmentPlayerSmall extends Fragment {
         }
 
         updateRewindButton();
+
+        if (PlayerServiceUtil.isArchivePlayback()) {
+            net.programmierecke.radiodroid2.archives.ArchiveEpisode archive =
+                    net.programmierecke.radiodroid2.archives.ArchiveEpisodeJson.unpack(
+                            PlayerServiceUtil.getArchiveEpisodeJson());
+            if (archive != null) {
+                String titleText = archive.showTitle;
+                String songText = PlayerServiceUtil.getArchiveActiveSongText();
+                String subText = !TextUtils.isEmpty(songText)
+                        ? songText
+                        : (archive.dj != null && !archive.dj.isEmpty()
+                                ? archive.station + " · " + archive.dj : archive.station);
+                textViewStationName.setText(titleText);
+                textViewLiveInfoBig.setText(titleText);
+                if (!TextUtils.isEmpty(subText)) {
+                    textViewLiveInfo.setVisibility(View.VISIBLE);
+                    textViewLiveInfo.setText(subText);
+                    textViewStationName.setGravity(Gravity.BOTTOM);
+                } else {
+                    textViewLiveInfo.setVisibility(View.GONE);
+                    textViewStationName.setGravity(Gravity.CENTER_VERTICAL);
+                }
+                View rootView = getView();
+                if (rootView != null) {
+                    rootView.setContentDescription(getString(
+                            R.string.mini_player_content_description_with_song, titleText, subText));
+                }
+                imageViewIcon.setVisibility(Utils.shouldLoadIcons(getContext()) ? View.VISIBLE : View.GONE);
+                View circle = requireView().findViewById(R.id.transparentCircle);
+                circle.setVisibility(View.GONE);
+                if (imageViewIcon.getVisibility() == View.VISIBLE) {
+                    ImageLoader.loadTrackArtwork(imageViewIcon, archive.artworkUrl, null);
+                }
+                buttonPlay.setVisibility(View.VISIBLE);
+                buttonMore.setVisibility(View.GONE);
+                textViewStationName.setVisibility(View.VISIBLE);
+                textViewLiveInfoBig.setVisibility(View.GONE);
+                return;
+            }
+        }
 
         DataRadioStation station = Utils.getCurrentOrLastStation(requireContext());
 

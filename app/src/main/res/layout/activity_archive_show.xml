@@ -137,38 +137,71 @@
                         app:drawableStartCompat="@drawable/ic_expand_more_white_24dp"
                         app:drawableTint="?attr/colorOnSecondaryContainer" />
 
-                    <LinearLayout
+                    <SeekBar
+                        android:id="@+id/seekBarArchive"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:gravity="center_vertical"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="4dp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
                         android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/textViewArchivePosition"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textAppearance="@style/RadioDroid.Caption" />
+
+                        <TextView
+                            android:id="@+id/textViewArchiveRemaining"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="end"
+                            android:textAppearance="@style/RadioDroid.Caption" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/buttonArchiveBack30"
+                            style="@style/Widget.Material3.Button.TextButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="44dp"
+                            android:contentDescription="@string/archives_skip_back_30"
+                            android:minWidth="64dp"
+                            android:text="-30s" />
 
                         <ImageButton
                             android:id="@+id/buttonArchivePlay"
-                            android:layout_width="52dp"
-                            android:layout_height="52dp"
+                            android:layout_width="54dp"
+                            android:layout_height="54dp"
+                            android:layout_marginStart="20dp"
+                            android:layout_marginEnd="20dp"
                             android:background="@drawable/now_playing_transport"
                             android:contentDescription="@string/archives_play"
                             android:padding="12dp"
                             android:src="@drawable/ic_play_arrow_24dp"
                             app:tint="?attr/colorOnPrimaryContainer" />
 
-                        <SeekBar
-                            android:id="@+id/seekBarArchive"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
-                            android:layout_marginEnd="8dp"
-                            android:layout_weight="1" />
-
-                        <TextView
-                            android:id="@+id/textViewArchivePosition"
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/buttonArchiveForward30"
+                            style="@style/Widget.Material3.Button.TextButton"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:gravity="end"
-                            android:minWidth="96dp"
-                            android:textAppearance="@style/RadioDroid.Caption" />
+                            android:layout_height="44dp"
+                            android:contentDescription="@string/archives_skip_forward_30"
+                            android:minWidth="64dp"
+                            android:text="+30s" />
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>

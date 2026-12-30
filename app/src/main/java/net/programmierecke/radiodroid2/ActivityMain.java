@@ -419,6 +419,16 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         smallPlayerFragment.setCallback(new FragmentPlayerSmall.Callback() {
             @Override
             public void onToggle() {
+                if (PlayerServiceUtil.isArchivePlayback()) {
+                    net.programmierecke.radiodroid2.archives.ArchiveEpisode active =
+                            net.programmierecke.radiodroid2.archives.ArchiveEpisodeJson.unpack(
+                                    PlayerServiceUtil.getArchiveEpisodeJson());
+                    if (active != null) {
+                        net.programmierecke.radiodroid2.archives.ArchiveNavigation.show(
+                                ActivityMain.this, active, -1L);
+                        return;
+                    }
+                }
                 toggleBottomSheetState();
             }
         });
@@ -1378,7 +1388,8 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
             return;
         }
 
-        final boolean hasStation = Utils.getCurrentOrLastStation(this) != null;
+        final boolean hasStation = Utils.getCurrentOrLastStation(this) != null
+                || PlayerServiceUtil.isArchivePlayback();
         final int minimumHeightPx = getResources().getDimensionPixelSize(R.dimen.mini_player_height);
 
         final MiniPlayerLayout.Layout layout =
@@ -1454,7 +1465,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         }
     }
 
-    private void selectMenuItem(int itemId) {
+    public void selectMenuItem(int itemId) {
         MenuItem item;
         if (useNavigationRail())
             item = mNavigationRailView.getMenu().findItem(itemId);

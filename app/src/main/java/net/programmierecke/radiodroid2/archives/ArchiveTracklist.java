@@ -23,13 +23,20 @@ public final class ArchiveTracklist {
     /** The song that is heard at a moment of the audio, or {@code null}. */
     @Nullable
     public static ArchiveTrack entryAt(@NonNull List<ArchiveTrack> tracks, long positionMs) {
-        ArchiveTrack heard = null;
-        for (ArchiveTrack track : tracks) {
+        int idx = indexAt(tracks, positionMs);
+        return idx >= 0 ? tracks.get(idx) : null;
+    }
+
+    /** The index of the song heard at a moment of the audio, or {@code -1}. */
+    public static int indexAt(@NonNull List<ArchiveTrack> tracks, long positionMs) {
+        int heard = -1;
+        for (int i = 0; i < tracks.size(); i++) {
+            ArchiveTrack track = tracks.get(i);
             if (track.offsetSeconds == null) {
                 continue;
             }
             if (track.offsetSeconds * 1000L <= positionMs) {
-                heard = track;
+                heard = i;
             } else {
                 break;
             }

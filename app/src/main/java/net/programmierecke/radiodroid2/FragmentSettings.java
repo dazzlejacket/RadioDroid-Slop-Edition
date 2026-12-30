@@ -147,6 +147,16 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
 
     private void refreshToplevelIcons() {
         findPreference("shareapp_package").setSummary(getPreferenceManager().getSharedPreferences().getString("shareapp_package", ""));
+        Preference alarmsPref = findPreference("settings_open_alarms");
+        if (alarmsPref != null) {
+            alarmsPref.setIcon(R.drawable.ic_access_alarms_black_24dp);
+            alarmsPref.setOnPreferenceClickListener(preference -> {
+                if (getActivity() instanceof ActivityMain) {
+                    ((ActivityMain) getActivity()).selectMenuItem(R.id.nav_item_alarm);
+                }
+                return true;
+            });
+        }
         findPreference("pref_category_playback").setIcon(Utils.IconicsIcon(getContext(), CommunityMaterial.Icon2.cmd_play));
         findPreference("pref_category_metadata").setIcon(Utils.IconicsIcon(getContext(), GoogleMaterial.Icon.gmd_music_note));
         findPreference("pref_category_imports").setIcon(Utils.IconicsIcon(getContext(), GoogleMaterial.Icon.gmd_import_export));

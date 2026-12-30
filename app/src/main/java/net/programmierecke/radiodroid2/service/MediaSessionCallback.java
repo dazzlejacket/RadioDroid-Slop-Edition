@@ -124,6 +124,17 @@ public class MediaSessionCallback extends MediaSessionCompat.Callback {
     }
 
     @Override
+    public void onSeekTo(long pos) {
+        try {
+            if (playerService.isArchivePlayback()) {
+                playerService.seekArchive(pos);
+            }
+        } catch (RemoteException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @Override
     public void onStop() {
         try {
             playerService.Stop();

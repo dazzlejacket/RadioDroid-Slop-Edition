@@ -18,6 +18,11 @@
 
     <com.bytehamster.lib.preferencesearch.SearchPreference android:key="searchPreference" />
 
+    <Preference
+        android:key="settings_open_alarms"
+        android:title="@string/nav_item_alarm"
+        android:summary="@string/settings_alarms_summary" />
+
     <!--
       What plays: how the stream is opened, what happens when the phone
       rings, what the app does when it starts and when the alarm rings.

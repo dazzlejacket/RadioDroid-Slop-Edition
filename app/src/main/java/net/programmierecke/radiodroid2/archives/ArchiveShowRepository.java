@@ -65,6 +65,46 @@ public class ArchiveShowRepository {
         executor.execute(() -> dao.savePosition(savedId, positionMs, now));
     }
 
+    /** Writes the place of the listener, duration (when known), and played state. */
+    public void saveProgress(@NonNull final String savedId, final long positionMs,
+                             final long durationSeconds, final boolean played) {
+        final long now = System.currentTimeMillis();
+        executor.execute(() -> dao.saveProgress(savedId, positionMs, durationSeconds, played, now));
+    }
+
+    /** Marks a broadcast as played or unplayed, creating a row if needed. */
+    public void setPlayed(@NonNull final ArchiveEpisode episode, final boolean played) {
+        final long now = System.currentTimeMillis();
+        executor.execute(() -> {
+            ArchiveShow existing = dao.bySavedId(episode.savedId());
+            if (existing == null) {
+                ArchiveShow show = ArchiveShow.of(episode);
+                show.played = played;
+                show.lastPlayedAtMs = now;
+                dao.upsert(show);
+            } else {
+                dao.setPlayed(episode.savedId(), played, now);
+            }
+        });
+    }
+
+    /** Resets a broadcast back to the beginning and marks it unplayed. */
+    public void resetPosition(@NonNull final String savedId) {
+        final long now = System.currentTimeMillis();
+        executor.execute(() -> dao.resetPosition(savedId, now));
+    }
+
+    /** Returns all remembered broadcasts indexed by savedId; runs on the calling thread. */
+    @NonNull
+    public java.util.Map<String, ArchiveShow> allSavedMap() {
+        List<ArchiveShow> rows = dao.allSaved();
+        java.util.Map<String, ArchiveShow> map = new java.util.HashMap<>(rows.size());
+        for (ArchiveShow row : rows) {
+            map.put(row.savedId, row);
+        }
+        return map;
+    }
+
     /** Marks a broadcast as a favourite, or takes the mark away. */
     public void setFavorite(@NonNull final ArchiveEpisode episode, final boolean favorite) {
         final long now = System.currentTimeMillis();

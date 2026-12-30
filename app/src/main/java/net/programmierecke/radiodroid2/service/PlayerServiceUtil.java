@@ -472,4 +472,142 @@ public class PlayerServiceUtil {
         }
         return false;
     }
+
+    public static void playArchive(String episodeJson, long resumePositionMs) {
+        if (itsPlayerService != null) {
+            try {
+                itsPlayerService.playArchive(episodeJson, resumePositionMs);
+            } catch (RemoteException e) {
+                AppLog.e("", "" + e);
+            }
+        }
+    }
+
+    public static void seekArchive(long positionMs) {
+        if (itsPlayerService != null) {
+            try {
+                itsPlayerService.seekArchive(positionMs);
+            } catch (RemoteException e) {
+                AppLog.e("", "" + e);
+            }
+        }
+    }
+
+    public static void seekArchiveBy(long deltaMs) {
+        if (itsPlayerService != null) {
+            try {
+                itsPlayerService.seekArchiveBy(deltaMs);
+            } catch (RemoteException e) {
+                AppLog.e("", "" + e);
+            }
+        }
+    }
+
+    public static void seekArchiveTrack(int index) {
+        if (itsPlayerService != null) {
+            try {
+                itsPlayerService.seekArchiveTrack(index);
+            } catch (RemoteException e) {
+                AppLog.e("", "" + e);
+            }
+        }
+    }
+
+    public static void restartArchive() {
+        if (itsPlayerService != null) {
+            try {
+                itsPlayerService.restartArchive();
+            } catch (RemoteException e) {
+                AppLog.e("", "" + e);
+            }
+        }
+    }
+
+    public static boolean isArchivePlayback() {
+        if (itsPlayerService != null) {
+            try {
+                return itsPlayerService.isArchivePlayback();
+            } catch (RemoteException e) {
+                AppLog.e("", "" + e);
+            }
+        }
+        return false;
+    }
+
+    public static String getArchiveEpisodeJson() {
+        if (itsPlayerService != null) {
+            try {
+                return itsPlayerService.getArchiveEpisodeJson();
+            } catch (RemoteException e) {
+                AppLog.e("", "" + e);
+            }
+        }
+        return "";
+    }
+
+    public static long getArchivePositionMs() {
+        if (itsPlayerService != null) {
+            try {
+                return itsPlayerService.getArchivePositionMs();
+            } catch (RemoteException e) {
+                AppLog.e("", "" + e);
+            }
+        }
+        return 0L;
+    }
+
+    public static long getArchiveDurationMs() {
+        if (itsPlayerService != null) {
+            try {
+                return itsPlayerService.getArchiveDurationMs();
+            } catch (RemoteException e) {
+                AppLog.e("", "" + e);
+            }
+        }
+        return 0L;
+    }
+
+    public static long getArchiveOffsetMs() {
+        if (itsPlayerService != null) {
+            try {
+                return itsPlayerService.getArchiveOffsetMs();
+            } catch (RemoteException e) {
+                AppLog.e("", "" + e);
+            }
+        }
+        return 0L;
+    }
+
+    public static String getArchiveTracksJson() {
+        if (itsPlayerService != null) {
+            try {
+                return itsPlayerService.getArchiveTracksJson();
+            } catch (RemoteException e) {
+                AppLog.e("", "" + e);
+            }
+        }
+        return "";
+    }
+
+    public static int getArchiveActiveTrackIndex() {
+        if (itsPlayerService != null) {
+            try {
+                return itsPlayerService.getArchiveActiveTrackIndex();
+            } catch (RemoteException e) {
+                AppLog.e("", "" + e);
+            }
+        }
+        return -1;
+    }
+
+    public static String getArchiveActiveSongText() {
+        if (itsPlayerService != null) {
+            try {
+                return itsPlayerService.getArchiveActiveSongText();
+            } catch (RemoteException e) {
+                AppLog.e("", "" + e);
+            }
+        }
+        return "";
+    }
 }

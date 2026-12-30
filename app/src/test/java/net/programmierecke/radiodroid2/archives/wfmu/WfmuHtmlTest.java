@@ -113,6 +113,74 @@ class WfmuHtmlTest {
         assertEquals(msUtc(2026, 7, 14, 16, 0, 0), edt, "EDT is the offset -0400");
     }
 
+    @Test
+    void playlistParsingStripsHiddenCommentMarkupAndDecodesEntities() {
+        String html = "<html><head><title>Surface Noise</title></head><body><table>"
+                + "<tr id=\"drop_5258132\">"
+                + "<td class=\"song col_artist\"><font size=\"-1\">The Kinks &amp; Caf&eacute;</font>&nbsp;</td>"
+                + "<td class=\"song col_song_title\"><font size=\"-1\">Moments &#8212; Live</font>&nbsp;"
+                + "<span class=\"KDBFavIcon KDBsong\"><button>&#x2192;</button>"
+                + "<span style=\"display:none\">&quot;Moments&quot; by &quot;The Kinks&quot;</span></span></td>"
+                + "<td class=\"song col_album_title\"><font size=\"-1\">Percy</font></td>"
+                + "<td class=\"song col_year\"><font size=\"-1\">1971</font></td>"
+                + "<td class=\"song col_live_timestamps_flag\"><font size=\"-1\">0:06:08</font></td>"
+                + "</tr></table></body></html>";
+        WfmuHtml.Playlist pl = WfmuHtml.parsePlaylistPage(html);
+        assertEquals(1, pl.tracks.size());
+        ArchiveTrack t = pl.tracks.get(0);
+        assertEquals("The Kinks & Café", t.artist);
+        assertEquals("Moments — Live", t.title);
+        assertEquals("Percy", t.album);
+        assertEquals("1971", t.year);
+        assertEquals(368L, t.offsetSeconds);
+    }
+
+    @Test
+    void parseShowPageExtractsPlayableAndPlaylistOnlyBroadcasts() {
+        String html = "<head><meta property=\"og:image\" content=\"/Gfx/sn.jpg\"></head>"
+                + "<div class=\"showlist\"><ul>"
+                + "<li>December 28, 2026: <b>The Tyranny of Time</b> | "
+                + "<a href=\"/playlists/shows/172054\">See the playlist</a> | "
+                + "Listen: <a href=\"/listen.m3u?show=172054&amp;archive=299630\">MP3</a> | "
+                + "<a href=\"/flashplayer.php?version=3&amp;show=172054&amp;archive=299629\">Pop-up</a></li>"
+                + "<li>May 3, 2021: <b>Comfy Slekter</b> | "
+                + "<a href=\"/playlists/shows/103508\">See the playlist</a> | "
+                + "<a href=\"/flashplayer.php?version=3&amp;show=103508&amp;archive=201239\">Pop-up</a></li>"
+                + "<li>January 1, 2001: <b>Old Playlist Only</b> | "
+                + "<a href=\"/playlists/shows/12345\">See the playlist</a></li>"
+                + "</ul></div>";
+        List<ArchiveEpisode> eps = WfmuHtml.parseShowPage(html, "SN", "Surface Noise", "Joe McGasko");
+        assertEquals(3, eps.size());
+        assertEquals("The Tyranny of Time", eps.get(0).showTitle);
+        assertTrue(eps.get(0).hasPlayableAudio());
+        assertEquals("https://wfmu.org/flashplayer.php?version=3&show=172054&archive=299629", eps.get(0).audioUrl);
+        assertEquals("https://wfmu.org/Gfx/sn.jpg", eps.get(0).artworkUrl);
+        assertEquals("Comfy Slekter", eps.get(1).showTitle);
+        assertTrue(eps.get(1).hasPlayableAudio());
+        assertEquals("Old Playlist Only", eps.get(2).showTitle);
+        assertEquals(false, eps.get(2).hasPlayableAudio());
+    }
+
+    @Test
+    void parseFlashPlayerExtractsDirectAudioAndPreRollOffset() {
+        String html = "<body data-offset=\"449\" data-starttime=\"0\">"
+                + "<video id=\"audio-player\" src=\"https://mp3archives.wfmu.org/archive/SN/sn261228.mp3\">"
+                + "</video></body>";
+        WfmuHtml.ResolvedAudio resolved = WfmuHtml.parseFlashPlayer(html);
+        assertNotNull(resolved);
+        assertEquals("https://mp3archives.wfmu.org/archive/SN/sn261228.mp3", resolved.audioUrl);
+        assertEquals(449L, resolved.offsetSeconds);
+    }
+
+    @Test
+    void resolveAudioPassesThroughDirectMp3Url() {
+        String direct = "https://podcast.wfmu.org/kdb/mp3jump2010.mp3/0:8:12/0/GT/gt261222.mp3";
+        WfmuClient client = new WfmuClient(new okhttp3.OkHttpClient());
+        WfmuClient.Outcome<String> outcome = client.resolveAudio(direct);
+        assertTrue(outcome.successful);
+        assertEquals(direct, outcome.value);
+    }
+
     private static WfmuHtml.Show showWithCode(List<WfmuHtml.Show> shows, String code) {
         for (WfmuHtml.Show show : shows) {
             if (show.code.equals(code)) {

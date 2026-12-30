@@ -47,7 +47,7 @@ import static net.programmierecke.radiodroid2.history.TrackHistoryEntry.MAX_UNKN
  * the user. A schema change without a migration fails loudly instead of
  * losing data.</p>
  */
-@Database(entities = {TrackHistoryEntry.class, StationEntity.class, StationFolder.class, ScheduledRecording.class, ScheduledRecordingRun.class, ArchiveShow.class}, version = 7)
+@Database(entities = {TrackHistoryEntry.class, StationEntity.class, StationFolder.class, ScheduledRecording.class, ScheduledRecordingRun.class, ArchiveShow.class}, version = 8)
 @TypeConverters({Converters.class})
 public abstract class RadioDroidDatabase extends RoomDatabase {
 

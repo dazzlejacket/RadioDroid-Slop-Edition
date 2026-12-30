@@ -86,18 +86,8 @@ public final class WwozArchiveHtml {
         return name.endsWith(".mp3") ? name.substring(0, name.length() - 4) : name;
     }
 
-    /** The small entity vocabulary used by the archive page. */
+    /** Decodes HTML entities without losing legitimate punctuation or international characters. */
     static String decodeHtml(String text) {
-        if (text == null) {
-            return "";
-        }
-        return text.replace("&nbsp;", " ")
-                .replace("&amp;", "&")
-                .replace("&lt;", "<")
-                .replace("&gt;", ">")
-                .replace("&quot;", "\"")
-                .replace("&apos;", "'")
-                .replace("&#039;", "'")
-                .replace("&#39;", "'");
+        return net.programmierecke.radiodroid2.utils.HtmlText.text(text);
     }
 }

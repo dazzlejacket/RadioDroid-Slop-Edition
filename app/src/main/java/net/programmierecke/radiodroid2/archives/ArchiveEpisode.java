@@ -105,4 +105,9 @@ public final class ArchiveEpisode {
     public String savedId() {
         return source.key + ":" + id;
     }
+
+    /** True when this broadcast has a playable audio stream or archive file. */
+    public boolean hasPlayableAudio() {
+        return !audioUrl.isEmpty() && !liveInProgress;
+    }
 }

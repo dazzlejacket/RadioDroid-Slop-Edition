@@ -100,6 +100,10 @@ public class ArchiveShow {
     @ColumnInfo(name = "lastPlayedAtMs")
     public long lastPlayedAtMs = 0L;
 
+    /** True when the listener finished or manually marked this broadcast as played. */
+    @ColumnInfo(name = "played", defaultValue = "0")
+    public boolean played = false;
+
     /** The row of an episode, with the place of the listener at the beginning. */
     @NonNull
     public static ArchiveShow of(@NonNull ArchiveEpisode episode) {

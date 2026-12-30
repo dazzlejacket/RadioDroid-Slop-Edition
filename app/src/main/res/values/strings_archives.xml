@@ -34,7 +34,7 @@
     <string name="archives_no_results">The archive holds nothing that matches.</string>
     <string name="archives_more">Load more</string>
     <string name="archives_stream_only">Streaming only — this recording can be played from the archive but not downloaded.</string>
-    <string name="archives_tracklist">The playlist of the broadcast</string>
+    <string name="archives_tracklist">Tracklist</string>
     <string name="archives_tracklist_without_times">This playlist has no song times, so the songs are shown in their order and cannot be jumped to.</string>
     <string name="archives_tracklist_empty">The archive names no songs for this broadcast.</string>
     <string name="archives_episode_playlist_title">Episode playlist</string>
@@ -57,4 +57,18 @@
     <string name="archives_open_show">Open</string>
     <string name="archives_unknown_dj">with %1$s</string>
     <string name="archives_on_air_now">On air now — still recording</string>
+    <string name="archives_skip_back_30">Back 30 seconds</string>
+    <string name="archives_skip_forward_30">Forward 30 seconds</string>
+    <string name="archives_restart">Restart from beginning</string>
+    <string name="archives_mark_played">Mark as played</string>
+    <string name="archives_mark_unplayed">Mark as unplayed</string>
+    <string name="archives_marked_played">Marked as played</string>
+    <string name="archives_marked_unplayed">Marked as unplayed</string>
+    <string name="archives_restarted">Restarted from beginning</string>
+    <string name="archives_playlist_only">Playlist only · no audio</string>
+    <string name="archives_status_playing">Playing</string>
+    <string name="archives_status_paused">Paused</string>
+    <string name="archives_status_played">Played</string>
+    <string name="archives_time_remaining">-%1$s</string>
+    <string name="settings_alarms_summary">Manage radio wake-up alarms</string>
 </resources>

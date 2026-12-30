@@ -55,7 +55,25 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.media.app.NotificationCompat.MediaStyle;
 import androidx.media.session.MediaButtonReceiver;
+import androidx.media3.common.MediaItem;
 import androidx.media3.common.MediaMetadata;
+import androidx.media3.common.Player;
+import androidx.media3.exoplayer.ExoPlayer;
+import net.programmierecke.radiodroid2.archives.ArchiveEpisode;
+import net.programmierecke.radiodroid2.archives.ArchiveEpisodeJson;
+import net.programmierecke.radiodroid2.archives.ArchiveHttp;
+import net.programmierecke.radiodroid2.archives.ArchiveShowRepository;
+import net.programmierecke.radiodroid2.archives.ArchiveSource;
+import net.programmierecke.radiodroid2.archives.ArchiveTrack;
+import net.programmierecke.radiodroid2.archives.ArchiveTrackJson;
+import net.programmierecke.radiodroid2.archives.ArchiveTracklist;
+import net.programmierecke.radiodroid2.archives.ia.InternetArchiveClient;
+import net.programmierecke.radiodroid2.archives.ia.InternetArchiveJson;
+import net.programmierecke.radiodroid2.archives.kexp.KexpArchiveClient;
+import net.programmierecke.radiodroid2.archives.koop.KoopArchiveClient;
+import net.programmierecke.radiodroid2.archives.wfmu.WfmuClient;
+import net.programmierecke.radiodroid2.archives.wfmu.WfmuHtml;
+import net.programmierecke.radiodroid2.database.archive.ArchiveShow;
 
 import android.support.v4.media.session.MediaSessionCompat;
 import android.support.v4.media.session.PlaybackStateCompat;
@@ -641,11 +659,17 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
 
         @Override
         public boolean isPlaying() throws RemoteException {
+            if (archiveEpisode != null) {
+                return archiveIsPlayingCache;
+            }
             return radioPlayer.isPlaying();
         }
 
         @Override
         public PlayState getPlayerState() throws RemoteException {
+            if (archiveEpisode != null) {
+                return archivePlayStateCache;
+            }
             return radioPlayer.getPlayState();
         }
 
@@ -740,6 +764,102 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
         @Override
         public boolean isNotificationActive() throws RemoteException {
             return PlayerService.this.notificationIsActive;
+        }
+
+        @Override
+        public void playArchive(String episodeJson, long resumePositionMs) throws RemoteException {
+            PlayerService.this.playArchiveFromJson(episodeJson, resumePositionMs);
+        }
+
+        @Override
+        public void seekArchive(long positionMs) throws RemoteException {
+            PlayerService.this.seekArchiveShow(positionMs);
+        }
+
+        @Override
+        public void seekArchiveBy(long deltaMs) throws RemoteException {
+            PlayerService.this.seekArchiveShowBy(deltaMs);
+        }
+
+        @Override
+        public void seekArchiveTrack(int index) throws RemoteException {
+            PlayerService.this.seekArchiveTrackIndex(index);
+        }
+
+        @Override
+        public void restartArchive() throws RemoteException {
+            PlayerService.this.restartArchiveShow();
+        }
+
+        @Override
+        public boolean isArchivePlayback() throws RemoteException {
+            return archiveEpisode != null;
+        }
+
+        @Override
+        public String getArchiveEpisodeJson() throws RemoteException {
+            ArchiveEpisode ep = archiveEpisode;
+            return ep != null ? ArchiveEpisodeJson.pack(ep) : "";
+        }
+
+        @Override
+        public long getArchivePositionMs() throws RemoteException {
+            return archiveShowPositionMsCache;
+        }
+
+        @Override
+        public long getArchiveDurationMs() throws RemoteException {
+            return archiveShowDurationMsCache;
+        }
+
+        @Override
+        public long getArchiveOffsetMs() throws RemoteException {
+            return archiveOffsetMs;
+        }
+
+        @Override
+        public String getArchiveTracksJson() throws RemoteException {
+            return archiveTracksJsonCache;
+        }
+
+        @Override
+        public int getArchiveActiveTrackIndex() throws RemoteException {
+            return archiveActiveTrackIndex;
+        }
+
+        @Override
+        public String getArchiveActiveSongText() throws RemoteException {
+            return PlayerService.this.currentArchiveSongText();
+        }
+    };
+
+    // ---- Central Archive Playback State ----
+    private volatile ArchiveEpisode archiveEpisode;
+    private ExoPlayer archivePlayer;
+    private final java.util.List<ArchiveTrack> archiveTracks = new java.util.ArrayList<>();
+    private volatile String archiveTracksJsonCache = "[]";
+    private volatile long archiveOffsetMs = 0L;
+    private volatile boolean archiveMultiFile = false;
+    private volatile int archiveActiveTrackIndex = -1;
+    private volatile ArchiveTrack archiveActiveTrack = null;
+    private volatile long archiveLastSavedAtMs = 0L;
+    private volatile long archiveGeneration = 0L;
+    private volatile boolean archivePreparing = false;
+    private volatile boolean archiveIsPlayingCache = false;
+    private volatile PlayState archivePlayStateCache = PlayState.Idle;
+    private volatile long archiveShowPositionMsCache = 0L;
+    private volatile long archiveShowDurationMsCache = 0L;
+    private final ExecutorService archiveExecutor = Executors.newSingleThreadExecutor(
+            r -> new Thread(r, "PlayerServiceArchive"));
+
+    private final Runnable archiveTickRunnable = new Runnable() {
+        @Override
+        public void run() {
+            if (archiveEpisode == null || archivePlayer == null) {
+                return;
+            }
+            updateArchivePlaybackProgress(false);
+            handler.postDelayed(this, 1000L);
         }
     };
 
@@ -1562,6 +1682,8 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
         if (BuildConfig.DEBUG) AppLog.d(TAG, "PlayService should be destroyed.");
 
         stop();
+        releaseArchivePlayer();
+        archiveExecutor.shutdownNow();
         clearArtwork();
         artworkExecutor.shutdownNow();
 
@@ -1798,6 +1920,9 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
     }
 
     public void playCurrentStation(final boolean isAlarm) {
+        if (archiveEpisode != null) {
+            stopArchivePlayback(true);
+        }
         if (Utils.shouldLoadIcons(itsContext))
             downloadRadioIcon();
 
@@ -1854,6 +1979,20 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
 
         forceStopAudioWarning();
 
+        if (archiveEpisode != null) {
+            releaseWakeLockAndWifiLock();
+            if (pauseReason != PauseReason.FOCUS_LOSS_TRANSIENT) {
+                releaseAudioFocus();
+            }
+            if (archivePlayer != null) {
+                archivePlayer.pause();
+            }
+            saveArchivePositionNow(false);
+            updateArchiveNotificationAndSession();
+            sendBroadCast(PLAYER_SERVICE_STATE_CHANGE);
+            return;
+        }
+
         if (pauseReason == PauseReason.METERED_CONNECTION) {
             lastMeteredConnectionWarningTime = System.currentTimeMillis();
         }
@@ -1879,6 +2018,15 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
     }
 
     public void next() {
+        if (archiveEpisode != null) {
+            if (archiveMultiFile && archivePlayer != null
+                    && archiveActiveTrackIndex + 1 < archiveTracks.size()) {
+                seekArchiveTrackIndex(archiveActiveTrackIndex + 1);
+            } else {
+                seekArchiveShowBy(30_000L);
+            }
+            return;
+        }
         if (currentStation == null) {
             return;
         }
@@ -1898,6 +2046,14 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
     }
 
     public void previous() {
+        if (archiveEpisode != null) {
+            if (archiveMultiFile && archivePlayer != null && archiveActiveTrackIndex > 0) {
+                seekArchiveTrackIndex(archiveActiveTrackIndex - 1);
+            } else {
+                seekArchiveShowBy(-30_000L);
+            }
+            return;
+        }
         if (currentStation == null) {
             return;
         }
@@ -1916,6 +2072,26 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
         AppLog.i(TAG, "The playback continues. The reason of the pause was '" + pauseReason.toString() + "'.");
 
         forceStopAudioWarning();
+
+        if (archiveEpisode != null) {
+            this.pauseReason = PauseReason.NONE;
+            int result = acquireAudioFocus();
+            if (result == AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
+                enableMediaSession();
+                acquireWakeLockAndWifiLock();
+                if (archivePlayer != null) {
+                    if (archivePlayer.getPlaybackState() == Player.STATE_ENDED) {
+                        archivePlayer.seekTo(archiveMultiFile ? 0 : archiveOffsetMs);
+                    }
+                    archivePlayer.play();
+                }
+                handler.removeCallbacks(archiveTickRunnable);
+                handler.post(archiveTickRunnable);
+                updateArchiveNotificationAndSession();
+                sendBroadCast(PLAYER_SERVICE_STATE_CHANGE);
+            }
+            return;
+        }
 
         boolean bypassMeteredConnectionWarning = false;
 
@@ -1976,6 +2152,10 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
 
     public void stop() {
         if (BuildConfig.DEBUG) AppLog.d(TAG, "stopping playback.");
+
+        if (archiveEpisode != null) {
+            stopArchivePlayback(true);
+        }
 
         this.pauseReason = PauseReason.NONE;
         this.lastMeteredConnectionWarningTime = 0;
@@ -2064,6 +2244,16 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
             }
 
             playbackStateBuilder.setErrorMessage(PlaybackStateCompat.ERROR_CODE_ACTION_ABORTED, error);
+        }
+
+        if (archiveEpisode != null) {
+            actions |= PlaybackStateCompat.ACTION_SEEK_TO;
+            long pos = currentArchiveShowPositionMs();
+            float speed = (state == PlaybackStateCompat.STATE_PLAYING) ? 1.0f : 0.0f;
+            playbackStateBuilder.setActions(actions);
+            playbackStateBuilder.setState(state, pos, speed);
+            mediaSession.setPlaybackState(playbackStateBuilder.build());
+            return;
         }
 
         playbackStateBuilder.setState(state, PlaybackStateCompat.PLAYBACK_POSITION_UNKNOWN, 1.0f);
@@ -2211,9 +2401,20 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
     }
 
     private void sendMessage(String theTitle, String theMessage, String theTicker) {
-        Intent notificationIntent = new Intent(itsContext, ActivityMain.class);
-        notificationIntent.putExtra("stationid", currentStation.StationUuid);
-        notificationIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        Intent notificationIntent;
+        ArchiveEpisode activeArchive = archiveEpisode;
+        if (activeArchive != null) {
+            notificationIntent = new Intent(itsContext, net.programmierecke.radiodroid2.archives.ui.ActivityArchiveShow.class);
+            notificationIntent.putExtra(net.programmierecke.radiodroid2.archives.ui.ActivityArchiveShow.EXTRA_EPISODE,
+                    ArchiveEpisodeJson.pack(activeArchive));
+            notificationIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        } else {
+            notificationIntent = new Intent(itsContext, ActivityMain.class);
+            if (currentStation != null) {
+                notificationIntent.putExtra("stationid", currentStation.StationUuid);
+            }
+            notificationIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        }
 
         Intent stopIntent = new Intent(itsContext, PlayerService.class);
         stopIntent.setAction(ACTION_STOP);
@@ -2228,7 +2429,7 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
         previousIntent.setAction(ACTION_SKIP_TO_PREVIOUS);
         PendingIntent pendingIntentPrevious = PendingIntent.getService(itsContext, 0, previousIntent, pendingIntentFlag);
 
-        PlayState currentPlayerState = radioPlayer.getPlayState();
+        PlayState currentPlayerState = activeArchive != null ? getArchivePlayState() : radioPlayer.getPlayState();
 
         if ((currentPlayerState == PlayState.Paused || currentPlayerState == PlayState.Idle)
                 && pauseReason == PauseReason.METERED_CONNECTION) {
@@ -3070,6 +3271,525 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
                 .source(MetadataSource.STATION_FALLBACK)
                 .timestamp(System.currentTimeMillis())
                 .separators(Utils.getMetadataSeparators(itsContext)));
+    }
+
+    // ---- Central Archive Playback Implementation ----
+
+    private void playArchiveFromJson(@Nullable String episodeJson, final long requestedResumeMs) {
+        final ArchiveEpisode episode = ArchiveEpisodeJson.unpack(episodeJson);
+        if (episode == null || !episode.hasPlayableAudio()) {
+            AppLog.w(TAG, "playArchiveFromJson: invalid or non-playable episode");
+            return;
+        }
+        handler.post(() -> startArchivePlayback(episode, requestedResumeMs));
+    }
+
+    private void startArchivePlayback(@NonNull final ArchiveEpisode episode, final long requestedResumeMs) {
+        final long gen = ++archiveGeneration;
+        // Stop any previous archive (saving its position first) and any live radio.
+        if (archiveEpisode != null) {
+            saveArchivePositionNow(false);
+            handler.removeCallbacks(archiveTickRunnable);
+            if (archivePlayer != null) {
+                archivePlayer.stop();
+                archivePlayer.clearMediaItems();
+            }
+        }
+        if (radioPlayer != null && (radioPlayer.isPlaying() || radioPlayer.isStreamAlive())) {
+            radioPlayer.stop();
+        }
+        if (metadataDiscovery != null) {
+            metadataDiscovery.select(null, "disabled", "", false);
+        }
+        resetScrobblers();
+        clearArtwork();
+        liveInfo = new StreamLiveInfo(null);
+        streamInfo = null;
+        this.pauseReason = PauseReason.NONE;
+
+        archiveEpisode = episode;
+        archiveTracks.clear();
+        archiveTracksJsonCache = "[]";
+        archiveOffsetMs = Math.max(0L, episode.offsetSeconds) * 1000L;
+        archiveMultiFile = false;
+        archiveActiveTrackIndex = -1;
+        archiveActiveTrack = null;
+        archiveLastSavedAtMs = System.currentTimeMillis();
+        archivePreparing = true;
+
+        int focusResult = acquireAudioFocus();
+        if (focusResult != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
+            AppLog.w(TAG, "Archive playback could not acquire audio focus.");
+            archivePreparing = false;
+        archiveIsPlayingCache = false;
+        archivePlayStateCache = PlayState.Idle;
+        archiveShowPositionMsCache = 0L;
+        archiveShowDurationMsCache = 0L;
+            return;
+        }
+        enableMediaSession();
+        acquireWakeLockAndWifiLock();
+        loadArchiveArtwork(episode.artworkUrl, gen);
+        updateArchiveNotificationAndSession();
+        sendBroadCast(PLAYER_SERVICE_STATE_CHANGE);
+        sendBroadCast(PLAYER_SERVICE_META_UPDATE);
+
+        final RadioDroidApp app = (RadioDroidApp) getApplication();
+        final ArchiveShowRepository repo = app.getArchiveShowRepository();
+        final okhttp3.OkHttpClient http = app.getHttpClient();
+
+        archiveExecutor.execute(() -> {
+            long effectiveResumeMs = requestedResumeMs;
+            if (effectiveResumeMs < 0L) {
+                ArchiveShow saved = repo.bySavedId(episode.savedId());
+                if (saved != null && !saved.played && saved.lastPositionMs > 0L) {
+                    effectiveResumeMs = saved.lastPositionMs;
+                } else {
+                    effectiveResumeMs = 0L;
+                }
+            }
+            repo.opened(episode, effectiveResumeMs);
+
+            String resolvedUrl = episode.audioUrl;
+            long resolvedOffsetSec = episode.offsetSeconds;
+            java.util.List<ArchiveTrack> loadedTracks = new java.util.ArrayList<>();
+
+            if (episode.source == ArchiveSource.WFMU) {
+                WfmuClient wfmu = new WfmuClient(http);
+                WfmuClient.Outcome<WfmuHtml.ResolvedAudio> resolved = wfmu.resolveArchiveAudio(episode.audioUrl);
+                if (resolved.successful && resolved.value != null) {
+                    resolvedUrl = resolved.value.audioUrl;
+                    resolvedOffsetSec = resolved.value.offsetSeconds;
+                }
+                String showId = episode.id.contains("@")
+                        ? episode.id.substring(0, episode.id.indexOf('@')) : episode.id;
+                WfmuClient.Outcome<WfmuHtml.Playlist> pl = wfmu.playlist(showId);
+                if (pl.successful && pl.value != null) {
+                    loadedTracks.addAll(pl.value.tracks);
+                }
+            } else if (episode.source == ArchiveSource.KEXP) {
+                KexpArchiveClient kexp = new KexpArchiveClient(http);
+                long hourMs = episode.broadcastDateMs;
+                long chunkStartMs = episode.broadcastDateMs - episode.offsetSeconds * 1000L;
+                KexpArchiveClient.Outcome<java.util.List<ArchiveTrack>> plays =
+                        kexp.playsBetween(hourMs, hourMs + 3_600_000L, chunkStartMs);
+                if (plays.successful && plays.value != null) {
+                    // KEXP plays have file-relative offsets; convert to show-relative offsets
+                    // by subtracting episode.offsetSeconds so 0:00 is the start of the hour.
+                    for (ArchiveTrack t : plays.value) {
+                        Long relOffset = t.offsetSeconds != null
+                                ? Math.max(0L, t.offsetSeconds - episode.offsetSeconds) : null;
+                        loadedTracks.add(new ArchiveTrack(relOffset, t.artist, t.title,
+                                t.album, t.label, t.year, t.artworkUrl, t.audioUrl, t.durationSeconds));
+                    }
+                }
+            } else if (episode.source == ArchiveSource.KOOP) {
+                KoopArchiveClient koop = new KoopArchiveClient(http);
+                ArchiveHttp.Outcome<String> auth = koop.authorizedPlaybackUrl(episode.audioUrl);
+                if (auth.successful && auth.value != null) {
+                    resolvedUrl = auth.value;
+                }
+                long audioStartMs = episode.broadcastDateMs - episode.offsetSeconds * 1000L;
+                ArchiveHttp.Outcome<java.util.List<ArchiveTrack>> kt = koop.tracks(episode.id, audioStartMs);
+                if (kt.successful && kt.value != null) {
+                    loadedTracks.addAll(kt.value);
+                }
+            } else if (episode.source == ArchiveSource.INTERNET_ARCHIVE) {
+                InternetArchiveClient ia = new InternetArchiveClient(http);
+                InternetArchiveClient.Outcome<InternetArchiveJson.ItemWithTracks> item =
+                        ia.itemWithTracks(episode.id, episode.station);
+                if (item.successful && item.value != null) {
+                    resolvedUrl = item.value.episode.audioUrl;
+                    loadedTracks.addAll(item.value.tracks);
+                }
+            }
+
+            final String finalUrl = resolvedUrl;
+            final long finalOffsetMs = Math.max(0L, resolvedOffsetSec) * 1000L;
+            final long finalResumeMs = Math.max(0L, effectiveResumeMs);
+            final java.util.List<ArchiveTrack> finalTracks = loadedTracks;
+
+            handler.post(() -> {
+                if (gen != archiveGeneration || archiveEpisode == null) {
+                    return;
+                }
+                archiveOffsetMs = finalOffsetMs;
+                archiveTracks.clear();
+                archiveTracks.addAll(finalTracks);
+                archiveTracksJsonCache = ArchiveTrackJson.pack(archiveTracks);
+                archiveMultiFile = false;
+                for (ArchiveTrack t : archiveTracks) {
+                    if (t.hasAudioUrl()) {
+                        archiveMultiFile = true;
+                        break;
+                    }
+                }
+                if (finalUrl == null || finalUrl.isEmpty()) {
+                    archivePreparing = false;
+        archiveIsPlayingCache = false;
+        archivePlayStateCache = PlayState.Idle;
+        archiveShowPositionMsCache = 0L;
+        archiveShowDurationMsCache = 0L;
+                    updateArchiveNotificationAndSession();
+                    sendBroadCast(PLAYER_SERVICE_STATE_CHANGE);
+                    return;
+                }
+                ensureArchivePlayer();
+                if (archiveMultiFile) {
+                    java.util.List<MediaItem> items = new java.util.ArrayList<>(archiveTracks.size());
+                    for (ArchiveTrack t : archiveTracks) {
+                        String u = t.hasAudioUrl() ? t.audioUrl : finalUrl;
+                        items.add(MediaItem.fromUri(android.net.Uri.parse(u)));
+                    }
+                    archivePlayer.setMediaItems(items);
+                } else {
+                    archivePlayer.setMediaItem(MediaItem.fromUri(android.net.Uri.parse(finalUrl)));
+                }
+                archivePlayer.prepare();
+                long startFileMs = archiveMultiFile ? finalResumeMs : (archiveOffsetMs + finalResumeMs);
+                if (startFileMs > 0L) {
+                    archivePlayer.seekTo(startFileMs);
+                }
+                archivePlayer.play();
+                archivePreparing = false;
+        archiveIsPlayingCache = false;
+        archivePlayStateCache = PlayState.Idle;
+        archiveShowPositionMsCache = 0L;
+        archiveShowDurationMsCache = 0L;
+                AppLog.i(TAG, "DIAG what=archive_service_play source=" + episode.source.key
+                        + " id=" + episode.savedId()
+                        + " offsetMs=" + archiveOffsetMs
+                        + " resumeMs=" + finalResumeMs
+                        + " tracks=" + archiveTracks.size());
+                handler.removeCallbacks(archiveTickRunnable);
+                handler.post(archiveTickRunnable);
+                updateArchiveNotificationAndSession();
+                sendBroadCast(PLAYER_SERVICE_STATE_CHANGE);
+                sendBroadCast(PLAYER_SERVICE_META_UPDATE);
+            });
+        });
+    }
+
+    private void ensureArchivePlayer() {
+        if (archivePlayer != null) {
+            return;
+        }
+        archivePlayer = new ExoPlayer.Builder(this).build();
+        archivePlayer.addListener(new Player.Listener() {
+            @Override
+            public void onIsPlayingChanged(boolean isPlaying) {
+                if (archiveEpisode == null) return;
+                updateArchivePlaybackProgress(true);
+                updateArchiveNotificationAndSession();
+                sendBroadCast(PLAYER_SERVICE_STATE_CHANGE);
+            }
+
+            @Override
+            public void onPlaybackStateChanged(int state) {
+                if (archiveEpisode == null) return;
+                if (state == Player.STATE_ENDED) {
+                    saveArchivePositionNow(true);
+                    releaseWakeLockAndWifiLock();
+                    updateArchiveNotificationAndSession();
+                    sendBroadCast(PLAYER_SERVICE_STATE_CHANGE);
+                } else if (state == Player.STATE_READY) {
+                    updateArchivePlaybackProgress(true);
+                    updateArchiveNotificationAndSession();
+                    sendBroadCast(PLAYER_SERVICE_STATE_CHANGE);
+                }
+            }
+
+            @Override
+            public void onMediaItemTransition(@Nullable MediaItem mediaItem, int reason) {
+                if (archiveEpisode == null) return;
+                updateArchivePlaybackProgress(true);
+            }
+        });
+    }
+
+    private void stopArchivePlayback(boolean savePosition) {
+        archiveGeneration++;
+        handler.removeCallbacks(archiveTickRunnable);
+        if (savePosition && archiveEpisode != null) {
+            saveArchivePositionNow(false);
+        }
+        archiveEpisode = null;
+        archiveTracks.clear();
+        archiveTracksJsonCache = "[]";
+        archiveOffsetMs = 0L;
+        archiveMultiFile = false;
+        archiveActiveTrackIndex = -1;
+        archiveActiveTrack = null;
+        archivePreparing = false;
+        archiveIsPlayingCache = false;
+        archivePlayStateCache = PlayState.Idle;
+        archiveShowPositionMsCache = 0L;
+        archiveShowDurationMsCache = 0L;
+        if (archivePlayer != null) {
+            archivePlayer.stop();
+            archivePlayer.clearMediaItems();
+        }
+        sendBroadCast(PLAYER_SERVICE_STATE_CHANGE);
+        sendBroadCast(PLAYER_SERVICE_META_UPDATE);
+    }
+
+    private void releaseArchivePlayer() {
+        handler.removeCallbacks(archiveTickRunnable);
+        if (archivePlayer != null) {
+            archivePlayer.release();
+            archivePlayer = null;
+        }
+    }
+
+    private void seekArchiveShow(final long showPositionMs) {
+        handler.post(() -> {
+            if (archiveEpisode == null || archivePlayer == null) return;
+            long clampedShow = Math.max(0L, showPositionMs);
+            long targetFileMs = archiveMultiFile ? clampedShow : (archiveOffsetMs + clampedShow);
+            long fileDur = archivePlayer.getDuration();
+            if (fileDur > 0L) {
+                targetFileMs = Math.min(targetFileMs, fileDur);
+            }
+            archivePlayer.seekTo(targetFileMs);
+            updateArchivePlaybackProgress(true);
+            saveArchivePositionNow(false);
+            updateArchiveNotificationAndSession();
+            sendBroadCast(PLAYER_SERVICE_META_UPDATE);
+        });
+    }
+
+    private void seekArchiveShowBy(final long deltaMs) {
+        handler.post(() -> {
+            if (archiveEpisode == null || archivePlayer == null) return;
+            long currentShow = currentArchiveShowPositionMs();
+            seekArchiveShow(Math.max(0L, currentShow + deltaMs));
+        });
+    }
+
+    private void seekArchiveTrackIndex(final int index) {
+        handler.post(() -> {
+            if (archiveEpisode == null || archivePlayer == null) return;
+            if (index < 0 || index >= archiveTracks.size()) return;
+            ArchiveTrack track = archiveTracks.get(index);
+            if (!track.isSelectable()) return;
+            if (track.hasAudioUrl() && archiveMultiFile) {
+                if (index < archivePlayer.getMediaItemCount()) {
+                    AppLog.i(TAG, "DIAG what=archive_track_select index=" + index + " title=" + track.title);
+                    archivePlayer.seekTo(index, 0L);
+                    archivePlayer.play();
+                }
+            } else if (track.hasOffset()) {
+                long targetFileMs = archiveOffsetMs + track.offsetSeconds * 1000L;
+                AppLog.i(TAG, "DIAG what=archive_seek showOffsetSec=" + track.offsetSeconds
+                        + " fileTargetMs=" + targetFileMs);
+                archivePlayer.seekTo(targetFileMs);
+                archivePlayer.play();
+            }
+            updateArchivePlaybackProgress(true);
+            saveArchivePositionNow(false);
+            updateArchiveNotificationAndSession();
+            sendBroadCast(PLAYER_SERVICE_STATE_CHANGE);
+            sendBroadCast(PLAYER_SERVICE_META_UPDATE);
+        });
+    }
+
+    private void restartArchiveShow() {
+        handler.post(() -> {
+            ArchiveEpisode ep = archiveEpisode;
+            if (ep == null || archivePlayer == null) return;
+            RadioDroidApp app = (RadioDroidApp) getApplication();
+            app.getArchiveShowRepository().resetPosition(ep.savedId());
+            if (archiveMultiFile) {
+                archivePlayer.seekTo(0, 0L);
+            } else {
+                archivePlayer.seekTo(archiveOffsetMs);
+            }
+            archivePlayer.play();
+            updateArchivePlaybackProgress(true);
+            updateArchiveNotificationAndSession();
+            sendBroadCast(PLAYER_SERVICE_STATE_CHANGE);
+            sendBroadCast(PLAYER_SERVICE_META_UPDATE);
+        });
+    }
+
+    private void updateArchivePlaybackProgress(boolean forceBroadcast) {
+        ArchiveEpisode ep = archiveEpisode;
+        if (ep == null || archivePlayer == null) return;
+        long showPosMs = currentArchiveShowPositionMs();
+        long showDurMs = currentArchiveShowDurationMs();
+        archiveShowPositionMsCache = showPosMs;
+        archiveShowDurationMsCache = showDurMs;
+        archiveIsPlayingCache = archivePlayer.isPlaying();
+        archivePlayStateCache = getArchivePlayState();
+        int newIdx;
+        if (archiveMultiFile) {
+            int idx = archivePlayer.getCurrentMediaItemIndex();
+            newIdx = (idx >= 0 && idx < archiveTracks.size()) ? idx : -1;
+        } else {
+            newIdx = ArchiveTracklist.indexAt(archiveTracks, showPosMs);
+        }
+        boolean trackChanged = (newIdx != archiveActiveTrackIndex);
+        if (trackChanged) {
+            archiveActiveTrackIndex = newIdx;
+            archiveActiveTrack = (newIdx >= 0 && newIdx < archiveTracks.size())
+                    ? archiveTracks.get(newIdx) : null;
+            if (archiveActiveTrack != null) {
+                long now = System.currentTimeMillis();
+                String key = archiveActiveTrack.hasOffset()
+                        ? ep.savedId() + "#" + archiveActiveTrack.offsetSeconds
+                        : ep.savedId() + "#track" + newIdx;
+                if (lfmScrobbler != null) {
+                    lfmScrobbler.onTrackChanged(archiveActiveTrack.artist, archiveActiveTrack.title,
+                            archiveActiveTrack.album != null ? archiveActiveTrack.album : ep.showTitle,
+                            key, now, now);
+                    lfmScrobbler.onPlaybackChanged(archivePlayer.isPlaying(), now);
+                }
+                if (listenBrainzScrobbler != null) {
+                    listenBrainzScrobbler.onTrackChanged(archiveActiveTrack.artist, archiveActiveTrack.title,
+                            archiveActiveTrack.album != null ? archiveActiveTrack.album : ep.showTitle,
+                            key, now, now);
+                    listenBrainzScrobbler.onPlaybackChanged(archivePlayer.isPlaying(), now);
+                }
+            }
+            updateArchiveNotificationAndSession();
+        }
+        if (archiveActiveTrack != null && archivePlayer.isPlaying()) {
+            long now = System.currentTimeMillis();
+            if (lfmScrobbler != null) lfmScrobbler.tick(now);
+            if (listenBrainzScrobbler != null) listenBrainzScrobbler.tick(now);
+        }
+        long now = System.currentTimeMillis();
+        if (archivePlayer.isPlaying() && now - archiveLastSavedAtMs >= 5_000L) {
+            saveArchivePositionNow(false);
+        }
+        if (trackChanged || forceBroadcast) {
+            sendBroadCast(PLAYER_SERVICE_META_UPDATE);
+        }
+    }
+
+    private void saveArchivePositionNow(boolean markPlayed) {
+        ArchiveEpisode ep = archiveEpisode;
+        if (ep == null) return;
+        long posMs = currentArchiveShowPositionMs();
+        long durSec = currentArchiveShowDurationMs() / 1000L;
+        archiveLastSavedAtMs = System.currentTimeMillis();
+        RadioDroidApp app = (RadioDroidApp) getApplication();
+        app.getArchiveShowRepository().saveProgress(ep.savedId(), posMs, durSec, markPlayed);
+    }
+
+    private void updateArchiveNotificationAndSession() {
+        ArchiveEpisode ep = archiveEpisode;
+        if (ep == null) return;
+        archivePlayStateCache = getArchivePlayState();
+        archiveIsPlayingCache = (archivePlayStateCache == PlayState.Playing);
+        if (archivePlayer != null) {
+            archiveShowPositionMsCache = currentArchiveShowPositionMs();
+            archiveShowDurationMsCache = currentArchiveShowDurationMs();
+        }
+        String songText = currentArchiveSongText();
+        String notifTitle = !songText.isEmpty() ? songText : ep.showTitle;
+        String notifSub = !songText.isEmpty()
+                ? ep.showTitle + " · " + ep.station
+                : (ep.dj != null && !ep.dj.isEmpty() ? ep.station + " · " + ep.dj : ep.station);
+        sendMessage(notifTitle, notifSub, notifTitle);
+
+        if (mediaSession != null) {
+            ArchiveTrack track = archiveActiveTrack;
+            String title = track != null && !track.title.isEmpty() ? track.title : ep.showTitle;
+            String artist = track != null && !track.artist.isEmpty()
+                    ? track.artist : (ep.dj != null ? ep.dj : ep.station);
+            String album = track != null && track.album != null && !track.album.isEmpty()
+                    ? track.album : ep.showTitle;
+            MediaMetadataCompat.Builder meta = new MediaMetadataCompat.Builder()
+                    .putString(MediaMetadataCompat.METADATA_KEY_TITLE, title)
+                    .putString(MediaMetadataCompat.METADATA_KEY_ARTIST, artist)
+                    .putString(MediaMetadataCompat.METADATA_KEY_ALBUM, album)
+                    .putString(MediaMetadataCompat.METADATA_KEY_DISPLAY_TITLE, title)
+                    .putString(MediaMetadataCompat.METADATA_KEY_DISPLAY_SUBTITLE, artist);
+            long durMs = currentArchiveShowDurationMs();
+            if (durMs > 0L) {
+                meta.putLong(MediaMetadataCompat.METADATA_KEY_DURATION, durMs);
+            }
+            Bitmap art = playbackArtwork();
+            if (art != null) {
+                meta.putBitmap(MediaMetadataCompat.METADATA_KEY_ALBUM_ART, art);
+                meta.putBitmap(MediaMetadataCompat.METADATA_KEY_DISPLAY_ICON, art);
+            }
+            mediaSession.setMetadata(meta.build());
+        }
+
+        int pbState;
+        if (archivePreparing) {
+            pbState = PlaybackStateCompat.STATE_BUFFERING;
+        } else if (archivePlayer != null && archivePlayer.isPlaying()) {
+            pbState = PlaybackStateCompat.STATE_PLAYING;
+        } else if (archivePlayer != null && archivePlayer.getPlaybackState() == Player.STATE_BUFFERING) {
+            pbState = PlaybackStateCompat.STATE_BUFFERING;
+        } else {
+            pbState = PlaybackStateCompat.STATE_PAUSED;
+        }
+        setMediaPlaybackState(pbState);
+    }
+
+    private void loadArchiveArtwork(@Nullable String artworkUrl, final long gen) {
+        radioIcon = defaultRadioIcon();
+        if (artworkUrl == null || artworkUrl.isEmpty() || !Utils.shouldLoadIcons(itsContext)) {
+            return;
+        }
+        final float px = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 70, getResources().getDisplayMetrics());
+        ImageLoader.loadStationIconForBrowser(this, artworkUrl, (int) px, false, new ImageLoader.BitmapTarget() {
+            @Override
+            public void onBitmapLoaded(Bitmap bitmap) {
+                if (gen != archiveGeneration || archiveEpisode == null) return;
+                radioIcon = new BitmapDrawable(getResources(), bitmap);
+                updateArchiveNotificationAndSession();
+            }
+
+            @Override
+            public void onBitmapFailed(Drawable errorDrawable) {
+            }
+
+            @Override
+            public void onPrepareLoad(Drawable placeHolderDrawable) {
+            }
+        });
+    }
+
+    private long currentArchiveShowPositionMs() {
+        if (archivePlayer == null) return 0L;
+        long raw = Math.max(0L, archivePlayer.getCurrentPosition());
+        if (archiveMultiFile) return raw;
+        return Math.max(0L, raw - archiveOffsetMs);
+    }
+
+    private long currentArchiveShowDurationMs() {
+        if (archivePlayer != null) {
+            long raw = archivePlayer.getDuration();
+            if (raw > 0L) {
+                return archiveMultiFile ? raw : Math.max(0L, raw - archiveOffsetMs);
+            }
+        }
+        ArchiveEpisode ep = archiveEpisode;
+        return ep != null && ep.durationSeconds > 0L ? ep.durationSeconds * 1000L : 0L;
+    }
+
+    @NonNull
+    private String currentArchiveSongText() {
+        ArchiveTrack track = archiveActiveTrack;
+        if (track == null) return "";
+        if (!track.artist.isEmpty() && !track.title.isEmpty()) {
+            return track.title + " - " + track.artist;
+        }
+        return !track.title.isEmpty() ? track.title : track.artist;
+    }
+
+    @NonNull
+    private PlayState getArchivePlayState() {
+        if (archivePreparing) return PlayState.PrePlaying;
+        if (archivePlayer == null) return PlayState.Idle;
+        if (archivePlayer.isPlaying()) return PlayState.Playing;
+        if (archivePlayer.getPlaybackState() == Player.STATE_BUFFERING) return PlayState.PrePlaying;
+        return PlayState.Paused;
     }
 
 }

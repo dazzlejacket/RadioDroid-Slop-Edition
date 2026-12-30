@@ -92,7 +92,7 @@ public final class Migrations {
     /** All migrations of the database, in the order in which they run. */
     @NonNull
     public static Migration[] all() {
-        return new Migration[]{MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7};
+        return new Migration[]{MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8};
     }
 
     /**
@@ -337,6 +337,21 @@ public final class Migrations {
         @Override
         public void migrate(@NonNull SupportSQLiteDatabase database) {
             for (String statement : MIGRATION_6_7_STATEMENTS) {
+                database.execSQL(statement);
+            }
+        }
+    };
+
+    /** Statements turning version 7 into version 8 (adds the played flag to archive_shows). */
+    public static final String[] MIGRATION_7_8_STATEMENTS = {
+            "ALTER TABLE `archive_shows` ADD COLUMN `played` INTEGER NOT NULL DEFAULT 0"
+    };
+
+    /** Adds the played/completed flag to remembered archive broadcasts. */
+    public static final Migration MIGRATION_7_8 = new Migration(7, 8) {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase database) {
+            for (String statement : MIGRATION_7_8_STATEMENTS) {
                 database.execSQL(statement);
             }
         }
