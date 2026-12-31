@@ -207,7 +207,7 @@ public final class FragmentNetworks extends Fragment implements IFragmentRefresh
             List<CatalogStation> pool = selectedCollection.stations;
             List<CatalogStation> filtered = queryText.isEmpty()
                     ? pool
-                    : StationCatalogManager.rankMatches(pool, CatalogSearchQuery.freeText(queryText, 300));
+                    : StationCatalogManager.rankMatches(pool, CatalogSearchQuery.freeText(queryText, 2000));
             showStations(filtered);
             return;
         }
@@ -215,7 +215,7 @@ public final class FragmentNetworks extends Fragment implements IFragmentRefresh
         if (!queryText.isEmpty()) {
             buttonBack.setVisibility(View.GONE);
             List<CatalogStation> matches = StationCatalogManager.rankMatches(
-                    allStations, CatalogSearchQuery.freeText(queryText, 300));
+                    allStations, CatalogSearchQuery.freeText(queryText, 2000));
             textSummary.setText(getString(R.string.networks_station_count, matches.size()));
             showStations(matches);
             return;

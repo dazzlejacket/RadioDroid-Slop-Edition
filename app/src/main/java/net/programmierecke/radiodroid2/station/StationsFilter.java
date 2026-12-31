@@ -184,14 +184,14 @@ public class StationsFilter extends CustomFilter {
             CatalogSearchQuery catalogQuery;
             switch (style) {
                 case ByTagExact:
-                    catalogQuery = CatalogSearchQuery.byGenre(query, 80);
+                    catalogQuery = CatalogSearchQuery.byGenre(query, 2000);
                     break;
                 case ByCountryCodeExact:
-                    catalogQuery = CatalogSearchQuery.byCountry(query, 80);
+                    catalogQuery = CatalogSearchQuery.byCountry(query, 2000);
                     break;
                 case ByName:
                 default:
-                    catalogQuery = CatalogSearchQuery.freeText(query, 80);
+                    catalogQuery = CatalogSearchQuery.freeText(query, 2000);
                     break;
             }
             StationCatalogManager manager = StationCatalogManager.getShared(context.getCacheDir());

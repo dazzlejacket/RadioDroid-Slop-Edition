@@ -7,13 +7,13 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: 'Release tag (e.g. v0.86.919-slop)'
+        description: 'Release tag (e.g. v0.86.920-slop)'
         required: true
-        default: 'v0.86.919-slop'
+        default: 'v0.86.920-slop'
       release_title:
         description: 'Release title'
         required: true
-        default: 'RadioDroid — Slop Edition (v0.86.919-slop)'
+        default: 'RadioDroid — Slop Edition (v0.86.920-slop)'
 
 permissions:
   contents: write
@@ -86,7 +86,10 @@ jobs:
 
             Looking for the desktop app (Windows / macOS / Linux)? See **[RadioDroid-Slop-Edition-Desktop](https://github.com/dazzlejacket/RadioDroid-Slop-Edition-Desktop)**.
 
-            ### What's New in v0.86.919-slop
+            ### What's New in v0.86.920-slop
+            - **Full Uncapped Network Search Results:** Raised catalog search limits from 80/300 to 2,000 so searching `YouRadio`, `Music Vault`, or any large network returns the complete station list instead of cutting off early.
+            - **Instant Search in Tags, Countries & Languages Tabs:** Added a live search bar right at the top of the **Tags**, **Countries**, and **Languages** tabs (prefix matches first, then substring matches) so you never have to scroll through thousands of tags.
+            - **Cleaner, Uncluttered Song Information Dialog:** Simplified the per-station **Song information** dialog so normal users see only Track format, Scrobble toggle, and Song source by default — with **Separator & text to remove** and **Advanced (custom metadata URL)** neatly tucked into collapsible sections.
             - **Quick Per-Station Track Format (No Regex):** Open **Song information** on any station to pick a plain-English track format (`Auto`, `Artist - Track`, `Track - Artist (swap)`, `Track by Artist`, or `Keep full text as Track`), optional literal separator (e.g. `-`, `:`, `|`), and optional plain-text words to strip (comma-separated) — with an instant **live preview** that updates as you type and applies immediately to playback, notifications, and Pano Scrobbler.
             - **Big Station Discovery Upgrade & Radio Networks Browser:** Keeps Radio Browser working and expands search & browsing across **7 additional official radio networks** — YouRadio / Exclusive Radio (629), YouRadio Music Vault 1950–2026 (77), RADIO BOB! (62), Miled Music (40), SomaFM (51), Radio Paradise (20), NTS Radio & Infinite Mixtapes (18), and laut.fm (100 cached + 17,266 live-searchable) — with intelligent deduplication, 24h local caching, and graceful degradation.
             - **Fixed Station-Specific Metadata & Show-vs-Song Guard:** Fixed live metadata for **The Current (89.3 KCMP)**, **KOOP (91.7 FM Austin)**, **WWOZ (90.7 FM New Orleans)**, and **WFMU**; added first-class `showName`/`hostName` separation and `ShowTitleGuard` so show titles are never displayed or scrobbled as song titles.

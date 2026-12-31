@@ -32,10 +32,18 @@
     <string name="station_metadata_regex_hint">Plain text can use a separator or a named pattern for the artist and title.</string>
     <string name="station_metadata_scrobble">Scrobble this station</string>
     <string name="station_metadata_scrobble_hint">When off, song details stay inside RadioDroid and are not submitted or published to Android media controls for scrobblers.</string>
-    <string name="station_metadata_quick_format_header">Quick Track Format (no regex)</string>
+    <string name="station_metadata_quick_format_header">Track format</string>
+    <string name="station_metadata_source_header">Song source</string>
+    <string name="station_metadata_more_format_collapsed">▸ Separator &amp; text to remove</string>
+    <string name="station_metadata_more_format_expanded">▾ Separator &amp; text to remove</string>
+    <string name="station_metadata_advanced_collapsed">▸ Advanced (custom metadata URL)</string>
+    <string name="station_metadata_advanced_expanded">▾ Advanced (custom metadata URL)</string>
     <string name="station_metadata_track_separator">Separator (optional, e.g. - or : or |)</string>
     <string name="station_metadata_strip_text">Remove text (optional, comma-separated)</string>
-    <string name="station_metadata_live_preview">Preview (%1$s):\nTrack: %2$s\nArtist: %3$s</string>
+    <string name="station_metadata_live_preview">Preview: %1$s\nTrack: %2$s\nArtist: %3$s</string>
+    <string name="categories_filter_tags_hint">Search tags…</string>
+    <string name="categories_filter_countries_hint">Search countries…</string>
+    <string name="categories_filter_languages_hint">Search languages…</string>
     <string-array name="station_metadata_track_formats">
         <item>Auto (default)</item>
         <item>Artist - Track</item>

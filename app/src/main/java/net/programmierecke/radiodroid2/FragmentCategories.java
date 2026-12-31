@@ -1,26 +1,24 @@
 package net.programmierecke.radiodroid2;
 
-
 import net.programmierecke.radiodroid2.utils.AppPreferences;
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import net.programmierecke.radiodroid2.logging.AppLog;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import androidx.appcompat.widget.SearchView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import net.programmierecke.radiodroid2.adapters.ItemAdapterCategory;
+import net.programmierecke.radiodroid2.data.CategoryFilter;
 import net.programmierecke.radiodroid2.data.DataCategory;
 import net.programmierecke.radiodroid2.station.StationsFilter;
 
-import java.io.UnsupportedEncodingException;
-import java.net.URLEncoder;
 import java.util.ArrayList;
 import java.util.Collections;
 
@@ -28,16 +26,20 @@ public class FragmentCategories extends FragmentBase {
     private static final String TAG = "FragmentCategories";
 
     private RecyclerView rvCategories;
+    private SearchView searchCategories;
     private StationsFilter.SearchStyle searchStyle = StationsFilter.SearchStyle.ByName;
     private SwipeRefreshLayout swipeRefreshLayout;
     private boolean singleUseFilter = false;
     private SharedPreferences sharedPref;
+    private final ArrayList<DataCategory> allCategories = new ArrayList<>();
+    private String currentFilterQuery = "";
 
     public FragmentCategories() {
     }
 
     public void SetBaseSearchLink(StationsFilter.SearchStyle searchStyle) {
         this.searchStyle = searchStyle;
+        updateSearchHint();
     }
 
     void ClickOnItem(DataCategory theData) {
@@ -60,7 +62,7 @@ public class FragmentCategories extends FragmentBase {
 
         boolean show_single_use_tags = sharedPref.getBoolean("single_use_tags", false);
 
-        ArrayList<DataCategory> filteredCategoriesList = new ArrayList<>();
+        allCategories.clear();
         DataCategory[] data = DataCategory.DecodeJson(getUrlResult());
 
         if (BuildConfig.DEBUG) AppLog.d(TAG, "categories count:" + data.length);
@@ -69,19 +71,50 @@ public class FragmentCategories extends FragmentBase {
 
         for (DataCategory aData : data) {
             if (!singleUseFilter || show_single_use_tags || (aData.UsedCount > 1)) {
-                if (searchStyle == StationsFilter.SearchStyle.ByCountryCodeExact){
+                if (searchStyle == StationsFilter.SearchStyle.ByCountryCodeExact) {
                     aData.Label = countryDict.getCountryByCode(aData.Name);
                     aData.Icon = flagsDict.getFlag(requireContext(), aData.Name);
                 }
-                filteredCategoriesList.add(aData);
+                allCategories.add(aData);
             }
         }
 
         if (searchStyle == StationsFilter.SearchStyle.ByCountryCodeExact) {
-            Collections.sort(filteredCategoriesList);
+            Collections.sort(allCategories);
+        }
+        applyCategoryFilter();
+    }
+
+    private void applyCategoryFilter() {
+        if (rvCategories == null) {
+            return;
         }
         ItemAdapterCategory adapter = (ItemAdapterCategory) rvCategories.getAdapter();
-        adapter.updateList(filteredCategoriesList);
+        if (adapter != null) {
+            adapter.updateList(CategoryFilter.filter(allCategories, currentFilterQuery));
+        }
+    }
+
+    private void updateSearchHint() {
+        if (searchCategories == null || getContext() == null) {
+            return;
+        }
+        int hintRes;
+        switch (searchStyle) {
+            case ByTagExact:
+                hintRes = R.string.categories_filter_tags_hint;
+                break;
+            case ByCountryCodeExact:
+                hintRes = R.string.categories_filter_countries_hint;
+                break;
+            case ByLanguageExact:
+                hintRes = R.string.categories_filter_languages_hint;
+                break;
+            default:
+                hintRes = R.string.search_hint;
+                break;
+        }
+        searchCategories.setQueryHint(getString(hintRes));
     }
 
     @Override
@@ -95,8 +128,30 @@ public class FragmentCategories extends FragmentBase {
             }
         });
 
-        // Inflate the layout for this fragment
-        View view = inflater.inflate(R.layout.fragment_stations_remote, container, false);
+        View view = inflater.inflate(R.layout.fragment_categories, container, false);
+
+        searchCategories = view.findViewById(R.id.searchCategories);
+        if (searchCategories != null) {
+            searchCategories.setIconified(false);
+            searchCategories.clearFocus();
+            updateSearchHint();
+            searchCategories.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+                @Override
+                public boolean onQueryTextSubmit(String query) {
+                    currentFilterQuery = query == null ? "" : query;
+                    applyCategoryFilter();
+                    searchCategories.clearFocus();
+                    return true;
+                }
+
+                @Override
+                public boolean onQueryTextChange(String newText) {
+                    currentFilterQuery = newText == null ? "" : newText;
+                    applyCategoryFilter();
+                    return true;
+                }
+            });
+        }
 
         LinearLayoutManager llm = new LinearLayoutManager(getContext());
         llm.setOrientation(LinearLayoutManager.VERTICAL);
@@ -114,7 +169,6 @@ public class FragmentCategories extends FragmentBase {
                             if (BuildConfig.DEBUG) {
                                 AppLog.d(TAG, "onRefresh called from SwipeRefreshLayout");
                             }
-                            //RefreshListGui();
                             DownloadUrl(true, false);
                         }
                     }
