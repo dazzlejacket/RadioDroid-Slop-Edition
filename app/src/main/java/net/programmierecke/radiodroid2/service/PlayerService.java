@@ -15,6 +15,9 @@ import net.programmierecke.radiodroid2.station.live.metadata.custom.StationMetad
 import net.programmierecke.radiodroid2.station.live.metadata.custom.CustomMetadataClient;
 import net.programmierecke.radiodroid2.http.MetadataHttpClient;
 
+import net.programmierecke.radiodroid2.station.live.metadata.recognition.MusicRecognitionManager;
+import net.programmierecke.radiodroid2.station.live.metadata.recognition.MusicRecognitionProvider;
+import net.programmierecke.radiodroid2.station.live.metadata.recognition.RecognitionProviderSettings;
 import net.programmierecke.radiodroid2.station.live.metadata.srm.SrmAudioTap;
 import net.programmierecke.radiodroid2.station.live.metadata.srm.SrmConfirmation;
 import net.programmierecke.radiodroid2.station.live.metadata.srm.SrmProvider;
@@ -296,15 +299,15 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
     private int customFailures;
     private long customGeneration;
     private ExecutorService srmExecutor;
-    private SrmProvider srmProvider;
+    private MusicRecognitionManager srmManager;
     private SrmConfirmation srmConfirmation = new SrmConfirmation();
     private long srmGeneration, srmWindowId, nextSrmWindow;
     private int srmFailures;
 
     private void resetSrm() {
         srmGeneration++;
-        if (srmProvider != null) srmProvider.cancel();
-        srmProvider = null;
+        if (srmManager != null) srmManager.cancel();
+        srmManager = null;
         srmConfirmation = new SrmConfirmation();
         nextSrmWindow = 0;
         srmFailures = 0;
@@ -317,8 +320,14 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
     }
 
     private void pollSrm() {
-        if (stationMetadataConfig.mode != StationMetadataConfig.Mode.SRM_ONLY || currentStation == null
-                || !sharedPref.getBoolean("settings_srm_enabled", false) || radioPlayer == null) return;
+        if (currentStation == null || radioPlayer == null) return;
+        RecognitionProviderSettings recSettings = RecognitionProviderSettings.fromPreferences(sharedPref);
+        if (!recSettings.anyProviderEnabled()) return;
+        boolean explicitSrmMode = stationMetadataConfig.mode == StationMetadataConfig.Mode.SRM_ONLY;
+        boolean fallbackMode = stationMetadataConfig.mode == StationMetadataConfig.Mode.AUTOMATIC
+                && recSettings.fallbackWhenAuthoritativeUnavailable
+                && (currentMetadata == null || !currentMetadata.hasSong());
+        if (!explicitSrmMode && !fallbackMode) return;
         ExoPlayerWrapper player = radioPlayer.srmPlayer();
         if (player == null) return;
         if (!player.srmAudible() || radioPlayer.isBehindLive()) {
@@ -326,7 +335,7 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
             return;
         }
         long now = android.os.SystemClock.elapsedRealtime();
-        if (srmProvider != null || now < nextSrmWindow) return;
+        if (srmManager != null || now < nextSrmWindow) return;
         SrmAudioTap.Window window = player.srmTap.take();
         if (window == null) {
             player.srmTap.arm();
@@ -338,38 +347,46 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
         if (customMetadataClient == null) {
             customMetadataClient = MetadataHttpClient.build(((RadioDroidApp) getApplication()).getHttpClient());
         }
-        SrmProvider provider = new SrmProvider(customMetadataClient);
-        srmProvider = provider;
+        java.util.List<MusicRecognitionProvider> providers = recSettings.buildEnabledProviders(
+                customMetadataClient, SrmProvider.supported(this));
+        if (providers.isEmpty()) {
+            java.util.Arrays.fill(window.pcm, (short) 0);
+            nextSrmWindow = now + 30_000L;
+            return;
+        }
+        MusicRecognitionManager manager = new MusicRecognitionManager(providers);
+        srmManager = manager;
         long generation = srmGeneration;
         long id = ++srmWindowId;
         srmExecutor.execute(() -> {
-            SrmConfirmation.Match answer = null;
-            boolean unavailable = false;
-            try {
-                answer = provider.recognize(window);
-            } catch (Exception | LinkageError failure) {
-                unavailable = true;
-                AppLog.w(TAG, "DIAG what=srm provider_exception=" + failure.getClass().getSimpleName());
+            MusicRecognitionManager.Outcome outcome =
+                    manager.recognize(window.pcm, window.rate, System.currentTimeMillis());
+            SrmConfirmation.Match result = outcome.match;
+            boolean failed = outcome.allFailed();
+            if (!outcome.errors.isEmpty()) {
+                for (MusicRecognitionManager.ProviderError err : outcome.errors) {
+                    AppLog.w(TAG, "DIAG what=srm provider=" + err.providerId
+                            + " provider_exception=" + err.reason);
+                }
             }
-            SrmConfirmation.Match result = answer;
-            boolean failed = unavailable;
             handler.post(() -> {
                 if (generation != srmGeneration) return;
-                srmProvider = null;
+                srmManager = null;
                 srmFailures = failed ? Math.min(4, srmFailures + 1) : 0;
                 nextSrmWindow = android.os.SystemClock.elapsedRealtime()
-                        + Math.max(10_000L << srmFailures, provider.retryAfterMs);
+                        + Math.max(10_000L << srmFailures, outcome.suggestedRetryAfterMs);
                 AppLog.i(TAG, "DIAG what=srm result=" + (failed ? "provider_error"
                         : result == null ? "no_match" : "match")
+                        + " provider=" + outcome.matchedProviderId
                         + " id=" + id);
                 if (!player.srmAudible() || radioPlayer.isBehindLive()
-                        || !sharedPref.getBoolean("settings_srm_enabled", false)) return;
+                        || !RecognitionProviderSettings.fromPreferences(sharedPref).anyProviderEnabled()) return;
                 SrmConfirmation.Match confirmed = srmConfirmation.observe(id, window.start, window.end, result);
                 if (confirmed == null) {
                     if (result != null) AppLog.i(TAG, "DIAG what=srm candidate_waiting id=" + id);
                     return;
                 }
-                AppLog.i(TAG, "DIAG what=srm confirmed id=" + id);
+                AppLog.i(TAG, "DIAG what=srm confirmed id=" + id + " provider=" + outcome.matchedProviderId);
                 acceptMetadata(TrackMetadataNormalizer.normalize(new NormalizedTrackMetadata.Builder()
                         .stationId(currentStation.StationUuid).stationName(currentStation.Name)
                         .rawTitle(confirmed.title).rawArtist(confirmed.artist)
@@ -1094,11 +1111,17 @@ public class PlayerService extends Service implements RadioPlayer.PlayerListener
         nextCustomLookup = 0;
         stationMetadataConfig = station == null ? StationMetadataConfig.DEFAULT
                 : StationMetadataConfig.load(this, station.StationUuid);
+        StreamLiveInfo previousLive = liveInfo;
         embeddedMetadata = null;
         embeddedRawMetadata = null;
         discoveredTrack = null;
         discoverySaysNoCurrentSong = false;
         latestBufferedMs = 0L;
+        if (station != null && previousLive != null && previousLive.getRawTitle() != null
+                && !previousLive.getRawTitle().trim().isEmpty()) {
+            embeddedMetadata = normalizeMetadata(previousLive, sourceOfStreamInfo(previousLive));
+            embeddedRawMetadata = previousLive.getRawMetadata();
+        }
         xmPlaylistTrack = null;
         stellarTunerTrack = null;
         externalTiming.reset();
@@ -1565,7 +1588,10 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
                         .rawArtist(track.artist)
                         .album(track.source == MetadataSource.DISCOVERY && discoveredTrack != null
                                 && !discoveredTrack.album.isEmpty() ? discoveredTrack.album
+                                : !track.album.isEmpty() ? track.album
                                 : station == null ? "" : station.Name)
+                        .showName(track.showName)
+                        .hostName(track.hostName)
                         .source(track.source)
                         .timestamp(System.currentTimeMillis())
                         .separators(Utils.getMetadataSeparators(itsContext))
@@ -3206,11 +3232,26 @@ private void updateDiscoveryHint(@Nullable DiscoveryTrack track) {
         Map<String, String> rawTags = info.getRawMetadata();
         String taggedAlbum = rawTags == null ? null : rawTags.get(
                 net.programmierecke.radiodroid2.station.live.metadata.Id3MetadataParser.KEY_ALBUM);
+        String rawTitle = info.getRawTitle();
+        String rawArtist = info.getRawArtist();
+        if (stationMetadataConfig != null && stationMetadataConfig.hasSimpleTrackRule()) {
+            net.programmierecke.radiodroid2.station.live.metadata.custom.TrackFormatRule.Parsed parsed =
+                    net.programmierecke.radiodroid2.station.live.metadata.custom.TrackFormatRule.apply(
+                            stationMetadataConfig.trackFormat,
+                            stationMetadataConfig.trackSeparator,
+                            stationMetadataConfig.stripText,
+                            rawTitle,
+                            rawArtist);
+            if (parsed != null) {
+                rawTitle = parsed.title;
+                rawArtist = parsed.artist;
+            }
+        }
         return TrackMetadataNormalizer.normalize(new NormalizedTrackMetadata.Builder()
                 .stationId(stationId)
                 .stationName(stationName)
-                .rawTitle(info.getRawTitle())
-                .rawArtist(info.getRawArtist())
+                .rawTitle(rawTitle)
+                .rawArtist(rawArtist)
                 .album(taggedAlbum == null ? stationName : taggedAlbum)
                 .source(source)
                 .timestamp(System.currentTimeMillis())

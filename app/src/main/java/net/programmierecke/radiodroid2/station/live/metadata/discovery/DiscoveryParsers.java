@@ -18,7 +18,8 @@ public final class DiscoveryParsers {
                 || "chirp".equals(kind) || "kcrw".equals(kind)
                 || "json-path".equals(kind) || "securenet-playlist".equals(kind)
                 || "spinitron".equals(kind) || "npr-composer".equals(kind)
-                || "npr-cadence".equals(kind) || "wfmu".equals(kind);
+                || "npr-cadence".equals(kind) || "wfmu".equals(kind)
+                || "the-current".equals(kind) || "koop-dubbletrack".equals(kind);
     }
 
     public static DiscoveryTrack parse(String kind, String type, String body, HttpUrl stream,
@@ -52,6 +53,11 @@ public final class DiscoveryParsers {
                 if (!mime.equals("application/json") && !mime.endsWith("+json")) return null;
                 WfmuNowPlaying nowPlaying = WfmuNowPlaying.parse(body);
                 track = nowPlaying == null ? null : nowPlaying.track();
+            } else if ("the-current".equals(kind)) {
+                if (!mime.equals("text/html") && !mime.equals("application/json") && !mime.endsWith("+json")) {
+                    return null;
+                }
+                track = TheCurrentPlaylistParser.parseCurrent(body, now);
             } else if ("json-path".equals(kind)) {
                 if (config == null) return null;
                 boolean jsonString = config.optBoolean("jsonString", false);

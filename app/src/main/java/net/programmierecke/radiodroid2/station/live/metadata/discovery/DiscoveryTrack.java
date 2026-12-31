@@ -26,6 +26,7 @@ public final class DiscoveryTrack {
     public static final long MAX_AGE_MILLIS = 60_000L;
 
     public final String artist, title, album, artworkUrl;
+    public final String showName, hostName;
     public final long stamp;
     public final boolean requiresAudioIdentity;
     private final long currentIntervalDeadline;
@@ -54,17 +55,20 @@ public final class DiscoveryTrack {
     public DiscoveryTrack(String artist, String title, long stamp, boolean requiresAudioIdentity,
                           long currentIntervalDeadline) {
         this(artist, title, stamp, requiresAudioIdentity, currentIntervalDeadline, "",
-                MetadataSourceTier.PLATFORM, MetadataIdentityProof.PLATFORM_MOUNT, 0, "", "", false);
+                MetadataSourceTier.PLATFORM, MetadataIdentityProof.PLATFORM_MOUNT, 0, "", "", "", "", false);
     }
 
     private DiscoveryTrack(String artist, String title, long stamp, boolean requiresAudioIdentity,
                            long currentIntervalDeadline, String bindingKey,
                            MetadataSourceTier tier, MetadataIdentityProof proof, long songStartMillis,
-                           String album, String artworkUrl, boolean authoritativeNowPlaying) {
+                           String album, String artworkUrl, String showName, String hostName,
+                           boolean authoritativeNowPlaying) {
         this.artist = artist.trim();
         this.title = title.trim();
         this.album = album.trim();
         this.artworkUrl = artworkUrl;
+        this.showName = showName == null ? "" : showName.trim();
+        this.hostName = hostName == null ? "" : hostName.trim();
         this.authoritativeNowPlaying = authoritativeNowPlaying;
         this.stamp = stamp;
         this.requiresAudioIdentity = requiresAudioIdentity;
@@ -86,23 +90,32 @@ public final class DiscoveryTrack {
     public DiscoveryTrack withSource(MetadataSourceTier tier, MetadataIdentityProof proof,
                                      long songStartMillis) {
         return new DiscoveryTrack(artist, title, stamp, requiresAudioIdentity, currentIntervalDeadline,
-                bindingKey, tier, proof, songStartMillis, album, artworkUrl, authoritativeNowPlaying);
+                bindingKey, tier, proof, songStartMillis, album, artworkUrl, showName, hostName,
+                authoritativeNowPlaying);
     }
 
     DiscoveryTrack withAlbum(String album, String artworkUrl) {
         return new DiscoveryTrack(artist, title, stamp, requiresAudioIdentity, currentIntervalDeadline,
-                bindingKey, tier, proof, songStartMillis, album, artworkUrl, authoritativeNowPlaying);
+                bindingKey, tier, proof, songStartMillis, album, artworkUrl, showName, hostName,
+                authoritativeNowPlaying);
+    }
+
+    public DiscoveryTrack withShowInfo(String showName, String hostName) {
+        return new DiscoveryTrack(artist, title, stamp, requiresAudioIdentity, currentIntervalDeadline,
+                bindingKey, tier, proof, songStartMillis, album, artworkUrl, showName, hostName,
+                authoritativeNowPlaying);
     }
 
     public DiscoveryTrack withBindingKey(String bindingKey) {
         return new DiscoveryTrack(artist, title, stamp, requiresAudioIdentity, currentIntervalDeadline,
-                bindingKey, tier, proof, songStartMillis, album, artworkUrl, authoritativeNowPlaying);
+                bindingKey, tier, proof, songStartMillis, album, artworkUrl, showName, hostName,
+                authoritativeNowPlaying);
     }
 
     /** Marks the answer as the station's authoritative structured now-playing fields. */
     public DiscoveryTrack withAuthoritativeNowPlaying() {
         return new DiscoveryTrack(artist, title, stamp, requiresAudioIdentity, currentIntervalDeadline,
-                bindingKey, tier, proof, songStartMillis, album, artworkUrl, true);
+                bindingKey, tier, proof, songStartMillis, album, artworkUrl, showName, hostName, true);
     }
 
     /**
@@ -177,6 +190,7 @@ public final class DiscoveryTrack {
     }
 
     public ProviderTrack asProviderTrack() {
-        return new ProviderTrack(MetadataSource.DISCOVERY, artist, title, stamp, "", "");
+        return new ProviderTrack(MetadataSource.DISCOVERY, artist, title, stamp, "", "",
+                album, showName, hostName);
     }
 }

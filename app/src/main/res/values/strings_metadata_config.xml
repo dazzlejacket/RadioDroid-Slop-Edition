@@ -32,4 +32,15 @@
     <string name="station_metadata_regex_hint">Plain text can use a separator or a named pattern for the artist and title.</string>
     <string name="station_metadata_scrobble">Scrobble this station</string>
     <string name="station_metadata_scrobble_hint">When off, song details stay inside RadioDroid and are not submitted or published to Android media controls for scrobblers.</string>
+    <string name="station_metadata_quick_format_header">Quick Track Format (no regex)</string>
+    <string name="station_metadata_track_separator">Separator (optional, e.g. - or : or |)</string>
+    <string name="station_metadata_strip_text">Remove text (optional, comma-separated)</string>
+    <string name="station_metadata_live_preview">Preview (%1$s):\nTrack: %2$s\nArtist: %3$s</string>
+    <string-array name="station_metadata_track_formats">
+        <item>Auto (default)</item>
+        <item>Artist - Track</item>
+        <item>Track - Artist (swap)</item>
+        <item>Track by Artist</item>
+        <item>Keep full text as Track (don\'t split)</item>
+    </string-array>
 </resources>

@@ -18,8 +18,85 @@
         "http://stream3.wfmu.org/freeform-32k",
         "https://stream3.wfmu.org/freeform-32k"
       ],
+      "homepages": [
+        "wfmu.org"
+      ],
       "documentation": "https://www.wfmu.org/currentliveshows.php?c=1&json=1",
       "note": "Station-owned structured live playlist. The Icecast title is a display sentence and is only a fallback; programme, host-talk and song fields stay separate."
+    },
+    {
+      "id": "wfmu-drummer",
+      "kind": "wfmu",
+      "identity": "drummer",
+      "endpoint": "https://www.wfmu.org/currentliveshows.php?c=4&json=1",
+      "streams": [
+        "https://stream0.wfmu.org/drummer-high.aac",
+        "http://stream0.wfmu.org/drummer-high.aac",
+        "https://stream0.wfmu.org/drummer-128k.mp3",
+        "http://stream0.wfmu.org/drummer-128k.mp3"
+      ],
+      "documentation": "https://www.wfmu.org/currentliveshows.php?c=4&json=1",
+      "note": "WFMU Give the Drummer Radio structured live playlist."
+    },
+    {
+      "id": "the-current",
+      "kind": "the-current",
+      "identity": "kcmp",
+      "endpoint": "https://www.thecurrent.org/playlist",
+      "streams": [
+        "https://current.stream.publicradio.org/current.mp3",
+        "http://current.stream.publicradio.org/current.mp3",
+        "https://current.stream.publicradio.org/current.aac",
+        "http://current.stream.publicradio.org/current.aac",
+        "https://hls.stream.publicradio.org/current-hls/playlist.m3u8"
+      ],
+      "homepages": [
+        "thecurrent.org"
+      ],
+      "documentation": "https://www.thecurrent.org/playlist",
+      "note": "The Current (89.3 KCMP / MPR) official structured playlist with played_at, duration, album, and artwork; ICY stream sends reversed Song-Artist."
+    },
+    {
+      "id": "koop",
+      "kind": "koop-dubbletrack",
+      "identity": "koop",
+      "endpoint": "https://dubbletrack.com/api/public/v1/launch",
+      "streams": [
+        "https://streaming.koop.org/stream.mp3",
+        "http://streaming.koop.org/stream.mp3",
+        "https://streaming.koop.org/stream.aac",
+        "http://streaming.koop.org/stream.aac"
+      ],
+      "homepages": [
+        "koop.org"
+      ],
+      "documentation": "https://koop.org/archives/",
+      "note": "KOOP Radio 91.7 FM Austin official Dubbletrack live tracks and airings API; ICY StreamTitle is empty."
+    },
+    {
+      "id": "wwoz",
+      "kind": "spinitron",
+      "identity": "wwoz",
+      "endpoint": "https://spinitron.com/WWOZ/",
+      "streams": [
+        "https://wwoz-sc.streamguys1.com/wwoz-hi.mp3",
+        "http://wwoz-sc.streamguys1.com/wwoz-hi.mp3",
+        "https://wwoz-sc.streamguys1.com/wwoz-lo.mp3",
+        "http://wwoz-sc.streamguys1.com/wwoz-lo.mp3",
+        "https://wwoz-sc.streamguys1.com/wwoz-hi.aac",
+        "http://wwoz-sc.streamguys1.com/wwoz-hi.aac"
+      ],
+      "homepages": [
+        "wwoz.org"
+      ],
+      "config": {
+        "timezone": "America/Chicago",
+        "filters": [
+          "WWOZ"
+        ]
+      },
+      "documentation": "https://spinitron.com/WWOZ/",
+      "note": "WWOZ 90.7 FM New Orleans official Spinitron live playlist with show title, host, spin time, and album; ICY stream sends empty metadata."
     },
     {
       "id": "kexp",
@@ -1278,28 +1355,6 @@
       "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
     },
     {
-      "id": "scrobbleradio-thecurrent",
-      "kind": "json-path",
-      "identity": "scrobbleradio-thecurrent",
-      "endpoint": "https://nowplaying.publicradio.org/the-current/playlist",
-      "streams": [
-        "https://current.stream.publicradio.org/current.aac"
-      ],
-      "config": {
-        "artistPath": "data.songs.0.artist",
-        "titlePath": "data.songs.0.title",
-        "albumPath": "data.songs.0.album",
-        "timestampPath": "data.songs.0.played_at",
-        "durationPath": "data.songs.0.duration",
-        "timezone": "America/Chicago",
-        "filters": [
-          "The Current"
-        ]
-      },
-      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/thecurrent.js",
-      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
-    },
-    {
       "id": "scrobbleradio-thecurrent.purple",
       "kind": "json-path",
       "identity": "scrobbleradio-thecurrent.purple",
@@ -1478,24 +1533,6 @@
         "timezone": "America/New_York"
       },
       "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/wudr.js",
-      "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
-    },
-    {
-      "id": "scrobbleradio-wwoz",
-      "kind": "json-path",
-      "identity": "scrobbleradio-wwoz",
-      "endpoint": "https://www.wwoz.org/api/playlists",
-      "streams": [
-        "https://wwoz-sc.streamguys1.com/wwoz-hi.mp3"
-      ],
-      "config": {
-        "artistPath": "0.artist",
-        "titlePath": "0.song",
-        "timestampPath": "0.start",
-        "durationPath": "0.duration",
-        "timezone": "America/Chicago"
-      },
-      "documentation": "https://github.com/jbwharris/scrobblerad.io/blob/main/js/stations/wwoz.js",
       "note": "Exact stream association and field mapping from the MIT-licensed ScrobbleRadio connector catalogue."
     },
     {

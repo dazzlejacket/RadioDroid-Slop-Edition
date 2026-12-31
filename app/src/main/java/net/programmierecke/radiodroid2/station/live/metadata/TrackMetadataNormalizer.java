@@ -33,6 +33,8 @@ public final class TrackMetadataNormalizer {
      * The source sent the artist in its own field.
      */
     public static final String RULE_NON_MUSIC = "non_music";
+    public static final String RULE_SHOW_NOT_SONG = "show_not_song";
+    public static final String RULE_REVERSED_ICY_HYPHEN = "reversed_icy_hyphen";
     public static final String RULE_EXPLICIT_ARTIST = "explicit_artist";
 
     /**
@@ -180,6 +182,8 @@ public final class TrackMetadataNormalizer {
         private final String rawTitle;
         private final String rawArtist;
         private final String album;
+        private final String showName;
+        private final String hostName;
         private final MetadataSource source;
         private final long timestamp;
         private final List<String> separators;
@@ -197,6 +201,8 @@ public final class TrackMetadataNormalizer {
             this.rawTitle = SongIdentity.clean(orEmpty(input.getRawTitle()));
             this.rawArtist = SongIdentity.clean(orEmpty(input.getRawArtist()));
             this.album = orEmpty(input.getAlbum());
+            this.showName = orEmpty(input.getShowName());
+            this.hostName = orEmpty(input.getHostName());
             this.source = input.getSource();
             this.timestamp = input.getTimestamp();
             this.separators = separatorsOf(input);
@@ -212,6 +218,21 @@ public final class TrackMetadataNormalizer {
             if (source != MetadataSource.SRM && (NON_MUSIC.matcher(rawTitle).matches()
                     || ScrobbleTextCleaner.isNonMusic(rawTitle))) {
                 return build("", "", RULE_NON_MUSIC, "", NormalizationConfidence.NONE, null);
+            }
+            if (source != MetadataSource.SRM && !showName.isEmpty()
+                    && ShowTitleGuard.isSameAsShowTitle(rawTitle, showName)) {
+                return buildWithShow("", "", RULE_SHOW_NOT_SONG, "", NormalizationConfidence.NONE,
+                        null, "", showName, hostName);
+            }
+            if (source != MetadataSource.SRM && source != MetadataSource.CUSTOM_URL) {
+                ShowTitleGuard.ShowInfo detectedShow =
+                        ShowTitleGuard.detectShowAnnouncement(rawTitle, rawArtist, stationName);
+                if (detectedShow != null && !detectedShow.isEmpty()) {
+                    return buildWithShow("", "", RULE_SHOW_NOT_SONG, "", NormalizationConfidence.NONE,
+                            null, "",
+                            detectedShow.showName.isEmpty() ? showName : detectedShow.showName,
+                            detectedShow.hostName.isEmpty() ? hostName : detectedShow.hostName);
+                }
             }
             if (source != MetadataSource.SRM && !stationName.isEmpty() && rawTitle.equalsIgnoreCase(stationName)
                     && (rawArtist.isEmpty() || rawArtist.equalsIgnoreCase(stationName))) {
@@ -287,14 +308,28 @@ public final class TrackMetadataNormalizer {
                 }
             }
 
-            // "Song by Artist".
+            // "Song by Artist" (including WFMU's '"Song" by Artist on Show on WFMU').
             ByArtist whole = byArtist(work);
             if (whole != null) {
-                return build(whole.title, whole.artist, RULE_BY_ARTIST, stationRuleId,
-                        NormalizationConfidence.HIGH, null);
+                String extractedShow = showName.isEmpty()
+                        ? ShowTitleGuard.extractWfmuShowFromIcy(work, stationName)
+                        : showName;
+                return buildWithShow(whole.title, whole.artist, RULE_BY_ARTIST, stationRuleId,
+                        NormalizationConfidence.HIGH, null, "", extractedShow, hostName);
             }
 
             if (split == null) {
+                // The Current (89.3 KCMP) sends reversed ICY metadata "Song-Artist"
+                // with no spaces around the hyphen when used as an ICY fallback.
+                if (net.programmierecke.radiodroid2.station.live.metadata.discovery
+                        .TheCurrentPlaylistParser.isTheCurrentStation(stationName)) {
+                    String[] reversed = net.programmierecke.radiodroid2.station.live.metadata.discovery
+                            .TheCurrentPlaylistParser.parseReversedIcyTitle(work);
+                    if (reversed != null) {
+                        return build(reversed[0], reversed[1], RULE_REVERSED_ICY_HYPHEN,
+                                stationRuleId, NormalizationConfidence.HIGH, null);
+                    }
+                }
                 // Nothing separates the artist from the song. The text is the
                 // title and no artist is made up. A station that belongs to
                 // an artist knows the artist of the song, so that name is
@@ -761,7 +796,12 @@ public final class TrackMetadataNormalizer {
                 return text;
             }
             String lower = text.toLowerCase(Locale.ROOT);
-            for (String base : stationBaseNames(stationName)) {
+            List<String> bases = new ArrayList<>(stationBaseNames(stationName));
+            String firstToken = stationName.trim().split("\\s+")[0];
+            if (firstToken.length() >= 3 && !bases.contains(firstToken)) {
+                bases.add(firstToken);
+            }
+            for (String base : bases) {
                 String suffix = " on " + base.toLowerCase(Locale.ROOT);
                 if (lower.endsWith(suffix) && text.length() > suffix.length()) {
                     String withoutStation = text.substring(0, text.length() - suffix.length()).trim();
@@ -848,12 +888,28 @@ public final class TrackMetadataNormalizer {
                                               @NonNull NormalizationConfidence confidence,
                                               @Nullable ConcertInfo concertInfo,
                                               @NonNull String resolvedAlbum) {
+            return buildWithShow(title, artist, ruleId, stationRuleId, confidence,
+                    concertInfo, resolvedAlbum, showName, hostName);
+        }
+
+        @NonNull
+        private NormalizedTrackMetadata buildWithShow(@NonNull String title,
+                                                      @NonNull String artist,
+                                                      @NonNull String ruleId,
+                                                      @NonNull String stationRuleId,
+                                                      @NonNull NormalizationConfidence confidence,
+                                                      @Nullable ConcertInfo concertInfo,
+                                                      @NonNull String resolvedAlbum,
+                                                      @NonNull String resolvedShowName,
+                                                      @NonNull String resolvedHostName) {
             return input.stationId(stationId)
                     .stationName(stationName)
                     .rawTitle(rawTitle)
                     .rawArtist(rawArtist)
                     .album(album)
                     .resolvedAlbum(resolvedAlbum)
+                    .showName(resolvedShowName)
+                    .hostName(resolvedHostName)
                     .source(source)
                     .timestamp(timestamp)
                     .ruleId(ruleId)

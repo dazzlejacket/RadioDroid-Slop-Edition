@@ -7,6 +7,8 @@ package net.programmierecke.radiodroid2.station.live.metadata.discovery;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import net.programmierecke.radiodroid2.station.live.metadata.ScrobbleTextCleaner;
+import net.programmierecke.radiodroid2.station.live.metadata.ShowTitleGuard;
 import net.programmierecke.radiodroid2.utils.HtmlText;
 
 import org.json.JSONObject;
@@ -39,6 +41,10 @@ public final class WfmuNowPlaying {
     @NonNull
     public final String programTitle;
     @NonNull
+    public final String showName;
+    @NonNull
+    public final String hostName;
+    @NonNull
     public final String programDescription;
     @NonNull
     public final String spokenText;
@@ -58,6 +64,9 @@ public final class WfmuNowPlaying {
         this.artworkUrl = artworkUrl;
         this.programId = programId;
         this.programTitle = programTitle;
+        ShowTitleGuard.ShowInfo splitProgram = ShowTitleGuard.splitProgramTitle(programTitle);
+        this.showName = splitProgram.showName;
+        this.hostName = splitProgram.hostName;
         this.programDescription = programDescription;
         this.spokenText = spokenText;
         this.segmentId = segmentId;
@@ -103,7 +112,29 @@ public final class WfmuNowPlaying {
                         spokenText);
             }
 
-            boolean music = !setBreak && !title.isEmpty();
+            // Secondary WFMU streams (e.g. Give the Drummer Radio c=4) often
+            // leave artist_html null and put "Artist - Song" into title_html.
+            if (artist.isEmpty() && !title.isEmpty()) {
+                int sep = title.indexOf(" - ");
+                if (sep > 0 && sep + 3 < title.length()) {
+                    String candidateArtist = title.substring(0, sep).trim();
+                    String candidateTitle = title.substring(sep + 3).trim();
+                    if (!candidateArtist.isEmpty() && !candidateTitle.isEmpty()) {
+                        artist = candidateArtist;
+                        title = candidateTitle;
+                    }
+                }
+            }
+
+            // NEVER treat a show title or non-music segment as a song title.
+            boolean isShowTitle = ShowTitleGuard.isSameAsShowTitle(title, programTitle)
+                    || ShowTitleGuard.detectShowAnnouncement(title, artist, "WFMU") != null;
+            boolean isNonMusic = ScrobbleTextCleaner.isNonMusicRecord(title, artist, album);
+            boolean music = !setBreak && !title.isEmpty() && !isShowTitle && !isNonMusic;
+            if (!music) {
+                artist = "";
+                title = "";
+            }
             return new WfmuNowPlaying(music ? Kind.MUSIC : Kind.SPEECH_OR_MISSING,
                     artist, title, album, artworkUrl, programId, programTitle,
                     programDescription, spokenText, segmentId, setBreak, live);
@@ -118,7 +149,9 @@ public final class WfmuNowPlaying {
         if (kind != Kind.MUSIC) {
             return null;
         }
-        return new DiscoveryTrack(artist, title, 0L, false).withAlbum(album, artworkUrl);
+        return new DiscoveryTrack(artist, title, 0L, false)
+                .withAlbum(album, artworkUrl)
+                .withShowInfo(showName, hostName);
     }
 
     @NonNull

@@ -12,6 +12,10 @@ import net.programmierecke.radiodroid2.RadioDroidApp;
 import net.programmierecke.radiodroid2.Utils;
 import net.programmierecke.radiodroid2.database.station.ImportedSearchField;
 import net.programmierecke.radiodroid2.database.station.StationRepository;
+import net.programmierecke.radiodroid2.discovery.catalog.CatalogDeduplicator;
+import net.programmierecke.radiodroid2.discovery.catalog.CatalogSearchQuery;
+import net.programmierecke.radiodroid2.discovery.catalog.CatalogStation;
+import net.programmierecke.radiodroid2.discovery.catalog.StationCatalogManager;
 import net.programmierecke.radiodroid2.utils.CustomFilter;
 
 import org.jetbrains.annotations.NotNull;
@@ -161,7 +165,53 @@ public class StationsFilter extends CustomFilter {
             lastRemoteSearchStatus = SearchStatus.ERROR;
             remote = new ArrayList<>();
         }
-        return mergeImported(query, importedField, remote);
+        List<DataRadioStation> merged = mergeImported(query, importedField, remote);
+        return mergeAdditionalCatalogs(httpClient, query, searchStyle, merged);
+    }
+
+    /**
+     * Expands global search across all supported additional radio network
+     * catalogs (YouRadio / Exclusive Radio, YouRadio Music Vault, RADIO BOB!,
+     * Miled Music, SomaFM, Radio Paradise, NTS Radio, laut.fm), deduplicating
+     * intelligently against Radio Browser and local stations.
+     */
+    @NonNull
+    private List<DataRadioStation> mergeAdditionalCatalogs(@NonNull OkHttpClient httpClient,
+                                                           @NonNull String query,
+                                                           @NonNull SearchStyle style,
+                                                           @NonNull List<DataRadioStation> primary) {
+        try {
+            CatalogSearchQuery catalogQuery;
+            switch (style) {
+                case ByTagExact:
+                    catalogQuery = CatalogSearchQuery.byGenre(query, 80);
+                    break;
+                case ByCountryCodeExact:
+                    catalogQuery = CatalogSearchQuery.byCountry(query, 80);
+                    break;
+                case ByName:
+                default:
+                    catalogQuery = CatalogSearchQuery.freeText(query, 80);
+                    break;
+            }
+            StationCatalogManager manager = StationCatalogManager.getShared(context.getCacheDir());
+            List<CatalogStation> matches = manager.search(httpClient, catalogQuery, true);
+            if (matches.isEmpty()) {
+                return primary;
+            }
+            CatalogDeduplicator.DedupeResult<DataRadioStation> result =
+                    CatalogDeduplicator.mergeWithExisting(primary, matches);
+            if (lastRemoteSearchStatus == SearchStatus.ERROR && !result.items.isEmpty()) {
+                // Additional catalogs succeeded even if Radio Browser was temporarily unavailable.
+                lastRemoteSearchStatus = SearchStatus.SUCCESS;
+            }
+            AppLog.d(TAG, "searchGlobal catalogs: added=" + matches.size()
+                    + " deduped=" + result.duplicatesRemoved + " total=" + result.items.size());
+            return result.items;
+        } catch (Exception e) {
+            AppLog.w(TAG, "Additional catalog search failed gracefully: " + e.getMessage());
+            return primary;
+        }
     }
 
     /**

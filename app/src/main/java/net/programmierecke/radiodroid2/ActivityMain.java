@@ -74,6 +74,7 @@ import com.rustamg.filedialogs.SaveFileDialog;
 import net.programmierecke.radiodroid2.alarm.FragmentAlarm;
 import net.programmierecke.radiodroid2.alarm.TimePickerFragment;
 import net.programmierecke.radiodroid2.importing.FragmentImport;
+import net.programmierecke.radiodroid2.discovery.catalog.FragmentNetworks;
 import net.programmierecke.radiodroid2.station.FragmentFolders;
 import net.programmierecke.radiodroid2.recording.FragmentRecordings;
 import net.programmierecke.radiodroid2.station.FragmentImported;
@@ -651,6 +652,8 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
             pendingSharedUrl = null;
         } else if (selectedMenuItem == R.id.nav_item_imported) {
             f = new FragmentImported();
+        } else if (selectedMenuItem == R.id.nav_item_networks) {
+            f = new FragmentNetworks();
         } else if (selectedMenuItem == R.id.nav_item_near_me) {
             f = new FragmentNearMe();
         } else if (selectedMenuItem == R.id.nav_item_folders) {
@@ -1143,6 +1146,8 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
             myToolbar.setTitle(R.string.add_station_title);
         } else if (selectedMenuItem == R.id.nav_item_imported) {
             myToolbar.setTitle(R.string.imported_title);
+        } else if (selectedMenuItem == R.id.nav_item_networks) {
+            myToolbar.setTitle(R.string.networks_title);
         } else if (selectedMenuItem == R.id.nav_item_near_me) {
             myToolbar.setTitle(R.string.nav_item_near_me);
         } else if (selectedMenuItem == R.id.nav_item_folders) {
@@ -1993,6 +1998,8 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
                 return R.id.nav_item_add_station;
             } else if (currentFragment instanceof FragmentImported) {
                 return R.id.nav_item_imported;
+            } else if (currentFragment instanceof FragmentNetworks) {
+                return R.id.nav_item_networks;
             } else if (currentFragment instanceof FragmentNearMe) {
                 return R.id.nav_item_near_me;
             } else if (currentFragment instanceof FragmentFolders) {

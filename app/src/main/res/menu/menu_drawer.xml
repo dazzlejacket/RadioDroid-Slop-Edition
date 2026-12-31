@@ -12,6 +12,11 @@
             android:title="@string/nav_item_stations" />
 
         <item
+            android:id="@+id/nav_item_networks"
+            android:icon="@drawable/ic_store_black_24dp"
+            android:title="@string/nav_item_networks" />
+
+        <item
             android:id="@+id/nav_item_history"
             android:icon="@drawable/ic_restore_black_24dp"
             android:title="@string/nav_item_history" />

@@ -7,13 +7,13 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: 'Release tag (e.g. v0.86.918-slop)'
+        description: 'Release tag (e.g. v0.86.919-slop)'
         required: true
-        default: 'v0.86.918-slop'
+        default: 'v0.86.919-slop'
       release_title:
         description: 'Release title'
         required: true
-        default: 'RadioDroid — Slop Edition (v0.86.918-slop)'
+        default: 'RadioDroid — Slop Edition (v0.86.919-slop)'
 
 permissions:
   contents: write
@@ -86,10 +86,11 @@ jobs:
 
             Looking for the desktop app (Windows / macOS / Linux)? See **[RadioDroid-Slop-Edition-Desktop](https://github.com/dazzlejacket/RadioDroid-Slop-Edition-Desktop)**.
 
-            ### What's New in v0.86.918-slop
-            - **On-Device "For You" Discovery Tab:** New personalized **For You** tab is now first on the Stations screen (with **Local** moved further right after Languages). Builds a 100% local taste profile from your favorites and listening history, filters out broken/already-saved/unrelated news-talk streams, explains why each station is recommended, and supports swipe-to-hide with Undo.
-            - **Rebuilt Archive System (Central PlayerService):** Archive playback now runs inside the central `PlayerService` (updating the bottom mini-player, lock screen, notification controls, Bluetooth, and Android Auto; navigating back keeps playback running; tapping the mini-player returns to the active archive and tracklist; no parallel live+archive audio).
-            - **Full WFMU Archive Catalog, Clean Metadata & Accurate Seeking:** Fetches full historical WFMU show catalogs with year filters and playable badges, decodes HTML entities cleanly without duplicate song titles, uses exact `data-offset` pre-roll timestamps, remembers per-broadcast listening position across force-stop/reboot, adds a **Continue Listening** section, and moves **Archives** to the bottom navigation bar (with **Alarm** moved into Settings).
+            ### What's New in v0.86.919-slop
+            - **Quick Per-Station Track Format (No Regex):** Open **Song information** on any station to pick a plain-English track format (`Auto`, `Artist - Track`, `Track - Artist (swap)`, `Track by Artist`, or `Keep full text as Track`), optional literal separator (e.g. `-`, `:`, `|`), and optional plain-text words to strip (comma-separated) — with an instant **live preview** that updates as you type and applies immediately to playback, notifications, and Pano Scrobbler.
+            - **Big Station Discovery Upgrade & Radio Networks Browser:** Keeps Radio Browser working and expands search & browsing across **7 additional official radio networks** — YouRadio / Exclusive Radio (629), YouRadio Music Vault 1950–2026 (77), RADIO BOB! (62), Miled Music (40), SomaFM (51), Radio Paradise (20), NTS Radio & Infinite Mixtapes (18), and laut.fm (100 cached + 17,266 live-searchable) — with intelligent deduplication, 24h local caching, and graceful degradation.
+            - **Fixed Station-Specific Metadata & Show-vs-Song Guard:** Fixed live metadata for **The Current (89.3 KCMP)**, **KOOP (91.7 FM Austin)**, **WWOZ (90.7 FM New Orleans)**, and **WFMU**; added first-class `showName`/`hostName` separation and `ShowTitleGuard` so show titles are never displayed or scrobbled as song titles.
+            - **Modular, Fault-Isolated Music Recognition:** Pluggable providers (SongRec, AudD, ACRCloud, and Apple ShazamKit adapter) with per-provider circuit breakers so playback and recording never stop if a recognition provider fails.
 
             ### Core Highlights
             - **Radio Archives** — browse and play WFMU, KEXP, and Internet Archive shows with real song start-time playlists.

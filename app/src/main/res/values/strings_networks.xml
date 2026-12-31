@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_item_networks">Radio Networks</string>
+    <string name="networks_title">Radio Networks</string>
+    <string name="networks_search_hint">Search artist, decade (e.g. 1985, 80s), genre, network…</string>
+    <string name="networks_back_to_collections">All Networks</string>
+    <string name="networks_station_count">%1$d stations</string>
+    <string name="networks_summary_loaded">%1$d networks · %2$d stations</string>
+    <string name="networks_empty">No matching stations found.</string>
+    <string name="networks_loading">Loading station catalogs…</string>
+    <string name="networks_refresh">Refresh catalogs</string>
+</resources>

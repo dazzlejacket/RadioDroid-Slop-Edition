@@ -25,7 +25,7 @@ public final class SrmAudioTap implements TeeAudioProcessor.AudioBufferSink {
         public final int rate;
         public final long start, end;
 
-        Window(short[] pcm, int rate, long start) {
+        public Window(short[] pcm, int rate, long start) {
             this.pcm = pcm;
             this.rate = rate;
             this.start = start;

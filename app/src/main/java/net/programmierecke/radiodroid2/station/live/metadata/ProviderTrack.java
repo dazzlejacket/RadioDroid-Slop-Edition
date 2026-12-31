@@ -7,11 +7,8 @@ import androidx.annotation.NonNull;
  *
  * <p>Every service that can name a track answers in the same way: with the
  * name of the artist, the name of the song, the time the service saw it, and
- * the stable number of the channel it belongs to. The class holds that answer,
- * so that the rule that chooses between two services does not have to know
- * what a service is.</p>
- *
- * <p>The class is plain Java, so the rule can be checked in a unit test.</p>
+ * the stable number of the channel it belongs to. Optional album, radio show,
+ * and DJ/host fields are kept strictly separate from song metadata.</p>
  */
 public final class ProviderTrack {
 
@@ -38,34 +35,37 @@ public final class ProviderTrack {
     @NonNull
     public final String channelNumber;
 
-    /**
-     * The track that a service reported.
-     *
-     * @param source where the track came from.
-     * @param artist the name of the artist, may be null.
-     * @param title the name of the song, may be null.
-     * @param timestampMillis the time the service saw the track.
-     * @param channelId the stable number of the channel, may be null.
-     * @param channelNumber the number of the channel, may be null.
-     */
+    /** The album name, when reported by the provider. */
+    @NonNull
+    public final String album;
+
+    /** The radio show / program name, kept strictly separate from song title. */
+    @NonNull
+    public final String showName;
+
+    /** The DJ / host name, kept strictly separate from artist name. */
+    @NonNull
+    public final String hostName;
+
     public ProviderTrack(@NonNull MetadataSource source, String artist, String title,
                          long timestampMillis, String channelId, String channelNumber) {
+        this(source, artist, title, timestampMillis, channelId, channelNumber, "", "", "");
+    }
+
+    public ProviderTrack(@NonNull MetadataSource source, String artist, String title,
+                         long timestampMillis, String channelId, String channelNumber,
+                         String album, String showName, String hostName) {
         this.source = source;
         this.artist = (artist == null) ? "" : artist.trim();
         this.title = (title == null) ? "" : title.trim();
         this.timestampMillis = timestampMillis;
         this.channelId = (channelId == null) ? "" : channelId.trim();
         this.channelNumber = (channelNumber == null) ? "" : channelNumber.trim();
+        this.album = (album == null) ? "" : album.trim();
+        this.showName = (showName == null) ? "" : showName.trim();
+        this.hostName = (hostName == null) ? "" : hostName.trim();
     }
 
-    /**
-     * Whether the track can be shown.
-     *
-     * <p>A track without a name and without an artist says nothing, so it is
-     * not shown.</p>
-     *
-     * @return true when the track carries something to show.
-     */
     public boolean isUsable() {
         return !title.isEmpty() || !artist.isEmpty();
     }

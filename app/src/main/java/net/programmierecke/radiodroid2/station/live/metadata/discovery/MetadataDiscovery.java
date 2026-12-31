@@ -54,6 +54,7 @@ public final class MetadataDiscovery implements AutoCloseable {
     private final Listener listener;
     private final BufferDelayProvider bufferDelayProvider;
     private final KexpPlaySynchronizer kexpSynchronizer = new KexpPlaySynchronizer();
+    private final KoopNowPlayingClient koopClient = new KoopNowPlayingClient();
     private final ScheduledExecutorService worker = Executors.newSingleThreadScheduledExecutor();
     private final UndatedTrackLease undatedLease = new UndatedTrackLease();
     private final Map<String, Long> cooldowns = new LinkedHashMap<>();
@@ -152,8 +153,9 @@ public final class MetadataDiscovery implements AutoCloseable {
         boolean mayRun = enabled && directNetwork && !"disabled".equals(mode)
                 && (PlatformEndpointResolver.safeStream(stream) || exactRegisteredQuery);
         selectedAuthoritativeNowPlaying = mayRun && !"manual".equals(mode)
-                && exactEntry != null && "wfmu".equals(exactEntry.kind)
-                && "freeform".equals(exactEntry.identity);
+                && exactEntry != null && ("wfmu".equals(exactEntry.kind)
+                || "the-current".equals(exactEntry.kind)
+                || "koop-dubbletrack".equals(exactEntry.kind));
         if (!mayRun) return;
         long token = generation;
         pending = worker.schedule(() -> poll(token, 0), initialDelayMillis, TimeUnit.MILLISECONDS);
@@ -217,8 +219,7 @@ public final class MetadataDiscovery implements AutoCloseable {
                         customDelayMillis = kexpSynchronizer.nextCheckDelayMillis(selection, nowMillis);
                     }
                 }
-            } else if (exactEntry != null && "wfmu".equals(exactEntry.kind)
-                    && "freeform".equals(exactEntry.identity)) {
+            } else if (exactEntry != null && "wfmu".equals(exactEntry.kind)) {
                 final long[] requests = {0};
                 MetadataSourceResolver.SourceDocument doc = fetch(token, exactEntry.endpoint, deadline, requests, null);
                 if (doc != null) {
@@ -242,6 +243,36 @@ public final class MetadataDiscovery implements AutoCloseable {
                                 validEmptyResult = true;
                             }
                         }
+                    }
+                }
+            } else if (exactEntry != null && "the-current".equals(exactEntry.kind)) {
+                final long[] requests = {0};
+                MetadataSourceResolver.SourceDocument doc = fetch(token, exactEntry.endpoint, deadline, requests, null);
+                if (doc != null) {
+                    winner = new SourceCandidate(exactEntry.endpoint, exactEntry.kind,
+                            MetadataSourceTier.PLATFORM, MetadataIdentityProof.PLATFORM_MOUNT,
+                            "The Current official structured playlist");
+                    DiscoveryTrack music = TheCurrentPlaylistParser.parseCurrent(doc.body, System.currentTimeMillis());
+                    if (music != null) {
+                        track = music.withSource(winner.tier, winner.proof, music.stamp)
+                                .withBindingKey(winner.getKey())
+                                .withAuthoritativeNowPlaying();
+                    } else if (doc.body.contains("plays")) {
+                        validEmptyResult = true;
+                    }
+                }
+            } else if (exactEntry != null && "koop-dubbletrack".equals(exactEntry.kind)) {
+                KoopNowPlayingClient.LiveState live = koopClient.fetchLive(client, System.currentTimeMillis());
+                if (live != null) {
+                    winner = new SourceCandidate(exactEntry.endpoint, exactEntry.kind,
+                            MetadataSourceTier.PLATFORM, MetadataIdentityProof.PLATFORM_MOUNT,
+                            "KOOP official Dubbletrack live playlist");
+                    if (live.track != null) {
+                        track = live.track.withSource(winner.tier, winner.proof, live.track.stamp)
+                                .withBindingKey(winner.getKey())
+                                .withAuthoritativeNowPlaying();
+                    } else if (live.authoritativeAirbreak) {
+                        validEmptyResult = true;
                     }
                 }
             } else {
@@ -368,7 +399,7 @@ public final class MetadataDiscovery implements AutoCloseable {
         }
         try (Response response = call.execute()) {
             ResponseBody body = response.body();
-            if (!response.isSuccessful() || body == null || body.contentLength() > 262144) return null;
+            if (!response.isSuccessful() || body == null || body.contentLength() > 524288) return null;
             String type = response.header("Content-Type", "");
             String mime = type.split(";", 2)[0].trim().toLowerCase(Locale.ROOT);
             if (!mime.startsWith("application/json") && !mime.startsWith("application/xml")
@@ -379,7 +410,7 @@ public final class MetadataDiscovery implements AutoCloseable {
             byte[] buffer = new byte[4096];
             int count;
             while ((count = body.byteStream().read(buffer)) != -1) {
-                if (data.size() + count > 262144 || !isCurrent(token)) return null;
+                if (data.size() + count > 524288 || !isCurrent(token)) return null;
                 data.write(buffer, 0, count);
             }
             return new MetadataSourceResolver.SourceDocument(url, type,
