@@ -95,6 +95,15 @@ public final class ShowTitleGuard {
             return null;
         }
 
+        // NTS Radio live channels send "NTS 1 - <Show Name>" or "NTS 2 - <Show Name>".
+        if (artist.isEmpty() && title.matches("(?i)^NTS\\s*[12]\\s*-\\s*.+$")) {
+            int dash = title.indexOf('-');
+            String show = title.substring(dash + 1).trim();
+            if (!show.isEmpty()) {
+                return splitProgramTitle(show);
+            }
+        }
+
         // If rawArtist is empty, check for "<Show> on <Station>" without " by ".
         if (artist.isEmpty() && !title.contains(" by ") && !title.contains(" - ")) {
             Matcher onStation = SHOW_ON_STATION.matcher(title);

@@ -478,9 +478,9 @@ public class TrackMetadataNormalizerTest {
     }
 
     @Test
-    public void anotherTrailingArtistDoesNotActivateTheTenClubReading() {
+    public void anotherTrailingArtistDoesNotActivateTheTenClubReadingOnGenericStation() {
         NormalizedTrackMetadata result = fromStream(
-                "Black - Ten - Temple of the Dog", "Ten Club Radio");
+                "Black - Ten - Temple of the Dog", "Classic Rock Radio");
 
         assertFalse(TrackMetadataNormalizer.RULE_TRACK_CONTEXT_ARTIST.equals(result.getRuleId()));
     }

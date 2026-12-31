@@ -205,4 +205,75 @@ class StationMetadataAdaptersTest {
         assertEquals("R & B Oldies", info.showName);
         assertEquals("Rare On The Air", info.hostName);
     }
+
+    @Test
+    void pearlJamTenRadioHandlesPearlJamAndTempleOfTheDogCleanly() {
+        NormalizedTrackMetadata pjLive = TrackMetadataNormalizer.normalize(
+                new NormalizedTrackMetadata.Builder()
+                        .stationName("Pearl Jam Ten Radio")
+                        .rawTitle("Not For You - Los Angeles, CA 5/6/22 - Pearl Jam")
+                        .source(MetadataSource.STREAM));
+        assertEquals("Pearl Jam", pjLive.getSongArtist());
+        assertTrue(pjLive.getSongTitle().startsWith("Not For You"));
+        assertNotNull(pjLive.getConcertInfo());
+
+        NormalizedTrackMetadata totdStudio = TrackMetadataNormalizer.normalize(
+                new NormalizedTrackMetadata.Builder()
+                        .stationName("Pearl Jam Ten Radio")
+                        .rawTitle("Hunger Strike - Temple of the Dog - Temple of the Dog")
+                        .source(MetadataSource.STREAM));
+        assertEquals("Hunger Strike", totdStudio.getSongTitle());
+        assertEquals("Temple of the Dog", totdStudio.getSongArtist());
+        assertEquals("Temple of the Dog", totdStudio.getAlbum());
+
+        NormalizedTrackMetadata totdLive = TrackMetadataNormalizer.normalize(
+                new NormalizedTrackMetadata.Builder()
+                        .stationName("Pearl Jam Ten Club Radio")
+                        .rawTitle("Say Hello 2 Heaven - Seattle, WA 11/13/90 - Temple of the Dog")
+                        .source(MetadataSource.STREAM));
+        assertEquals("Temple of the Dog", totdLive.getSongArtist());
+        assertTrue(totdLive.getSongTitle().startsWith("Say Hello 2 Heaven"));
+        assertNotNull(totdLive.getConcertInfo());
+    }
+
+    @Test
+    void radioNetworksNormalizeAndBlockBannersAndShowsFromScrobbling() {
+        // RADIO BOB! station banner must never scrobble
+        NormalizedTrackMetadata bobBanner = TrackMetadataNormalizer.normalize(
+                new NormalizedTrackMetadata.Builder()
+                        .stationName("RADIO BOB! AC/DC")
+                        .rawTitle("RADIO BOB - AC/DC Collection")
+                        .source(MetadataSource.STREAM));
+        assertFalse(bobBanner.hasSong());
+        assertFalse(bobBanner.shouldRecordEvent(true));
+
+        // NTS 1 show title must never scrobble as a song
+        NormalizedTrackMetadata ntsShow = TrackMetadataNormalizer.normalize(
+                new NormalizedTrackMetadata.Builder()
+                        .stationName("NTS Radio 1")
+                        .rawTitle("NTS 1 - LEGOWELT (R)")
+                        .source(MetadataSource.STREAM));
+        assertFalse(ntsShow.hasSong());
+        assertEquals("LEGOWELT (R)", ntsShow.getShowName());
+
+        // Miled Music repeated artist collapses cleanly for scrobbling
+        NormalizedTrackMetadata miled = TrackMetadataNormalizer.normalize(
+                new NormalizedTrackMetadata.Builder()
+                        .stationName("Miled Music 80's")
+                        .rawTitle("Barbra Streisand, Barbra Streisand - Woman In Love")
+                        .source(MetadataSource.STREAM));
+        assertEquals("Barbra Streisand", miled.getSongArtist());
+        assertEquals("Woman In Love", miled.getSongTitle());
+        assertTrue(miled.shouldRecordEvent(true));
+
+        // YouRadio Music Vault standard "Artist - Song" scrobbles cleanly
+        NormalizedTrackMetadata vault = TrackMetadataNormalizer.normalize(
+                new NormalizedTrackMetadata.Builder()
+                        .stationName("YouRadio Music Vault 1985")
+                        .rawTitle("Paul Hardcastle - 19")
+                        .source(MetadataSource.STREAM));
+        assertEquals("Paul Hardcastle", vault.getSongArtist());
+        assertEquals("19", vault.getSongTitle());
+        assertTrue(vault.shouldRecordEvent(true));
+    }
 }

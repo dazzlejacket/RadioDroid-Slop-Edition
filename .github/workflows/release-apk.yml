@@ -7,13 +7,13 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: 'Release tag (e.g. v0.86.920-slop)'
+        description: 'Release tag (e.g. v0.86.921-slop)'
         required: true
-        default: 'v0.86.920-slop'
+        default: 'v0.86.921-slop'
       release_title:
         description: 'Release title'
         required: true
-        default: 'RadioDroid — Slop Edition (v0.86.920-slop)'
+        default: 'RadioDroid — Slop Edition (v0.86.921-slop)'
 
 permissions:
   contents: write
@@ -85,6 +85,10 @@ jobs:
             **RadioDroid — Slop Edition** (Android) is a heavily AI-assisted personal fork of [RadioDroid](https://github.com/segler-alex/RadioDroid) (built on [morckx/RadioDroid](https://github.com/morckx/RadioDroid)). Free, open-source (GPL-3.0), 100% on-device.
 
             Looking for the desktop app (Windows / macOS / Linux)? See **[RadioDroid-Slop-Edition-Desktop](https://github.com/dazzlejacket/RadioDroid-Slop-Edition-Desktop)**.
+
+            ### What's New in v0.86.921-slop
+            - **Pearl Jam Ten Radio & Guest/Related Artists Fix:** Added `"Pearl Jam Ten Radio"` to `StationArtistIdentity` and upgraded 3-part `Song - Context - Artist` parsing in `TrackMetadataNormalizer` so both Pearl Jam live tracks (`Not For You - Los Angeles, CA 5/6/22 - Pearl Jam`) and guest/side-project artists like **Temple of the Dog** (`Hunger Strike - Temple of the Dog - Temple of the Dog`) parse with the right song, artist, album, and concert date.
+            - **Clean Scrobbling Across All Radio Networks:** Blocked station banners (`RADIO BOB - Livestream Hessen`, `RADIO BOB - AC/DC Collection`) and NTS live show titles (`NTS 1 - LEGOWELT (R)`) from being scrobbled as songs, and collapsed duplicated artist names on Miled Music (`Barbra Streisand, Barbra Streisand` -> `Barbra Streisand`).
 
             ### What's New in v0.86.920-slop
             - **Full Uncapped Network Search Results:** Raised catalog search limits from 80/300 to 2,000 so searching `YouRadio`, `Music Vault`, or any large network returns the complete station list instead of cutting off early.

@@ -278,23 +278,23 @@ public final class TrackMetadataNormalizer {
                 }
             }
 
-            // Artist-owned internet radio often writes
-            // "Song - album or venue/date - Artist". The trailing artist is
-            // evidence, not something to strip blindly: it has to be the
-            // artist of the station before the middle part is read as context.
+            // Artist-owned internet radio (such as Pearl Jam Ten Club Radio)
+            // often writes "Song - album or venue/date - Artist" for both the
+            // station's primary artist AND related/guest artists (e.g. Temple
+            // of the Dog, Eddie Vedder, Mad Season).
             TrackContextArtist contextTrack = trailingStationArtist(work);
             if (contextTrack != null) {
                 if (contextTrack.context.isEmpty()) {
-                    return build(contextTrack.title, identity.getArtist(), RULE_TRACK_CONTEXT_ARTIST,
+                    return build(contextTrack.title, contextTrack.artist, RULE_TRACK_CONTEXT_ARTIST,
                             stationRuleId, NormalizationConfidence.HIGH, null);
                 }
                 ConcertInfo contextConcert = ConcertInfo.parseVenueThenDate(contextTrack.context);
                 if (contextConcert != null) {
                     String title = appendConcert(contextTrack.title, contextConcert.getFullText());
-                    return build(title, identity.getArtist(), RULE_TRACK_CONTEXT_ARTIST,
+                    return build(title, contextTrack.artist, RULE_TRACK_CONTEXT_ARTIST,
                             stationRuleId, NormalizationConfidence.HIGH, contextConcert);
                 }
-                return build(contextTrack.title, identity.getArtist(), RULE_TRACK_CONTEXT_ARTIST,
+                return build(contextTrack.title, contextTrack.artist, RULE_TRACK_CONTEXT_ARTIST,
                         stationRuleId, NormalizationConfidence.HIGH, null, contextTrack.context);
             }
 
@@ -368,8 +368,14 @@ public final class TrackMetadataNormalizer {
 
             // "Artist - Song".
             if (TrackTitleSplitter.looksLikeArtist(split.left)) {
-                return build(split.right, split.left, RULE_ARTIST_TRACK_SEPARATOR, stationRuleId,
-                        NormalizationConfidence.MEDIUM, null);
+                // Reject station banner strings like "RADIO BOB - Livestream Hessen"
+                // or "RADIO BOB - AC/DC Collection" where the left side is the station itself.
+                if (isStationBannerArtist(split.left, stationName)) {
+                    return build("", "", RULE_NON_MUSIC, stationRuleId,
+                            NormalizationConfidence.NONE, null);
+                }
+                return build(split.right, dedupeRepeatedArtist(split.left), RULE_ARTIST_TRACK_SEPARATOR,
+                        stationRuleId, NormalizationConfidence.MEDIUM, null);
             }
 
             // The text is ambiguous, so it is kept as it is.
@@ -388,18 +394,21 @@ public final class TrackMetadataNormalizer {
         private static final class TrackContextArtist {
             private final String title;
             private final String context;
+            private final String artist;
 
-            TrackContextArtist(@NonNull String title, @NonNull String context) {
+            TrackContextArtist(@NonNull String title, @NonNull String context, @NonNull String artist) {
                 this.title = title;
                 this.context = context;
+                this.artist = artist;
             }
         }
 
         /**
-         * Reads {@code Song - context - Artist} and {@code Song - Artist}
-         * only when the trailing name is the artist of the station. This is
-         * not a station-name stripping rule: the artist is the evidence that
-         * makes the otherwise reversed order unambiguous.
+         * Reads {@code Song - context - Artist} and {@code Song - Artist} on
+         * artist-owned internet radio stations (such as Pearl Jam Ten Club
+         * Radio). Handles both the station's primary artist AND related/guest
+         * artists (e.g. {@code Hunger Strike - Temple of the Dog - Temple of the Dog}
+         * or {@code Say Hello 2 Heaven - Seattle, WA 11/13/90 - Temple of the Dog}).
          */
         @Nullable
         private TrackContextArtist trailingStationArtist(@NonNull String work) {
@@ -415,16 +424,18 @@ public final class TrackMetadataNormalizer {
                     continue;
                 }
                 String artist = TrackTitleSplitter.normalize(work.substring(artistIndex + separator.length()));
-                if (!sameText(artist, identity.getArtist())) {
-                    continue;
-                }
                 String head = TrackTitleSplitter.normalize(work.substring(0, artistIndex));
-                if (head.isEmpty()) {
+                if (head.isEmpty() || artist.isEmpty()) {
                     continue;
                 }
+                boolean matchesStationArtist = sameText(artist, identity.getArtist());
                 int contextIndex = head.indexOf(separator);
                 if (contextIndex < 0) {
-                    return new TrackContextArtist(head, "");
+                    // 2-part "Song - Artist": only reverse when trailing name is the station's artist.
+                    if (matchesStationArtist) {
+                        return new TrackContextArtist(head, "", identity.getArtist());
+                    }
+                    continue;
                 }
                 if (contextIndex != head.lastIndexOf(separator)) {
                     // With two separators in front of the artist there is no
@@ -435,11 +446,58 @@ public final class TrackMetadataNormalizer {
                 }
                 String title = TrackTitleSplitter.normalize(head.substring(0, contextIndex));
                 String context = TrackTitleSplitter.normalize(head.substring(contextIndex + separator.length()));
-                if (!title.isEmpty() && !context.isEmpty()) {
-                    return new TrackContextArtist(title, context);
+                if (title.isEmpty() || context.isEmpty()) {
+                    continue;
+                }
+                if (matchesStationArtist) {
+                    return new TrackContextArtist(title, context, identity.getArtist());
+                }
+                // Related/guest artist on an artist-owned station (e.g. Temple of the Dog on Pearl Jam Ten Radio):
+                // accept 3-part "Song - Context - GuestArtist" when trailing part looks like an artist.
+                if (TrackTitleSplitter.looksLikeArtist(artist)) {
+                    return new TrackContextArtist(title, context, artist);
                 }
             }
             return null;
+        }
+
+        /**
+         * Collapses duplicated comma-separated artist names sent by networks
+         * such as Miled Music (e.g. {@code "Barbra Streisand, Barbra Streisand"}
+         * -> {@code "Barbra Streisand"}).
+         */
+        @NonNull
+        private static String dedupeRepeatedArtist(@NonNull String artist) {
+            int comma = artist.indexOf(',');
+            if (comma <= 0) {
+                return artist;
+            }
+            String first = artist.substring(0, comma).trim();
+            String rest = artist.substring(comma + 1).trim();
+            if (!first.isEmpty() && first.equalsIgnoreCase(rest)) {
+                return first;
+            }
+            return artist;
+        }
+
+        /**
+         * Returns true when the left side of {@code "Artist - Title"} is just
+         * the radio network/station brand itself (e.g. {@code "RADIO BOB"} on
+         * {@code "RADIO BOB! AC/DC"}), preventing station banners from being
+         * scrobbled as songs.
+         */
+        private static boolean isStationBannerArtist(@NonNull String candidateArtist,
+                                                     @NonNull String stationName) {
+            if (stationName.isEmpty()) {
+                return false;
+            }
+            String normArtist = candidateArtist.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", " ").trim();
+            String normStation = stationName.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", " ").trim();
+            if (normArtist.length() < 4 || normStation.isEmpty()) {
+                return false;
+            }
+            return normArtist.equals(normStation)
+                    || (normStation.startsWith(normArtist + " ") && normArtist.contains("radio"));
         }
 
         /**
